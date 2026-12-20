@@ -15,7 +15,7 @@ FRC robot design examples from 2017 through 2026. Ranked seasons include the top
 
 Python 3.14, standard library only.
 
-Robots belong to the teams that built them. Pictures are loaded from where teams published them; nothing is copied here. Not affiliated with or endorsed by FIRST. To have something changed or removed, open an issue.
+Robots belong to the teams that built them. Pictures load from their original public hosts, with source links on each robot page. This project is independent of FIRST. To have something changed or removed, open an issue.
 
 Fonts in `site/fonts` are Anybody, Hanken Grotesk, JetBrains Mono and Sofia Sans Extra Condensed, under the SIL Open Font License 1.1 (`site/fonts/OFL.txt`).
 

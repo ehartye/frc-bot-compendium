@@ -57,7 +57,7 @@ def page(path, title, body, depth, season=None, desc=""):
 <main id="main" class="wrap">
 {body}
 </main>
-<footer><div class="wrap"><p>Robots belong to the teams that built them. Pictures load from the sites where teams published them, with a link back; nothing is copied here. This site is not affiliated with or endorsed by FIRST. An example is something to study: check it against your own season's rules before you use the idea.</p><p>For programs: <a href="{b}data/examples.json">examples.json</a>, <a href="{b}data/mechanism-types.json">mechanism-types.json</a>, <a href="{b}data/index.json">index.json</a>, <a href="{b}llms.txt">llms.txt</a>.</p></div></footer>
+<footer><div class="wrap"><p>Robots belong to the teams that built them. Pictures load from their original public hosts, with source links on each robot page. This site is not affiliated with or endorsed by FIRST. An example is something to study: check it against your own season's rules before you use the idea.</p><p>For programs: <a href="{b}data/examples.json">examples.json</a>, <a href="{b}data/mechanism-types.json">mechanism-types.json</a>, <a href="{b}data/index.json">index.json</a>, <a href="{b}llms.txt">llms.txt</a>.</p></div></footer>
 <script type="module" src="{b}site.js"></script></body></html>
 """
     f = DIST / path
