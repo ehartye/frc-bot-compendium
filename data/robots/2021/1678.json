@@ -1,0 +1,200 @@
+{
+  "id": "2021-1678",
+  "season": 2021,
+  "team": "1678",
+  "team_name": "Citrus Circuits",
+  "robot_name": "Clementwins",
+  "variant": "Clemen-Tiny and Clemen-Teeny were separate robots in the team's 2021 portfolio. The awards are team-level.",
+  "sources": {
+    "s1": {
+      "title": "Team 1678 in 2021",
+      "url": "https://www.thebluealliance.com/team/1678/2021",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Hydrogen Group official At Home results",
+      "url": "https://frc-events.firstinspires.org/2021/IRHH/awards",
+      "publisher": "FIRST",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Citrus Circuits 2021 at-home robots",
+      "url": "https://www.citruscircuits.org/2021-robot",
+      "publisher": "Citrus Circuits",
+      "read": "2026-12-19"
+    },
+    "s4": {
+      "title": "Clemen-Tiny swerve variant CAD",
+      "url": "https://cad.onshape.com/documents/a4b2ffd98ee9c46c3f6f9c6b/w/9271216ef46df788915bf5dd/e/0d11fe0dd49c43b25f2dc4de",
+      "publisher": "Team 1678",
+      "read": "2026-12-19"
+    },
+    "s5": {
+      "title": "Clemen-Teeny tank variant CAD",
+      "url": "https://cad.onshape.com/documents/49e082af83cfd6954a3a3690/w/c59f6b442aedc6dbb973a846/e/ca9a9075585cabfd9c328271",
+      "publisher": "Team 1678",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "Entered INFINITE RECHARGE at Home in the Hydrogen Group. Skills Competition Winner and Excellence in Engineering Award.",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "bet": [
+      {
+        "text": "Build very small robots with simple mechanisms to optimize course speed. The team compared swerve with a tank-style drive using high-grip treads.",
+        "basis": "team",
+        "src": [
+          "s3"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Clemen-Tiny swerve",
+      "does": [
+        "drive",
+        "structure"
+      ],
+      "type": "two-drive-motor swerve modules",
+      "facts": [
+        {
+          "text": "Each module used two wheel motors and one steering motor. The battery and flipped drive motors sat low to limit tipping in turns.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [
+        "autonav",
+        "galactic-search",
+        "hyperdrive"
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Clemen-Teeny drive",
+      "does": [
+        "drive"
+      ],
+      "type": "nitrile tread tank-style drive",
+      "facts": [
+        {
+          "text": "The tank-style Treadrunner used custom nitrile treads and eight Falcon motors. The team reports a 21 ft/s top speed.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [
+        "autonav",
+        "galactic-search",
+        "hyperdrive"
+      ],
+      "design_types": [
+        {
+          "id": "differential-drive",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Clemen-Teeny intake",
+      "does": [
+        "acquire"
+      ],
+      "type": "single pneumatically deployed roller",
+      "facts": [
+        {
+          "text": "Clemen-Teeny used one intake roller and deployed it pneumatically.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [
+        "galactic-search"
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [
+      {
+        "what": "Clemen-Tiny swerve variant CAD",
+        "url": "https://cad.onshape.com/documents/a4b2ffd98ee9c46c3f6f9c6b/w/9271216ef46df788915bf5dd/e/0d11fe0dd49c43b25f2dc4de",
+        "format": "Onshape",
+        "state": "listed",
+        "src": "s4"
+      },
+      {
+        "what": "Clemen-Teeny tank variant CAD",
+        "url": "https://cad.onshape.com/documents/49e082af83cfd6954a3a3690/w/c59f6b442aedc6dbb973a846/e/ca9a9075585cabfd9c328271",
+        "format": "Onshape",
+        "state": "listed",
+        "src": "s5"
+      }
+    ],
+    "graphics": [],
+    "documents": [
+      {
+        "what": "Citrus Circuits 2021 at-home robots",
+        "url": "https://www.citruscircuits.org/2021-robot",
+        "format": "web page",
+        "state": "opened",
+        "src": "s3"
+      }
+    ],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season record and published team design material",
+    "Citrus Circuits 2021 at-home robots"
+  ],
+  "results": {
+    "division": null,
+    "division_opr": null,
+    "opr_rank": null,
+    "record": "Skills Competition Winner and Excellence in Engineering Award",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ],
+    "selection": "Documented entry in the Hydrogen Group."
+  }
+}

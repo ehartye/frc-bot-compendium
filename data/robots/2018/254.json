@@ -1,0 +1,297 @@
+{
+  "id": "2018-254",
+  "season": 2018,
+  "team": "254",
+  "team_name": "The Cheesy Poofs",
+  "robot_name": "Lockdown",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 254 in 2018",
+      "url": "https://www.thebluealliance.com/team/254/2018",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Hopper Division 2018",
+      "url": "https://www.thebluealliance.com/event/2018hop",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Einstein Field (Houston) 2018",
+      "url": "https://www.thebluealliance.com/event/2018cmptx",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s4": {
+      "title": "Team 254 2018 Lockdown",
+      "url": "https://www.team254.com/frc/2018/",
+      "publisher": "Team 254",
+      "read": "2026-12-19"
+    },
+    "s5": {
+      "title": "Lockdown technical binder",
+      "url": "https://media.team254.com/2018/07/8fda07af-2018-Techbinder.pdf",
+      "publisher": "Team 254",
+      "read": "2026-12-19"
+    },
+    "s6": {
+      "title": "Team 254 participant's Lockdown design retrospective",
+      "url": "https://www.chiefdelphi.com/t/frc-throwback-series-decoding-the-strategy-of-power-up-2018-top-3-robots-key-design-lessons/507677/3",
+      "publisher": "Chief Delphi, Torrance",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "53-0-0 in official play. No. 1 in pooled Championship division OPR (256.88, Hopper). Won Einstein Field (Houston).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      }
+    ],
+    "bet": [
+      {
+        "text": "Keep the elevator and drivetrain gearing below the cube path so the robot could pick up on one side and score out the other.",
+        "basis": "team",
+        "src": [
+          "s6"
+        ]
+      }
+    ],
+    "cycle": [
+      {
+        "text": "The carriage could pass a cube low through the chassis. On the scale the wrist could reach deep enough to place cubes farther onto the plate. Pneumatic arms opened to drop cubes with less disturbance to the stack.",
+        "basis": "team",
+        "src": [
+          "s6"
+        ]
+      }
+    ],
+    "endgame": [
+      {
+        "text": "Thin carbon-fiber forks let an alliance partner drive aboard and hang with Lockdown.",
+        "basis": "team",
+        "src": [
+          "s6"
+        ]
+      }
+    ],
+    "auto": [
+      {
+        "text": "The team used spline-based autonomous path generation.",
+        "basis": "team",
+        "src": [
+          "s4"
+        ]
+      }
+    ],
+    "demand": [
+      {
+        "text": "Prioritize scoring three or four cubes on the scale in autonomous so the alliance established ownership early and could protect it.",
+        "basis": "team",
+        "src": [
+          "s5"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Drive",
+      "does": [
+        "drive"
+      ],
+      "type": "six-wheel two-speed drivetrain",
+      "facts": [
+        {
+          "text": "The six-wheel drive could shift its two-speed transmission while moving.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [
+        "auto-run"
+      ],
+      "design_types": []
+    },
+    {
+      "name": "Elevator",
+      "does": [
+        "position"
+      ],
+      "type": "two-stage continuous elevator",
+      "facts": [
+        {
+          "text": "Two continuously rigged stages positioned the pivoting intake. A compact drive and elevator gearbox let the carriage pass cubes low through the chassis.",
+          "basis": "team",
+          "src": [
+            "s4",
+            "s6"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [
+        "switch",
+        "scale",
+        "vault"
+      ],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "continuous-elevator",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Wristed cube intake",
+      "does": [
+        "acquire",
+        "retain",
+        "deliver"
+      ],
+      "type": "pivoting intake with pneumatic release",
+      "facts": [
+        {
+          "text": "A wrist positioned the intake to score forward or backward. Pneumatic pistons opened its arms to drop a cube gently onto the scale.",
+          "basis": "team",
+          "src": [
+            "s6"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [
+        "scale",
+        "switch",
+        "vault"
+      ],
+      "design_types": [
+        {
+          "id": "rotating-wrist",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "pneumatic-cylinder",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Buddy-climb forks",
+      "does": [
+        "endgame"
+      ],
+      "type": "deployable support forks",
+      "facts": [
+        {
+          "text": "The thin carbon-fiber forks supported an alliance partner while Lockdown hung.",
+          "basis": "team",
+          "src": [
+            "s6"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [
+        "climb",
+        "face-the-boss"
+      ],
+      "design_types": []
+    }
+  ],
+  "decisions": [
+    {
+      "choice": "Open the intake with pistons at the scale",
+      "because": "a gentle release disturbed the cubes already on the plate less",
+      "basis": "team",
+      "src": [
+        "s6"
+      ],
+      "instead_of": "reverse the intake rollers to eject the cube"
+    }
+  ],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Image listed on the team-season page",
+        "url": "https://imgur.com/71WZ672",
+        "format": "image",
+        "state": "listed",
+        "src": "s1"
+      }
+    ],
+    "documents": [
+      {
+        "what": "Team 254 2018 Lockdown",
+        "url": "https://www.team254.com/frc/2018/",
+        "format": "web page",
+        "state": "opened",
+        "src": "s4"
+      },
+      {
+        "what": "Lockdown technical binder",
+        "url": "https://media.team254.com/2018/07/8fda07af-2018-Techbinder.pdf",
+        "format": "PDF",
+        "state": "opened",
+        "src": "s5"
+      },
+      {
+        "what": "Team 254 participant's Lockdown design retrospective",
+        "url": "https://www.chiefdelphi.com/t/frc-throwback-series-decoding-the-strategy-of-power-up-2018-top-3-robots-key-design-lessons/507677/3",
+        "format": "web page",
+        "state": "opened",
+        "src": "s6"
+      }
+    ],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and event pages",
+    "Historical FRC community CAD index",
+    "Team 254 2018 Lockdown",
+    "Team 254 participant's Lockdown design retrospective",
+    "Lockdown technical binder, game analysis and priority setting"
+  ],
+  "results": {
+    "division": "Hopper",
+    "division_opr": 256.88,
+    "opr_rank": 1,
+    "record": "53-0-0",
+    "einstein": {
+      "division": "Hopper",
+      "role": "captain"
+    },
+    "src": [
+      "s1",
+      "s2",
+      "s3"
+    ]
+  }
+}

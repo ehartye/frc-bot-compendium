@@ -1,0 +1,80 @@
+{
+  "year": 2019,
+  "name": "DESTINATION: DEEP SPACE",
+  "manual": {
+    "url": "https://firstfrc.blob.core.windows.net/frc2019/Manual/2019FRCGameSeasonManual.pdf",
+    "publisher": "FIRST",
+    "read": "2026-12-19",
+    "note": "Sections 4.9 and 5.3, including Table 5-1."
+  },
+  "pieces": [
+    {
+      "id": "cargo",
+      "shape": "ball",
+      "size": "13 in diameter ± 1/2 in",
+      "compliance": "inflated rubber playground ball"
+    },
+    {
+      "id": "hatch-panel",
+      "shape": "ring-shaped panel",
+      "size": "19 in outside diameter, 6 in center opening, 3/16 in thick",
+      "compliance": "polycarbonate with hook-and-loop contact surfaces"
+    }
+  ],
+  "phases": [
+    "sandstorm",
+    "teleop",
+    "endgame"
+  ],
+  "objectives": [
+    {
+      "id": "sandstorm-hab-1",
+      "label": "Leave HAB level 1 during Sandstorm",
+      "auto_points": 3
+    },
+    {
+      "id": "sandstorm-hab-2",
+      "label": "Leave HAB level 2 during Sandstorm",
+      "auto_points": 6
+    },
+    {
+      "id": "hatch",
+      "label": "Secure a hatch panel to a rocket or cargo ship",
+      "auto_points": 2,
+      "teleop_points": 2,
+      "note": "Scoring checks attachment and support at match end."
+    },
+    {
+      "id": "cargo-score",
+      "label": "Place cargo in a bay with a scored or null hatch panel",
+      "auto_points": 3,
+      "teleop_points": 3,
+      "note": "One cargo per bay, assessed at match end."
+    },
+    {
+      "id": "hab-1",
+      "label": "Finish on HAB level 1",
+      "teleop_points": 3
+    },
+    {
+      "id": "hab-2",
+      "label": "Finish supported at HAB level 2",
+      "teleop_points": 6
+    },
+    {
+      "id": "hab-3",
+      "label": "Finish supported at HAB level 3",
+      "teleop_points": 12
+    },
+    {
+      "id": "hab-docking",
+      "label": "Earn at least 15 HAB climb points as an alliance",
+      "note": "One qualification ranking point."
+    },
+    {
+      "id": "rocket-complete",
+      "label": "Complete one rocket with six hatch panels and six cargo",
+      "note": "One qualification ranking point."
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "id": "2020-1690",
+  "season": 2020,
+  "team": "1690",
+  "team_name": "Orbit",
+  "robot_name": "Chester",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 1690 in 2020",
+      "url": "https://www.thebluealliance.com/team/1690/2020",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "ISR District Event #2",
+      "url": "https://www.thebluealliance.com/event/2020isde2",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Orbit season retrospective, 2020",
+      "url": "https://www.chiefdelphi.com/t/orbit-1690-year-in-review-16-actually/464915/1",
+      "publisher": "Team 1690",
+      "read": "2026-12-19"
+    },
+    "s4": {
+      "title": "FIRST robot design retrospective, 2020/2021 section",
+      "url": "https://www.chiefdelphi.com/t/best-teams-bots-in-frc-throughout-the-years/402198",
+      "publisher": "Chief Delphi",
+      "read": "2026-12-19"
+    },
+    "s5": {
+      "title": "Orbit 2020 Chester reveal",
+      "url": "https://www.youtube.com/watch?v=7EPv0gfnSEw",
+      "publisher": "Team 1690",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "18-0-0 in official play before suspension. Won ISR District Event #2.",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "bet": [
+      {
+        "text": "Prioritize inner-port scoring from the target zone, with the intake placed to recover balls at the opponent's loading zone.",
+        "basis": "team",
+        "src": [
+          "s3"
+        ]
+      }
+    ],
+    "cycle": [
+      {
+        "text": "Orbit put the intake left of the shooter so it could pick up balls quickly after causing the opposing loading zone to overflow.",
+        "basis": "team",
+        "src": [
+          "s3"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Drivetrain",
+      "does": [
+        "drive"
+      ],
+      "type": "swerve drive",
+      "facts": [
+        {
+          "text": "A retrospective identifies the chassis as swerve.",
+          "basis": "observer",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Offset intake",
+      "does": [
+        "acquire"
+      ],
+      "type": "intake positioned left of the shooter",
+      "facts": [
+        {
+          "text": "The team packaged the intake to the left of the shooter for the loading-zone pickup pattern it expected.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [
+        "inner-port"
+      ],
+      "solves": [
+        {
+          "text": "Pick up loose balls quickly after forcing the opposite loading zone to overflow.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "design_types": []
+    }
+  ],
+  "decisions": [
+    {
+      "choice": "Package the intake to the left of the shooter",
+      "because": "the team expected to recover overflowed Power Cells at the opposing loading zone",
+      "basis": "team",
+      "src": [
+        "s3"
+      ]
+    }
+  ],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Orbit 2020 Chester reveal",
+        "url": "https://www.youtube.com/watch?v=7EPv0gfnSEw",
+        "format": "video",
+        "state": "listed",
+        "src": "s5"
+      }
+    ],
+    "documents": [
+      {
+        "what": "Orbit season retrospective, 2020",
+        "url": "https://www.chiefdelphi.com/t/orbit-1690-year-in-review-16-actually/464915/1",
+        "format": "web page",
+        "state": "opened",
+        "src": "s3"
+      },
+      {
+        "what": "FIRST robot design retrospective, 2020/2021 section",
+        "url": "https://www.chiefdelphi.com/t/best-teams-bots-in-frc-throughout-the-years/402198",
+        "format": "web page",
+        "state": "opened",
+        "src": "s4"
+      }
+    ],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season record and published team design material",
+    "Orbit season retrospective, 2020",
+    "FIRST robot design retrospective, 2020/2021 section"
+  ],
+  "results": {
+    "division": null,
+    "division_opr": null,
+    "opr_rank": null,
+    "record": "18-0-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ],
+    "selection": "Won ISR District Event #2."
+  }
+}

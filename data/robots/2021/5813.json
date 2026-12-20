@@ -1,0 +1,218 @@
+{
+  "id": "2021-5813",
+  "season": 2021,
+  "team": "5813",
+  "team_name": "Morpheus",
+  "robot_name": "Microburst",
+  "variant": "Dedicated At Home robot, separate from the 2020 field-game robot Tornado.",
+  "sources": {
+    "s1": {
+      "title": "Team 5813 in 2021",
+      "url": "https://www.thebluealliance.com/team/5813/2021",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Scandium Group official At Home results",
+      "url": "https://frc-events.firstinspires.org/2021/IRHSC/rankings",
+      "publisher": "FIRST",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Morpheus robot archive, Microburst",
+      "url": "https://5813.frc.team/about/robots/",
+      "publisher": "Team 5813",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "Third in the Scandium Group with all five Skills Competition challenges completed.",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "bet": [
+      {
+        "text": "Build a lightweight, low-cost robot dedicated to the five At Home tasks.",
+        "basis": "team",
+        "src": [
+          "s3"
+        ]
+      }
+    ],
+    "cycle": [
+      {
+        "text": "Spinning the intake rollers deployed the intake and the hood. Three rollers passed balls to a brushed rotary hopper, then two feeder wheels handed them to the shooter.",
+        "basis": "team",
+        "src": [
+          "s3"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Intake",
+      "does": [
+        "acquire"
+      ],
+      "type": "three-roller intake with passive deployment",
+      "facts": [
+        {
+          "text": "The rollers released the polycarbonate hook as they spun, allowing the intake to pivot down. The intake stayed deployed for the run.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [
+        "galactic-search",
+        "power-port"
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "pivoting-arm",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "hook-engagement",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Brushed hopper and feeder tower",
+      "does": [
+        "retain",
+        "transfer"
+      ],
+      "type": "brush agitator and roller feeder",
+      "facts": [
+        {
+          "text": "A rotating brush moved balls out of a five-ball hopper. A pair of feeder wheels propelled them into the shooter.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [
+        "power-port"
+      ],
+      "design_types": [
+        {
+          "id": "rotary-agitator",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Two-position shooter",
+      "does": [
+        "position",
+        "deliver"
+      ],
+      "type": "flywheel shooter with deployable hood",
+      "facts": [
+        {
+          "text": "Two 6 in Colson wheels on the same shaft launched the balls with backspin. The intake release also released the hood to its second position.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [
+        "interstellar-accuracy",
+        "power-port"
+      ],
+      "design_types": [
+        {
+          "id": "flywheel-launcher",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "adjustable-hood",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "choice": "Use intake motion to release the folded intake and shooter hood",
+      "because": "the same startup motion switches both mechanisms from their starting positions",
+      "basis": "team",
+      "src": [
+        "s3"
+      ]
+    }
+  ],
+  "assets": {
+    "cad": [],
+    "graphics": [],
+    "documents": [
+      {
+        "what": "Morpheus robot archive, Microburst",
+        "url": "https://5813.frc.team/about/robots/",
+        "format": "web page",
+        "state": "opened",
+        "src": "s3"
+      }
+    ],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season record and published team design material",
+    "Morpheus robot archive, Microburst"
+  ],
+  "results": {
+    "division": null,
+    "division_opr": null,
+    "opr_rank": null,
+    "record": "Scandium Group, third of ranked entrants",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ],
+    "selection": "Documented entry in the Scandium Group."
+  }
+}

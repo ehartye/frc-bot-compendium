@@ -1,0 +1,213 @@
+{
+  "id": "2021-1574",
+  "season": 2021,
+  "team": "1574",
+  "team_name": "MisCar",
+  "robot_name": null,
+  "variant": "New 2021 build.",
+  "sources": {
+    "s1": {
+      "title": "Team 1574 in 2021",
+      "url": "https://www.thebluealliance.com/team/1574/2021",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Boron Group official At Home results",
+      "url": "https://frc-events.firstinspires.org/2021/IRHB/awards",
+      "publisher": "FIRST",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "MisCar's complete 2021 robot reveal",
+      "url": "https://www.chiefdelphi.com/t/team-1574-miscar-2021-full-robot-reveal/393190",
+      "publisher": "Team 1574",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "Entered INFINITE RECHARGE at Home in the Boron Group. Autonomous Award.",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "changed": [
+      {
+        "text": "After the suspension of the 2020 season, MisCar redesigned its robot from the ground up for 2021.",
+        "basis": "team",
+        "src": [
+          "s3"
+        ]
+      }
+    ],
+    "cycle": [
+      {
+        "text": "The four-bar pickup fed a revolver surrounded by low-friction pipes. A folding omni wheel gated the revolver when it was time to shoot.",
+        "basis": "team",
+        "src": [
+          "s3"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Drive",
+      "does": [
+        "drive"
+      ],
+      "type": "six-wheel West Coast drive with dog shifter",
+      "facts": [
+        {
+          "text": "Four Falcon motors drove the six-wheel base through an in-house dog-shifting gearbox.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [
+        "hyperdrive",
+        "autonav"
+      ],
+      "design_types": [
+        {
+          "id": "differential-drive",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Intake",
+      "does": [
+        "acquire",
+        "position"
+      ],
+      "type": "parallel four-bar intake",
+      "facts": [
+        {
+          "text": "A parallel four-bar moved the wide intake between its positions.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [
+        "power-port"
+      ],
+      "design_types": [
+        {
+          "id": "four-bar-linkage",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Revolver",
+      "does": [
+        "retain",
+        "transfer"
+      ],
+      "type": "rotary ball management with folding omni-wheel gate",
+      "facts": [
+        {
+          "text": "Low-friction surrounding pipes let the revolver spin smoothly. A folding omni wheel interrupted rotation when shooting.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [
+        "power-port"
+      ],
+      "design_types": []
+    },
+    {
+      "name": "Shooter",
+      "does": [
+        "position",
+        "deliver"
+      ],
+      "type": "270-degree turret with dual wheel path",
+      "facts": [
+        {
+          "text": "The shooter carried an entrance wheel, flywheel, upper shooting wheel and hood on a turret with 270 degrees of travel.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [
+        "interstellar-accuracy",
+        "power-port"
+      ],
+      "design_types": [
+        {
+          "id": "rotary-turret",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "flywheel-launcher",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [],
+    "documents": [
+      {
+        "what": "MisCar's complete 2021 robot reveal",
+        "url": "https://www.chiefdelphi.com/t/team-1574-miscar-2021-full-robot-reveal/393190",
+        "format": "web page",
+        "state": "opened",
+        "src": "s3"
+      }
+    ],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season record and published team design material",
+    "MisCar's complete 2021 robot reveal"
+  ],
+  "results": {
+    "division": null,
+    "division_opr": null,
+    "opr_rank": null,
+    "record": "Autonomous Award",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ],
+    "selection": "Documented entry in the Boron Group."
+  }
+}

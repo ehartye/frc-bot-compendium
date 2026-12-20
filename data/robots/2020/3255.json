@@ -1,0 +1,237 @@
+{
+  "id": "2020-3255",
+  "season": 2020,
+  "team": "3255",
+  "team_name": "SuperNURDs",
+  "robot_name": "Deadshot",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 3255 in 2020",
+      "url": "https://www.thebluealliance.com/team/3255/2020",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Del Mar Regional",
+      "url": "https://www.thebluealliance.com/event/2020cadm",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "SuperNURDs 2020 robot Deadshot",
+      "url": "https://www.frcteam3255.com/robots-1/2020",
+      "publisher": "Team 3255",
+      "read": "2026-12-19"
+    },
+    "s4": {
+      "title": "Team 3255 Deadshot CAD",
+      "url": "https://grabcad.com/library/frc-2020-robot-team-3255-1",
+      "publisher": "Team 3255",
+      "read": "2026-12-19"
+    },
+    "s5": {
+      "title": "Team 3255 2020 robot code",
+      "url": "https://github.com/FRCTeam3255/Robot2020",
+      "publisher": "Team 3255",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "12-6-0 in official play before suspension. Won the Del Mar Regional.",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "auto": [
+      {
+        "text": "The team lists a six-ball autonomous routine.",
+        "basis": "team",
+        "src": [
+          "s3"
+        ]
+      }
+    ],
+    "endgame": [
+      {
+        "text": "Deadshot used a detachable hook to climb the swinging generator switch.",
+        "basis": "team",
+        "src": [
+          "s3"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Drive",
+      "does": [
+        "drive"
+      ],
+      "type": "chain-driven six-inch-wheel chassis",
+      "facts": [
+        {
+          "text": "A chain drive and single-speed WCP gearbox powered wheels with a diameter of 6 in.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [
+        "initiation-line"
+      ],
+      "design_types": [
+        {
+          "id": "chain-drive",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Power Cell intake",
+      "does": [
+        "acquire"
+      ],
+      "type": "zip-tie roller intake",
+      "facts": [
+        {
+          "text": "The main pickup used zip ties to engage the Power Cells.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [
+        "outer-port",
+        "inner-port"
+      ],
+      "design_types": []
+    },
+    {
+      "name": "Shooter",
+      "does": [
+        "position",
+        "deliver"
+      ],
+      "type": "vision-tracked turret with moving hood",
+      "facts": [
+        {
+          "text": "The angle of the hood was adjustable and the shooter turned through 180 degrees while tracking the target. The team reports reliable shots from the trench run.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [
+        "outer-port",
+        "inner-port"
+      ],
+      "design_types": [
+        {
+          "id": "rotary-turret",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "adjustable-hood",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Climber",
+      "does": [
+        "endgame"
+      ],
+      "type": "detachable hook",
+      "facts": [
+        {
+          "text": "A detachable hook engaged the generator switch. The team lists a single Falcon 500 for the climb.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [
+        "generator-hang"
+      ],
+      "design_types": [
+        {
+          "id": "hook-engagement",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [
+      {
+        "what": "Team 3255 Deadshot CAD",
+        "url": "https://grabcad.com/library/frc-2020-robot-team-3255-1",
+        "format": "GrabCAD",
+        "state": "listed",
+        "src": "s4"
+      }
+    ],
+    "graphics": [],
+    "documents": [
+      {
+        "what": "SuperNURDs 2020 robot Deadshot",
+        "url": "https://www.frcteam3255.com/robots-1/2020",
+        "format": "web page",
+        "state": "opened",
+        "src": "s3"
+      }
+    ],
+    "code": [
+      {
+        "what": "Team 3255 2020 robot code",
+        "url": "https://github.com/FRCTeam3255/Robot2020",
+        "format": "GitHub",
+        "state": "listed",
+        "src": "s5"
+      }
+    ]
+  },
+  "searched": [
+    "The Blue Alliance team-season record and published team design material",
+    "SuperNURDs 2020 robot Deadshot"
+  ],
+  "results": {
+    "division": null,
+    "division_opr": null,
+    "opr_rank": null,
+    "record": "12-6-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ],
+    "selection": "Won the Del Mar Regional."
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "id": "2018-4488",
+  "season": 2018,
+  "team": "4488",
+  "team_name": "Shockwave",
+  "robot_name": "Tempest",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 4488 in 2018",
+      "url": "https://www.thebluealliance.com/team/4488/2018",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Galileo Division 2018",
+      "url": "https://www.thebluealliance.com/event/2018gal",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Einstein Field (Houston) 2018",
+      "url": "https://www.thebluealliance.com/event/2018cmptx",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s4": {
+      "title": "Tempest front intake and tower",
+      "url": "https://i.imgur.com/Ui1KVG8l.jpg",
+      "publisher": "Photograph linked from The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s5": {
+      "title": "Shockwave 2018 season and mock-build code",
+      "url": "https://github.com/shockwave4488/FRC-2018-Public",
+      "publisher": "Team 4488",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "47-25-1 in official play. No. 7 in pooled Championship division OPR (205.17, Galileo).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Cube lift",
+      "does": [
+        "position"
+      ],
+      "type": "guided elevator",
+      "facts": [
+        {
+          "text": "The photo shows a lift carriage framed by multiple tall straight rails.",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [
+        "scale"
+      ],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Tempest front intake and tower",
+        "url": "https://i.imgur.com/Ui1KVG8l.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "s4"
+      }
+    ],
+    "documents": [],
+    "code": [
+      {
+        "what": "Shockwave 2018 season and mock-build code",
+        "url": "https://github.com/shockwave4488/FRC-2018-Public",
+        "format": "GitHub",
+        "state": "listed",
+        "src": "s5"
+      }
+    ]
+  },
+  "searched": [
+    "The Blue Alliance team-season and event pages",
+    "Historical FRC community CAD index",
+    "Team-season photographs inspected for visible mechanism geometry"
+  ],
+  "results": {
+    "division": "Galileo",
+    "division_opr": 205.17,
+    "opr_rank": 7,
+    "record": "47-25-1",
+    "einstein": {
+      "division": "Galileo",
+      "role": "captain"
+    },
+    "src": [
+      "s1",
+      "s2",
+      "s3"
+    ]
+  }
+}

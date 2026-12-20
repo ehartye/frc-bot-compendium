@@ -1,0 +1,125 @@
+{
+  "year": 2021,
+  "name": "INFINITE RECHARGE",
+  "manual": {
+    "url": "https://firstfrc.blob.core.windows.net/frc2021/Manual/2021FRCGameManual.pdf",
+    "publisher": "FIRST",
+    "read": "2026-12-19",
+    "note": "Table 4-2 of the 2021 field-game manual, version 0. The separate At Home Challenges Manual describes the remote Skills Competition."
+  },
+  "pieces": [
+    {
+      "id": "power-cell",
+      "shape": "ball",
+      "size": "7 in diameter",
+      "compliance": "medium-bounce foam"
+    }
+  ],
+  "phases": [
+    "auto",
+    "teleop",
+    "endgame",
+    "at-home-skills"
+  ],
+  "objectives": [
+    {
+      "id": "initiation-line",
+      "label": "Cross the initiation line in auto",
+      "auto_points": 5
+    },
+    {
+      "id": "bottom-port",
+      "label": "Score a Power Cell in the bottom port",
+      "auto_points": 2,
+      "teleop_points": 1
+    },
+    {
+      "id": "outer-port",
+      "label": "Score a Power Cell in the outer port",
+      "auto_points": 4,
+      "teleop_points": 2
+    },
+    {
+      "id": "inner-port",
+      "label": "Score a Power Cell in the inner port",
+      "auto_points": 6,
+      "teleop_points": 3
+    },
+    {
+      "id": "rotation-control",
+      "label": "Rotate the control panel the required number of turns",
+      "teleop_points": 15
+    },
+    {
+      "id": "position-control",
+      "label": "Stop the control panel on the requested color",
+      "teleop_points": 20
+    },
+    {
+      "id": "generator-park",
+      "label": "Park in the rendezvous point",
+      "teleop_points": 5
+    },
+    {
+      "id": "generator-hang",
+      "label": "Hang from the generator switch",
+      "teleop_points": 25
+    },
+    {
+      "id": "generator-level",
+      "label": "Level the switch with at least one robot hanging",
+      "teleop_points": 15
+    },
+    {
+      "id": "shield-operational",
+      "label": "Earn at least 65 endgame points",
+      "note": "One qualification ranking point."
+    },
+    {
+      "id": "shield-energized",
+      "label": "Activate stage 3",
+      "note": "One qualification ranking point."
+    },
+    {
+      "id": "galactic-search",
+      "label": "Collect three Power Cells and finish Galactic Search",
+      "note": "At Home Skills Competition. Timed, autonomous."
+    },
+    {
+      "id": "autonav",
+      "label": "Run the AutoNav paths",
+      "note": "At Home Skills Competition. Timed, autonomous."
+    },
+    {
+      "id": "hyperdrive",
+      "label": "Run the Hyperdrive paths",
+      "note": "At Home Skills Competition. Timed, driver-controlled."
+    },
+    {
+      "id": "interstellar-accuracy",
+      "label": "Shoot from multiple zones in Interstellar Accuracy",
+      "note": "At Home Skills Competition. Scored for shot placement."
+    },
+    {
+      "id": "power-port",
+      "label": "Repeat pickup and shooting in the Power Port Challenge",
+      "note": "At Home Skills Competition. Timed scoring runs."
+    }
+  ],
+  "at_home": {
+    "title": "2021 At Home Challenges Manual",
+    "url": "https://firstfrc.blob.core.windows.net/frc2021/Manual/2021AtHomeChallengesManual.pdf",
+    "publisher": "FIRST",
+    "read": "2026-12-19"
+  },
+  "ranking": {
+    "method": "At Home examples",
+    "note": "FIRST ran INFINITE RECHARGE at Home with separate judged and skills components. These examples have public design evidence and documented At Home participation or awards. Groups and challenges had their own results.",
+    "source": {
+      "title": "2021 FIRST Robotics Competition Awards",
+      "url": "https://frc-events.firstinspires.org/2021/awards",
+      "publisher": "FIRST",
+      "read": "2026-12-19"
+    }
+  }
+}

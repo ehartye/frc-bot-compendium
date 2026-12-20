@@ -1,0 +1,63 @@
+{
+  "year": 2017,
+  "name": "FIRST STEAMWORKS",
+  "manual": {
+    "url": "https://firstfrc.blob.core.windows.net/frc2017/Manual/2017FRCGameSeasonManual.pdf",
+    "publisher": "FIRST",
+    "read": "2026-12-19",
+    "note": "Sections 3.12 and 4.3, including Table 4-1, version 4."
+  },
+  "pieces": [
+    {
+      "id": "fuel",
+      "shape": "ball",
+      "size": "5 in nominal diameter",
+      "compliance": "dent-resistant polyethylene"
+    },
+    {
+      "id": "gear",
+      "shape": "ten-tooth gear",
+      "size": "11 in outside diameter, 2 in thick",
+      "compliance": "rigid polypropylene"
+    }
+  ],
+  "phases": [
+    "auto",
+    "teleop",
+    "endgame"
+  ],
+  "objectives": [
+    {
+      "id": "auto-mobility",
+      "label": "Cross the baseline in auto",
+      "auto_points": 5
+    },
+    {
+      "id": "boiler-high",
+      "label": "Score fuel in the high-efficiency boiler goal",
+      "note": "One fuel per kPa in auto, three per kPa in teleop. Each whole kPa adds one match point."
+    },
+    {
+      "id": "boiler-low",
+      "label": "Score fuel in the low-efficiency boiler goal",
+      "note": "Three fuel per kPa in auto, nine per kPa in teleop. Fractional pressure carries into teleop."
+    },
+    {
+      "id": "rotor",
+      "label": "Deliver gears so pilots can start airship rotors",
+      "auto_points": 60,
+      "teleop_points": 40,
+      "note": "Points are per newly started rotor. Turning all four adds a qualification ranking point or 100 playoff points."
+    },
+    {
+      "id": "pressure-bonus",
+      "label": "Reach 40 kPa of boiler pressure",
+      "note": "One qualification ranking point or 20 playoff points."
+    },
+    {
+      "id": "takeoff",
+      "label": "Climb the airship rope and hold the touchpad through match end",
+      "teleop_points": 50
+    }
+  ]
+}

@@ -1,0 +1,320 @@
+{
+  "id": "2017-1678",
+  "season": 2017,
+  "team": "1678",
+  "team_name": "Citrus Circuits",
+  "robot_name": "Pomelo Pummeler",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 1678 in 2017",
+      "url": "https://www.thebluealliance.com/team/1678/2017",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Newton Division 2017",
+      "url": "https://www.thebluealliance.com/event/2017new",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Einstein Field (Houston) 2017",
+      "url": "https://www.thebluealliance.com/event/2017cmptx",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s4": {
+      "title": "Team 1678 2017 CAD listing: Comp Robot",
+      "url": "https://cad.onshape.com/documents/e70f62fd6dc2a722716e1b83/w/ad4a15d6ffe26afe45de5313/e/b12889da46e528d6bfb76b63",
+      "publisher": "cad.onshape.com",
+      "read": "2026-12-19"
+    },
+    "s5": {
+      "title": "Team 1678 2017 CAD listing: Comp Robot",
+      "url": "https://grabcad.com/library/pomelo-pummeler-frc-team-1678-2017-1",
+      "publisher": "grabcad.com",
+      "read": "2026-12-19"
+    },
+    "s6": {
+      "title": "Citrus Circuits 2017 robot",
+      "url": "https://www.citruscircuits.org/2017-robot",
+      "publisher": "Citrus Circuits",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "57-12-0 in official play. No. 16 in pooled Championship division OPR (147.29, Newton).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      }
+    ],
+    "auto": [
+      {
+        "text": "The team reports that the dual-stream shooter could accumulate as much as 40 kPa of pressure in autonomous.",
+        "basis": "team",
+        "src": [
+          "s6"
+        ]
+      }
+    ],
+    "cycle": [
+      {
+        "text": "The floor intake scooped fuel into a magazine and belts and rollers fed the shooter. The other end of the robot could pick up gears from the floor, with a camera feeding the driver a view of the gear.",
+        "basis": "team",
+        "src": [
+          "s6"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "West Coast drivetrain",
+      "does": [
+        "drive"
+      ],
+      "type": "six-wheel West Coast drive",
+      "facts": [
+        {
+          "text": "The front pair of omni wheels and four Colson wheels formed the six-wheel drive. Four CIMs drove the robot.",
+          "basis": "team",
+          "src": [
+            "s6"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [
+        "auto-mobility"
+      ],
+      "design_types": [
+        {
+          "id": "differential-drive",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Fuel magazine and feed",
+      "does": [
+        "acquire",
+        "retain",
+        "transfer"
+      ],
+      "type": "magazine with belt and roller feed",
+      "facts": [
+        {
+          "text": "The floor intake funneled roughly 60 fuel balls into a magazine. Belts and rollers fed the balls to the shooter.",
+          "basis": "team",
+          "src": [
+            "s6"
+          ]
+        }
+      ],
+      "pieces": [
+        "fuel"
+      ],
+      "serves": [
+        "boiler-high"
+      ],
+      "design_types": [
+        {
+          "id": "belt-conveyor",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Shooter",
+      "does": [
+        "deliver"
+      ],
+      "type": "two flywheels with parallel shooting streams",
+      "facts": [
+        {
+          "text": "Two flywheels fired two streams of balls at the same time.",
+          "basis": "team",
+          "src": [
+            "s6"
+          ]
+        }
+      ],
+      "pieces": [
+        "fuel"
+      ],
+      "serves": [
+        "boiler-high",
+        "pressure-bonus"
+      ],
+      "design_types": [
+        {
+          "id": "flywheel-launcher",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Gear pickup",
+      "does": [
+        "acquire",
+        "retain",
+        "deliver"
+      ],
+      "type": "pop-up compliant roller",
+      "facts": [
+        {
+          "text": "A pop-up roller and compliant wheels trapped a gear picked up from the floor for delivery to the airship lift.",
+          "basis": "team",
+          "src": [
+            "s6"
+          ]
+        }
+      ],
+      "pieces": [
+        "gear"
+      ],
+      "serves": [
+        "rotor"
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Gear camera",
+      "does": [
+        "sense"
+      ],
+      "type": "driver-view camera",
+      "facts": [
+        {
+          "text": "The camera above the floor gear mechanism streamed a view to the drivers' screen.",
+          "basis": "team",
+          "src": [
+            "s6"
+          ]
+        }
+      ],
+      "pieces": [
+        "gear"
+      ],
+      "serves": [
+        "rotor"
+      ],
+      "solves": [
+        {
+          "text": "Let drivers see gears hidden from their direct line of sight.",
+          "basis": "team",
+          "src": [
+            "s6"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "driver-camera",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "game-piece-vision",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "choice": "Add a camera over the gear pickup",
+      "because": "a driver could see gears hidden by the robot while lining up on the floor or at the lift",
+      "basis": "team",
+      "src": [
+        "s6"
+      ]
+    }
+  ],
+  "assets": {
+    "cad": [
+      {
+        "what": "Comp Robot",
+        "url": "https://cad.onshape.com/documents/e70f62fd6dc2a722716e1b83/w/ad4a15d6ffe26afe45de5313/e/b12889da46e528d6bfb76b63",
+        "format": "Onshape",
+        "state": "listed",
+        "src": "s4"
+      },
+      {
+        "what": "Comp Robot",
+        "url": "https://grabcad.com/library/pomelo-pummeler-frc-team-1678-2017-1",
+        "format": "STEP",
+        "state": "listed",
+        "src": "s5"
+      }
+    ],
+    "graphics": [
+      {
+        "what": "Image listed on the team-season page",
+        "url": "https://imgur.com/WhgoS5h",
+        "format": "image",
+        "state": "listed",
+        "src": "s1"
+      }
+    ],
+    "documents": [
+      {
+        "what": "Citrus Circuits 2017 robot",
+        "url": "https://www.citruscircuits.org/2017-robot",
+        "format": "web page",
+        "state": "opened",
+        "src": "s6"
+      }
+    ],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and event pages",
+    "Historical FRC community CAD index",
+    "Citrus Circuits 2017 robot"
+  ],
+  "results": {
+    "division": "Newton",
+    "division_opr": 147.29,
+    "opr_rank": 16,
+    "record": "57-12-0",
+    "einstein": {
+      "division": "Newton",
+      "role": "1st pick"
+    },
+    "src": [
+      "s1",
+      "s2",
+      "s3"
+    ]
+  }
+}

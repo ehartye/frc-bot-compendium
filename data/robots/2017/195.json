@@ -1,0 +1,151 @@
+{
+  "id": "2017-195",
+  "season": 2017,
+  "team": "195",
+  "team_name": "CyberKnights",
+  "robot_name": "Knightro",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 195 in 2017",
+      "url": "https://www.thebluealliance.com/team/195/2017",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Carson Division 2017",
+      "url": "https://www.thebluealliance.com/event/2017cars",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Knightro demonstration at Haydon Kerk",
+      "url": "https://www.haydonkerkpittman.com/pressreleases/cyberknights-southington-high-school",
+      "publisher": "Haydon Kerk Motion Solutions",
+      "read": "2026-12-19"
+    },
+    "s4": {
+      "title": "Team 195 robot archive",
+      "url": "https://team195.com/robots",
+      "publisher": "Team 195",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "63-22-0 in official play. No. 6 in pooled Championship division OPR (159.99, Carson).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "cycle": [
+      {
+        "text": "The sponsor describes a wide intake and large hopper for the turreted fuel shooter, plus a separate two-pronged floor gear pickup and automatic placement.",
+        "basis": "observer",
+        "src": [
+          "s3"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Fuel turret",
+      "does": [
+        "position",
+        "deliver",
+        "sense"
+      ],
+      "type": "turreted shooter with targeting camera",
+      "facts": [
+        {
+          "text": "At the sponsor demonstration, a turret pointed the shooter and a targeting camera estimated direction and range.",
+          "basis": "observer",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "pieces": [
+        "fuel"
+      ],
+      "serves": [
+        "boiler-high"
+      ],
+      "design_types": [
+        {
+          "id": "rotary-turret",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Floor gear mechanism",
+      "does": [
+        "acquire",
+        "deliver"
+      ],
+      "type": "twin-prong pickup with automatic placement",
+      "facts": [
+        {
+          "text": "Two prongs recovered gears off the floor. The sponsor reports that placement on the lift was automated.",
+          "basis": "observer",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "pieces": [
+        "gear"
+      ],
+      "serves": [
+        "rotor"
+      ],
+      "design_types": []
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [],
+    "documents": [
+      {
+        "what": "Knightro demonstration at Haydon Kerk",
+        "url": "https://www.haydonkerkpittman.com/pressreleases/cyberknights-southington-high-school",
+        "format": "web page",
+        "state": "opened",
+        "src": "s3"
+      },
+      {
+        "what": "Team 195 robot archive",
+        "url": "https://team195.com/robots",
+        "format": "web page",
+        "state": "opened",
+        "src": "s4"
+      }
+    ],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and event pages",
+    "Historical FRC community CAD index",
+    "Knightro demonstration at Haydon Kerk"
+  ],
+  "results": {
+    "division": "Carson",
+    "division_opr": 159.99,
+    "opr_rank": 6,
+    "record": "63-22-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

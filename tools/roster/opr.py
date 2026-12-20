@@ -9,8 +9,10 @@ from pathlib import Path
 
 OUT = Path(sys.argv[1])
 OUT.mkdir(parents=True, exist_ok=True)
-DIVS = {2022: ["carv", "gal", "hop", "new", "roe", "tur"]}  # six divisions that year; eight since
-YEARS = [2022, 2023, 2024, 2025, 2026]
+HOUSTON = ["carv", "gal", "hop", "new", "roe", "tur"]
+DUAL_CHAMPIONSHIPS = HOUSTON + ["arc", "cars", "cur", "dal", "dar", "tes"]
+DIVS = {2017: DUAL_CHAMPIONSHIPS, 2018: DUAL_CHAMPIONSHIPS, 2019: DUAL_CHAMPIONSHIPS, 2022: HOUSTON}
+YEARS = [2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
 
 
 def divisions(year):

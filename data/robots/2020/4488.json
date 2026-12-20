@@ -1,0 +1,120 @@
+{
+  "id": "2020-4488",
+  "season": 2020,
+  "team": "4488",
+  "team_name": "Shockwave",
+  "robot_name": "Blackout",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 4488 in 2020",
+      "url": "https://www.thebluealliance.com/team/4488/2020",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "PNW District Clackamas Academy Event",
+      "url": "https://www.thebluealliance.com/event/2020orore",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Shockwave's 2020 and 2021 code release notes",
+      "url": "https://www.chiefdelphi.com/t/frc-4488-shockwave-2020-2021-code-release/398615",
+      "publisher": "Team 4488",
+      "read": "2026-12-19"
+    },
+    "s4": {
+      "title": "Shockwave code repository with the 2020 competition code",
+      "url": "https://github.com/shockwave4488/FRC-2020-Public",
+      "publisher": "Team 4488",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "15-4-0 in official play before suspension. Won the Clackamas Academy district event.",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "auto": [
+      {
+        "text": "Blackout used Shockwave's ongoing autonomous trajectory work. The 2020 competition code also implemented automated Power Cell indexing.",
+        "basis": "team",
+        "src": [
+          "s3"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Power Cell indexing control",
+      "does": [
+        "transfer",
+        "sense"
+      ],
+      "type": "automatic power-cell indexing",
+      "facts": [
+        {
+          "text": "The team lists automated Power Cell indexing and management as 2020 competition features. The release notes distinguish later swerve experiments from Blackout's 2020 configuration.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [
+        "outer-port"
+      ],
+      "design_types": []
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [],
+    "documents": [
+      {
+        "what": "Shockwave's 2020 and 2021 code release notes",
+        "url": "https://www.chiefdelphi.com/t/frc-4488-shockwave-2020-2021-code-release/398615",
+        "format": "web page",
+        "state": "opened",
+        "src": "s3"
+      }
+    ],
+    "code": [
+      {
+        "what": "Shockwave code repository with the 2020 competition code",
+        "url": "https://github.com/shockwave4488/FRC-2020-Public",
+        "format": "GitHub",
+        "state": "listed",
+        "src": "s4"
+      }
+    ]
+  },
+  "searched": [
+    "The Blue Alliance team-season record and published team design material",
+    "Shockwave's 2020 and 2021 code release notes"
+  ],
+  "results": {
+    "division": null,
+    "division_opr": null,
+    "opr_rank": null,
+    "record": "15-4-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ],
+    "selection": "Won the Clackamas Academy district event."
+  }
+}

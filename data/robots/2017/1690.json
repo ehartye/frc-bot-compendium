@@ -1,0 +1,148 @@
+{
+  "id": "2017-1690",
+  "season": 2017,
+  "team": "1690",
+  "team_name": "Orbit",
+  "robot_name": "Bolter",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 1690 in 2017",
+      "url": "https://www.thebluealliance.com/team/1690/2017",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Carver Division 2017",
+      "url": "https://www.thebluealliance.com/event/2017carv",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Orbit season retrospective, 2017",
+      "url": "https://www.chiefdelphi.com/t/orbit-1690-year-in-review-16-actually/464915/1",
+      "publisher": "Team 1690",
+      "read": "2026-12-19"
+    },
+    "s4": {
+      "title": "Orbit robot with gear at the front of the chassis",
+      "url": "https://i.imgur.com/ctwflFsl.jpg",
+      "publisher": "Photograph linked from The Blue Alliance",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "37-21-0 in official play. No. 10 in pooled Championship division OPR (150.34, Carver).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "bet": [
+      {
+        "text": "Reach 40 kPa in autonomous to earn a repeatable ranking point.",
+        "basis": "team",
+        "src": [
+          "s3"
+        ]
+      }
+    ],
+    "changed": [
+      {
+        "text": "After the first district event, the team redirected work to fixing the gear mechanism.",
+        "basis": "team",
+        "src": [
+          "s3"
+        ]
+      }
+    ],
+    "gave_up": [
+      {
+        "text": "The fuel target took many iterations and, in the team's telling, cost it the first district event. Fuel helped it seed high while gear throughput limited playoff outcomes.",
+        "basis": "team",
+        "src": [
+          "s3"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Gear receiver",
+      "does": [
+        "retain"
+      ],
+      "type": "front gear support",
+      "facts": [
+        {
+          "text": "The team-season photo shows a gear held ahead of the chassis on a projecting receiver.",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "pieces": [
+        "gear"
+      ],
+      "serves": [
+        "rotor"
+      ],
+      "design_types": []
+    }
+  ],
+  "decisions": [
+    {
+      "choice": "Make 40 kPa in autonomous the primary target",
+      "because": "the team expected a repeatable way to improve its qualification seed",
+      "basis": "team",
+      "src": [
+        "s3"
+      ],
+      "cost": "Gear work came later and the team reports that it lost playoff matchups on rotors."
+    }
+  ],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Orbit robot with gear at the front of the chassis",
+        "url": "https://i.imgur.com/ctwflFsl.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "s4"
+      }
+    ],
+    "documents": [
+      {
+        "what": "Orbit season retrospective, 2017",
+        "url": "https://www.chiefdelphi.com/t/orbit-1690-year-in-review-16-actually/464915/1",
+        "format": "web page",
+        "state": "opened",
+        "src": "s3"
+      }
+    ],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and event pages",
+    "Historical FRC community CAD index",
+    "Orbit season retrospective, 2017",
+    "Team-season photographs inspected for visible mechanism geometry"
+  ],
+  "results": {
+    "division": "Carver",
+    "division_opr": 150.34,
+    "opr_rank": 10,
+    "record": "37-21-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

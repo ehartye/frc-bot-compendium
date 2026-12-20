@@ -1,0 +1,111 @@
+{
+  "id": "2018-3538",
+  "season": 2018,
+  "team": "3538",
+  "team_name": "RoboJackets",
+  "robot_name": "Flipside",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 3538 in 2018",
+      "url": "https://www.thebluealliance.com/team/3538/2018",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Curie Division 2018",
+      "url": "https://www.thebluealliance.com/event/2018cur",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "2018 Power Up retrospective, RoboJackets elevator discussion",
+      "url": "https://www.chiefdelphi.com/t/frc-throwback-series-decoding-the-strategy-of-power-up-2018-top-3-robots-key-design-lessons/507677/8",
+      "publisher": "Chief Delphi, Liron Carmeli",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "73-16-0 in official play. No. 16 in pooled Championship division OPR (196.19, Curie).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Side elevator",
+      "does": [
+        "position"
+      ],
+      "type": "side-mounted elevator",
+      "facts": [
+        {
+          "text": "The observer identifies a side-mounted cube elevator on the 2018 RoboJackets robot.",
+          "basis": "observer",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [
+        "scale"
+      ],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Image listed on the team-season page",
+        "url": "https://imgur.com/Q1ro5bB",
+        "format": "image",
+        "state": "listed",
+        "src": "s1"
+      }
+    ],
+    "documents": [
+      {
+        "what": "2018 Power Up retrospective, RoboJackets elevator discussion",
+        "url": "https://www.chiefdelphi.com/t/frc-throwback-series-decoding-the-strategy-of-power-up-2018-top-3-robots-key-design-lessons/507677/8",
+        "format": "web page",
+        "state": "opened",
+        "src": "s3"
+      }
+    ],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and event pages",
+    "Historical FRC community CAD index",
+    "2018 Power Up retrospective, RoboJackets elevator discussion"
+  ],
+  "results": {
+    "division": "Curie",
+    "division_opr": 196.19,
+    "opr_rank": 16,
+    "record": "73-16-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

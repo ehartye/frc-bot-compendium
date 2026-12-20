@@ -1,0 +1,212 @@
+{
+  "id": "2021-2910",
+  "season": 2021,
+  "team": "2910",
+  "team_name": "Jack in the Bot",
+  "robot_name": "Baby Grond",
+  "variant": "Small At Home variant of 2020 Grond.",
+  "sources": {
+    "s1": {
+      "title": "Team 2910 in 2021",
+      "url": "https://www.thebluealliance.com/team/2910/2021",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Rhodium Group official At Home results",
+      "url": "https://frc-events.firstinspires.org/2021/IRHRH/awards",
+      "publisher": "FIRST",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Jack in the Bot competition history, 2021",
+      "url": "https://frcteam2910.org/competition-history/",
+      "publisher": "Team 2910",
+      "read": "2026-12-19"
+    },
+    "s4": {
+      "title": "Jack in the Bot 2021 Baby Grond design thread",
+      "url": "https://www.chiefdelphi.com/t/2910-ir-h-robot-design/391977",
+      "publisher": "Team 2910",
+      "read": "2026-12-19"
+    },
+    "s5": {
+      "title": "Baby Grond reveal",
+      "url": "https://www.youtube.com/watch?v=0rS_E13-6vU",
+      "publisher": "Team 2910",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "Entered INFINITE RECHARGE at Home in the Rhodium Group. Skills Competition Winner.",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "changed": [
+      {
+        "text": "Baby Grond used a smaller footprint and a lighter chassis than 2020 Grond. The team removed the climbing mechanism and switched from MK2 to MK3 modules.",
+        "basis": "team",
+        "src": [
+          "s5"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Swerve drive",
+      "does": [
+        "drive"
+      ],
+      "type": "SDS MK3 swerve",
+      "facts": [
+        {
+          "text": "Baby Grond used the fast-geared MK3 swerve modules in a 22 in × 22 in chassis.",
+          "basis": "team",
+          "src": [
+            "s4",
+            "s5"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [
+        "autonav",
+        "hyperdrive",
+        "galactic-search"
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Intake bottom bar",
+      "does": [
+        "acquire"
+      ],
+      "type": "piston-deployed floor bar",
+      "facts": [
+        {
+          "text": "The team added lower pistons to deploy a bar ahead of the intake to keep fuel from going under the robot.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [
+        "galactic-search",
+        "power-port"
+      ],
+      "design_types": [
+        {
+          "id": "pneumatic-cylinder",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Launcher",
+      "does": [
+        "deliver"
+      ],
+      "type": "brass flywheel shooter",
+      "facts": [
+        {
+          "text": "The team identifies its launch wheels as SDS brass flywheels.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [
+        "interstellar-accuracy",
+        "power-port"
+      ],
+      "design_types": [
+        {
+          "id": "flywheel-launcher",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "choice": "Add a separate bottom intake bar",
+      "because": "Grond had driven over balls when approaching pickups too quickly",
+      "basis": "team",
+      "src": [
+        "s4"
+      ]
+    }
+  ],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Baby Grond reveal",
+        "url": "https://www.youtube.com/watch?v=0rS_E13-6vU",
+        "format": "video",
+        "state": "listed",
+        "src": "s5"
+      }
+    ],
+    "documents": [
+      {
+        "what": "Jack in the Bot competition history, 2021",
+        "url": "https://frcteam2910.org/competition-history/",
+        "format": "web page",
+        "state": "opened",
+        "src": "s3"
+      },
+      {
+        "what": "Jack in the Bot 2021 Baby Grond design thread",
+        "url": "https://www.chiefdelphi.com/t/2910-ir-h-robot-design/391977",
+        "format": "web page",
+        "state": "opened",
+        "src": "s4"
+      }
+    ],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season record and published team design material",
+    "Jack in the Bot competition history, 2021",
+    "Jack in the Bot 2021 Baby Grond design thread"
+  ],
+  "results": {
+    "division": null,
+    "division_opr": null,
+    "opr_rank": null,
+    "record": "Skills Competition Winner",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ],
+    "selection": "Documented entry in the Rhodium Group."
+  }
+}

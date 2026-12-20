@@ -1,0 +1,163 @@
+{
+  "id": "2021-1912",
+  "season": 2021,
+  "team": "1912",
+  "team_name": "Team Combustion",
+  "robot_name": "12 Parsecs",
+  "variant": "Reused 2020 robot with new trajectory-following code.",
+  "sources": {
+    "s1": {
+      "title": "Team 1912 in 2021",
+      "url": "https://www.thebluealliance.com/team/1912/2021",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Niobium Group official At Home results",
+      "url": "https://frc-events.firstinspires.org/2021/IRHNB/rankings",
+      "publisher": "FIRST",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Team Combustion's 12 Parsecs At Home notes",
+      "url": "https://team1912.org/robots.html",
+      "publisher": "Team Combustion",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "Third in the Niobium Group with all five Skills Competition challenges completed.",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "changed": [
+      {
+        "text": "The team reused the 2020 robot and wrote new autonomous trajectory-following code.",
+        "basis": "team",
+        "src": [
+          "s3"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Trajectory feedback",
+      "does": [
+        "sense",
+        "drive"
+      ],
+      "type": "wheel encoders and NavX gyro",
+      "facts": [
+        {
+          "text": "New trajectory-following code consumed signals from US Digital encoders and a KauaiLabs NavX gyro.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [
+        "autonav",
+        "galactic-search"
+      ],
+      "design_types": [
+        {
+          "id": "encoder-feedback",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "gyro-feedback",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "trajectory-following",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Power Cell mechanisms carried over",
+      "does": [
+        "acquire",
+        "transfer",
+        "deliver"
+      ],
+      "type": "roller pickup feeding a turreted shooter",
+      "facts": [
+        {
+          "text": "The reused robot had a roller intake, hopper, indexer, elevator, and a shooter based on a Greyt turret.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [
+        "power-port",
+        "interstellar-accuracy"
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "rotary-turret",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [],
+    "documents": [
+      {
+        "what": "Team Combustion's 12 Parsecs At Home notes",
+        "url": "https://team1912.org/robots.html",
+        "format": "web page",
+        "state": "opened",
+        "src": "s3"
+      }
+    ],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season record and published team design material",
+    "Team Combustion's 12 Parsecs At Home notes"
+  ],
+  "results": {
+    "division": null,
+    "division_opr": null,
+    "opr_rank": null,
+    "record": "Niobium Group, third of ranked entrants",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ],
+    "selection": "Documented entry in the Niobium Group."
+  }
+}

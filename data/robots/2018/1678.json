@@ -1,0 +1,270 @@
+{
+  "id": "2018-1678",
+  "season": 2018,
+  "team": "1678",
+  "team_name": "Citrus Circuits",
+  "robot_name": "Lemon Zest",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 1678 in 2018",
+      "url": "https://www.thebluealliance.com/team/1678/2018",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Newton Division 2018",
+      "url": "https://www.thebluealliance.com/event/2018new",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Einstein Field (Houston) 2018",
+      "url": "https://www.thebluealliance.com/event/2018cmptx",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s4": {
+      "title": "Team 1678 2018 CAD listing: Comp Robot",
+      "url": "https://cad.onshape.com/documents/7acefafff6f02b38d6405db0/w/daa863ab8e25a55a8fb9b0be/e/db7a8880dca689c8e165eacb",
+      "publisher": "cad.onshape.com",
+      "read": "2026-12-19"
+    },
+    "s5": {
+      "title": "Team 1678 2018 CAD listing: Comp Robot",
+      "url": "https://grabcad.com/library/lemon-zest-frc-team-1678-2018-1",
+      "publisher": "grabcad.com",
+      "read": "2026-12-19"
+    },
+    "s6": {
+      "title": "Citrus Circuits 2018 robot",
+      "url": "https://www.citruscircuits.org/2018-robot",
+      "publisher": "Citrus Circuits",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "61-7-0 in official play. No. 10 in pooled Championship division OPR (201.43, Newton).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      }
+    ],
+    "cycle": [
+      {
+        "text": "Two pneumatically actuated arms secured the cube while the robot drove. A rotating wrist on an elevator could put the piece onto either side of the robot.",
+        "basis": "team",
+        "src": [
+          "s6"
+        ]
+      }
+    ],
+    "endgame": [
+      {
+        "text": "A metal hook could extend to 80 in. A platform let Lemon Zest lift another robot during the same climb.",
+        "basis": "team",
+        "src": [
+          "s6"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Drivetrain",
+      "does": [
+        "drive"
+      ],
+      "type": "two-speed six-wheel drive",
+      "facts": [
+        {
+          "text": "Four Colson wheels provided traction and two omni wheels up front eased turning. The team reports an 18 ft/s top speed.",
+          "basis": "team",
+          "src": [
+            "s6"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [
+        "auto-run"
+      ],
+      "design_types": [
+        {
+          "id": "differential-drive",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cube intake",
+      "does": [
+        "acquire",
+        "retain"
+      ],
+      "type": "pneumatic cube clamp",
+      "facts": [
+        {
+          "text": "Two pneumatic arms drew in the cube and held it for travel.",
+          "basis": "team",
+          "src": [
+            "s6"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [
+        "switch",
+        "scale"
+      ],
+      "design_types": [
+        {
+          "id": "jaw-gripper",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Wrist and lift",
+      "does": [
+        "position",
+        "deliver"
+      ],
+      "type": "two-stage cascade elevator and rotating wrist",
+      "facts": [
+        {
+          "text": "A two-stage cascading elevator carried the wrist. Rotation let the robot score to the front or rear.",
+          "basis": "team",
+          "src": [
+            "s6"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [
+        "switch",
+        "scale"
+      ],
+      "design_types": [
+        {
+          "id": "cascade-elevator",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "guided-elevator",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "rotating-wrist",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Buddy lift",
+      "does": [
+        "endgame"
+      ],
+      "type": "extending hook with partner support platform",
+      "facts": [
+        {
+          "text": "The hook reached the scale rung, and a metal platform supported a second robot while they lifted together.",
+          "basis": "team",
+          "src": [
+            "s6"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [
+        "climb",
+        "face-the-boss"
+      ],
+      "design_types": [
+        {
+          "id": "hook-engagement",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [
+      {
+        "what": "Comp Robot",
+        "url": "https://cad.onshape.com/documents/7acefafff6f02b38d6405db0/w/daa863ab8e25a55a8fb9b0be/e/db7a8880dca689c8e165eacb",
+        "format": "Onshape",
+        "state": "listed",
+        "src": "s4"
+      },
+      {
+        "what": "Comp Robot",
+        "url": "https://grabcad.com/library/lemon-zest-frc-team-1678-2018-1",
+        "format": "STEP",
+        "state": "listed",
+        "src": "s5"
+      }
+    ],
+    "graphics": [
+      {
+        "what": "Image listed on the team-season page",
+        "url": "https://imgur.com/3HCxh9y",
+        "format": "image",
+        "state": "listed",
+        "src": "s1"
+      }
+    ],
+    "documents": [
+      {
+        "what": "Citrus Circuits 2018 robot",
+        "url": "https://www.citruscircuits.org/2018-robot",
+        "format": "web page",
+        "state": "opened",
+        "src": "s6"
+      }
+    ],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and event pages",
+    "Historical FRC community CAD index",
+    "Citrus Circuits 2018 robot"
+  ],
+  "results": {
+    "division": "Newton",
+    "division_opr": 201.43,
+    "opr_rank": 10,
+    "record": "61-7-0",
+    "einstein": {
+      "division": "Newton",
+      "role": "captain"
+    },
+    "src": [
+      "s1",
+      "s2",
+      "s3"
+    ]
+  }
+}

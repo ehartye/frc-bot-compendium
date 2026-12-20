@@ -1,0 +1,146 @@
+{
+  "id": "2018-4911",
+  "season": 2018,
+  "team": "4911",
+  "team_name": "CyberKnights",
+  "robot_name": null,
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 4911 in 2018",
+      "url": "https://www.thebluealliance.com/team/4911/2018",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Carver Division 2018",
+      "url": "https://www.thebluealliance.com/event/2018carv",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Einstein Field (Houston) 2018",
+      "url": "https://www.thebluealliance.com/event/2018cmptx",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s4": {
+      "title": "CyberKnights cube arm with outer roller wheels",
+      "url": "https://i.imgur.com/au9Ot9cl.jpg",
+      "publisher": "Photograph linked from The Blue Alliance",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "47-25-0 in official play. No. 14 in pooled Championship division OPR (199.86, Carver).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Cube arm",
+      "does": [
+        "position"
+      ],
+      "type": "elevated pivoting arm",
+      "facts": [
+        {
+          "text": "A long arm runs from an elevated pivot shaft to the handling tool at the front of the chassis.",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [
+        "scale"
+      ],
+      "design_types": [
+        {
+          "id": "pivoting-arm",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cube rollers",
+      "does": [
+        "acquire",
+        "retain"
+      ],
+      "type": "roller wheels at arm end",
+      "facts": [
+        {
+          "text": "The end of the arm carries a pair of clearly visible compliant green wheels to contact the piece.",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [
+        "switch",
+        "scale"
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "CyberKnights cube arm with outer roller wheels",
+        "url": "https://i.imgur.com/au9Ot9cl.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "s4"
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and event pages",
+    "Historical FRC community CAD index",
+    "Team-season photographs inspected for visible mechanism geometry"
+  ],
+  "results": {
+    "division": "Carver",
+    "division_opr": 199.86,
+    "opr_rank": 14,
+    "record": "47-25-0",
+    "einstein": {
+      "division": "Carver",
+      "role": "captain"
+    },
+    "src": [
+      "s1",
+      "s2",
+      "s3"
+    ]
+  }
+}

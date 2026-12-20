@@ -1,0 +1,104 @@
+{
+  "id": "2018-3098",
+  "season": 2018,
+  "team": "3098",
+  "team_name": "Waterford Robotics",
+  "robot_name": null,
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 3098 in 2018",
+      "url": "https://www.thebluealliance.com/team/3098/2018",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Tesla Division 2018",
+      "url": "https://www.thebluealliance.com/event/2018tes",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Captains holding a cube above their bumpers",
+      "url": "https://i.imgur.com/E81Wrool.jpg",
+      "publisher": "Photograph linked from The Blue Alliance",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "53-21-0 in official play. No. 13 in pooled Championship division OPR (200.17, Tesla).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Cube elevator",
+      "does": [
+        "position",
+        "deliver"
+      ],
+      "type": "elevator with upper cube carriage",
+      "facts": [
+        {
+          "text": "The photo shows a power cube held high on a carriage with tall straight guides behind it.",
+          "basis": "inference",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [
+        "scale"
+      ],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Captains holding a cube above their bumpers",
+        "url": "https://i.imgur.com/E81Wrool.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "s3"
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and event pages",
+    "Historical FRC community CAD index",
+    "Team-season photographs inspected for visible mechanism geometry"
+  ],
+  "results": {
+    "division": "Tesla",
+    "division_opr": 200.17,
+    "opr_rank": 13,
+    "record": "53-21-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "id": "2017-4961",
+  "season": 2017,
+  "team": "4961",
+  "team_name": "Shock and Awe-sum",
+  "robot_name": null,
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 4961 in 2017",
+      "url": "https://www.thebluealliance.com/team/4961/2017",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Carson Division 2017",
+      "url": "https://www.thebluealliance.com/event/2017cars",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Shock and Awe winding the airship rope",
+      "url": "https://i.imgur.com/4ekDtKfl.jpg",
+      "publisher": "Photograph linked from The Blue Alliance",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "30-29-0 in official play. No. 19 in pooled Championship division OPR (145.74, Carson).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Rope climb drum",
+      "does": [
+        "endgame"
+      ],
+      "type": "top-mounted rope winch",
+      "facts": [
+        {
+          "text": "In the climb photo, the orange rope is wrapped around a white top-mounted drum with the robot suspended from the airship.",
+          "basis": "inference",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [
+        "takeoff"
+      ],
+      "design_types": [
+        {
+          "id": "winch",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Shock and Awe winding the airship rope",
+        "url": "https://i.imgur.com/4ekDtKfl.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "s3"
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and event pages",
+    "Historical FRC community CAD index",
+    "Team-season photographs inspected for visible mechanism geometry"
+  ],
+  "results": {
+    "division": "Carson",
+    "division_opr": 145.74,
+    "opr_rank": 19,
+    "record": "30-29-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

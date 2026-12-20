@@ -1,0 +1,278 @@
+{
+  "id": "2017-1986",
+  "season": 2017,
+  "team": "1986",
+  "team_name": "Team Titanium",
+  "robot_name": "Athena",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 1986 in 2017",
+      "url": "https://www.thebluealliance.com/team/1986/2017",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Darwin Division 2017",
+      "url": "https://www.thebluealliance.com/event/2017dar",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Einstein Field (St. Louis) 2017",
+      "url": "https://www.thebluealliance.com/event/2017cmpmo",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s4": {
+      "title": "2017 Game Bot Design by Team 1986",
+      "url": "https://www.frc-handbook.com/ref/19",
+      "publisher": "FRC Design Handbook",
+      "read": "2026-12-19"
+    },
+    "s5": {
+      "title": "1986 58-Ball Auto",
+      "url": "https://www.youtube.com/watch?v=6o6OLYcsFDE",
+      "publisher": "Team Titanium Robotics",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "55-13-0 in official play. No. 1 in pooled Championship division OPR (183.58, Darwin).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      }
+    ],
+    "cycle": [
+      {
+        "text": "Fuel could reach the same rotary indexer from the through-bumper pickup or the field hopper. The indexer fed a single vertical flywheel.",
+        "basis": "observer",
+        "src": [
+          "s4"
+        ]
+      }
+    ],
+    "auto": [
+      {
+        "text": "The team's autonomous demo is titled 58-Ball Auto.",
+        "basis": "team",
+        "src": [
+          "s5"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Mecanum drive",
+      "does": [
+        "drive"
+      ],
+      "type": "mecanum drive",
+      "facts": [
+        {
+          "text": "The illustrated chassis used mecanum wheels.",
+          "basis": "observer",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "mecanum-drive",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Fuel pickup",
+      "does": [
+        "acquire",
+        "transfer"
+      ],
+      "type": "through-bumper fuel intake",
+      "facts": [
+        {
+          "text": "The intake lifted fuel through a bumper opening and dropped it into the indexer.",
+          "basis": "observer",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "pieces": [
+        "fuel"
+      ],
+      "serves": [
+        "boiler-high"
+      ],
+      "design_types": []
+    },
+    {
+      "name": "Fuel indexer",
+      "does": [
+        "transfer"
+      ],
+      "type": "rotary indexer",
+      "facts": [
+        {
+          "text": "A rotating indexer merged fuel from the front pickup and field hopper into the shooter.",
+          "basis": "observer",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "pieces": [
+        "fuel"
+      ],
+      "serves": [
+        "boiler-high"
+      ],
+      "design_types": []
+    },
+    {
+      "name": "Fuel shooter",
+      "does": [
+        "position",
+        "deliver"
+      ],
+      "type": "single flywheel with adjustable hood",
+      "facts": [
+        {
+          "text": "A single vertical flywheel launched fuel and an adjustable hood varied its exit angle.",
+          "basis": "observer",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "pieces": [
+        "fuel"
+      ],
+      "serves": [
+        "boiler-high"
+      ],
+      "design_types": [
+        {
+          "id": "flywheel-launcher",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "adjustable-hood",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Gear slot",
+      "does": [
+        "retain",
+        "deliver"
+      ],
+      "type": "slot with flipper gates",
+      "facts": [
+        {
+          "text": "Two flippers retained the gear in a slot and swung clear at the lift.",
+          "basis": "observer",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "pieces": [
+        "gear"
+      ],
+      "serves": [
+        "rotor"
+      ],
+      "design_types": []
+    },
+    {
+      "name": "Climber",
+      "does": [
+        "endgame"
+      ],
+      "type": "winch with hook-and-loop pickup",
+      "facts": [
+        {
+          "text": "The robot caught the hook-and-loop tape and wound it onto a winch.",
+          "basis": "observer",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [
+        "takeoff"
+      ],
+      "design_types": [
+        {
+          "id": "winch",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team's autonomous demonstration",
+        "url": "https://www.youtube.com/watch?v=6o6OLYcsFDE",
+        "format": "video",
+        "state": "listed",
+        "src": "s5"
+      }
+    ],
+    "documents": [
+      {
+        "what": "2017 Game Bot Design by Team 1986",
+        "url": "https://www.frc-handbook.com/ref/19",
+        "format": "web page",
+        "state": "opened",
+        "src": "s4"
+      }
+    ],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and event pages",
+    "Historical FRC community CAD index",
+    "2017 Game Bot Design by Team 1986"
+  ],
+  "results": {
+    "division": "Darwin",
+    "division_opr": 183.58,
+    "opr_rank": 1,
+    "record": "55-13-0",
+    "einstein": {
+      "division": "Darwin",
+      "role": "captain"
+    },
+    "src": [
+      "s1",
+      "s2",
+      "s3"
+    ]
+  }
+}

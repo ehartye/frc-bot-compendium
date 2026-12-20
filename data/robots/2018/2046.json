@@ -1,0 +1,136 @@
+{
+  "id": "2018-2046",
+  "season": 2018,
+  "team": "2046",
+  "team_name": "Bear Metal",
+  "robot_name": "Ursa Origin",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 2046 in 2018",
+      "url": "https://www.thebluealliance.com/team/2046/2018",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Turing Division 2018",
+      "url": "https://www.thebluealliance.com/event/2018tur",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Bear Metal's 2018 robot with a cube on the elevator",
+      "url": "https://www.chiefdelphi.com/t/pic-2046-robot-2018/175245",
+      "publisher": "Team 2046",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "67-20-0 in official play. No. 3 in pooled Championship division OPR (224.20, Turing).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Cube lift",
+      "does": [
+        "position"
+      ],
+      "type": "guided vertical cube elevator",
+      "facts": [
+        {
+          "text": "The team photo shows a raised cube carriage guided on the straight vertical tower.",
+          "basis": "inference",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [
+        "scale",
+        "switch"
+      ],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cube intake",
+      "does": [
+        "acquire",
+        "retain"
+      ],
+      "type": "compliant roller wheels on a carriage",
+      "facts": [
+        {
+          "text": "Green compliant wheels make contact with the cube. A chain is visible below the handling wheels.",
+          "basis": "inference",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [
+        "scale",
+        "switch"
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Bear Metal's 2018 robot with a cube on the elevator",
+        "url": "https://www.chiefdelphi.com/t/pic-2046-robot-2018/175245",
+        "format": "image",
+        "state": "opened",
+        "src": "s3"
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and event pages",
+    "Historical FRC community CAD index",
+    "Team 2046's tagged FIRST Power Up robot photograph"
+  ],
+  "results": {
+    "division": "Turing",
+    "division_opr": 224.2,
+    "opr_rank": 3,
+    "record": "67-20-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}
