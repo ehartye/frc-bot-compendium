@@ -336,6 +336,14 @@
             "s20"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -385,6 +393,14 @@
           "basis": "team",
           "src": [
             "s14"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "box-tube-frame",
+          "facts": [
+            1
           ]
         }
       ]
@@ -474,6 +490,14 @@
             "s16"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -529,7 +553,8 @@
             "s4"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Turret",
@@ -595,6 +620,14 @@
             "s4"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "rotary-turret",
+          "facts": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -644,7 +677,8 @@
             "s18"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Flywheel",
@@ -681,6 +715,14 @@
           "basis": "team",
           "src": [
             "s5"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
           ]
         }
       ]
@@ -783,6 +825,20 @@
             "s21"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "pivoting-arm",
+          "facts": [
+            1
+          ]
+        },
+        {
+          "id": "hook-engagement",
+          "facts": [
+            5
+          ]
+        }
       ]
     },
     {
@@ -818,6 +874,14 @@
           "basis": "team",
           "src": [
             "s4"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "motor-current-sensing",
+          "facts": [
+            1
           ]
         }
       ]
@@ -857,6 +921,14 @@
           "basis": "team",
           "src": [
             "s4"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "rotary-turret",
+          "facts": [
+            1
           ]
         }
       ]

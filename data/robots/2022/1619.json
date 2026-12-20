@@ -203,6 +203,14 @@
             "s11"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -246,7 +254,8 @@
             "s8"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Elevator",
@@ -281,6 +290,14 @@
           "basis": "team",
           "src": [
             "s8"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "belt-conveyor",
+          "facts": [
+            1
           ]
         }
       ]
@@ -318,6 +335,20 @@
           "basis": "team",
           "src": [
             "s8"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "beam-break",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "color-sensing",
+          "facts": [
+            1
           ]
         }
       ]
@@ -393,6 +424,20 @@
             "s8"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "flywheel-launcher",
+          "facts": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -442,6 +487,14 @@
           "basis": "team",
           "src": [
             "s8"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "gyro-feedback",
+          "facts": [
+            1
           ]
         }
       ]
@@ -502,7 +555,8 @@
             "s8"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Size and weight",
@@ -519,7 +573,8 @@
             "s10"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

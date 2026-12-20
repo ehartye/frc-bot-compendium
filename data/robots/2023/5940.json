@@ -293,6 +293,14 @@
             "s14"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -331,6 +339,14 @@
           "basis": "team",
           "src": [
             "s4"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
           ]
         }
       ]
@@ -402,6 +418,14 @@
             "s17"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -437,6 +461,14 @@
           "basis": "team",
           "src": [
             "s4"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "beam-break",
+          "facts": [
+            0
           ]
         }
       ]
@@ -548,6 +580,14 @@
             "s15"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "pivoting-arm",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -619,6 +659,14 @@
             "s23"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -661,7 +709,8 @@
             "s18"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Auto placement",
@@ -710,6 +759,20 @@
             "s10"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "apriltag-vision",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "retroreflective-vision",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -743,6 +806,20 @@
           "basis": "team",
           "src": [
             "s14"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "belly-pan",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "quick-release-mount",
+          "facts": [
+            0
           ]
         }
       ]

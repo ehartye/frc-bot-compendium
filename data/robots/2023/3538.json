@@ -158,6 +158,14 @@
             "s10"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -207,7 +215,8 @@
             "s10"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Intake",
@@ -258,7 +267,8 @@
             "s10"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Auto balance",
@@ -275,6 +285,14 @@
           "basis": "team",
           "src": [
             "s10"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "gyro-feedback",
+          "facts": [
+            0
           ]
         }
       ]
@@ -311,7 +329,8 @@
             "s10"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

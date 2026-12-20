@@ -130,7 +130,8 @@
             "s5"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Funnel",
@@ -177,7 +178,8 @@
             "s5"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Dual end effector",
@@ -232,6 +234,14 @@
             "s5"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "beam-break",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -254,7 +264,8 @@
             "s5"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Climber",
@@ -287,6 +298,14 @@
           "basis": "team",
           "src": [
             "s5"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "hook-engagement",
+          "facts": [
+            1
           ]
         }
       ]
@@ -331,7 +350,8 @@
             "s5"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "SRPP plates",
@@ -364,7 +384,8 @@
             "s5"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

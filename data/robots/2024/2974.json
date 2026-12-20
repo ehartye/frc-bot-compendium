@@ -327,6 +327,14 @@
             "s16"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -427,6 +435,14 @@
             "s20"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            4
+          ]
+        }
       ]
     },
     {
@@ -503,6 +519,14 @@
           "basis": "team",
           "src": [
             "s14"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            3
           ]
         }
       ]
@@ -607,6 +631,20 @@
           "basis": "team",
           "src": [
             "s14"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            3
+          ]
+        },
+        {
+          "id": "flywheel-launcher",
+          "facts": [
+            1
           ]
         }
       ]
@@ -730,6 +768,14 @@
             "s22"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "timing-belt-drive",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -820,6 +866,20 @@
             "s14"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "winch",
+          "facts": [
+            1
+          ]
+        },
+        {
+          "id": "hook-engagement",
+          "facts": [
+            3
+          ]
+        }
       ]
     },
     {
@@ -864,6 +924,14 @@
           "src": [
             "s15",
             "s19"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "pivoting-arm",
+          "facts": [
+            0
           ]
         }
       ]
@@ -926,6 +994,14 @@
             "s9"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "beam-break",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -955,7 +1031,8 @@
             "s12"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Bumpers",
@@ -998,7 +1075,8 @@
             "s14"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Shooter camera",
@@ -1033,7 +1111,8 @@
             "s13"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Auto path following",
@@ -1062,7 +1141,8 @@
             "s11"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

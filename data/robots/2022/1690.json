@@ -417,6 +417,14 @@
             "s21"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -462,7 +470,8 @@
             "s15"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Two-part conveyor with IR sensors",
@@ -545,6 +554,20 @@
           "basis": "team",
           "src": [
             "s25"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "belt-conveyor",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "color-sensing",
+          "facts": [
+            4
           ]
         }
       ]
@@ -630,6 +653,14 @@
             "s28"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "rotary-turret",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -688,6 +719,20 @@
           "basis": "team",
           "src": [
             "s14"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "flywheel-launcher",
+          "facts": [
+            0
           ]
         }
       ]
@@ -752,7 +797,8 @@
             "s36"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Truss reactor climber",
@@ -804,6 +850,20 @@
             "s17"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "telescoping-slide",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "hook-engagement",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -838,6 +898,14 @@
           "basis": "team",
           "src": [
             "s12"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "tape-line-sensing",
+          "facts": [
+            1
           ]
         }
       ]
@@ -891,6 +959,20 @@
             "s13"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "encoder-feedback",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "gyro-feedback",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -931,7 +1013,8 @@
             "s39"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Corner guards",
@@ -948,7 +1031,8 @@
             "s29"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

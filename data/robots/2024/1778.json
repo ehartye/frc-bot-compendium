@@ -217,6 +217,14 @@
           "value": 0.2,
           "unit": "in"
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -251,7 +259,8 @@
             "s11"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Amp bar",
@@ -287,6 +296,14 @@
           "basis": "team",
           "src": [
             "s13"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "parallel-motion-linkage",
+          "facts": [
+            0
           ]
         }
       ]
@@ -361,6 +378,14 @@
           "value": 0.5,
           "unit": "in"
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            4
+          ]
+        }
       ]
     },
     {
@@ -396,7 +421,8 @@
             "s11"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Speaker lock",
@@ -432,7 +458,8 @@
             "s11"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Field angle alignment",
@@ -464,7 +491,8 @@
             "s11"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

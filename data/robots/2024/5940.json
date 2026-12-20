@@ -265,6 +265,14 @@
           "value": 120,
           "unit": "lb"
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -339,6 +347,14 @@
           "basis": "team",
           "src": [
             "s11"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            1
           ]
         }
       ]
@@ -429,6 +445,20 @@
           "value": 18,
           "unit": "lb"
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            2
+          ]
+        },
+        {
+          "id": "flywheel-launcher",
+          "facts": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -487,6 +517,20 @@
           "basis": "team",
           "src": [
             "s4"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "pivoting-arm",
+          "facts": [
+            4
+          ]
+        },
+        {
+          "id": "chain-drive",
+          "facts": [
+            0
           ]
         }
       ]
@@ -551,6 +595,14 @@
             "s4"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            3
+          ]
+        }
       ]
     },
     {
@@ -582,6 +634,14 @@
           "basis": "team",
           "src": [
             "s10"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "apriltag-vision",
+          "facts": [
+            0
           ]
         }
       ]

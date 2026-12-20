@@ -9,12 +9,16 @@ import shutil
 from collections import defaultdict
 from pathlib import Path
 
-from compendium import BEATS, FUNCTIONS, MATCH, PRIVATE, ROOT, TITLES, empty_beats, examples, robots, seasons, slug
+from compendium import (
+    BEATS, FUNCTIONS, MATCH, MECHANISM_TYPES, PRIVATE, ROOT, TITLES,
+    empty_beats, examples, robots, seasons, slug,
+)
 
 DIST = ROOT / "dist"
 E = html.escape
 SS = dict(sorted(seasons().items(), reverse=True))  # newest season first everywhere
 RS = {r["id"]: r for r in sorted(robots().values(), key=lambda r: -r["season"])}
+EXAMPLES = [e for r in RS.values() for e in examples(r, SS[r["season"]])]
 TEAMS = defaultdict(list)
 for r in RS.values():
     TEAMS[r["team"]].append(r)
@@ -35,6 +39,10 @@ ART = {  # each season's game piece, drawn
 }
 
 
+def art(year):
+    return ART.get(year, f'<span class="year-art" aria-hidden="true">’{str(year)[-2:]}</span>')
+
+
 def page(path, title, body, depth, season=None, desc=""):
     b = "../" * depth
     nav = "".join(f'<a href="{b}{y}/">{y}</a>' for y in SS)
@@ -45,11 +53,11 @@ def page(path, title, body, depth, season=None, desc=""):
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect y='8' width='32' height='16' rx='5' fill='%23c3142d'/%3E%3C/svg%3E">
 <script>try{{document.documentElement.dataset.alliance=localStorage.getItem("alliance")||"red"}}catch{{}}</script></head>
 <body><a class="skip" href="#main">Skip to content</a>
-<div class="wrap"><div class="bar"><a class="home" href="{b}">FRC bot compendium</a><nav aria-label="Main">{nav}<a href="{b}functions/">By job</a><a href="{b}teams/">Teams</a><a href="{b}about/">About</a></nav><button class="flip" type="button">Flip bumpers to blue</button></div></div>
+<div class="wrap"><div class="bar"><a class="home" href="{b}">FRC bot compendium</a><nav aria-label="Seasons">{nav}</nav><nav aria-label="Browse"><a href="{b}functions/">By job</a><a href="{b}types/">By design type</a><a href="{b}teams/">Teams</a><a href="{b}about/">About</a></nav><button class="flip" type="button">Flip bumpers to blue</button></div></div>
 <main id="main" class="wrap">
 {body}
 </main>
-<footer><div class="wrap"><p>Robots belong to the teams that built them. Pictures load from the sites where teams published them, with a link back; nothing is copied here. This site is not affiliated with or endorsed by FIRST. An example is something to study: check it against your own season's rules before you use the idea.</p><p>For programs: <a href="{b}data/examples.json">examples.json</a>, <a href="{b}data/index.json">index.json</a>, <a href="{b}llms.txt">llms.txt</a>.</p></div></footer>
+<footer><div class="wrap"><p>Robots belong to the teams that built them. Pictures load from the sites where teams published them, with a link back; nothing is copied here. This site is not affiliated with or endorsed by FIRST. An example is something to study: check it against your own season's rules before you use the idea.</p><p>For programs: <a href="{b}data/examples.json">examples.json</a>, <a href="{b}data/mechanism-types.json">mechanism-types.json</a>, <a href="{b}data/index.json">index.json</a>, <a href="{b}llms.txt">llms.txt</a>.</p></div></footer>
 <script type="module" src="{b}site.js"></script></body></html>
 """
     f = DIST / path
@@ -113,7 +121,7 @@ def ranked(y):
     """The championship top 20 in order, then the added robots."""
     def key(r):
         a = r["results"].get("added")
-        return (bool(a), a["why"] == "season", a["rank"]) if a else (False, False, r["results"]["opr_rank"])
+        return (bool(a), a["why"] == "season", a["rank"]) if a else (False, False, r["results"]["opr_rank"] or int(r["team"]))
     return sorted((r for r in RS.values() if r["season"] == y), key=key)
 
 
@@ -125,7 +133,7 @@ def split(y):
 def seat(r):
     h, name = hero(r), r.get("robot_name") or r["team_name"]
     img = f'<img data-hot loading="lazy" referrerpolicy="no-referrer" src="{E(h["img"])}" alt="">' if h else ""
-    return f'<a class="seat" href="{r["season"]}/{r["team"]}/" aria-label="{E(label(r))}{": " + E(r["robot_name"]) if r.get("robot_name") else ""}, {r["season"]}"><figure class="keep">{ART[r["season"]]}{img}</figure><span class="bumper">{r["team"]}</span><small>{E(name)}</small></a>'
+    return f'<a class="seat" href="{r["season"]}/{r["team"]}/" aria-label="{E(label(r))}{": " + E(r["robot_name"]) if r.get("robot_name") else ""}, {r["season"]}"><figure class="keep">{art(r["season"])}{img}</figure><span class="bumper">{r["team"]}</span><small>{E(name)}</small></a>'
 
 
 def home():
@@ -133,22 +141,27 @@ def home():
     for y, s in SS.items():
         top, also = ("".join(seat(r) for r in rs) for rs in split(y))
         also = f'<h3 class="also">{ALSO}</h3><div class="lineup also" tabindex="0" role="region" aria-label="{y} robots, added">{also}</div>' if also else ""
-        lanes += f'<section class="lane" data-season="{y}"><header><a href="{y}/">{ART[y]}<div><h2>{y} {s["name"].title()}</h2><span>Ranked 1 to 20</span></div></a><div class="steps" hidden><button type="button" aria-label="Earlier {y} robots">←</button><button type="button" aria-label="More {y} robots">→</button></div></header><div class="lineup" tabindex="0" role="region" aria-label="{y} robots, ranked">{top}</div>{also}</section>'
+        classification = E(s["ranking"]["method"]) if s.get("ranking") else "Ranked 1 to 20"
+        lanes += f'<section class="lane" data-season="{y}"><header><a href="{y}/">{art(y)}<div><h2>{y} {s["name"].title()}</h2><span>{classification}</span></div></a><div class="steps" hidden><button type="button" aria-label="Earlier {y} robots">←</button><button type="button" aria-label="More {y} robots">→</button></div></header><div class="lineup" tabindex="0" role="region" aria-label="{y} robots, {classification.lower()}">{top}</div>{also}</section>'
     opts = "".join(f'<option value="{f}">{f}</option>' for f in FUNCTIONS)
     ys = "".join(f'<option value="{y}">{y}</option>' for y in SS)
-    n = sum(len(list(examples(r, SS[r["season"]]))) for r in RS.values())
-    body = f"""<div class="lead"><h1>Pick a bumper</h1><p>The top 20 robots of each FRC season from 2022 to 2026, and a few more that were strong all season: how each one worked, what it gave up, and where its team put the CAD, pictures, binder and code.</p></div>
-{lanes}
-<h2 id="find">Find a design example</h2><p>Search {n} mechanisms and decisions by the job you are working on.</p>
-<form class="finder" data-base=""><input name="q" type="search" placeholder="align without stopping" aria-label="What are you trying to do?"><select name="fn" aria-label="Job"><option value="">Any job</option>{opts}</select><select name="season" aria-label="Season"><option value="">Any season</option>{ys}</select></form>
+    available = {type_id for e in EXAMPLES for type_id in e.get("type_ids", [])}
+    kinds = "".join(f'<option value="{type_id}">{E(kind["name"])}</option>'
+                    for type_id, kind in sorted(MECHANISM_TYPES.items(), key=lambda item: item[1]["name"])
+                    if type_id in available)
+    span = f"{min(SS)} to {max(SS)}"
+    body = f"""<div class="lead"><h1>Pick a bumper</h1><p>Explore FRC robots from {span}. See what teams built, what they gave up, and where they published CAD, pictures, binders, and code. <a href="types/">Browse by design type</a> to find similar designs across seasons.</p></div>
+<h2 id="find">Find a design example</h2>
+<form class="finder" data-base=""><input name="q" type="search" placeholder="align without stopping" aria-label="What are you trying to do?"><select name="fn" aria-label="Job"><option value="">Any job</option>{opts}</select><select name="kind" aria-label="Design type"><option value="">Any design type</option>{kinds}</select><select name="season" aria-label="Season"><option value="">Any season</option>{ys}</select></form>
 <ul class="hits" aria-live="polite"></ul>
-<noscript><p>Search needs JavaScript. Every example is also listed <a href="functions/">by job</a>.</p></noscript>"""
-    page("index.html", "FRC bot compendium", body, 0, desc="Design examples from the top FRC robots of each season, 2022 to 2026.")
+<noscript><p>Search needs JavaScript. Browse <a href="functions/">by job</a> or <a href="types/">by design type</a>.</p></noscript>
+{lanes}"""
+    page("index.html", "FRC bot compendium", body, 0, desc=f"Robot design examples from FRC seasons {span}.")
 
 
 def card(r, base):
     h = hero(r)
-    pic = f'<figure class="pic keep">{ART[r["season"]]}<img data-hot loading="lazy" referrerpolicy="no-referrer" src="{E(h["img"])}" alt="{E(h["what"])}"></figure>' if h else f'<div class="pic">{ART[r["season"]]}</div>'
+    pic = f'<figure class="pic keep">{art(r["season"])}<img data-hot loading="lazy" referrerpolicy="no-referrer" src="{E(h["img"])}" alt="{E(h["what"])}"></figure>' if h else f'<div class="pic">{art(r["season"])}</div>'
     bet = (r["story"].get("bet") or [{}])[0].get("text", "")
     return f'<a class="card" href="{base}{r["season"]}/{r["team"]}/">{pic}<span class="bumper">{r["team"]}</span><strong>{E(r["team_name"])}{": " + E(r["robot_name"]) if r.get("robot_name") else ""}</strong><p>{E(bet)}</p><span class="have">{has(r)}</span></a>'
 
@@ -172,14 +185,23 @@ def season_page(y, s):
             by += f'<h3 id="{f}">{f.title()}</h3><p class="muted">{QUESTION[f]}</p><div class="scroll"><table><tr><th>Robot</th><th>Mechanism</th><th>Type</th></tr>' + "".join(
                 f'<tr><td><a href="{r["team"]}/">{r["team"]}</a></td><td><a href="{r["team"]}/#{slug(m["name"])}">{E(m["name"])}</a></td><td>{E(m["type"])}</td></tr>' for r, m in ms) + "</table></div>"
     res = "".join(result_row(r) for r in top) + (f'<tr><th colspan="5">{ALSO}</th></tr>' + "".join(result_row(r) for r in also) if also else "")
-    body = f"""<div class="season-head">{ART[y]}<h1><span>{y}</span>{s["name"].title()}</h1></div>
-<h2>The game</h2><p>Pieces: {pieces}. Scoring is restated from the <a href="{s["manual"]["url"]}">official manual</a>.</p>
+    ranking = s.get("ranking")
+    if ranking:
+        source = ranking["source"]
+        method = f'<p>{E(ranking["note"])} <a href="{E(source["url"])}">{E(source["title"])}</a>.</p>'
+        selection = "".join(f'<li><a href="{r["team"]}/">{E(label(r))}</a> · {E(r["results"]["selection"])}</li>' for r in top)
+        results = f'<h2>Selection</h2><ul class="selection-list">{selection}</ul>'
+    else:
+        results = f"""<h2>Results</h2><div class="sheet scroll"><table><tr><th>Rank</th><th>Team</th><th>Division</th><th>OPR</th><th>Record</th></tr>{res}</table></div><p class="muted" style="margin-top:1rem">Rank is by OPR in the championship division qualification matches. OPR credits points partners scored, so close ranks mean little. <a href="../about/">How the 20 were chosen</a>.</p>"""
+        method = ""
+    body = f"""<div class="season-head">{art(y)}<h1><span>{y}</span>{E(s["name"].title())}</h1></div>
+<h2>The game</h2><p>Pieces: {pieces}. Scoring is restated from the <a href="{E(s["manual"]["url"])}">official manual</a>.</p>
 <div class="sheet scroll"><table><tr><th>Objective</th><th>Auto</th><th>Later</th><th></th></tr>{rows}</table></div>
-<h2>The robots</h2><div class="cards">{cards}</div>
+<h2>{E(ranking["method"]) if ranking else "The robots"}</h2>{method}<div class="cards">{cards}</div>
 {more}
 {f'<h2>Compared by job</h2><div class="sheet">{by}</div>' if by else ''}
-<h2>Results</h2><div class="sheet scroll"><table><tr><th>Rank</th><th>Team</th><th>Division</th><th>OPR</th><th>Record</th></tr>{res}</table></div><p class="muted" style="margin-top:1rem">Rank is by OPR in the championship division qualification matches. OPR credits points partners scored, so close ranks mean little. <a href="../about/">How the 20 were chosen</a>.</p>"""
-    page(f"{y}/index.html", f"{y} {s['name'].title()} - FRC bot compendium", body, 1, y, f"The top robots of {y} {s['name'].title()}.")
+{results}"""
+    page(f"{y}/index.html", f"{y} {s['name'].title()} - FRC bot compendium", body, 1, y, f"Robot design examples from {y} {s['name'].title()}.")
 
 
 def robot_page(r):
@@ -190,11 +212,13 @@ def robot_page(r):
         pic = f'<figure><a class="pic" href="{E(h["url"])}"><img data-hot referrerpolicy="no-referrer" src="{E(h["img"])}" alt="{E(h["what"])}"></a></figure>'
         credit = f'<p class="credit">{E(h["what"])}. Picture: <a href="{E(h["url"])}">{E(r["sources"][h["src"]]["publisher"])}</a></p>'
     else:
-        pic = f'<figure><div class="pic">{ART[y]}</div></figure>'
+        pic = f'<figure><div class="pic">{art(y)}</div></figure>'
         credit = '<p class="credit">No picture of this robot is cleared to show. Try the video and photo pages below.</p>'
     ein = f'{res["einstein"]["role"].capitalize()}, {res["einstein"]["division"]} alliance' if res.get("einstein") else "No"
     facts = [("Season record", res["record"]), ("Division", f'{res["division"]}, OPR {res["division_opr"]:.2f}' if res["division"] else "Did not play at the championship"), ("On Einstein", ein)]
-    if res.get("added"):
+    if res.get("selection"):
+        facts = [("Selection", res["selection"]), ("Season record", res["record"])]
+    elif res.get("added"):
         facts.insert(2, ("Listed for", f"Rank {res['added']['rank']} in our {'season' if res['added']['why'] == 'season' else 'season and championship'} rating"))
         if res["opr_rank"]:
             facts.insert(3, ("Championship OPR rank", str(res["opr_rank"])))
@@ -226,6 +250,7 @@ def robot_page(r):
         body += f'<h2>How it works</h2><ol class="path" aria-label="Jobs with a described mechanism">{path}</ol><div class="mechs">'
         for m in r["functions"]:
             body += f'<section class="sheet mech" id="{slug(m["name"])}"><div class="does">{", ".join(m["does"])}</div><h3>{E(m["name"])}</h3><p class="muted">{E(m["type"])}</p>'
+            body += type_links([tag["id"] for tag in m.get("design_types", [])], "../../")
             body += "".join(f"<p>{E(say(c))}{cite(c)}</p>" for c in m.get("solves", []))
             body += "<ul>" + "".join(f"<li>{fact(c)}</li>" for c in m["facts"]) + "</ul>" if m["facts"] else ""
             body += "".join(f"<p><strong>Cost:</strong> {E(say(c))}{cite(c)}</p>" for c in m.get("cost", []))
@@ -254,13 +279,68 @@ def robot_page(r):
     miss = empty_beats(r)
     if miss or not r["functions"]:
         what = [TITLES[b].lower() for b in miss] + ([] if r["functions"] else ["mechanisms"])
-        body += f'<h2>What isn\'t public</h2><p>No source found for: {E(", ".join(what))}.</p><p class="muted">Searched: {E("; ".join(r["searched"]))}. Know of one? The team\'s own page is the best place to ask.</p>'
+        body += f'<h2>What isn\'t public</h2><p>Public evidence not found for: {E(", ".join(what))}.</p><p class="muted">Searched: {E("; ".join(r["searched"]))}. Know of one? The team\'s own page is the best place to ask.</p>'
     body += '<h2>Sources</h2><ol class="sources">' + "".join(f'<li id="src-{k}" value="{k[1:]}"><a href="{E(x["url"])}">{E(x["title"])}</a>, {E(x["publisher"])}, read {x["read"]}</li>' for k, x in r["sources"].items()) + "</ol>"
     page(f"{y}/{r['team']}/index.html", f"{r['team']} {name or r['team_name']} ({y}) - FRC bot compendium", body, 2, y, f"{label(r)}'s {y} robot: story, mechanisms, pictures and files.")
 
 
+def type_links(ids, base):
+    if not ids:
+        return '<p class="type-empty">No design type assigned</p>'
+    links = "".join(f'<li><a href="{base}types/{type_id}/">{E(MECHANISM_TYPES[type_id]["name"])} <span aria-hidden="true">→</span></a></li>'
+                    for type_id in ids)
+    return f'<ul class="type-links" aria-label="Explore similar design types">{links}</ul>'
+
+
+def type_example(example, evidence):
+    claim_rows = []
+    for claim in evidence:
+        refs = " ".join(f'<a href="{E(url)}">Source {i}</a>' for i, url in enumerate(claim["sources"], 1))
+        claim_rows.append(f'<p class="type-proof">{E(claim["text"])} <span class="tag {claim["basis"]}">{SAY[claim["basis"]]}</span> {refs}</p>')
+    year, team = example["season"], example["team"]
+    dest = f'../../{year}/{team}/#{example["id"].split("/", 1)[1]}'
+    return (f'<li class="sheet type-example" data-season="{year}"><span class="type-team">{team}</span><div>'
+            f'<a class="t" href="{dest}">{E(example["name"])}</a><p class="type-team-name">'
+            f'{E(example["robot"] or example["team_name"])} · {", ".join(example["functions"])}</p>'
+            f'{"".join(claim_rows)}</div></li>')
+
+
+def type_pages():
+    matches = defaultdict(lambda: defaultdict(list))
+    for example in EXAMPLES:
+        for tag in example.get("design_types", []):
+            matches[tag["id"]][example["season"]].append(type_example(example, tag["evidence"]))
+    groups = defaultdict(list)
+    for type_id, kind in MECHANISM_TYPES.items():
+        years = matches[type_id]
+        n = sum(map(len, years.values()))
+        name, description = E(kind["name"]), E(kind["description"])
+        count = f'{n} {"example" if n == 1 else "examples"}'
+        groups[kind["group"]].append(
+            f'<li><a href="{type_id}/"><strong>{name}</strong><span>{description}</span><small>{count}</small></a></li>'
+        )
+        jumps = "".join(f'<li><a href="#year-{year}">{year} <small>{len(rows)}</small></a></li>' for year, rows in years.items())
+        sections = "".join(f'<section class="type-season" data-season="{year}"><h2 id="year-{year}">'
+                           f'{year} {E(SS[year]["name"].title())}</h2><ul class="hits">{"".join(rows)}</ul></section>'
+                           for year, rows in years.items())
+        seasons_nav = f'<nav aria-label="Jump to a season"><ul class="type-years">{jumps}</ul></nav>' if years else ""
+        body = (f'<p class="type-back"><a href="../">All design types</a></p><div class="type-head"><h1>{name}</h1>'
+                f'<p>{description}</p><p class="muted">{count} across {len(years)} {"season" if len(years) == 1 else "seasons"}.</p></div>'
+                f'{seasons_nav}{sections or "<p>No cited examples for this design type yet.</p>"}')
+        page(f"types/{type_id}/index.html", f"{kind['name']} - FRC bot compendium", body, 2, desc=kind["description"])
+    classified = sum(bool(e.get("type_ids")) for e in EXAMPLES)
+    total = sum(e["kind"] == "mechanism" for e in EXAMPLES)
+    groups_html = "".join(f'<section><h2>{E(group)}</h2><ul class="type-grid">{"".join(items)}</ul></section>'
+                          for group, items in groups.items())
+    body = ('<div class="type-head"><h1>By design type</h1><p>Find robots that used the same principle for different games. '
+            f'Each example links to the mechanism and the source behind its label.</p><p class="muted">'
+            f'{classified} of {total} described mechanisms have a design type. The other mechanisms are still browsable '
+            f'<a href="../functions/">by job</a>.</p></div>{groups_html}')
+    page("types/index.html", "By design type - FRC bot compendium", body, 1, desc="Compare cited robot mechanisms across FRC seasons.")
+
+
 def function_pages():
-    body = '<div class="season-head" style="grid-template-columns:1fr"><h1>By job</h1></div><p>Every mechanism is filed under the job it does. Pick the step you are working on.</p>'
+    body = '<div class="season-head" style="grid-template-columns:1fr"><h1>By job</h1></div><p>Pick the job your robot needs to do. To compare how teams did it, <a href="../types/">browse design types</a>.</p>'
     for f in FUNCTIONS:
         n = sum(f in m["does"] for r in RS.values() for m in r["functions"])
         body += f'<div class="decision"><h3><a href="{f}/">{f.title()}</a></h3><p>{QUESTION[f]} <span class="muted">{n} examples</span></p></div>'
@@ -285,9 +365,10 @@ def about():
     n_added = sum(bool(r["results"].get("added")) for r in RS.values())
     body = """<div class="season-head" style="grid-template-columns:1fr"><h1>About</h1></div>
 <p>The compendium helps people, and programs that help them, find how other teams solved a step of robot design: what they built, why, what it cost, and where to study it.</p>
-<h2>How the 20 were chosen</h2><p>For each season, the OPR tables of the championship division pages (eight divisions, six in 2022) on The Blue Alliance are pooled, and the 20 highest are kept. We recomputed OPR from every division's qualification scores and it matched to two decimals in all 38 divisions. OPR credits partners' points to a robot, and teams that missed the championship cannot appear. The cut is close: the 20th and 21st robots differ by 0.03 in 2022, 0.01 in 2024 and 0.04 in 2026.</p>
-<h2 id="added">The added robots</h2><p>Each robot plays about ten championship qualification matches, so luck with partners moves the cut. We also rated every robot over its whole season (968 events) and averaged that with championship OPR, weighing each by how uncertain it is. Robots in the top 20 of that blended rating that the OPR list misses are added after the 20, and so are robots in the season's top 20 that did not play in a championship division. That adds {n_added} robots. The 20 keep their places.</p><p>The blended rating is good enough to add a robot, not to rank one. On 658 championship playoff matches that neither rating had used, it picked the winner 64.1% of the time and OPR 62.5%. A gap that size could be chance (95% range -1.4 to +4.9 points). Both ratings see scoring only, so a strong defender can be missed. The code is <code>tools/roster/season.py</code>.</p>
-<h2>How to read a page</h2><p>A statement with only a source number is the team's own claim, not a measurement. Others are tagged. <span class="tag observer">observer says</span> is someone else. <span class="tag record">on record</span> comes from results or rules. <span class="tag inference">our reading</span> is our inference, with its sources.</p><p>Threads about one robot were read to the end; threads covering many robots were searched for each one. A thread we did not find or could not capture can still hold a correction. Each claim was checked against its source by a reader who did not write it.</p><p>Parts of the story with no source are listed once under "What isn't public", with where we looked. Not found does not mean it does not exist.</p>
+<h2>How the 20 were chosen</h2><p>For 2017–2019 and 2022–2026, we pooled championship division OPR tables from The Blue Alliance and kept the 20 highest. We recomputed OPR from the divisions’ qualification scores and matched to two decimals in all 74 divisions. OPR credits partners' points to a robot, and teams that missed the championship cannot appear. The cut is close: the 20th and 21st robots differ by 0.03 in 2022, 0.01 in 2024 and 0.04 in 2026.</p>
+<h2>2020 and 2021</h2><p><a href="../2020/">2020</a> includes examples from official events that took place before the championship was canceled. <a href="../2021/">2021</a> includes examples from INFINITE RECHARGE at Home. Both pages explain why each robot was selected.</p>
+<h2 id="added">The added robots</h2><p>Each robot plays about ten championship qualification matches, so luck with partners moves the cut. For 2022–2026, we also rated every robot over its whole season (968 events) and averaged that with championship OPR, weighing each by how uncertain it is. Robots in the top 20 of that blended rating that the OPR list misses are added after the 20, and so are robots in the season's top 20 that did not play in a championship division. That adds {n_added} robots. The 20 keep their places.</p><p>The blended rating is good enough to add a robot, not to rank one. On 658 championship playoff matches that neither rating had used, it picked the winner 64.1% of the time and OPR 62.5%. A gap that size could be chance (95% range -1.4 to +4.9 points). Both ratings see scoring only, so a strong defender can be missed. The code is <code>tools/roster/season.py</code>.</p>
+<h2>How to read a page</h2><p>A statement with only a source number is the team's own claim, not a measurement. Others are tagged. <span class="tag observer">observer says</span> is someone else. <span class="tag record">on record</span> comes from results or rules. <span class="tag inference">our reading</span> is our inference, with its sources.</p><p>Coverage depends on what teams published and what is still accessible. Some older pages have only an event photograph or a short reveal, while others have binders and detailed design discussions.</p><p>Parts of the story with no source are listed once under "What isn't public", with where we looked. Not found does not mean it does not exist.</p>
 <h2>Pictures and files</h2><p>Pictures load from the sites where they were published and link back there. Each was looked at first, and pictures with recognizable faces were left out. If your team wants something changed or removed, say so and it will be.</p><p>CAD and files are links only. Fusion is marked only when the link is an Autodesk share link. "Not opened by us" means we saw the link on a page but did not open the file.</p>
 <h2>Fonts</h2><p>Anybody, Hanken Grotesk, JetBrains Mono and Sofia Sans Extra Condensed, under the <a href="../fonts/OFL.txt">SIL Open Font License 1.1</a>.</p>""".replace("{n_added}", str(n_added))
     page("about/index.html", "About - FRC bot compendium", body, 1, desc="How robots were chosen and how to read a page.")
@@ -297,19 +378,19 @@ def about():
 def data():
     d = DIST / "data"
     (d / "robots").mkdir(parents=True, exist_ok=True)
-    ex = [e for r in RS.values() for e in examples(r, SS[r["season"]])]
 
     def w(p, o):
         p.write_text(json.dumps(o, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
-    w(d / "examples.json", ex)
+    w(d / "examples.json", EXAMPLES)
+    w(d / "mechanism-types.json", MECHANISM_TYPES)
     w(d / "seasons.json", list(SS.values()))
-    w(d / "index.json", [{"id": r["id"], "season": r["season"], "team": r["team"], "team_name": r["team_name"], "robot": r.get("robot_name"), "list": "added" if r["results"].get("added") else "top20", "page": f"{r['season']}/{r['team']}/", "record": f"data/robots/{r['id']}.json", "mechanisms": len(r["functions"]), "decisions": len(r["decisions"])} for r in RS.values()])
+    w(d / "index.json", [{"id": r["id"], "season": r["season"], "team": r["team"], "team_name": r["team_name"], "robot": r.get("robot_name"), "list": "curated" if r["results"].get("selection") else "added" if r["results"].get("added") else "top20", "page": f"{r['season']}/{r['team']}/", "record": f"data/robots/{r['id']}.json", "mechanisms": len(r["functions"]), "decisions": len(r["decisions"])} for r in RS.values()])
     for y in SS:
-        w(d / f"{y}.json", [e for e in ex if e["season"] == y])
+        w(d / f"{y}.json", [e for e in EXAMPLES if e["season"] == y])
     for r in RS.values():
         w(d / f"robots/{r['id']}.json", r)
-    (DIST / "llms.txt").write_text("# FRC bot compendium\n\nDesign examples from the top 20 FRC robots of each season, 2022 to 2026, and added robots that were strong all season but outside that 20. An example is a precedent to study under its own season's rules, not a design to copy.\n\n## Data\n- data/examples.json: every mechanism and decision. Fields: id, kind, name, type, functions, pieces, serves, solves, facts, cost, basis, sources, season, team, outcome, study (CAD, documents, code, graphics links). claims lists every statement with its part, basis and source URLs: use it to tell a team claim from anyone else's.\n- data/<year>.json: the same for one season. data/seasons.json: pieces and objectives.\n- data/index.json: all robots; list is top20 or added. data/robots/<year>-<team>.json: one full record.\n\n## Functions\n" + "".join(f"- {f}: {QUESTION[f]}\n" for f in FUNCTIONS) + "\n## Basis\nteam = the team's claim; observer = someone else; record = results or rules; inference = this site's reading.\n", encoding="utf-8")
+    (DIST / "llms.txt").write_text("# FRC bot compendium\n\nFRC robot design examples grouped by season, job and design type. Ranked seasons show the championship top 20 and added robots that were strong all season. Disrupted seasons have separate curated selections. An example is a precedent to study under its own season's rules, not a design to copy.\n\n## Data\n- data/examples.json: every mechanism and decision. Fields: id, kind, name, type, functions, pieces, serves, solves, facts, cost, basis, sources, season, team, outcome, study (CAD, documents, code, graphics links). claims lists every statement with its part, basis and source URLs. Mechanisms have type_ids and design_types with cited evidence for each assigned type. An empty type_ids array means no type is assigned.\n- data/mechanism-types.json: design type IDs and their names, groups and descriptions. See types/ for cited examples.\n- data/<year>.json: the same for one season. data/seasons.json: pieces and objectives.\n- data/index.json: all robots; list is top20, added or curated. data/robots/<year>-<team>.json: one full record.\n\n## Functions\n" + "".join(f"- {f}: {QUESTION[f]}\n" for f in FUNCTIONS) + "\n## Basis\nteam = the team's claim; observer = someone else; record = results or rules; inference = this site's reading.\n", encoding="utf-8")
     (DIST / ".nojekyll").write_text("")
 
 
@@ -323,6 +404,7 @@ def main():
     for r in RS.values():
         robot_page(r)
     function_pages()
+    type_pages()
     team_pages()
     about()
     data()

@@ -539,6 +539,14 @@
             "s49"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -624,6 +632,26 @@
             "s35"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "four-bar-linkage",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "compliant-mount",
+          "facts": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -693,6 +721,14 @@
           "basis": "team",
           "src": [
             "s36"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "beam-break",
+          "facts": [
+            4
           ]
         }
       ]
@@ -768,6 +804,14 @@
           "value": 0.8,
           "unit": "in"
         }
+      ],
+      "design_types": [
+        {
+          "id": "rotary-turret",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -837,6 +881,20 @@
           "basis": "observer",
           "src": [
             "s39"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "flywheel-launcher",
+          "facts": [
+            0
           ]
         }
       ]
@@ -936,6 +994,26 @@
             "s51"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "pivoting-arm",
+          "facts": [
+            3
+          ]
+        },
+        {
+          "id": "guided-elevator",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "hook-engagement",
+          "facts": [
+            4
+          ]
+        }
       ]
     },
     {
@@ -983,6 +1061,14 @@
           "basis": "team",
           "src": [
             "s8"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "telescoping-slide",
+          "facts": [
+            0
           ]
         }
       ]
@@ -1048,6 +1134,14 @@
             "s27"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "color-sensing",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -1085,7 +1179,8 @@
           "value": 250,
           "unit": "ms"
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Shooting on the fly",
@@ -1140,7 +1235,8 @@
             "s19"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Autonomous path following",
@@ -1177,7 +1273,8 @@
             "s8"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

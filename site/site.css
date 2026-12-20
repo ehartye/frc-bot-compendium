@@ -124,3 +124,38 @@ footer { margin-top: 5rem; border-top: 2px solid var(--line-deep); padding: 1.6r
 @media (max-width: 60rem) { .robot-head, .lead { grid-template-columns: 1fr; } }
 @media (max-width: 44rem) { .seat { flex-basis: 10rem; } .seat .bumper { font-size: 2.5rem; } .steps { display: none; } .beats, .match, .decision, .finder { grid-template-columns: 1fr; } .path { grid-template-columns: repeat(3, minmax(0, 1fr)); } .season-head { grid-template-columns: 1fr; } .sheet { padding: 1.1rem; } .flip { margin-left: 0; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } html { scroll-behavior: auto; } }
+/* The design index reads like the season sheets. Its year tabs jump straight to evidence. */
+.year-art { display: inline-grid; place-items: center; aspect-ratio: 1; border-radius: .45rem; background: var(--season); color: var(--ink); font: 800 clamp(1.4rem, 4vw, 3rem)/1 var(--display); }
+.lane .year-art { width: 3rem; font-size: 1.45rem; }
+.pic .year-art, .seat .year-art { width: min(55%, 8rem); margin: auto; }
+.type-head { border-left: .4rem solid var(--gold); padding: .25rem 0 .25rem 1.2rem; margin: 1.3rem 0 2rem; }
+.type-head h1 { margin: 0 0 .5rem; }
+.type-head p { margin: .4rem 0; max-width: 54ch; }
+.type-grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .65rem; padding: 0; }
+.type-grid a { display: grid; align-content: start; height: 100%; color: var(--sheet-ink); background: var(--sheet); border-radius: .42rem; padding: .85rem 1rem; text-decoration: none; }
+.type-grid a:hover strong { text-decoration: underline; }
+.type-grid strong { font: 700 1.12rem/1.18 var(--display); }
+.type-grid span { margin: .35rem 0 .55rem; }
+.type-grid small, .type-team, .type-years small { font-family: var(--mono); }
+.type-years, .mech ul.type-links, .type-links { list-style: none; display: flex; flex-wrap: wrap; gap: .38rem; padding: 0; margin: .7rem 0; }
+.type-years a, .type-links a { display: inline-block; border-radius: .3rem; padding: .24rem .48rem; font-weight: 700; }
+.type-years a { background: var(--gold); color: var(--sheet-ink); }
+.type-links a { border: 1px solid currentColor; color: var(--sheet-ink); }
+.type-empty { color: #544f65; font-size: .88rem; }
+.type-back { margin-top: 1.15rem; }
+.type-season h2 { scroll-margin-top: 1rem; }
+.type-example { display: grid; grid-template-columns: 4.1rem minmax(0, 1fr); gap: .8rem; align-items: start; }
+.type-team { display: grid; justify-content: center; background: var(--bumper); color: white; border-radius: .26rem; padding: .2rem 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.type-team-name { font-size: .9rem; }
+.type-proof { overflow-wrap: anywhere; }
+.selection-list li { margin-bottom: .45rem; }
+@media (min-width: 44.01rem) { .finder { grid-template-columns: minmax(11rem, 1fr) minmax(0, .55fr) minmax(0, .83fr) minmax(0, .55fr); } }
+
+
+@media (min-width: 65rem) {
+  .bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .55rem 1.4rem; }
+  .bar .home { grid-area: 1 / 1; justify-self: start; }
+  .bar nav[aria-label="Seasons"] { grid-area: 2 / 1; }
+  .bar nav[aria-label="Browse"] { grid-area: 2 / 2; }
+  .bar .flip { grid-area: 1 / 2; justify-self: end; }
+}

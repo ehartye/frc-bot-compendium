@@ -297,6 +297,14 @@
             "s4"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -360,7 +368,8 @@
             "s10"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Arm",
@@ -432,7 +441,8 @@
             "s4"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Gripper",
@@ -516,6 +526,20 @@
             "s9"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "rotating-wrist",
+          "facts": [
+            5
+          ]
+        },
+        {
+          "id": "roller-contact",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -586,6 +610,14 @@
             "s4"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -644,6 +676,14 @@
           "basis": "team",
           "src": [
             "s9"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "winch",
+          "facts": [
+            2
           ]
         }
       ]
@@ -726,6 +766,14 @@
             "s5"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "state-machine",
+          "facts": [
+            5
+          ]
+        }
       ]
     },
     {
@@ -769,6 +817,14 @@
           "basis": "team",
           "src": [
             "s4"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "apriltag-vision",
+          "facts": [
+            0
           ]
         }
       ]
@@ -823,6 +879,14 @@
           "basis": "team",
           "src": [
             "s15"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "beam-break",
+          "facts": [
+            0
           ]
         }
       ]

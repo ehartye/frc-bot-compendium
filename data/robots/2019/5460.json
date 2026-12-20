@@ -1,0 +1,138 @@
+{
+  "id": "2019-5460",
+  "season": 2019,
+  "team": "5460",
+  "team_name": "Strike Zone",
+  "robot_name": "Voyager",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 5460 in 2019",
+      "url": "https://www.thebluealliance.com/team/5460/2019",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Archimedes Division 2019",
+      "url": "https://www.thebluealliance.com/event/2019arc",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Team 5460 2019 CAD listing: Comp Robot",
+      "url": "https://grabcad.com/library/frc-5460-2019-robot-1",
+      "publisher": "grabcad.com",
+      "read": "2026-12-19"
+    },
+    "s4": {
+      "title": "Strike Zone Voyager reveal",
+      "url": "https://www.chiefdelphi.com/t/strike-zone-5460-robot-reveal/347323",
+      "publisher": "Strike Zone on Chief Delphi",
+      "read": "2026-12-19"
+    },
+    "s5": {
+      "title": "Team 5460 2019 robot image linked by The Blue Alliance",
+      "url": "https://i.imgur.com/F57K55H.jpg",
+      "publisher": "The Blue Alliance contributor",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "57-20-2 in official play. No. 4 in pooled Championship division OPR (45.15, Archimedes).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Side-mounted elevator and wrist",
+      "type": "side-mounted guided carriage with a wrist",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "cargo",
+        "hatch-panel"
+      ],
+      "serves": [
+        "hatch",
+        "cargo-score"
+      ],
+      "facts": [
+        {
+          "text": "The robot photograph shows a vertical guide frame with the mechanism carried on one side.",
+          "basis": "team",
+          "src": [
+            "s5"
+          ]
+        },
+        {
+          "text": "A viewer of the team reveal identifies a wrist on the elevator; another describes the grabber swiveling sideways.",
+          "basis": "observer",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "rotating-wrist",
+          "facts": [
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [
+      {
+        "what": "Comp Robot",
+        "url": "https://grabcad.com/library/frc-5460-2019-robot-1",
+        "format": "STEP, Solidworks",
+        "state": "listed",
+        "src": "s3"
+      }
+    ],
+    "graphics": [
+      {
+        "what": "Robot image linked by The Blue Alliance",
+        "url": "https://i.imgur.com/F57K55H.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "s5"
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and event pages",
+    "Historical FRC community CAD index",
+    "Team reveal and discussion, CAD listing, and published robot photograph"
+  ],
+  "results": {
+    "division": "Archimedes",
+    "division_opr": 45.15,
+    "opr_rank": 4,
+    "record": "57-20-2",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

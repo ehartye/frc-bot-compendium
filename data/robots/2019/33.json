@@ -1,0 +1,338 @@
+{
+  "id": "2019-33",
+  "season": 2019,
+  "team": "33",
+  "team_name": "Killer Bees",
+  "robot_name": "Buzz XXIV",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 33 in 2019",
+      "url": "https://www.thebluealliance.com/team/33/2019",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Archimedes Division 2019",
+      "url": "https://www.thebluealliance.com/event/2019arc",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Killer Bees Buzz XXIV reveal and team replies",
+      "url": "https://www.chiefdelphi.com/t/33-the-killer-bees-2019-robot-buzz-xxiv/348379",
+      "publisher": "Killer Bees on Chief Delphi",
+      "read": "2026-12-19"
+    },
+    "s4": {
+      "title": "Killer Bees 2019 Technical Binder",
+      "url": "https://www.chiefdelphi.com/uploads/default/original/3X/c/4/c42425a92e455df2d1ca3f2b90c3f4cbd2711a23.pdf",
+      "publisher": "Team 33",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "73-19-0 in official play. No. 17 in pooled Championship division OPR (40.87, Archimedes).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "bet": [
+      {
+        "text": "A swing-through wrist let the team score from both ends. Its hatch handler centered itself mechanically at the loading station and rocket.",
+        "basis": "team",
+        "src": [
+          "s4"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Manual alignment cameras",
+      "type": "driver-view cameras on the manipulators",
+      "does": [
+        "sense"
+      ],
+      "pieces": [
+        "cargo",
+        "hatch-panel"
+      ],
+      "serves": [
+        "hatch",
+        "cargo-score"
+      ],
+      "facts": [
+        {
+          "text": "The two operator-view cameras sit on the cargo and hatch mechanisms. The driver can check alignment with them even while a separate Limelight runs auto alignment.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "driver-camera",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Scoring elevator",
+      "type": "winch-driven lift on carbon fiber rails",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "cargo",
+        "hatch-panel"
+      ],
+      "serves": [
+        "hatch",
+        "cargo-score"
+      ],
+      "facts": [
+        {
+          "text": "Printed rollers guide each stage along carbon fiber poles.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ]
+        },
+        {
+          "text": "A motor and a small drum pull the carriage both upward and downward using tensioned strings.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ]
+        },
+        {
+          "text": "Six constant-force springs counterbalance the elevator.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ]
+        },
+        {
+          "text": "Two absolute encoders on gears with different tooth counts measure carriage position.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "winch",
+          "facts": [
+            1
+          ]
+        },
+        {
+          "id": "constant-force-spring",
+          "facts": [
+            2
+          ]
+        },
+        {
+          "id": "encoder-feedback",
+          "facts": [
+            3
+          ]
+        }
+      ],
+      "solves": [
+        {
+          "text": "Raise cargo and hatches while keeping the carriage light.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cargo floor intake",
+      "type": "floating roller arm",
+      "does": [
+        "acquire",
+        "transfer"
+      ],
+      "pieces": [
+        "cargo"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "A Delrin-tube roller uses a two-stage drive with a planetary gearbox and a toothed belt.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ]
+        },
+        {
+          "text": "Pneumatic cylinders deploy the arm into a lost-motion block so the roller can float over the cargo.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "planetary-reduction",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "timing-belt-drive",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "pneumatic-cylinder",
+          "facts": [
+            1
+          ]
+        }
+      ],
+      "solves": [
+        {
+          "text": "Collect floor cargo and transfer it to the holder.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Hatch claws and slide",
+      "type": "expanding claws on a pneumatic slide",
+      "does": [
+        "acquire",
+        "retain",
+        "position",
+        "deliver"
+      ],
+      "pieces": [
+        "hatch-panel"
+      ],
+      "serves": [
+        "hatch"
+      ],
+      "facts": [
+        {
+          "text": "Articulated nylon claws expand inside the hatch opening and set its center relative to the portal.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ]
+        },
+        {
+          "text": "The carriage arm slides forward on a pneumatic cylinder to reach beyond the bumper.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ]
+        },
+        {
+          "text": "Two idler wheels let the pivoting hatch head turn when one side contacts the wall first.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "jaw-gripper",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "linear-slide",
+          "facts": [
+            1
+          ]
+        },
+        {
+          "id": "pneumatic-cylinder",
+          "facts": [
+            1
+          ]
+        },
+        {
+          "id": "passive-guide",
+          "facts": [
+            2
+          ]
+        }
+      ],
+      "solves": [
+        {
+          "text": "Self-align the hatch even when the driver approaches at a slight angle.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [],
+    "documents": [
+      {
+        "what": "Buzz XXIV technical binder",
+        "url": "https://www.chiefdelphi.com/uploads/default/original/3X/c/4/c42425a92e455df2d1ca3f2b90c3f4cbd2711a23.pdf",
+        "format": "PDF",
+        "state": "opened",
+        "src": "s4"
+      }
+    ],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and event pages",
+    "Historical FRC community CAD index",
+    "Team reveal, team reply 11, and technical binder",
+    "Linked Imgur image returned an unavailable-image placeholder"
+  ],
+  "results": {
+    "division": "Archimedes",
+    "division_opr": 40.87,
+    "opr_rank": 17,
+    "record": "73-19-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

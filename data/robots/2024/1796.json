@@ -143,6 +143,14 @@
             "s5"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -197,6 +205,14 @@
             "s5"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -244,7 +260,8 @@
             "s5"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Amp and trap rollers",
@@ -282,6 +299,14 @@
           "basis": "team",
           "src": [
             "s5"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
           ]
         }
       ]
@@ -337,6 +362,26 @@
           "basis": "team",
           "src": [
             "s5"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "pivoting-arm",
+          "facts": [
+            2
+          ]
+        },
+        {
+          "id": "roller-contact",
+          "facts": [
+            1
+          ]
+        },
+        {
+          "id": "flywheel-launcher",
+          "facts": [
+            1
           ]
         }
       ]
@@ -400,7 +445,8 @@
             "s5"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Vision",
@@ -460,6 +506,20 @@
           "basis": "team",
           "src": [
             "s6"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "apriltag-vision",
+          "facts": [
+            1
+          ]
+        },
+        {
+          "id": "game-piece-vision",
+          "facts": [
+            2
           ]
         }
       ]

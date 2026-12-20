@@ -1,0 +1,155 @@
+{
+  "id": "2019-1323",
+  "season": 2019,
+  "team": "1323",
+  "team_name": "MadTown Robotics",
+  "robot_name": "ETR13",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 1323 in 2019",
+      "url": "https://www.thebluealliance.com/team/1323/2019",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Newton Division 2019",
+      "url": "https://www.thebluealliance.com/event/2019new",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Einstein Field (Houston) 2019",
+      "url": "https://www.thebluealliance.com/event/2019cmptx",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s4": {
+      "title": "WestCoast Products SS Swerve module history",
+      "url": "https://wcproducts.com/products/wcp-ss-swerve?variant=36193803993248",
+      "publisher": "WestCoast Products",
+      "read": "2026-12-19"
+    },
+    "s5": {
+      "title": "Team 1323 2019 robot image linked by The Blue Alliance",
+      "url": "https://i.imgur.com/4FDmrVy.jpg",
+      "publisher": "The Blue Alliance contributor",
+      "read": "2026-12-19"
+    },
+    "s6": {
+      "title": "FIRST 2019 Team 1323 results and robot name",
+      "url": "https://frc-events.firstinspires.org/2019/team/1323",
+      "publisher": "FIRST",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "51-5-0 in official play. No. 1 in pooled Championship division OPR (48.75, Newton). Won Einstein Field (Houston).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      {
+        "text": "FIRST records the team as a Houston championship winner.",
+        "basis": "record",
+        "src": [
+          "s6"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Drivetrain",
+      "type": "modified SS swerve",
+      "does": [
+        "drive"
+      ],
+      "pieces": [],
+      "serves": [],
+      "facts": [
+        {
+          "text": "WestCoast Products attributes modifications to its original SS Swerve design to Team 1323 and identifies the design as used on the 2019 champion.",
+          "basis": "observer",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Scoring elevator",
+      "type": "guided vertical carriage",
+      "does": [
+        "position"
+      ],
+      "pieces": [],
+      "serves": [],
+      "facts": [
+        {
+          "text": "The event photograph shows a nested vertical tower with the game-piece handling assembly mounted ahead of it. The image establishes the guided elevator layout only.",
+          "basis": "observer",
+          "src": [
+            "s5"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Robot image linked by The Blue Alliance",
+        "url": "https://i.imgur.com/4FDmrVy.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "s5"
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and event pages",
+    "Historical FRC community CAD index",
+    "FIRST team record, drivetrain manufacturer's design history, and competition photograph"
+  ],
+  "results": {
+    "division": "Newton",
+    "division_opr": 48.75,
+    "opr_rank": 1,
+    "record": "51-5-0",
+    "einstein": {
+      "division": "Newton",
+      "role": "1st pick"
+    },
+    "src": [
+      "s1",
+      "s2",
+      "s3"
+    ]
+  }
+}

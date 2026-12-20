@@ -501,6 +501,14 @@
             "s15"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -550,7 +558,8 @@
             "s25"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Intake",
@@ -639,6 +648,26 @@
             "s29"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "four-bar-linkage",
+          "facts": [
+            4
+          ]
+        },
+        {
+          "id": "roller-contact",
+          "facts": [
+            1
+          ]
+        },
+        {
+          "id": "compliant-mount",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -698,6 +727,14 @@
           "basis": "team",
           "src": [
             "s28"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            3
           ]
         }
       ]
@@ -825,6 +862,20 @@
             "s34"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            8
+          ]
+        },
+        {
+          "id": "timing-belt-drive",
+          "facts": [
+            4
+          ]
+        }
       ]
     },
     {
@@ -945,6 +996,14 @@
             "s20"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "vacuum-gripper",
+          "facts": [
+            4
+          ]
+        }
       ]
     },
     {
@@ -1018,6 +1077,20 @@
             "s41"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "pneumatic-cylinder",
+          "facts": [
+            4
+          ]
+        },
+        {
+          "id": "vacuum-gripper",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -1087,7 +1160,8 @@
             "s20"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Reef cameras",
@@ -1136,6 +1210,14 @@
           "src": [
             "s45",
             "s46"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "apriltag-vision",
+          "facts": [
+            0
           ]
         }
       ]
@@ -1187,6 +1269,14 @@
           "basis": "team",
           "src": [
             "s20"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "game-piece-vision",
+          "facts": [
+            0
           ]
         }
       ]
@@ -1244,7 +1334,8 @@
             "s49"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Designed failure point",
@@ -1286,7 +1377,8 @@
             "s17"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

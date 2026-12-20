@@ -404,6 +404,14 @@
             "s37"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -504,6 +512,20 @@
           "basis": "team",
           "src": [
             "s36"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "chain-drive",
+          "facts": [
+            3
+          ]
+        },
+        {
+          "id": "planetary-reduction",
+          "facts": [
+            0
           ]
         }
       ]
@@ -609,7 +631,8 @@
             "s35"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Wrist",
@@ -664,6 +687,14 @@
           "basis": "team",
           "src": [
             "s37"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "planetary-reduction",
+          "facts": [
+            0
           ]
         }
       ]
@@ -772,6 +803,20 @@
             "s19"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "belt-conveyor",
+          "facts": [
+            2
+          ]
+        },
+        {
+          "id": "jaw-gripper",
+          "facts": [
+            5
+          ]
+        }
       ]
     },
     {
@@ -855,6 +900,20 @@
           "basis": "team",
           "src": [
             "s6"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "four-bar-linkage",
+          "facts": [
+            4
+          ]
+        },
+        {
+          "id": "roller-contact",
+          "facts": [
+            1
           ]
         }
       ]
@@ -995,6 +1054,14 @@
             "s39"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "winch",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -1047,6 +1114,14 @@
           "value": 2,
           "unit": "cm"
         }
+      ],
+      "design_types": [
+        {
+          "id": "gyro-feedback",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -1096,7 +1171,8 @@
             "s6"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Landing gear",
@@ -1140,7 +1216,8 @@
             "s14"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Printed tube plugs",
@@ -1166,7 +1243,8 @@
             "s16"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

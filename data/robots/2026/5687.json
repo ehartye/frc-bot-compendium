@@ -337,6 +337,20 @@
             "s15"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "winch",
+          "facts": [
+            4
+          ]
+        },
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -380,6 +394,20 @@
           "basis": "team",
           "src": [
             "s15"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "belt-conveyor",
+          "facts": [
+            2
           ]
         }
       ]
@@ -444,6 +472,14 @@
             "s8"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            3
+          ]
+        }
       ]
     },
     {
@@ -495,7 +531,8 @@
             "s7"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Frame",
@@ -519,7 +556,8 @@
             "s3"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

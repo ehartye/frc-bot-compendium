@@ -1,0 +1,251 @@
+{
+  "id": "2019-254",
+  "season": 2019,
+  "team": "254",
+  "team_name": "The Cheesy Poofs",
+  "robot_name": "Backlash",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 254 in 2019",
+      "url": "https://www.thebluealliance.com/team/254/2019",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Turing Division 2019",
+      "url": "https://www.thebluealliance.com/event/2019tur",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Einstein Field (Houston) 2019",
+      "url": "https://www.thebluealliance.com/event/2019cmptx",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s4": {
+      "title": "Team 254 2019 robot Backlash",
+      "url": "https://www.team254.com/frc/2019/",
+      "publisher": "Team 254",
+      "read": "2026-12-19"
+    },
+    "s5": {
+      "title": "2019 Backlash robot code",
+      "url": "https://github.com/Team254/FRC-2019-Public",
+      "publisher": "Team 254",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "51-4-1 in official play. No. 13 in pooled Championship division OPR (41.56, Turing).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      }
+    ],
+    "bet": [
+      {
+        "text": "Backlash combined a rotating turret, an elevator and an articulated arm for scoring both game pieces.",
+        "basis": "team",
+        "src": [
+          "s4"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Drivetrain",
+      "type": "two-speed West Coast drive",
+      "does": [
+        "drive"
+      ],
+      "pieces": [],
+      "serves": [],
+      "facts": [
+        {
+          "text": "Six wheels on a two-speed West Coast drivetrain.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "differential-drive",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Turret",
+      "type": "vision-tracked turret",
+      "does": [
+        "position",
+        "sense"
+      ],
+      "pieces": [
+        "cargo",
+        "hatch-panel"
+      ],
+      "serves": [
+        "hatch",
+        "cargo-score"
+      ],
+      "facts": [
+        {
+          "text": "A rotating turret uses a Limelight for target tracking.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "rotary-turret",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Elevator and arm",
+      "type": "single-stage elevator with a double-jointed arm",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "cargo",
+        "hatch-panel"
+      ],
+      "serves": [
+        "hatch",
+        "cargo-score"
+      ],
+      "facts": [
+        {
+          "text": "A single-stage elevator carries a double-jointed arm.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ]
+        },
+        {
+          "text": "The tuck planner folds the wrist down when the other joints would otherwise carry it outside the frame perimeter.",
+          "basis": "team",
+          "src": [
+            "s5"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "articulated-arm",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "rotating-wrist",
+          "facts": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Suction-pad climber",
+      "type": "bistable linkage with suction pads",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [
+        "hab-3"
+      ],
+      "facts": [
+        {
+          "text": "A bistable over-center linkage deploys the climber's suction pads.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "vacuum-gripper",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "over-center-linkage",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Image listed on the team-season page",
+        "url": "https://imgur.com/G57PSWu",
+        "format": "image",
+        "state": "listed",
+        "src": "s1"
+      }
+    ],
+    "documents": [],
+    "code": [
+      {
+        "what": "Backlash public code and motion planner notes",
+        "url": "https://github.com/Team254/FRC-2019-Public",
+        "format": "GitHub",
+        "state": "opened",
+        "src": "s5"
+      }
+    ]
+  },
+  "searched": [
+    "The Blue Alliance team-season and event pages",
+    "Historical FRC community CAD index",
+    "Team season specifications and public code README"
+  ],
+  "results": {
+    "division": "Turing",
+    "division_opr": 41.56,
+    "opr_rank": 13,
+    "record": "51-4-1",
+    "einstein": {
+      "division": "Turing",
+      "role": "captain"
+    },
+    "src": [
+      "s1",
+      "s2",
+      "s3"
+    ]
+  }
+}

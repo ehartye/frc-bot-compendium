@@ -1,0 +1,120 @@
+{
+  "id": "2019-1023",
+  "season": 2019,
+  "team": "1023",
+  "team_name": "Bedford Express",
+  "robot_name": null,
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 1023 in 2019",
+      "url": "https://www.thebluealliance.com/team/1023/2019",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Curie Division 2019",
+      "url": "https://www.thebluealliance.com/event/2019cur",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Team 1023 2019 robot image linked by The Blue Alliance",
+      "url": "https://i.imgur.com/TaGYiO1.jpg",
+      "publisher": "The Blue Alliance contributor",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "48-20-0 in official play. No. 16 in pooled Championship division OPR (41.10, Curie).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "HAB lift",
+      "type": "under-chassis linkage",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [
+        "hab-3"
+      ],
+      "facts": [
+        {
+          "text": "A match photograph shows a low linkage pushing against the field under the robot and raising the front of the chassis beside a HAB step.",
+          "basis": "observer",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "design_types": []
+    },
+    {
+      "name": "Lift tower on chassis",
+      "type": "inclined guided carriage",
+      "does": [
+        "position"
+      ],
+      "pieces": [],
+      "serves": [],
+      "facts": [
+        {
+          "text": "The same photograph shows a pair of long inclined rails running from the chassis toward the scoring mechanism.",
+          "basis": "observer",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Robot image linked by The Blue Alliance",
+        "url": "https://i.imgur.com/TaGYiO1.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "s3"
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and event pages",
+    "Historical FRC community CAD index",
+    "Event profile and opened photograph during a HAB climb"
+  ],
+  "results": {
+    "division": "Curie",
+    "division_opr": 41.1,
+    "opr_rank": 16,
+    "record": "48-20-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

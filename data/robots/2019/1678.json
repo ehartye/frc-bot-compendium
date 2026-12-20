@@ -1,0 +1,189 @@
+{
+  "id": "2019-1678",
+  "season": 2019,
+  "team": "1678",
+  "team_name": "Citrus Circuits",
+  "robot_name": "Buzz Lime-year",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 1678 in 2019",
+      "url": "https://www.thebluealliance.com/team/1678/2019",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Carver Division 2019",
+      "url": "https://www.thebluealliance.com/event/2019carv",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Einstein Field (Houston) 2019",
+      "url": "https://www.thebluealliance.com/event/2019cmptx",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s4": {
+      "title": "Team 1678 2019 CAD listing: Comp Robot",
+      "url": "https://cad.onshape.com/documents/5481081f48161555332968ff/w/a466cec29af372ec09c44333/e/49f3a9c7ee76c30f58bad9f9",
+      "publisher": "cad.onshape.com",
+      "read": "2026-12-19"
+    },
+    "s5": {
+      "title": "Team 1678 robot history: Buzz Lime-year",
+      "url": "https://www.citruscircuits.org/our-robots",
+      "publisher": "Citrus Circuits",
+      "read": "2026-12-19"
+    },
+    "s6": {
+      "title": "Team 1678 2019 code release",
+      "url": "https://www.chiefdelphi.com/t/team-1678-2019-code-release/357185",
+      "publisher": "Citrus Circuits on Chief Delphi",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "62-10-0 in official play. No. 5 in pooled Championship division OPR (44.54, Carver).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      }
+    ],
+    "bet": [
+      {
+        "text": "Buzz Lime-year handled both pieces at three heights, reached the highest HAB platform and could lift two other robots.",
+        "basis": "team",
+        "src": [
+          "s5"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Elevator and wrist",
+      "type": "guided lift with a wrist",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "cargo",
+        "hatch-panel"
+      ],
+      "serves": [
+        "hatch",
+        "cargo-score"
+      ],
+      "facts": [
+        {
+          "text": "The release describes an elevator and an independently controlled wrist running Talon SRX Motion Magic.",
+          "basis": "team",
+          "src": [
+            "s6"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "rotating-wrist",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Superstructure sequencing",
+      "type": "state machine with motion bounds",
+      "does": [
+        "sense",
+        "position"
+      ],
+      "pieces": [
+        "cargo",
+        "hatch-panel"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "The software uses a state machine and motion bounds to keep the wrist, elevator, cargo intake and hatch intake clear of one another.",
+          "basis": "team",
+          "src": [
+            "s6"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "state-machine",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [
+      {
+        "what": "Comp Robot",
+        "url": "https://cad.onshape.com/documents/5481081f48161555332968ff/w/a466cec29af372ec09c44333/e/49f3a9c7ee76c30f58bad9f9",
+        "format": "Onshape",
+        "state": "listed",
+        "src": "s4"
+      }
+    ],
+    "graphics": [
+      {
+        "what": "Image listed on the team-season page",
+        "url": "https://imgur.com/iMmZMbz",
+        "format": "image",
+        "state": "listed",
+        "src": "s1"
+      }
+    ],
+    "documents": [],
+    "code": [
+      {
+        "what": "2019 code release and control features",
+        "url": "https://www.chiefdelphi.com/t/team-1678-2019-code-release/357185",
+        "format": "GitHub link and release notes",
+        "state": "opened",
+        "src": "s6"
+      }
+    ]
+  },
+  "searched": [
+    "The Blue Alliance team-season and event pages",
+    "Historical FRC community CAD index",
+    "Team robot archive and public code release"
+  ],
+  "results": {
+    "division": "Carver",
+    "division_opr": 44.54,
+    "opr_rank": 5,
+    "record": "62-10-0",
+    "einstein": {
+      "division": "Carver",
+      "role": "captain"
+    },
+    "src": [
+      "s1",
+      "s2",
+      "s3"
+    ]
+  }
+}

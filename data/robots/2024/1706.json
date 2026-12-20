@@ -248,6 +248,14 @@
             "s12"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -297,6 +305,14 @@
             "s12"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -328,7 +344,8 @@
             "s12"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Shooter hood",
@@ -366,6 +383,14 @@
             "s15"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "rack-and-pinion",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -396,6 +421,14 @@
           "basis": "team",
           "src": [
             "s12"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
           ]
         }
       ]
@@ -468,6 +501,14 @@
             "s13"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -513,6 +554,20 @@
             "s12"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "apriltag-vision",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "game-piece-vision",
+          "facts": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -545,7 +600,8 @@
             "s19"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Climber",
@@ -565,7 +621,8 @@
             "s22"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

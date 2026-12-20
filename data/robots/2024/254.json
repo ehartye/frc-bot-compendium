@@ -434,6 +434,14 @@
             "s19"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -499,6 +507,14 @@
             "s20"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            3
+          ]
+        }
       ]
     },
     {
@@ -559,6 +575,14 @@
           "basis": "team",
           "src": [
             "s11"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
           ]
         }
       ]
@@ -634,6 +658,14 @@
           "src": [
             "s21",
             "s22"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "rotary-turret",
+          "facts": [
+            0
           ]
         }
       ]
@@ -738,6 +770,26 @@
           "basis": "team",
           "src": [
             "s17"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            1
+          ]
+        },
+        {
+          "id": "flywheel-launcher",
+          "facts": [
+            1
+          ]
+        },
+        {
+          "id": "adjustable-hood",
+          "facts": [
+            0
           ]
         }
       ]
@@ -901,6 +953,20 @@
             "s25"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "roller-contact",
+          "facts": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -956,6 +1022,14 @@
             "s9"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "winch",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -999,7 +1073,8 @@
             "s11"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Branching autos",
@@ -1038,7 +1113,8 @@
             "s11"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Localization",
@@ -1127,6 +1203,14 @@
           "basis": "team",
           "src": [
             "s33"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "apriltag-vision",
+          "facts": [
+            0
           ]
         }
       ]

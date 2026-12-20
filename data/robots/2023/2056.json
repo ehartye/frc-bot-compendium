@@ -300,6 +300,14 @@
             "s5"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -348,7 +356,8 @@
             "s14"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Tower",
@@ -388,7 +397,8 @@
             "s3"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Arm",
@@ -460,6 +470,20 @@
             "s10"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "pivoting-arm",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "articulated-arm",
+          "facts": [
+            3
+          ]
+        }
       ]
     },
     {
@@ -516,6 +540,14 @@
             "s6"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "chain-drive",
+          "facts": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -557,7 +589,8 @@
             "s3"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Intake",
@@ -644,6 +677,26 @@
             "s7"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "four-bar-linkage",
+          "facts": [
+            1
+          ]
+        },
+        {
+          "id": "pneumatic-cylinder",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -687,6 +740,14 @@
           "basis": "team",
           "src": [
             "s15"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "limit-switch",
+          "facts": [
+            0
           ]
         }
       ]
@@ -744,6 +805,20 @@
             "s8"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "apriltag-vision",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "retroreflective-vision",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -778,6 +853,14 @@
             "s6"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "state-machine",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -806,7 +889,8 @@
             "s9"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Autonomous driving",
@@ -861,7 +945,8 @@
             "s8"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

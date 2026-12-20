@@ -535,6 +535,14 @@
             "s23"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -600,6 +608,14 @@
           "src": [
             "s26",
             "s27"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "belly-pan",
+          "facts": [
+            3
           ]
         }
       ]
@@ -784,6 +800,20 @@
             "s39"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "pivoting-arm",
+          "facts": [
+            12
+          ]
+        },
+        {
+          "id": "guided-elevator",
+          "facts": [
+            4
+          ]
+        }
       ]
     },
     {
@@ -823,6 +853,20 @@
           "basis": "team",
           "src": [
             "s14"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "rotating-wrist",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "chain-drive",
+          "facts": [
+            0
           ]
         }
       ]
@@ -974,6 +1018,14 @@
             "s45"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -1050,7 +1102,8 @@
             "s15"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Human player LEDs and node selection",
@@ -1089,6 +1142,14 @@
           "basis": "team",
           "src": [
             "s5"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "driver-status-indicator",
+          "facts": [
+            0
           ]
         }
       ]
@@ -1150,7 +1211,8 @@
             "s19"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Bumper mounts",
@@ -1184,7 +1246,8 @@
             "s54"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

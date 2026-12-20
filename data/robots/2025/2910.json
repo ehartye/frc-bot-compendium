@@ -747,6 +747,14 @@
             "s32"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -799,7 +807,8 @@
             "s34"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Pivot",
@@ -892,6 +901,14 @@
           "src": [
             "s39",
             "s40"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "pivoting-arm",
+          "facts": [
+            4
           ]
         }
       ]
@@ -1034,6 +1051,20 @@
             "s50"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "pivoting-arm",
+          "facts": [
+            2
+          ]
+        },
+        {
+          "id": "guided-elevator",
+          "facts": [
+            4
+          ]
+        }
       ]
     },
     {
@@ -1106,6 +1137,20 @@
           "basis": "team",
           "src": [
             "s53"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "rotating-wrist",
+          "facts": [
+            2
+          ]
+        },
+        {
+          "id": "chain-drive",
+          "facts": [
+            2
           ]
         }
       ]
@@ -1212,6 +1257,14 @@
             "s20"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -1267,6 +1320,14 @@
           "src": [
             "s63",
             "s64"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
           ]
         }
       ]
@@ -1336,6 +1397,14 @@
             "s65"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "hook-engagement",
+          "facts": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -1386,7 +1455,8 @@
             "s38"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Automated scoring",
@@ -1504,6 +1574,20 @@
             "s75"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "apriltag-vision",
+          "facts": [
+            3
+          ]
+        },
+        {
+          "id": "trajectory-following",
+          "facts": [
+            4
+          ]
+        }
       ]
     },
     {
@@ -1559,6 +1643,14 @@
           "basis": "team",
           "src": [
             "s78"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "pivoting-arm",
+          "facts": [
+            0
           ]
         }
       ]

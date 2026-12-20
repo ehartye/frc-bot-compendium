@@ -236,6 +236,14 @@
             "s11"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -345,6 +353,20 @@
             "s16"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "pivoting-arm",
+          "facts": [
+            3
+          ]
+        },
+        {
+          "id": "telescoping-slide",
+          "facts": [
+            6
+          ]
+        }
       ]
     },
     {
@@ -398,6 +420,14 @@
             "s11"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "rotating-wrist",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -449,7 +479,8 @@
             "s18"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Cable carrier",
@@ -489,7 +520,8 @@
             "s20"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Bumper mounts",
@@ -507,7 +539,8 @@
             "s22"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Light bars",
@@ -522,6 +555,14 @@
           "basis": "team",
           "src": [
             "s29"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "driver-status-indicator",
+          "facts": [
+            0
           ]
         }
       ]

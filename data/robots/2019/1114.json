@@ -1,0 +1,240 @@
+{
+  "id": "2019-1114",
+  "season": 2019,
+  "team": "1114",
+  "team_name": "Simbotics",
+  "robot_name": "Simbot Snowstorm",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 1114 in 2019",
+      "url": "https://www.thebluealliance.com/team/1114/2019",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Curie Division 2019",
+      "url": "https://www.thebluealliance.com/event/2019cur",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Team 1114 2019 CAD listing: Comp Robot",
+      "url": "https://grabcad.com/library/simbotics-frc-1114-2019-competition-robot-simbot-snowstorm-1",
+      "publisher": "grabcad.com",
+      "read": "2026-12-19"
+    },
+    "s4": {
+      "title": "Simbot Snowstorm robot board",
+      "url": "https://assets.simbotics.org/files/robot-boards/2019-snowstorm.pdf",
+      "publisher": "Team 1114",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "66-4-1 in official play. No. 3 in pooled Championship division OPR (45.91, Curie).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "bet": [
+      {
+        "text": "Snowstorm used a full-width intake that centered cargo and an elevator that reached the entire rocket.",
+        "basis": "team",
+        "src": [
+          "s4"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Drivebase",
+      "type": "six-wheel tank drive",
+      "does": [
+        "drive"
+      ],
+      "pieces": [],
+      "serves": [],
+      "facts": [
+        {
+          "text": "Six-wheel tank drive with omni wheels at the ends and traction wheels in the center.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ]
+        },
+        {
+          "text": "Theoretical free speed",
+          "basis": "team",
+          "src": [
+            "s4"
+          ],
+          "value": 14.5,
+          "unit": "ft/s"
+        }
+      ],
+      "design_types": [
+        {
+          "id": "differential-drive",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cascade elevator",
+      "type": "two-stage cascade driven on both sides",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "cargo",
+        "hatch-panel"
+      ],
+      "serves": [
+        "hatch",
+        "cargo-score"
+      ],
+      "facts": [
+        {
+          "text": "A two-stage cascaded elevator reaches the cargo ship and all rocket levels.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ]
+        },
+        {
+          "text": "A crossbar connects the two side gearboxes to distribute drive evenly and a constant-force spring assists the motors.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "cascade-elevator",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Floor cargo intake",
+      "type": "full-width angled rollers",
+      "does": [
+        "acquire"
+      ],
+      "pieces": [
+        "cargo"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "Four outer mecanum wheels pull cargo inward around a center omni wheel. Tests found the most consistent acquisition at half power.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "omni-roller-guide",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chain bar climber",
+      "type": "chassis-integrated chain bar",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [
+        "hab-3"
+      ],
+      "facts": [
+        {
+          "text": "A chain bar climber integrated with the drivebase uses four 775 motors.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ]
+        },
+        {
+          "text": "Claimed climb time",
+          "basis": "team",
+          "src": [
+            "s4"
+          ],
+          "value": 2.5,
+          "unit": "s"
+        }
+      ],
+      "design_types": []
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [
+      {
+        "what": "Comp Robot",
+        "url": "https://grabcad.com/library/simbotics-frc-1114-2019-competition-robot-simbot-snowstorm-1",
+        "format": "STEP/IGES",
+        "state": "listed",
+        "src": "s3"
+      }
+    ],
+    "graphics": [],
+    "documents": [
+      {
+        "what": "Snowstorm subsystem display board",
+        "url": "https://assets.simbotics.org/files/robot-boards/2019-snowstorm.pdf",
+        "format": "PDF",
+        "state": "opened",
+        "src": "s4"
+      }
+    ],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and event pages",
+    "Historical FRC community CAD index",
+    "Team robot archive and Snowstorm subsystem display board"
+  ],
+  "results": {
+    "division": "Curie",
+    "division_opr": 45.91,
+    "opr_rank": 3,
+    "record": "66-4-1",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

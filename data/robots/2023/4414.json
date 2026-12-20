@@ -467,6 +467,14 @@
             "s11"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -585,6 +593,26 @@
             "s28"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            2
+          ]
+        },
+        {
+          "id": "continuous-elevator",
+          "facts": [
+            2
+          ]
+        },
+        {
+          "id": "constant-force-spring",
+          "facts": [
+            6
+          ]
+        }
       ]
     },
     {
@@ -656,6 +684,14 @@
             "s14"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "pivoting-arm",
+          "facts": [
+            4
+          ]
+        }
       ]
     },
     {
@@ -701,6 +737,14 @@
           "basis": "team",
           "src": [
             "s9"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            1
           ]
         }
       ]
@@ -801,7 +845,8 @@
             "s30"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

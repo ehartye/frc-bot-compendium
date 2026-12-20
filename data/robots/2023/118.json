@@ -294,6 +294,14 @@
             "s4"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -342,6 +350,20 @@
           "basis": "team",
           "src": [
             "s7"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "pivoting-arm",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "telescoping-slide",
+          "facts": [
+            1
           ]
         }
       ]
@@ -418,6 +440,14 @@
             "s7"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -474,6 +504,14 @@
             "s6"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -526,7 +564,8 @@
             "s7"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Swiper",
@@ -604,6 +643,14 @@
             "s6"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "vacuum-gripper",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -653,6 +700,14 @@
             "s7"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "four-bar-linkage",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -697,7 +752,8 @@
             "s10"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Dead-shaft end bolts",
@@ -728,7 +784,8 @@
             "s11"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Avionics",
@@ -752,7 +809,8 @@
             "s7"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Software",
@@ -785,7 +843,8 @@
             "s7"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

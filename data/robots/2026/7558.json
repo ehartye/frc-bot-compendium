@@ -155,6 +155,20 @@
             "s3"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "belly-pan",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -219,6 +233,14 @@
             "s8"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -268,7 +290,8 @@
             "s3"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Indexer",
@@ -304,6 +327,14 @@
           "basis": "team",
           "src": [
             "s3"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
           ]
         }
       ]
@@ -343,6 +374,14 @@
           "basis": "team",
           "src": [
             "s8"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
           ]
         }
       ]
@@ -401,6 +440,20 @@
           "value": 26,
           "unit": "deg"
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            2
+          ]
+        },
+        {
+          "id": "flywheel-launcher",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -437,6 +490,14 @@
             "s3"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "lookup-table-control",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -470,6 +531,14 @@
             "s8"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "apriltag-vision",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -496,7 +565,8 @@
             "s8"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

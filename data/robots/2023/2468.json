@@ -158,7 +158,8 @@
             "s9"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Arm and wrist",
@@ -194,6 +195,14 @@
           "basis": "team",
           "src": [
             "s9"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "chain-drive",
+          "facts": [
+            1
           ]
         }
       ]
@@ -245,6 +254,20 @@
             "s9"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            1
+          ]
+        },
+        {
+          "id": "cascade-elevator",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -282,7 +305,8 @@
             "s9"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Path planner",
@@ -308,7 +332,8 @@
             "s9"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

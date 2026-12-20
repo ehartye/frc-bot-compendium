@@ -465,6 +465,14 @@
             "s17"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -554,6 +562,26 @@
             "s20"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "linear-slide",
+          "facts": [
+            1
+          ]
+        },
+        {
+          "id": "rack-and-pinion",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -635,6 +663,14 @@
           "basis": "team",
           "src": [
             "s10"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            1
           ]
         }
       ]
@@ -749,7 +785,8 @@
             "s13"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Laterator",
@@ -853,6 +890,20 @@
             "s29"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            4
+          ]
+        },
+        {
+          "id": "cascade-elevator",
+          "facts": [
+            4
+          ]
+        }
       ]
     },
     {
@@ -943,7 +994,8 @@
             "s34"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Superstructure state machine",
@@ -983,6 +1035,14 @@
             "s9"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "state-machine",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -1017,6 +1077,14 @@
           "basis": "team",
           "src": [
             "s9"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "trajectory-following",
+          "facts": [
+            1
           ]
         }
       ]
@@ -1069,6 +1137,14 @@
             "s37"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "vision-odometry-fusion",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -1103,7 +1179,8 @@
             "s39"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

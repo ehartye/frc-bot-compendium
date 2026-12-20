@@ -331,6 +331,14 @@
             "s12"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -440,7 +448,8 @@
             "s18"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Claw",
@@ -507,7 +516,8 @@
             "s21"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Drivetrain",
@@ -523,6 +533,14 @@
           "src": [
             "s5",
             "s15"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
           ]
         }
       ]
@@ -579,6 +597,20 @@
             "s22"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "apriltag-vision",
+          "facts": [
+            2
+          ]
+        },
+        {
+          "id": "retroreflective-vision",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -605,7 +637,8 @@
             "s11"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Driver-station PCB",
@@ -638,7 +671,8 @@
             "s11"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Frame and layout",
@@ -688,7 +722,8 @@
             "s6"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Ten-motor swerve (offseason)",
@@ -769,6 +804,14 @@
           "basis": "team",
           "src": [
             "s26"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            2
           ]
         }
       ]

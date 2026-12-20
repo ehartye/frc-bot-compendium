@@ -679,6 +679,14 @@
             "s20"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            4
+          ]
+        }
       ]
     },
     {
@@ -746,6 +754,14 @@
           "basis": "team",
           "src": [
             "s23"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "box-tube-frame",
+          "facts": [
+            3
           ]
         }
       ]
@@ -878,6 +894,14 @@
             "s10"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -946,6 +970,14 @@
           "src": [
             "s17",
             "s18"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            1
           ]
         }
       ]
@@ -1055,6 +1087,20 @@
             "s31"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            5
+          ]
+        },
+        {
+          "id": "constant-force-spring",
+          "facts": [
+            5
+          ]
+        }
       ]
     },
     {
@@ -1088,7 +1134,8 @@
             "s4"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Differential Gearbox & Yoke",
@@ -1170,6 +1217,14 @@
           "basis": "team",
           "src": [
             "s36"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "chain-drive",
+          "facts": [
+            1
           ]
         }
       ]
@@ -1283,6 +1338,14 @@
             "s48"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -1330,6 +1393,20 @@
           "basis": "team",
           "src": [
             "s4"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "constant-force-spring",
+          "facts": [
+            2
+          ]
+        },
+        {
+          "id": "linear-slide",
+          "facts": [
+            2
           ]
         }
       ]
@@ -1431,6 +1508,26 @@
             "s57"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "apriltag-vision",
+          "facts": [
+            1
+          ]
+        },
+        {
+          "id": "game-piece-vision",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "trajectory-following",
+          "facts": [
+            3
+          ]
+        }
       ]
     },
     {
@@ -1512,7 +1609,8 @@
             "s64"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

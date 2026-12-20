@@ -471,6 +471,14 @@
             "s34"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -518,6 +526,20 @@
             "s35"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "omni-roller-guide",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -556,7 +578,8 @@
             "s35"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Shooter and hood",
@@ -626,6 +649,14 @@
           "basis": "team",
           "src": [
             "s35"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "adjustable-hood",
+          "facts": [
+            3
           ]
         }
       ]
@@ -698,6 +729,32 @@
           "value": 7,
           "unit": "s"
         }
+      ],
+      "design_types": [
+        {
+          "id": "telescoping-slide",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "winch",
+          "facts": [
+            3
+          ]
+        },
+        {
+          "id": "hook-engagement",
+          "facts": [
+            2
+          ]
+        },
+        {
+          "id": "constant-force-spring",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -736,7 +793,8 @@
             "s4"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Parallel plate structure",
@@ -785,7 +843,8 @@
             "s37"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

@@ -412,6 +412,14 @@
             "s20"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -475,6 +483,20 @@
             "s22"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            2
+          ]
+        },
+        {
+          "id": "constant-force-spring",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -518,6 +540,14 @@
           "src": [
             "s5",
             "s13"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "pivoting-arm",
+          "facts": [
+            0
           ]
         }
       ]
@@ -577,7 +607,8 @@
             "s27"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Coral Intake",
@@ -700,6 +731,20 @@
             "s26"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            1
+          ]
+        },
+        {
+          "id": "belt-conveyor",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -768,6 +813,14 @@
           "basis": "team",
           "src": [
             "s13"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
           ]
         }
       ]
@@ -848,7 +901,8 @@
             "s13"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Climb",
@@ -904,6 +958,14 @@
             "s13"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "winch",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -935,7 +997,8 @@
             "s13"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Automated scoring",
@@ -997,7 +1060,8 @@
             "s13"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Lua configuration",
@@ -1041,7 +1105,8 @@
             "s31"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

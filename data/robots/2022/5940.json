@@ -254,6 +254,14 @@
             "s6"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -324,6 +332,26 @@
           "value": 30.5,
           "unit": "in"
         }
+      ],
+      "design_types": [
+        {
+          "id": "four-bar-linkage",
+          "facts": [
+            2
+          ]
+        },
+        {
+          "id": "roller-contact",
+          "facts": [
+            1
+          ]
+        },
+        {
+          "id": "omni-roller-guide",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -379,6 +407,26 @@
             "s20"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "belt-conveyor",
+          "facts": [
+            2
+          ]
+        },
+        {
+          "id": "beam-break",
+          "facts": [
+            1
+          ]
+        },
+        {
+          "id": "color-sensing",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -422,6 +470,14 @@
           "basis": "team",
           "src": [
             "s6"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "flywheel-launcher",
+          "facts": [
+            2
           ]
         }
       ]
@@ -469,6 +525,14 @@
           "basis": "team",
           "src": [
             "s6"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "rack-and-pinion",
+          "facts": [
+            0
           ]
         }
       ]
@@ -523,7 +587,8 @@
             "s6"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Climber",
@@ -589,6 +654,14 @@
             "s6",
             "s4",
             "s16"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "hook-engagement",
+          "facts": [
+            1
           ]
         }
       ]

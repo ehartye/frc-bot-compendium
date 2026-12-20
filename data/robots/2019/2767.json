@@ -1,0 +1,155 @@
+{
+  "id": "2019-2767",
+  "season": 2019,
+  "team": "2767",
+  "team_name": "Stryke Force",
+  "robot_name": "Payload",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 2767 in 2019",
+      "url": "https://www.thebluealliance.com/team/2767/2019",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Curie Division 2019",
+      "url": "https://www.thebluealliance.com/event/2019cur",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Team 2767 2019 CAD listing: 2019 Swerve Drive CAD",
+      "url": "https://grabcad.com/library/strykeforce-2019-swerve-cad-1",
+      "publisher": "grabcad.com",
+      "read": "2026-12-19"
+    },
+    "s4": {
+      "title": "Third Coast swerve drive design description",
+      "url": "https://www.strykeforce.org/documents/1/Mechanical_Design_Description_of_Stryke_Force_Swerve_Drive_Units.pdf",
+      "publisher": "Stryke Force",
+      "read": "2026-12-19"
+    },
+    "s5": {
+      "title": "Team 2767 2019 robot image linked by The Blue Alliance",
+      "url": "https://i.imgur.com/XRiCH8g.jpg",
+      "publisher": "The Blue Alliance contributor",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "58-14-0 in official play. No. 19 in pooled Championship division OPR (39.92, Curie).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Drivetrain",
+      "type": "Third Coast swerve modules",
+      "does": [
+        "drive"
+      ],
+      "pieces": [],
+      "serves": [],
+      "facts": [
+        {
+          "text": "The team published the mechanical design of its 2019 Third Coast swerve units.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Platform climb",
+      "type": "robot supported by downward-extending stilts",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [
+        "hab-3"
+      ],
+      "facts": [
+        {
+          "text": "The robot photo shows long slender supports extending below the chassis as it rests against a practice platform.",
+          "basis": "observer",
+          "src": [
+            "s5"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "climbing-stilt",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [
+      {
+        "what": "2019 Swerve Drive CAD",
+        "url": "https://grabcad.com/library/strykeforce-2019-swerve-cad-1",
+        "format": "STEP/IGES",
+        "state": "listed",
+        "src": "s3"
+      }
+    ],
+    "graphics": [
+      {
+        "what": "Robot image linked by The Blue Alliance",
+        "url": "https://i.imgur.com/XRiCH8g.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "s5"
+      }
+    ],
+    "documents": [
+      {
+        "what": "Third Coast swerve module design",
+        "url": "https://www.strykeforce.org/documents/1/Mechanical_Design_Description_of_Stryke_Force_Swerve_Drive_Units.pdf",
+        "format": "PDF",
+        "state": "opened",
+        "src": "s4"
+      }
+    ],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and event pages",
+    "Historical FRC community CAD index",
+    "Team drivetrain documentation and photograph of the robot on its practice platform"
+  ],
+  "results": {
+    "division": "Curie",
+    "division_opr": 39.92,
+    "opr_rank": 19,
+    "record": "58-14-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

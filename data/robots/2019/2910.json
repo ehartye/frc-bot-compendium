@@ -1,0 +1,200 @@
+{
+  "id": "2019-2910",
+  "season": 2019,
+  "team": "2910",
+  "team_name": "Jack in the Bot",
+  "robot_name": "Jordan",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 2910 in 2019",
+      "url": "https://www.thebluealliance.com/team/2910/2019",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Newton Division 2019",
+      "url": "https://www.thebluealliance.com/event/2019new",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Team 2910 2019 CAD listing: Comp Robot",
+      "url": "https://www.chiefdelphi.com/t/2910-cad-release-2019/357461",
+      "publisher": "www.chiefdelphi.com",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "74-11-0 in official play. No. 2 in pooled Championship division OPR (46.99, Newton).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "changed": [
+      {
+        "text": "The team says bodywork around the NEO motors stopped the clipping damage it saw at its first event. It also added front HAB support cylinders to climb with 1323.",
+        "basis": "team",
+        "src": [
+          "s3"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Swerve drivetrain",
+      "type": "swerve",
+      "does": [
+        "drive"
+      ],
+      "pieces": [],
+      "serves": [],
+      "facts": [
+        {
+          "text": "A team member confirms the barriers around the swerve NEO motors protect them at the bumper openings.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "cost": [
+        {
+          "text": "The team recalls approximately seven NEO motors breaking at its first event and no more clipping failures after the change.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cargo rollers",
+      "type": "powered lower roller and sensor-controlled upper roller",
+      "does": [
+        "acquire",
+        "retain",
+        "deliver",
+        "sense"
+      ],
+      "pieces": [
+        "cargo"
+      ],
+      "serves": [
+        "cargo-score"
+      ],
+      "facts": [
+        {
+          "text": "A narrow compliant wheel fits beside the lower roller pulley where a full-width Stealth wheel could not fit.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        },
+        {
+          "text": "The control uses either beam break to detect held cargo, and runs the top roller at low power when holding a ball.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "beam-break",
+          "facts": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "name": "HAB kickstands",
+      "type": "pneumatic support feet",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [
+        "hab-3",
+        "hab-docking"
+      ],
+      "facts": [
+        {
+          "text": "The rear cylinder supports the chassis with the back wheels off the platform, and two front cylinders allow another robot to rest on its bumpers.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "pneumatic-cylinder",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [
+      {
+        "what": "Comp Robot",
+        "url": "https://www.chiefdelphi.com/t/2910-cad-release-2019/357461",
+        "format": "STEP",
+        "state": "listed",
+        "src": "s3"
+      }
+    ],
+    "graphics": [
+      {
+        "what": "Image listed on the team-season page",
+        "url": "https://imgur.com/89Ow3mW",
+        "format": "image",
+        "state": "listed",
+        "src": "s1"
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and event pages",
+    "Historical FRC community CAD index",
+    "Team CAD release, replies 5, 7, 9 and 12"
+  ],
+  "results": {
+    "division": "Newton",
+    "division_opr": 46.99,
+    "opr_rank": 2,
+    "record": "74-11-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

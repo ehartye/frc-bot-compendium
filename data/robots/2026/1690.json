@@ -495,6 +495,14 @@
             "s27"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -548,7 +556,8 @@
             "s35"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Intake",
@@ -605,6 +614,14 @@
             "s37"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -639,6 +656,14 @@
           "basis": "team",
           "src": [
             "s36"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            1
           ]
         }
       ]
@@ -719,6 +744,20 @@
             "s14"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "roller-hopper-floor",
+          "facts": [
+            5
+          ]
+        }
       ]
     },
     {
@@ -773,6 +812,14 @@
             "s40"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "belt-conveyor",
+          "facts": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -807,6 +854,14 @@
           "basis": "team",
           "src": [
             "s38"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
           ]
         }
       ]
@@ -852,6 +907,14 @@
           "basis": "team",
           "src": [
             "s41"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            2
           ]
         }
       ]
@@ -951,6 +1014,20 @@
             "s36"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "rotary-turret",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "flywheel-launcher",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -992,6 +1069,14 @@
           "basis": "team",
           "src": [
             "s45"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "rotary-turret",
+          "facts": [
+            1
           ]
         }
       ]
@@ -1043,6 +1128,14 @@
             "s21"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "encoder-feedback",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -1080,7 +1173,8 @@
             "s14"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Shoot-on-the-move simulation",
@@ -1170,7 +1264,8 @@
             "s49"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Turret camera",
@@ -1212,6 +1307,14 @@
             "s50"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "apriltag-vision",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -1235,7 +1338,8 @@
             "s14"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Low battery feedback",
@@ -1269,6 +1373,14 @@
           "basis": "team",
           "src": [
             "s51"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "driver-status-indicator",
+          "facts": [
+            0
           ]
         }
       ]

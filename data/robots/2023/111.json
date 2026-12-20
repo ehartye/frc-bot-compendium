@@ -553,6 +553,14 @@
           "value": 13,
           "unit": "motors"
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -642,6 +650,14 @@
             "s30"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "constant-force-spring",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -724,6 +740,14 @@
             "s16"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "pivoting-arm",
+          "facts": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -782,7 +806,8 @@
             "s36"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Gripper",
@@ -884,6 +909,14 @@
             "s45"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -940,7 +973,8 @@
             "s36"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "AprilTag auto align",
@@ -1005,6 +1039,14 @@
             "s36"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "apriltag-vision",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -1036,7 +1078,8 @@
             "s42"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

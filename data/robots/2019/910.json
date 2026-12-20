@@ -1,0 +1,99 @@
+{
+  "id": "2019-910",
+  "season": 2019,
+  "team": "910",
+  "team_name": "The Foley Freeze",
+  "robot_name": null,
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 910 in 2019",
+      "url": "https://www.thebluealliance.com/team/910/2019",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Archimedes Division 2019",
+      "url": "https://www.thebluealliance.com/event/2019arc",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Team 910 2019 robot image linked by The Blue Alliance",
+      "url": "https://i.imgur.com/8W1GVeL.jpg",
+      "publisher": "The Blue Alliance contributor",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "50-29-2 in official play. No. 6 in pooled Championship division OPR (43.93, Archimedes).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Scoring elevator",
+      "type": "guided vertical carriage",
+      "does": [
+        "position"
+      ],
+      "pieces": [],
+      "serves": [],
+      "facts": [
+        {
+          "text": "The pit photograph shows a game-piece mechanism at the foot of two upright blue rail members. The carriage lift transmission is not resolved in this view.",
+          "basis": "observer",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Robot image linked by The Blue Alliance",
+        "url": "https://i.imgur.com/8W1GVeL.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "s3"
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and event pages",
+    "Historical FRC community CAD index",
+    "Event profile and opened competition robot image"
+  ],
+  "results": {
+    "division": "Archimedes",
+    "division_opr": 43.93,
+    "opr_rank": 6,
+    "record": "50-29-2",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

@@ -483,6 +483,14 @@
             "s30"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -595,6 +603,14 @@
             "s17"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "planetary-reduction",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -686,6 +702,14 @@
             "s16"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "flywheel-launcher",
+          "facts": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -731,6 +755,20 @@
           "basis": "team",
           "src": [
             "s18"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            1
+          ]
+        },
+        {
+          "id": "beam-break",
+          "facts": [
+            2
           ]
         }
       ]
@@ -840,6 +878,26 @@
             "s28"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "passive-guide",
+          "facts": [
+            2
+          ]
+        },
+        {
+          "id": "beam-break",
+          "facts": [
+            4
+          ]
+        }
       ]
     },
     {
@@ -882,6 +940,14 @@
           "basis": "team",
           "src": [
             "s26"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "hook-engagement",
+          "facts": [
+            0
           ]
         }
       ]
@@ -953,7 +1019,8 @@
             "s28"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Auto aim",
@@ -1031,6 +1098,20 @@
             "s33"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "apriltag-vision",
+          "facts": [
+            3
+          ]
+        },
+        {
+          "id": "lookup-table-control",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -1069,6 +1150,14 @@
           "basis": "team",
           "src": [
             "s25"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "game-piece-vision",
+          "facts": [
+            0
           ]
         }
       ]
@@ -1127,7 +1216,8 @@
             "s33"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

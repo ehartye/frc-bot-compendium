@@ -691,6 +691,14 @@
             "s27"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "encoder-feedback",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -771,6 +779,14 @@
           "basis": "team",
           "src": [
             "s32"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "belly-pan",
+          "facts": [
+            6
           ]
         }
       ]
@@ -856,6 +872,14 @@
             "s38"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -934,6 +958,14 @@
           "basis": "team",
           "src": [
             "s31"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            6
           ]
         }
       ]
@@ -1055,6 +1087,20 @@
             "s15"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            2
+          ]
+        },
+        {
+          "id": "flywheel-launcher",
+          "facts": [
+            9
+          ]
+        }
       ]
     },
     {
@@ -1128,6 +1174,20 @@
             "s72"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "pivoting-arm",
+          "facts": [
+            4
+          ]
+        },
+        {
+          "id": "rack-and-pinion",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -1162,6 +1222,14 @@
           "basis": "team",
           "src": [
             "s53"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "linear-slide",
+          "facts": [
+            0
           ]
         }
       ]
@@ -1243,6 +1311,26 @@
             "s57"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "four-bar-linkage",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "winch",
+          "facts": [
+            2
+          ]
+        },
+        {
+          "id": "hook-engagement",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -1296,6 +1384,14 @@
           "basis": "team",
           "src": [
             "s57"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "constant-force-spring",
+          "facts": [
+            0
           ]
         }
       ]
@@ -1379,7 +1475,8 @@
           "value": 35,
           "unit": "fps"
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Shooting on the move",
@@ -1427,7 +1524,8 @@
             "s65"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Note detection",
@@ -1471,6 +1569,14 @@
           "src": [
             "s66",
             "s67"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "game-piece-vision",
+          "facts": [
+            2
           ]
         }
       ]
@@ -1544,7 +1650,8 @@
             "s69"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

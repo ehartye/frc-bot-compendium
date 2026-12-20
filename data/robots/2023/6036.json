@@ -219,6 +219,14 @@
           "value": 4,
           "unit": "modules"
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -300,6 +308,14 @@
             "s16"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "pivoting-arm",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -345,7 +361,8 @@
             "s11"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Cube intake",
@@ -402,7 +419,8 @@
             "s11"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Automatic placement",
@@ -476,6 +494,14 @@
             "s18"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "apriltag-vision",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -527,7 +553,8 @@
             "s12"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Status screen",
@@ -574,7 +601,8 @@
             "s19"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Arm at one end",
@@ -600,7 +628,8 @@
             "s11"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

@@ -1,0 +1,173 @@
+{
+  "id": "2019-2481",
+  "season": 2019,
+  "team": "2481",
+  "team_name": "Roboteers",
+  "robot_name": "Cpl. Baker",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 2481 in 2019",
+      "url": "https://www.thebluealliance.com/team/2481/2019",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Archimedes Division 2019",
+      "url": "https://www.thebluealliance.com/event/2019arc",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Roboteers robot history: Cpl. Baker",
+      "url": "https://team2481.com/history/",
+      "publisher": "Team 2481",
+      "read": "2026-12-19"
+    },
+    "s4": {
+      "title": "Team 2481 2019 robot image linked by The Blue Alliance",
+      "url": "https://i.imgur.com/kRtJTEF.jpg",
+      "publisher": "The Blue Alliance contributor",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "35-12-1 in official play. No. 8 in pooled Championship division OPR (43.47, Archimedes).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "endgame": [
+      {
+        "text": "The team says it shifted center of gravity to enable two robots to climb.",
+        "basis": "team",
+        "src": [
+          "s3"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Drivetrain",
+      "type": "swerve",
+      "does": [
+        "drive"
+      ],
+      "pieces": [],
+      "serves": [],
+      "facts": [
+        {
+          "text": "The team identifies the 2019 drivetrain as swerve.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Piece alignment",
+      "type": "tape-line detection for side-to-side positioning",
+      "does": [
+        "sense",
+        "position"
+      ],
+      "pieces": [
+        "cargo",
+        "hatch-panel"
+      ],
+      "serves": [
+        "hatch",
+        "cargo-score"
+      ],
+      "facts": [
+        {
+          "text": "Tape line detection guided lateral positioning for both cargo and hatch panels.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "tape-line-sensing",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Scoring elevator",
+      "type": "guided vertical carriage",
+      "does": [
+        "position"
+      ],
+      "pieces": [],
+      "serves": [],
+      "facts": [
+        {
+          "text": "A raised carriage sits between the straight upright tracks in the team's robot photograph.",
+          "basis": "observer",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Robot image linked by The Blue Alliance",
+        "url": "https://i.imgur.com/kRtJTEF.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "s4"
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and event pages",
+    "Historical FRC community CAD index",
+    "Team history and published robot image"
+  ],
+  "results": {
+    "division": "Archimedes",
+    "division_opr": 43.47,
+    "opr_rank": 8,
+    "record": "35-12-1",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

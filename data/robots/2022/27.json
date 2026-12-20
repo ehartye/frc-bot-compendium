@@ -179,6 +179,14 @@
             "s4"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -215,6 +223,14 @@
           "basis": "team",
           "src": [
             "s10"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
           ]
         }
       ]
@@ -287,6 +303,14 @@
             "s10"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -352,6 +376,20 @@
             "s10"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "flywheel-launcher",
+          "facts": [
+            4
+          ]
+        },
+        {
+          "id": "adjustable-hood",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -412,6 +450,20 @@
           "value": 8,
           "unit": "s"
         }
+      ],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "jaw-gripper",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -429,7 +481,8 @@
             "s10"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [
