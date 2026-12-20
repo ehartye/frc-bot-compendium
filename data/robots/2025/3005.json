@@ -270,6 +270,14 @@
             "s18"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -313,6 +321,14 @@
           "basis": "team",
           "src": [
             "s17"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            2
           ]
         }
       ]
@@ -370,7 +386,8 @@
             "s15"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Coral serializer",
@@ -428,7 +445,8 @@
             "s13"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Coral ejector",
@@ -492,6 +510,20 @@
             "s13"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "beam-break",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -541,6 +573,14 @@
           "src": [
             "s6",
             "s9"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "pivoting-arm",
+          "facts": [
+            0
           ]
         }
       ]
@@ -594,6 +634,14 @@
             "s9"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "hook-engagement",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -627,7 +675,8 @@
             "s13"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Carpet characterization",
@@ -660,7 +709,8 @@
             "s9"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "MaxComposite parts",
@@ -693,7 +743,8 @@
             "s16"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

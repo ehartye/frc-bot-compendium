@@ -633,6 +633,20 @@
             "s14"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "belly-pan",
+          "facts": [
+            6
+          ]
+        }
       ]
     },
     {
@@ -751,6 +765,20 @@
             "s31"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "four-bar-linkage",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -801,6 +829,20 @@
           "basis": "observer",
           "src": [
             "s19"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            1
+          ]
+        },
+        {
+          "id": "omni-roller-guide",
+          "facts": [
+            1
           ]
         }
       ]
@@ -886,6 +928,26 @@
           "basis": "team",
           "src": [
             "s52"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "beam-break",
+          "facts": [
+            2
+          ]
+        },
+        {
+          "id": "color-sensing",
+          "facts": [
+            2
           ]
         }
       ]
@@ -1011,6 +1073,26 @@
             "s60"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "flywheel-launcher",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "adjustable-hood",
+          "facts": [
+            8
+          ]
+        }
       ]
     },
     {
@@ -1071,6 +1153,14 @@
           "basis": "team",
           "src": [
             "s8"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "driver-status-indicator",
+          "facts": [
+            3
           ]
         }
       ]
@@ -1181,6 +1271,32 @@
             "s69"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "pivoting-arm",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "telescoping-slide",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "hook-engagement",
+          "facts": [
+            4
+          ]
+        },
+        {
+          "id": "constant-force-spring",
+          "facts": [
+            6
+          ]
+        }
       ]
     },
     {
@@ -1221,7 +1337,8 @@
             "s41"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

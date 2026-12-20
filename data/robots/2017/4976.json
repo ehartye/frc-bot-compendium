@@ -1,0 +1,81 @@
+{
+  "id": "2017-4976",
+  "season": 2017,
+  "team": "4976",
+  "team_name": "Revolt Robotics",
+  "robot_name": null,
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 4976 in 2017",
+      "url": "https://www.thebluealliance.com/team/4976/2017",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Daly Division 2017",
+      "url": "https://www.thebluealliance.com/event/2017dal",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Revolt suspended from an airship rope",
+      "url": "https://i.imgur.com/aOQaG8El.jpg",
+      "publisher": "Photograph linked from The Blue Alliance",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "52-21-0 in official play. No. 14 in pooled Championship division OPR (148.77, Daly).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "endgame": [
+      {
+        "text": "A match photo shows the robot suspended from the airship rope. The photograph does not resolve the drive mechanism for the climb.",
+        "basis": "inference",
+        "src": [
+          "s3"
+        ]
+      }
+    ]
+  },
+  "functions": [],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Revolt suspended from an airship rope",
+        "url": "https://i.imgur.com/aOQaG8El.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "s3"
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and event pages",
+    "Historical FRC community CAD index",
+    "Team-season photographs inspected for visible mechanism geometry"
+  ],
+  "results": {
+    "division": "Daly",
+    "division_opr": 148.77,
+    "opr_rank": 14,
+    "record": "52-21-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

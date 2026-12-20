@@ -496,6 +496,14 @@
             "s26"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -582,6 +590,14 @@
           "basis": "team",
           "src": [
             "s32"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            1
           ]
         }
       ]
@@ -681,6 +697,14 @@
             "s13"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -761,6 +785,14 @@
           "basis": "team",
           "src": [
             "s44"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "rotary-turret",
+          "facts": [
+            3
           ]
         }
       ]
@@ -844,6 +876,20 @@
             "s23"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "rotary-turret",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "flywheel-launcher",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -882,7 +928,8 @@
             "s12"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Climber",
@@ -910,7 +957,8 @@
             "s51"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Turret tracking",
@@ -968,6 +1016,14 @@
             "s12"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "apriltag-vision",
+          "facts": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -1001,6 +1057,14 @@
             "s12"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "state-machine",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -1027,7 +1091,8 @@
             "s5"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

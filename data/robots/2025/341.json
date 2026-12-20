@@ -324,6 +324,14 @@
           "value": 26.5,
           "unit": "in"
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -357,6 +365,14 @@
           "basis": "team",
           "src": [
             "s5"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "belly-pan",
+          "facts": [
+            0
           ]
         }
       ]
@@ -466,6 +482,14 @@
             "s20"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -507,7 +531,8 @@
             "s5"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Claw",
@@ -604,6 +629,20 @@
             "s5"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "beam-break",
+          "facts": [
+            5
+          ]
+        }
       ]
     },
     {
@@ -688,7 +727,8 @@
             "s25"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Shoulder",
@@ -742,7 +782,8 @@
             "s27"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Wrist",
@@ -793,7 +834,8 @@
           "value": 0.75,
           "unit": "in"
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Climber",
@@ -867,7 +909,8 @@
             "s5"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Superstructure",
@@ -916,7 +959,8 @@
             "s13"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Vision",
@@ -960,7 +1004,8 @@
             "s5"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

@@ -317,6 +317,14 @@
             "s14"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -371,6 +379,14 @@
             "s11"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "beam-break",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -414,6 +430,14 @@
           "basis": "observer",
           "src": [
             "s19"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "pivoting-arm",
+          "facts": [
+            1
           ]
         }
       ]
@@ -498,6 +522,14 @@
             "s14"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -530,7 +562,8 @@
             "s11"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Climber",
@@ -572,6 +605,14 @@
             "s18"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "hook-engagement",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -587,6 +628,20 @@
           "basis": "team",
           "src": [
             "s14"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "apriltag-vision",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "vision-odometry-fusion",
+          "facts": [
+            0
           ]
         }
       ]
@@ -636,7 +691,8 @@
             "s22"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

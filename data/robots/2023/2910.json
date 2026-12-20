@@ -755,6 +755,14 @@
             "s20"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -872,6 +880,26 @@
             "s29"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "pivoting-arm",
+          "facts": [
+            7
+          ]
+        },
+        {
+          "id": "guided-elevator",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "cascade-elevator",
+          "facts": [
+            8
+          ]
+        }
       ]
     },
     {
@@ -976,6 +1004,20 @@
             "s40"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "pivoting-arm",
+          "facts": [
+            1
+          ]
+        },
+        {
+          "id": "chain-drive",
+          "facts": [
+            3
+          ]
+        }
       ]
     },
     {
@@ -1050,6 +1092,14 @@
           "basis": "team",
           "src": [
             "s43"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "rotating-wrist",
+          "facts": [
+            1
           ]
         }
       ]
@@ -1135,6 +1185,14 @@
             "s48"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -1218,7 +1276,8 @@
             "s50"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Arm homing and LEDs",
@@ -1273,6 +1332,20 @@
           "basis": "team",
           "src": [
             "s9"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "encoder-feedback",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "driver-status-indicator",
+          "facts": [
+            3
           ]
         }
       ]
@@ -1349,6 +1422,14 @@
             "s56"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "time-of-flight",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -1401,7 +1482,8 @@
             "s7"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Wiring",
@@ -1450,7 +1532,8 @@
             "s11"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

@@ -1,0 +1,167 @@
+{
+  "id": "2019-225",
+  "season": 2019,
+  "team": "225",
+  "team_name": "TechFire",
+  "robot_name": "Fire & Ice",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 225 in 2019",
+      "url": "https://www.thebluealliance.com/team/225/2019",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Darwin Division 2019",
+      "url": "https://www.thebluealliance.com/event/2019dar",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "TechFire Fire & Ice reveal and team replies",
+      "url": "https://www.chiefdelphi.com/t/frc-225-techfire-presents-our-2019-robot-fire-ice/350341",
+      "publisher": "TechFire on Chief Delphi",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "50-15-1 in official play. No. 9 in pooled Championship division OPR (43.31, Darwin).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "gave_up": [
+      {
+        "text": "The team planned around possible damage to the extended arm by reinforcing the arm joint and wrist and taking spares.",
+        "basis": "team",
+        "src": [
+          "s3"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Hatch intake",
+      "type": "compliant-wheel hatch gripper",
+      "does": [
+        "acquire",
+        "retain"
+      ],
+      "pieces": [
+        "hatch-panel"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "The team describes compliant wheels spaced close together on the hatch intake.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        },
+        {
+          "text": "Compliant wheel diameter",
+          "basis": "team",
+          "src": [
+            "s3"
+          ],
+          "value": 3,
+          "unit": "in"
+        }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Reach and wrist",
+      "type": "reinforced arm joint and wrist",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "cargo",
+        "hatch-panel"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "The team reinforced the wrist with aluminum where the arm reaches outside the chassis.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        },
+        {
+          "text": "Wrist reinforcement plate thickness",
+          "basis": "team",
+          "src": [
+            "s3"
+          ],
+          "value": 0.25,
+          "unit": "in"
+        }
+      ],
+      "design_types": [
+        {
+          "id": "rotating-wrist",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "cost": [
+        {
+          "text": "The team expected extending outside the frame to expose the arm to defense and kept spare parts.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Image listed on the team-season page",
+        "url": "https://imgur.com/5CIzAnM",
+        "format": "image",
+        "state": "listed",
+        "src": "s1"
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and event pages",
+    "Historical FRC community CAD index",
+    "Team reveal and mechanical notes in replies 8 and 11"
+  ],
+  "results": {
+    "division": "Darwin",
+    "division_opr": 43.31,
+    "opr_rank": 9,
+    "record": "50-15-1",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

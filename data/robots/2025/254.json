@@ -553,6 +553,14 @@
             "s25"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -700,6 +708,14 @@
             "s30"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -756,7 +772,8 @@
             "s18"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Indexer",
@@ -802,6 +819,20 @@
           "basis": "team",
           "src": [
             "s1"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "beam-break",
+          "facts": [
+            2
           ]
         }
       ]
@@ -880,6 +911,14 @@
           "basis": "team",
           "src": [
             "s20"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "continuous-elevator",
+          "facts": [
+            2
           ]
         }
       ]
@@ -999,6 +1038,20 @@
             "s38"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "rotating-wrist",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "beam-break",
+          "facts": [
+            3
+          ]
+        }
       ]
     },
     {
@@ -1080,6 +1133,14 @@
             "s1"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "winch",
+          "facts": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -1154,6 +1215,26 @@
             "s43"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "apriltag-vision",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "wheel-odometry",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "gyro-feedback",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -1214,7 +1295,8 @@
             "s15"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Tele-op state machine",
@@ -1273,7 +1355,8 @@
             "s46"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Electronics and CAN",
@@ -1298,13 +1381,13 @@
           ]
         },
         {
-          "text": "Kraken power terminals are tightened past the recommended 0.9 N\u00b7m, which loosened over time, to",
+          "text": "Kraken power terminals are tightened past the recommended 0.9 N·m, which loosened over time, to",
           "basis": "team",
           "src": [
             "s12"
           ],
           "value": 1.2,
-          "unit": "N\u00b7m"
+          "unit": "N·m"
         },
         {
           "text": "CAN wires ride on top of power wires where possible, with sleeves and edge tape against sharp edges and hot glue on almost all connections; panels and mounts shield wires from falling coral",
@@ -1316,13 +1399,14 @@
       ],
       "cost": [
         {
-          "text": "Another team warns that some of its terminals came off the motor circuit board even at 0.9 N\u00b7m",
+          "text": "Another team warns that some of its terminals came off the motor circuit board even at 0.9 N·m",
           "basis": "observer",
           "src": [
             "s50"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

@@ -1,0 +1,135 @@
+{
+  "id": "2020-2910",
+  "season": 2020,
+  "team": "2910",
+  "team_name": "Jack in the Bot",
+  "robot_name": "Grond",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 2910 in 2020",
+      "url": "https://www.thebluealliance.com/team/2910/2020",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "PNW District Glacier Peak Event",
+      "url": "https://www.thebluealliance.com/event/2020wasno",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Jack in the Bot competition history, 2020",
+      "url": "https://frcteam2910.org/competition-history/",
+      "publisher": "Team 2910",
+      "read": "2026-12-19"
+    },
+    "s4": {
+      "title": "FIRST 2020 awards for Team 2910",
+      "url": "https://frc-events.firstinspires.org/2020/team/2910",
+      "publisher": "FIRST",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "33-3-0 in official play. Won the Glacier Peak and West Valley district events and received the Autonomous Award at both.",
+        "basis": "record",
+        "src": [
+          "s4",
+          "s1"
+        ]
+      }
+    ],
+    "bet": [
+      {
+        "text": "Start the season with a simple competitive robot that could shoot in auto and climb. Add the control panel capability later.",
+        "basis": "team",
+        "src": [
+          "s3"
+        ]
+      }
+    ],
+    "auto": [
+      {
+        "text": "Grond debuted with a seven-Power-Cell autonomous routine, according to the team.",
+        "basis": "team",
+        "src": [
+          "s3"
+        ]
+      }
+    ],
+    "changed": [
+      {
+        "text": "The team added the control-panel manipulator after the robot's debut.",
+        "basis": "team",
+        "src": [
+          "s3"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Drivetrain",
+      "does": [
+        "drive"
+      ],
+      "type": "SDS MK2 swerve",
+      "facts": [
+        {
+          "text": "Swerve Drive Specialties MK2 modules used Falcon motors.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [
+        "initiation-line"
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [],
+    "documents": [
+      {
+        "what": "Jack in the Bot competition history, 2020",
+        "url": "https://frcteam2910.org/competition-history/",
+        "format": "web page",
+        "state": "opened",
+        "src": "s3"
+      }
+    ],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season record and published team design material",
+    "Jack in the Bot competition history, 2020"
+  ],
+  "results": {
+    "division": null,
+    "division_opr": null,
+    "opr_rank": null,
+    "record": "33-3-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2",
+      "s4"
+    ],
+    "selection": "Won two played Pacific Northwest district events."
+  }
+}

@@ -286,6 +286,14 @@
             "s9"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -322,7 +330,8 @@
             "s9"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Elevator",
@@ -388,7 +397,8 @@
             "s14"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Arm",
@@ -426,7 +436,8 @@
             "s9"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Claw",
@@ -491,7 +502,8 @@
             "s14"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Climber",
@@ -524,6 +536,20 @@
           "basis": "team",
           "src": [
             "s9"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "four-bar-linkage",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "over-center-linkage",
+          "facts": [
+            0
           ]
         }
       ]
@@ -588,7 +614,8 @@
             "s18"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Drivebase",
@@ -605,6 +632,14 @@
             "s19",
             "s20",
             "s21"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
           ]
         }
       ]

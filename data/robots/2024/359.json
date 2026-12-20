@@ -236,6 +236,14 @@
             "s4"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -284,6 +292,14 @@
           "basis": "team",
           "src": [
             "s4"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "pivoting-arm",
+          "facts": [
+            1
           ]
         }
       ]
@@ -344,7 +360,8 @@
             "s4"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Wrist",
@@ -384,7 +401,8 @@
             "s4"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Intake",
@@ -451,6 +469,14 @@
             "s10"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -498,7 +524,8 @@
             "s4"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Climber",
@@ -582,6 +609,26 @@
             "s12"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "winch",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "hook-engagement",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "constant-force-spring",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -611,6 +658,20 @@
           "basis": "team",
           "src": [
             "s4"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "game-piece-vision",
+          "facts": [
+            1
+          ]
+        },
+        {
+          "id": "vision-odometry-fusion",
+          "facts": [
+            2
           ]
         }
       ]
@@ -646,7 +707,8 @@
             "s8"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

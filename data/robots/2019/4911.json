@@ -1,0 +1,112 @@
+{
+  "id": "2019-4911",
+  "season": 2019,
+  "team": "4911",
+  "team_name": "CyberKnights",
+  "robot_name": null,
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 4911 in 2019",
+      "url": "https://www.thebluealliance.com/team/4911/2019",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Carver Division 2019",
+      "url": "https://www.thebluealliance.com/event/2019carv",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Team 4911 2019 robot image linked by The Blue Alliance",
+      "url": "https://i.imgur.com/ndLTmwu.jpg",
+      "publisher": "The Blue Alliance contributor",
+      "read": "2026-12-19"
+    },
+    "s4": {
+      "title": "CyberKnights 2019 robot reveal",
+      "url": "https://www.youtube.com/watch?v=hGVAyfLvTcw",
+      "publisher": "Team 4911",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "52-24-0 in official play. No. 14 in pooled Championship division OPR (41.28, Carver).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Scoring elevator",
+      "type": "guided vertical carriage",
+      "does": [
+        "position"
+      ],
+      "pieces": [],
+      "serves": [],
+      "facts": [
+        {
+          "text": "In the rendered assembly, the cargo-handling head sits on a carriage partway up a straight vertical tower.",
+          "basis": "observer",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Robot image linked by The Blue Alliance",
+        "url": "https://i.imgur.com/ndLTmwu.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "s3"
+      },
+      {
+        "what": "CyberKnights 2019 team reveal video",
+        "url": "https://www.youtube.com/watch?v=hGVAyfLvTcw",
+        "format": "video",
+        "state": "listed",
+        "src": "s4"
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and event pages",
+    "Historical FRC community CAD index",
+    "Event profile and opened competition robot image"
+  ],
+  "results": {
+    "division": "Carver",
+    "division_opr": 41.28,
+    "opr_rank": 14,
+    "record": "52-24-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

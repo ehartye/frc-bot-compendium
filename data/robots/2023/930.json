@@ -140,6 +140,20 @@
             "s4"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "belly-pan",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -211,6 +225,20 @@
             "s8"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            1
+          ]
+        },
+        {
+          "id": "continuous-elevator",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -251,7 +279,8 @@
             "s4"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Belt manipulator",
@@ -315,6 +344,14 @@
             "s5"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "belt-conveyor",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -364,7 +401,8 @@
             "s5"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Position presets",
@@ -407,6 +445,14 @@
           "basis": "team",
           "src": [
             "s5"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "encoder-feedback",
+          "facts": [
+            0
           ]
         }
       ]

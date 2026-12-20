@@ -500,6 +500,14 @@
             "s11"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -531,7 +539,8 @@
             "s4"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Roller floor and indexer",
@@ -619,6 +628,20 @@
             "s53"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            2
+          ]
+        },
+        {
+          "id": "roller-hopper-floor",
+          "facts": [
+            4
+          ]
+        }
       ]
     },
     {
@@ -704,6 +727,14 @@
             "s47"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "flywheel-launcher",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -766,6 +797,14 @@
             "s18"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "apriltag-vision",
+          "facts": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -794,7 +833,8 @@
             "s4"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Swerve drive",
@@ -827,6 +867,14 @@
           "basis": "team",
           "src": [
             "s21"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
           ]
         }
       ]
@@ -876,7 +924,8 @@
             "s51"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

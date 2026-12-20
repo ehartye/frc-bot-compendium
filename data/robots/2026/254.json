@@ -343,6 +343,14 @@
             "s15"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -432,6 +440,14 @@
             "s17"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -493,7 +509,8 @@
             "s18"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Hopper floor",
@@ -621,6 +638,32 @@
             "s22"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "pivoting-arm",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "roller-contact",
+          "facts": [
+            2
+          ]
+        },
+        {
+          "id": "belt-conveyor",
+          "facts": [
+            2
+          ]
+        },
+        {
+          "id": "roller-hopper-floor",
+          "facts": [
+            6
+          ]
+        }
       ]
     },
     {
@@ -728,6 +771,20 @@
             "s25"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            1
+          ]
+        },
+        {
+          "id": "flywheel-launcher",
+          "facts": [
+            6
+          ]
+        }
       ]
     },
     {
@@ -789,6 +846,14 @@
             "s28"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "apriltag-vision",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -834,7 +899,8 @@
             "s31"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Autonomous routines",
@@ -902,7 +968,8 @@
             "s14"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Current limits and battery charge",
@@ -936,7 +1003,8 @@
             "s27"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

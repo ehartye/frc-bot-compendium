@@ -162,6 +162,14 @@
             "s3"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -202,7 +210,8 @@
             "s3"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Polycord conveyor",
@@ -226,7 +235,8 @@
             "s3"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Pivoting arm",
@@ -271,6 +281,14 @@
           "basis": "team",
           "src": [
             "s3"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "pivoting-arm",
+          "facts": [
+            1
           ]
         }
       ]
@@ -318,7 +336,8 @@
             "s9"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Chameleon climber",
@@ -363,6 +382,20 @@
             "s3"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "winch",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "constant-force-spring",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -396,7 +429,8 @@
             "s3"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Procedural autonomous",
@@ -427,7 +461,8 @@
             "s3"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

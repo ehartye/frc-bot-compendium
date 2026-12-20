@@ -318,6 +318,14 @@
             "s5"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -414,6 +422,14 @@
             "s12"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -478,6 +494,20 @@
             "s12"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "roller-hopper-floor",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -529,6 +559,20 @@
           "basis": "team",
           "src": [
             "s5"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            2
+          ]
+        },
+        {
+          "id": "belt-conveyor",
+          "facts": [
+            0
           ]
         }
       ]
@@ -635,6 +679,20 @@
             "s18"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "rotary-turret",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "adjustable-hood",
+          "facts": [
+            6
+          ]
+        }
       ]
     },
     {
@@ -713,6 +771,20 @@
             "s21"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "apriltag-vision",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "vision-odometry-fusion",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -750,6 +822,14 @@
           "basis": "team",
           "src": [
             "s5"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "time-of-flight",
+          "facts": [
+            0
           ]
         }
       ]
@@ -791,7 +871,8 @@
             "s5"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "LEDs and Driver Feedback",
@@ -814,6 +895,14 @@
           "basis": "team",
           "src": [
             "s5"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "driver-status-indicator",
+          "facts": [
+            1
           ]
         }
       ]

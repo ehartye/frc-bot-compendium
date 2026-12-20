@@ -1,0 +1,201 @@
+{
+  "id": "2018-1690",
+  "season": 2018,
+  "team": "1690",
+  "team_name": "Orbit",
+  "robot_name": "Cypher",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 1690 in 2018",
+      "url": "https://www.thebluealliance.com/team/1690/2018",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Carver Division 2018",
+      "url": "https://www.thebluealliance.com/event/2018carv",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Team 1690 2018 CAD listing: Comp Robot",
+      "url": "https://grabcad.com/library/cypher-2",
+      "publisher": "grabcad.com",
+      "read": "2026-12-19"
+    },
+    "s4": {
+      "title": "Orbit's season retrospective, 2018",
+      "url": "https://www.chiefdelphi.com/t/orbit-1690-year-in-review-16-actually/464915/1",
+      "publisher": "Team 1690",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "48-19-0 in official play. No. 6 in pooled Championship division OPR (205.52, Carver).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "bet": [
+      {
+        "text": "Build around a buddy climb in the hope of consistently getting the Face the Boss ranking point.",
+        "basis": "team",
+        "src": [
+          "s4"
+        ]
+      }
+    ],
+    "gave_up": [
+      {
+        "text": "Orbit reports spending substantial design and build time on a buddy mechanism that it could not use at the first event.",
+        "basis": "team",
+        "src": [
+          "s4"
+        ]
+      }
+    ],
+    "changed": [
+      {
+        "text": "Before ISR District Event 3 the team removed the buddy mechanism for a simpler climber. At Championship it tried sharing the rung by paying out rope after hooking. That attempt led to a red card for leaving the climb area.",
+        "basis": "team",
+        "src": [
+          "s4"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Cube elevation",
+      "does": [
+        "position"
+      ],
+      "type": "elevator and arm",
+      "facts": [
+        {
+          "text": "The team says its elevator and arm remained competitive even when the first-event buddy climber was unusable.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [
+        "scale",
+        "switch"
+      ],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Championship climber",
+      "does": [
+        "endgame"
+      ],
+      "type": "rope climber with slack for rung sharing",
+      "facts": [
+        {
+          "text": "After hooking the bar, the climber could release rope while the robot moved sideways to make room for the partner's hook.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [
+        "climb",
+        "face-the-boss"
+      ],
+      "cost": [
+        {
+          "text": "Orbit reports that one qualification attempt moved the robot outside the climb area and led to a red card.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "hook-engagement",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "choice": "Remove the original buddy climber after the first event",
+      "because": "the team could not use it successfully",
+      "basis": "team",
+      "src": [
+        "s4"
+      ],
+      "instead_of": "keep iterating on the initial partner lift"
+    }
+  ],
+  "assets": {
+    "cad": [
+      {
+        "what": "Comp Robot",
+        "url": "https://grabcad.com/library/cypher-2",
+        "format": "solidworks",
+        "state": "listed",
+        "src": "s3"
+      }
+    ],
+    "graphics": [
+      {
+        "what": "Image listed on the team-season page",
+        "url": "https://imgur.com/3H89tDn",
+        "format": "image",
+        "state": "listed",
+        "src": "s1"
+      }
+    ],
+    "documents": [
+      {
+        "what": "Orbit's season retrospective, 2018",
+        "url": "https://www.chiefdelphi.com/t/orbit-1690-year-in-review-16-actually/464915/1",
+        "format": "web page",
+        "state": "opened",
+        "src": "s4"
+      }
+    ],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and event pages",
+    "Historical FRC community CAD index",
+    "Orbit's season retrospective, 2018"
+  ],
+  "results": {
+    "division": "Carver",
+    "division_opr": 205.52,
+    "opr_rank": 6,
+    "record": "48-19-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

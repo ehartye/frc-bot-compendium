@@ -1,0 +1,93 @@
+{
+  "year": 2020,
+  "name": "INFINITE RECHARGE",
+  "manual": {
+    "url": "https://firstfrc.blob.core.windows.net/frc2020/Manual/2020FRCGameSeasonManual.pdf",
+    "publisher": "FIRST",
+    "read": "2026-12-19",
+    "note": "Sections 3.6 and 4.4, including Table 4-2, version 6."
+  },
+  "pieces": [
+    {
+      "id": "power-cell",
+      "shape": "ball",
+      "size": "7 in diameter",
+      "compliance": "medium-bounce foam"
+    }
+  ],
+  "phases": [
+    "auto",
+    "teleop",
+    "endgame"
+  ],
+  "objectives": [
+    {
+      "id": "initiation-line",
+      "label": "Cross the initiation line in auto",
+      "auto_points": 5
+    },
+    {
+      "id": "bottom-port",
+      "label": "Score a Power Cell in the bottom port",
+      "auto_points": 2,
+      "teleop_points": 1
+    },
+    {
+      "id": "outer-port",
+      "label": "Score a Power Cell in the outer port",
+      "auto_points": 4,
+      "teleop_points": 2
+    },
+    {
+      "id": "inner-port",
+      "label": "Score a Power Cell in the inner port",
+      "auto_points": 6,
+      "teleop_points": 3
+    },
+    {
+      "id": "rotation-control",
+      "label": "Rotate the control panel the required number of turns",
+      "teleop_points": 10
+    },
+    {
+      "id": "position-control",
+      "label": "Stop the control panel on the requested color",
+      "teleop_points": 20
+    },
+    {
+      "id": "generator-park",
+      "label": "Park in the rendezvous point",
+      "teleop_points": 5
+    },
+    {
+      "id": "generator-hang",
+      "label": "Hang from the generator switch",
+      "teleop_points": 25
+    },
+    {
+      "id": "generator-level",
+      "label": "Level the switch with at least one robot hanging",
+      "teleop_points": 15
+    },
+    {
+      "id": "shield-operational",
+      "label": "Earn at least 65 endgame points",
+      "note": "One qualification ranking point."
+    },
+    {
+      "id": "shield-energized",
+      "label": "Activate stage 3",
+      "note": "One qualification ranking point."
+    }
+  ],
+  "ranking": {
+    "method": "Played event examples",
+    "note": "COVID-19 caused FIRST to suspend the season and cancel the 2020 FIRST Championship. These robots are selected from played official events and have public design evidence. Their event results are shown without a championship ranking.",
+    "source": {
+      "title": "2021 FIRST Annual Impact Report, FY2020 financials",
+      "url": "https://www.firstinspires.org/hubfs/web/about/report/annual_report_2021.pdf?hsLang=en#page=37",
+      "publisher": "FIRST",
+      "read": "2026-12-19"
+    }
+  }
+}

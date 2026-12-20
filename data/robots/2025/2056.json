@@ -536,6 +536,14 @@
             "s22"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -637,6 +645,26 @@
             "s27"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "pivoting-arm",
+          "facts": [
+            2
+          ]
+        },
+        {
+          "id": "roller-contact",
+          "facts": [
+            1
+          ]
+        },
+        {
+          "id": "beam-break",
+          "facts": [
+            4
+          ]
+        }
       ]
     },
     {
@@ -706,7 +734,8 @@
             "s23"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Coral Cradle",
@@ -758,6 +787,14 @@
           "basis": "team",
           "src": [
             "s21"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "beam-break",
+          "facts": [
+            2
           ]
         }
       ]
@@ -886,6 +923,20 @@
             "s17"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            2
+          ]
+        },
+        {
+          "id": "beam-break",
+          "facts": [
+            4
+          ]
+        }
       ]
     },
     {
@@ -975,6 +1026,20 @@
             "s34"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            6
+          ]
+        },
+        {
+          "id": "timing-belt-drive",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -1045,6 +1110,20 @@
           "basis": "team",
           "src": [
             "s30"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "winch",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "ratchet",
+          "facts": [
+            1
           ]
         }
       ]
@@ -1169,6 +1248,20 @@
             "s45"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "apriltag-vision",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "game-piece-vision",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -1200,6 +1293,14 @@
           "basis": "team",
           "src": [
             "s4"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "driver-status-indicator",
+          "facts": [
+            0
           ]
         }
       ]
@@ -1251,7 +1352,8 @@
             "s21"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

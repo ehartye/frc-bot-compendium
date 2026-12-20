@@ -233,6 +233,14 @@
             "s8"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -294,6 +302,14 @@
             "s11"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -346,6 +362,14 @@
           "basis": "team",
           "src": [
             "s6"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "color-sensing",
+          "facts": [
+            0
           ]
         }
       ]
@@ -401,6 +425,14 @@
             "s6"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "rotary-turret",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -454,6 +486,20 @@
             "s11"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "pivoting-arm",
+          "facts": [
+            2
+          ]
+        },
+        {
+          "id": "constant-force-spring",
+          "facts": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -498,7 +544,8 @@
             "s6"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Wooden structure",
@@ -554,7 +601,8 @@
             "s11"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

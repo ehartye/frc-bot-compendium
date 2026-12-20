@@ -1,0 +1,124 @@
+{
+  "id": "2017-2122",
+  "season": 2017,
+  "team": "2122",
+  "team_name": "Team Tators",
+  "robot_name": null,
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 2122 in 2017",
+      "url": "https://www.thebluealliance.com/team/2122/2017",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Carver Division 2017",
+      "url": "https://www.thebluealliance.com/event/2017carv",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Einstein Field (Houston) 2017",
+      "url": "https://www.thebluealliance.com/event/2017cmptx",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s4": {
+      "title": "Week 6 event preview and observed 2017 Idaho Regional performance",
+      "url": "https://blog.thebluealliance.com/2017/04/05/mountain-mans-summit-week-6/",
+      "publisher": "The Blue Alliance Blog",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "51-18-1 in official play. No. 3 in pooled Championship division OPR (169.12, Carver).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      }
+    ],
+    "changed": [
+      {
+        "text": "The analyst noted that the Tators were collecting gears from the floor and reaching the boiler bonus by the Idaho Regional.",
+        "basis": "observer",
+        "src": [
+          "s4"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Ground gear pickup",
+      "does": [
+        "acquire"
+      ],
+      "type": "floor gear retrieval",
+      "facts": [
+        {
+          "text": "An analyst covering the Idaho Regional reports that the robot could pick up gears from the floor. The exact pickup geometry is not described.",
+          "basis": "observer",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "pieces": [
+        "gear"
+      ],
+      "serves": [
+        "rotor"
+      ],
+      "design_types": []
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Image listed on the team-season page",
+        "url": "https://imgur.com/h7nhlWc",
+        "format": "image",
+        "state": "listed",
+        "src": "s1"
+      }
+    ],
+    "documents": [
+      {
+        "what": "Week 6 event preview and observed 2017 Idaho Regional performance",
+        "url": "https://blog.thebluealliance.com/2017/04/05/mountain-mans-summit-week-6/",
+        "format": "web page",
+        "state": "opened",
+        "src": "s4"
+      }
+    ],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and event pages",
+    "Historical FRC community CAD index",
+    "Week 6 event preview and observed 2017 Idaho Regional performance"
+  ],
+  "results": {
+    "division": "Carver",
+    "division_opr": 169.12,
+    "opr_rank": 3,
+    "record": "51-18-1",
+    "einstein": {
+      "division": "Carver",
+      "role": "captain"
+    },
+    "src": [
+      "s1",
+      "s2",
+      "s3"
+    ]
+  }
+}

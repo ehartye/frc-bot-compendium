@@ -496,6 +496,14 @@
             "s23"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "differential-drive",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -547,7 +555,8 @@
             "s52"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Intake",
@@ -627,6 +636,14 @@
           "value": 0.09,
           "unit": "in"
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -683,6 +700,20 @@
           "value": 12,
           "unit": "in"
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            2
+          ]
+        },
+        {
+          "id": "omni-roller-guide",
+          "facts": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -737,6 +768,14 @@
           "basis": "team",
           "src": [
             "s30"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "state-machine",
+          "facts": [
+            1
           ]
         }
       ]
@@ -807,6 +846,20 @@
           "src": [
             "s26",
             "s28"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            1
+          ]
+        },
+        {
+          "id": "flywheel-launcher",
+          "facts": [
+            0
           ]
         }
       ]
@@ -888,7 +941,8 @@
             "s32"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Vision and odometry",
@@ -959,6 +1013,14 @@
             "s28"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "wheel-odometry",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -1004,7 +1066,8 @@
             "s30"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Climber",
@@ -1076,6 +1139,32 @@
           "basis": "team",
           "src": [
             "s31"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "telescoping-slide",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "winch",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "hook-engagement",
+          "facts": [
+            2
+          ]
+        },
+        {
+          "id": "constant-force-spring",
+          "facts": [
+            0
           ]
         }
       ]

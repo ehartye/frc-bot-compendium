@@ -1,0 +1,254 @@
+{
+  "id": "2019-971",
+  "season": 2019,
+  "team": "971",
+  "team_name": "Spartan Robotics",
+  "robot_name": "Tachyon",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 971 in 2019",
+      "url": "https://www.thebluealliance.com/team/971/2019",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Galileo Division 2019",
+      "url": "https://www.thebluealliance.com/event/2019gal",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Einstein Field (Houston) 2019",
+      "url": "https://www.thebluealliance.com/event/2019cmptx",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s4": {
+      "title": "Tachyon 2019 technical binder (archived text, mirror unavailable)",
+      "url": "https://docs.lynkrobotics.org/technicalBinders/971/971-TB-2019.pdf#page=4",
+      "publisher": "Team 971 binder archived by Team 9496",
+      "read": "2026-12-19"
+    },
+    "s5": {
+      "title": "Spartan Robotics CAD archive",
+      "url": "https://www.spartanrobotics.org/cad",
+      "publisher": "Spartan Robotics",
+      "read": "2026-12-19"
+    },
+    "s6": {
+      "title": "2019 robot overview: Tachyon",
+      "url": "https://www.spartanrobotics.org/_files/ugd/00c1f8_39beba9b690d48febf9f90fa267cdf93.pdf",
+      "publisher": "Spartan Robotics",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "46-10-1 in official play. No. 11 in pooled Championship division OPR (42.50, Galileo).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      }
+    ],
+    "demand": [
+      {
+        "text": "The team wanted a small robot that could score at every rocket level and shorten cycles by working out of either side.",
+        "basis": "team",
+        "src": [
+          "s4"
+        ]
+      }
+    ],
+    "changed": [
+      {
+        "text": "The team added a dedicated floor intake after the suction cup did not reliably retrieve cargo from the depot.",
+        "basis": "team",
+        "src": [
+          "s4"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Scoring elevator",
+      "type": "two-stage continuous elevator",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "cargo",
+        "hatch-panel"
+      ],
+      "serves": [
+        "hatch",
+        "cargo-score"
+      ],
+      "facts": [
+        {
+          "text": "A two-stage carbon fiber elevator used continuous Dyneema rigging and was offset to clear the swinging wrist.",
+          "basis": "team",
+          "src": [
+            "s4",
+            "s6"
+          ]
+        },
+        {
+          "text": "Time to extend, less than",
+          "basis": "team",
+          "src": [
+            "s4"
+          ],
+          "value": 0.5,
+          "unit": "s"
+        }
+      ],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "continuous-elevator",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cargo floor intake",
+      "type": "four-bar with omni rollers",
+      "does": [
+        "acquire"
+      ],
+      "pieces": [
+        "cargo"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "The polycarbonate four-bar carries omni wheels that center cargo. A separate motor runs the rollers and limits current during a stall.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "four-bar-linkage",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "omni-roller-guide",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "solves": [
+        {
+          "text": "Retrieve cargo from the depot after testing exposed the suction cup's limitations.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "HAB stilts",
+      "type": "powered climbing stilts with over-center feet",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [
+        "hab-3"
+      ],
+      "facts": [
+        {
+          "text": "An over-center spring keeps the feet in place until the stilts get to the top, then the ankle joints fold as the robot moves onto the platform.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "climbing-stilt",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "over-center-linkage",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [
+      {
+        "what": "Tachyon CAD in STEP and native SolidWorks",
+        "url": "https://www.spartanrobotics.org/cad",
+        "format": "STEP and SolidWorks",
+        "state": "listed",
+        "src": "s5"
+      }
+    ],
+    "graphics": [],
+    "documents": [
+      {
+        "what": "Tachyon team workshop slides",
+        "url": "https://www.spartanrobotics.org/_files/ugd/00c1f8_39beba9b690d48febf9f90fa267cdf93.pdf",
+        "format": "PDF",
+        "state": "opened",
+        "src": "s6"
+      }
+    ],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and event pages",
+    "Historical FRC community CAD index",
+    "Team CAD archive and technical binder on the LYNK documentation site",
+    "Archived binder text and live team workshop slides; the binder URL returned 404 when fetched directly"
+  ],
+  "results": {
+    "division": "Galileo",
+    "division_opr": 42.5,
+    "opr_rank": 11,
+    "record": "46-10-1",
+    "einstein": {
+      "division": "Galileo",
+      "role": "captain"
+    },
+    "src": [
+      "s1",
+      "s2",
+      "s3"
+    ]
+  }
+}

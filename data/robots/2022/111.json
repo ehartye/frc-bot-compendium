@@ -318,6 +318,14 @@
             "s13"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -374,7 +382,8 @@
           "value": 18,
           "unit": "motors"
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Intake",
@@ -440,6 +449,20 @@
             "s20"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "quick-release-mount",
+          "facts": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -501,6 +524,14 @@
             "s12"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "pneumatic-cylinder",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -535,6 +566,14 @@
           "basis": "team",
           "src": [
             "s12"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "flywheel-launcher",
+          "facts": [
+            0
           ]
         }
       ]
@@ -595,7 +634,8 @@
             "s13"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Auto path follower",
@@ -625,6 +665,14 @@
           "basis": "team",
           "src": [
             "s13"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "trajectory-following",
+          "facts": [
+            0
           ]
         }
       ]
@@ -690,6 +738,14 @@
           "basis": "team",
           "src": [
             "s13"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "hook-engagement",
+          "facts": [
+            0
           ]
         }
       ]

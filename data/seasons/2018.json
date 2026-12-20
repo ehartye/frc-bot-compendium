@@ -1,0 +1,70 @@
+{
+  "year": 2018,
+  "name": "FIRST POWER UP",
+  "manual": {
+    "url": "https://firstfrc.blob.core.windows.net/frc2018/Manual/2018FRCGameSeasonManual.pdf",
+    "publisher": "FIRST",
+    "read": "2026-12-19",
+    "note": "Sections 3.8 and 4.2–4.3, including Table 4-1."
+  },
+  "pieces": [
+    {
+      "id": "power-cube",
+      "shape": "covered milk crate",
+      "size": "13 × 13 × 11 in",
+      "compliance": "rigid HDPE crate with a nylon cover"
+    }
+  ],
+  "phases": [
+    "auto",
+    "teleop",
+    "endgame"
+  ],
+  "objectives": [
+    {
+      "id": "auto-run",
+      "label": "Cross the auto line",
+      "auto_points": 5
+    },
+    {
+      "id": "switch",
+      "label": "Tip the alliance switch to take ownership",
+      "auto_points": 2,
+      "teleop_points": 1,
+      "note": "Also earns 2 points per second in auto and 1 per second in teleop while owned, before power-up effects."
+    },
+    {
+      "id": "scale",
+      "label": "Tip the scale to take ownership",
+      "auto_points": 2,
+      "teleop_points": 1,
+      "note": "Also earns 2 points per second in auto and 1 per second in teleop while owned, before power-up effects."
+    },
+    {
+      "id": "vault",
+      "label": "Deliver cubes through the exchange to the vault",
+      "teleop_points": 5,
+      "note": "Points are per cube placed in the vault by the human player. Vault cubes also enable power-ups."
+    },
+    {
+      "id": "park",
+      "label": "Park on the scale without qualifying as climbed",
+      "teleop_points": 5
+    },
+    {
+      "id": "climb",
+      "label": "Climb so the scale supports the robot with bumpers above the bricks",
+      "teleop_points": 30
+    },
+    {
+      "id": "auto-quest",
+      "label": "Cross with all three robots and own the alliance switch at the end of auto",
+      "note": "One qualification ranking point."
+    },
+    {
+      "id": "face-the-boss",
+      "label": "Get credit for three climbs",
+      "note": "One qualification ranking point. Levitate can supply the third credit when two robots climb."
+    }
+  ]
+}

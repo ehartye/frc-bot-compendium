@@ -194,7 +194,8 @@
             "s6"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Intake",
@@ -255,6 +256,14 @@
             "s3"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -300,6 +309,20 @@
           "basis": "team",
           "src": [
             "s3"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "color-sensing",
+          "facts": [
+            1
+          ]
+        },
+        {
+          "id": "limit-switch",
+          "facts": [
+            0
           ]
         }
       ]
@@ -348,6 +371,20 @@
           "basis": "team",
           "src": [
             "s3"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "rotary-turret",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "flywheel-launcher",
+          "facts": [
+            1
           ]
         }
       ]
@@ -401,7 +438,8 @@
             "s6"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Rung clamps",
@@ -434,6 +472,14 @@
           "basis": "team",
           "src": [
             "s3"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "hook-engagement",
+          "facts": [
+            0
           ]
         }
       ]

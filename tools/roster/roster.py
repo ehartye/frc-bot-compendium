@@ -1,4 +1,7 @@
-"""Build the top-20-by-championship-division-OPR rosters from TBA pages, with a recomputed cross-check."""
+"""Build the top-20-by-championship-division-OPR rosters from TBA pages, with a recomputed cross-check.
+
+Usage: python tools/roster/roster.py CACHE [YEAR ...]
+"""
 import csv
 import io
 import html
@@ -15,8 +18,14 @@ opr = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(opr)
 
 DATA = Path(sys.argv[1])
-NAMES = {"arc": "Archimedes", "cur": "Curie", "dal": "Daly", "gal": "Galileo",
-         "hop": "Hopper", "carv": "Carver", "roe": "Roebling", "tur": "Turing", "joh": "Johnson", "mil": "Milstein", "new": "Newton"}
+YEARS = [int(year) for year in sys.argv[2:]] if sys.argv[2:] else opr.YEARS
+unsupported = sorted(set(YEARS) - set(opr.YEARS))
+if unsupported:
+    raise SystemExit(f"No comparable championship division OPR for: {', '.join(map(str, unsupported))}")
+
+NAMES = {"arc": "Archimedes", "cars": "Carson", "cur": "Curie", "dal": "Daly", "dar": "Darwin",
+         "gal": "Galileo", "hop": "Hopper", "carv": "Carver", "roe": "Roebling", "tur": "Turing",
+         "joh": "Johnson", "mil": "Milstein", "new": "Newton", "tes": "Tesla"}
 
 
 def solve(rows, teams):
@@ -56,7 +65,7 @@ with open(sheet, encoding="utf-8-sig", newline="") if sheet.exists() else io.Str
             {k: r[k] for k in ("Description", "Format", "Link")})
 
 result = {}
-for y in opr.YEARS:
+for y in YEARS:
     pool, check = [], {}
     for d in opr.divisions(y):
         key = f"{y}{d}"

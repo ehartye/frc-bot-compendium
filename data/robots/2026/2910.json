@@ -614,6 +614,14 @@
             "s30"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -744,6 +752,20 @@
             "s36"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "four-bar-linkage",
+          "facts": [
+            6
+          ]
+        },
+        {
+          "id": "roller-contact",
+          "facts": [
+            3
+          ]
+        }
       ]
     },
     {
@@ -842,7 +864,8 @@
             "s40"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Feeder",
@@ -962,6 +985,14 @@
             "s48"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -1010,7 +1041,8 @@
             "s49"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Shooter",
@@ -1179,6 +1211,20 @@
             "s59"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "flywheel-launcher",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -1252,6 +1298,20 @@
             "s26"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "apriltag-vision",
+          "facts": [
+            2
+          ]
+        },
+        {
+          "id": "vision-odometry-fusion",
+          "facts": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -1294,7 +1354,8 @@
             "s7"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Pass-on-the-move",
@@ -1315,7 +1376,8 @@
             "s7"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Multi-ratio gearboxes",
@@ -1348,7 +1410,8 @@
             "s42"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Impact-resistant electronics",
@@ -1381,7 +1444,8 @@
             "s36"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

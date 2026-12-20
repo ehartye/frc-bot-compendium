@@ -1,0 +1,150 @@
+{
+  "id": "2019-3707",
+  "season": 2019,
+  "team": "3707",
+  "team_name": "TechnoDogs",
+  "robot_name": "Creedence",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 3707 in 2019",
+      "url": "https://www.thebluealliance.com/team/3707/2019",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Darwin Division 2019",
+      "url": "https://www.thebluealliance.com/event/2019dar",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Einstein Field (Detroit) 2019",
+      "url": "https://www.thebluealliance.com/event/2019cmpmi",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s4": {
+      "title": "Creedence DriveSubsystem",
+      "url": "https://github.com/technodogs/Creedence/blob/master/src/main/java/org/usfirst/frc3707/Creedence/subsystems/DriveSubsystem.java",
+      "publisher": "TechnoDogs public robot code",
+      "read": "2026-12-19"
+    },
+    "s5": {
+      "title": "Team 3707 2019 robot image linked by The Blue Alliance",
+      "url": "https://i.imgur.com/byxODxb.jpg",
+      "publisher": "The Blue Alliance contributor",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "67-11-2 in official play. No. 7 in pooled Championship division OPR (43.65, Darwin). Won Einstein Field (Detroit).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Drivetrain",
+      "type": "four-module swerve",
+      "does": [
+        "drive"
+      ],
+      "pieces": [],
+      "serves": [],
+      "facts": [
+        {
+          "text": "The drive subsystem configures a swerve chassis and commands it from forward, strafe and turn inputs.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Scoring elevator",
+      "type": "guided vertical carriage",
+      "does": [
+        "position"
+      ],
+      "pieces": [],
+      "serves": [],
+      "facts": [
+        {
+          "text": "A compact game-piece assembly is carried between the upright guide rails visible in the team's event image.",
+          "basis": "observer",
+          "src": [
+            "s5"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Robot image linked by The Blue Alliance",
+        "url": "https://i.imgur.com/byxODxb.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "s5"
+      }
+    ],
+    "documents": [],
+    "code": [
+      {
+        "what": "Creedence 2019 public code",
+        "url": "https://github.com/technodogs/Creedence/blob/master/src/main/java/org/usfirst/frc3707/Creedence/subsystems/DriveSubsystem.java",
+        "format": "GitHub",
+        "state": "opened",
+        "src": "s4"
+      }
+    ]
+  },
+  "searched": [
+    "The Blue Alliance team-season and event pages",
+    "Historical FRC community CAD index",
+    "Team competition code, drivetrain subsystem, and event photo"
+  ],
+  "results": {
+    "division": "Darwin",
+    "division_opr": 43.65,
+    "opr_rank": 7,
+    "record": "67-11-2",
+    "einstein": {
+      "division": "Darwin",
+      "role": "captain"
+    },
+    "src": [
+      "s1",
+      "s2",
+      "s3"
+    ]
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "id": "2020-4414",
+  "season": 2020,
+  "team": "4414",
+  "team_name": "HighTide",
+  "robot_name": "Offshore",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 4414 in 2020",
+      "url": "https://www.thebluealliance.com/team/4414/2020",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Los Angeles North Regional",
+      "url": "https://www.thebluealliance.com/event/2020caln",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "HighTide Offshore technical Q&A, page 2",
+      "url": "https://www.chiefdelphi.com/t/team-4414-hightide-2020-robot-offshore/379582?page=2",
+      "publisher": "Team 4414",
+      "read": "2026-12-19"
+    },
+    "s4": {
+      "title": "HighTide wiring retrospective on Cutback thread",
+      "url": "https://www.chiefdelphi.com/t/team-4414-hightide-2022-robot-cutback/404398?page=2",
+      "publisher": "Team 4414",
+      "read": "2026-12-19"
+    },
+    "s5": {
+      "title": "HighTide 2020 Offshore reveal",
+      "url": "https://www.youtube.com/watch?v=Sy9afD-bew8",
+      "publisher": "Team 4414",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "10-3-0 in official play before suspension. Competed at the Los Angeles North Regional.",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "changed": [
+      {
+        "text": "The team described a revised hopper from the last shop session before season cancellation. It had a hard stop and shut off feed using motor current after the fifth ball.",
+        "basis": "team",
+        "src": [
+          "s3"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Shooter hood",
+      "does": [
+        "position",
+        "deliver"
+      ],
+      "type": "shooter with linear-actuated hood",
+      "facts": [
+        {
+          "text": "The shooter used a 1:1.5 speed increase and a linear actuator to move its hood.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [
+        "outer-port",
+        "inner-port"
+      ],
+      "design_types": [
+        {
+          "id": "adjustable-hood",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Turret",
+      "does": [
+        "position"
+      ],
+      "type": "rotating aiming mount",
+      "facts": [
+        {
+          "text": "The team recalled managing the wires through 350 degrees of turret rotation.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [
+        "outer-port",
+        "inner-port"
+      ],
+      "cost": [
+        {
+          "text": "The team describes wiring around the large travel as difficult.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "rotary-turret",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Revised hopper stop",
+      "does": [
+        "retain",
+        "transfer",
+        "sense"
+      ],
+      "type": "mechanical hard stop with motor-current detection",
+      "facts": [
+        {
+          "text": "The end-of-season shop version used a mechanical stop and ran the elevator at full speed through the first four cells. Motor current stopped the feed when the fifth ball was in.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [
+        "outer-port",
+        "inner-port"
+      ],
+      "design_types": [
+        {
+          "id": "motor-current-sensing",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "HighTide 2020 Offshore reveal",
+        "url": "https://www.youtube.com/watch?v=Sy9afD-bew8",
+        "format": "video",
+        "state": "listed",
+        "src": "s5"
+      }
+    ],
+    "documents": [
+      {
+        "what": "HighTide Offshore technical Q&A, page 2",
+        "url": "https://www.chiefdelphi.com/t/team-4414-hightide-2020-robot-offshore/379582?page=2",
+        "format": "web page",
+        "state": "opened",
+        "src": "s3"
+      },
+      {
+        "what": "HighTide wiring retrospective on Cutback thread",
+        "url": "https://www.chiefdelphi.com/t/team-4414-hightide-2022-robot-cutback/404398?page=2",
+        "format": "web page",
+        "state": "opened",
+        "src": "s4"
+      }
+    ],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season record and published team design material",
+    "HighTide Offshore technical Q&A, page 2",
+    "HighTide wiring retrospective on Cutback thread"
+  ],
+  "results": {
+    "division": null,
+    "division_opr": null,
+    "opr_rank": null,
+    "record": "10-3-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ],
+    "selection": "Played official matches at the Los Angeles North Regional."
+  }
+}

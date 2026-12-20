@@ -163,6 +163,14 @@
             "s6"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -190,7 +198,8 @@
             "s6"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Intake",
@@ -244,6 +253,14 @@
             "s10"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -273,7 +290,8 @@
             "s7"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Arm with differential wrist",
@@ -318,7 +336,8 @@
             "s7"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Claw",
@@ -353,7 +372,8 @@
             "s11"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Rotating Limelight",
@@ -382,7 +402,8 @@
             "s6"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Cone orientation camera",
@@ -417,6 +438,14 @@
           "basis": "team",
           "src": [
             "s8"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "game-piece-vision",
+          "facts": [
+            0
           ]
         }
       ]
@@ -460,7 +489,8 @@
             "s9"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "AprilTag localization",
@@ -477,7 +507,8 @@
             "s6"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Arm state graph",
@@ -504,7 +535,8 @@
             "s6"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Custom dashboard",
@@ -528,7 +560,8 @@
             "s6"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

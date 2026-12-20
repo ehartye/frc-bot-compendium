@@ -282,6 +282,14 @@
             "s13"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "pivoting-arm",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -317,6 +325,14 @@
           "basis": "team",
           "src": [
             "s10"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "parallel-motion-linkage",
+          "facts": [
+            1
           ]
         }
       ]
@@ -393,6 +409,14 @@
             "s12"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            4
+          ]
+        }
       ]
     },
     {
@@ -421,7 +445,8 @@
           "value": 15.5,
           "unit": "lb"
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Arm motor area",
@@ -452,6 +477,14 @@
           "basis": "team",
           "src": [
             "s10"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "pivoting-arm",
+          "facts": [
+            0
           ]
         }
       ]
@@ -509,6 +542,14 @@
             "s13"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -564,7 +605,8 @@
             "s13"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

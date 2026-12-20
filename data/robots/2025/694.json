@@ -495,6 +495,14 @@
             "s24"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -605,6 +613,14 @@
           "basis": "team",
           "src": [
             "s16"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "belt-conveyor",
+          "facts": [
+            0
           ]
         }
       ]
@@ -768,6 +784,20 @@
             "s32"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "pivoting-arm",
+          "facts": [
+            1
+          ]
+        },
+        {
+          "id": "roller-contact",
+          "facts": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -928,6 +958,20 @@
             "s34"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "beam-break",
+          "facts": [
+            4
+          ]
+        }
       ]
     },
     {
@@ -1055,7 +1099,8 @@
             "s16"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Elevator",
@@ -1148,6 +1193,14 @@
           "basis": "team",
           "src": [
             "s16"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "constant-force-spring",
+          "facts": [
+            6
           ]
         }
       ]
@@ -1308,6 +1361,14 @@
             "s16"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "hook-engagement",
+          "facts": [
+            3
+          ]
+        }
       ]
     },
     {
@@ -1404,7 +1465,8 @@
             "s42"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Score Routines",
@@ -1505,7 +1567,8 @@
             "s44"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Electronics corner",
@@ -1539,7 +1602,8 @@
             "s6"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

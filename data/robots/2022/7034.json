@@ -172,6 +172,14 @@
             "s7"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "differential-drive",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -231,6 +239,20 @@
             "s6"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            1
+          ]
+        },
+        {
+          "id": "omni-roller-guide",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -281,6 +303,20 @@
           "basis": "team",
           "src": [
             "s6"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            2
+          ]
+        },
+        {
+          "id": "belt-conveyor",
+          "facts": [
+            0
           ]
         }
       ]
@@ -340,6 +376,14 @@
           "basis": "team",
           "src": [
             "s6"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "flywheel-launcher",
+          "facts": [
+            0
           ]
         }
       ]
@@ -402,6 +446,20 @@
           ],
           "value": 7,
           "unit": "s"
+        }
+      ],
+      "design_types": [
+        {
+          "id": "telescoping-slide",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "hook-engagement",
+          "facts": [
+            1
+          ]
         }
       ]
     }

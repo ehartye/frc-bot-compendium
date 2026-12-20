@@ -149,6 +149,14 @@
             "s7"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -182,7 +190,8 @@
             "s7"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Side climber",
@@ -226,7 +235,8 @@
             "s7"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Arm",
@@ -287,6 +297,14 @@
           "value": 1,
           "unit": "in"
         }
+      ],
+      "design_types": [
+        {
+          "id": "articulated-arm",
+          "facts": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -335,6 +353,14 @@
           "basis": "team",
           "src": [
             "s7"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
           ]
         }
       ]

@@ -257,6 +257,20 @@
             "s20"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "rotary-turret",
+          "facts": [
+            2
+          ]
+        },
+        {
+          "id": "rotary-indexer",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -277,6 +291,14 @@
           "basis": "observer",
           "src": [
             "s7"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "four-bar-linkage",
+          "facts": [
+            0
           ]
         }
       ]
@@ -310,7 +332,8 @@
             "s18"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Bumpers",
@@ -327,7 +350,8 @@
             "s21"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Shot blocker",
@@ -353,7 +377,8 @@
             "s24"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

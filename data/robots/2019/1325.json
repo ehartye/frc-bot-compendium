@@ -1,0 +1,128 @@
+{
+  "id": "2019-1325",
+  "season": 2019,
+  "team": "1325",
+  "team_name": "Inverse Paradox",
+  "robot_name": "Offset",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 1325 in 2019",
+      "url": "https://www.thebluealliance.com/team/1325/2019",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Archimedes Division 2019",
+      "url": "https://www.thebluealliance.com/event/2019arc",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "2019 ground pickup discussion with match evidence for 1325",
+      "url": "https://www.chiefdelphi.com/t/benefits-of-ground-pickup-in-2019/364300",
+      "publisher": "Chief Delphi discussion",
+      "read": "2026-12-19"
+    },
+    "s4": {
+      "title": "Team 1325 2019 robot image linked by The Blue Alliance",
+      "url": "https://i.imgur.com/5MNGDQD.jpg",
+      "publisher": "The Blue Alliance contributor",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "53-17-0 in official play. No. 12 in pooled Championship division OPR (41.89, Archimedes).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Floor hatch pickup",
+      "type": "ground pickup for hatch panels",
+      "does": [
+        "acquire"
+      ],
+      "pieces": [
+        "hatch-panel"
+      ],
+      "serves": [
+        "hatch"
+      ],
+      "facts": [
+        {
+          "text": "A viewer identifies the robot recovering a loose hatch from the floor and placing it on the near cargo ship during Ontario Science quarterfinal 3 match 2.",
+          "basis": "observer",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "design_types": []
+    },
+    {
+      "name": "Scoring elevator",
+      "type": "guided vertical carriage",
+      "does": [
+        "position"
+      ],
+      "pieces": [],
+      "serves": [],
+      "facts": [
+        {
+          "text": "The event photograph shows the hatch assembly on a carriage supported by upright guide rails.",
+          "basis": "observer",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Robot image linked by The Blue Alliance",
+        "url": "https://i.imgur.com/5MNGDQD.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "s4"
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and event pages",
+    "Historical FRC community CAD index",
+    "Ontario district championship footage link, contemporary discussion, and robot photo"
+  ],
+  "results": {
+    "division": "Archimedes",
+    "division_opr": 41.89,
+    "opr_rank": 12,
+    "record": "53-17-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

@@ -425,6 +425,20 @@
             "s41"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "beam-break",
+          "facts": [
+            3
+          ]
+        },
+        {
+          "id": "belly-pan",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -517,6 +531,14 @@
             "s29"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            4
+          ]
+        }
       ]
     },
     {
@@ -556,7 +578,8 @@
             "s20"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Elevator",
@@ -672,6 +695,14 @@
             "s28"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            3
+          ]
+        }
       ]
     },
     {
@@ -748,6 +779,14 @@
             "s33"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -802,6 +841,20 @@
           "basis": "team",
           "src": [
             "s20"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "pivoting-arm",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "compliant-mount",
+          "facts": [
+            1
           ]
         }
       ]
@@ -888,7 +941,8 @@
             "s37"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Vision and auto-align",
@@ -950,7 +1004,27 @@
           ]
         }
       ],
-      "cost": []
+      "cost": [],
+      "design_types": [
+        {
+          "id": "apriltag-vision",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "game-piece-vision",
+          "facts": [
+            1
+          ]
+        },
+        {
+          "id": "trajectory-following",
+          "facts": [
+            3
+          ]
+        }
+      ]
     },
     {
       "name": "Driver interface",
@@ -998,6 +1072,14 @@
           "basis": "team",
           "src": [
             "s43"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "driver-status-indicator",
+          "facts": [
+            2
           ]
         }
       ]

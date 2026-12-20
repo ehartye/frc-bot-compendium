@@ -233,6 +233,20 @@
             "s7"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "pivoting-arm",
+          "facts": [
+            2
+          ]
+        },
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -286,7 +300,8 @@
             "s8"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Amp scoring from the intake",
@@ -338,7 +353,8 @@
             "s6"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Climber",
@@ -375,7 +391,8 @@
             "s3"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Pose estimation",
@@ -422,6 +439,14 @@
             "s3"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "gyro-feedback",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -463,7 +488,8 @@
             "s9"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

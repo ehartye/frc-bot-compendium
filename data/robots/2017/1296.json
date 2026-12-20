@@ -1,0 +1,94 @@
+{
+  "id": "2017-1296",
+  "season": 2017,
+  "team": "1296",
+  "team_name": "Full Metal Jackets",
+  "robot_name": "Wonkavator",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 1296 in 2017",
+      "url": "https://www.thebluealliance.com/team/1296/2017",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Turing Division 2017",
+      "url": "https://www.thebluealliance.com/event/2017tur",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Full Metal Jackets robot with inclined clear panel and lower roller",
+      "url": "https://i.imgur.com/tmYLF9El.jpg",
+      "publisher": "Photograph linked from The Blue Alliance",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "26-15-1 in official play. No. 8 in pooled Championship division OPR (151.59, Turing).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Fuel feed geometry",
+      "does": [
+        "transfer"
+      ],
+      "type": "inclined panel leading to roller",
+      "facts": [
+        {
+          "text": "The team-season image shows a large inclined clear panel ending immediately above a roller with red compliant wheels.",
+          "basis": "inference",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "pieces": [
+        "fuel"
+      ],
+      "serves": [],
+      "design_types": []
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Full Metal Jackets robot with inclined clear panel and lower roller",
+        "url": "https://i.imgur.com/tmYLF9El.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "s3"
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and event pages",
+    "Historical FRC community CAD index",
+    "Team-season photographs inspected for visible mechanism geometry"
+  ],
+  "results": {
+    "division": "Turing",
+    "division_opr": 151.59,
+    "opr_rank": 8,
+    "record": "26-15-1",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

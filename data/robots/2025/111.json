@@ -634,6 +634,14 @@
             "s55"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -753,6 +761,14 @@
             "s42"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -812,6 +828,14 @@
           "basis": "team",
           "src": [
             "s49"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            1
           ]
         }
       ]
@@ -889,7 +913,8 @@
             "s28"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Climber",
@@ -980,6 +1005,26 @@
             "s50"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "winch",
+          "facts": [
+            2
+          ]
+        },
+        {
+          "id": "hook-engagement",
+          "facts": [
+            6
+          ]
+        },
+        {
+          "id": "ratchet",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -1009,7 +1054,8 @@
             "s10"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Reef localization",
@@ -1076,7 +1122,8 @@
             "s38"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Coral detection",
@@ -1129,7 +1176,8 @@
             "s12"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Arm",
@@ -1234,7 +1282,8 @@
             "s53"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Automated driver controls",
@@ -1282,7 +1331,8 @@
             "s35"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Maximum-size frame and weight cuts",
@@ -1335,6 +1385,14 @@
           "basis": "team",
           "src": [
             "s43"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
           ]
         }
       ]

@@ -1,0 +1,144 @@
+{
+  "id": "2020-1912",
+  "season": 2020,
+  "team": "1912",
+  "team_name": "Team Combustion",
+  "robot_name": "12 Parsecs",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 1912 in 2020",
+      "url": "https://www.thebluealliance.com/team/1912/2020",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Arkansas Regional",
+      "url": "https://www.thebluealliance.com/event/2020arli",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Team Combustion's 12 Parsecs notes",
+      "url": "https://team1912.org/robots.html",
+      "publisher": "Team Combustion",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "5-8-0 in official play before suspension. Competed at the Arkansas Regional.",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "cycle": [
+      {
+        "text": "The intake fed the hopper and an indexer and elevator moved Power Cells toward a shooter built on the Greyt turret.",
+        "basis": "team",
+        "src": [
+          "s3"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Ground intake",
+      "does": [
+        "acquire"
+      ],
+      "type": "roller intake",
+      "facts": [
+        {
+          "text": "The team identifies a roller intake on its kit-of-parts-based robot.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [
+        "outer-port"
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Shooter mount",
+      "does": [
+        "position",
+        "deliver"
+      ],
+      "type": "Greyt turret",
+      "facts": [
+        {
+          "text": "The shooter was built on a Greyt turret.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [
+        "outer-port",
+        "inner-port"
+      ],
+      "design_types": [
+        {
+          "id": "rotary-turret",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [],
+    "documents": [
+      {
+        "what": "Team Combustion's 12 Parsecs notes",
+        "url": "https://team1912.org/robots.html",
+        "format": "web page",
+        "state": "opened",
+        "src": "s3"
+      }
+    ],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season record and published team design material",
+    "Team Combustion's 12 Parsecs notes"
+  ],
+  "results": {
+    "division": null,
+    "division_opr": null,
+    "opr_rank": null,
+    "record": "5-8-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ],
+    "selection": "Played official matches at Arkansas Regional."
+  }
+}

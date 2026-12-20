@@ -306,6 +306,14 @@
             "s20"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "belly-pan",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -398,6 +406,14 @@
             "s22"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -437,7 +453,8 @@
             "s4"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Roller Floor",
@@ -485,6 +502,14 @@
           "value": 0.03,
           "unit": "in"
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -531,6 +556,14 @@
           "basis": "team",
           "src": [
             "s25"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            1
           ]
         }
       ]
@@ -610,6 +643,20 @@
             "s25"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "flywheel-launcher",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -662,6 +709,14 @@
             "s29"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "rack-and-pinion",
+          "facts": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -697,7 +752,8 @@
             "s13"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

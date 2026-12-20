@@ -1,0 +1,146 @@
+{
+  "id": "2018-3512",
+  "season": 2018,
+  "team": "3512",
+  "team_name": "Spartatroniks",
+  "robot_name": "Diakoptis",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 3512 in 2018",
+      "url": "https://www.thebluealliance.com/team/3512/2018",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Turing Division 2018",
+      "url": "https://www.thebluealliance.com/event/2018tur",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Team 3512 2018 CAD listing: Comp Robot",
+      "url": "https://grabcad.com/library/frc-3512-2018-robot-1",
+      "publisher": "grabcad.com",
+      "read": "2026-12-19"
+    },
+    "s4": {
+      "title": "Spartatroniks mentor on the 2018.1 control architecture",
+      "url": "https://www.chiefdelphi.com/t/have-any-teams-implemented-the-wpilib-lqr-controller-class-on-their-robots/501654/6",
+      "publisher": "Spartatroniks software mentor",
+      "read": "2026-12-19"
+    },
+    "s5": {
+      "title": "Spartatroniks' robot history in their 2023 build thread",
+      "url": "https://www.chiefdelphi.com/t/3512-spartatroniks-build-blog-open-alliance-2023/418947",
+      "publisher": "Team 3512",
+      "read": "2026-12-19"
+    },
+    "s6": {
+      "title": "Diakoptis with exposed vertical tower",
+      "url": "https://i.imgur.com/nb6y9ekl.jpg",
+      "publisher": "Photograph linked from The Blue Alliance",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "35-12-0 in official play. No. 2 in pooled Championship division OPR (227.95, Turing).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Cube lift",
+      "does": [
+        "position"
+      ],
+      "type": "elevator carriage with vertical guides",
+      "facts": [
+        {
+          "text": "The robot photo shows a tall tower and a carriage at the low end of two straight guides.",
+          "basis": "inference",
+          "src": [
+            "s6"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [
+        "scale"
+      ],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [
+      {
+        "what": "Comp Robot",
+        "url": "https://grabcad.com/library/frc-3512-2018-robot-1",
+        "format": "STEP/IGES",
+        "state": "listed",
+        "src": "s3"
+      }
+    ],
+    "graphics": [
+      {
+        "what": "Diakoptis with exposed vertical tower",
+        "url": "https://i.imgur.com/nb6y9ekl.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "s6"
+      }
+    ],
+    "documents": [
+      {
+        "what": "Spartatroniks mentor on the 2018.1 control architecture",
+        "url": "https://www.chiefdelphi.com/t/have-any-teams-implemented-the-wpilib-lqr-controller-class-on-their-robots/501654/6",
+        "format": "web page",
+        "state": "opened",
+        "src": "s4"
+      },
+      {
+        "what": "Spartatroniks' robot history in their 2023 build thread",
+        "url": "https://www.chiefdelphi.com/t/3512-spartatroniks-build-blog-open-alliance-2023/418947",
+        "format": "web page",
+        "state": "opened",
+        "src": "s5"
+      }
+    ],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and event pages",
+    "Historical FRC community CAD index",
+    "Spartatroniks mentor on the 2018.1 control architecture",
+    "Spartatroniks' robot history in their 2023 build thread",
+    "Team-season photographs inspected for visible mechanism geometry"
+  ],
+  "results": {
+    "division": "Turing",
+    "division_opr": 227.95,
+    "opr_rank": 2,
+    "record": "35-12-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

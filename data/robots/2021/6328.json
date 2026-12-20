@@ -1,0 +1,237 @@
+{
+  "id": "2021-6328",
+  "season": 2021,
+  "team": "6328",
+  "team_name": "Mechanical Advantage",
+  "robot_name": null,
+  "variant": "Team 6328 reused its 2020 robot with minor updates.",
+  "sources": {
+    "s1": {
+      "title": "Team 6328 in 2021",
+      "url": "https://www.thebluealliance.com/team/6328/2021",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Neon Group official At Home results",
+      "url": "https://frc-events.firstinspires.org/2021/IRHNE/awards",
+      "publisher": "FIRST",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Mechanical Advantage 2021 season retrospective",
+      "url": "https://www.littletonrobotics.org/previous-seasons/",
+      "publisher": "Team 6328",
+      "read": "2026-12-19"
+    },
+    "s4": {
+      "title": "Mechanical Advantage's 2021 flywheel and hood tuning",
+      "url": "https://www.chiefdelphi.com/t/frc-6328-mechanical-advantage-2020-2021-build-thread/370409?page=15",
+      "publisher": "Team 6328",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "Entered INFINITE RECHARGE at Home in the Neon Group. Skills Competition Winner and Excellence in Engineering Award.",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "bet": [
+      {
+        "text": "Reuse the 2020 robot so limited in-person time could go into tuning and driving practice.",
+        "basis": "team",
+        "src": [
+          "s3"
+        ]
+      }
+    ],
+    "auto": [
+      {
+        "text": "The software team tuned obstacle-course paths for elapsed time and automated shooting accuracy. Drivers also practiced the courses and compared their times against software runs.",
+        "basis": "team",
+        "src": [
+          "s3"
+        ]
+      }
+    ],
+    "changed": [
+      {
+        "text": "The team moved the middle hood stop to fill a gap in usable range, then discovered it had opened a second gap at a useful Skills Challenge distance. Adding the old angle back as a fourth position filled the new gap.",
+        "basis": "team",
+        "src": [
+          "s4"
+        ]
+      }
+    ],
+    "cycle": [
+      {
+        "text": "The V hopper fed separate accelerator wheels that pushed balls up to the flywheel one at a time, helping it maintain speed.",
+        "basis": "team",
+        "src": [
+          "s4"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Separate accelerator wheels",
+      "does": [
+        "transfer"
+      ],
+      "type": "roller feed into single-ball flywheel contact",
+      "facts": [
+        {
+          "text": "Separately powered accelerator wheels fed balls from the V hopper so each ball encountered the flywheel individually.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [
+        "interstellar-accuracy",
+        "power-port"
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Four-position launcher",
+      "does": [
+        "position",
+        "deliver",
+        "sense"
+      ],
+      "type": "flywheel with pneumatic hood and state-machine reset",
+      "facts": [
+        {
+          "text": "A pneumatic hood changed shot angle. The team added a fourth physical stop to close a range gap.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ]
+        },
+        {
+          "text": "The code handled known and uncertain hood positions as states. When the stop could not retract normally after a disable, the next movement ran a full reset.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ]
+        },
+        {
+          "text": "The flywheel's speed was tuned for each hood position using data from test shots at multiple distances.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [
+        "interstellar-accuracy",
+        "power-port"
+      ],
+      "design_types": [
+        {
+          "id": "adjustable-hood",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "pneumatic-cylinder",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "state-machine",
+          "facts": [
+            1
+          ]
+        },
+        {
+          "id": "flywheel-launcher",
+          "facts": [
+            2
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "choice": "Reuse the 2020 robot with minor improvements",
+      "because": "limited in-person time could go to tuning and driver practice",
+      "basis": "team",
+      "src": [
+        "s3"
+      ],
+      "instead_of": "build a new robot for At Home"
+    },
+    {
+      "choice": "Use separately powered accelerator wheels",
+      "because": "the V hopper needed a feed stage and feeding one ball at a time helped maintain flywheel speed",
+      "basis": "team",
+      "src": [
+        "s4"
+      ]
+    }
+  ],
+  "assets": {
+    "cad": [],
+    "graphics": [],
+    "documents": [
+      {
+        "what": "Mechanical Advantage 2021 season retrospective",
+        "url": "https://www.littletonrobotics.org/previous-seasons/",
+        "format": "web page",
+        "state": "opened",
+        "src": "s3"
+      },
+      {
+        "what": "Mechanical Advantage's 2021 flywheel and hood tuning",
+        "url": "https://www.chiefdelphi.com/t/frc-6328-mechanical-advantage-2020-2021-build-thread/370409?page=15",
+        "format": "web page",
+        "state": "opened",
+        "src": "s4"
+      }
+    ],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season record and published team design material",
+    "Mechanical Advantage 2021 season retrospective",
+    "Mechanical Advantage's 2021 flywheel and hood tuning"
+  ],
+  "results": {
+    "division": null,
+    "division_opr": null,
+    "opr_rank": null,
+    "record": "Skills Competition Winner and Excellence in Engineering Award",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ],
+    "selection": "Documented entry in the Neon Group."
+  }
+}

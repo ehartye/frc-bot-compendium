@@ -369,6 +369,14 @@
             "s27"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "encoder-feedback",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -435,6 +443,14 @@
             "s14"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -489,6 +505,14 @@
             "s6"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "color-sensing",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -541,6 +565,14 @@
             "s6"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "rotary-turret",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -579,7 +611,8 @@
             "s28"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Shooter",
@@ -636,6 +669,14 @@
           "basis": "observer",
           "src": [
             "s27"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "flywheel-launcher",
+          "facts": [
+            4
           ]
         }
       ]
@@ -726,6 +767,14 @@
             "s31"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "lookup-table-control",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -773,6 +822,14 @@
           "basis": "team",
           "src": [
             "s20"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "gyro-feedback",
+          "facts": [
+            0
           ]
         }
       ]
@@ -837,6 +894,14 @@
           "basis": "team",
           "src": [
             "s6"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "hook-engagement",
+          "facts": [
+            1
           ]
         }
       ]

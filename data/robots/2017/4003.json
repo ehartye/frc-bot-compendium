@@ -1,0 +1,121 @@
+{
+  "id": "2017-4003",
+  "season": 2017,
+  "team": "4003",
+  "team_name": "TriSonics",
+  "robot_name": null,
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 4003 in 2017",
+      "url": "https://www.thebluealliance.com/team/4003/2017",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Carson Division 2017",
+      "url": "https://www.thebluealliance.com/event/2017cars",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "TriSonics Week 6 2017 build newsletter",
+      "url": "https://allendalerobotics.com/wp-content/uploads/2024/04/Week-6-5.pdf",
+      "publisher": "Team 4003",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "39-25-2 in official play. No. 13 in pooled Championship division OPR (148.77, Carson).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "changed": [
+      {
+        "text": "The team changed the gear mechanism and intake, replaced the climb motor, and planned to keep building and debugging the high shooter after bagging the rest of the robot.",
+        "basis": "team",
+        "src": [
+          "s3"
+        ]
+      }
+    ],
+    "endgame": [
+      {
+        "text": "The team photographed its first suspended rope-climb test before Stop Build Day.",
+        "basis": "team",
+        "src": [
+          "s3"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Pre-event fuel recirculation",
+      "does": [
+        "transfer"
+      ],
+      "type": "re-feed path into intake",
+      "facts": [
+        {
+          "text": "The build newsletter describes a finalized return path that routed fuel back into the intake. An additional hopper agitator was still being explored.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "pieces": [
+        "fuel"
+      ],
+      "serves": [],
+      "design_types": []
+    }
+  ],
+  "decisions": [
+    {
+      "choice": "Bag the robot with a low-goal path and finish the high shooter separately",
+      "because": "the team needed more time to fabricate and debug the shooter before the first event",
+      "basis": "team",
+      "src": [
+        "s3"
+      ]
+    }
+  ],
+  "assets": {
+    "cad": [],
+    "graphics": [],
+    "documents": [
+      {
+        "what": "TriSonics Week 6 2017 build newsletter",
+        "url": "https://allendalerobotics.com/wp-content/uploads/2024/04/Week-6-5.pdf",
+        "format": "PDF",
+        "state": "opened",
+        "src": "s3"
+      }
+    ],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and event pages",
+    "Historical FRC community CAD index",
+    "TriSonics Week 6 build newsletter, pages 1 and 2"
+  ],
+  "results": {
+    "division": "Carson",
+    "division_opr": 148.77,
+    "opr_rank": 13,
+    "record": "39-25-2",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

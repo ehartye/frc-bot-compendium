@@ -1,0 +1,196 @@
+{
+  "id": "2019-5687",
+  "season": 2019,
+  "team": "5687",
+  "team_name": "The Outliers",
+  "robot_name": "Freddy",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 5687 in 2019",
+      "url": "https://www.thebluealliance.com/team/5687/2019",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Archimedes Division 2019",
+      "url": "https://www.thebluealliance.com/event/2019arc",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Freddy DriveTrain.java",
+      "url": "https://github.com/frc5687/2019-robot/blob/master/src/main/java/org/frc5687/deepspace/robot/subsystems/DriveTrain.java",
+      "publisher": "The Outliers public robot code",
+      "read": "2026-12-19"
+    },
+    "s4": {
+      "title": "Freddy CargoIntake.java",
+      "url": "https://github.com/frc5687/2019-robot/blob/master/src/main/java/org/frc5687/deepspace/robot/subsystems/CargoIntake.java",
+      "publisher": "The Outliers public robot code",
+      "read": "2026-12-19"
+    },
+    "s5": {
+      "title": "Freddy AutoClimb.java",
+      "url": "https://github.com/frc5687/2019-robot/blob/master/src/main/java/org/frc5687/deepspace/robot/commands/AutoClimb.java",
+      "publisher": "The Outliers public robot code",
+      "read": "2026-12-19"
+    },
+    "s6": {
+      "title": "The Outliers 2019 CAD release",
+      "url": "https://www.chiefdelphi.com/t/5687-cad-release/368128",
+      "publisher": "Team 5687 on Chief Delphi",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "67-16-1 in official play. No. 20 in pooled Championship division OPR (39.91, Archimedes).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Drivebase",
+      "type": "independently driven left and right sides",
+      "does": [
+        "drive"
+      ],
+      "pieces": [],
+      "serves": [],
+      "facts": [
+        {
+          "text": "Each side has a brushless primary controller, a following motor controller and a distance encoder.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "differential-drive",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "encoder-feedback",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cargo intake",
+      "type": "reversible powered roller",
+      "does": [
+        "acquire",
+        "retain"
+      ],
+      "pieces": [
+        "cargo"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "The cargo intake drives one roller in both directions through a Talon SRX configured to brake at neutral.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Climb sequence",
+      "type": "arm and stilt sequenced by software",
+      "does": [
+        "endgame",
+        "sense"
+      ],
+      "pieces": [],
+      "serves": [
+        "hab-3"
+      ],
+      "facts": [
+        {
+          "text": "The released climb command uses named states to position the arm, coordinate the arm with the stilt, drive forward and retract the supports.",
+          "basis": "team",
+          "src": [
+            "s5"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "state-machine",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "climbing-stilt",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [
+      {
+        "what": "Freddy SolidWorks and STEP release",
+        "url": "https://www.chiefdelphi.com/t/5687-cad-release/368128",
+        "format": "SolidWorks and STEP",
+        "state": "listed",
+        "src": "s6"
+      }
+    ],
+    "graphics": [],
+    "documents": [],
+    "code": [
+      {
+        "what": "Freddy public robot code",
+        "url": "https://github.com/frc5687/2019-robot/blob/master/src/main/java/org/frc5687/deepspace/robot/subsystems/DriveTrain.java",
+        "format": "GitHub",
+        "state": "opened",
+        "src": "s3"
+      }
+    ]
+  },
+  "searched": [
+    "The Blue Alliance team-season and event pages",
+    "Historical FRC community CAD index",
+    "Team public drivetrain, cargo intake and climb-sequence code and CAD release",
+    "Linked Imgur image returned an unavailable-image placeholder"
+  ],
+  "results": {
+    "division": "Archimedes",
+    "division_opr": 39.91,
+    "opr_rank": 20,
+    "record": "67-16-1",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

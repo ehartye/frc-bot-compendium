@@ -1,0 +1,113 @@
+{
+  "id": "2017-2056",
+  "season": 2017,
+  "team": "2056",
+  "team_name": "OP Robotics",
+  "robot_name": "Sparky",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 2056 in 2017",
+      "url": "https://www.thebluealliance.com/team/2056/2017",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Curie Division 2017",
+      "url": "https://www.thebluealliance.com/event/2017cur",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Einstein Field (St. Louis) 2017",
+      "url": "https://www.thebluealliance.com/event/2017cmpmo",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s5": {
+      "title": "OP Robotics season history, Sparky",
+      "url": "https://2056.ca/history/#2017",
+      "publisher": "OP Robotics",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "61-13-0 in official play. No. 15 in pooled Championship division OPR (148.52, Curie).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Drivetrain",
+      "does": [
+        "drive"
+      ],
+      "type": "two-speed tank drivetrain",
+      "facts": [
+        {
+          "text": "The two-speed tank drive used six 4 in tread wheels.",
+          "basis": "team",
+          "src": [
+            "s5"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [
+        "auto-mobility"
+      ],
+      "design_types": [
+        {
+          "id": "differential-drive",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [],
+    "documents": [
+      {
+        "what": "OP Robotics season history, Sparky",
+        "url": "https://2056.ca/history/#2017",
+        "format": "web page",
+        "state": "opened",
+        "src": "s5"
+      }
+    ],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and event pages",
+    "Historical FRC community CAD index",
+    "OP Robotics season history, Sparky",
+    "A historical VEXpro reference redirects to the vendor homepage"
+  ],
+  "results": {
+    "division": "Curie",
+    "division_opr": 148.52,
+    "opr_rank": 15,
+    "record": "61-13-0",
+    "einstein": {
+      "division": "Curie",
+      "role": "captain"
+    },
+    "src": [
+      "s1",
+      "s2",
+      "s3"
+    ]
+  }
+}

@@ -397,7 +397,8 @@
             "s19"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Hopper",
@@ -442,7 +443,8 @@
             "s9"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Belt floor",
@@ -485,6 +487,14 @@
           "basis": "team",
           "src": [
             "s17"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "belt-conveyor",
+          "facts": [
+            0
           ]
         }
       ]
@@ -540,6 +550,14 @@
             "s18"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -586,6 +604,14 @@
             "s16"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "flywheel-launcher",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -624,6 +650,20 @@
           "basis": "team",
           "src": [
             "s22"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "hook-engagement",
+          "facts": [
+            1
+          ]
+        },
+        {
+          "id": "quick-release-mount",
+          "facts": [
+            1
           ]
         }
       ]
@@ -666,7 +706,8 @@
             "s9"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

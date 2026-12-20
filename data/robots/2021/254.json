@@ -1,0 +1,189 @@
+{
+  "id": "2021-254",
+  "season": 2021,
+  "team": "254",
+  "team_name": "The Cheesy Poofs",
+  "robot_name": "Dreadnought",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 254 in 2021",
+      "url": "https://www.thebluealliance.com/team/254/2021",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Cobalt Group official At Home results",
+      "url": "https://frc-events.firstinspires.org/2021/IRHCO/awards",
+      "publisher": "FIRST",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Team 254 Dreadnought, 2020–2021",
+      "url": "https://www.team254.com/frc/2020/",
+      "publisher": "Team 254",
+      "read": "2026-12-19"
+    },
+    "s4": {
+      "title": "Dreadnought technical binder",
+      "url": "https://media.team254.com/2021/07/959307c8-Team-254-Tech-Binder-2020.pdf",
+      "publisher": "Team 254",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "Entered INFINITE RECHARGE at Home in the Cobalt Group. Autonomous Award.",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "changed": [
+      {
+        "text": "The team's scheduled 2020 events were canceled. Dreadnought was used in the 2021 At Home season.",
+        "basis": "team",
+        "src": [
+          "s3"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "West Coast drive",
+      "does": [
+        "drive"
+      ],
+      "type": "two-speed West Coast drivetrain",
+      "facts": [
+        {
+          "text": "The six-wheel West Coast drive had a two-speed gearbox.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [
+        "initiation-line"
+      ],
+      "design_types": [
+        {
+          "id": "differential-drive",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Shooter turret",
+      "does": [
+        "position",
+        "deliver"
+      ],
+      "type": "rotating shooter turret",
+      "facts": [
+        {
+          "text": "A turret turned the shooter independently of chassis heading.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [
+        "outer-port",
+        "inner-port"
+      ],
+      "design_types": [
+        {
+          "id": "rotary-turret",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Hanging hooks",
+      "does": [
+        "endgame"
+      ],
+      "type": "telescoping climber hooks",
+      "facts": [
+        {
+          "text": "Telescoping stages extended hooks to engage the hanging structure for the field game.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [
+        "generator-hang"
+      ],
+      "design_types": [
+        {
+          "id": "telescoping-slide",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "hook-engagement",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [],
+    "documents": [
+      {
+        "what": "Team 254 Dreadnought, 2020–2021",
+        "url": "https://www.team254.com/frc/2020/",
+        "format": "web page",
+        "state": "opened",
+        "src": "s3"
+      },
+      {
+        "what": "Dreadnought technical binder",
+        "url": "https://media.team254.com/2021/07/959307c8-Team-254-Tech-Binder-2020.pdf",
+        "format": "PDF",
+        "state": "listed",
+        "src": "s4"
+      }
+    ],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season record and published team design material",
+    "Team 254 Dreadnought, 2020–2021"
+  ],
+  "results": {
+    "division": null,
+    "division_opr": null,
+    "opr_rank": null,
+    "record": "Autonomous Award",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ],
+    "selection": "Documented entry in the Cobalt Group."
+  }
+}

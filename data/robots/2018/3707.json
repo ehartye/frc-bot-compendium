@@ -1,0 +1,146 @@
+{
+  "id": "2018-3707",
+  "season": 2018,
+  "team": "3707",
+  "team_name": "TechnoDogs",
+  "robot_name": "Cube-bert",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 3707 in 2018",
+      "url": "https://www.thebluealliance.com/team/3707/2018",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Curie Division 2018",
+      "url": "https://www.thebluealliance.com/event/2018cur",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Einstein Field (Detroit) 2018",
+      "url": "https://www.thebluealliance.com/event/2018cmpmi",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s4": {
+      "title": "Techno Dogs carrying a cube at low elevation",
+      "url": "https://i.imgur.com/bOAo70Wl.jpg",
+      "publisher": "Photograph linked from The Blue Alliance",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "67-19-0 in official play. No. 5 in pooled Championship division OPR (208.76, Curie).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Cube elevator",
+      "does": [
+        "position"
+      ],
+      "type": "straight-rail elevator",
+      "facts": [
+        {
+          "text": "The cube is held in front of the lower end of a straight rail tower.",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [
+        "scale"
+      ],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cube wheels",
+      "does": [
+        "acquire",
+        "retain"
+      ],
+      "type": "opposed cube wheels",
+      "facts": [
+        {
+          "text": "Green wheels sit against each side of the cube near the lower end of the elevator.",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [
+        "switch",
+        "scale"
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Techno Dogs carrying a cube at low elevation",
+        "url": "https://i.imgur.com/bOAo70Wl.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "s4"
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and event pages",
+    "Historical FRC community CAD index",
+    "Team-season photographs inspected for visible mechanism geometry"
+  ],
+  "results": {
+    "division": "Curie",
+    "division_opr": 208.76,
+    "opr_rank": 5,
+    "record": "67-19-0",
+    "einstein": {
+      "division": "Curie",
+      "role": "captain"
+    },
+    "src": [
+      "s1",
+      "s2",
+      "s3"
+    ]
+  }
+}

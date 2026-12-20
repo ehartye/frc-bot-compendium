@@ -1,0 +1,210 @@
+{
+  "id": "2020-1678",
+  "season": 2020,
+  "team": "1678",
+  "team_name": "Citrus Circuits",
+  "robot_name": "Emperor Pulp-atine",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 1678 in 2020",
+      "url": "https://www.thebluealliance.com/team/1678/2020",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Los Angeles North Regional",
+      "url": "https://www.thebluealliance.com/event/2020caln",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Citrus Circuits 2020 robot",
+      "url": "https://www.citruscircuits.org/2020-robot",
+      "publisher": "Citrus Circuits",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "14-4-0 in official play before suspension. Won the Los Angeles North Regional.",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "cycle": [
+      {
+        "text": "A three-roller intake brings Power Cells in from the floor. The Wheel of Doom keeps turning as the robot takes them in, settling them before they reach the shooter.",
+        "basis": "team",
+        "src": [
+          "s3"
+        ]
+      }
+    ],
+    "endgame": [
+      {
+        "text": "The team designed the robot to hang level with one partner on the generator switch.",
+        "basis": "team",
+        "src": [
+          "s3"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Ground intake",
+      "does": [
+        "acquire"
+      ],
+      "type": "three-roller ground intake",
+      "facts": [
+        {
+          "text": "Three rollers pull Power Cells off the floor.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [
+        "outer-port",
+        "inner-port"
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Wheel of Doom",
+      "does": [
+        "retain",
+        "transfer"
+      ],
+      "type": "pocketless rotary feed",
+      "facts": [
+        {
+          "text": "The constantly rotating pocketless feed settles Power Cells ahead of shooting.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [
+        "outer-port",
+        "inner-port"
+      ],
+      "solves": [
+        {
+          "text": "Get Power Cells settled during aim instead of waiting for the next shot.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "rotary-agitator",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Shooter hood",
+      "does": [
+        "position",
+        "deliver"
+      ],
+      "type": "moving hood concentric with the shooter wheel",
+      "facts": [
+        {
+          "text": "The hood pivots around the same shaft as the larger shooter wheel, making the exit angle predictable as it moves.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [
+        "outer-port",
+        "inner-port"
+      ],
+      "design_types": [
+        {
+          "id": "flywheel-launcher",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "adjustable-hood",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "choice": "Keep pockets out of the rotating feed",
+      "because": "the team wanted Power Cells to settle while aiming",
+      "basis": "team",
+      "src": [
+        "s3"
+      ]
+    }
+  ],
+  "assets": {
+    "cad": [],
+    "graphics": [],
+    "documents": [
+      {
+        "what": "Citrus Circuits 2020 robot",
+        "url": "https://www.citruscircuits.org/2020-robot",
+        "format": "web page",
+        "state": "opened",
+        "src": "s3"
+      }
+    ],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season record and published team design material",
+    "Citrus Circuits 2020 robot"
+  ],
+  "results": {
+    "division": null,
+    "division_opr": null,
+    "opr_rank": null,
+    "record": "14-4-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ],
+    "selection": "Won the Los Angeles North Regional."
+  }
+}

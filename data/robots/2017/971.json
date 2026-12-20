@@ -1,0 +1,109 @@
+{
+  "id": "2017-971",
+  "season": 2017,
+  "team": "971",
+  "team_name": "Spartan Robotics",
+  "robot_name": null,
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 971 in 2017",
+      "url": "https://www.thebluealliance.com/team/971/2017",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Carver Division 2017",
+      "url": "https://www.thebluealliance.com/event/2017carv",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Team 971 2017 CAD listing: Comp Robot",
+      "url": "https://cad.onshape.com/documents/1faf41c6b93196db99b3c3fe/w/ce473be26fecbfbeb539d441",
+      "publisher": "cad.onshape.com",
+      "read": "2026-12-19"
+    },
+    "s4": {
+      "title": "Spartan Robotics hopper and curved launcher guide",
+      "url": "https://i.imgur.com/0RRoDQOl.jpg",
+      "publisher": "Photograph linked from The Blue Alliance",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "37-10-0 in official play. No. 17 in pooled Championship division OPR (147.13, Carver).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Fuel storage and exit guide",
+      "does": [
+        "retain",
+        "transfer"
+      ],
+      "type": "deep hopper with curved guide",
+      "facts": [
+        {
+          "text": "The photo shows several fuel balls contained between side panels beneath a curved exit guide.",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "pieces": [
+        "fuel"
+      ],
+      "serves": [],
+      "design_types": []
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [
+      {
+        "what": "Comp Robot",
+        "url": "https://cad.onshape.com/documents/1faf41c6b93196db99b3c3fe/w/ce473be26fecbfbeb539d441",
+        "format": "Onshape",
+        "state": "listed",
+        "src": "s3"
+      }
+    ],
+    "graphics": [
+      {
+        "what": "Spartan Robotics hopper and curved launcher guide",
+        "url": "https://i.imgur.com/0RRoDQOl.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "s4"
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and event pages",
+    "Historical FRC community CAD index",
+    "Team-season photographs inspected for visible mechanism geometry"
+  ],
+  "results": {
+    "division": "Carver",
+    "division_opr": 147.13,
+    "opr_rank": 17,
+    "record": "37-10-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

@@ -165,6 +165,20 @@
             "s3"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "continuous-elevator",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -214,7 +228,8 @@
             "s3"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Wrist",
@@ -269,7 +284,8 @@
             "s3"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "End effector",
@@ -316,6 +332,14 @@
           "basis": "team",
           "src": [
             "s3"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            2
           ]
         }
       ]
@@ -372,6 +396,20 @@
             "s3"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "beam-break",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "time-of-flight",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -406,7 +444,8 @@
             "s3"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Reef tracker",
@@ -446,7 +485,8 @@
             "s3"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

@@ -1,6 +1,6 @@
 # Robot model and story format
 
-Status: version 1, approved by the owner on 2026-11-25. Tested on four robots before approval. The functions, the six beats, the evidence rules and the record shape are frozen; a change needs the owner. All robots get a page, including those with almost nothing public.
+The owner approved the original record model on 2026-11-25. Every robot gets a page, including robots with limited public evidence. Design types and curated season selections extend the model.
 
 ## Who this is for
 
@@ -16,7 +16,7 @@ An example is a precedent to study, not a design to copy. It shows what one team
 
 | Part | What it holds |
 |---|---|
-| Identity and results | Team, robot name, variant, championship rank and record. A robot outside the championship top 20 carries `results.added` (why and rank) and a note; one that did not play in a championship division has no division or rank |
+| Identity and results | Team, robot name, variant, championship rank and record. A robot outside the championship top 20 carries `results.added` (why and rank) and a note; one that did not play in a championship division has no division or rank. Curated seasons carry a `ranking` method, note and source on the season and cited `results.selection` explanations on each robot |
 | Story | Six beats, the same for every robot |
 | Mechanisms | Each filed under the functions it performs, with the problem it solves, its facts and its cost |
 | Decisions | What the team chose, why, instead of what, and what it cost |
@@ -38,7 +38,13 @@ Function names follow the stages agent-frc already uses to walk one game piece t
 | `sense` | How does it know where it and the piece are, and what is automated? |
 | `structure` | What packaging, frame or weight choice makes the rest possible? |
 
-Mechanism types and archetypes stay free text. They will be frozen from what the sources say once all robots are read.
+## Design types
+
+The free-text `type` describes the team's design. The controlled vocabulary in [mechanism-types.json](../data/mechanism-types.json) describes the mechanism's physical, sensing or control principle. A guided elevator can position a gripper in one game and help lift the robot in another.
+
+A mechanism's `design_types` array can include multiple types. Each assignment is an object with an `id` and one or more zero-based indexes into that mechanism's `facts` list. For example, `{"id": "cascade-elevator", "facts": [0]}` says that the first fact supports the cascade elevator label. The compiled index exports `type_ids` for filtering and `design_types` with the cited text, basis and source URLs. Keep the type assignments current when editing or reordering facts.
+
+Use an empty array when the cited facts do not identify a type in the vocabulary. All mechanisms remain searchable by their functions and free text. The type pages show only examples that carry the selected ID.
 
 ## Design examples
 
@@ -51,10 +57,11 @@ Every mechanism and every decision is one example with a stable id, such as `202
 - how good the evidence is, and how the robot placed
 - where to study it: CAD, binder, code, video
 
-A model finds examples in two ways:
+A model can find examples with the CLI or the published index.
 
 1. Run `python tools/compendium.py find --function deliver --text "align without stopping"`. Results are JSON, best match first. It matches words, with more weight on rare words and on a mechanism's name and the problem it solves; it does not know that two phrases mean the same thing, so try the terms teams use.
-2. Fetch the published index by URL when it has no checkout: https://ehartye.github.io/frc-bot-compendium/llms.txt lists the files.
+2. Run `python tools/compendium.py find --type guided-elevator --function position` to find the same design principle in multiple seasons. Use `python tools/compendium.py types` to list the IDs and definitions.
+3. Fetch the published index by URL when it has no checkout: https://ehartye.github.io/frc-bot-compendium/llms.txt lists the files.
 
 ## The story: six beats, in this order
 
@@ -95,7 +102,6 @@ The records in this repository are the originals, and the website is rendered fr
 
 ## Still open
 
-- Whether mechanism types and archetypes reduce to short lists (after all robots are read).
 - Whether partner and alliance roles need their own field or stay in the match beat.
 - How to show one robot that was rebuilt mid-season: version 1 uses the "what changed" beat and a `variant` field.
 - How agent-frc reaches the index: a pointer in its design skills is a change to that plugin, not to this repository.

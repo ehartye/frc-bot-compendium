@@ -1,0 +1,377 @@
+{
+  "id": "2017-254",
+  "season": 2017,
+  "team": "254",
+  "team_name": "The Cheesy Poofs",
+  "robot_name": "Misfire",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 254 in 2017",
+      "url": "https://www.thebluealliance.com/team/254/2017",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Daly Division 2017",
+      "url": "https://www.thebluealliance.com/event/2017dal",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Einstein Field (St. Louis) 2017",
+      "url": "https://www.thebluealliance.com/event/2017cmpmo",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s4": {
+      "title": "Team 254 2017 Misfire",
+      "url": "https://www.team254.com/frc/2017/",
+      "publisher": "Team 254",
+      "read": "2026-12-19"
+    },
+    "s5": {
+      "title": "Misfire technical binder",
+      "url": "https://media.team254.com/2017/09/964207d8-technicalBinder2017.pdf",
+      "publisher": "Team 254",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "51-8-0 in official play. No. 4 in pooled Championship division OPR (168.46, Daly). Won Einstein Field (St. Louis).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      }
+    ],
+    "auto": [
+      {
+        "text": "The team's side-gear auto delivered a gear and shot the fuel from a field hopper into the high boiler.",
+        "basis": "team",
+        "src": [
+          "s4"
+        ]
+      }
+    ],
+    "endgame": [
+      {
+        "text": "Reversing the shooter motors drove the climbing drum through a one-way bearing. A flange centered the strap on the drum to keep the robot from rising sideways.",
+        "basis": "team",
+        "src": [
+          "s5"
+        ]
+      }
+    ],
+    "bet": [
+      {
+        "text": "Get close to the boiler pressure bonus in auto, then cycle gears in teleop until all four rotors turn.",
+        "basis": "team",
+        "src": [
+          "s5"
+        ]
+      }
+    ],
+    "demand": [
+      {
+        "text": "The team planned around a reliable 40 kPa pressure threshold and a consistent climb. It emphasized gear cycles after autonomous and returned to fuel once all four rotors were set.",
+        "basis": "team",
+        "src": [
+          "s5"
+        ]
+      }
+    ],
+    "cycle": [
+      {
+        "text": "The floor rollers drew fuel up a ramp into the hopper, which expanded to receive field fuel. At the opposite end the gear roller swept a gear onto a sprung plate and a pneumatic pivot brought it upright.",
+        "basis": "team",
+        "src": [
+          "s5"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Drivetrain",
+      "does": [
+        "drive"
+      ],
+      "type": "two-speed West Coast drivetrain",
+      "facts": [
+        {
+          "text": "Six wheels with center drop eased turning. Rear-mounted two-speed gearboxes kept space free for the fuel hopper.",
+          "basis": "team",
+          "src": [
+            "s5"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [
+        "auto-mobility"
+      ],
+      "design_types": [
+        {
+          "id": "differential-drive",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Fuel intake",
+      "does": [
+        "acquire",
+        "transfer"
+      ],
+      "type": "twin compliant rollers over a ramp",
+      "facts": [
+        {
+          "text": "Two aluminum rollers wrapped in surgical tubing drew fuel up over the bumper.",
+          "basis": "team",
+          "src": [
+            "s5"
+          ]
+        }
+      ],
+      "pieces": [
+        "fuel"
+      ],
+      "serves": [
+        "boiler-high"
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Dual shooters",
+      "does": [
+        "deliver"
+      ],
+      "type": "twin backspin flywheels with fixed hoods",
+      "facts": [
+        {
+          "text": "The team packaged twin backspin flywheels with fixed 14 degree hoods. It reports an average of 15 balls per second and 85% accuracy in its binder.",
+          "basis": "team",
+          "src": [
+            "s5"
+          ]
+        }
+      ],
+      "pieces": [
+        "fuel"
+      ],
+      "serves": [
+        "boiler-high",
+        "pressure-bonus"
+      ],
+      "design_types": [
+        {
+          "id": "flywheel-launcher",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Gear manipulator",
+      "does": [
+        "acquire",
+        "retain",
+        "position",
+        "deliver"
+      ],
+      "type": "pneumatic dual-pivot roller and floor plate",
+      "facts": [
+        {
+          "text": "Conforming rollers and a plate swept the gear off the floor. A pneumatic cylinder turned the tool upright for scoring. The sprung lower pivot allowed the plate to follow the ground.",
+          "basis": "team",
+          "src": [
+            "s5"
+          ]
+        }
+      ],
+      "pieces": [
+        "gear"
+      ],
+      "serves": [
+        "rotor"
+      ],
+      "cost": [
+        {
+          "text": "The narrow roller was harder for the driver to align, requiring a streaming camera.",
+          "basis": "team",
+          "src": [
+            "s5"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "pivoting-arm",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "pneumatic-cylinder",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Rope climber",
+      "does": [
+        "endgame"
+      ],
+      "type": "shooter power take-off into a strap winch",
+      "facts": [
+        {
+          "text": "A one-way bearing engaged the climbing drum when the shooter motors ran in reverse. A hook-and-loop wrap caught the strap, and the flanged drum kept winding it near the middle.",
+          "basis": "team",
+          "src": [
+            "s5"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [
+        "takeoff"
+      ],
+      "design_types": [
+        {
+          "id": "winch",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Autonomous position estimation",
+      "does": [
+        "sense"
+      ],
+      "type": "gyro and drivetrain encoder estimation",
+      "facts": [
+        {
+          "text": "The robot state estimator used drivetrain encoders and gyro heading to track field position.",
+          "basis": "team",
+          "src": [
+            "s5"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [
+        "auto-mobility",
+        "boiler-high",
+        "rotor"
+      ],
+      "design_types": [
+        {
+          "id": "wheel-odometry",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "encoder-feedback",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "choice": "Use two backspin flywheel streams",
+      "because": "later tests with better compression and speed control improved accuracy while preserving throughput and packaging",
+      "basis": "team",
+      "src": [
+        "s5"
+      ],
+      "instead_of": "catapult, vertical flywheels or a double belt shooter"
+    },
+    {
+      "choice": "Keep the hopper floor wedges after testing wall angles",
+      "because": "a floor feature routed the fuel to the shooter while preserving usable hopper volume",
+      "basis": "team",
+      "src": [
+        "s5"
+      ]
+    }
+  ],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Image listed on the team-season page",
+        "url": "https://imgur.com/SseBmrh",
+        "format": "image",
+        "state": "listed",
+        "src": "s1"
+      }
+    ],
+    "documents": [
+      {
+        "what": "Team 254 2017 Misfire",
+        "url": "https://www.team254.com/frc/2017/",
+        "format": "web page",
+        "state": "opened",
+        "src": "s4"
+      },
+      {
+        "what": "Misfire technical binder",
+        "url": "https://media.team254.com/2017/09/964207d8-technicalBinder2017.pdf",
+        "format": "PDF",
+        "state": "opened",
+        "src": "s5"
+      }
+    ],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and event pages",
+    "Historical FRC community CAD index",
+    "Team 254 2017 Misfire",
+    "Team 254's Misfire binder, strategy, drivebase, fuel intake, shooter, hopper, hanger and gear grabber sections"
+  ],
+  "results": {
+    "division": "Daly",
+    "division_opr": 168.46,
+    "opr_rank": 4,
+    "record": "51-8-0",
+    "einstein": {
+      "division": "Daly",
+      "role": "1st pick"
+    },
+    "src": [
+      "s1",
+      "s2",
+      "s3"
+    ]
+  }
+}

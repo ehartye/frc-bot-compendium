@@ -1,0 +1,103 @@
+{
+  "id": "2018-1325",
+  "season": 2018,
+  "team": "1325",
+  "team_name": "Inverse Paradox",
+  "robot_name": "Offset",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 1325 in 2018",
+      "url": "https://www.thebluealliance.com/team/1325/2018",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Archimedes Division 2018",
+      "url": "https://www.thebluealliance.com/event/2018arc",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Inverse Paradox power cube and lift from the front",
+      "url": "https://i.imgur.com/qlWyaxJl.jpg",
+      "publisher": "Photograph linked from The Blue Alliance",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "73-14-0 in official play. No. 9 in pooled Championship division OPR (202.46, Archimedes).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Cube lift",
+      "does": [
+        "position"
+      ],
+      "type": "guided lift with exposed chain",
+      "facts": [
+        {
+          "text": "The front photo shows a cube between the bumper openings with straight guide rails and chain runs rising behind it.",
+          "basis": "inference",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [
+        "scale"
+      ],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Inverse Paradox power cube and lift from the front",
+        "url": "https://i.imgur.com/qlWyaxJl.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "s3"
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and event pages",
+    "Historical FRC community CAD index",
+    "Team-season photographs inspected for visible mechanism geometry"
+  ],
+  "results": {
+    "division": "Archimedes",
+    "division_opr": 202.46,
+    "opr_rank": 9,
+    "record": "73-14-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

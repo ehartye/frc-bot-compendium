@@ -1,0 +1,323 @@
+{
+  "id": "2017-1114",
+  "season": 2017,
+  "team": "1114",
+  "team_name": "Simbotics",
+  "robot_name": "Simbot Ali",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 1114 in 2017",
+      "url": "https://www.thebluealliance.com/team/1114/2017",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Darwin Division 2017",
+      "url": "https://www.thebluealliance.com/event/2017dar",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Team 1114 2017 CAD listing: Comp Robot",
+      "url": "https://grabcad.com/library/simbotics-frc-1114-2017-competition-robot-simbot-ali-1",
+      "publisher": "grabcad.com",
+      "read": "2026-12-19"
+    },
+    "s4": {
+      "title": "Simbot Ali specification sheet",
+      "url": "https://static.wixstatic.com/ugd/81d293_a79f2e9a7ca14e11a7c4f63792d077c2.pdf",
+      "publisher": "Simbotics",
+      "read": "2026-12-19"
+    },
+    "s5": {
+      "title": "Simbotics team explanations in the Simbot Ali reveal discussion",
+      "url": "https://www.chiefdelphi.com/t/team-1114-simbot-ali/157793?page=2",
+      "publisher": "Team 1114",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "49-19-0 in official play. No. 5 in pooled Championship division OPR (167.81, Darwin).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "endgame": [
+      {
+        "text": "A hook-side-fastener wrap grabs the rope and the climb shaft winds it up. A ratchet wrench prevents backdrive.",
+        "basis": "team",
+        "src": [
+          "s4"
+        ]
+      }
+    ],
+    "cycle": [
+      {
+        "text": "For gears, the human player loaded through a guide at the front. Two actuated side plates centered and held the gear while a cylinder placed it on the spring peg.",
+        "basis": "team",
+        "src": [
+          "s4"
+        ]
+      }
+    ],
+    "changed": [
+      {
+        "text": "Simbotics moved more machining in-house so people could fabricate finished parts while other mechanisms were still being prototyped.",
+        "basis": "team",
+        "src": [
+          "s5"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "West Coast drive",
+      "does": [
+        "drive"
+      ],
+      "type": "two-speed West Coast drivetrain",
+      "facts": [
+        {
+          "text": "A custom two-speed transmission and roller chain delivered torque from four CIMs to a six-wheel drive.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [
+        "auto-mobility"
+      ],
+      "design_types": [
+        {
+          "id": "differential-drive",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "chain-drive",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Fuel shooter",
+      "does": [
+        "deliver",
+        "position"
+      ],
+      "type": "flywheel shooter on a belt-driven turret",
+      "facts": [
+        {
+          "text": "A belt reduction drove a 4 in urethane flywheel, squeezing the ball against the guide. A separate belt-driven axis rotated the turret on a radial bearing track.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "pieces": [
+        "fuel"
+      ],
+      "serves": [
+        "boiler-high"
+      ],
+      "design_types": [
+        {
+          "id": "flywheel-launcher",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "rotary-turret",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "timing-belt-drive",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Gear plates and pusher",
+      "does": [
+        "retain",
+        "position",
+        "deliver"
+      ],
+      "type": "pneumatic centering clamp and linear pusher",
+      "facts": [
+        {
+          "text": "Pneumatically actuated polycarbonate side plates centered and retained the gear. A cylinder with 6 in of travel pushed it onto the spring peg.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "pieces": [
+        "gear"
+      ],
+      "serves": [
+        "rotor"
+      ],
+      "design_types": [
+        {
+          "id": "pneumatic-cylinder",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "jaw-gripper",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Climb shaft",
+      "does": [
+        "endgame"
+      ],
+      "type": "rope winch with ratchet",
+      "facts": [
+        {
+          "text": "The fastener-covered aluminum shaft caught the rope. A ratchet wrench prevented the climb gearbox from backdriving.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [
+        "takeoff"
+      ],
+      "design_types": [
+        {
+          "id": "winch",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "ratchet",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Targeting and feedback",
+      "does": [
+        "sense",
+        "position"
+      ],
+      "type": "camera target tracking and encoder feedback",
+      "facts": [
+        {
+          "text": "A camera aimed the turret and adjusted shooter speed for range. Encoder and gyro feedback supported autonomous driving.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "pieces": [
+        "fuel"
+      ],
+      "serves": [
+        "boiler-high",
+        "auto-mobility"
+      ],
+      "design_types": [
+        {
+          "id": "encoder-feedback",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "gyro-feedback",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [
+      {
+        "what": "Comp Robot",
+        "url": "https://grabcad.com/library/simbotics-frc-1114-2017-competition-robot-simbot-ali-1",
+        "format": "STEP/IGES",
+        "state": "listed",
+        "src": "s3"
+      }
+    ],
+    "graphics": [
+      {
+        "what": "Image listed on the team-season page",
+        "url": "https://imgur.com/NlxzeLR",
+        "format": "image",
+        "state": "listed",
+        "src": "s1"
+      }
+    ],
+    "documents": [
+      {
+        "what": "Simbot Ali subsystem specifications",
+        "url": "https://static.wixstatic.com/ugd/81d293_a79f2e9a7ca14e11a7c4f63792d077c2.pdf",
+        "format": "PDF",
+        "state": "opened",
+        "src": "s4"
+      },
+      {
+        "what": "Simbotics team explanations in the Simbot Ali reveal discussion",
+        "url": "https://www.chiefdelphi.com/t/team-1114-simbot-ali/157793?page=2",
+        "format": "web page",
+        "state": "opened",
+        "src": "s5"
+      }
+    ],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and event pages",
+    "Historical FRC community CAD index",
+    "Team 1114's 2017 robot specification sheet",
+    "Simbotics team explanations in the Simbot Ali reveal discussion"
+  ],
+  "results": {
+    "division": "Darwin",
+    "division_opr": 167.81,
+    "opr_rank": 5,
+    "record": "49-19-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

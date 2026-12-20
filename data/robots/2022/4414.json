@@ -284,6 +284,20 @@
             "s4"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "box-tube-frame",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -364,6 +378,20 @@
             "s14"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            1
+          ]
+        },
+        {
+          "id": "chain-drive",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -427,6 +455,14 @@
             "s4"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -461,6 +497,14 @@
           "basis": "team",
           "src": [
             "s4"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            1
           ]
         }
       ]
@@ -524,6 +568,14 @@
             "s4"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "rotary-turret",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -560,6 +612,14 @@
           "basis": "observer",
           "src": [
             "s13"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "rack-and-pinion",
+          "facts": [
+            0
           ]
         }
       ]
@@ -613,6 +673,14 @@
           "basis": "team",
           "src": [
             "s3"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "vision-odometry-fusion",
+          "facts": [
+            0
           ]
         }
       ]
@@ -682,6 +750,14 @@
             "s9"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "pivoting-arm",
+          "facts": [
+            3
+          ]
+        }
       ]
     },
     {
@@ -719,6 +795,14 @@
           "value": 3,
           "unit": "s"
         }
+      ],
+      "design_types": [
+        {
+          "id": "pivoting-arm",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -752,7 +836,8 @@
             "s6"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

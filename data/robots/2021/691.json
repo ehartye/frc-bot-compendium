@@ -1,0 +1,110 @@
+{
+  "id": "2021-691",
+  "season": 2021,
+  "team": "691",
+  "team_name": "Project 691 Robotics",
+  "robot_name": null,
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 691 in 2021",
+      "url": "https://www.thebluealliance.com/team/691/2021",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "FIRST 2021 Boron Group event information",
+      "url": "https://frc-events.firstinspires.org/2021/irhb",
+      "publisher": "FIRST",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Project 691's 2021 robot notes",
+      "url": "https://team691.org/project/2021/",
+      "publisher": "Team 691",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "Entered INFINITE RECHARGE at Home in the Boron Group.",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Intake assembly",
+      "does": [
+        "acquire"
+      ],
+      "type": "pivoting intake with internally belted PVC roller",
+      "facts": [
+        {
+          "text": "One motor pivoted the assembly over the bumper from a fixed plate. A separate motor drove a PVC roller through a belt hidden in the steel tube.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [
+        "galactic-search",
+        "power-port"
+      ],
+      "design_types": [
+        {
+          "id": "pivoting-arm",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [],
+    "documents": [
+      {
+        "what": "Project 691's 2021 robot notes",
+        "url": "https://team691.org/project/2021/",
+        "format": "web page",
+        "state": "opened",
+        "src": "s3"
+      }
+    ],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season record and published team design material",
+    "Project 691's 2021 robot notes"
+  ],
+  "results": {
+    "division": null,
+    "division_opr": null,
+    "opr_rank": null,
+    "record": "Boron Group",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ],
+    "selection": "Documented entry in the Boron Group."
+  }
+}

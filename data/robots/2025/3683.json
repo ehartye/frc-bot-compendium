@@ -245,6 +245,14 @@
           "value": 40,
           "unit": "in"
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -330,7 +338,8 @@
             "s4"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Elevator",
@@ -395,6 +404,14 @@
           "basis": "team",
           "src": [
             "s6"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "constant-force-spring",
+          "facts": [
+            3
           ]
         }
       ]
@@ -470,6 +487,20 @@
             "s7"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "pivoting-arm",
+          "facts": [
+            2
+          ]
+        },
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -498,7 +529,8 @@
             "s8"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Four-coral auto",
@@ -536,7 +568,8 @@
             "s10"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

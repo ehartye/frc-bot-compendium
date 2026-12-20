@@ -511,6 +511,20 @@
             "s35"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "belly-pan",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -614,6 +628,20 @@
             "s39"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "pivoting-arm",
+          "facts": [
+            6
+          ]
+        },
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -704,7 +732,8 @@
             "s19"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Roller floor",
@@ -787,6 +816,14 @@
             "s42"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -849,6 +886,14 @@
           "basis": "team",
           "src": [
             "s28"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            1
           ]
         }
       ]
@@ -961,6 +1006,20 @@
             "s46"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            2
+          ]
+        },
+        {
+          "id": "adjustable-hood",
+          "facts": [
+            4
+          ]
+        }
       ]
     },
     {
@@ -1003,7 +1062,8 @@
             "s4"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Localization",
@@ -1075,7 +1135,8 @@
             "s20"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Shot readiness check",
@@ -1125,6 +1186,14 @@
           "basis": "team",
           "src": [
             "s4"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "driver-status-indicator",
+          "facts": [
+            1
           ]
         }
       ]

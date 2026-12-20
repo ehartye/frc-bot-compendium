@@ -1,0 +1,136 @@
+{
+  "id": "2018-2056",
+  "season": 2018,
+  "team": "2056",
+  "team_name": "OP Robotics",
+  "robot_name": "Elevation",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 2056 in 2018",
+      "url": "https://www.thebluealliance.com/team/2056/2018",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Tesla Division 2018",
+      "url": "https://www.thebluealliance.com/event/2018tes",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Einstein Field (Detroit) 2018",
+      "url": "https://www.thebluealliance.com/event/2018cmpmi",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s4": {
+      "title": "OP Robotics season history, Elevation",
+      "url": "https://2056.ca/history/#2018",
+      "publisher": "OP Robotics",
+      "read": "2026-12-19"
+    },
+    "s5": {
+      "title": "OP Robotics and Team 1241 suspended at the scale",
+      "url": "https://i.imgur.com/CAK1fqhl.jpg",
+      "publisher": "Photograph linked from The Blue Alliance",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "70-8-0 in official play. No. 4 in pooled Championship division OPR (219.11, Tesla).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      }
+    ],
+    "endgame": [
+      {
+        "text": "A match image shows Elevation and Team 1241 suspended together at the scale.",
+        "basis": "inference",
+        "src": [
+          "s5"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Drivetrain",
+      "does": [
+        "drive"
+      ],
+      "type": "two-speed tank drivetrain",
+      "facts": [
+        {
+          "text": "The dual-speed tank drivetrain mixed 4 in omni wheels, 4 in Colson wheels and smaller 1.5 in VEX wheels.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [
+        "auto-run"
+      ],
+      "design_types": [
+        {
+          "id": "differential-drive",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "OP Robotics and Team 1241 suspended at the scale",
+        "url": "https://i.imgur.com/CAK1fqhl.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "s5"
+      }
+    ],
+    "documents": [
+      {
+        "what": "OP Robotics season history, Elevation",
+        "url": "https://2056.ca/history/#2018",
+        "format": "web page",
+        "state": "opened",
+        "src": "s4"
+      }
+    ],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and event pages",
+    "Historical FRC community CAD index",
+    "OP Robotics season history, Elevation",
+    "Team-season photographs inspected for visible mechanism geometry"
+  ],
+  "results": {
+    "division": "Tesla",
+    "division_opr": 219.11,
+    "opr_rank": 4,
+    "record": "70-8-0",
+    "einstein": {
+      "division": "Tesla",
+      "role": "captain"
+    },
+    "src": [
+      "s1",
+      "s2",
+      "s3"
+    ]
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "id": "2017-1305",
+  "season": 2017,
+  "team": "1305",
+  "team_name": "Ice Cubed",
+  "robot_name": "Clark",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 1305 in 2017",
+      "url": "https://www.thebluealliance.com/team/1305/2017",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Darwin Division 2017",
+      "url": "https://www.thebluealliance.com/event/2017dar",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "FRC Team 1305 STEAMworks 2017 Robot Reveal",
+      "url": "https://www.youtube.com/watch?v=UOVs2wVK_RQ",
+      "publisher": "Team 1305",
+      "read": "2026-12-19"
+    },
+    "s4": {
+      "title": "Clark with paired front roller rows",
+      "url": "https://i.imgur.com/7Ef8snVl.jpg",
+      "publisher": "Photograph linked from The Blue Alliance",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "42-36-1 in official play. No. 12 in pooled Championship division OPR (148.94, Darwin).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Lower front roller assembly",
+      "does": [
+        "acquire",
+        "transfer"
+      ],
+      "type": "stacked horizontal rollers",
+      "facts": [
+        {
+          "text": "Clark's photo shows two rows of compliant roller wheels spanning the floor-level opening between the bumper sections.",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "pieces": [
+        "fuel"
+      ],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Clark robot reveal",
+        "url": "https://www.youtube.com/watch?v=UOVs2wVK_RQ",
+        "format": "video",
+        "state": "listed",
+        "src": "s3"
+      },
+      {
+        "what": "Clark with paired front roller rows",
+        "url": "https://i.imgur.com/7Ef8snVl.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "s4"
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and event pages",
+    "Historical FRC community CAD index",
+    "Team 1305 robot reveal description",
+    "Team-season photographs inspected for visible mechanism geometry"
+  ],
+  "results": {
+    "division": "Darwin",
+    "division_opr": 148.94,
+    "opr_rank": 12,
+    "record": "42-36-1",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

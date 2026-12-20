@@ -275,6 +275,14 @@
             "s4"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -310,7 +318,8 @@
             "s4"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Collector",
@@ -370,6 +379,20 @@
             "s12"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "pivoting-arm",
+          "facts": [
+            4
+          ]
+        },
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -416,7 +439,8 @@
             "s10"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Indexer",
@@ -478,6 +502,14 @@
             "s13"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -521,6 +553,14 @@
           "basis": "team",
           "src": [
             "s4"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            1
           ]
         }
       ]
@@ -595,7 +635,8 @@
             "s14"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Localization",
@@ -640,6 +681,14 @@
             "s4"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "apriltag-vision",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -681,7 +730,8 @@
             "s16"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Underside electronics",
@@ -714,7 +764,8 @@
             "s4"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

@@ -1,0 +1,170 @@
+{
+  "id": "2017-973",
+  "season": 2017,
+  "team": "973",
+  "team_name": "Greybots",
+  "robot_name": "Bloodhound",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 973 in 2017",
+      "url": "https://www.thebluealliance.com/team/973/2017",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Roebling Division 2017",
+      "url": "https://www.thebluealliance.com/event/2017roe",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Einstein Field (Houston) 2017",
+      "url": "https://www.thebluealliance.com/event/2017cmptx",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s4": {
+      "title": "The Greybots robot archive",
+      "url": "https://www.greybots.com/the-robots.html",
+      "publisher": "Team 973",
+      "read": "2026-12-19"
+    },
+    "s5": {
+      "title": "Team Rembrandts on Bloodhound's fuel path",
+      "url": "https://www.chiefdelphi.com/t/frc-4481-team-rembrandts-2026-build-thread-open-alliance/507296/45",
+      "publisher": "Team 4481",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "40-15-1 in official play. No. 11 in pooled Championship division OPR (149.92, Roebling). Won Einstein Field (Houston).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      }
+    ],
+    "cycle": [
+      {
+        "text": "A fixed intake pulled fuel through a bumper cutout into an open hopper. Two agitating feeders took balls from the bottom of that hopper to the two shooter paths.",
+        "basis": "observer",
+        "src": [
+          "s5"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Fuel intake",
+      "does": [
+        "acquire"
+      ],
+      "type": "fixed through-bumper intake",
+      "facts": [
+        {
+          "text": "The intake used the opening in the bumper perimeter to collect fuel into an open-top hopper.",
+          "basis": "observer",
+          "src": [
+            "s5"
+          ]
+        }
+      ],
+      "pieces": [
+        "fuel"
+      ],
+      "serves": [
+        "boiler-high"
+      ],
+      "design_types": []
+    },
+    {
+      "name": "Twin fuel sorters",
+      "does": [
+        "retain",
+        "transfer"
+      ],
+      "type": "paired rotary brush agitators",
+      "facts": [
+        {
+          "text": "Two cylindrical feeders each had a shaft with surgical tubing acting as a moving brush. Each fed its own side of the shooting mechanism.",
+          "basis": "observer",
+          "src": [
+            "s5"
+          ]
+        }
+      ],
+      "pieces": [
+        "fuel"
+      ],
+      "serves": [
+        "boiler-high"
+      ],
+      "design_types": [
+        {
+          "id": "rotary-agitator",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Image listed on the team-season page",
+        "url": "https://imgur.com/uqfNzcH",
+        "format": "image",
+        "state": "listed",
+        "src": "s1"
+      }
+    ],
+    "documents": [
+      {
+        "what": "The Greybots robot archive",
+        "url": "https://www.greybots.com/the-robots.html",
+        "format": "web page",
+        "state": "opened",
+        "src": "s4"
+      },
+      {
+        "what": "Team Rembrandts on Bloodhound's fuel path",
+        "url": "https://www.chiefdelphi.com/t/frc-4481-team-rembrandts-2026-build-thread-open-alliance/507296/45",
+        "format": "web page",
+        "state": "opened",
+        "src": "s5"
+      }
+    ],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and event pages",
+    "Historical FRC community CAD index",
+    "The Greybots robot archive",
+    "Team Rembrandts on Bloodhound's fuel path"
+  ],
+  "results": {
+    "division": "Roebling",
+    "division_opr": 149.92,
+    "opr_rank": 11,
+    "record": "40-15-1",
+    "einstein": {
+      "division": "Roebling",
+      "role": "captain"
+    },
+    "src": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ]
+  }
+}

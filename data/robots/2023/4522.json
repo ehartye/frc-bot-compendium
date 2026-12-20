@@ -102,7 +102,8 @@
             "s3"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Vision pose estimate",
@@ -134,6 +135,20 @@
           "basis": "team",
           "src": [
             "s3"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "apriltag-vision",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "retroreflective-vision",
+          "facts": [
+            0
           ]
         }
       ]
@@ -170,7 +185,8 @@
             "s3"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Swerve and arm control",
@@ -202,6 +218,14 @@
             "s3"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -228,7 +252,8 @@
             "s3"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [],

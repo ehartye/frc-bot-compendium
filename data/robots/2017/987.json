@@ -1,0 +1,108 @@
+{
+  "id": "2017-987",
+  "season": 2017,
+  "team": "987",
+  "team_name": "HIGHROLLERS",
+  "robot_name": "BLACKOUT",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 987 in 2017",
+      "url": "https://www.thebluealliance.com/team/987/2017",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Carver Division 2017",
+      "url": "https://www.thebluealliance.com/event/2017carv",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Einstein Field (Houston) 2017",
+      "url": "https://www.thebluealliance.com/event/2017cmptx",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s5": {
+      "title": "High Rollers gear receiver and fuel storage",
+      "url": "https://i.imgur.com/Zc7R7tjl.jpg",
+      "publisher": "Photograph linked from The Blue Alliance",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "35-16-0 in official play. No. 7 in pooled Championship division OPR (157.38, Carver).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Gear receiver",
+      "does": [
+        "retain"
+      ],
+      "type": "chassis-front gear seat",
+      "facts": [
+        {
+          "text": "A front plate holds a gear on the opposite side of a divider from the loose fuel storage.",
+          "basis": "inference",
+          "src": [
+            "s5"
+          ]
+        }
+      ],
+      "pieces": [
+        "gear"
+      ],
+      "serves": [
+        "rotor"
+      ],
+      "design_types": []
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "High Rollers gear receiver and fuel storage",
+        "url": "https://i.imgur.com/Zc7R7tjl.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "s5"
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and event pages",
+    "Historical FRC community CAD index",
+    "Team-season photographs inspected for visible mechanism geometry",
+    "A historical VEXpro reference redirects to the vendor homepage"
+  ],
+  "results": {
+    "division": "Carver",
+    "division_opr": 157.38,
+    "opr_rank": 7,
+    "record": "35-16-0",
+    "einstein": {
+      "division": "Carver",
+      "role": "1st pick"
+    },
+    "src": [
+      "s1",
+      "s2",
+      "s3"
+    ]
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "id": "2018-141",
+  "season": 2018,
+  "team": "141",
+  "team_name": "WOBOT",
+  "robot_name": "WOBOT",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 141 in 2018",
+      "url": "https://www.thebluealliance.com/team/141/2018",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Daly Division 2018",
+      "url": "https://www.thebluealliance.com/event/2018dal",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "WOBOT holding a power cube on the lift",
+      "url": "https://i.imgur.com/GGzOTxwl.jpg",
+      "publisher": "Photograph linked from The Blue Alliance",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "66-34-0 in official play. No. 8 in pooled Championship division OPR (203.38, Daly).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Inclined cube lift",
+      "does": [
+        "position"
+      ],
+      "type": "inclined rail-and-carriage lift",
+      "facts": [
+        {
+          "text": "The held cube sits on a carriage partway up straight inclined rails. Chains are visible along the guide structure.",
+          "basis": "inference",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [
+        "scale"
+      ],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "WOBOT holding a power cube on the lift",
+        "url": "https://i.imgur.com/GGzOTxwl.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "s3"
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and event pages",
+    "Historical FRC community CAD index",
+    "Team-season photographs inspected for visible mechanism geometry"
+  ],
+  "results": {
+    "division": "Daly",
+    "division_opr": 203.38,
+    "opr_rank": 8,
+    "record": "66-34-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

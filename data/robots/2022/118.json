@@ -312,6 +312,14 @@
           "value": 4,
           "unit": "modules"
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -416,6 +424,14 @@
             "s10"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            5
+          ]
+        }
       ]
     },
     {
@@ -452,6 +468,20 @@
             "s15"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "omni-roller-guide",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -481,7 +511,8 @@
             "s10"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Turret",
@@ -551,6 +582,14 @@
             "s19"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "rotary-turret",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -592,6 +631,14 @@
           "basis": "team",
           "src": [
             "s10"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "adjustable-hood",
+          "facts": [
+            2
           ]
         }
       ]
@@ -658,7 +705,8 @@
             "s10"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Climb rotary joint",
@@ -764,6 +812,20 @@
             "s13"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "pivoting-arm",
+          "facts": [
+            6
+          ]
+        },
+        {
+          "id": "hook-engagement",
+          "facts": [
+            7
+          ]
+        }
       ]
     },
     {
@@ -799,6 +861,14 @@
           "basis": "team",
           "src": [
             "s13"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "hook-engagement",
+          "facts": [
+            0
           ]
         }
       ]
@@ -850,7 +920,8 @@
             "s15"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Narrow upper structure",
@@ -888,7 +959,8 @@
             "s14"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

@@ -462,6 +462,14 @@
             "s18"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -535,6 +543,14 @@
           "basis": "team",
           "src": [
             "s10"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            0
           ]
         }
       ]
@@ -632,6 +648,20 @@
             "s9"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "pivoting-arm",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "roller-contact",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -684,7 +714,8 @@
             "s30"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Monolithic state machine",
@@ -717,7 +748,8 @@
             "s32"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

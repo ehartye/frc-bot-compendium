@@ -1,0 +1,175 @@
+{
+  "id": "2021-971",
+  "season": 2021,
+  "team": "971",
+  "team_name": "Spartan Robotics",
+  "robot_name": null,
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 971 in 2021",
+      "url": "https://www.thebluealliance.com/team/971/2021",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Scandium Group official At Home results",
+      "url": "https://frc-events.firstinspires.org/2021/IRHSC/awards",
+      "publisher": "FIRST",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Spartan Robotics 2020/2021 reveal discussion",
+      "url": "https://www.chiefdelphi.com/t/971-spartan-robotics-2020-2021-reveal-video/394078",
+      "publisher": "Team 971",
+      "read": "2026-12-19"
+    },
+    "s4": {
+      "title": "Spartan Robotics 2021 Skills Challenge submissions",
+      "url": "https://www.youtube.com/watch?v=6sXj9MKbkVg",
+      "publisher": "Team 971",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "Entered INFINITE RECHARGE at Home in the Scandium Group. Skills Competition Finalist and Industrial Design Award.",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "fallback": [
+      {
+        "text": "Spartan Robotics tried detecting the decal on the goal fins for aiming. Time ran out before Skills, so the team aimed manually.",
+        "basis": "team",
+        "src": [
+          "s3"
+        ]
+      }
+    ],
+    "gave_up": [
+      {
+        "text": "On their concrete test area the tires slipped in autonomous. Setup on concrete was quick, but the team did not test this drivebase on carpet before the reported runs.",
+        "basis": "team",
+        "src": [
+          "s3"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Drivetrain",
+      "does": [
+        "drive"
+      ],
+      "type": "drop-center tank drive",
+      "facts": [
+        {
+          "text": "The base used eight pneumatic wheels with a drop-center tank drive.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [
+        "autonav",
+        "hyperdrive"
+      ],
+      "design_types": [
+        {
+          "id": "differential-drive",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Localizer",
+      "does": [
+        "sense"
+      ],
+      "type": "gyro and wheel encoder integration",
+      "facts": [
+        {
+          "text": "The demonstrated localizer integrated gyro and wheel encoder readings. Team 971 reports weak position estimates under defense and says IMU integration was unfinished for 2021.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [
+        "autonav",
+        "galactic-search"
+      ],
+      "design_types": [
+        {
+          "id": "wheel-odometry",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "encoder-feedback",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "gyro-feedback",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Spartan Robotics 2021 Skills Challenge submissions",
+        "url": "https://www.youtube.com/watch?v=6sXj9MKbkVg",
+        "format": "video",
+        "state": "listed",
+        "src": "s4"
+      }
+    ],
+    "documents": [
+      {
+        "what": "Spartan Robotics 2020/2021 reveal discussion",
+        "url": "https://www.chiefdelphi.com/t/971-spartan-robotics-2020-2021-reveal-video/394078",
+        "format": "web page",
+        "state": "opened",
+        "src": "s3"
+      }
+    ],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season record and published team design material",
+    "Spartan Robotics 2020/2021 reveal discussion"
+  ],
+  "results": {
+    "division": null,
+    "division_opr": null,
+    "opr_rank": null,
+    "record": "Skills Competition Finalist and Industrial Design Award",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ],
+    "selection": "Documented entry in the Scandium Group."
+  }
+}

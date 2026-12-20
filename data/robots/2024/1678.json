@@ -628,6 +628,20 @@
             "s32"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "belly-pan",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -793,6 +807,14 @@
             "s45"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            13
+          ]
+        }
       ]
     },
     {
@@ -842,6 +864,14 @@
             "s13"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "beam-break",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -888,6 +918,14 @@
           "basis": "team",
           "src": [
             "s13"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            1
           ]
         }
       ]
@@ -949,6 +987,14 @@
             "s46"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "flywheel-launcher",
+          "facts": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -988,7 +1034,8 @@
             "s6"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Localization",
@@ -1057,6 +1104,20 @@
             "s52"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "apriltag-vision",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "vision-odometry-fusion",
+          "facts": [
+            5
+          ]
+        }
       ]
     },
     {
@@ -1116,6 +1177,20 @@
           "basis": "team",
           "src": [
             "s53"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "beam-break",
+          "facts": [
+            4
+          ]
+        },
+        {
+          "id": "driver-status-indicator",
+          "facts": [
+            1
           ]
         }
       ]
@@ -1188,6 +1263,14 @@
             "s55"
           ]
         }
+      ],
+      "design_types": [
+        {
+          "id": "rack-and-pinion",
+          "facts": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -1236,7 +1319,8 @@
             "s59"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Note detection",
@@ -1283,7 +1367,8 @@
             "s24"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Wiring",
@@ -1307,7 +1392,8 @@
             "s61"
           ]
         }
-      ]
+      ],
+      "design_types": []
     },
     {
       "name": "Build sequence",
@@ -1345,7 +1431,8 @@
             "s63"
           ]
         }
-      ]
+      ],
+      "design_types": []
     }
   ],
   "decisions": [

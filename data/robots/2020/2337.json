@@ -1,0 +1,167 @@
+{
+  "id": "2020-2337",
+  "season": 2020,
+  "team": "2337",
+  "team_name": "EngiNERDs",
+  "robot_name": "Legacy",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 2337 in 2020",
+      "url": "https://www.thebluealliance.com/team/2337/2020",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "FIM District Kettering University Event #1",
+      "url": "https://www.thebluealliance.com/event/2020miket",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "EngiNERDs 2020 Legacy reveal and CAD Q&A",
+      "url": "https://www.chiefdelphi.com/t/enginerds-team-2337-2020-robot-reveal/378458?page=2",
+      "publisher": "Team 2337",
+      "read": "2026-12-19"
+    },
+    "s4": {
+      "title": "EngiNERDs 2020 robot code",
+      "url": "https://github.com/Team2337/2020-Perpetual-Supercharger/tree/May-The-Fourth-be-With-You",
+      "publisher": "Team 2337",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "32-3-0 in official play before suspension. Won the first Kettering University district event.",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "changed": [
+      {
+        "text": "A redesign let the shooter feeder motor also actuate the control panel. The team says it spun the panel in at least one match.",
+        "basis": "team",
+        "src": [
+          "s3"
+        ]
+      }
+    ],
+    "endgame": [
+      {
+        "text": "The team used a lift with the outer stage moving. The rope routed over an elevator bearing bolt and around a pulley carried on a shoulder bolt.",
+        "basis": "team",
+        "src": [
+          "s3"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Climbing lift",
+      "does": [
+        "endgame"
+      ],
+      "type": "moving outer elevator stage",
+      "facts": [
+        {
+          "text": "The rope pulled the outer lift stage over a bearing bolt and routed around a pulley on a shoulder bolt.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [
+        "generator-hang"
+      ],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Shared kicker and panel drive",
+      "does": [
+        "transfer",
+        "position"
+      ],
+      "type": "shared feeder and control-panel actuation",
+      "facts": [
+        {
+          "text": "The kicker was already near the control-panel contact point. After redesign it shared a motor with the panel mechanism.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [
+        "outer-port",
+        "rotation-control"
+      ],
+      "design_types": []
+    }
+  ],
+  "decisions": [
+    {
+      "choice": "Share a motor between the kicker wheel and the control-panel mechanism",
+      "because": "the kicker wheel was the mechanism closest to the field panel",
+      "basis": "team",
+      "src": [
+        "s3"
+      ]
+    }
+  ],
+  "assets": {
+    "cad": [],
+    "graphics": [],
+    "documents": [
+      {
+        "what": "EngiNERDs 2020 Legacy reveal and CAD Q&A",
+        "url": "https://www.chiefdelphi.com/t/enginerds-team-2337-2020-robot-reveal/378458?page=2",
+        "format": "web page",
+        "state": "opened",
+        "src": "s3"
+      }
+    ],
+    "code": [
+      {
+        "what": "EngiNERDs 2020 robot code",
+        "url": "https://github.com/Team2337/2020-Perpetual-Supercharger/tree/May-The-Fourth-be-With-You",
+        "format": "GitHub",
+        "state": "listed",
+        "src": "s4"
+      }
+    ]
+  },
+  "searched": [
+    "The Blue Alliance team-season record and published team design material",
+    "EngiNERDs 2020 Legacy reveal and CAD Q&A"
+  ],
+  "results": {
+    "division": null,
+    "division_opr": null,
+    "opr_rank": null,
+    "record": "32-3-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ],
+    "selection": "Won the first Kettering University district event."
+  }
+}

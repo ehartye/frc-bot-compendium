@@ -1,0 +1,288 @@
+{
+  "id": "2018-148",
+  "season": 2018,
+  "team": "148",
+  "team_name": "Robowranglers",
+  "robot_name": "Uppercut",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 148 in 2018",
+      "url": "https://www.thebluealliance.com/team/148/2018",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s2": {
+      "title": "Hopper Division 2018",
+      "url": "https://www.thebluealliance.com/event/2018hop",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s3": {
+      "title": "Einstein Field (Houston) 2018",
+      "url": "https://www.thebluealliance.com/event/2018cmptx",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-19"
+    },
+    "s4": {
+      "title": "Team 148 2018 CAD listing: Comp Robot",
+      "url": "https://cad.onshape.com/documents/c9003e3cf00d4342d8284971/w/fdceaf8fca35a3317a068e05",
+      "publisher": "cad.onshape.com",
+      "read": "2026-12-19"
+    },
+    "s5": {
+      "title": "Team 148 2018 CAD listing: Comp Robot",
+      "url": "https://www.robowranglers148.com/uploads/1/0/5/4/10542658/148-2018_cad_release.20180408.zip",
+      "publisher": "www.robowranglers148.com",
+      "read": "2026-12-19"
+    },
+    "s7": {
+      "title": "2018 Championship judges pamphlet",
+      "url": "https://www.robowranglers148.com/uploads/1/0/5/4/10542658/judges_pamphlet-compressed.pdf",
+      "publisher": "Robowranglers",
+      "read": "2026-12-19"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "51-4-0 in official play. No. 12 in pooled Championship division OPR (200.19, Hopper). Won Einstein Field (Houston).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      }
+    ],
+    "bet": [
+      {
+        "text": "Place cubes fast on either height of the scale, stay low enough to drive under it and lift an alliance partner in the endgame.",
+        "basis": "team",
+        "src": [
+          "s7"
+        ]
+      }
+    ],
+    "cycle": [
+      {
+        "text": "The intake flipped cubes over a boot so they ended up in a consistent stacking orientation. The preset elevator and Auto-Score routine let the robot place the cube and back away.",
+        "basis": "team",
+        "src": [
+          "s7"
+        ]
+      }
+    ],
+    "endgame": [
+      {
+        "text": "A deployable hook went up on the elevator. The robot lowered the elevator and winched on the detached hook. The Robot Wrangler held a partner to the forks for the same lift.",
+        "basis": "team",
+        "src": [
+          "s7"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Cube intake",
+      "does": [
+        "acquire",
+        "retain",
+        "position"
+      ],
+      "type": "intake with passive orienting boot",
+      "facts": [
+        {
+          "text": "The polycarbonate intake flipped the cube against a boot to give it a consistent orientation for compact stacking.",
+          "basis": "team",
+          "src": [
+            "s7"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [
+        "scale",
+        "switch"
+      ],
+      "design_types": [
+        {
+          "id": "passive-guide",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cube elevator",
+      "does": [
+        "position"
+      ],
+      "type": "cascade elevator with chain and cable stages",
+      "facts": [
+        {
+          "text": "Chain drove the bottom stage and tensioned Dyneema cable ran the upper stages. Constant-force springs reduced the load on the lift motors. The team reports 90 in of maximum scoring height with a collapsed height under 42 in.",
+          "basis": "team",
+          "src": [
+            "s7"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [
+        "scale",
+        "switch"
+      ],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "cascade-elevator",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Rung climber",
+      "does": [
+        "endgame"
+      ],
+      "type": "detachable hook and winch",
+      "facts": [
+        {
+          "text": "The elevator brought a detachable hook to the scale rung. The hook stayed on the rung while the elevator came down and the winch took up the line.",
+          "basis": "team",
+          "src": [
+            "s7"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [
+        "climb"
+      ],
+      "design_types": [
+        {
+          "id": "hook-engagement",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "winch",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Robot Wrangler",
+      "does": [
+        "endgame"
+      ],
+      "type": "ratcheting rope roller with partner forks",
+      "facts": [
+        {
+          "text": "A one-way ratcheting roller caught a partner's prepared rope and pulled the partner against the robot. Forks then supported the partner from below.",
+          "basis": "team",
+          "src": [
+            "s7"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [
+        "climb",
+        "face-the-boss"
+      ],
+      "design_types": [
+        {
+          "id": "ratchet",
+          "facts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "choice": "Counterbalance the cascade elevator with constant-force springs",
+      "because": "the springs reduced the force the lift motors had to supply",
+      "basis": "team",
+      "src": [
+        "s7"
+      ]
+    }
+  ],
+  "assets": {
+    "cad": [
+      {
+        "what": "Comp Robot",
+        "url": "https://cad.onshape.com/documents/c9003e3cf00d4342d8284971/w/fdceaf8fca35a3317a068e05",
+        "format": "Onshape",
+        "state": "listed",
+        "src": "s4"
+      },
+      {
+        "what": "Comp Robot",
+        "url": "https://www.robowranglers148.com/uploads/1/0/5/4/10542658/148-2018_cad_release.20180408.zip",
+        "format": "STEP",
+        "state": "listed",
+        "src": "s5"
+      }
+    ],
+    "graphics": [
+      {
+        "what": "Image listed on the team-season page",
+        "url": "https://imgur.com/Qzz3Lwy",
+        "format": "image",
+        "state": "listed",
+        "src": "s1"
+      }
+    ],
+    "documents": [
+      {
+        "what": "Championship judges pamphlet with scoring and climbing mechanisms",
+        "url": "https://www.robowranglers148.com/uploads/1/0/5/4/10542658/judges_pamphlet-compressed.pdf",
+        "format": "PDF",
+        "state": "opened",
+        "src": "s7"
+      }
+    ],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and event pages",
+    "Historical FRC community CAD index",
+    "Robowranglers' 2018 championship judges pamphlet and resources page"
+  ],
+  "results": {
+    "division": "Hopper",
+    "division_opr": 200.19,
+    "opr_rank": 12,
+    "record": "51-4-0",
+    "einstein": {
+      "division": "Hopper",
+      "role": "1st pick"
+    },
+    "src": [
+      "s1",
+      "s2",
+      "s3"
+    ]
+  }
+}
