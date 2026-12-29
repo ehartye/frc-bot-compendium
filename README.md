@@ -13,7 +13,28 @@ FRC robot design examples from 2017 through 2026. Ranked seasons include the top
 - `python tools/compendium.py check`: check every record.
 - `python tools/build_site.py`: build the site into `dist/`.
 
-Python 3.14, standard library only.
+Python 3.14 or newer, standard library only.
+
+## Search by engineering problem
+
+Use Python with SQLite FTS5 enabled. Run the first command after changing the records. It builds a fresh database in the ignored `local/` directory and replaces `local/discovery.sqlite` only after a successful build.
+
+```sh
+python tools/discovery.py build
+python tools/discovery.py find --function acquire --shape sphere --text "pick up balls from floor while driving" --before 2026
+python tools/discovery.py find --function acquire --problem reduce-turning --pattern double-intake --dimension diameter 240 242
+python tools/discovery.py find --kind decision --text "acceleration compensation" --limit 3
+python tools/discovery.py evaluate
+```
+
+The first search finds candidates for a prototype. Add `--condition driving` to require explicit evidence of collecting on the move. The second search includes teams 67 and 1706 from 2022. Adding `--metric pickup-rotation` finds team 1706's description of turning about 90 degrees at most. That number says nothing about pickup speed.
+
+- Combine exact filters with `--text` or omit the words to browse by ID. FTS5 ranks matches to any stemmed search term using BM25, weighting names and problem statements most heavily. Ties use the stable example ID.
+- Use `--problem`, `--condition`, `--failure`, `--pattern` and `--metric` with IDs from [the engineering vocabulary](data/engineering.json). See [the record model](docs/robot-model.md) for evidence grades. A missing tag means unknown. Decisions have no mechanism tags.
+- `--piece` accepts the season's piece ID. Shape, material and inclusive dimension bounds in millimetres must match the same piece. `--before YEAR` excludes that season and later ones. Run `python tools/discovery.py find --help` for all filters.
+- Each line is one JSON example, up to five by default. No output means no matches. Follow the source URLs on each claim. Engineering fact indexes count only claims with `part` equal to `fact`, starting at zero.
+
+The evaluation command rebuilds an in-memory index for each cutoff in [the historical questions](tools/evaluation.json), excluding later records even from word statistics. It reports how many named precedents appear in the top five with and without filters. A missing expected ID, an uncited claim, a leaked season or a failed empty-result check makes the command fail. These examples test retrieval on a small set of questions. They do not measure performance on the field.
 
 Robots belong to the teams that built them. Pictures load from their original public hosts, with source links on each robot page. This project is independent of FIRST. To have something changed or removed, open an issue.
 

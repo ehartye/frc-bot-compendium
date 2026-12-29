@@ -1,0 +1,50 @@
+[
+  {
+    "before": 2022,
+    "question": "How could we pick up balls from the floor while driving? Look for floor contact designs to test in motion.",
+    "query": {"function": "acquire", "shape": "sphere", "text": "pick up balls from floor while driving"},
+    "expected": ["2019-33/cargo-floor-intake", "2020-1678/ground-intake"]
+  },
+  {
+    "before": 2023,
+    "question": "Can we collect a ball from either side with less turning?",
+    "query": {"function": "acquire", "shape": "sphere", "problem": "reduce-turning", "text": "two sides intake"},
+    "expected": ["2022-67/double-intake", "2022-1706/double-intake"]
+  },
+  {
+    "before": 2023,
+    "question": "How could a climber transfer its weight while swinging?",
+    "query": {"function": "endgame", "text": "climb swing latch"},
+    "expected": ["2022-624/climber"]
+  },
+  {
+    "before": 2023,
+    "question": "What can a cascade lift reach?",
+    "query": {"function": "position", "text": "elevator cascade"},
+    "expected": ["2019-1114/cascade-elevator"]
+  },
+  {
+    "before": 2026,
+    "question": "Who describes collecting balls while maneuvering, without assuming a measured speed?",
+    "query": {"function": "acquire", "shape": "sphere", "condition": "driving", "text": "pick up balls from floor while driving"},
+    "expected": ["2022-67/double-intake"]
+  },
+  {
+    "before": 2026,
+    "question": "Which shooters could shoot on the move?",
+    "query": {"function": "deliver", "text": "shoot on the move"},
+    "expected": ["2022-1323/turret-shooter"]
+  },
+  {
+    "before": 2026,
+    "question": "Why compensate for acceleration in a moving shot?",
+    "query": {"kind": "decision", "text": "acceleration compensation"},
+    "expected": ["2022-1706/decision-add-acceleration-compensation-to-the-moving-shot"]
+  },
+  {
+    "before": 2022,
+    "question": "Does the cutoff reject an example from the target season even when its words match?",
+    "query": {"season": 2022, "text": "double intake"},
+    "expected": []
+  }
+]

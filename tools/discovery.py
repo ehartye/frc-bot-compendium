@@ -1,5 +1,6 @@
 """Build and query a disposable local SQLite index of public design examples."""
 import argparse
+from collections import defaultdict
 from contextlib import closing
 import json
 from pathlib import Path
@@ -16,21 +17,25 @@ FACETS = ("function", "type", "serves", "basis", "grade", *TAGS)
 SCHEMA = """
 PRAGMA foreign_keys = ON;
 CREATE TABLE robot(id TEXT PRIMARY KEY, season INTEGER, team TEXT);
-CREATE TABLE example(id TEXT PRIMARY KEY, robot TEXT REFERENCES robot, kind TEXT, name TEXT);
-CREATE TABLE facet(example TEXT REFERENCES example, key TEXT, value TEXT,
+CREATE TABLE example(pk INTEGER PRIMARY KEY, id TEXT UNIQUE, robot TEXT REFERENCES robot, kind TEXT, name TEXT);
+CREATE TABLE facet(example TEXT REFERENCES example(id), key TEXT, value TEXT,
                    PRIMARY KEY(example,key,value));
 CREATE INDEX by_value ON facet(key,value,example);
 CREATE TABLE piece(id INTEGER PRIMARY KEY, season INTEGER, name TEXT, shape TEXT, material TEXT,
                    UNIQUE(season,name));
 CREATE TABLE dimension(piece INTEGER REFERENCES piece, name TEXT, mm REAL, PRIMARY KEY(piece,name));
-CREATE TABLE handles(example TEXT REFERENCES example, piece INTEGER REFERENCES piece,
+CREATE TABLE handles(example TEXT REFERENCES example(id), piece INTEGER REFERENCES piece,
                      PRIMARY KEY(example,piece));
-CREATE TABLE claim(id INTEGER PRIMARY KEY, example TEXT REFERENCES example, part TEXT,
+CREATE TABLE claim(id INTEGER PRIMARY KEY, example TEXT REFERENCES example(id), part TEXT,
                    text TEXT, basis TEXT);
 CREATE TABLE citation(claim INTEGER REFERENCES claim, url TEXT, PRIMARY KEY(claim,url));
+CREATE TABLE support(example TEXT, key TEXT, value TEXT, claim INTEGER REFERENCES claim,
+                     FOREIGN KEY(example,key,value) REFERENCES facet,
+                     PRIMARY KEY(example,key,value,claim));
+CREATE TABLE measurement(claim INTEGER PRIMARY KEY REFERENCES claim, value REAL, unit TEXT);
 CREATE VIRTUAL TABLE search USING fts5(title, problem, detail, tags, tokenize='porter unicode61');
 -- Materialize the same JSON contract as the compendium CLI for fast retrieval.
-CREATE TABLE result(example TEXT PRIMARY KEY REFERENCES example, payload TEXT);
+CREATE TABLE result(example TEXT PRIMARY KEY REFERENCES example(id), payload TEXT);
 """
 
 
@@ -46,9 +51,9 @@ def facets(e):
         yield key, [t["id"] for t in eng.get(key + "s", [])]
 
 
-def insert_example(db, robot, e, pieces):
+def insert_example(db, robot, e, pieces, mechanism):
     key = e["id"]
-    row = db.execute("INSERT INTO example VALUES(?,?,?,?)", (key, robot, e["kind"], e["name"]))
+    row = db.execute("INSERT INTO example VALUES(NULL,?,?,?,?)", (key, robot, e["kind"], e["name"]))
     tags = []
     for field, values in facets(e):
         db.executemany("INSERT INTO facet VALUES(?,?,?)", [(key, field, v) for v in sorted(set(values))])
@@ -57,24 +62,44 @@ def insert_example(db, robot, e, pieces):
     for p in e["pieces"]:
         db.execute("INSERT INTO handles VALUES(?,?)", (key, pieces[p["id"]]))
         tags.extend([p["id"], p["shape"]])
+    fact_ids = []
     for c in e["claims"]:
         claim = db.execute("INSERT INTO claim(example,part,text,basis) VALUES(?,?,?,?)",
                            (key, c["part"], c["text"], c["basis"])).lastrowid
         db.executemany("INSERT INTO citation VALUES(?,?)", [(claim, u) for u in sorted(set(c["sources"]))])
+        if c["part"] == "fact":
+            fact_ids.append(claim)
+            if "value" in c:
+                db.execute("INSERT INTO measurement VALUES(?,?,?)", (claim, c["value"], c["unit"]))
+    eng = e.get("engineering", {})
+    for field in (*TAGS, "type"):
+        assignments = mechanism.get("design_types", []) if field == "type" else eng.get(field + "s", [])
+        for tag in assignments:
+            refs = [tag["fact"]] if field == "metric" else tag["facts"]
+            db.executemany("INSERT INTO support VALUES(?,?,?,?)",
+                           [(key, field, tag["id"], fact_ids[i]) for i in refs])
+    if grade := eng.get("evidence"):
+        db.executemany("INSERT INTO support VALUES(?,?,?,?)",
+                       [(key, "grade", grade["grade"], fact_ids[i]) for i in grade["facts"]])
     _, detail = catalog.texts(e)
-    db.execute("INSERT INTO search(rowid,title,problem,detail,tags) VALUES(?,?,?,?,?)", (row.lastrowid,
-        e["name"] + " " + (e.get("type") or ""), " ".join(e["solves"]), detail, " ".join(tags)))
+    db.execute("INSERT INTO search(rowid,title,problem,detail,tags) VALUES(?,?,?,?,?)", (
+        row.lastrowid, e["name"] + " " + (e.get("type") or ""), " ".join(e["solves"]), detail, " ".join(tags)))
     db.execute("INSERT INTO result VALUES(?,?)", (key, json.dumps(e, ensure_ascii=False)))
 
 
-
-def populate(db):
+def populate(db, before=None):
     db.executescript(SCHEMA)
+    if errors := catalog.check_types() + list(catalog.vocabulary_errors(catalog.ENGINEERING)):
+        raise ValueError("\n".join(errors))
     seasons = catalog.seasons()
     pieces = {}
     for year, season in seasons.items():
+        if before is not None and year >= before:
+            continue
         pieces[year] = {}
         for p in season["pieces"]:
+            if errors := list(catalog.physical_errors(p)):
+                raise ValueError(f"{year} {p['id']}: {errors}")
             physical = p.get("physical", {})
             pk = db.execute("INSERT INTO piece VALUES(NULL,?,?,?,?)", (
                 year, p["id"], physical.get("shape"), physical.get("material"))).lastrowid
@@ -82,12 +107,18 @@ def populate(db):
             db.executemany("INSERT INTO dimension VALUES(?,?,?)", [
                 (pk, k, v) for k, v in physical.get("dimensions_mm", {}).items()])
     for path, r in catalog.robots().items():
+        year = r["season"]
+        if before is not None and year >= before:
+            continue
         if errors := catalog.check_robot(path, r, seasons):
             raise ValueError("\n".join(errors))
-        year = r["season"]
         db.execute("INSERT INTO robot VALUES(?,?,?)", (r["id"], year, r["team"]))
+        mechanisms = {f["name"]: f for f in r["functions"]}
         for e in catalog.examples(r, seasons[year]):
-            insert_example(db, r["id"], e, pieces[year])
+            if e["pieces"]:
+                e["manual"] = seasons[year]["manual"]["url"]
+            mechanism = mechanisms[e["name"]] if e["kind"] == "mechanism" else {}
+            insert_example(db, r["id"], e, pieces[year], mechanism)
     return db.execute("SELECT count(*) FROM example").fetchone()[0]
 
 
@@ -101,22 +132,24 @@ def rebuild(path=DATABASE):
     return count
 
 
-def find(db, *, text=None, limit=5, before=None, **filters):
-    query = "SELECT e.id FROM example e JOIN robot r ON r.id=e.robot"
+def find(db, *, text=None, limit=5, before=None, dimension=None, **filters):
+    if limit < 1:
+        raise ValueError("limit must be positive")
+    query = "SELECT payload FROM example e JOIN robot r ON r.id=e.robot JOIN result ON result.example=e.id"
     order = "e.id"
     where, params = [], []
-    if text:
+    if text is not None:
         words = [w for w in dict.fromkeys(re.findall(r"[^\W_]+", text.lower())) if w not in catalog.STOP]
         if not words:
             raise ValueError("supply searchable words")
-        query += " JOIN search ON search.rowid=e.rowid"
+        query += " JOIN search ON search.rowid=e.pk"
         where.append("search MATCH ?")
         params.append(" OR ".join(f'"{w}"' for w in words))
         order = "bm25(search, 5, 3, 1, 2), e.id"
-    if before:
+    if before is not None:
         where.append("r.season < ?")
         params.append(before)
-    pieces = []
+    pieces, piece_params = [], []
     for key, value in filters.items():
         if value is None:
             continue
@@ -125,19 +158,48 @@ def find(db, *, text=None, limit=5, before=None, **filters):
             params.extend([key, value])
         elif key in ("piece", "shape", "material"):
             pieces.append("p." + ("name" if key == "piece" else key) + "=?")
+            piece_params.append(value)
         elif key in ("team", "season", "kind"):
             where.append(key + "=?")
             params.append(value)
         else:
             raise ValueError(f"unknown filter {key}")
+    if dimension:
+        name, lo, hi = dimension
+        if not 0 <= float(lo) <= float(hi):
+            raise ValueError("invalid dimension range")
+        pieces.append("p.id IN (SELECT piece FROM dimension WHERE name=? AND mm BETWEEN ? AND ?)")
+        piece_params.extend([name, float(lo), float(hi)])
     if pieces:
         where.append("e.id IN (SELECT h.example FROM handles h JOIN piece p ON h.piece=p.id WHERE "
                      + " AND ".join(pieces) + ")")
-        params.extend(v for k, v in filters.items() if k in ("piece", "shape", "material") and v is not None)
+        params.extend(piece_params)
     if where:
         query += " WHERE " + " AND ".join(where)
-    for key, in db.execute(query + " ORDER BY " + order + " LIMIT ?", [*params, limit]):
-        yield json.loads(db.execute("SELECT payload FROM result WHERE example=?", (key,)).fetchone()[0])
+    for payload, in db.execute(query + " ORDER BY " + order + " LIMIT ?", [*params, limit]):
+        yield json.loads(payload)
+
+
+def evaluate():
+    """Rebuild each historical corpus so future terms cannot affect BM25 weights."""
+    groups = defaultdict(list)
+    for case in catalog.load(Path(__file__).with_name("evaluation.json")):
+        groups[case["before"]].append(case)
+    for year, cases in groups.items():
+        with closing(sqlite3.connect(":memory:")) as db:
+            populate(db, before=year)
+            for case in cases:
+                query = case["query"]
+                hits = list(find(db, **query))
+                ids = [e["id"] for e in hits]
+                baseline = [e["id"] for e in find(db, text=query["text"])]
+                expected = set(case["expected"])
+                cited = all(e["season"] < year and e["claims"] and
+                            all(c["sources"] for c in e["claims"]) for e in hits)
+                yield {"before": year, "question": case["question"], "ids": ids,
+                       "expected": sorted(expected), "text_only_hits": len(expected.intersection(baseline)),
+                       "filtered_hits": len(expected.intersection(ids)),
+                       "passed": cited and (expected <= set(ids) if expected else not ids)}
 
 
 def main():
@@ -145,15 +207,23 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("build")
+    commands.add_parser("evaluate")
     search = commands.add_parser("find")
     for key in (*FACETS, "kind", "team", "piece", "shape", "material", "text"):
         search.add_argument("--" + key)
     search.add_argument("--season", type=int)
+    search.add_argument("--dimension", nargs=3, metavar=("NAME", "MIN_MM", "MAX_MM"))
     search.add_argument("--before", type=int)
     search.add_argument("--limit", default=5, type=int)
     args = vars(parser.parse_args())
     try:
-        if args.pop("command") == "build":
+        command = args.pop("command")
+        if command == "evaluate":
+            checks = list(evaluate())
+            for check in checks:
+                print(json.dumps(check, ensure_ascii=False))
+            raise SystemExit(0 if checks and all(c["passed"] for c in checks) else 1)
+        if command == "build":
             print(f"Indexed {rebuild()} examples")
             return
         if not DATABASE.exists():
