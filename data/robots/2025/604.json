@@ -838,6 +838,15 @@
           "src": [
             "s13"
           ]
+        },
+        {
+          "text": "In its final two events, the team reports 547 successful coral scores in 549 attempts across levels two through four.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ],
+          "value": 99.6,
+          "unit": "%"
         }
       ],
       "cost": [
@@ -859,11 +868,10 @@
       ],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The design description (single-button state machine) alone cannot establish live operation.",
+          "grade": "A",
+          "reason": "The team reports this result for the scoring sequence as a whole. The count excludes level one and does not separate the other levels.",
           "facts": [
-            0,
-            5
+            6
           ]
         }
       }

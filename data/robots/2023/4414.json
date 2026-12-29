@@ -918,6 +918,13 @@
           "src": [
             "s3"
           ]
+        },
+        {
+          "text": "The team reports that trajectory generation worked throughout the season and that localization required more tuning.",
+          "basis": "team",
+          "src": [
+            "s30"
+          ]
         }
       ],
       "cost": [
@@ -940,10 +947,10 @@
           }
         ],
         "evidence": {
-          "grade": "D",
-          "reason": "The specification (27 buttons) helps describe the design (operator-selected auto drive with on-the-fly trajectories). It cannot establish live operation.",
+          "grade": "B",
+          "reason": "The season-long account supports repeated path generation. It gives no rate for successful placement or completed drives.",
           "facts": [
-            0
+            9
           ]
         }
       }

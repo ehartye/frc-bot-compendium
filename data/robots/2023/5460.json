@@ -915,6 +915,15 @@
           ],
           "value": 96,
           "unit": "lb"
+        },
+        {
+          "text": "The team reported two brownouts in 26 matches across two off-season events with the additional drive motors in follower mode and a manual disable switch.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ],
+          "value": 2,
+          "unit": "brownouts"
         }
       ],
       "solves": [
@@ -955,10 +964,10 @@
           }
         ],
         "evidence": {
-          "grade": "D",
-          "reason": "The post-championship figure is calculated free speed. Loaded driving remains unverified.",
+          "grade": "A",
+          "reason": "This count describes system behavior with the ten-motor configuration. It does not attribute the brownouts to individual motors or apply to the regular season.",
           "facts": [
-            0
+            7
           ]
         }
       }

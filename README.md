@@ -44,6 +44,12 @@ The first search finds candidates for a prototype. Add `--condition driving` to 
 
 The evaluation command rebuilds an in-memory index for each cutoff in [the historical questions](tools/evaluation.json), excluding later records even from word statistics. It reports how many named precedents appear in the top five with and without filters. A missing expected ID, an uncited claim, a leaked season or a failed empty-result check makes the command fail. These examples test retrieval on a small set of questions. They do not measure performance on the field.
 
+## Inventory private study materials
+
+Run `python tools/artifacts.py` to build an offline inventory of every robot's citations, assets and image previews. Use `python tools/artifacts.py --find 2022-67/double-intake` to look up supporting sources by example ID. The manifest and any imported files stay under the ignored `local/phase5/library/` directory. Treat the output as private. The public build does not need this directory.
+
+See [the private inventory guide](docs/artifacts.md) to import downloads, check file versions and record access failures.
+
 Robots belong to the teams that built them. Pictures load from their original public hosts, with source links on each robot page. This project is independent of FIRST. To have something changed or removed, open an issue.
 
 Fonts in `site/fonts` are Anybody, Hanken Grotesk, JetBrains Mono and Sofia Sans Extra Condensed, under the SIL Open Font License 1.1 (`site/fonts/OFL.txt`).

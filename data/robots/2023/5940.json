@@ -816,15 +816,22 @@
           "src": [
             "s18"
           ]
+        },
+        {
+          "text": "The team reports that a single motor operating the cams and cord lifted the robot clear of the floor and held it until the match ended.",
+          "basis": "team",
+          "src": [
+            "s10"
+          ]
         }
       ],
       "design_types": [],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions gearbox and springs in describing the design (one-motor lift-and-pivot forks). Endgame use remains unverified.",
+          "grade": "C",
+          "reason": "The team describes lifting and holding under robot weight. Repeatability is unknown.",
           "facts": [
-            0
+            3
           ]
         }
       }
@@ -875,6 +882,13 @@
           "src": [
             "s10"
           ]
+        },
+        {
+          "text": "The team reported success placing cubes in autonomous with the AprilTag estimate but needed finer alignment for cones.",
+          "basis": "team",
+          "src": [
+            "s10"
+          ]
         }
       ],
       "design_types": [
@@ -893,11 +907,10 @@
       ],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions Orange Pi 5 and Wheel in describing the design (AprilTag pose plus Limelight on retroreflective tape). Use on the robot remains unverified.",
+          "grade": "C",
+          "reason": "The account establishes cube placement using vision. It does not establish cone success.",
           "facts": [
-            0,
-            1
+            3
           ]
         }
       }

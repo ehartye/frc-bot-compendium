@@ -692,6 +692,13 @@
           "src": [
             "s21"
           ]
+        },
+        {
+          "text": "The team used full-field vision during autonomous to correct for impacts and repeated bump crossings.",
+          "basis": "team",
+          "src": [
+            "s10"
+          ]
         }
       ],
       "design_types": [
@@ -704,10 +711,10 @@
       ],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The software template and logging wrapper establish implementation. Hardware behavior remains unverified.",
+          "grade": "C",
+          "reason": "The account describes driving across the bump during autonomous. It does not establish the effectiveness of a particular steering algorithm.",
           "facts": [
-            0
+            2
           ]
         }
       }

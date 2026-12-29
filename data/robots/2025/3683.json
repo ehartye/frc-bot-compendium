@@ -244,6 +244,13 @@
           ],
           "value": 40,
           "unit": "in"
+        },
+        {
+          "text": "The team describes driving a point-to-point autonomous route from the source to successive reef positions while minimizing travel.",
+          "basis": "team",
+          "src": [
+            "s6"
+          ]
         }
       ],
       "design_types": [
@@ -262,10 +269,10 @@
           }
         ],
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions MK4i and SDS in describing the design (swerve). Chassis motion remains unverified.",
+          "grade": "C",
+          "reason": "The team describes running the route. The account gives no chassis speed or positioning error.",
           "facts": [
-            0
+            3
           ]
         }
       }
@@ -352,6 +359,13 @@
           "src": [
             "s4"
           ]
+        },
+        {
+          "text": "A spectator reports repeated four-coral autonomous runs by the station-fed robot and occasional misses on the final piece.",
+          "basis": "observer",
+          "src": [
+            "s10"
+          ]
         }
       ],
       "design_types": [],
@@ -373,10 +387,10 @@
           }
         ],
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions sensors in describing the design (station-fed pass-through funnel). Pickup remains unverified.",
+          "grade": "B",
+          "reason": "Repeated station cycles support operation of the pass-through path. The report does not isolate jams from delivery delays.",
           "facts": [
-            0
+            6
           ]
         }
       }

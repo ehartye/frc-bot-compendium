@@ -571,6 +571,13 @@
           "src": [
             "s15"
           ]
+        },
+        {
+          "text": "With the fourth module still unavailable for a playoff match, the team reported slower and less accurate movement in autonomous and teleop.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
         }
       ],
       "cost": [
@@ -607,10 +614,10 @@
       ],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions CANivore in describing the design (swerve with absolute CANcoders on its own CAN loop). Chassis motion remains unverified.",
+          "grade": "C",
+          "reason": "The report establishes degraded driving with one module down. It gives no speed measurement.",
           "facts": [
-            0
+            3
           ]
         }
       }

@@ -522,6 +522,13 @@
           "src": [
             "s5"
           ]
+        },
+        {
+          "text": "The team used the goal camera at each shot to correct accumulated position drift.",
+          "basis": "team",
+          "src": [
+            "s5"
+          ]
         }
       ],
       "design_types": [],
@@ -551,10 +558,10 @@
           }
         ],
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions Limelight in describing the design (co-processor vision on reflective tape). Use on the robot remains unverified.",
+          "grade": "C",
+          "reason": "The team describes using the correction in play without measuring the residual error.",
           "facts": [
-            0
+            4
           ]
         }
       }

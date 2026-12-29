@@ -448,6 +448,13 @@
           "src": [
             "s17"
           ]
+        },
+        {
+          "text": "After repeated rack failures in matches at the first event, the team switched to layered SRPP and titanium and reported no further bending or breakage in the interview.",
+          "basis": "team",
+          "src": [
+            "s10"
+          ]
         }
       ],
       "design_types": [
@@ -468,11 +475,10 @@
           }
         ],
         "evidence": {
-          "grade": "D",
-          "reason": "The design description (full-width, linearly deploying roller intake) alone cannot establish a pickup.",
+          "grade": "C",
+          "reason": "The team describes field use across a rack revision. A count of successful intake deployments is unavailable.",
           "facts": [
-            0,
-            1
+            6
           ]
         }
       }
@@ -958,10 +964,9 @@
       ],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The specification (100 fps) helps describe the design (four AprilTag cameras on a Jetson). It cannot establish live operation.",
+          "grade": "A",
+          "reason": "The team reports sustained shooter-side camera throughput with all four cameras running on one Jetson. This measures processing speed, not pose accuracy.",
           "facts": [
-            0,
             1
           ]
         }
@@ -1071,6 +1076,13 @@
           "src": [
             "s14"
           ]
+        },
+        {
+          "text": "The team reports that blocked-path recovery worked in practice matches at district championship and Worlds. It never triggered in an official match.",
+          "basis": "team",
+          "src": [
+            "s14"
+          ]
         }
       ],
       "cost": [
@@ -1092,10 +1104,10 @@
       "design_types": [],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The design description (pre-optimized paths with recovery) alone cannot establish live operation.",
+          "grade": "B",
+          "reason": "The team reports successful practice recoveries at both events. Normal official runs did not test the recovery branch.",
           "facts": [
-            0
+            4
           ]
         }
       }
