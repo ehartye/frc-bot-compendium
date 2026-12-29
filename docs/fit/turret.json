@@ -1,0 +1,22 @@
+{
+  "schema": "design-fit/v1",
+  "before": 2026,
+  "limit": 3,
+  "mechanism": "turret",
+  "task": {
+    "travel_deg": 180
+  },
+  "model": {
+    "free_rpm": 6000,
+    "stall_nm": 3,
+    "motors": 2,
+    "reduction": [
+      10,
+      20
+    ],
+    "efficiency": 0.8,
+    "inertia_kg_m2": 0.2,
+    "sweep_deg": 180,
+    "latency_s": 0.06
+  }
+}

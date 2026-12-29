@@ -10,6 +10,8 @@
   "pieces": [
     {
       "id": "note",
+      "mass_range_kg": [0.2293, 0.2413],
+      "mass_reference": "2024 manual TU21 section 5.7, approximate metric 235.3 plus or minus 6 g",
       "shape": "torus ring",
       "size": "14 in outside, 10 in inside, 2 in thick",
       "compliance": "foam",
@@ -37,6 +39,8 @@
     },
     {
       "id": "speaker",
+      "opening_mm": 1050.925,
+      "opening_reference": "2024 manual TU21 section 5.6.1, nominal 41.375 in speaker width, tilted opening",
       "label": "Score notes in the speaker",
       "auto_points": 5,
       "teleop_points": 2,

@@ -1,0 +1,22 @@
+{
+  "schema": "design-fit/v1",
+  "before": 2026,
+  "limit": 3,
+  "mechanism": "arm",
+  "task": {
+    "mass_kg": 2,
+    "travel_deg": 180
+  },
+  "model": {
+    "free_rpm": 6000,
+    "stall_nm": 3,
+    "motors": 2,
+    "reduction": [
+      5,
+      50
+    ],
+    "efficiency": 0.8,
+    "arm_kg": 3,
+    "length_m": 0.6
+  }
+}
