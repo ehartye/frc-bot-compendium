@@ -79,6 +79,24 @@ class MotionTest(unittest.TestCase):
         self.assertIn("2024-254/intake", find("performance roller-speed --target 4.572 --margin 0")["near"])
         self.assertIn("2026-2910/shooter", find("performance shot-rate --target 34")["partial"])
         self.assertIn("2022-254/shooter", find("performance angle-travel --target 35")["near"])
+        spec = find("performance drive-gear-spec --target 5.97408 --margin 0 --include-unverified")
+        self.assertEqual(len(spec["near"]["2017-254/drivetrain"]["reported"]["drive-gear-spec"]), 2)
+        self.assertIn("2017-254/dual-shooters", find("performance shooter-speed-spec --target 3500")["near"])
+        free = find("performance free-speed --target 5.4864 --margin 0 --include-unverified")
+        self.assertIn("2022-254/drivebase", free["partial"])
+        self.assertIn("2024-3467/drivebase", free["partial"])
+        self.assertFalse(free["near"])
+        playback = find("performance playback-shot-gap --target .54 --margin .01")
+        pair = playback["near"]["2021-5813/two-position-shooter"]
+        self.assertEqual(len(pair["reported"]["playback-shot-gap"]), 2)
+        self.assertNotIn("2021-5813/two-position-shooter", find("performance shot-rate --target 2")["near"])
+        rpm = find("performance shooter-speed --target 2500 --margin 0")
+        self.assertEqual(rpm["partial"]["2022-1678/shooter"]["comparison"]["shooter-speed"]["interval"],
+                         [2050, 3150])
+        self.assertTrue(rpm["partial"]["2022-1771/turreted-shooter"]["reported"]["shooter-speed"][0]["approximate"])
+        turret = find("performance turret-speed --target 600 --margin 0 --include-unverified")
+        self.assertIn("2022-118/turret", turret["partial"])
+        self.assertIn("2022-1706/move-and-shoot", find("performance drive-speed --target 3 --margin 0")["partial"])
         burst = find("performance shot-rate --target 2 --margin 0 --before 2023")
         self.assertIn("2022-27/launcher-with-automatic-aim", burst["near"])
         self.assertIn("2017-254/dual-shooters", burst["outside"])
@@ -98,6 +116,9 @@ class MotionTest(unittest.TestCase):
         e = {"claims": [dict(part="fact", text="Deployment", value=250, unit="ms", basis="team")],
              "engineering": {"metrics": [dict(id="deploy-time", fact=0)]}}
         self.assertEqual(motion.measurements(e, "performance")["deploy-time"][0]["value_si_or_deg"], .25)
+        e["engineering"]["metrics"][0]["id"] = "position-95-time"
+        self.assertEqual(motion.measurements(e, "performance")["position-95-time"][0]["value_si_or_deg"], .25)
+        e["engineering"]["metrics"][0]["id"] = "deploy-time"
         e["claims"][0]["unit"] = "rpm"
         self.assertFalse(motion.measurements(e, "performance"))
         e["engineering"]["metrics"] = [dict(id="vision-rate-"+end, fact=i)

@@ -926,6 +926,15 @@
           "src": [
             "s31"
           ]
+        },
+        {
+          "text": "The team reports shooting while driving at over",
+          "basis": "team",
+          "src": [
+            "s4"
+          ],
+          "value": 3,
+          "unit": "m/s"
         }
       ],
       "design_types": [
@@ -959,7 +968,13 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "drive-speed",
+            "fact": 7
+          }
+        ]
       }
     },
     {

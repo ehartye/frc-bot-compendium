@@ -1,0 +1,22 @@
+{
+  "method": "simulate",
+  "robot": "2017-1114",
+  "source": "https://static.wixstatic.com/ugd/81d293_a79f2e9a7ca14e11a7c4f63792d077c2.pdf",
+  "documented": "Belt reduction to a 4 inch urethane flywheel squeezing fuel against a guide.",
+  "wheel_diameter_m": 0.1016,
+  "wheel_rev_per_motor_rev": 0.75,
+  "opposed_surface_ratio": 0,
+  "assumed": "Try a 3:4 reduction and a stationary guide. The reduction amount is unknown. Loaded motor speeds, transfer, release angle and horizontal distance are hypothetical unless separately identified.",
+  "motor_rpm": [
+    3500,
+    4500,
+    5500
+  ],
+  "transfer": [
+    0.8,
+    0.9,
+    1
+  ],
+  "angle_deg": 50,
+  "range_m": 3
+}

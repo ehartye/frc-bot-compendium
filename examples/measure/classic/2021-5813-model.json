@@ -1,0 +1,22 @@
+{
+  "method": "simulate",
+  "robot": "2021-5813",
+  "source": "https://5813.frc.team/about/robots/",
+  "documented": "Two 6 inch Colson wheels share one shaft and a two-position hood.",
+  "wheel_diameter_m": 0.1524,
+  "wheel_rev_per_motor_rev": 1,
+  "opposed_surface_ratio": 0,
+  "assumed": "Assume direct drive and a stationary hood. Both wheels act on the same side. Loaded motor speeds, transfer, release angle and horizontal distance are hypothetical unless separately identified.",
+  "motor_rpm": [
+    2000,
+    2500,
+    3000
+  ],
+  "transfer": [
+    0.8,
+    0.9,
+    1
+  ],
+  "angle_deg": 50,
+  "range_m": 3
+}

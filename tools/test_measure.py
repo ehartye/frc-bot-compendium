@@ -44,6 +44,20 @@ class Measurements(unittest.TestCase):
         with self.assertRaises(ValueError):
             measure.spinup(series, q)
 
+    def test_position_response(self):
+        q = dict(window_us=[100, 160], goal="g", sensor="x", max_initial_lag_us=2)
+        series = {"g": [(100, 100)], "x": [(102, 60), (120, 96), (140, 98), (160, 90)]}
+        up = measure.position_response(series, q)
+        self.assertEqual((up["threshold"], up["preceding"], up["first"]),
+                         (98, (120, 96), (140, 98)))
+        down = measure.position_response({"g": [(100, 0)], "x": [(100, 60), (150, 2)]}, q)
+        self.assertEqual((down["threshold"], down["seconds"]), (3, .00005))
+        for override in (dict(g=[]), dict(g=[(100, 100), (110, 98)]),
+                         dict(g=[(100, 60)]), dict(g=[(100, 130)]), dict(x=[]),
+                         dict(x=[(103, 60), (110, 99)]), dict(x=[(100, True), (120, 100)])):
+            with self.assertRaises(ValueError):
+                measure.position_response(dict(series, **override), q)
+
     def test_video(self):
         r = recipe("flight")
         self.assertAlmostEqual(measure.video(r)["projected_m_s"], 5.56, places=2)

@@ -59,6 +59,18 @@
       "url": "https://www.chiefdelphi.com/t/434074/1",
       "publisher": "chiefdelphi.com",
       "read": "2026-11-25"
+    },
+    "s10": {
+      "title": "FRC_20230323_211243.wpilog",
+      "url": "https://github.com/team1731/FRC2023/blob/6217cb0ad13908604b34075d7165271cf103ee46/Datalogs/FRC_20230323_211243.wpilog",
+      "publisher": "Team 1731 on GitHub",
+      "read": "2026-12-29"
+    },
+    "s11": {
+      "title": "ArmSubsystem.java sensor channels",
+      "url": "https://github.com/team1731/FRC2023/blob/6217cb0ad13908604b34075d7165271cf103ee46/ROBOT_CODE/AlexanderGCowbell/src/main/java/frc/robot/subsystems/ArmSubsystem.java",
+      "publisher": "Team 1731 on GitHub",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -313,6 +325,14 @@
           "src": [
             "s6"
           ]
+        },
+        {
+          "text": "March 23 log, Absolute wrist Encoder fell from 0.557 to 0.306 in six readings at 36.856–37.853 s, then rose from 0.298 to 0.541 in five at 43.653–44.461 s. Both arm joint positions also changed. Raw readings only, gaps up to 0.207 s.",
+          "basis": "observer",
+          "src": [
+            "s10",
+            "s11"
+          ]
         }
       ],
       "design_types": [
@@ -333,10 +353,10 @@
           }
         ],
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions NEO 550 in describing the design (motorized wrist). Positioning under power remains unverified.",
+          "grade": "C",
+          "reason": "The wrist encoder shows motion in both directions. Drive power, applied load, placement success and competition context are unknown.",
           "facts": [
-            0
+            1
           ]
         }
       }

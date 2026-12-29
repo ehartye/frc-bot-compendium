@@ -538,6 +538,15 @@
             "s59",
             "s12"
           ]
+        },
+        {
+          "text": "Q17 311.651417–312.251417 s. Intake position advanced 150.22 rad. Median of 31 /Intake/VelocityRadsPerSec samples over the slowdown and partial recovery, in encoder units",
+          "basis": "observer",
+          "src": [
+            "s62"
+          ],
+          "value": 258.58,
+          "unit": "rad/s"
         }
       ],
       "design_types": [
@@ -571,7 +580,13 @@
           "facts": [
             4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-angular-speed",
+            "fact": 5
+          }
+        ]
       }
     },
     {
@@ -599,6 +614,13 @@
           "basis": "team",
           "src": [
             "s17"
+          ]
+        },
+        {
+          "text": "Q17 311.651417–312.251417 s. /Intake/TorqueCurrentAmps rose from 19.99 A to a peak of 72.31 A while speed fell. ShooterStaged went true at 312.271414 s. The current excursion alone cannot identify contact or confirm a software trigger.",
+          "basis": "observer",
+          "src": [
+            "s62"
           ]
         }
       ],
@@ -1092,6 +1114,15 @@
             "s60",
             "s44"
           ]
+        },
+        {
+          "text": "Q17 304.789253–305.989271 s. /Arm/PositionRads fell from 0.75207 to 0.47772 across 61 readings. Net rotation over this selected tracking window, converted to degrees. The available stroke may be larger.",
+          "basis": "observer",
+          "src": [
+            "s62"
+          ],
+          "value": 15.72,
+          "unit": "deg"
         }
       ],
       "cost": [
@@ -1118,7 +1149,13 @@
           "facts": [
             4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "angle-travel",
+            "fact": 5
+          }
+        ]
       }
     },
     {
@@ -1173,6 +1210,13 @@
           ],
           "value": 33.527,
           "unit": "ft"
+        },
+        {
+          "text": "Q17 304.789253–305.989271 s. EffectiveDistance increased from 1.883 to 4.946 while GoalAngle fell from 0.743 to 0.475 and the arm followed. This co-variation cannot identify the deployed equation or verify use of the separate long-distance tables.",
+          "basis": "observer",
+          "src": [
+            "s62"
+          ]
         }
       ],
       "cost": [

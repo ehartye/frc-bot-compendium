@@ -78,11 +78,12 @@ Start with a rough stroke and time budget, or a shot distance. Agent FRC prelimi
 
 ```sh
 python tools/discovery.py motion performance shot-rate --target 2 --margin 0.2 --piece cargo
+python tools/discovery.py motion performance position-95-time --target 0.30 --margin 0.03
 python tools/discovery.py motion launch --range-m 4 --range-tol-m 0.5 --shape sphere --before 2026
 python tools/discovery.py motion lift --travel-m 1.05 --travel-tol-m 0.05 --time-s 0.4 --time-tol-s 0.05 --before 2026
 ```
 
-See [how to measure motion](docs/measurements.md) for a match log, a calibrated video example and a launcher model.
+The position query finds two arm responses within the requested window and a third that took 0.583 s. See [how to measure motion](docs/measurements.md) for the log replay. Browse [2017–2022](docs/classic-motion.md) and [2023–2026](docs/modern-motion.md) for more examples. Video timing uses playback seconds. Launcher simulations stay outside measured performance search.
 
 Add `--json` for a structured report. See [preliminary design setup, trajectory constraints, lift and performance examples](docs/motion.md). The optional [private CAD and silhouette pilot](docs/similarity.md) retrieved fewer functionally relevant mechanisms than text. Treat shape matches as leads.
 

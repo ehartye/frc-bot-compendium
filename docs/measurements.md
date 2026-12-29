@@ -23,6 +23,19 @@ For each pre-spin, select one positive goal update per wheel at the start and en
 
 The indexer and backpack windows each contain 16 velocity samples with medians of 194.52 and 549.68 rad/s respectively. Position changes support roller operation. A staging switch alone cannot establish successful scoring.
 
+## Compare a commanded position change
+
+Save the raw [2025 Team 111 Johnson Q4 log](https://github.com/wildstang/2025_111_robot_software/blob/4cb46cedf183a41e9f00d44f76bebf23d385d195/competition%20logs/Champs%20Logs/FRC_20250417_134942_JOHNSON_Q4.wpilog) as `local/111.wpilog`.
+
+```sh
+python tools/measure.py examples/measure/modern/johnson-q4.json --log local/111.wpilog
+python tools/discovery.py motion performance position-95-time --target 0.30 --margin 0.03
+```
+
+For each dashboard target, start at the adjacent sensor reading and move 95% of the way toward the target. For example, a change from 56.048 to 79.500 crosses the threshold at 78.3274. On a downward move, use the first sample at or below the threshold. Check for intervening goals and gaps in sampling.
+
+The three arm delays were 0.299, 0.321 and 0.583 s. Only the first two meet the requested window. The lift took 0.561, 0.480 and 0.624 s. These delays can include control sequencing before the motor starts. Inspect the preceding sample for timing resolution and allow extra time for settling.
+
 ## Estimate projected speed from video
 
 ```sh
@@ -44,3 +57,16 @@ The [sweep](../examples/measure/launcher.json) uses [4414's documented geometry]
 At an assumed 4000 rpm and 90% transfer, the model gives 10.77 m/s. At 55° it predicts a rise of 3.66 m above release after 4 m horizontally. Compare the nine cases to your target height minus release height. The model assumes stationary release and gravity alone, ignoring drag, spin, obstacles and ground impact. Verify loaded rpm and transfer on a prototype.
 
 All recipes emit JSON with inputs and results. Only reviewed, sourced measurements enter [tolerance search](motion.md). The projection and model remain separate from exit-speed evidence. Keep raw media and logs under ignored `local/`.
+
+## Find other examples
+
+The [2017–2022 guide](classic-motion.md) covers cube and ball tracking, shot gaps and launcher models. The [2023–2026 guide](modern-motion.md) covers additional logs, video and models. Choose the metric that matches your evidence.
+
+```sh
+python tools/discovery.py motion performance playback-shot-gap --target .25 --margin .03
+python tools/discovery.py motion performance free-speed --target 5.49 --margin .01
+python tools/discovery.py motion performance drive-gear-spec --target 6 --margin .05 --include-unverified
+python tools/discovery.py motion performance shooter-speed-spec --target 3500 --margin 100
+```
+
+Playback gaps are measured between consecutive pieces at a landmark in the video. Use playback seconds even if the footage appears to run at normal speed. Free speed is an unloaded ceiling in m/s, so even an exact match gives a partial lead. Compare gearbox specifications in m/s and shooter wheel specifications in rpm. Check loaded speed separately.

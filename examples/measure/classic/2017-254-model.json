@@ -1,0 +1,22 @@
+{
+  "method": "simulate",
+  "robot": "2017-254",
+  "source": "https://media.team254.com/2017/09/964207d8-technicalBinder2017.pdf",
+  "documented": "4 inch Fairlane wheels with 4:1 belt reduction and specified 3500 wheel rpm. Fixed 14 degree hood.",
+  "wheel_diameter_m": 0.1016,
+  "wheel_rev_per_motor_rev": 0.25,
+  "opposed_surface_ratio": 0,
+  "assumed": "Assume a stationary guide. The central shaft speed reproduces the nominal wheel rpm. Release direction is independent of the hood reference angle. Loaded motor speeds, transfer, release angle and horizontal distance are hypothetical unless separately identified.",
+  "motor_rpm": [
+    12000,
+    14000,
+    16000
+  ],
+  "transfer": [
+    0.8,
+    0.9,
+    1
+  ],
+  "angle_deg": 50,
+  "range_m": 3
+}

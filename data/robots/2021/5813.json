@@ -23,6 +23,12 @@
       "url": "https://5813.frc.team/about/robots/",
       "publisher": "Team 5813",
       "read": "2026-12-19"
+    },
+    "s4": {
+      "title": "5813 Morpheus 2021 At-Home Reveal",
+      "url": "https://www.youtube.com/watch?v=2ngeJPTF5w4",
+      "publisher": "Daler99Productions",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -156,6 +162,13 @@
           "src": [
             "s3"
           ]
+        },
+        {
+          "text": "In the outdoor demonstration, yellow balls rise in turn from the hopper through the open feeder tower at 0:52.50–0:52.57 and 0:53.07–0:53.13.",
+          "basis": "observer",
+          "src": [
+            "s4"
+          ]
         }
       ],
       "pieces": [
@@ -213,10 +226,10 @@
           }
         ],
         "evidence": {
-          "grade": "D",
-          "reason": "The team describes the brush and downstream wheel pair.",
+          "grade": "C",
+          "reason": "The demonstration shows successive feeds. The brush drive and its effect on jams are unresolved.",
           "facts": [
-            0
+            1
           ]
         }
       }
@@ -235,6 +248,31 @@
           "src": [
             "s3"
           ]
+        },
+        {
+          "text": "Three yellow balls leave the shooter in succession toward the plywood target marked 5813 (0:52.6–0:53.7).",
+          "basis": "observer",
+          "src": [
+            "s4"
+          ]
+        },
+        {
+          "text": "The first two balls appear clear of the red roller at 52.600 and 53.167 s. Approximate gap in playback time only, with possible retiming",
+          "basis": "observer",
+          "src": [
+            "s4"
+          ],
+          "value": 0.567,
+          "unit": "s"
+        },
+        {
+          "text": "The next pair appear clear of the red roller at 53.167 and 53.700 s. Approximate gap in playback time only, with possible retiming",
+          "basis": "observer",
+          "src": [
+            "s4"
+          ],
+          "value": 0.533,
+          "unit": "s"
         }
       ],
       "pieces": [
@@ -294,12 +332,22 @@
           }
         ],
         "evidence": {
-          "grade": "D",
-          "reason": "The team describes a common release for hood and intake.",
+          "grade": "C",
+          "reason": "Launch is visible in the outdoor demonstration. Hood switching and competition accuracy remain unverified.",
           "facts": [
-            0
+            1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-shot-gap",
+            "fact": 2
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 3
+          }
+        ]
       }
     }
   ],

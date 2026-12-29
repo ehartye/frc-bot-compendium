@@ -1,0 +1,22 @@
+{
+  "method": "simulate",
+  "robot": "2020-4414",
+  "source": "https://www.chiefdelphi.com/t/team-4414-hightide-2020-robot-offshore/379582?page=2",
+  "documented": "Shooter speed increase of 1:1.5 and linear actuator for the hood.",
+  "wheel_diameter_m": 0.1016,
+  "wheel_rev_per_motor_rev": 1.5,
+  "opposed_surface_ratio": 0,
+  "assumed": "Try a 4 inch wheel against a stationary hood. Wheel diameter is an assumption. Loaded motor speeds, transfer, release angle and horizontal distance are hypothetical unless separately identified.",
+  "motor_rpm": [
+    2000,
+    2500,
+    3000
+  ],
+  "transfer": [
+    0.8,
+    0.9,
+    1
+  ],
+  "angle_deg": 50,
+  "range_m": 3
+}

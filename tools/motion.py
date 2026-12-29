@@ -13,9 +13,15 @@ PERFORMANCE = {
     "prespin-95-time": ("s", {"s": 1, "ms": .001}),
     "roller-angular-speed": ("rad/s", {"rad/s": 1}),
     **{key: ("s", {"s": 1, "ms": .001}) for key in (
-        "climb-time", "deploy-time", "rotation-time", "spinup-time", "trigger-delay")},
+        "playback-shot-gap", "position-95-time", "climb-time", "deploy-time", "rotation-time",
+        "spinup-time", "trigger-delay")},
     "vision-rate": ("fps", {"fps": 1}),
+    "shooter-speed": ("rpm", {"rpm": 1}),
+    "turret-speed": ("deg/s", {"deg/s": 1}),
     "shot-rate": ("pieces/s", {"balls/s": 1, "pieces/s": 1}),
+    "free-speed": ("m/s", {"m/s": 1, "ft/s": .3048}),
+    "drive-gear-spec": ("m/s", {"m/s": 1, "ft/s": .3048}),
+    "shooter-speed-spec": ("rpm", {"rpm": 1}),
     "drive-speed": ("m/s", {"m/s": 1, "ft/s": .3048}),
     "roller-speed": ("m/s", {"m/s": 1, "ft/s": .3048}),
     "angle-travel": ("deg", ANGLE),
@@ -23,7 +29,7 @@ PERFORMANCE = {
 FACTORS = {
     **{key: factors for key, (_, factors) in PERFORMANCE.items()},
     **{f"{key}-{end}": PERFORMANCE[key][1]
-       for key in ("climb-time", "vision-rate", "shot-rate") for end in ("min", "max")},
+       for key in ("climb-time", "vision-rate", "shot-rate", "shooter-speed") for end in ("min", "max")},
     "shot-distance": LENGTH, "shot-distance-min": LENGTH, "shot-distance-max": LENGTH,
     "lift-travel": LENGTH, "extension-time": {"s": 1, "ms": .001},
     "launch-speed": {"m/s": 1, "ft/s": .3048}, "launch-angle": ANGLE,
@@ -76,7 +82,14 @@ def requirements(args):
         context = {
             "angle-travel": "Check whether the arc is total or per side.",
             "vision-rate": "Distinguish camera capture, processed frames and accepted detections.",
+            "shooter-speed": "Check shaft reference, load and whether the range describes calibration commands.",
+            "turret-speed": "Free speed is a ceiling. Check tracking speed under load.",
+            "playback-shot-gap": "Playback seconds only. Check retiming, frame resolution and the landmark before comparing cadence.",
+            "position-95-time": "First crossing of 95% of the commanded change. Check stroke, direction, load and sampling. Settling may take longer.",
             "shot-rate": "Check burst length and whether the count covers makes or attempts.",
+            "free-speed": "Unloaded drivetrain ceiling. Use drive-speed for reported chassis travel.",
+            "drive-gear-spec": "Compare gear specifications only. Verify loaded speed with the intended payload.",
+            "shooter-speed-spec": "Wheel speed specification only. Check speed drop during feeding.",
             "drive-speed": "Check gear, traction and whether the value is a ceiling.",
             "roller-speed": "Surface speed can differ from piece speed under load.",
             "roller-angular-speed": "Compare shaft references and sample windows. Angular velocity is not piece velocity.",
@@ -127,9 +140,9 @@ def measurements(example, motion):
         bound = key.endswith(("-min", "-max")) or re.search(
             r"\b(under|less than|at most|at least|up to|over|more than)\b", fact["text"], re.I)
         if motion == "performance":
-            bound = key.endswith(("-min", "-max")) or re.search(
+            bound = key == "free-speed" or key.endswith(("-min", "-max")) or re.search(
                 r"\b(under|less than|at most|at least|up to|(?<!-)over|more than|maximum|max|top speed|"
-                r"each way|either side|each direction|both directions|below|fastest)\b", fact["text"], re.I)
+                r"each way|either side|each direction|both directions|below|fastest|free speed)\b", fact["text"], re.I)
         approximate = re.search(r"\b(?:about|roughly|approx\w*|estimate\w*)\b|~", fact["text"], re.I)
         values.setdefault(field, []).append(dict(metric=key, value_si_or_deg=number,
                                                 endpoint_or_bound=bool(bound),

@@ -1185,6 +1185,26 @@
           ],
           "value": 7,
           "unit": "m"
+        },
+        {
+          "text": "Reported shooter table at 1 m",
+          "basis": "team",
+          "src": [
+            "s36",
+            "s37"
+          ],
+          "value": 2050,
+          "unit": "rpm"
+        },
+        {
+          "text": "Reported shooter table at 7 m",
+          "basis": "team",
+          "src": [
+            "s36",
+            "s37"
+          ],
+          "value": 3150,
+          "unit": "rpm"
         }
       ],
       "design_types": [
@@ -1253,6 +1273,14 @@
           {
             "id": "angle-travel",
             "fact": 7
+          },
+          {
+            "id": "shooter-speed-min",
+            "fact": 15
+          },
+          {
+            "id": "shooter-speed-max",
+            "fact": 16
           }
         ]
       }

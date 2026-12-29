@@ -353,6 +353,18 @@
       "url": "https://www.chiefdelphi.com/t/477716/92",
       "publisher": "chiefdelphi.com",
       "read": "2026-11-25"
+    },
+    "s59": {
+      "title": "FRC_20250417_134942_JOHNSON_Q4.wpilog",
+      "url": "https://github.com/wildstang/2025_111_robot_software/blob/4cb46cedf183a41e9f00d44f76bebf23d385d195/competition%20logs/Champs%20Logs/FRC_20250417_134942_JOHNSON_Q4.wpilog",
+      "publisher": "Team 111 on GitHub",
+      "read": "2026-12-29"
+    },
+    "s60": {
+      "title": "SuperstructureSubsystem.java sensor channels",
+      "url": "https://github.com/wildstang/2025_111_robot_software/blob/4cb46cedf183a41e9f00d44f76bebf23d385d195/src/main/java/org/wildstang/sample/subsystems/Superstructure/SuperstructureSubsystem.java",
+      "publisher": "Team 111 on GitHub",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -959,6 +971,36 @@
           "src": [
             "s25"
           ]
+        },
+        {
+          "text": "Johnson Q4 enabled, 153.363374 s. First observed crossing of 95% of the change from 17.163 to dashboard target 45.611 in sensor units. Previous sample 21.4 ms earlier. Includes sequencing delay.",
+          "basis": "observer",
+          "src": [
+            "s59",
+            "s60"
+          ],
+          "value": 0.561,
+          "unit": "s"
+        },
+        {
+          "text": "Johnson Q4 enabled, 157.521969 s. First observed crossing of 95% of the change from 21.945 to dashboard target 45.611 in sensor units. Previous sample 18.8 ms earlier. Includes sequencing delay.",
+          "basis": "observer",
+          "src": [
+            "s59",
+            "s60"
+          ],
+          "value": 0.48,
+          "unit": "s"
+        },
+        {
+          "text": "Johnson Q4 enabled, 158.702880 s. First observed crossing of 95% of the change from 45.405 to dashboard target 0.000 in sensor units. Previous sample 18.6 ms earlier. Includes sequencing delay.",
+          "basis": "observer",
+          "src": [
+            "s59",
+            "s60"
+          ],
+          "value": 0.624,
+          "unit": "s"
         }
       ],
       "cost": [
@@ -974,12 +1016,28 @@
       "design_types": [],
       "engineering": {
         "evidence": {
-          "grade": "C",
-          "reason": "The team reports the lift still worked with overlapping wraps.",
+          "grade": "A",
+          "reason": "Measured dashboard target-to-position timing in one championship match. The reported target can precede the motor command. Payload, settling and scoring are unverified.",
           "facts": [
-            3
+            6,
+            7,
+            8
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "position-95-time",
+            "fact": 6
+          },
+          {
+            "id": "position-95-time",
+            "fact": 7
+          },
+          {
+            "id": "position-95-time",
+            "fact": 8
+          }
+        ]
       }
     },
     {
@@ -1382,6 +1440,36 @@
           "src": [
             "s30"
           ]
+        },
+        {
+          "text": "Johnson Q4 enabled, 153.362929 s. First observed crossing of 95% of the change from 56.048 to dashboard target 79.500 in sensor units. Previous sample 19.9 ms earlier. Includes sequencing delay.",
+          "basis": "observer",
+          "src": [
+            "s59",
+            "s60"
+          ],
+          "value": 0.299,
+          "unit": "s"
+        },
+        {
+          "text": "Johnson Q4 enabled, 157.521932 s. First observed crossing of 95% of the change from 58.001 to dashboard target 79.500 in sensor units. Previous sample 19.9 ms earlier. Includes sequencing delay.",
+          "basis": "observer",
+          "src": [
+            "s59",
+            "s60"
+          ],
+          "value": 0.321,
+          "unit": "s"
+        },
+        {
+          "text": "Johnson Q4 enabled, 165.929923 s. First observed crossing of 95% of the change from 45.000 to dashboard target 85.900 in sensor units. Previous sample 22.1 ms earlier. Includes sequencing delay.",
+          "basis": "observer",
+          "src": [
+            "s59",
+            "s60"
+          ],
+          "value": 0.583,
+          "unit": "s"
         }
       ],
       "cost": [
@@ -1417,12 +1505,28 @@
       "design_types": [],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions aluminum and bearings in describing the design (chain-driven dead-axle arm with a gripper at each end). Positioning under power remains unverified.",
+          "grade": "A",
+          "reason": "Measured dashboard target-to-position timing in one championship match. The reported target can precede the motor command. Payload, settling and scoring are unverified.",
           "facts": [
-            0
+            7,
+            8,
+            9
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "position-95-time",
+            "fact": 7
+          },
+          {
+            "id": "position-95-time",
+            "fact": 8
+          },
+          {
+            "id": "position-95-time",
+            "fact": 9
+          }
+        ]
       }
     },
     {

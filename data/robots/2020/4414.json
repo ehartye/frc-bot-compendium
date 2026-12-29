@@ -73,6 +73,22 @@
           "src": [
             "s3"
           ]
+        },
+        {
+          "text": "In the side view of the demonstration, yellow balls travel up the curved guide and clear the hood at 0:14.500 and 0:14.933.",
+          "basis": "observer",
+          "src": [
+            "s5"
+          ]
+        },
+        {
+          "text": "Successive yellow balls emerge past the upper guide near 14.500 and 14.933 s in the side view. Approximate gap in playback time only, with possible retiming",
+          "basis": "observer",
+          "src": [
+            "s5"
+          ],
+          "value": 0.433,
+          "unit": "s"
         }
       ],
       "pieces": [
@@ -117,12 +133,18 @@
           }
         ],
         "evidence": {
-          "grade": "D",
-          "reason": "The team identifies how the hood moves.",
+          "grade": "C",
+          "reason": "The close-up shows the ball following the guide during launch. It does not show a commanded hood adjustment.",
           "facts": [
-            0
+            1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-shot-gap",
+            "fact": 2
+          }
+        ]
       }
     },
     {

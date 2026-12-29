@@ -147,22 +147,50 @@ def spinup(series, spec):
     raise ValueError("threshold not observed in simultaneous samples")
 
 
+def position_response(series, spec):
+    """First observed crossing of 95% of the signed move in sensor coordinates."""
+    start, end = spec["window_us"]
+    goal, sensor = spec["goal"], spec["sensor"]
+    lag = number(spec["max_initial_lag_us"], 0)
+    if goal == sensor or type(lag) is not int:
+        raise ValueError("require distinct channels and integer initial lag")
+    window(series[sensor], start, end)
+    commands = [(t, v) for t, v in series[goal] if start <= t <= end]
+    if len(commands) != 1 or commands[0][0] != start:
+        raise ValueError("require a single goal at the window start")
+    target = number(commands[0][1])
+    readings = [(t, number(x)) for t, x in series[sensor] if start <= t <= end]
+    initial_us, initial = readings[0]
+    if initial_us - start > lag or initial == target:
+        raise ValueError("missing timely baseline or zero change")
+    threshold = number(initial + .95 * (target - initial))
+    for previous, current in zip(readings, readings[1:]):
+        if (current[1] >= threshold if target > initial else current[1] <= threshold):
+            return dict(initial_us=initial_us, initial=initial, target=target, threshold=threshold,
+                        preceding=previous, first=current, seconds=(current[0]-start)/1e6)
+    raise ValueError("position threshold not observed")
+
+
 def telemetry(recipe, path):
     data = path.read_bytes()
     digest = hashlib.sha256(data).hexdigest()
     if recipe.get("sha256", digest) != digest:
         raise ValueError("wrong log hash")
     names = {q["signal"] for q in recipe.get("windows", [])}
+    for q in recipe.get("position_responses", []):
+        names.update((q["goal"], q["sensor"]))
     for q in recipe.get("spinups", []):
         for pair in q["pairs"]:
             names.update(pair)
     if not names:
-        raise ValueError("supply windows or spinups")
+        raise ValueError("supply windows, position responses or spinups")
     series = channels(data, names)
     return dict(sha256=digest, basis="logged samples, not scoring outcomes",
                 windows=[dict(signal=q["signal"], **window(series[q["signal"]], *q["window_us"]))
                          for q in recipe.get("windows", [])],
-                spinups=[spinup(series, q) for q in recipe.get("spinups", [])])
+                spinups=[spinup(series, q) for q in recipe.get("spinups", [])],
+                position_responses=[position_response(series, q)
+                                    for q in recipe.get("position_responses", [])])
 
 
 def video(recipe):

@@ -1,0 +1,25 @@
+{
+  "method": "simulate",
+  "robot": "2022-6328",
+  "source": "https://www.chiefdelphi.com/t/398645/51",
+  "supporting_sources": [
+    "https://www.chiefdelphi.com/t/398645/62"
+  ],
+  "documented": "6 inch main wheel in February CAD. The team mechanically linked top rollers to the main wheel before week one.",
+  "wheel_diameter_m": 0.1524,
+  "wheel_rev_per_motor_rev": 1,
+  "opposed_surface_ratio": 0.5,
+  "assumed": "Carry forward the February diameter. Assume direct drive and forward top roller speed equal to half of main rim speed. Loaded motor speeds, transfer, release angle and horizontal distance are hypothetical unless separately identified.",
+  "motor_rpm": [
+    1500,
+    2000,
+    2500
+  ],
+  "transfer": [
+    0.8,
+    0.9,
+    1
+  ],
+  "angle_deg": 50,
+  "range_m": 3
+}
