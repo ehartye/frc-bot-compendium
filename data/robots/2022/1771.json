@@ -474,6 +474,24 @@
           "src": [
             "s7"
           ]
+        },
+        {
+          "text": "Lower end of the reported operating range, about",
+          "basis": "team",
+          "src": [
+            "s6"
+          ],
+          "value": 2000,
+          "unit": "rpm"
+        },
+        {
+          "text": "Upper end of the reported operating range, about",
+          "basis": "team",
+          "src": [
+            "s6"
+          ],
+          "value": 2900,
+          "unit": "rpm"
         }
       ],
       "design_types": [
@@ -507,7 +525,17 @@
           "facts": [
             4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "shooter-speed-min",
+            "fact": 5
+          },
+          {
+            "id": "shooter-speed-max",
+            "fact": 6
+          }
+        ]
       }
     },
     {

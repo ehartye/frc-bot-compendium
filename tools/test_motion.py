@@ -79,6 +79,13 @@ class MotionTest(unittest.TestCase):
         self.assertIn("2024-254/intake", find("performance roller-speed --target 4.572 --margin 0")["near"])
         self.assertIn("2026-2910/shooter", find("performance shot-rate --target 34")["partial"])
         self.assertIn("2022-254/shooter", find("performance angle-travel --target 35")["near"])
+        rpm = find("performance shooter-speed --target 2500 --margin 0")
+        self.assertEqual(rpm["partial"]["2022-1678/shooter"]["comparison"]["shooter-speed"]["interval"],
+                         [2050, 3150])
+        self.assertTrue(rpm["partial"]["2022-1771/turreted-shooter"]["reported"]["shooter-speed"][0]["approximate"])
+        turret = find("performance turret-speed --target 600 --margin 0 --include-unverified")
+        self.assertIn("2022-118/turret", turret["partial"])
+        self.assertIn("2022-1706/move-and-shoot", find("performance drive-speed --target 3 --margin 0")["partial"])
         burst = find("performance shot-rate --target 2 --margin 0 --before 2023")
         self.assertIn("2022-27/launcher-with-automatic-aim", burst["near"])
         self.assertIn("2017-254/dual-shooters", burst["outside"])
