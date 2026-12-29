@@ -245,6 +245,18 @@ Use the first ID in each row for `motion performance`. Additional `-min` and `-m
 
 | Metric IDs | Query | Source | Reference and interpretation |
 |---|---|---|---|
+| `cad-x` | mm | mm | X span of the selected model in its stated frame and pose. |
+| `cad-y` | mm | mm | Y span of the selected model in its stated frame and pose. |
+| `cad-z` | mm | mm | Z span of the selected model in its stated frame and pose. |
+| `cad-volume` | cm3 | cm3 | Solid volume of the selected closed geometry. Check voids and overlapping parts. |
+| `cad-diameter` | mm | mm | Outside diameter of the indicated circular feature. |
+| `cad-bore` | mm | mm | Inside diameter of the indicated bore. |
+| `cad-spacing` | mm | mm | Center distance between the indicated axes. |
+| `cad-wheel-diameter` | mm | mm | Modeled drive wheel outside diameter before compression. |
+| `cad-roller-diameter` | mm | mm | Modeled contact roller outside diameter before compression. |
+| `cad-teeth` | count | count | Tooth count of the indicated gear or pulley. |
+| `cad-pitch` | mm | mm | Pitch between adjacent teeth along the pitch line. |
+| `cad-gap` | mm | mm | Clear gap at the indicated surfaces and pose. |
 | `roller-diameter` | m | m, ft, in, cm, mm | Diameter of a contact roller. |
 | `roller-reduction` | motor rev/roller rev | motor rev/roller rev | Motor revolutions per contact roller revolution. |
 | `roller-duty-command` | % | % | Magnitude of a roller motor percent output request. |

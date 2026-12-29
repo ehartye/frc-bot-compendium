@@ -27,6 +27,7 @@ COMMANDS = {
     "roller-speed-command": ("m/s", {"m/s": 1, "ft/s": .3048}),
 }
 PERFORMANCE = {
+    **{key: (unit, {unit: 1}) for key, unit in compendium.CAD_UNITS.items()},
     **COMMANDS,
     **LIMITS,
     "output-reduction": ("motor rev/output rev", {"motor rev/output rev": 1}),
@@ -112,6 +113,9 @@ def trajectory(distance, release, height, angles, speed_cap=None, entry=None):
 def requirements(args):
     if args.motion == "performance":
         context = {
+            **{key: compendium.ENGINEERING["metrics"][key] +
+               " CAD inference only. Check the revision, units, frame and pose. Mesh bounds may omit hardware."
+               for key in compendium.CAD_UNITS},
             **dict.fromkeys(COMMANDS, "Command magnitude only. Check sign, mode, shaft and overrides. Duty or voltage cannot establish speed."),
             **dict.fromkeys(ESTIMATES, "Ideal unloaded estimate only. Verify motor version, voltage and gearing. Measure speed under load."),
             **dict.fromkeys(LIMITS, "Software limit. Verify the selected mode and actual speed under load."),
@@ -174,8 +178,11 @@ def measurements(example, motion):
         if field not in FIELDS[motion]:
             continue
         fact = facts[tag["fact"]]
+        cad = key in compendium.CAD_UNITS
+        if cad and list(compendium.cad_errors(key, fact)) or not cad and "cad" in fact:
+            continue
         factor = FACTORS[key].get(fact["unit"])
-        if not factor or (fact["basis"] == "inference" and key not in ESTIMATES
+        if not factor or (fact["basis"] == "inference" and not cad and key not in ESTIMATES
                           and key not in COMMANDS and key not in LIMITS
                           and key not in ("roller-reduction", "roller-spec-rpm", "output-reduction", "wheel-diameter")):
             continue
@@ -189,7 +196,7 @@ def measurements(example, motion):
                 r"each way|either side|each direction|both directions|below|fastest|free speed)\b", fact["text"], re.I)
         approximate = re.search(r"\b(?:about|roughly|approx\w*|estimate\w*)\b|~", fact["text"], re.I)
         values.setdefault(field, []).append(dict(metric=key, value_si_or_deg=number,
-                                                endpoint_or_bound=bool(bound),
+                                                endpoint_or_bound=bool(bound) and not cad,
                                                 approximate=bool(approximate),
                                                 fact=fact))
     return values
@@ -394,6 +401,9 @@ def display(report):
                     unit = units.get(field, "m")
                     delta = f" ({actual-lo:+.5g} {unit})" if lo == hi else ""
                     print(f"    {actual:g} {unit}{delta}  "+observation_text(obs["fact"]))
+                    if cad := obs["fact"].get("cad"):
+                        print("    CAD inference · {member} · {locator} · {frame}\n"
+                              "    {method} · {limit}\n    SHA-256 {sha256}".format(**cad))
                     links.update(obs["fact"]["sources"])
             print("    "+evidence.get("reason", "No evidence review."))
             for fact in hit["grade_facts"]:
@@ -413,6 +423,8 @@ def run(args):
               "Verify the revision and load. Time repeated loaded strokes and check peak current and holding.")
     if args.motion == "performance":
         checks = "Repeat loaded trials over a defined interval. Record starting conditions and variation."
+        if args.metric in compendium.CAD_UNITS:
+            checks = "Check scale and pose against the original design, then measure a built part and verify clearances."
     report = dict(request=vars(args), model=model, targets=targets, tolerances=tolerances(args, targets),
                   precedents=search(examples, args, targets),
                   caution="Grades apply to the cited mechanism only. Verify revision and reference points. "

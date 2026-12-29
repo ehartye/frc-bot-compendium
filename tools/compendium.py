@@ -30,6 +30,8 @@ def load(path):
 
 MECHANISM_TYPES = load(ROOT / "data/mechanism-types.json")
 ENGINEERING = load(ROOT / "data/engineering.json")
+CAD_UNITS = {key: {"cad-volume": "cm3", "cad-teeth": "count"}.get(key, "mm")
+             for key in ENGINEERING["metrics"] if key.startswith("cad-")}
 FACETS = ("problems", "conditions", "failures", "patterns")
 DIMENSIONS = {
     "sphere": {"diameter", "diameter_tolerance"},
@@ -139,6 +141,23 @@ def tag_errors(mechanism, assigned, label, vocabulary):
             yield f"{label} {type_id!r} repeats a fact index"
 
 
+def cad_errors(key, fact):
+    cad = fact.get("cad")
+    if (not isinstance(cad, dict) or set(cad) != {"sha256", "member", "frame", "method", "locator", "limit"}
+            or not all(nonblank(v) and v.isprintable() for v in cad.values())
+            or not re.fullmatch("[0-9a-f]{64}", cad["sha256"])):
+        yield f"{key} needs CAD provenance and file SHA-256"
+        return
+    if (re.search(r"(^/|:|\\|(?:^|/)\.\.?(?:/|$))", cad["member"])
+            or any(re.search(r"(?i)(?:file:|[a-z]:[/\\]|/users/|/home/|\\\\)", v) for v in cad.values())):
+        yield f"{key} needs public relative CAD locators"
+    value = fact.get("value")
+    if (fact.get("basis") != "inference" or fact.get("unit") != CAD_UNITS[key]
+            or not number(value) or value < 0 or value == 0 and key != "cad-gap"
+            or key == "cad-teeth" and int(value) != value):
+        yield f"{key} needs a CAD inference in {CAD_UNITS[key]}"
+
+
 def engineering_errors(mechanism):
     eng = mechanism.get("engineering", {})
     if not isinstance(eng, dict) or eng.keys() - {*FACETS, "metrics", "evidence"}:
@@ -169,8 +188,15 @@ def engineering_errors(mechanism):
             yield f"duplicate metric reference {key}"
         seen.add(key)
         fact = mechanism["facts"][m["fact"]]
+        if m["id"] in CAD_UNITS:
+            yield from cad_errors(m["id"], fact)
+        elif "cad" in fact:
+            yield "CAD facts need dedicated CAD metrics"
         if not number(fact.get("value")) or not nonblank(fact.get("unit")):
             yield f"metric {m['id']} needs a numeric fact with a unit"
+    for i, fact in enumerate(mechanism["facts"]):
+        if "cad" in fact and not any(index == i for _, index in seen):
+            yield f"CAD fact {i} needs a metric"
 
 
 def seasons():
@@ -341,7 +367,7 @@ def slug(s):
 def example_claim(claim, part, sources):
     value = f": {claim['value']} {claim['unit']}" if "value" in claim else ""
     return {"part": part, "text": claim["text"] + value, "basis": claim["basis"],
-            **{k: claim[k] for k in ("value", "unit") if k in claim},
+            **{k: claim[k] for k in ("value", "unit", "cad") if k in claim},
             "sources": [sources[s]["url"] for s in claim["src"]]}
 
 

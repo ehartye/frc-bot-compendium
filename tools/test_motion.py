@@ -11,6 +11,24 @@ import motion
 
 
 class MotionTest(unittest.TestCase):
+    def test_cad_provenance_and_tolerance(self):
+        cad = dict(sha256="a"*64, member="models/test.glb", locator="node 4",
+                   frame="scene axes", method="vertex span", limit="mesh only")
+        fact = dict(text="Maximum X span", value=100, unit="mm", basis="inference", cad=cad, src=["model"])
+        mechanism = dict(facts=[fact], engineering=dict(metrics=[dict(id="cad-x", fact=0)]))
+        self.assertEqual(list(compendium.engineering_errors(mechanism)), [])
+        claim = compendium.example_claim(fact, "fact", {"model": {"url": "https://example.org/model"}})
+        self.assertEqual(claim["cad"], cad)
+        values = motion.measurements(dict(claims=[claim], **mechanism), "performance")
+        self.assertFalse(values["cad-x"][0]["endpoint_or_bound"])
+        self.assertEqual(motion.compare("cad-x", (105, 105), values["cad-x"], 5)["status"], "near")
+        for field, bad in (("sha256", "abc"), ("member", "../test"), ("member", "C:/test"),
+                           ("frame", ""), ("limit", None)):
+            self.assertTrue(list(compendium.cad_errors("cad-x", fact | {"cad": cad | {field: bad}})))
+        for bad in ({"unit": "m"}, {"value": -1}, {"basis": "team"}, {"cad": None}):
+            self.assertTrue(list(compendium.cad_errors("cad-x", fact | bad)))
+        self.assertTrue(list(compendium.cad_errors("cad-teeth", fact | {"unit": "count", "value": 1.5})))
+
     def test_joint_limits_and_free_speed_are_partial(self):
         for key, unit, value, target in [
             ("angular-speed-limit", "rad/s", math.pi, 180),
