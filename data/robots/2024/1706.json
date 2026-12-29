@@ -125,6 +125,24 @@
       "url": "https://www.chiefdelphi.com/t/457440/6",
       "publisher": "chiefdelphi.com",
       "read": "2026-11-25"
+    },
+    "s23": {
+      "title": "Handoff.java L45-48, 65-69 (2024-Riot)",
+      "url": "https://github.com/rr1706/2024-Riot/blob/d7ac5f4501526a11b7439f5572e217042b738975/src/main/java/frc/robot/commands/Handoff.java#L45",
+      "publisher": "rr1706",
+      "read": "2026-12-29"
+    },
+    "s24": {
+      "title": "Feeder.java L50-53 (2024-Riot)",
+      "url": "https://github.com/rr1706/2024-Riot/blob/d7ac5f4501526a11b7439f5572e217042b738975/src/main/java/frc/robot/subsystems/Feeder.java#L50",
+      "publisher": "rr1706",
+      "read": "2026-12-29"
+    },
+    "s25": {
+      "title": "Manipulator.java L38-41 (2024-Riot)",
+      "url": "https://github.com/rr1706/2024-Riot/blob/d7ac5f4501526a11b7439f5572e217042b738975/src/main/java/frc/robot/subsystems/Manipulator.java#L38",
+      "publisher": "rr1706",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -481,6 +499,26 @@
           "src": [
             "s12"
           ]
+        },
+        {
+          "text": "Handoff initializes the feeder with DutyCycleOut at -0.5, magnitude",
+          "basis": "team",
+          "src": [
+            "s23",
+            "s24"
+          ],
+          "value": 50,
+          "unit": "%"
+        },
+        {
+          "text": "Handoff starts the manipulator at -0.3 before current detection, magnitude",
+          "basis": "team",
+          "src": [
+            "s23",
+            "s25"
+          ],
+          "value": 30,
+          "unit": "%"
         }
       ],
       "design_types": [
@@ -498,7 +536,17 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-duty-command",
+            "fact": 1
+          },
+          {
+            "id": "roller-duty-command",
+            "fact": 2
+          }
+        ]
       }
     },
     {

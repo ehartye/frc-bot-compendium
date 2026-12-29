@@ -28,6 +28,20 @@ class SemanticSearch(unittest.TestCase):
         self.assertEqual(discovery.provenance(dict(sources=[url]), {url: dict(versions=versions)}),
                          [dict(url=url, versions=[dict(match="url", sha256="hash")])])
 
+    def test_numeric_inference_in_embedding(self):
+        estimate = dict(text="ideal rim speed", sources=["url"], basis="inference", value=8)
+        example = dict(name="feeder", pieces=[], claims=[estimate])
+        self.assertIn("ideal rim speed", semantic.document(example))
+        example["claims"].extend([
+            dict(text="reported speed", sources=["url"], basis="team", value=7),
+            dict(text="possible jam", sources=["url"], basis="inference"),
+        ])
+        text = semantic.document(example)
+        self.assertEqual(text.split(), "search_document: feeder reported speed possible jam".split())
+        self.assertIn(estimate, example["claims"])
+        estimate["text"] = "updated calculation"
+        self.assertEqual(semantic.fingerprint(text), semantic.fingerprint(semantic.document(example)))
+
     def test_semantic_only_and_constraints(self):
         with patch.object(semantic, "revision", return_value="stub"), patch.object(
                 semantic, "request", return_value={"embeddings": [[3, 4]]}):

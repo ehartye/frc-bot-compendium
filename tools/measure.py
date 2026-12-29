@@ -246,6 +246,34 @@ def simulate(recipe):
                 cases=cases)
 
 
+def roller(recipe):
+    """Propagate just one shaft speed through a documented drive."""
+    speeds = {"motor_free_rpm", "motor_command_rpm", "roller_command_rpm",
+              "surface_speed_mps", "roller_spec_rpm"} & recipe.keys()
+    if len(speeds) != 1:
+        raise ValueError("provide exactly one motor or roller speed input")
+    key = speeds.pop()
+    speed_input = positive(recipe[key])
+    rpm = speed_input
+    if key.startswith("motor_"):
+        rpm = positive(rpm / positive(recipe["motor_rev_per_roller_rev"]))
+    elif "motor_rev_per_roller_rev" in recipe:
+        raise ValueError("omit reduction for a roller input")
+    basis = "ideal unloaded estimate" if key == "motor_free_rpm" else "command"
+    if key in ("surface_speed_mps", "roller_spec_rpm"):
+        basis = "roller specification"
+    if key == "surface_speed_mps":
+        rpm = positive(speed_input * 60 / (math.pi * positive(recipe["diameter_m"])))
+    result = dict(basis=basis, roller_rpm=rpm)
+    if "diameter_m" in recipe and "assumed_diameter_m" in recipe:
+        raise ValueError("choose documented or assumed diameter")
+    for diameter in ("diameter_m", "assumed_diameter_m"):
+        if diameter in recipe:
+            speed = positive(math.pi * positive(recipe[diameter]) * rpm / 60)
+            result["rim_m_s" if diameter == "diameter_m" else "hypothetical_rim_m_s"] = speed
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("recipe", type=Path)
@@ -258,7 +286,7 @@ def main():
                 parser.error("telemetry requires --log")
             output = telemetry(r, args.log)
         else:
-            output = {"video": video, "simulate": simulate}[r["method"]](r)
+            output = {"video": video, "simulate": simulate, "roller": roller}[r["method"]](r)
         print(json.dumps(dict(inputs=r, result=output), indent=2, allow_nan=False))
     except (ValueError, KeyError, TypeError, OSError, struct.error, OverflowError) as exc:
         parser.error(str(exc))

@@ -58,6 +58,28 @@ At an assumed 4000 rpm and 90% transfer, the model gives 10.77 m/s. At 55° it p
 
 All recipes emit JSON with inputs and results. Only reviewed, sourced measurements enter [tolerance search](motion.md). The projection and model remain separate from exit-speed evidence. Keep raw media and logs under ignored `local/`.
 
+## Estimate roller speed from a drive
+
+```sh
+python tools/measure.py examples/measure/legacy/2019-33-cargo-floor-intake.json
+python tools/discovery.py motion performance roller-free-speed --target 8.30 --margin .01 --include-unverified
+python tools/discovery.py motion performance roller-duty-command --target 70 --margin 0 --include-unverified
+```
+
+The [2019 Team 33 binder](https://www.chiefdelphi.com/uploads/default/original/3X/c/4/c42425a92e455df2d1ca3f2b90c3f4cbd2711a23.pdf) specifies 3 motor turns per gearbox output turn and a 12-tooth pulley driving 24 teeth. The roller turns once per 6 motor turns. At the 775pro model’s 18,730 rpm free speed, the shaft would turn at 3,122 rpm. Multiply by π × 0.0508 m and divide by 60 to get **8.303 m/s** unloaded. This estimate appears as a partial lead. Measure the loaded roller and the piece separately.
+
+Use the [earlier](drive-legacy.md) and [recent](drive-current.md) team reviews to check revisions. Copy a `roller` recipe and supply one positive speed magnitude.
+
+| Recipe input | Required companion | Interpretation |
+| --- | --- | --- |
+| `motor_free_rpm` or `motor_command_rpm` | `motor_rev_per_roller_rev` | Divide motor rpm by this ratio. Values below one increase output speed. |
+| `roller_command_rpm` or `roller_spec_rpm` | None | Already at the roller shaft. |
+| `surface_speed_mps` | `diameter_m` | Convert a surface specification to shaft rpm using the same roller. |
+
+For rpm inputs add `diameter_m` for the rim speed. Where diameter is unknown, try `assumed_diameter_m` in a local copy. The result is labeled `hypothetical_rim_m_s` and stays out of the index.
+
+Search `roller-free-rpm` and `roller-free-speed` (m/s) for ideal estimates, `roller-spec-rpm` for specifications and `roller-speed` for reported surface speeds. Use `roller-rpm-command`, `roller-speed-command` (m/s) and `roller-motor-rpm-command` for requests at the specified reference. A match on `roller-duty-command` (%) or `roller-voltage-command` (V) compares request magnitudes only. Read the sign and control state in the fact. Neither establishes rpm. Search `roller-diameter` in metres and `roller-reduction` in motor turns per roller turn.
+
 ## Find other examples
 
 The [2017–2022 guide](classic-motion.md) covers cube and ball tracking, shot gaps and launcher models. The [2023–2026 guide](modern-motion.md) covers additional logs, video and models. Choose the metric that matches your evidence.

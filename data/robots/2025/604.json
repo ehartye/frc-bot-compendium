@@ -125,6 +125,30 @@
       "url": "https://www.youtube.com/watch?v=cJjDpqV-3UM",
       "publisher": "Leland Robotics",
       "read": "2026-12-29"
+    },
+    "s21": {
+      "title": "Constants.java L352-353, 376-381 (2025-public)",
+      "url": "https://github.com/frc604/2025-public/blob/f178f14f165da90f894d02db1130c483b80241e3/FRC-2025/src/main/java/frc/robot/Constants.java#L352",
+      "publisher": "frc604",
+      "read": "2026-12-29"
+    },
+    "s22": {
+      "title": "GripperSubsystem.java L25-46, 85-133 (2025-public)",
+      "url": "https://github.com/frc604/2025-public/blob/f178f14f165da90f894d02db1130c483b80241e3/FRC-2025/src/main/java/frc/robot/subsystems/GripperSubsystem.java#L25",
+      "publisher": "frc604",
+      "read": "2026-12-29"
+    },
+    "s23": {
+      "title": "MechanismRatio.java L43-68, 77-84 (2025-public)",
+      "url": "https://github.com/frc604/2025-public/blob/f178f14f165da90f894d02db1130c483b80241e3/FRC-2025/src/main/java/frc/quixlib/motorcontrol/MechanismRatio.java#L43",
+      "publisher": "frc604",
+      "read": "2026-12-29"
+    },
+    "s24": {
+      "title": "QuixTalonFX.java L515-531, 598-614 (2025-public)",
+      "url": "https://github.com/frc604/2025-public/blob/f178f14f165da90f894d02db1130c483b80241e3/FRC-2025/src/main/java/frc/quixlib/motorcontrol/QuixTalonFX.java#L515",
+      "publisher": "frc604",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -563,6 +587,87 @@
           "src": [
             "s11"
           ]
+        },
+        {
+          "text": "Gripper roller gearing, 36 driven teeth divided by 12 driving teeth",
+          "basis": "inference",
+          "src": [
+            "s21",
+            "s22",
+            "s23",
+            "s24"
+          ],
+          "value": 3,
+          "unit": "motor rev/roller rev"
+        },
+        {
+          "text": "L4 coral. Gripper request of 100 rad/s converted to roller rpm",
+          "basis": "inference",
+          "src": [
+            "s21",
+            "s22",
+            "s23",
+            "s24"
+          ],
+          "value": 954.9297,
+          "unit": "rpm"
+        },
+        {
+          "text": "L2, L3 or straight L1 coral. Gripper request of 60 rad/s converted to roller rpm",
+          "basis": "inference",
+          "src": [
+            "s21",
+            "s22",
+            "s23",
+            "s24"
+          ],
+          "value": 572.9578,
+          "unit": "rpm"
+        },
+        {
+          "text": "Angled L1 coral, faster side. Gripper request of 50 rad/s converted to roller rpm",
+          "basis": "inference",
+          "src": [
+            "s21",
+            "s22",
+            "s23",
+            "s24"
+          ],
+          "value": 477.4648,
+          "unit": "rpm"
+        },
+        {
+          "text": "Angled L1 coral, slower side. Gripper request of 20 rad/s converted to roller rpm",
+          "basis": "inference",
+          "src": [
+            "s21",
+            "s22",
+            "s23",
+            "s24"
+          ],
+          "value": 190.9859,
+          "unit": "rpm"
+        },
+        {
+          "text": "Intake. Gripper request of 40 rad/s converted to roller rpm",
+          "basis": "inference",
+          "src": [
+            "s21",
+            "s22",
+            "s23",
+            "s24"
+          ],
+          "value": 381.9719,
+          "unit": "rpm"
+        },
+        {
+          "text": "Score algae, both roller outputs",
+          "basis": "team",
+          "src": [
+            "s22"
+          ],
+          "value": 100,
+          "unit": "%"
         }
       ],
       "cost": [
@@ -605,7 +710,37 @@
             1,
             5
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-reduction",
+            "fact": 6
+          },
+          {
+            "id": "roller-rpm-command",
+            "fact": 7
+          },
+          {
+            "id": "roller-rpm-command",
+            "fact": 8
+          },
+          {
+            "id": "roller-rpm-command",
+            "fact": 9
+          },
+          {
+            "id": "roller-rpm-command",
+            "fact": 10
+          },
+          {
+            "id": "roller-rpm-command",
+            "fact": 11
+          },
+          {
+            "id": "roller-duty-command",
+            "fact": 12
+          }
+        ]
       }
     },
     {

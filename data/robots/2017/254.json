@@ -35,6 +35,30 @@
       "url": "https://media.team254.com/2017/09/964207d8-technicalBinder2017.pdf",
       "publisher": "Team 254",
       "read": "2026-12-19"
+    },
+    "s6": {
+      "title": "Team254/FRC-2017-Public Constants.java (L53–57)",
+      "url": "https://github.com/Team254/FRC-2017-Public/blob/ab2b7a0c40a76d64e4be4f1c0471d8f2b3a4bcd4/src/com/team254/frc2017/Constants.java",
+      "publisher": "github.com",
+      "read": "2026-12-29"
+    },
+    "s7": {
+      "title": "Team254/FRC-2017-Public Intake.java (L43–48, 86–121)",
+      "url": "https://github.com/Team254/FRC-2017-Public/blob/ab2b7a0c40a76d64e4be4f1c0471d8f2b3a4bcd4/src/com/team254/frc2017/subsystems/Intake.java",
+      "publisher": "github.com",
+      "read": "2026-12-29"
+    },
+    "s8": {
+      "title": "Team254/FRC-2017-Public MotorGearGrabber.java (L28–30, 72, 152–175, 194–202)",
+      "url": "https://github.com/Team254/FRC-2017-Public/blob/ab2b7a0c40a76d64e4be4f1c0471d8f2b3a4bcd4/src/com/team254/frc2017/subsystems/MotorGearGrabber.java",
+      "publisher": "github.com",
+      "read": "2026-12-29"
+    },
+    "motorModel": {
+      "title": "WPILib v2024.3.2 DCMotor.getBag and getVex775Pro",
+      "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java",
+      "publisher": "WPILib",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -236,6 +260,54 @@
           "src": [
             "s5"
           ]
+        },
+        {
+          "text": "Intake.setOnWhileShooting requests −4 V on the master and +4 V on the slave. Ordinary intake scales with throttle",
+          "basis": "team",
+          "src": [
+            "s6",
+            "s7"
+          ],
+          "value": 4,
+          "unit": "V"
+        },
+        {
+          "text": "Aluminum tube diameter before surgical tubing",
+          "basis": "team",
+          "src": [
+            "s5"
+          ],
+          "value": 1.5,
+          "unit": "in"
+        },
+        {
+          "text": "The team calls the 36T and 12T GT2 stage a reduction. Two 775pro motors share the load. Team reduction",
+          "basis": "team",
+          "src": [
+            "s5"
+          ],
+          "value": 3,
+          "unit": "motor rev/roller rev"
+        },
+        {
+          "text": "Unloaded at 12 V (775pro, 18,730 rpm / 3)",
+          "basis": "inference",
+          "src": [
+            "s5",
+            "motorModel"
+          ],
+          "value": 6243.33,
+          "unit": "rpm"
+        },
+        {
+          "text": "Unloaded at the bare 1.5 in tube, before wrapping",
+          "basis": "inference",
+          "src": [
+            "s5",
+            "motorModel"
+          ],
+          "value": 12.455,
+          "unit": "m/s"
         }
       ],
       "pieces": [
@@ -306,6 +378,26 @@
           {
             "id": "roller-speed",
             "fact": 1
+          },
+          {
+            "id": "roller-voltage-command",
+            "fact": 3
+          },
+          {
+            "id": "roller-diameter",
+            "fact": 4
+          },
+          {
+            "id": "roller-reduction",
+            "fact": 5
+          },
+          {
+            "id": "roller-free-rpm",
+            "fact": 6
+          },
+          {
+            "id": "roller-free-speed",
+            "fact": 7
           }
         ]
       }
@@ -435,6 +527,62 @@
           "src": [
             "s5"
           ]
+        },
+        {
+          "text": "MotorGearGrabber requests −12 V for gear intake and +12 V during exhaust. Magnitude",
+          "basis": "team",
+          "src": [
+            "s8"
+          ],
+          "value": 12,
+          "unit": "V"
+        },
+        {
+          "text": "MotorGearGrabber ball clearing request",
+          "basis": "team",
+          "src": [
+            "s8"
+          ],
+          "value": 8,
+          "unit": "V"
+        },
+        {
+          "text": "Conforming wheel nominal diameter",
+          "basis": "team",
+          "src": [
+            "s5"
+          ],
+          "value": 2,
+          "unit": "in"
+        },
+        {
+          "text": "One BAG motor drives the conforming wheels. Team reduction",
+          "basis": "team",
+          "src": [
+            "s5"
+          ],
+          "value": 2.4,
+          "unit": "motor rev/roller rev"
+        },
+        {
+          "text": "Unloaded at 12 V (BAG, 13,180 rpm / 2.4)",
+          "basis": "inference",
+          "src": [
+            "s5",
+            "motorModel"
+          ],
+          "value": 5491.67,
+          "unit": "rpm"
+        },
+        {
+          "text": "Unloaded at the 2 in conforming wheels",
+          "basis": "inference",
+          "src": [
+            "s5",
+            "motorModel"
+          ],
+          "value": 14.607,
+          "unit": "m/s"
         }
       ],
       "pieces": [
@@ -518,7 +666,33 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-voltage-command",
+            "fact": 2
+          },
+          {
+            "id": "roller-voltage-command",
+            "fact": 3
+          },
+          {
+            "id": "roller-diameter",
+            "fact": 4
+          },
+          {
+            "id": "roller-reduction",
+            "fact": 5
+          },
+          {
+            "id": "roller-free-rpm",
+            "fact": 6
+          },
+          {
+            "id": "roller-free-speed",
+            "fact": 7
+          }
+        ]
       }
     },
     {

@@ -173,6 +173,12 @@
       "url": "https://cad.onshape.com/documents/7959d159451177786d52dd9a/w/535bc31b66b0cc442967f1d0/e/a263c1a625ed8cf2484ae82f",
       "publisher": "cad.onshape.com",
       "read": "2026-11-25"
+    },
+    "s29": {
+      "title": "RunIntake.java L49-51, 86 (2026-Simbot-Tim)",
+      "url": "https://github.com/Simbotics/2026-Simbot-Tim/blob/b02f50832cc0ca7694798f61d41cf230edfd62b8/src/main/java/frc/robot/commands/intake/RunIntake.java#L49",
+      "publisher": "Simbotics",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -345,6 +351,15 @@
           "src": [
             "s17"
           ]
+        },
+        {
+          "text": "RunIntake INTAKE branch, roller voltage request",
+          "basis": "team",
+          "src": [
+            "s29"
+          ],
+          "value": 12,
+          "unit": "V"
         }
       ],
       "design_types": [
@@ -371,7 +386,13 @@
             0,
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-voltage-command",
+            "fact": 4
+          }
+        ]
       }
     },
     {

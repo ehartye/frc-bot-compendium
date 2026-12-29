@@ -281,6 +281,36 @@
       "url": "https://www.chiefdelphi.com/t/521535/61",
       "publisher": "chiefdelphi.com",
       "read": "2026-11-25"
+    },
+    "s48": {
+      "title": "MotorIOTalonFX.java L102-103, 236, 263-268 (C2026-Public)",
+      "url": "https://github.com/frc1678/C2026-Public/blob/0f403dd8f3ad1f7d0dbe0c1bd23b24c210f41677/src/main/java/frc/lib/io/MotorIOTalonFX.java#L102",
+      "publisher": "frc1678",
+      "read": "2026-12-29"
+    },
+    "s49": {
+      "title": "IntakeRollersConstants.java L19-23, 39, 48-64 (C2026-Public)",
+      "url": "https://github.com/frc1678/C2026-Public/blob/0f403dd8f3ad1f7d0dbe0c1bd23b24c210f41677/src/main/java/frc/robot/subsystems/intakerollers/IntakeRollersConstants.java#L19",
+      "publisher": "frc1678",
+      "read": "2026-12-29"
+    },
+    "s50": {
+      "title": "IntakeRollers.java L9 (C2026-Public)",
+      "url": "https://github.com/frc1678/C2026-Public/blob/0f403dd8f3ad1f7d0dbe0c1bd23b24c210f41677/src/main/java/frc/robot/subsystems/intakerollers/IntakeRollers.java#L9",
+      "publisher": "frc1678",
+      "read": "2026-12-29"
+    },
+    "s51": {
+      "title": "DCMotor.java v2024.3.2, getKrakenX60Foc",
+      "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java",
+      "publisher": "WPILib",
+      "read": "2026-12-29"
+    },
+    "s52": {
+      "title": "Brushless Motors, Kraken X60 motor specifications",
+      "url": "https://docs.wcproducts.com/welcome/frc-build-system/electronics-and-pneumatics/brushless-motors",
+      "publisher": "WestCoast Products",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -630,6 +660,67 @@
           "src": [
             "s38"
           ]
+        },
+        {
+          "text": "IntakeRollers INTAKE voltage request with FOC enabled in the default request builder",
+          "basis": "team",
+          "src": [
+            "s4",
+            "s48",
+            "s49",
+            "s50"
+          ],
+          "value": 12,
+          "unit": "V"
+        },
+        {
+          "text": "IntakeRollersConstants sensor to mechanism ratio, 30/16 followed by three unity stages",
+          "basis": "team",
+          "src": [
+            "s4",
+            "s48",
+            "s49",
+            "s50"
+          ],
+          "value": 1.875,
+          "unit": "motor rev/roller rev"
+        },
+        {
+          "text": "Slapdown roller nominal carbon tube diameter, silicone thickness unknown",
+          "basis": "team",
+          "src": [
+            "s4"
+          ],
+          "value": 2,
+          "unit": "in"
+        },
+        {
+          "text": "Intake, ideal unloaded at 12 V (Kraken X60 FOC requested, activation unverified, 5800 rpm / 1.875)",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s48",
+            "s49",
+            "s50",
+            "s51",
+            "s52"
+          ],
+          "value": 3093.3333,
+          "unit": "rpm"
+        },
+        {
+          "text": "Intake, ideal unloaded rim speed at 2 in nominal diameter",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s48",
+            "s49",
+            "s50",
+            "s51",
+            "s52"
+          ],
+          "value": 8.2279,
+          "unit": "m/s"
         }
       ],
       "cost": [
@@ -685,7 +776,29 @@
             0,
             6
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-voltage-command",
+            "fact": 8
+          },
+          {
+            "id": "roller-reduction",
+            "fact": 9
+          },
+          {
+            "id": "roller-diameter",
+            "fact": 10
+          },
+          {
+            "id": "roller-free-rpm",
+            "fact": 11
+          },
+          {
+            "id": "roller-free-speed",
+            "fact": 12
+          }
+        ]
       }
     },
     {

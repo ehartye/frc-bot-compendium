@@ -125,6 +125,12 @@
       "url": "https://www.youtube.com/watch?v=Yx3drL6_gKI",
       "publisher": "Team 5940 BREAD",
       "read": "2026-12-28"
+    },
+    "s24": {
+      "title": "BREAD5940/2022-Onseason Intake.java (L43–45, 93–108)",
+      "url": "https://github.com/BREAD5940/2022-Onseason/blob/0a322ca98a559c411e19f7ac19c5a8149b4a4c8b/src/main/java/frc/robot/subsystems/statemachines/Intake.java",
+      "publisher": "github.com",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -353,6 +359,42 @@
           ],
           "value": 30.5,
           "unit": "in"
+        },
+        {
+          "text": "SUCK_EXTENDED requests +1.0 in TalonFX PercentOutput mode",
+          "basis": "team",
+          "src": [
+            "s24"
+          ],
+          "value": 100,
+          "unit": "%"
+        },
+        {
+          "text": "SPIT_EXTENDED with spit true requests −0.3. Magnitude",
+          "basis": "team",
+          "src": [
+            "s24"
+          ],
+          "value": 30,
+          "unit": "%"
+        },
+        {
+          "text": "Compliant pickup wheel diameter",
+          "basis": "team",
+          "src": [
+            "s6"
+          ],
+          "value": 3,
+          "unit": "in"
+        },
+        {
+          "text": "Mecanum centering wheel diameter",
+          "basis": "team",
+          "src": [
+            "s6"
+          ],
+          "value": 2,
+          "unit": "in"
         }
       ],
       "design_types": [
@@ -416,7 +458,25 @@
             1,
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-duty-command",
+            "fact": 5
+          },
+          {
+            "id": "roller-duty-command",
+            "fact": 6
+          },
+          {
+            "id": "roller-diameter",
+            "fact": 7
+          },
+          {
+            "id": "roller-diameter",
+            "fact": 8
+          }
+        ]
       }
     },
     {

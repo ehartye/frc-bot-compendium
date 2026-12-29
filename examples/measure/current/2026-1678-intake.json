@@ -1,0 +1,16 @@
+{
+  "method": "roller",
+  "robot": "2026-1678/slapdown-intake",
+  "sources": [
+    "https://www.citruscircuits.org/2026-robot",
+    "https://github.com/frc1678/C2026-Public/blob/0f403dd8f3ad1f7d0dbe0c1bd23b24c210f41677/src/main/java/frc/lib/io/MotorIOTalonFX.java#L102",
+    "https://github.com/frc1678/C2026-Public/blob/0f403dd8f3ad1f7d0dbe0c1bd23b24c210f41677/src/main/java/frc/robot/subsystems/intakerollers/IntakeRollersConstants.java#L19",
+    "https://github.com/frc1678/C2026-Public/blob/0f403dd8f3ad1f7d0dbe0c1bd23b24c210f41677/src/main/java/frc/robot/subsystems/intakerollers/IntakeRollers.java#L9",
+    "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java",
+    "https://docs.wcproducts.com/welcome/frc-build-system/electronics-and-pneumatics/brushless-motors"
+  ],
+  "documented": "IntakeRollersConstants 30/16 with three unity stages, 2 in nominal carbon tube. Kraken X60 FOC requested in code, activation unverified, 5800 rpm at 12 V. Ideal no-load model, ignoring drag, slip and cover thickness",
+  "motor_free_rpm": 5800,
+  "motor_rev_per_roller_rev": 1.875,
+  "diameter_m": 0.0508
+}

@@ -1,0 +1,13 @@
+{
+  "method": "roller",
+  "robot": "2025-604/gripper",
+  "sources": [
+    "https://github.com/frc604/2025-public/blob/f178f14f165da90f894d02db1130c483b80241e3/FRC-2025/src/main/java/frc/robot/Constants.java#L352",
+    "https://github.com/frc604/2025-public/blob/f178f14f165da90f894d02db1130c483b80241e3/FRC-2025/src/main/java/frc/robot/subsystems/GripperSubsystem.java#L25",
+    "https://github.com/frc604/2025-public/blob/f178f14f165da90f894d02db1130c483b80241e3/FRC-2025/src/main/java/frc/quixlib/motorcontrol/MechanismRatio.java#L43",
+    "https://github.com/frc604/2025-public/blob/f178f14f165da90f894d02db1130c483b80241e3/FRC-2025/src/main/java/frc/quixlib/motorcontrol/QuixTalonFX.java#L515"
+  ],
+  "documented": "L4 coral, 100 mechanism rad/s. The 12 driving and 36 driven teeth imply 300 rotor rad/s. QuixTalonFX converts radians to turns. Wheel diameter unknown.",
+  "motor_command_rpm": 2864.7889756541163,
+  "motor_rev_per_roller_rev": 3
+}

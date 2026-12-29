@@ -239,6 +239,36 @@
       "url": "https://www.chiefdelphi.com/t/472576/39",
       "publisher": "chiefdelphi.com",
       "read": "2026-11-25"
+    },
+    "s40": {
+      "title": "Constants.java L216, 239 (FRC-2024-Public)",
+      "url": "https://github.com/Team254/FRC-2024-Public/blob/040f653744c9b18182be5f6bc51a7e505e346e59/src/main/java/com/team254/frc2024/Constants.java#L216",
+      "publisher": "Team254",
+      "read": "2026-12-29"
+    },
+    "s41": {
+      "title": "TalonFXIO.java L60-68, 111-112 (FRC-2024-Public)",
+      "url": "https://github.com/Team254/FRC-2024-Public/blob/040f653744c9b18182be5f6bc51a7e505e346e59/src/main/java/com/team254/lib/subsystems/TalonFXIO.java#L60",
+      "publisher": "Team254",
+      "read": "2026-12-29"
+    },
+    "s42": {
+      "title": "SuperstructureFactory.java L159, 167 (FRC-2024-Public)",
+      "url": "https://github.com/Team254/FRC-2024-Public/blob/040f653744c9b18182be5f6bc51a7e505e346e59/src/main/java/com/team254/frc2024/command_factories/SuperstructureFactory.java#L159",
+      "publisher": "Team254",
+      "read": "2026-12-29"
+    },
+    "s43": {
+      "title": "FeederFactory.java L22-24 (FRC-2024-Public)",
+      "url": "https://github.com/Team254/FRC-2024-Public/blob/040f653744c9b18182be5f6bc51a7e505e346e59/src/main/java/com/team254/frc2024/command_factories/FeederFactory.java#L22",
+      "publisher": "Team254",
+      "read": "2026-12-29"
+    },
+    "s44": {
+      "title": "FeederSubsystem.java L143-163 (FRC-2024-Public)",
+      "url": "https://github.com/Team254/FRC-2024-Public/blob/040f653744c9b18182be5f6bc51a7e505e346e59/src/main/java/com/team254/frc2024/subsystems/feeder/FeederSubsystem.java#L143",
+      "publisher": "Team254",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -654,6 +684,45 @@
           "src": [
             "s11"
           ]
+        },
+        {
+          "text": "Feeder conversion in Constants and TalonFXIO, reciprocal of 15/18 roller turns per rotor turn",
+          "basis": "inference",
+          "src": [
+            "s40",
+            "s41",
+            "s42",
+            "s43",
+            "s44"
+          ],
+          "value": 1.2,
+          "unit": "motor rev/roller rev"
+        },
+        {
+          "text": "Feeder intake magnitude, 70 rps times 60. Unjam can reverse one side",
+          "basis": "inference",
+          "src": [
+            "s40",
+            "s41",
+            "s42",
+            "s43",
+            "s44"
+          ],
+          "value": 4200,
+          "unit": "rpm"
+        },
+        {
+          "text": "TalonFXIO divides 70 rps by 15/18 before the velocity request, converted to rpm",
+          "basis": "inference",
+          "src": [
+            "s40",
+            "s41",
+            "s42",
+            "s43",
+            "s44"
+          ],
+          "value": 5040,
+          "unit": "rpm"
         }
       ],
       "design_types": [
@@ -679,7 +748,21 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-reduction",
+            "fact": 5
+          },
+          {
+            "id": "roller-rpm-command",
+            "fact": 6
+          },
+          {
+            "id": "roller-motor-rpm-command",
+            "fact": 7
+          }
+        ]
       }
     },
     {

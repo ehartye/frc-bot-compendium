@@ -137,6 +137,12 @@
       "url": "https://www.youtube.com/watch?v=qQX1eJFwlHA",
       "publisher": "Robonauts 118",
       "read": "2026-12-28"
+    },
+    "s24": {
+      "title": "NEO 550 REV-21-1651 data sheet, Specifications",
+      "url": "https://www.revrobotics.com/content/docs/REV-21-1651-DS.pdf",
+      "publisher": "REV Robotics",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -559,6 +565,44 @@
           "src": [
             "s15"
           ]
+        },
+        {
+          "text": "Feeder omni wheel diameter",
+          "basis": "team",
+          "src": [
+            "s15"
+          ],
+          "value": 2,
+          "unit": "in"
+        },
+        {
+          "text": "The team recalls a single 12:40 reduction. Tentative motor turns per feeder turn (40/12)",
+          "basis": "inference",
+          "src": [
+            "s15"
+          ],
+          "value": 3.33333,
+          "unit": "motor rev/roller rev"
+        },
+        {
+          "text": "Unloaded at the 2 in omni, assuming 12:40 and full voltage",
+          "basis": "inference",
+          "src": [
+            "s15",
+            "s24"
+          ],
+          "value": 8.778,
+          "unit": "m/s"
+        },
+        {
+          "text": "Unloaded at 12 V (NEO 550, 11,000 rpm × 12/40 (tentative))",
+          "basis": "inference",
+          "src": [
+            "s15",
+            "s24"
+          ],
+          "value": 3300.0,
+          "unit": "rpm"
         }
       ],
       "design_types": [
@@ -582,7 +626,25 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-diameter",
+            "fact": 2
+          },
+          {
+            "id": "roller-reduction",
+            "fact": 3
+          },
+          {
+            "id": "roller-free-speed",
+            "fact": 4
+          },
+          {
+            "id": "roller-free-rpm",
+            "fact": 5
+          }
+        ]
       }
     },
     {

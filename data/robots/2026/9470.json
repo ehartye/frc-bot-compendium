@@ -95,6 +95,54 @@
       "url": "https://www.chiefdelphi.com/t/520806/10",
       "publisher": "chiefdelphi.com",
       "read": "2026-11-25"
+    },
+    "s16": {
+      "title": "IntakeConstants.java L21 (Alpha2026)",
+      "url": "https://github.com/frc9470/Alpha2026/blob/404fa75ad89752f44d13eb09474767ada8e6cf3a/src/main/java/com/team9470/subsystems/intake/IntakeConstants.java#L21",
+      "publisher": "frc9470",
+      "read": "2026-12-29"
+    },
+    "s17": {
+      "title": "Intake.java L365-375 (Alpha2026)",
+      "url": "https://github.com/frc9470/Alpha2026/blob/404fa75ad89752f44d13eb09474767ada8e6cf3a/src/main/java/com/team9470/subsystems/intake/Intake.java#L365",
+      "publisher": "frc9470",
+      "read": "2026-12-29"
+    },
+    "s18": {
+      "title": "IntakeConstants.java L21 (Beta2026)",
+      "url": "https://github.com/frc9470/Beta2026/blob/eb730dc7619911c614f40d1e26fc4468ee931467/src/main/java/com/team9470/subsystems/intake/IntakeConstants.java#L21",
+      "publisher": "frc9470",
+      "read": "2026-12-29"
+    },
+    "s19": {
+      "title": "Intake.java L365-375 (Beta2026)",
+      "url": "https://github.com/frc9470/Beta2026/blob/eb730dc7619911c614f40d1e26fc4468ee931467/src/main/java/com/team9470/subsystems/intake/Intake.java#L365",
+      "publisher": "frc9470",
+      "read": "2026-12-29"
+    },
+    "s20": {
+      "title": "HopperConstants.java L11 (Alpha2026)",
+      "url": "https://github.com/frc9470/Alpha2026/blob/404fa75ad89752f44d13eb09474767ada8e6cf3a/src/main/java/com/team9470/subsystems/hopper/HopperConstants.java#L11",
+      "publisher": "frc9470",
+      "read": "2026-12-29"
+    },
+    "s21": {
+      "title": "Hopper.java L138-141, 195-209 (Alpha2026)",
+      "url": "https://github.com/frc9470/Alpha2026/blob/404fa75ad89752f44d13eb09474767ada8e6cf3a/src/main/java/com/team9470/subsystems/hopper/Hopper.java#L138",
+      "publisher": "frc9470",
+      "read": "2026-12-29"
+    },
+    "s22": {
+      "title": "HopperConstants.java L11 (Beta2026)",
+      "url": "https://github.com/frc9470/Beta2026/blob/eb730dc7619911c614f40d1e26fc4468ee931467/src/main/java/com/team9470/subsystems/hopper/HopperConstants.java#L11",
+      "publisher": "frc9470",
+      "read": "2026-12-29"
+    },
+    "s23": {
+      "title": "Hopper.java L138-141, 195-209 (Beta2026)",
+      "url": "https://github.com/frc9470/Beta2026/blob/eb730dc7619911c614f40d1e26fc4468ee931467/src/main/java/com/team9470/subsystems/hopper/Hopper.java#L138",
+      "publisher": "frc9470",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -326,6 +374,18 @@
           "src": [
             "s8"
           ]
+        },
+        {
+          "text": "Alpha and Beta deployed intake voltage outside agitation and stop override",
+          "basis": "team",
+          "src": [
+            "s16",
+            "s17",
+            "s18",
+            "s19"
+          ],
+          "value": 12,
+          "unit": "V"
         }
       ],
       "cost": [
@@ -384,7 +444,17 @@
             1,
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-diameter",
+            "fact": 1
+          },
+          {
+            "id": "roller-voltage-command",
+            "fact": 6
+          }
+        ]
       }
     },
     {
@@ -478,6 +548,18 @@
             "s8",
             "s13"
           ]
+        },
+        {
+          "text": "Alpha and Beta hopper output at feed scale 1.0, request -12 V, magnitude",
+          "basis": "team",
+          "src": [
+            "s20",
+            "s21",
+            "s22",
+            "s23"
+          ],
+          "value": 12,
+          "unit": "V"
         }
       ],
       "cost": [
@@ -511,7 +593,13 @@
             0,
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-voltage-command",
+            "fact": 2
+          }
+        ]
       }
     },
     {

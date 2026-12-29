@@ -53,6 +53,18 @@
       "url": "https://www.frc2590.org/blog/2024-week-1-team-journal",
       "publisher": "frc2590.org",
       "read": "2026-11-25"
+    },
+    "s9": {
+      "title": "Intake.java L11, 38-42 (FRC2024-Robot-Code)",
+      "url": "https://github.com/Team2590/FRC2024-Robot-Code/blob/42fb44115b2c957866c36bd62eca75441fc88967/src/main/java/frc/robot/subsystems/intake/Intake.java#L11",
+      "publisher": "Team2590",
+      "read": "2026-12-29"
+    },
+    "s10": {
+      "title": "IntakeIOTalonFX.java L25-27 (FRC2024-Robot-Code)",
+      "url": "https://github.com/Team2590/FRC2024-Robot-Code/blob/42fb44115b2c957866c36bd62eca75441fc88967/src/main/java/frc/robot/subsystems/intake/IntakeIOTalonFX.java#L25",
+      "publisher": "Team2590",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -195,6 +207,16 @@
           "src": [
             "s3"
           ]
+        },
+        {
+          "text": "Intake state sends opposite signs to the two Talons, magnitude",
+          "basis": "team",
+          "src": [
+            "s9",
+            "s10"
+          ],
+          "value": 65,
+          "unit": "%"
         }
       ],
       "design_types": [
@@ -220,7 +242,13 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-duty-command",
+            "fact": 3
+          }
+        ]
       }
     },
     {

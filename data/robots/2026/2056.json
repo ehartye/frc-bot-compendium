@@ -143,6 +143,18 @@
       "url": "https://www.chiefdelphi.com/t/525183/34",
       "publisher": "Chief Delphi",
       "read": "2026-11-25"
+    },
+    "s24": {
+      "title": "DCMotor.java v2024.3.2, getKrakenX60",
+      "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java",
+      "publisher": "WPILib",
+      "read": "2026-12-29"
+    },
+    "s25": {
+      "title": "Brushless Motors, Kraken X60 motor specifications",
+      "url": "https://docs.wcproducts.com/welcome/frc-build-system/electronics-and-pneumatics/brushless-motors",
+      "publisher": "WestCoast Products",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -420,6 +432,46 @@
           "src": [
             "s16"
           ]
+        },
+        {
+          "text": "12:30 belt to polycarbonate rollers, nominal diameter",
+          "basis": "team",
+          "src": [
+            "s5"
+          ],
+          "value": 2,
+          "unit": "in"
+        },
+        {
+          "text": "12:30 belt to polycarbonate rollers, driven teeth divided by driving teeth",
+          "basis": "inference",
+          "src": [
+            "s5"
+          ],
+          "value": 2.5,
+          "unit": "motor rev/roller rev"
+        },
+        {
+          "text": "Intake, ideal unloaded at 12 V (Kraken X60 trapezoidal reference, robot mode unknown, 6000 rpm / 2.5)",
+          "basis": "inference",
+          "src": [
+            "s5",
+            "s24",
+            "s25"
+          ],
+          "value": 2400.0,
+          "unit": "rpm"
+        },
+        {
+          "text": "Intake, ideal unloaded rim speed at 2 in nominal diameter",
+          "basis": "inference",
+          "src": [
+            "s5",
+            "s24",
+            "s25"
+          ],
+          "value": 6.3837,
+          "unit": "m/s"
         }
       ],
       "cost": [
@@ -461,7 +513,25 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-diameter",
+            "fact": 8
+          },
+          {
+            "id": "roller-reduction",
+            "fact": 9
+          },
+          {
+            "id": "roller-free-rpm",
+            "fact": 10
+          },
+          {
+            "id": "roller-free-speed",
+            "fact": 11
+          }
+        ]
       }
     },
     {
@@ -630,6 +700,46 @@
           "src": [
             "s5"
           ]
+        },
+        {
+          "text": "16:28 spur gears to shooter feed stealth wheels, nominal diameter",
+          "basis": "team",
+          "src": [
+            "s5"
+          ],
+          "value": 2,
+          "unit": "in"
+        },
+        {
+          "text": "16:28 spur gears to shooter feed stealth wheels, driven teeth divided by driving teeth",
+          "basis": "inference",
+          "src": [
+            "s5"
+          ],
+          "value": 1.75,
+          "unit": "motor rev/roller rev"
+        },
+        {
+          "text": "Shooter feed, ideal unloaded at 12 V (Kraken X60 trapezoidal reference, robot mode unknown, 6000 rpm / 1.75)",
+          "basis": "inference",
+          "src": [
+            "s5",
+            "s24",
+            "s25"
+          ],
+          "value": 3428.5714,
+          "unit": "rpm"
+        },
+        {
+          "text": "Shooter feed, ideal unloaded rim speed at 2 in nominal diameter",
+          "basis": "inference",
+          "src": [
+            "s5",
+            "s24",
+            "s25"
+          ],
+          "value": 9.1196,
+          "unit": "m/s"
         }
       ],
       "design_types": [
@@ -654,7 +764,25 @@
             0,
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-diameter",
+            "fact": 4
+          },
+          {
+            "id": "roller-reduction",
+            "fact": 5
+          },
+          {
+            "id": "roller-free-rpm",
+            "fact": 6
+          },
+          {
+            "id": "roller-free-speed",
+            "fact": 7
+          }
+        ]
       }
     },
     {

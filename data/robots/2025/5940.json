@@ -125,6 +125,12 @@
       "url": "https://www.chiefdelphi.com/t/501347/16",
       "publisher": "Chief Delphi",
       "read": "2026-11-25"
+    },
+    "s23": {
+      "title": "Indexer.java L74-76, 141-142 (2025-Public)",
+      "url": "https://github.com/BREAD5940/2025-Public/blob/b2bc1b5aa8d618fdc8a9eba3f2543d48cc522962/src/main/java/frc/robot/subsystems/indexer/Indexer.java#L74",
+      "publisher": "BREAD5940",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -538,6 +544,24 @@
           "src": [
             "s5"
           ]
+        },
+        {
+          "text": "Indexer spit request from IDLE_HAS_PIECE via DutyCycleOut",
+          "basis": "team",
+          "src": [
+            "s23"
+          ],
+          "value": 100,
+          "unit": "%"
+        },
+        {
+          "text": "Flex wheels feeding the end effector",
+          "basis": "team",
+          "src": [
+            "s5"
+          ],
+          "value": 2,
+          "unit": "in"
         }
       ],
       "design_types": [
@@ -570,7 +594,17 @@
             0,
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-duty-command",
+            "fact": 5
+          },
+          {
+            "id": "roller-diameter",
+            "fact": 6
+          }
+        ]
       }
     },
     {

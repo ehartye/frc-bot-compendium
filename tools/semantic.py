@@ -50,10 +50,14 @@ def encode(inputs):
 
 
 def document(example):
+    # Repeated calculations can outweigh a short description of the mechanism.
+    # Keep model-only examples searchable and leave all claims in the result and BM25.
+    cited = [c for c in example["claims"] if c["sources"]]
+    descriptions = [c for c in cited if c.get("basis") != "inference" or "value" not in c]
     return "search_document: " + " ".join([
         example["name"], example.get("type") or "",
         *(p["shape"] for p in example["pieces"]),
-        *(c["text"] for c in example["claims"] if c["sources"]),
+        *(c["text"] for c in descriptions or cited),
     ])
 
 

@@ -13,6 +13,27 @@ def recipe(name):
 
 
 class Measurements(unittest.TestCase):
+    def test_cargo_intake_two_reductions(self):
+        result = measure.roller(recipe("legacy/2019-33-cargo-floor-intake"))
+        self.assertAlmostEqual(result["roller_rpm"], 18730 / 3 * 12 / 24)
+        self.assertAlmostEqual(result["rim_m_s"], 8.303, places=3)
+
+    def test_roller_shaft_reference(self):
+        r = dict(motor_free_rpm=6000, motor_rev_per_roller_rev=5)
+        self.assertEqual(measure.roller(r), dict(basis="ideal unloaded estimate", roller_rpm=1200))
+        self.assertAlmostEqual(measure.roller(dict(r, diameter_m=.05))["rim_m_s"], math.pi)
+        self.assertAlmostEqual(measure.roller(dict(surface_speed_mps=math.pi, diameter_m=.05))["roller_rpm"], 1200)
+        command = measure.roller(dict(motor_command_rpm=600, motor_rev_per_roller_rev=.5,
+                                      assumed_diameter_m=.05))
+        self.assertAlmostEqual(command["hypothetical_rim_m_s"], math.pi)
+        self.assertNotIn("rim_m_s", command)
+        self.assertEqual(command["basis"], "command")
+        for bad in (dict(r, roller_command_rpm=1), dict(r, diameter_m=0), dict(r, motor_rev_per_roller_rev=True),
+                    dict(roller_command_rpm=1, motor_rev_per_roller_rev=2), dict(duty=.5),
+                    dict(r, assumed_diameter_m=.02, diameter_m=.02)):
+            with self.assertRaises(ValueError):
+                measure.roller(bad)
+
     def test_log(self):
         # Two-byte times, little-endian double and a finish marker.
         start = struct.pack("<BII", 0, 1, 1) + b"x" + struct.pack("<I", 6) + b"double" + bytes(4)

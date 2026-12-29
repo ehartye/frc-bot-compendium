@@ -47,6 +47,24 @@
       "url": "https://www.youtube.com/watch?v=T2goz1ghXXk",
       "publisher": "smanrobotics",
       "read": "2026-12-28"
+    },
+    "s8": {
+      "title": "frc971/971-Robot-Code joystick_reader.cc (L498–506)",
+      "url": "https://github.com/frc971/971-Robot-Code/blob/fce615bd7ce3134e532799449e22402f45492dcf/y2019/joystick_reader.cc",
+      "publisher": "github.com",
+      "read": "2026-12-29"
+    },
+    "s9": {
+      "title": "frc971/971-Robot-Code superstructure.cc (L112–118)",
+      "url": "https://github.com/frc971/971-Robot-Code/blob/fce615bd7ce3134e532799449e22402f45492dcf/y2019/control_loops/superstructure/superstructure.cc",
+      "publisher": "github.com",
+      "read": "2026-12-29"
+    },
+    "s10": {
+      "title": "frc971/971-Robot-Code wpilib_interface.cc (L72, 590–594, 612–616)",
+      "url": "https://github.com/frc971/971-Robot-Code/blob/fce615bd7ce3134e532799449e22402f45492dcf/y2019/wpilib_interface.cc",
+      "publisher": "github.com",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -221,6 +239,39 @@
           "src": [
             "s4"
           ]
+        },
+        {
+          "text": "Ball pickup without possession requests +9 V subject to the intake angle gate. The interface divides by 12 for percent output",
+          "basis": "team",
+          "src": [
+            "s8",
+            "s9",
+            "s10"
+          ],
+          "value": 9,
+          "unit": "V"
+        },
+        {
+          "text": "Ball outtake requests −6 V before angle gating and conversion to percent output. Magnitude",
+          "basis": "team",
+          "src": [
+            "s8",
+            "s9",
+            "s10"
+          ],
+          "value": 6,
+          "unit": "V"
+        },
+        {
+          "text": "With the intake angle gate open, the 9 V goal becomes 9/12 of output before current limiting",
+          "basis": "inference",
+          "src": [
+            "s8",
+            "s9",
+            "s10"
+          ],
+          "value": 75,
+          "unit": "%"
         }
       ],
       "design_types": [
@@ -298,7 +349,21 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-voltage-command",
+            "fact": 1
+          },
+          {
+            "id": "roller-voltage-command",
+            "fact": 2
+          },
+          {
+            "id": "roller-duty-command",
+            "fact": 3
+          }
+        ]
       }
     },
     {
