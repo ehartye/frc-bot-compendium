@@ -2,7 +2,7 @@
 
 Site: https://ehartye.github.io/frc-bot-compendium/
 
-[Search dimensions and units](#search-dimensions-and-units) · [Performance by function](#performance-by-function) · [Lift and launch requirements](#lift-and-launch-requirements)
+[Engineering workbench](#engineering-workbench) · [Search dimensions and units](#search-dimensions-and-units) · [Performance by function](#performance-by-function) · [Lift and launch requirements](#lift-and-launch-requirements)
 
 FRC robot design examples from 2017 through 2026. Ranked seasons include the top 20 by pooled championship division OPR. The 2020 and 2021 pages feature selected robots from played events and At Home respectively. The compendium records how each robot worked, what it cost, and where its team published CAD, pictures, binders and code.
 
@@ -16,6 +16,23 @@ FRC robot design examples from 2017 through 2026. Ranked seasons include the top
 - `python tools/build_site.py`: build the site into `dist/`.
 
 Python 3.14 or newer, standard library only.
+
+## Engineering workbench
+
+Open the [workbench on GitHub Pages](https://ehartye.github.io/frc-bot-compendium/workbench/) or serve the same files locally from the repository root.
+
+```sh
+python -B tools/build_site.py
+python -m http.server 8765 --bind 127.0.0.1 --directory dist
+```
+
+Visit [the local workbench](http://127.0.0.1:8765/workbench/). All calculations and searches run in the browser. The local build needs HTTP for modules and JSON. Only serve `dist/`. Keep private studies outside it.
+
+1. **Model a shot.** In Shooter, compare the 45° and 55° cases at 4 m range and 2 m rise. At 45° the shot reaches the apex at the target. Inspect descending entry, wheel recovery and the warning for each case. Change inputs with sliders, arrow keys or numbers. Choosing another family starts a fresh example.
+2. **Check historical fit.** Open **Find evidence**. The initial request finds 2022 team 27 with five of seven fields known. Pin it. Compare the 241.3 mm cargo with the proposed 152.4 mm sphere. Try a wider diameter tolerance or change shape, material and other [task fields](#request-fields-for-design-fitv1). A matching season property alone cannot establish mechanism performance.
+3. **Find measured trials.** Under **Compare by** choose **Time to 95% position change** (`position-95-time`). Enter 0.30 s and ±0.03 s. Check 2025 team 111’s arm. The 0.299 s trial fits, while 0.583 s falls outside. Narrow the margin. Explore any of the [performance metrics and units](#search-dimensions-and-units), or combine launch range, speed and angle or lift travel and extension time.
+4. **Try a design.** Choose Drive, select wheel diameter and enter 0.0963676 m ±0. Pin the 2025 team 254 drivebase. In **Compare**, use **Try** for its effective radius and reduction. Inspect the revised free speed. Encoder calibration and unloaded speed both need verification under load.
+5. **Save the study.** **Export study** keeps your model, filters, case and pins. **Save fit JSON** produces a CLI request. **Import** accepts either file and Agent FRC reports. **Copy link** exposes assumptions in the URL. Use private files for team work. See the [round-trip guide](docs/workbench.md) and [model equations](docs/fit/README.md).
 
 ## Compare mechanisms on the site
 

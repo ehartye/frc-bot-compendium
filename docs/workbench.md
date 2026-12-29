@@ -1,0 +1,44 @@
+# Engineering workbench
+
+Start with the [browser walkthrough](../README.md#engineering-workbench). The public site and local build run the same static modules. No calculation server, account or installation is needed to use the published page. The workbench downloads one public catalog. Following a source link leaves the workbench.
+
+## Explore and compare
+
+Each family button loads the corresponding [example request](fit/). Export before switching or resetting. The default cutoff of 2026 excludes 2026 itself. Clear the cutoff to include every season. Choose evidence grades explicitly to include D or E. The grade describes the mechanism's documented operation. Each number still needs its own source and interpretation.
+
+- **Task similarity** compares one handled piece at a time. Enter categories such as shape and material, dimensions in mm, mass in kg and motion targets. Open **More task fields** for fields outside the preset. Categories match exactly ignoring case. Require a shared category or one numeric value inside tolerance. A missing field scores zero. Ranges earn half credit. See [ranking and evidence caveats](fit/README.md). Evidence basis requires at least one comparable field from that basis.
+- **Metric search** spans families. Select a [metric](../README.md#search-dimensions-and-units), enter a target and an absolute tolerance in the displayed unit. Starting numbers illustrate available records. Change them to your requirement. The evidence basis restricts observations. Design type and game piece filter records. No results can mean no usable readings under those filters. Launch speed, for example, can be unknown even with cited range evidence.
+- **Joint requirements** use optional companion fields for launch distance, angle and speed or lift travel and time. Blank companions are ignored. A target of 50° ±5° represents 45–55°. Review near, partial, outside and context-only results. Each metric uses its nearest observation. An isolated bound only supports endpoint comparison. Overlapping a documented interval cannot verify interior performance. A missing companion can leave a partial lead. Joint rows need at least one observed criterion. They may combine separate trials, so check the revision and conditions. For explicit trajectory constraints such as release height and a speed cap, see the [motion CLI](motion.md).
+- **Compare** keeps up to three pins while filters change. Compare targets, selected-case calculations and cited readings with units and signed differences. Use **Adopt** to set a task target from a single known value. On drive and intake examples, **Try** applies a compatible wheel or roller diameter divided by two, or a motor-to-output ratio. A sweep edit changes all cases that share that input. Multiple candidate readings, isolated bounds and other shaft types are excluded from this action. Verify whether an effective calibration diameter represents the physical part.
+- **Prototype** the limiting case. Check repeatability, current limits, voltage, load, timing and required clearance. First-order predictions do not prove safety, performance, legality or suitability for competition.
+
+## Exchange private JSON
+
+Use **Import** for a [design-fit/v1 request](../README.md#request-fields-for-design-fitv1), its report, a conceptual or preliminary Agent FRC report, or a saved `workbench/v1` file. The browser validates request fields, combinations and public pin IDs. It computes results from inputs and resolves sources from the local catalog. Imported links and calculations have no authority. Use files under 4 MiB. An incomplete or invalid edit leaves the last valid values active. Check the warning before exporting.
+
+**Save fit JSON** writes only the request. In PowerShell, run `Get-Content -Raw design-fit.json | python -B tools/discovery.py fit --json` from the compendium root with the correct file path. **Export study** adds pins, public reference URLs, browser filters, the selected sweep index when changed, optional candidate identity and advisory calculations. **Copy link** uses the URL fragment for inputs, case, filters and pin IDs. Candidate identity, report bodies and citations are omitted. Anyone with the link can read the inputs. Browser history and clipboard managers can retain them.
+
+### Agent FRC handoff
+
+Run these commands from the [Agent FRC checkout](https://github.com/ehartye/agent-frc/blob/main/docs/design-fit.md) with a trusted absolute path to this repository’s `tools/discovery.py` in `FRC_EXAMPLE_PROVIDER`. Substitute private paths for filenames. Set **Before year** to the active season. For a new browser study without a candidate, assign a name on import.
+
+```sh
+node scripts/design-fit.mjs import workbench.json roller-a > concept-report.json
+node scripts/design-fit.mjs export concept-report.json > study.json
+```
+
+Alternatively start from the [conceptual plan and refinement](../README.md#compare-a-task-and-size-a-candidate). Import `study.json` in the browser, pin references, edit assumptions and export as `edited.json`. Use the same candidate in the refinement.
+
+```sh
+node scripts/design-fit.mjs import edited.json > reviewed.json
+node scripts/design-fit.mjs preliminary reviewed.json refinement.json > sizing-report.json
+node scripts/design-fit.mjs export sizing-report.json > sizing-study.json
+```
+
+Import `sizing-study.json`, tune only the model, and export as `tuned.json`. Keep the original concept report for the scope check.
+
+```sh
+node scripts/design-fit.mjs import tuned.json reviewed.json > revised-sizing.json
+```
+
+Changing a task, mechanism, tolerance or evidence scope requires a new conceptual review. Check `result` for fresh provider evidence. Browser-only filters and pinned leads travel under `workbench` and can differ from the returned matches. A missing provider leaves a gap. Preserve student judgment and record trial outcomes separately.

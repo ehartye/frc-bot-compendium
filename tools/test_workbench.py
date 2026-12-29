@@ -1,0 +1,107 @@
+"""Cross-runtime tests for the static evidence projection and study reader."""
+import json
+import shutil
+import subprocess
+import unittest
+
+import build_site
+import design_fit
+import motion
+import workbench
+
+
+class Workbench(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.db = workbench.catalog(build_site.EXAMPLES, build_site.SS)
+
+    def test_public_fields_and_units(self):
+        self.assertFalse(build_site.PRIVATE.search(json.dumps(self.db)))
+        self.assertEqual(set(self.db["metrics"]), set().union(*motion.FIELDS.values()))
+        for metric, (unit, _) in motion.PERFORMANCE.items():
+            self.assertEqual(self.db["metrics"][metric]["unit"], unit)
+        self.assertEqual(set(self.db["numeric"]), design_fit.NUMERIC)
+        self.assertEqual(set(self.db["text"]), design_fit.TEXT)
+        for row in self.db["rows"]:
+            self.assertRegex(row["id"], r"^\d{4}-\d+/[a-z0-9-]+$")
+            for option in row["tasks"]:
+                for field in option["fields"].values():
+                    self.assertTrue(field["sources"])
+                    self.assertTrue(field["basis"])
+
+    def browser(self, source):
+        if not shutil.which("node"):
+            self.skipTest("Node needed for browser parity")
+        script = """
+            import {ranked, restore, hardware, metricMatch} from "./site/workbench/state.mjs";
+            import {readFileSync} from "node:fs";
+            import assert from "node:assert/strict";
+            const db = JSON.parse(readFileSync(0,"utf8"));
+        """ + source
+        result = subprocess.run(["node", "--input-type=module", "-e", script], cwd=build_site.ROOT,
+                                input=json.dumps(self.db), text=True, capture_output=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        return json.loads(result.stdout or "null")
+
+    def test_all_presets_match_design_fit(self):
+        results = self.browser("""
+            console.log(JSON.stringify(Object.values(db.presets).map(s =>
+              ranked(restore(s,db),db).slice(0,s.limit).map(h=>[h.row.id,h.score,h.known,h.option.piece]))));
+        """)
+        for s, actual in zip(self.db["presets"].values(), results, strict=True):
+            expected = design_fit.report(s)["matches"]
+            for row, (key, score, count, piece) in zip(expected, actual, strict=True):
+                self.assertEqual((key, count, piece), (row["id"], len(row["comparisons"]), row["piece"]))
+                self.assertAlmostEqual(score, row["score"])
+
+    def test_reference_adoption_and_filtering(self):
+        self.browser("""
+            const find = id=>db.rows.find(r=>r.id===id);
+            const drive = find("2025-254/drivebase");
+            assert.ok(Math.abs(hardware(drive,"drive","radius_m").value - 1.897*.0254) < 1e-9);
+            assert.equal(hardware(drive,"drive","reduction").value,7.673684);
+            assert.equal(hardware(drive,"intake","reduction"),undefined);
+            assert.equal(hardware(find("2026-4414/intake"),"intake","reduction"),undefined);
+            const s = restore(db.presets.shooter,db);
+            s.filters = {metric:"shot-distance",target:4,margin:0,basis:"team",piece:"cargo"};
+            const hit = ranked(s,db).find(h=>h.row.team==="27");
+            assert.equal(hit.status,"Interval overlap");
+            s.filters.extra = {"launch-speed":{target:9,margin:1}};
+            const joint = ranked(restore(s,db),db).find(h=>h.row.team==="27");
+            assert.equal(joint.status,"Partial");
+            assert.equal(joint.trials[1].status,"Unknown");
+            s.filters.extra = {"lift-travel":{target:1,margin:0}};
+            assert.throws(()=>restore(s,db));
+            s.filters = {metric:"position-95-time",target:.3,margin:.03};
+            const [arm,lift] = ranked(s,db);
+            assert.equal(arm.row.id,"2025-111/arm");
+            assert.equal(arm.status,"Near");
+            assert.equal(lift.status,"Outside");
+            assert.equal(metricMatch([arm.rows.at(-1)],s.filters).status,"Outside");
+            s.filters = {metric:"shot-rate",target:2,margin:0};
+            assert.equal(ranked(s,db)[0].status,"Near");
+            s.filters.target = 1.01;
+            assert.equal(ranked(s,db).find(h=>h.row.team==="27").status,"Outside");
+            s.scenario.before = 2017;
+            assert.equal(ranked(s,db).length,0);
+        """)
+
+    def test_import_bounds_and_recomputation_boundary(self):
+        self.browser("""
+            const s = restore(db.presets.shooter,db);
+            const id = db.rows[0].id;
+            for (const patch of [{pins:[id,id]},{pins:["javascript:bad"]},{caseIndex:9},
+                {filters:{metric:"constructor",target:4,margin:1}},{filters:{margin:-1}}])
+              assert.throws(()=>restore({...s,...patch},db));
+            for (const patch of [{task:{bad:1}},{mechanism:"__proto__"},{grades:[]},
+                {limit:21},{model:{...s.scenario.model,motors:[1,1]}},
+                {model:{...s.scenario.model,free_rpm:Array.from({length:257},(_,i)=>i+1)}}])
+              assert.throws(()=>restore({...s.scenario,...patch},db));
+            const report = {stage:"preliminary",candidate:"test",request:s.scenario,
+              workbench:{pins:[id],caseIndex:1,refs:[{sources:["javascript:bad"]}]}};
+            const clean = restore(report,db);
+            assert.equal(clean.caseIndex,1);
+            assert.equal(clean.study.candidate,"test");
+            assert.deepEqual(clean.pins,[id]);
+            assert.deepEqual(restore({...clean,results:{bogus:true},refs:[{}]},db),clean);
+        """)

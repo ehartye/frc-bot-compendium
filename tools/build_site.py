@@ -14,6 +14,7 @@ from compendium import (
     ENGINEERING, empty_beats, examples, robots, seasons, slug, texts,
 )
 from discovery import facets
+import workbench
 
 DIST = ROOT / "dist"
 E = html.escape
@@ -59,7 +60,7 @@ def page(path, title, body, depth, season=None, desc=""):
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect y='8' width='32' height='16' rx='5' fill='%23c3142d'/%3E%3C/svg%3E">
 <script>try{{document.documentElement.dataset.alliance=localStorage.getItem("alliance")||"red"}}catch{{}}</script></head>
 <body><a class="skip" href="#main">Skip to content</a>
-<div class="wrap"><div class="bar"><a class="home" href="{b}">FRC bot compendium</a><nav aria-label="Seasons">{nav}</nav><nav aria-label="Browse"><a href="{b}functions/">By job</a><a href="{b}types/">By design type</a><a href="{b}teams/">Teams</a><a href="{b}about/">About</a></nav><button class="flip" type="button">Flip bumpers to blue</button></div></div>
+<div class="wrap"><div class="bar"><a class="home" href="{b}">FRC bot compendium</a><nav aria-label="Seasons">{nav}</nav><nav aria-label="Browse"><a href="{b}workbench/">Workbench</a><a href="{b}functions/">By job</a><a href="{b}types/">By design type</a><a href="{b}teams/">Teams</a><a href="{b}about/">About</a></nav><button class="flip" type="button">Flip bumpers to blue</button></div></div>
 <main id="main" class="wrap">
 {body}
 </main>
@@ -215,6 +216,7 @@ def home():
                     if type_id in available)
     span = f"{min(SS)} to {max(SS)}"
     body = f"""<div class="lead"><h1>Pick a bumper</h1><p>Explore FRC robots from {span}. See what teams built, what they gave up, and where they published CAD, pictures, binders, and code. <a href="types/">Browse by design type</a> to find similar designs across seasons.</p></div>
+<a class="bench-link" href="workbench/">Open the engineering workbench → <span>Model a mechanism and compare it with team evidence.</span></a>
 <h2 id="find">Find a design example</h2>
 <p>Pin up to three mechanisms across seasons to compare their evidence and tradeoffs.</p>
 <form class="finder"><input name="q" type="search" placeholder="align without stopping" aria-label="What are you trying to do?"><select name="fn" aria-label="Job"><option value="">Any job</option>{opts}</select><select name="kind" aria-label="Design type"><option value="">Any design type</option>{kinds}</select><select name="season" aria-label="Season"><option value="">Any season</option>{ys}</select>
@@ -450,6 +452,7 @@ def data():
     def w(p, o):
         p.write_text(json.dumps(o, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
+    w(d / "workbench.json", workbench.catalog(EXAMPLES, SS))
     w(d / "examples.json", EXAMPLES)
     w(d / "search.json", search_index())
     w(d / "mechanism-types.json", MECHANISM_TYPES)
@@ -476,6 +479,11 @@ def main():
         shutil.rmtree(DIST)
     shutil.copytree(ROOT / "site", DIST)
     home()
+    bench = DIST / "workbench"
+    page("workbench/index.html", "Engineering workbench - FRC bot compendium",
+         (bench / "layout.html").read_text(encoding="utf-8"), 1,
+         desc="Model seven FRC mechanisms and compare your targets with historical evidence.")
+    (bench / "layout.html").unlink()
     for y, s in SS.items():
         season_page(y, s)
     for r in RS.values():
