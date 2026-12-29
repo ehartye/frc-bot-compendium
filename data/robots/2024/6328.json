@@ -401,6 +401,18 @@
       "title": "IntakeIOKrakenFOC.java L18-L20 (RobotCode2024Public)",
       "publisher": "Mechanical-Advantage",
       "read": "2026-12-29"
+    },
+    "s67": {
+      "title": "2024-6328 visualization mesh, ascope_assets/Robot_Presto/model.glb",
+      "url": "https://github.com/Mechanical-Advantage/RobotCode2024Public/blob/45144b3daefaca93a54de1d5c5e163c29d9ad378/ascope_assets/Robot_Presto/model.glb",
+      "publisher": "Team 6328",
+      "read": "2026-12-29"
+    },
+    "s68": {
+      "title": "2024-6328 visualization mesh, ascope_assets/Robot_Presto/model_0.glb",
+      "url": "https://github.com/Mechanical-Advantage/RobotCode2024Public/blob/45144b3daefaca93a54de1d5c5e163c29d9ad378/ascope_assets/Robot_Presto/model_0.glb",
+      "publisher": "Team 6328",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -688,6 +700,108 @@
           ],
           "value": 1.5,
           "unit": "motor rev/roller rev"
+        },
+        {
+          "text": "6328-24b-5000 Intake <1> · X span (GLB 756)",
+          "basis": "inference",
+          "src": [
+            "s67"
+          ],
+          "value": 678.2,
+          "unit": "mm",
+          "cad": {
+            "sha256": "cc8914acffd83e57b23eb48148d86b5efa265b461c84b835ce76c19088664bd5",
+            "member": "RobotCode2024Public-HEAD/ascope_assets/Robot_Presto/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 756 6328-24b-5000 Intake <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "6328-24b-5000 Intake <1> · Y span (GLB 756)",
+          "basis": "inference",
+          "src": [
+            "s67"
+          ],
+          "value": 276.5,
+          "unit": "mm",
+          "cad": {
+            "sha256": "cc8914acffd83e57b23eb48148d86b5efa265b461c84b835ce76c19088664bd5",
+            "member": "RobotCode2024Public-HEAD/ascope_assets/Robot_Presto/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 756 6328-24b-5000 Intake <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "6328-24b-5000 Intake <1> · Z span (GLB 756)",
+          "basis": "inference",
+          "src": [
+            "s67"
+          ],
+          "value": 360.0,
+          "unit": "mm",
+          "cad": {
+            "sha256": "cc8914acffd83e57b23eb48148d86b5efa265b461c84b835ce76c19088664bd5",
+            "member": "RobotCode2024Public-HEAD/ascope_assets/Robot_Presto/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 756 6328-24b-5000 Intake <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "18T Custom Pulley · nominal teeth from part name (GLB 759)",
+          "basis": "inference",
+          "src": [
+            "s67"
+          ],
+          "value": 18,
+          "unit": "count",
+          "cad": {
+            "sha256": "cc8914acffd83e57b23eb48148d86b5efa265b461c84b835ce76c19088664bd5",
+            "member": "RobotCode2024Public-HEAD/ascope_assets/Robot_Presto/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 759 18T Custom Pulley",
+            "method": "Nominal product label only. No tooth geometry measured.",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "12t 9mm Wide Falcon Bore Double Flange 5mm HTD Aluminum Pulley (WCP-0454) · nominal teeth from part name (GLB 900)",
+          "basis": "inference",
+          "src": [
+            "s67"
+          ],
+          "value": 12,
+          "unit": "count",
+          "cad": {
+            "sha256": "cc8914acffd83e57b23eb48148d86b5efa265b461c84b835ce76c19088664bd5",
+            "member": "RobotCode2024Public-HEAD/ascope_assets/Robot_Presto/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 900 12t 9mm Wide Falcon Bore Double Flange 5mm HTD Aluminum Pulley (WCP-0454)",
+            "method": "Nominal product label only. No tooth geometry measured.",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "12t 9mm Wide Falcon Bore Double Flange 5mm HTD Aluminum Pulley (WCP-0454) · nominal pitch from part name (GLB 900)",
+          "basis": "inference",
+          "src": [
+            "s67"
+          ],
+          "value": 5.0,
+          "unit": "mm",
+          "cad": {
+            "sha256": "cc8914acffd83e57b23eb48148d86b5efa265b461c84b835ce76c19088664bd5",
+            "member": "RobotCode2024Public-HEAD/ascope_assets/Robot_Presto/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 900 12t 9mm Wide Falcon Bore Double Flange 5mm HTD Aluminum Pulley (WCP-0454)",
+            "method": "Nominal product label only. No tooth geometry measured.",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
         }
       ],
       "design_types": [
@@ -778,6 +892,30 @@
           {
             "id": "roller-reduction",
             "fact": 18
+          },
+          {
+            "id": "cad-x",
+            "fact": 19
+          },
+          {
+            "id": "cad-y",
+            "fact": 20
+          },
+          {
+            "id": "cad-z",
+            "fact": 21
+          },
+          {
+            "id": "cad-teeth",
+            "fact": 22
+          },
+          {
+            "id": "cad-teeth",
+            "fact": 23
+          },
+          {
+            "id": "cad-pitch",
+            "fact": 24
           }
         ]
       }
@@ -1024,6 +1162,57 @@
           ],
           "value": 1.5,
           "unit": "motor rev/roller rev"
+        },
+        {
+          "text": "6328-24b-4000 Indexer <1> · X span (GLB 29)",
+          "basis": "inference",
+          "src": [
+            "s68"
+          ],
+          "value": 466.8,
+          "unit": "mm",
+          "cad": {
+            "sha256": "b54dcb85ae32e44d46e988e4a2be4f7782d28a454ba22d079b97837c8a2b22d0",
+            "member": "RobotCode2024Public-HEAD/ascope_assets/Robot_Presto/model_0.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 29 6328-24b-4000 Indexer <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "6328-24b-4000 Indexer <1> · Y span (GLB 29)",
+          "basis": "inference",
+          "src": [
+            "s68"
+          ],
+          "value": 164.6,
+          "unit": "mm",
+          "cad": {
+            "sha256": "b54dcb85ae32e44d46e988e4a2be4f7782d28a454ba22d079b97837c8a2b22d0",
+            "member": "RobotCode2024Public-HEAD/ascope_assets/Robot_Presto/model_0.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 29 6328-24b-4000 Indexer <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "6328-24b-4000 Indexer <1> · Z span (GLB 29)",
+          "basis": "inference",
+          "src": [
+            "s68"
+          ],
+          "value": 708.8,
+          "unit": "mm",
+          "cad": {
+            "sha256": "b54dcb85ae32e44d46e988e4a2be4f7782d28a454ba22d079b97837c8a2b22d0",
+            "member": "RobotCode2024Public-HEAD/ascope_assets/Robot_Presto/model_0.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 29 6328-24b-4000 Indexer <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
         }
       ],
       "cost": [
@@ -1059,6 +1248,18 @@
           {
             "id": "roller-reduction",
             "fact": 5
+          },
+          {
+            "id": "cad-x",
+            "fact": 6
+          },
+          {
+            "id": "cad-y",
+            "fact": 7
+          },
+          {
+            "id": "cad-z",
+            "fact": 8
           }
         ]
       }
@@ -1231,6 +1432,125 @@
           ],
           "value": 0.96,
           "unit": "s"
+        },
+        {
+          "text": "6328-24b-3000 Shooter <1> · X span (GLB 226)",
+          "basis": "inference",
+          "src": [
+            "s68"
+          ],
+          "value": 454.0,
+          "unit": "mm",
+          "cad": {
+            "sha256": "b54dcb85ae32e44d46e988e4a2be4f7782d28a454ba22d079b97837c8a2b22d0",
+            "member": "RobotCode2024Public-HEAD/ascope_assets/Robot_Presto/model_0.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 226 6328-24b-3000 Shooter <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "6328-24b-3000 Shooter <1> · Y span (GLB 226)",
+          "basis": "inference",
+          "src": [
+            "s68"
+          ],
+          "value": 190.5,
+          "unit": "mm",
+          "cad": {
+            "sha256": "b54dcb85ae32e44d46e988e4a2be4f7782d28a454ba22d079b97837c8a2b22d0",
+            "member": "RobotCode2024Public-HEAD/ascope_assets/Robot_Presto/model_0.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 226 6328-24b-3000 Shooter <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "6328-24b-3000 Shooter <1> · Z span (GLB 226)",
+          "basis": "inference",
+          "src": [
+            "s68"
+          ],
+          "value": 195.9,
+          "unit": "mm",
+          "cad": {
+            "sha256": "b54dcb85ae32e44d46e988e4a2be4f7782d28a454ba22d079b97837c8a2b22d0",
+            "member": "RobotCode2024Public-HEAD/ascope_assets/Robot_Presto/model_0.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 226 6328-24b-3000 Shooter <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "6328-24b-3008 Outer 16t pulley · nominal teeth from part name (GLB 246)",
+          "basis": "inference",
+          "src": [
+            "s68"
+          ],
+          "value": 16,
+          "unit": "count",
+          "cad": {
+            "sha256": "b54dcb85ae32e44d46e988e4a2be4f7782d28a454ba22d079b97837c8a2b22d0",
+            "member": "RobotCode2024Public-HEAD/ascope_assets/Robot_Presto/model_0.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 246 6328-24b-3008 Outer 16t pulley",
+            "method": "Nominal product label only. No tooth geometry measured.",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "3\" OD 1/2\" Hex ID Stealth Wheel 35A (am-4716) 50A · modeled OD (GLB 230)",
+          "basis": "inference",
+          "src": [
+            "s68"
+          ],
+          "value": 76.2,
+          "unit": "mm",
+          "cad": {
+            "sha256": "b54dcb85ae32e44d46e988e4a2be4f7782d28a454ba22d079b97837c8a2b22d0",
+            "member": "RobotCode2024Public-HEAD/ascope_assets/Robot_Presto/model_0.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 230 3\" OD 1/2\" Hex ID Stealth Wheel 35A (am-4716) 50A, axis x",
+            "method": "Mean radial spans about scene X on reviewed round mesh",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "3\" OD 1/2\" Hex ID Stealth Wheel 35A (am-4716) 50A · axis spacing to node 314 (GLB 230)",
+          "basis": "inference",
+          "src": [
+            "s68"
+          ],
+          "value": 114.3,
+          "unit": "mm",
+          "cad": {
+            "sha256": "b54dcb85ae32e44d46e988e4a2be4f7782d28a454ba22d079b97837c8a2b22d0",
+            "member": "RobotCode2024Public-HEAD/ascope_assets/Robot_Presto/model_0.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 230 3\" OD 1/2\" Hex ID Stealth Wheel 35A (am-4716) 50A and node 314 3\" OD 1/2\" Hex ID Stealth Wheel 35A (am-4716) 50A, axis x",
+            "method": "Bounds centers projected normal to scene X",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "3\" OD 1/2\" Hex ID Stealth Wheel 35A (am-4716) 50A · envelope gap to node 314 (GLB 230)",
+          "basis": "inference",
+          "src": [
+            "s68"
+          ],
+          "value": 38.1,
+          "unit": "mm",
+          "cad": {
+            "sha256": "b54dcb85ae32e44d46e988e4a2be4f7782d28a454ba22d079b97837c8a2b22d0",
+            "member": "RobotCode2024Public-HEAD/ascope_assets/Robot_Presto/model_0.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 230 3\" OD 1/2\" Hex ID Stealth Wheel 35A (am-4716) 50A and node 314 3\" OD 1/2\" Hex ID Stealth Wheel 35A (am-4716) 50A, axis x",
+            "method": "Projected spacing normal to X minus both mean radial half-spans",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
         }
       ],
       "cost": [
@@ -1282,6 +1602,34 @@
           {
             "id": "prespin-95-time",
             "fact": 18
+          },
+          {
+            "id": "cad-x",
+            "fact": 19
+          },
+          {
+            "id": "cad-y",
+            "fact": 20
+          },
+          {
+            "id": "cad-z",
+            "fact": 21
+          },
+          {
+            "id": "cad-teeth",
+            "fact": 22
+          },
+          {
+            "id": "cad-roller-diameter",
+            "fact": 23
+          },
+          {
+            "id": "cad-spacing",
+            "fact": 24
+          },
+          {
+            "id": "cad-gap",
+            "fact": 25
           }
         ]
       }
@@ -1353,6 +1701,125 @@
           ],
           "value": 93.287037,
           "unit": "motor rev/output rev"
+        },
+        {
+          "text": "6328-24b-2000 Pivot <1> · X span (GLB 26)",
+          "basis": "inference",
+          "src": [
+            "s67"
+          ],
+          "value": 609.6,
+          "unit": "mm",
+          "cad": {
+            "sha256": "cc8914acffd83e57b23eb48148d86b5efa265b461c84b835ce76c19088664bd5",
+            "member": "RobotCode2024Public-HEAD/ascope_assets/Robot_Presto/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 26 6328-24b-2000 Pivot <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "6328-24b-2000 Pivot <1> · Y span (GLB 26)",
+          "basis": "inference",
+          "src": [
+            "s67"
+          ],
+          "value": 350.6,
+          "unit": "mm",
+          "cad": {
+            "sha256": "cc8914acffd83e57b23eb48148d86b5efa265b461c84b835ce76c19088664bd5",
+            "member": "RobotCode2024Public-HEAD/ascope_assets/Robot_Presto/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 26 6328-24b-2000 Pivot <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "6328-24b-2000 Pivot <1> · Z span (GLB 26)",
+          "basis": "inference",
+          "src": [
+            "s67"
+          ],
+          "value": 472.4,
+          "unit": "mm",
+          "cad": {
+            "sha256": "cc8914acffd83e57b23eb48148d86b5efa265b461c84b835ce76c19088664bd5",
+            "member": "RobotCode2024Public-HEAD/ascope_assets/Robot_Presto/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 26 6328-24b-2000 Pivot <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "6328-24b-6000 Arm <1> · X span (GLB 1)",
+          "basis": "inference",
+          "src": [
+            "s68"
+          ],
+          "value": 567.9,
+          "unit": "mm",
+          "cad": {
+            "sha256": "b54dcb85ae32e44d46e988e4a2be4f7782d28a454ba22d079b97837c8a2b22d0",
+            "member": "RobotCode2024Public-HEAD/ascope_assets/Robot_Presto/model_0.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 1 6328-24b-6000 Arm <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "6328-24b-6000 Arm <1> · Y span (GLB 1)",
+          "basis": "inference",
+          "src": [
+            "s68"
+          ],
+          "value": 204.3,
+          "unit": "mm",
+          "cad": {
+            "sha256": "b54dcb85ae32e44d46e988e4a2be4f7782d28a454ba22d079b97837c8a2b22d0",
+            "member": "RobotCode2024Public-HEAD/ascope_assets/Robot_Presto/model_0.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 1 6328-24b-6000 Arm <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "6328-24b-6000 Arm <1> · Z span (GLB 1)",
+          "basis": "inference",
+          "src": [
+            "s68"
+          ],
+          "value": 648.1,
+          "unit": "mm",
+          "cad": {
+            "sha256": "b54dcb85ae32e44d46e988e4a2be4f7782d28a454ba22d079b97837c8a2b22d0",
+            "member": "RobotCode2024Public-HEAD/ascope_assets/Robot_Presto/model_0.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 1 6328-24b-6000 Arm <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "6328-24b-6001 65t #35 Sprocket · nominal teeth from part name (GLB 17)",
+          "basis": "inference",
+          "src": [
+            "s68"
+          ],
+          "value": 65,
+          "unit": "count",
+          "cad": {
+            "sha256": "b54dcb85ae32e44d46e988e4a2be4f7782d28a454ba22d079b97837c8a2b22d0",
+            "member": "RobotCode2024Public-HEAD/ascope_assets/Robot_Presto/model_0.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 17 6328-24b-6001 65t #35 Sprocket",
+            "method": "Nominal product label only. No tooth geometry measured.",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
         }
       ],
       "cost": [
@@ -1388,6 +1855,34 @@
           {
             "id": "output-reduction",
             "fact": 6
+          },
+          {
+            "id": "cad-x",
+            "fact": 7
+          },
+          {
+            "id": "cad-y",
+            "fact": 8
+          },
+          {
+            "id": "cad-z",
+            "fact": 9
+          },
+          {
+            "id": "cad-x",
+            "fact": 10
+          },
+          {
+            "id": "cad-y",
+            "fact": 11
+          },
+          {
+            "id": "cad-z",
+            "fact": 12
+          },
+          {
+            "id": "cad-teeth",
+            "fact": 13
           }
         ]
       }
@@ -1638,6 +2133,176 @@
           ],
           "value": 549.68,
           "unit": "rad/s"
+        },
+        {
+          "text": "6328-24b-8000 Backpack <1> · X span (GLB 331)",
+          "basis": "inference",
+          "src": [
+            "s68"
+          ],
+          "value": 510.0,
+          "unit": "mm",
+          "cad": {
+            "sha256": "b54dcb85ae32e44d46e988e4a2be4f7782d28a454ba22d079b97837c8a2b22d0",
+            "member": "RobotCode2024Public-HEAD/ascope_assets/Robot_Presto/model_0.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 331 6328-24b-8000 Backpack <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "6328-24b-8000 Backpack <1> · Y span (GLB 331)",
+          "basis": "inference",
+          "src": [
+            "s68"
+          ],
+          "value": 310.8,
+          "unit": "mm",
+          "cad": {
+            "sha256": "b54dcb85ae32e44d46e988e4a2be4f7782d28a454ba22d079b97837c8a2b22d0",
+            "member": "RobotCode2024Public-HEAD/ascope_assets/Robot_Presto/model_0.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 331 6328-24b-8000 Backpack <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "6328-24b-8000 Backpack <1> · Z span (GLB 331)",
+          "basis": "inference",
+          "src": [
+            "s68"
+          ],
+          "value": 491.5,
+          "unit": "mm",
+          "cad": {
+            "sha256": "b54dcb85ae32e44d46e988e4a2be4f7782d28a454ba22d079b97837c8a2b22d0",
+            "member": "RobotCode2024Public-HEAD/ascope_assets/Robot_Presto/model_0.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 331 6328-24b-8000 Backpack <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "18T_9mm_Aluminum 5mm HTD Pulley · nominal teeth from part name (GLB 384)",
+          "basis": "inference",
+          "src": [
+            "s68"
+          ],
+          "value": 18,
+          "unit": "count",
+          "cad": {
+            "sha256": "b54dcb85ae32e44d46e988e4a2be4f7782d28a454ba22d079b97837c8a2b22d0",
+            "member": "RobotCode2024Public-HEAD/ascope_assets/Robot_Presto/model_0.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 384 18T_9mm_Aluminum 5mm HTD Pulley",
+            "method": "Nominal product label only. No tooth geometry measured.",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "18T_9mm_Aluminum 5mm HTD Pulley · nominal pitch from part name (GLB 384)",
+          "basis": "inference",
+          "src": [
+            "s68"
+          ],
+          "value": 5.0,
+          "unit": "mm",
+          "cad": {
+            "sha256": "b54dcb85ae32e44d46e988e4a2be4f7782d28a454ba22d079b97837c8a2b22d0",
+            "member": "RobotCode2024Public-HEAD/ascope_assets/Robot_Presto/model_0.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 384 18T_9mm_Aluminum 5mm HTD Pulley",
+            "method": "Nominal product label only. No tooth geometry measured.",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "24T Custom Pulley · nominal teeth from part name (GLB 390)",
+          "basis": "inference",
+          "src": [
+            "s68"
+          ],
+          "value": 24,
+          "unit": "count",
+          "cad": {
+            "sha256": "b54dcb85ae32e44d46e988e4a2be4f7782d28a454ba22d079b97837c8a2b22d0",
+            "member": "RobotCode2024Public-HEAD/ascope_assets/Robot_Presto/model_0.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 390 24T Custom Pulley",
+            "method": "Nominal product label only. No tooth geometry measured.",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "36T Custom Pulley · nominal teeth from part name (GLB 392)",
+          "basis": "inference",
+          "src": [
+            "s68"
+          ],
+          "value": 36,
+          "unit": "count",
+          "cad": {
+            "sha256": "b54dcb85ae32e44d46e988e4a2be4f7782d28a454ba22d079b97837c8a2b22d0",
+            "member": "RobotCode2024Public-HEAD/ascope_assets/Robot_Presto/model_0.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 392 36T Custom Pulley",
+            "method": "Nominal product label only. No tooth geometry measured.",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "6328-24b-8030 mid roller tube · tube OD without any covering (GLB 391)",
+          "basis": "inference",
+          "src": [
+            "s68"
+          ],
+          "value": 25.4,
+          "unit": "mm",
+          "cad": {
+            "sha256": "b54dcb85ae32e44d46e988e4a2be4f7782d28a454ba22d079b97837c8a2b22d0",
+            "member": "RobotCode2024Public-HEAD/ascope_assets/Robot_Presto/model_0.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 391 6328-24b-8030 mid roller tube, axis x",
+            "method": "Mean radial spans about scene X on reviewed round mesh",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "6328-24b-8030 mid roller tube · axis spacing to node 406 (GLB 391)",
+          "basis": "inference",
+          "src": [
+            "s68"
+          ],
+          "value": 73.0,
+          "unit": "mm",
+          "cad": {
+            "sha256": "b54dcb85ae32e44d46e988e4a2be4f7782d28a454ba22d079b97837c8a2b22d0",
+            "member": "RobotCode2024Public-HEAD/ascope_assets/Robot_Presto/model_0.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 391 6328-24b-8030 mid roller tube and node 406 6328-24b-8025 Front roller tube, axis x",
+            "method": "Bounds centers projected normal to scene X",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "6328-24b-8030 mid roller tube · bare tube envelope gap, excludes covers (GLB 391)",
+          "basis": "inference",
+          "src": [
+            "s68"
+          ],
+          "value": 47.6,
+          "unit": "mm",
+          "cad": {
+            "sha256": "b54dcb85ae32e44d46e988e4a2be4f7782d28a454ba22d079b97837c8a2b22d0",
+            "member": "RobotCode2024Public-HEAD/ascope_assets/Robot_Presto/model_0.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 391 6328-24b-8030 mid roller tube and node 406 6328-24b-8025 Front roller tube, axis x",
+            "method": "Projected spacing normal to X minus both mean radial half-spans",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
         }
       ],
       "design_types": [],
@@ -1653,6 +2318,46 @@
           {
             "id": "roller-angular-speed",
             "fact": 5
+          },
+          {
+            "id": "cad-x",
+            "fact": 6
+          },
+          {
+            "id": "cad-y",
+            "fact": 7
+          },
+          {
+            "id": "cad-z",
+            "fact": 8
+          },
+          {
+            "id": "cad-teeth",
+            "fact": 9
+          },
+          {
+            "id": "cad-pitch",
+            "fact": 10
+          },
+          {
+            "id": "cad-teeth",
+            "fact": 11
+          },
+          {
+            "id": "cad-teeth",
+            "fact": 12
+          },
+          {
+            "id": "cad-diameter",
+            "fact": 13
+          },
+          {
+            "id": "cad-spacing",
+            "fact": 14
+          },
+          {
+            "id": "cad-gap",
+            "fact": 15
           }
         ]
       }
@@ -1696,6 +2401,57 @@
           ],
           "value": 60,
           "unit": "motor rev/output rev"
+        },
+        {
+          "text": "6328-24b-7000 Climber <1> · X span (GLB 440)",
+          "basis": "inference",
+          "src": [
+            "s68"
+          ],
+          "value": 470.8,
+          "unit": "mm",
+          "cad": {
+            "sha256": "b54dcb85ae32e44d46e988e4a2be4f7782d28a454ba22d079b97837c8a2b22d0",
+            "member": "RobotCode2024Public-HEAD/ascope_assets/Robot_Presto/model_0.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 440 6328-24b-7000 Climber <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "6328-24b-7000 Climber <1> · Y span (GLB 440)",
+          "basis": "inference",
+          "src": [
+            "s68"
+          ],
+          "value": 171.4,
+          "unit": "mm",
+          "cad": {
+            "sha256": "b54dcb85ae32e44d46e988e4a2be4f7782d28a454ba22d079b97837c8a2b22d0",
+            "member": "RobotCode2024Public-HEAD/ascope_assets/Robot_Presto/model_0.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 440 6328-24b-7000 Climber <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "6328-24b-7000 Climber <1> · Z span (GLB 440)",
+          "basis": "inference",
+          "src": [
+            "s68"
+          ],
+          "value": 661.3,
+          "unit": "mm",
+          "cad": {
+            "sha256": "b54dcb85ae32e44d46e988e4a2be4f7782d28a454ba22d079b97837c8a2b22d0",
+            "member": "RobotCode2024Public-HEAD/ascope_assets/Robot_Presto/model_0.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 440 6328-24b-7000 Climber <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
         }
       ],
       "design_types": [],
@@ -1711,6 +2467,18 @@
           {
             "id": "output-reduction",
             "fact": 3
+          },
+          {
+            "id": "cad-x",
+            "fact": 4
+          },
+          {
+            "id": "cad-y",
+            "fact": 5
+          },
+          {
+            "id": "cad-z",
+            "fact": 6
           }
         ]
       }
@@ -1987,6 +2755,57 @@
           "src": [
             "s25"
           ]
+        },
+        {
+          "text": "SDS MK4i Swerve Module (Configurable) <1> · X span (GLB 297)",
+          "basis": "inference",
+          "src": [
+            "s67"
+          ],
+          "value": 191.6,
+          "unit": "mm",
+          "cad": {
+            "sha256": "cc8914acffd83e57b23eb48148d86b5efa265b461c84b835ce76c19088664bd5",
+            "member": "RobotCode2024Public-HEAD/ascope_assets/Robot_Presto/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 297 SDS MK4i Swerve Module (Configurable) <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "SDS MK4i Swerve Module (Configurable) <1> · Y span (GLB 297)",
+          "basis": "inference",
+          "src": [
+            "s67"
+          ],
+          "value": 172.2,
+          "unit": "mm",
+          "cad": {
+            "sha256": "cc8914acffd83e57b23eb48148d86b5efa265b461c84b835ce76c19088664bd5",
+            "member": "RobotCode2024Public-HEAD/ascope_assets/Robot_Presto/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 297 SDS MK4i Swerve Module (Configurable) <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "SDS MK4i Swerve Module (Configurable) <1> · Z span (GLB 297)",
+          "basis": "inference",
+          "src": [
+            "s67"
+          ],
+          "value": 191.6,
+          "unit": "mm",
+          "cad": {
+            "sha256": "cc8914acffd83e57b23eb48148d86b5efa265b461c84b835ce76c19088664bd5",
+            "member": "RobotCode2024Public-HEAD/ascope_assets/Robot_Presto/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 297 SDS MK4i Swerve Module (Configurable) <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
         }
       ],
       "cost": [
@@ -2013,7 +2832,21 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "cad-x",
+            "fact": 3
+          },
+          {
+            "id": "cad-y",
+            "fact": 4
+          },
+          {
+            "id": "cad-z",
+            "fact": 5
+          }
+        ]
       }
     },
     {

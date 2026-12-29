@@ -59,6 +59,18 @@
       "url": "https://www.chiefdelphi.com/t/420243/237",
       "publisher": "Chief Delphi",
       "read": "2026-11-25"
+    },
+    "s10": {
+      "title": "2023-930 visualization mesh, FRCData/Robot_Assembly.glb",
+      "url": "https://github.com/FRC930/Robot2023/blob/406a3df0d0e95c9ded80583b88f8407c1b92e250/FRCData/Robot_Assembly.glb",
+      "publisher": "Team 930",
+      "read": "2026-12-29"
+    },
+    "s11": {
+      "title": "2023-930 visualization mesh, FRCData/Robot_Assembly_0.glb",
+      "url": "https://github.com/FRC930/Robot2023/blob/406a3df0d0e95c9ded80583b88f8407c1b92e250/FRCData/Robot_Assembly_0.glb",
+      "publisher": "Team 930",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -146,6 +158,108 @@
           "src": [
             "s5"
           ]
+        },
+        {
+          "text": "0100 - Drivetrain · X span (GLB 0)",
+          "basis": "inference",
+          "src": [
+            "s10"
+          ],
+          "value": 795.8,
+          "unit": "mm",
+          "cad": {
+            "sha256": "1897c7c97a5c1b3ad3a5461963a256cff9627107d411a6f6b8eac838acf2ca8f",
+            "member": "Robot2023-HEAD/FRCData/Robot_Assembly.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 0 0100 - Drivetrain",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim. Includes modeled bumpers."
+          }
+        },
+        {
+          "text": "0100 - Drivetrain · Y span (GLB 0)",
+          "basis": "inference",
+          "src": [
+            "s10"
+          ],
+          "value": 399.4,
+          "unit": "mm",
+          "cad": {
+            "sha256": "1897c7c97a5c1b3ad3a5461963a256cff9627107d411a6f6b8eac838acf2ca8f",
+            "member": "Robot2023-HEAD/FRCData/Robot_Assembly.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 0 0100 - Drivetrain",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim. Includes modeled bumpers."
+          }
+        },
+        {
+          "text": "0100 - Drivetrain · Z span (GLB 0)",
+          "basis": "inference",
+          "src": [
+            "s10"
+          ],
+          "value": 846.6,
+          "unit": "mm",
+          "cad": {
+            "sha256": "1897c7c97a5c1b3ad3a5461963a256cff9627107d411a6f6b8eac838acf2ca8f",
+            "member": "Robot2023-HEAD/FRCData/Robot_Assembly.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 0 0100 - Drivetrain",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim. Includes modeled bumpers."
+          }
+        },
+        {
+          "text": "SDS MK4i Swerve Module (Configurable) <3> · X span (GLB 72)",
+          "basis": "inference",
+          "src": [
+            "s10"
+          ],
+          "value": 189.8,
+          "unit": "mm",
+          "cad": {
+            "sha256": "1897c7c97a5c1b3ad3a5461963a256cff9627107d411a6f6b8eac838acf2ca8f",
+            "member": "Robot2023-HEAD/FRCData/Robot_Assembly.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 72 SDS MK4i Swerve Module (Configurable) <3>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "SDS MK4i Swerve Module (Configurable) <3> · Y span (GLB 72)",
+          "basis": "inference",
+          "src": [
+            "s10"
+          ],
+          "value": 172.2,
+          "unit": "mm",
+          "cad": {
+            "sha256": "1897c7c97a5c1b3ad3a5461963a256cff9627107d411a6f6b8eac838acf2ca8f",
+            "member": "Robot2023-HEAD/FRCData/Robot_Assembly.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 72 SDS MK4i Swerve Module (Configurable) <3>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "SDS MK4i Swerve Module (Configurable) <3> · Z span (GLB 72)",
+          "basis": "inference",
+          "src": [
+            "s10"
+          ],
+          "value": 189.8,
+          "unit": "mm",
+          "cad": {
+            "sha256": "1897c7c97a5c1b3ad3a5461963a256cff9627107d411a6f6b8eac838acf2ca8f",
+            "member": "Robot2023-HEAD/FRCData/Robot_Assembly.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 72 SDS MK4i Swerve Module (Configurable) <3>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
         }
       ],
       "design_types": [
@@ -169,7 +283,33 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "cad-x",
+            "fact": 3
+          },
+          {
+            "id": "cad-y",
+            "fact": 4
+          },
+          {
+            "id": "cad-z",
+            "fact": 5
+          },
+          {
+            "id": "cad-x",
+            "fact": 6
+          },
+          {
+            "id": "cad-y",
+            "fact": 7
+          },
+          {
+            "id": "cad-z",
+            "fact": 8
+          }
+        ]
       }
     },
     {
@@ -238,6 +378,57 @@
           "src": [
             "s5"
           ]
+        },
+        {
+          "text": "Carriage 2 · X span (GLB 0)",
+          "basis": "inference",
+          "src": [
+            "s11"
+          ],
+          "value": 463.7,
+          "unit": "mm",
+          "cad": {
+            "sha256": "bf123c9cf4ac35adb16f6d440346405efb57500c6d19d4823049390f1adb34e8",
+            "member": "Robot2023-HEAD/FRCData/Robot_Assembly_0.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 0 Carriage 2",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim. Includes modeled bumpers."
+          }
+        },
+        {
+          "text": "Carriage 2 · Y span (GLB 0)",
+          "basis": "inference",
+          "src": [
+            "s11"
+          ],
+          "value": 221.6,
+          "unit": "mm",
+          "cad": {
+            "sha256": "bf123c9cf4ac35adb16f6d440346405efb57500c6d19d4823049390f1adb34e8",
+            "member": "Robot2023-HEAD/FRCData/Robot_Assembly_0.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 0 Carriage 2",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim. Includes modeled bumpers."
+          }
+        },
+        {
+          "text": "Carriage 2 · Z span (GLB 0)",
+          "basis": "inference",
+          "src": [
+            "s11"
+          ],
+          "value": 225.9,
+          "unit": "mm",
+          "cad": {
+            "sha256": "bf123c9cf4ac35adb16f6d440346405efb57500c6d19d4823049390f1adb34e8",
+            "member": "Robot2023-HEAD/FRCData/Robot_Assembly_0.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 0 Carriage 2",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim. Includes modeled bumpers."
+          }
         }
       ],
       "cost": [
@@ -286,7 +477,21 @@
           "facts": [
             5
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "cad-x",
+            "fact": 6
+          },
+          {
+            "id": "cad-y",
+            "fact": 7
+          },
+          {
+            "id": "cad-z",
+            "fact": 8
+          }
+        ]
       }
     },
     {

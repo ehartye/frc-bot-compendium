@@ -317,6 +317,18 @@
       "title": "TunerConstants.java L87-L98 (C2026-Public)",
       "publisher": "frc1678",
       "read": "2026-12-29"
+    },
+    "s54": {
+      "title": "2026-1678 visualization mesh, assets/Robot_Comp/model.glb",
+      "url": "https://github.com/frc1678/C2026-Public/blob/0f403dd8f3ad1f7d0dbe0c1bd23b24c210f41677/assets/Robot_Comp/model.glb",
+      "publisher": "Team 1678",
+      "read": "2026-12-29"
+    },
+    "s55": {
+      "title": "2026-1678 visualization mesh, assets/Robot_Comp/model_3.glb",
+      "url": "https://github.com/frc1678/C2026-Public/blob/0f403dd8f3ad1f7d0dbe0c1bd23b24c210f41677/assets/Robot_Comp/model_3.glb",
+      "publisher": "Team 1678",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -1095,6 +1107,142 @@
           ],
           "value": 5.319764,
           "unit": "m/s"
+        },
+        {
+          "text": "1678-26c-1300 Roller Floor <1> · X span (GLB 586)",
+          "basis": "inference",
+          "src": [
+            "s54"
+          ],
+          "value": 452.9,
+          "unit": "mm",
+          "cad": {
+            "sha256": "4f9bcd9b3489e3347ab3056462e0e96b614f34039a7d60d9bed72513838c4712",
+            "member": "C2026-Public-HEAD/assets/Robot_Comp/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 586 1678-26c-1300 Roller Floor <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "1678-26c-1300 Roller Floor <1> · Y span (GLB 586)",
+          "basis": "inference",
+          "src": [
+            "s54"
+          ],
+          "value": 642.2,
+          "unit": "mm",
+          "cad": {
+            "sha256": "4f9bcd9b3489e3347ab3056462e0e96b614f34039a7d60d9bed72513838c4712",
+            "member": "C2026-Public-HEAD/assets/Robot_Comp/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 586 1678-26c-1300 Roller Floor <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "1678-26c-1300 Roller Floor <1> · Z span (GLB 586)",
+          "basis": "inference",
+          "src": [
+            "s54"
+          ],
+          "value": 161.5,
+          "unit": "mm",
+          "cad": {
+            "sha256": "4f9bcd9b3489e3347ab3056462e0e96b614f34039a7d60d9bed72513838c4712",
+            "member": "C2026-Public-HEAD/assets/Robot_Comp/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 586 1678-26c-1300 Roller Floor <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "18t Aluminum Pulley (HTD 5mm, 9mm Wide, 8mm SplineXS Bore) · nominal teeth from part name (GLB 704)",
+          "basis": "inference",
+          "src": [
+            "s54"
+          ],
+          "value": 18,
+          "unit": "count",
+          "cad": {
+            "sha256": "4f9bcd9b3489e3347ab3056462e0e96b614f34039a7d60d9bed72513838c4712",
+            "member": "C2026-Public-HEAD/assets/Robot_Comp/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 704 18t Aluminum Pulley (HTD 5mm, 9mm Wide, 8mm SplineXS Bore)",
+            "method": "Nominal product label only. No tooth geometry measured.",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "18t Aluminum Pulley (HTD 5mm, 9mm Wide, 8mm SplineXS Bore) · nominal pitch from part name (GLB 704)",
+          "basis": "inference",
+          "src": [
+            "s54"
+          ],
+          "value": 5.0,
+          "unit": "mm",
+          "cad": {
+            "sha256": "4f9bcd9b3489e3347ab3056462e0e96b614f34039a7d60d9bed72513838c4712",
+            "member": "C2026-Public-HEAD/assets/Robot_Comp/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 704 18t Aluminum Pulley (HTD 5mm, 9mm Wide, 8mm SplineXS Bore)",
+            "method": "Nominal product label only. No tooth geometry measured.",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Polycarb roller · modeled OD (GLB 713)",
+          "basis": "inference",
+          "src": [
+            "s54"
+          ],
+          "value": 25.0,
+          "unit": "mm",
+          "cad": {
+            "sha256": "4f9bcd9b3489e3347ab3056462e0e96b614f34039a7d60d9bed72513838c4712",
+            "member": "C2026-Public-HEAD/assets/Robot_Comp/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 713 Polycarb roller, axis y",
+            "method": "Mean radial spans about scene Y on reviewed round mesh",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Polycarb roller · axis spacing to node 730 (GLB 713)",
+          "basis": "inference",
+          "src": [
+            "s54"
+          ],
+          "value": 36.7,
+          "unit": "mm",
+          "cad": {
+            "sha256": "4f9bcd9b3489e3347ab3056462e0e96b614f34039a7d60d9bed72513838c4712",
+            "member": "C2026-Public-HEAD/assets/Robot_Comp/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 713 Polycarb roller and node 730 Polycarb roller, axis y",
+            "method": "Bounds centers projected normal to scene Y",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Polycarb roller · envelope gap to node 730 (GLB 713)",
+          "basis": "inference",
+          "src": [
+            "s54"
+          ],
+          "value": 11.7,
+          "unit": "mm",
+          "cad": {
+            "sha256": "4f9bcd9b3489e3347ab3056462e0e96b614f34039a7d60d9bed72513838c4712",
+            "member": "C2026-Public-HEAD/assets/Robot_Comp/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 713 Polycarb roller and node 730 Polycarb roller, axis y",
+            "method": "Projected spacing normal to Y minus both mean radial half-spans",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
         }
       ],
       "cost": [
@@ -1163,6 +1311,38 @@
           {
             "id": "roller-free-speed",
             "fact": 14
+          },
+          {
+            "id": "cad-x",
+            "fact": 15
+          },
+          {
+            "id": "cad-y",
+            "fact": 16
+          },
+          {
+            "id": "cad-z",
+            "fact": 17
+          },
+          {
+            "id": "cad-teeth",
+            "fact": 18
+          },
+          {
+            "id": "cad-pitch",
+            "fact": 19
+          },
+          {
+            "id": "cad-roller-diameter",
+            "fact": 20
+          },
+          {
+            "id": "cad-spacing",
+            "fact": 21
+          },
+          {
+            "id": "cad-gap",
+            "fact": 22
           }
         ]
       }
@@ -1228,6 +1408,142 @@
           "src": [
             "s28"
           ]
+        },
+        {
+          "text": "1678-26c-1600 Shooter+Ball Tunnel <1> · X span (GLB 53)",
+          "basis": "inference",
+          "src": [
+            "s54"
+          ],
+          "value": 383.6,
+          "unit": "mm",
+          "cad": {
+            "sha256": "4f9bcd9b3489e3347ab3056462e0e96b614f34039a7d60d9bed72513838c4712",
+            "member": "C2026-Public-HEAD/assets/Robot_Comp/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 53 1678-26c-1600 Shooter+Ball Tunnel <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "1678-26c-1600 Shooter+Ball Tunnel <1> · Y span (GLB 53)",
+          "basis": "inference",
+          "src": [
+            "s54"
+          ],
+          "value": 690.7,
+          "unit": "mm",
+          "cad": {
+            "sha256": "4f9bcd9b3489e3347ab3056462e0e96b614f34039a7d60d9bed72513838c4712",
+            "member": "C2026-Public-HEAD/assets/Robot_Comp/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 53 1678-26c-1600 Shooter+Ball Tunnel <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "1678-26c-1600 Shooter+Ball Tunnel <1> · Z span (GLB 53)",
+          "basis": "inference",
+          "src": [
+            "s54"
+          ],
+          "value": 508.8,
+          "unit": "mm",
+          "cad": {
+            "sha256": "4f9bcd9b3489e3347ab3056462e0e96b614f34039a7d60d9bed72513838c4712",
+            "member": "C2026-Public-HEAD/assets/Robot_Comp/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 53 1678-26c-1600 Shooter+Ball Tunnel <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "1678-26c-1600 Shooter+Ball Tunnel <1> · X span (GLB 1)",
+          "basis": "inference",
+          "src": [
+            "s55"
+          ],
+          "value": 259.0,
+          "unit": "mm",
+          "cad": {
+            "sha256": "1219af9cb8f252c9b9232fe0d09e9cded080df51868e0755786b63c9e56a401a",
+            "member": "C2026-Public-HEAD/assets/Robot_Comp/model_3.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 1 1678-26c-1600 Shooter+Ball Tunnel <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "1678-26c-1600 Shooter+Ball Tunnel <1> · Y span (GLB 1)",
+          "basis": "inference",
+          "src": [
+            "s55"
+          ],
+          "value": 674.7,
+          "unit": "mm",
+          "cad": {
+            "sha256": "1219af9cb8f252c9b9232fe0d09e9cded080df51868e0755786b63c9e56a401a",
+            "member": "C2026-Public-HEAD/assets/Robot_Comp/model_3.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 1 1678-26c-1600 Shooter+Ball Tunnel <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "1678-26c-1600 Shooter+Ball Tunnel <1> · Z span (GLB 1)",
+          "basis": "inference",
+          "src": [
+            "s55"
+          ],
+          "value": 224.2,
+          "unit": "mm",
+          "cad": {
+            "sha256": "1219af9cb8f252c9b9232fe0d09e9cded080df51868e0755786b63c9e56a401a",
+            "member": "C2026-Public-HEAD/assets/Robot_Comp/model_3.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 1 1678-26c-1600 Shooter+Ball Tunnel <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "18t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore) · nominal teeth from part name (GLB 21)",
+          "basis": "inference",
+          "src": [
+            "s55"
+          ],
+          "value": 18,
+          "unit": "count",
+          "cad": {
+            "sha256": "1219af9cb8f252c9b9232fe0d09e9cded080df51868e0755786b63c9e56a401a",
+            "member": "C2026-Public-HEAD/assets/Robot_Comp/model_3.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 21 18t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
+            "method": "Nominal product label only. No tooth geometry measured.",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "18t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore) · nominal pitch from part name (GLB 21)",
+          "basis": "inference",
+          "src": [
+            "s55"
+          ],
+          "value": 5.0,
+          "unit": "mm",
+          "cad": {
+            "sha256": "1219af9cb8f252c9b9232fe0d09e9cded080df51868e0755786b63c9e56a401a",
+            "member": "C2026-Public-HEAD/assets/Robot_Comp/model_3.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 21 18t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
+            "method": "Nominal product label only. No tooth geometry measured.",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
         }
       ],
       "design_types": [
@@ -1245,7 +1561,41 @@
           "facts": [
             4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "cad-x",
+            "fact": 5
+          },
+          {
+            "id": "cad-y",
+            "fact": 6
+          },
+          {
+            "id": "cad-z",
+            "fact": 7
+          },
+          {
+            "id": "cad-x",
+            "fact": 8
+          },
+          {
+            "id": "cad-y",
+            "fact": 9
+          },
+          {
+            "id": "cad-z",
+            "fact": 10
+          },
+          {
+            "id": "cad-teeth",
+            "fact": 11
+          },
+          {
+            "id": "cad-pitch",
+            "fact": 12
+          }
+        ]
       }
     },
     {

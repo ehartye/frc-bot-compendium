@@ -54,7 +54,7 @@ def catalog(examples, seasons):
         if not (tasks or observations):
             continue
         rows.append(dict(id=e["id"], name=e["name"], team=e["team"], season=e["season"],
-                         types=e["type_ids"], pieces=[p["id"] for p in e["pieces"]],
+                         types=e["type_ids"], functions=e["functions"], pieces=[p["id"] for p in e["pieces"]],
                          grade=grade, reason=evidence.get("reason"), sources=e["sources"],
                          tasks=tasks, observations=observations))
     return dict(rows=rows, metrics=metrics, tests=envelopes.TESTS,

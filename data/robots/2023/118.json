@@ -119,6 +119,12 @@
       "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java",
       "publisher": "WPILib",
       "read": "2026-12-29"
+    },
+    "s19": {
+      "title": "2023-118 released STEP model",
+      "url": "https://www.118robonauts.org/_files/archives/209e0c_b22c659539774e9cb891321677887ee7.zip?dn=2023_Robonauts_Echo.zip",
+      "publisher": "Team 118",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -310,6 +316,74 @@
             "s17",
             "s6"
           ]
+        },
+        {
+          "text": "01_SWERVE_BOXOUT_5 · X span (STEP #4037008)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 147.637,
+          "unit": "mm",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #4037008 01_SWERVE_BOXOUT_5, B-rep #4037006",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "01_SWERVE_BOXOUT_5 · Y span (STEP #4037008)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 1.016,
+          "unit": "mm",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #4037008 01_SWERVE_BOXOUT_5, B-rep #4037006",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "01_SWERVE_BOXOUT_5 · Z span (STEP #4037008)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 128.588,
+          "unit": "mm",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #4037008 01_SWERVE_BOXOUT_5, B-rep #4037006",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "01_SWERVE_BOXOUT_5 · solid volume (STEP #4037008)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 7.1,
+          "unit": "cm3",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #4037008 01_SWERVE_BOXOUT_5, B-rep #4037006",
+            "method": "OCP closed-solid integration, mm³ divided by 1000",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
         }
       ],
       "cost": [
@@ -336,7 +410,25 @@
           "facts": [
             5
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "cad-x",
+            "fact": 6
+          },
+          {
+            "id": "cad-y",
+            "fact": 7
+          },
+          {
+            "id": "cad-z",
+            "fact": 8
+          },
+          {
+            "id": "cad-volume",
+            "fact": 9
+          }
+        ]
       }
     },
     {
@@ -431,6 +523,159 @@
           ],
           "value": 409.499358,
           "unit": "rpm"
+        },
+        {
+          "text": "03_ARM_FRONT_PLATE_V2_9 · X span (STEP #1383553)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 193.675,
+          "unit": "mm",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #1383553 03_ARM_FRONT_PLATE_V2_9, B-rep #1383550",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "03_ARM_FRONT_PLATE_V2_9 · Y span (STEP #1383553)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 142.875,
+          "unit": "mm",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #1383553 03_ARM_FRONT_PLATE_V2_9, B-rep #1383550",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "03_ARM_FRONT_PLATE_V2_9 · Z span (STEP #1383553)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 50.8,
+          "unit": "mm",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #1383553 03_ARM_FRONT_PLATE_V2_9, B-rep #1383550",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "03_ARM_FRONT_PLATE_V2_9 · solid volume (STEP #1383553)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 49.231,
+          "unit": "cm3",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #1383553 03_ARM_FRONT_PLATE_V2_9, B-rep #1383550",
+            "method": "OCP closed-solid integration, mm³ divided by 1000",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "03_70T_PLATE_SPROCKET_1 · X span (STEP #1859544)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 145.088,
+          "unit": "mm",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #1859544 03_70T_PLATE_SPROCKET_1, B-rep #1859542",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "03_70T_PLATE_SPROCKET_1 · Y span (STEP #1859544)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 145.204,
+          "unit": "mm",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #1859544 03_70T_PLATE_SPROCKET_1, B-rep #1859542",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "03_70T_PLATE_SPROCKET_1 · Z span (STEP #1859544)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 2.794,
+          "unit": "mm",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #1859544 03_70T_PLATE_SPROCKET_1, B-rep #1859542",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "03_70T_PLATE_SPROCKET_1 · solid volume (STEP #1859544)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 21.498,
+          "unit": "cm3",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #1859544 03_70T_PLATE_SPROCKET_1, B-rep #1859542",
+            "method": "OCP closed-solid integration, mm³ divided by 1000",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "03_70T_PLATE_SPROCKET_1 · tooth count from crest arcs (STEP #1859544)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 70,
+          "unit": "count",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #1859544 03_70T_PLATE_SPROCKET_1, B-rep #1859542",
+            "method": "Equally spaced outer arcs about local Z at 145.2037 mm diameter, checked against label",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
         }
       ],
       "design_types": [
@@ -472,6 +717,42 @@
           {
             "id": "output-free-rpm",
             "fact": 8
+          },
+          {
+            "id": "cad-x",
+            "fact": 9
+          },
+          {
+            "id": "cad-y",
+            "fact": 10
+          },
+          {
+            "id": "cad-z",
+            "fact": 11
+          },
+          {
+            "id": "cad-volume",
+            "fact": 12
+          },
+          {
+            "id": "cad-x",
+            "fact": 13
+          },
+          {
+            "id": "cad-y",
+            "fact": 14
+          },
+          {
+            "id": "cad-z",
+            "fact": 15
+          },
+          {
+            "id": "cad-volume",
+            "fact": 16
+          },
+          {
+            "id": "cad-teeth",
+            "fact": 17
           }
         ],
         "evidence": {
@@ -618,6 +899,108 @@
           ],
           "value": 159.5,
           "unit": "rpm"
+        },
+        {
+          "text": "LIVE_ROLLER_3 · X span (STEP #25667)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 179.946,
+          "unit": "mm",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #25667 LIVE_ROLLER_3, B-rep #25665",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "LIVE_ROLLER_3 · Y span (STEP #25667)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 25.4,
+          "unit": "mm",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #25667 LIVE_ROLLER_3, B-rep #25665",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "LIVE_ROLLER_3 · Z span (STEP #25667)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 25.4,
+          "unit": "mm",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #25667 LIVE_ROLLER_3, B-rep #25665",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "LIVE_ROLLER_3 · solid volume (STEP #25667)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 12.318,
+          "unit": "cm3",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #25667 LIVE_ROLLER_3, B-rep #25665",
+            "method": "OCP closed-solid integration, mm³ divided by 1000",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "LIVE_ROLLER_3 · part OD before any additional covering (STEP #25667)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 25.4,
+          "unit": "mm",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #25667 LIVE_ROLLER_3, B-rep #25665, face 1",
+            "method": "Twice cylindrical face radius",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "LIVE_ROLLER_3 · inside diameter (STEP #25667)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 23.622,
+          "unit": "mm",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #25667 LIVE_ROLLER_3, B-rep #25665, face 4",
+            "method": "Twice cylindrical face radius",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
         }
       ],
       "design_types": [
@@ -682,6 +1065,30 @@
           {
             "id": "output-free-rpm",
             "fact": 12
+          },
+          {
+            "id": "cad-x",
+            "fact": 13
+          },
+          {
+            "id": "cad-y",
+            "fact": 14
+          },
+          {
+            "id": "cad-z",
+            "fact": 15
+          },
+          {
+            "id": "cad-volume",
+            "fact": 16
+          },
+          {
+            "id": "cad-diameter",
+            "fact": 17
+          },
+          {
+            "id": "cad-bore",
+            "fact": 18
           }
         ]
       }
@@ -747,6 +1154,108 @@
             "s18",
             "s13"
           ]
+        },
+        {
+          "text": "06_CARBON_ROLLERS_2 · X span (STEP #2216921)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 245.11,
+          "unit": "mm",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #2216921 06_CARBON_ROLLERS_2, B-rep #2216918",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "06_CARBON_ROLLERS_2 · Y span (STEP #2216921)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 41.351,
+          "unit": "mm",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #2216921 06_CARBON_ROLLERS_2, B-rep #2216918",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "06_CARBON_ROLLERS_2 · Z span (STEP #2216921)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 41.351,
+          "unit": "mm",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #2216921 06_CARBON_ROLLERS_2, B-rep #2216918",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "06_CARBON_ROLLERS_2 · solid volume (STEP #2216921)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 40.335,
+          "unit": "cm3",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #2216921 06_CARBON_ROLLERS_2, B-rep #2216918",
+            "method": "OCP closed-solid integration, mm³ divided by 1000",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "06_CARBON_ROLLERS_2 · part OD before any additional covering (STEP #2216921)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 41.351,
+          "unit": "mm",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #2216921 06_CARBON_ROLLERS_2, B-rep #2216918, face 1",
+            "method": "Twice cylindrical face radius",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "06_CARBON_ROLLERS_2 · inside diameter (STEP #2216921)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 38.735,
+          "unit": "mm",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #2216921 06_CARBON_ROLLERS_2, B-rep #2216918, face 4",
+            "method": "Twice cylindrical face radius",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
         }
       ],
       "design_types": [
@@ -764,7 +1273,33 @@
           "facts": [
             4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "cad-x",
+            "fact": 5
+          },
+          {
+            "id": "cad-y",
+            "fact": 6
+          },
+          {
+            "id": "cad-z",
+            "fact": 7
+          },
+          {
+            "id": "cad-volume",
+            "fact": 8
+          },
+          {
+            "id": "cad-diameter",
+            "fact": 9
+          },
+          {
+            "id": "cad-bore",
+            "fact": 10
+          }
+        ]
       }
     },
     {
@@ -807,6 +1342,74 @@
           "src": [
             "s7"
           ]
+        },
+        {
+          "text": "03_BLOOPER_SPRING_MOUNT_1 · X span (STEP #2296266)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 104.14,
+          "unit": "mm",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #2296266 03_BLOOPER_SPRING_MOUNT_1, B-rep #2296264",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "03_BLOOPER_SPRING_MOUNT_1 · Y span (STEP #2296266)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 65.146,
+          "unit": "mm",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #2296266 03_BLOOPER_SPRING_MOUNT_1, B-rep #2296264",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "03_BLOOPER_SPRING_MOUNT_1 · Z span (STEP #2296266)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 59.242,
+          "unit": "mm",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #2296266 03_BLOOPER_SPRING_MOUNT_1, B-rep #2296264",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "03_BLOOPER_SPRING_MOUNT_1 · solid volume (STEP #2296266)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 62.783,
+          "unit": "cm3",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #2296266 03_BLOOPER_SPRING_MOUNT_1, B-rep #2296264",
+            "method": "OCP closed-solid integration, mm³ divided by 1000",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
         }
       ],
       "cost": [
@@ -826,7 +1429,25 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "cad-x",
+            "fact": 3
+          },
+          {
+            "id": "cad-y",
+            "fact": 4
+          },
+          {
+            "id": "cad-z",
+            "fact": 5
+          },
+          {
+            "id": "cad-volume",
+            "fact": 6
+          }
+        ]
       }
     },
     {
@@ -1008,6 +1629,414 @@
           ],
           "value": 227.857143,
           "unit": "rpm"
+        },
+        {
+          "text": "02_LIFTLINK_PASSIVE_7 · X span (STEP #4208061)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 12.7,
+          "unit": "mm",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #4208061 02_LIFTLINK_PASSIVE_7, B-rep #4208059",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "02_LIFTLINK_PASSIVE_7 · Y span (STEP #4208061)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 133.162,
+          "unit": "mm",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #4208061 02_LIFTLINK_PASSIVE_7, B-rep #4208059",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "02_LIFTLINK_PASSIVE_7 · Z span (STEP #4208061)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 25.4,
+          "unit": "mm",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #4208061 02_LIFTLINK_PASSIVE_7, B-rep #4208059",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "02_LIFTLINK_PASSIVE_7 · solid volume (STEP #4208061)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 21.457,
+          "unit": "cm3",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #4208061 02_LIFTLINK_PASSIVE_7, B-rep #4208059",
+            "method": "OCP closed-solid integration, mm³ divided by 1000",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "02_LIFTLINK_PASSIVE_7 · inside diameter (STEP #4208061)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 19.05,
+          "unit": "mm",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #4208061 02_LIFTLINK_PASSIVE_7, B-rep #4208059, face 18",
+            "method": "Twice cylindrical face radius",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "02_LIFTLINK_PASSIVE_7 · effective link length (STEP #4208061)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 104.587,
+          "unit": "mm",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #4208061 02_LIFTLINK_PASSIVE_7, B-rep #4208059, faces 18 and 74",
+            "method": "Perpendicular separation of parallel bore axes",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "02_LIFTLINK_ACTIVE_SPROCKET_7 · X span (STEP #4218495)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 12.7,
+          "unit": "mm",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #4218495 02_LIFTLINK_ACTIVE_SPROCKET_7, B-rep #4218493",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "02_LIFTLINK_ACTIVE_SPROCKET_7 · Y span (STEP #4218495)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 158.512,
+          "unit": "mm",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #4218495 02_LIFTLINK_ACTIVE_SPROCKET_7, B-rep #4218493",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "02_LIFTLINK_ACTIVE_SPROCKET_7 · Z span (STEP #4218495)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 57.15,
+          "unit": "mm",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #4218495 02_LIFTLINK_ACTIVE_SPROCKET_7, B-rep #4218493",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "02_LIFTLINK_ACTIVE_SPROCKET_7 · solid volume (STEP #4218495)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 57.326,
+          "unit": "cm3",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #4218495 02_LIFTLINK_ACTIVE_SPROCKET_7, B-rep #4218493",
+            "method": "OCP closed-solid integration, mm³ divided by 1000",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "02_LIFTLINK_ACTIVE_SPROCKET_7 · inside diameter (STEP #4218495)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 19.05,
+          "unit": "mm",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #4218495 02_LIFTLINK_ACTIVE_SPROCKET_7, B-rep #4218493, face 55",
+            "method": "Twice cylindrical face radius",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "02_LIFTLINK_ACTIVE_SPROCKET_7 · effective link length (STEP #4218495)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 116.84,
+          "unit": "mm",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #4218495 02_LIFTLINK_ACTIVE_SPROCKET_7, B-rep #4218493, faces 55 and 60",
+            "method": "Perpendicular separation of parallel bore axes",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "02_PIVOT_LINK_ACTIVE_8 · X span (STEP #5131428)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 21.431,
+          "unit": "mm",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #5131428 02_PIVOT_LINK_ACTIVE_8, B-rep #5131426",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "02_PIVOT_LINK_ACTIVE_8 · Y span (STEP #5131428)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 43.809,
+          "unit": "mm",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #5131428 02_PIVOT_LINK_ACTIVE_8, B-rep #5131426",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "02_PIVOT_LINK_ACTIVE_8 · Z span (STEP #5131428)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 89.694,
+          "unit": "mm",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #5131428 02_PIVOT_LINK_ACTIVE_8, B-rep #5131426",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "02_PIVOT_LINK_ACTIVE_8 · solid volume (STEP #5131428)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 32.114,
+          "unit": "cm3",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #5131428 02_PIVOT_LINK_ACTIVE_8, B-rep #5131426",
+            "method": "OCP closed-solid integration, mm³ divided by 1000",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "02_PIVOT_LINK_ACTIVE_8 · inside diameter (STEP #5131428)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 5.842,
+          "unit": "mm",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #5131428 02_PIVOT_LINK_ACTIVE_8, B-rep #5131426, face 56",
+            "method": "Twice cylindrical face radius",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "02_PIVOT_LINK_ACTIVE_8 · effective link length (STEP #5131428)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 63.5,
+          "unit": "mm",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #5131428 02_PIVOT_LINK_ACTIVE_8, B-rep #5131426, faces 56 and 58",
+            "method": "Perpendicular separation of parallel bore axes",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "02_PIVOT_LINK_PASSIVE_7 · X span (STEP #5136768)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 11.112,
+          "unit": "mm",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #5136768 02_PIVOT_LINK_PASSIVE_7, B-rep #5136766",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "02_PIVOT_LINK_PASSIVE_7 · Y span (STEP #5136768)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 20.637,
+          "unit": "mm",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #5136768 02_PIVOT_LINK_PASSIVE_7, B-rep #5136766",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "02_PIVOT_LINK_PASSIVE_7 · Z span (STEP #5136768)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 60.325,
+          "unit": "mm",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #5136768 02_PIVOT_LINK_PASSIVE_7, B-rep #5136766",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "02_PIVOT_LINK_PASSIVE_7 · solid volume (STEP #5136768)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 9.266,
+          "unit": "cm3",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #5136768 02_PIVOT_LINK_PASSIVE_7, B-rep #5136766",
+            "method": "OCP closed-solid integration, mm³ divided by 1000",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "02_PIVOT_LINK_PASSIVE_7 · inside diameter (STEP #5136768)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 19.05,
+          "unit": "mm",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #5136768 02_PIVOT_LINK_PASSIVE_7, B-rep #5136766, face 18",
+            "method": "Twice cylindrical face radius",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "02_PIVOT_LINK_PASSIVE_7 · effective link length (STEP #5136768)",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 34.925,
+          "unit": "mm",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #5136768 02_PIVOT_LINK_PASSIVE_7, B-rep #5136766, faces 18 and 26",
+            "method": "Perpendicular separation of parallel bore axes",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
         }
       ],
       "design_types": [
@@ -1043,6 +2072,118 @@
           {
             "id": "output-free-rpm",
             "fact": 7
+          },
+          {
+            "id": "cad-x",
+            "fact": 8
+          },
+          {
+            "id": "cad-y",
+            "fact": 9
+          },
+          {
+            "id": "cad-z",
+            "fact": 10
+          },
+          {
+            "id": "cad-volume",
+            "fact": 11
+          },
+          {
+            "id": "cad-bore",
+            "fact": 12
+          },
+          {
+            "id": "cad-link-length",
+            "fact": 13
+          },
+          {
+            "id": "cad-pivot-spacing",
+            "fact": 13
+          },
+          {
+            "id": "cad-x",
+            "fact": 14
+          },
+          {
+            "id": "cad-y",
+            "fact": 15
+          },
+          {
+            "id": "cad-z",
+            "fact": 16
+          },
+          {
+            "id": "cad-volume",
+            "fact": 17
+          },
+          {
+            "id": "cad-bore",
+            "fact": 18
+          },
+          {
+            "id": "cad-link-length",
+            "fact": 19
+          },
+          {
+            "id": "cad-pivot-spacing",
+            "fact": 19
+          },
+          {
+            "id": "cad-x",
+            "fact": 20
+          },
+          {
+            "id": "cad-y",
+            "fact": 21
+          },
+          {
+            "id": "cad-z",
+            "fact": 22
+          },
+          {
+            "id": "cad-volume",
+            "fact": 23
+          },
+          {
+            "id": "cad-bore",
+            "fact": 24
+          },
+          {
+            "id": "cad-link-length",
+            "fact": 25
+          },
+          {
+            "id": "cad-pivot-spacing",
+            "fact": 25
+          },
+          {
+            "id": "cad-x",
+            "fact": 26
+          },
+          {
+            "id": "cad-y",
+            "fact": 27
+          },
+          {
+            "id": "cad-z",
+            "fact": 28
+          },
+          {
+            "id": "cad-volume",
+            "fact": 29
+          },
+          {
+            "id": "cad-bore",
+            "fact": 30
+          },
+          {
+            "id": "cad-link-length",
+            "fact": 31
+          },
+          {
+            "id": "cad-pivot-spacing",
+            "fact": 31
           }
         ]
       }

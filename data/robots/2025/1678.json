@@ -281,6 +281,30 @@
       "title": "GeneratedConstants.java L76-L87 (C2025-Public)",
       "publisher": "frc1678",
       "read": "2026-12-29"
+    },
+    "s49": {
+      "title": "2025-1678 visualization mesh, src/main/assets/Robot_Beta/model.glb",
+      "url": "https://github.com/frc1678/C2025-Public/blob/413a90e6e4c61083dc9497a07ede19749744192e/src/main/assets/Robot_Beta/model.glb",
+      "publisher": "Team 1678",
+      "read": "2026-12-29"
+    },
+    "s50": {
+      "title": "2025-1678 visualization mesh, src/main/assets/Robot_Beta/model_0.glb",
+      "url": "https://github.com/frc1678/C2025-Public/blob/413a90e6e4c61083dc9497a07ede19749744192e/src/main/assets/Robot_Beta/model_0.glb",
+      "publisher": "Team 1678",
+      "read": "2026-12-29"
+    },
+    "s51": {
+      "title": "2025-1678 visualization mesh, src/main/assets/Robot_Beta/model_3.glb",
+      "url": "https://github.com/frc1678/C2025-Public/blob/413a90e6e4c61083dc9497a07ede19749744192e/src/main/assets/Robot_Beta/model_3.glb",
+      "publisher": "Team 1678",
+      "read": "2026-12-29"
+    },
+    "s52": {
+      "title": "2025-1678 visualization mesh, src/main/assets/Robot_Beta/model_6.glb",
+      "url": "https://github.com/frc1678/C2025-Public/blob/413a90e6e4c61083dc9497a07ede19749744192e/src/main/assets/Robot_Beta/model_6.glb",
+      "publisher": "Team 1678",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -445,6 +469,74 @@
           ],
           "value": 6.48,
           "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Beta 1678-2025-B-0100 Drivetrain <1> · X span (GLB 447)",
+          "basis": "inference",
+          "src": [
+            "s49"
+          ],
+          "value": 784.3,
+          "unit": "mm",
+          "cad": {
+            "sha256": "a7708d8162c52075d57cbc0a144e8508948c4e9f232d8aeb8cb38657378a1708",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 447 1678-2025-B-0100 Drivetrain <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim. Includes modeled bumpers."
+          }
+        },
+        {
+          "text": "Beta 1678-2025-B-0100 Drivetrain <1> · Y span (GLB 447)",
+          "basis": "inference",
+          "src": [
+            "s49"
+          ],
+          "value": 784.3,
+          "unit": "mm",
+          "cad": {
+            "sha256": "a7708d8162c52075d57cbc0a144e8508948c4e9f232d8aeb8cb38657378a1708",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 447 1678-2025-B-0100 Drivetrain <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim. Includes modeled bumpers."
+          }
+        },
+        {
+          "text": "Beta 1678-2025-B-0100 Drivetrain <1> · Z span (GLB 447)",
+          "basis": "inference",
+          "src": [
+            "s49"
+          ],
+          "value": 167.4,
+          "unit": "mm",
+          "cad": {
+            "sha256": "a7708d8162c52075d57cbc0a144e8508948c4e9f232d8aeb8cb38657378a1708",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 447 1678-2025-B-0100 Drivetrain <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim. Includes modeled bumpers."
+          }
+        },
+        {
+          "text": "Beta X2 Molded Wheel · modeled OD (GLB 746)",
+          "basis": "inference",
+          "src": [
+            "s49"
+          ],
+          "value": 101.6,
+          "unit": "mm",
+          "cad": {
+            "sha256": "a7708d8162c52075d57cbc0a144e8508948c4e9f232d8aeb8cb38657378a1708",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 746 X2 Molded Wheel, axis x",
+            "method": "Mean radial spans about scene X on reviewed round mesh",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
         }
       ],
       "cost": [
@@ -501,6 +593,22 @@
           {
             "id": "output-reduction",
             "fact": 6
+          },
+          {
+            "id": "cad-x",
+            "fact": 7
+          },
+          {
+            "id": "cad-y",
+            "fact": 8
+          },
+          {
+            "id": "cad-z",
+            "fact": 9
+          },
+          {
+            "id": "cad-wheel-diameter",
+            "fact": 10
           }
         ]
       }
@@ -578,6 +686,227 @@
           "src": [
             "s29"
           ]
+        },
+        {
+          "text": "Beta 1678-2025-B-0300 Coral Intake <1> · X span (GLB 1)",
+          "basis": "inference",
+          "src": [
+            "s52"
+          ],
+          "value": 648.3,
+          "unit": "mm",
+          "cad": {
+            "sha256": "e7dfab7789bd84af3fffcdcd6c83081132adcd516464a06a1a0944283a398cb8",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model_6.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 1 1678-2025-B-0300 Coral Intake <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Beta 1678-2025-B-0300 Coral Intake <1> · Y span (GLB 1)",
+          "basis": "inference",
+          "src": [
+            "s52"
+          ],
+          "value": 288.1,
+          "unit": "mm",
+          "cad": {
+            "sha256": "e7dfab7789bd84af3fffcdcd6c83081132adcd516464a06a1a0944283a398cb8",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model_6.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 1 1678-2025-B-0300 Coral Intake <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Beta 1678-2025-B-0300 Coral Intake <1> · Z span (GLB 1)",
+          "basis": "inference",
+          "src": [
+            "s52"
+          ],
+          "value": 355.6,
+          "unit": "mm",
+          "cad": {
+            "sha256": "e7dfab7789bd84af3fffcdcd6c83081132adcd516464a06a1a0944283a398cb8",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model_6.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 1 1678-2025-B-0300 Coral Intake <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Beta 36t 9mm Wide 1/2\" Hex Bore Double Flange 5mm HTD Aluminum Pulley (217-3231) · nominal teeth from part name (GLB 6)",
+          "basis": "inference",
+          "src": [
+            "s52"
+          ],
+          "value": 36,
+          "unit": "count",
+          "cad": {
+            "sha256": "e7dfab7789bd84af3fffcdcd6c83081132adcd516464a06a1a0944283a398cb8",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model_6.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 6 36t 9mm Wide 1/2\" Hex Bore Double Flange 5mm HTD Aluminum Pulley (217-3231)",
+            "method": "Nominal product label only. No tooth geometry measured.",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Beta 36t 9mm Wide 1/2\" Hex Bore Double Flange 5mm HTD Aluminum Pulley (217-3231) · nominal pitch from part name (GLB 6)",
+          "basis": "inference",
+          "src": [
+            "s52"
+          ],
+          "value": 5.0,
+          "unit": "mm",
+          "cad": {
+            "sha256": "e7dfab7789bd84af3fffcdcd6c83081132adcd516464a06a1a0944283a398cb8",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model_6.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 6 36t 9mm Wide 1/2\" Hex Bore Double Flange 5mm HTD Aluminum Pulley (217-3231)",
+            "method": "Nominal product label only. No tooth geometry measured.",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Beta 24t 9mm Wide 1/2\" Hex Bore Double Flange 5mm HTD Aluminum Pulley (217-3227) · nominal teeth from part name (GLB 33)",
+          "basis": "inference",
+          "src": [
+            "s52"
+          ],
+          "value": 24,
+          "unit": "count",
+          "cad": {
+            "sha256": "e7dfab7789bd84af3fffcdcd6c83081132adcd516464a06a1a0944283a398cb8",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model_6.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 33 24t 9mm Wide 1/2\" Hex Bore Double Flange 5mm HTD Aluminum Pulley (217-3227)",
+            "method": "Nominal product label only. No tooth geometry measured.",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Beta 24t 9mm Wide 1/2\" Hex Bore Double Flange 5mm HTD Aluminum Pulley (217-3227) · nominal pitch from part name (GLB 33)",
+          "basis": "inference",
+          "src": [
+            "s52"
+          ],
+          "value": 5.0,
+          "unit": "mm",
+          "cad": {
+            "sha256": "e7dfab7789bd84af3fffcdcd6c83081132adcd516464a06a1a0944283a398cb8",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model_6.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 33 24t 9mm Wide 1/2\" Hex Bore Double Flange 5mm HTD Aluminum Pulley (217-3227)",
+            "method": "Nominal product label only. No tooth geometry measured.",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Beta 12T x 9mm Wide Aluminum Pulley (HTD 5mm, 8mm SplineXS Bore) (WCP-1017) · nominal teeth from part name (GLB 136)",
+          "basis": "inference",
+          "src": [
+            "s52"
+          ],
+          "value": 12,
+          "unit": "count",
+          "cad": {
+            "sha256": "e7dfab7789bd84af3fffcdcd6c83081132adcd516464a06a1a0944283a398cb8",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model_6.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 136 12T x 9mm Wide Aluminum Pulley (HTD 5mm, 8mm SplineXS Bore) (WCP-1017)",
+            "method": "Nominal product label only. No tooth geometry measured.",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Beta 12T x 9mm Wide Aluminum Pulley (HTD 5mm, 8mm SplineXS Bore) (WCP-1017) · nominal pitch from part name (GLB 136)",
+          "basis": "inference",
+          "src": [
+            "s52"
+          ],
+          "value": 5.0,
+          "unit": "mm",
+          "cad": {
+            "sha256": "e7dfab7789bd84af3fffcdcd6c83081132adcd516464a06a1a0944283a398cb8",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model_6.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 136 12T x 9mm Wide Aluminum Pulley (HTD 5mm, 8mm SplineXS Bore) (WCP-1017)",
+            "method": "Nominal product label only. No tooth geometry measured.",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Beta 2\" OD 1/2\" Hex Bore Compliant Wheel 35A (am-3462) · modeled OD (GLB 7)",
+          "basis": "inference",
+          "src": [
+            "s52"
+          ],
+          "value": 49.4,
+          "unit": "mm",
+          "cad": {
+            "sha256": "e7dfab7789bd84af3fffcdcd6c83081132adcd516464a06a1a0944283a398cb8",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model_6.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 7 2\" OD 1/2\" Hex Bore Compliant Wheel 35A (am-3462), axis x",
+            "method": "Mean radial spans about scene X on reviewed round mesh",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Beta 2\" OD 1/2\" Hex Bore Compliant Wheel 35A (am-3462) · axis spacing to node 23 (GLB 7)",
+          "basis": "inference",
+          "src": [
+            "s52"
+          ],
+          "value": 156.7,
+          "unit": "mm",
+          "cad": {
+            "sha256": "e7dfab7789bd84af3fffcdcd6c83081132adcd516464a06a1a0944283a398cb8",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model_6.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 7 2\" OD 1/2\" Hex Bore Compliant Wheel 35A (am-3462) and node 23 4\" OD 1/2\" Hex Bore Compliant Wheel 35A (am-3480), axis x",
+            "method": "Bounds centers projected normal to scene X",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Beta 2\" OD 1/2\" Hex Bore Compliant Wheel 35A (am-3462) · envelope gap to node 23 (GLB 7)",
+          "basis": "inference",
+          "src": [
+            "s52"
+          ],
+          "value": 81.2,
+          "unit": "mm",
+          "cad": {
+            "sha256": "e7dfab7789bd84af3fffcdcd6c83081132adcd516464a06a1a0944283a398cb8",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model_6.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 7 2\" OD 1/2\" Hex Bore Compliant Wheel 35A (am-3462) and node 23 4\" OD 1/2\" Hex Bore Compliant Wheel 35A (am-3480), axis x",
+            "method": "Projected spacing normal to X minus both mean radial half-spans",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Beta 4\" OD 1/2\" Hex Bore Compliant Wheel 35A (am-3480) · modeled OD (GLB 23)",
+          "basis": "inference",
+          "src": [
+            "s52"
+          ],
+          "value": 101.5,
+          "unit": "mm",
+          "cad": {
+            "sha256": "e7dfab7789bd84af3fffcdcd6c83081132adcd516464a06a1a0944283a398cb8",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model_6.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 23 4\" OD 1/2\" Hex Bore Compliant Wheel 35A (am-3480), axis x",
+            "method": "Mean radial spans about scene X on reviewed round mesh",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
         }
       ],
       "cost": [
@@ -651,7 +980,61 @@
             4,
             6
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "cad-x",
+            "fact": 7
+          },
+          {
+            "id": "cad-y",
+            "fact": 8
+          },
+          {
+            "id": "cad-z",
+            "fact": 9
+          },
+          {
+            "id": "cad-teeth",
+            "fact": 10
+          },
+          {
+            "id": "cad-pitch",
+            "fact": 11
+          },
+          {
+            "id": "cad-teeth",
+            "fact": 12
+          },
+          {
+            "id": "cad-pitch",
+            "fact": 13
+          },
+          {
+            "id": "cad-teeth",
+            "fact": 14
+          },
+          {
+            "id": "cad-pitch",
+            "fact": 15
+          },
+          {
+            "id": "cad-roller-diameter",
+            "fact": 16
+          },
+          {
+            "id": "cad-spacing",
+            "fact": 17
+          },
+          {
+            "id": "cad-gap",
+            "fact": 18
+          },
+          {
+            "id": "cad-roller-diameter",
+            "fact": 19
+          }
+        ]
       }
     },
     {
@@ -697,6 +1080,159 @@
           "src": [
             "s20"
           ]
+        },
+        {
+          "text": "Beta 1678-2025-B-0400 Indexer <1> · X span (GLB 32)",
+          "basis": "inference",
+          "src": [
+            "s49"
+          ],
+          "value": 601.8,
+          "unit": "mm",
+          "cad": {
+            "sha256": "a7708d8162c52075d57cbc0a144e8508948c4e9f232d8aeb8cb38657378a1708",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 32 1678-2025-B-0400 Indexer <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Beta 1678-2025-B-0400 Indexer <1> · Y span (GLB 32)",
+          "basis": "inference",
+          "src": [
+            "s49"
+          ],
+          "value": 393.2,
+          "unit": "mm",
+          "cad": {
+            "sha256": "a7708d8162c52075d57cbc0a144e8508948c4e9f232d8aeb8cb38657378a1708",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 32 1678-2025-B-0400 Indexer <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Beta 1678-2025-B-0400 Indexer <1> · Z span (GLB 32)",
+          "basis": "inference",
+          "src": [
+            "s49"
+          ],
+          "value": 209.5,
+          "unit": "mm",
+          "cad": {
+            "sha256": "a7708d8162c52075d57cbc0a144e8508948c4e9f232d8aeb8cb38657378a1708",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 32 1678-2025-B-0400 Indexer <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Beta 18t 9mm Wide 1/2\" Hex Bore Double Flange 5mm HTD Aluminum Pulley (217-3225) · nominal teeth from part name (GLB 45)",
+          "basis": "inference",
+          "src": [
+            "s49"
+          ],
+          "value": 18,
+          "unit": "count",
+          "cad": {
+            "sha256": "a7708d8162c52075d57cbc0a144e8508948c4e9f232d8aeb8cb38657378a1708",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 45 18t 9mm Wide 1/2\" Hex Bore Double Flange 5mm HTD Aluminum Pulley (217-3225)",
+            "method": "Nominal product label only. No tooth geometry measured.",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Beta 18t 9mm Wide 1/2\" Hex Bore Double Flange 5mm HTD Aluminum Pulley (217-3225) · nominal pitch from part name (GLB 45)",
+          "basis": "inference",
+          "src": [
+            "s49"
+          ],
+          "value": 5.0,
+          "unit": "mm",
+          "cad": {
+            "sha256": "a7708d8162c52075d57cbc0a144e8508948c4e9f232d8aeb8cb38657378a1708",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 45 18t 9mm Wide 1/2\" Hex Bore Double Flange 5mm HTD Aluminum Pulley (217-3225)",
+            "method": "Nominal product label only. No tooth geometry measured.",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Beta 30t 9mm Wide 1/2\" Hex Bore Double Flange 5mm HTD Aluminum Pulley (217-3229) · nominal teeth from part name (GLB 57)",
+          "basis": "inference",
+          "src": [
+            "s49"
+          ],
+          "value": 30,
+          "unit": "count",
+          "cad": {
+            "sha256": "a7708d8162c52075d57cbc0a144e8508948c4e9f232d8aeb8cb38657378a1708",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 57 30t 9mm Wide 1/2\" Hex Bore Double Flange 5mm HTD Aluminum Pulley (217-3229)",
+            "method": "Nominal product label only. No tooth geometry measured.",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Beta 30t 9mm Wide 1/2\" Hex Bore Double Flange 5mm HTD Aluminum Pulley (217-3229) · nominal pitch from part name (GLB 57)",
+          "basis": "inference",
+          "src": [
+            "s49"
+          ],
+          "value": 5.0,
+          "unit": "mm",
+          "cad": {
+            "sha256": "a7708d8162c52075d57cbc0a144e8508948c4e9f232d8aeb8cb38657378a1708",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 57 30t 9mm Wide 1/2\" Hex Bore Double Flange 5mm HTD Aluminum Pulley (217-3229)",
+            "method": "Nominal product label only. No tooth geometry measured.",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Beta 12t 9mm Wide Falcon Bore Double Flange 5mm HTD Aluminum Pulley (WCP-0454) · nominal teeth from part name (GLB 84)",
+          "basis": "inference",
+          "src": [
+            "s49"
+          ],
+          "value": 12,
+          "unit": "count",
+          "cad": {
+            "sha256": "a7708d8162c52075d57cbc0a144e8508948c4e9f232d8aeb8cb38657378a1708",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 84 12t 9mm Wide Falcon Bore Double Flange 5mm HTD Aluminum Pulley (WCP-0454)",
+            "method": "Nominal product label only. No tooth geometry measured.",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Beta 12t 9mm Wide Falcon Bore Double Flange 5mm HTD Aluminum Pulley (WCP-0454) · nominal pitch from part name (GLB 84)",
+          "basis": "inference",
+          "src": [
+            "s49"
+          ],
+          "value": 5.0,
+          "unit": "mm",
+          "cad": {
+            "sha256": "a7708d8162c52075d57cbc0a144e8508948c4e9f232d8aeb8cb38657378a1708",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 84 12t 9mm Wide Falcon Bore Double Flange 5mm HTD Aluminum Pulley (WCP-0454)",
+            "method": "Nominal product label only. No tooth geometry measured.",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
         }
       ],
       "design_types": [],
@@ -707,7 +1243,45 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "cad-x",
+            "fact": 3
+          },
+          {
+            "id": "cad-y",
+            "fact": 4
+          },
+          {
+            "id": "cad-z",
+            "fact": 5
+          },
+          {
+            "id": "cad-teeth",
+            "fact": 6
+          },
+          {
+            "id": "cad-pitch",
+            "fact": 7
+          },
+          {
+            "id": "cad-teeth",
+            "fact": 8
+          },
+          {
+            "id": "cad-pitch",
+            "fact": 9
+          },
+          {
+            "id": "cad-teeth",
+            "fact": 10
+          },
+          {
+            "id": "cad-pitch",
+            "fact": 11
+          }
+        ]
       }
     },
     {
@@ -800,6 +1374,91 @@
           "src": [
             "s27"
           ]
+        },
+        {
+          "text": "Beta 1678-2025-B-0700 Elevator and Pivot <1> · X span (GLB 271)",
+          "basis": "inference",
+          "src": [
+            "s49"
+          ],
+          "value": 260.4,
+          "unit": "mm",
+          "cad": {
+            "sha256": "a7708d8162c52075d57cbc0a144e8508948c4e9f232d8aeb8cb38657378a1708",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 271 1678-2025-B-0700 Elevator and Pivot <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Beta 1678-2025-B-0700 Elevator and Pivot <1> · Y span (GLB 271)",
+          "basis": "inference",
+          "src": [
+            "s49"
+          ],
+          "value": 315.9,
+          "unit": "mm",
+          "cad": {
+            "sha256": "a7708d8162c52075d57cbc0a144e8508948c4e9f232d8aeb8cb38657378a1708",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 271 1678-2025-B-0700 Elevator and Pivot <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Beta 1678-2025-B-0700 Elevator and Pivot <1> · Z span (GLB 271)",
+          "basis": "inference",
+          "src": [
+            "s49"
+          ],
+          "value": 1019.2,
+          "unit": "mm",
+          "cad": {
+            "sha256": "a7708d8162c52075d57cbc0a144e8508948c4e9f232d8aeb8cb38657378a1708",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 271 1678-2025-B-0700 Elevator and Pivot <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Beta 12T x 15mm Wide Aluminum Pulley (HTD 5mm, 8mm SplineXS Bore) (WCP-1018) · nominal teeth from part name (GLB 286)",
+          "basis": "inference",
+          "src": [
+            "s49"
+          ],
+          "value": 12,
+          "unit": "count",
+          "cad": {
+            "sha256": "a7708d8162c52075d57cbc0a144e8508948c4e9f232d8aeb8cb38657378a1708",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 286 12T x 15mm Wide Aluminum Pulley (HTD 5mm, 8mm SplineXS Bore) (WCP-1018)",
+            "method": "Nominal product label only. No tooth geometry measured.",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Beta 12T x 15mm Wide Aluminum Pulley (HTD 5mm, 8mm SplineXS Bore) (WCP-1018) · nominal pitch from part name (GLB 286)",
+          "basis": "inference",
+          "src": [
+            "s49"
+          ],
+          "value": 5.0,
+          "unit": "mm",
+          "cad": {
+            "sha256": "a7708d8162c52075d57cbc0a144e8508948c4e9f232d8aeb8cb38657378a1708",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 286 12T x 15mm Wide Aluminum Pulley (HTD 5mm, 8mm SplineXS Bore) (WCP-1018)",
+            "method": "Nominal product label only. No tooth geometry measured.",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
         }
       ],
       "cost": [
@@ -856,7 +1515,29 @@
           "facts": [
             5
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "cad-x",
+            "fact": 9
+          },
+          {
+            "id": "cad-y",
+            "fact": 10
+          },
+          {
+            "id": "cad-z",
+            "fact": 11
+          },
+          {
+            "id": "cad-teeth",
+            "fact": 12
+          },
+          {
+            "id": "cad-pitch",
+            "fact": 13
+          }
+        ]
       }
     },
     {
@@ -930,6 +1611,176 @@
           "src": [
             "s47"
           ]
+        },
+        {
+          "text": "Beta 1678-2025-B-0600 End Effector <1> · X span (GLB 1)",
+          "basis": "inference",
+          "src": [
+            "s51"
+          ],
+          "value": 225.5,
+          "unit": "mm",
+          "cad": {
+            "sha256": "66569385cc8e5924ce9743277fea6decba8a813d1f05e9b2a2abfa528a2d2595",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model_3.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 1 1678-2025-B-0600 End Effector <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Beta 1678-2025-B-0600 End Effector <1> · Y span (GLB 1)",
+          "basis": "inference",
+          "src": [
+            "s51"
+          ],
+          "value": 486.3,
+          "unit": "mm",
+          "cad": {
+            "sha256": "66569385cc8e5924ce9743277fea6decba8a813d1f05e9b2a2abfa528a2d2595",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model_3.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 1 1678-2025-B-0600 End Effector <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Beta 1678-2025-B-0600 End Effector <1> · Z span (GLB 1)",
+          "basis": "inference",
+          "src": [
+            "s51"
+          ],
+          "value": 509.6,
+          "unit": "mm",
+          "cad": {
+            "sha256": "66569385cc8e5924ce9743277fea6decba8a813d1f05e9b2a2abfa528a2d2595",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model_3.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 1 1678-2025-B-0600 End Effector <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Beta 12T x 9mm Wide Aluminum Pulley (HTD 5mm, 8mm SplineXS Bore) (WCP-1017) · nominal teeth from part name (GLB 12)",
+          "basis": "inference",
+          "src": [
+            "s51"
+          ],
+          "value": 12,
+          "unit": "count",
+          "cad": {
+            "sha256": "66569385cc8e5924ce9743277fea6decba8a813d1f05e9b2a2abfa528a2d2595",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model_3.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 12 12T x 9mm Wide Aluminum Pulley (HTD 5mm, 8mm SplineXS Bore) (WCP-1017)",
+            "method": "Nominal product label only. No tooth geometry measured.",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Beta 12T x 9mm Wide Aluminum Pulley (HTD 5mm, 8mm SplineXS Bore) (WCP-1017) · nominal pitch from part name (GLB 12)",
+          "basis": "inference",
+          "src": [
+            "s51"
+          ],
+          "value": 5.0,
+          "unit": "mm",
+          "cad": {
+            "sha256": "66569385cc8e5924ce9743277fea6decba8a813d1f05e9b2a2abfa528a2d2595",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model_3.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 12 12T x 9mm Wide Aluminum Pulley (HTD 5mm, 8mm SplineXS Bore) (WCP-1017)",
+            "method": "Nominal product label only. No tooth geometry measured.",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Beta 36T HTD Custom Pulley · nominal teeth from part name (GLB 63)",
+          "basis": "inference",
+          "src": [
+            "s51"
+          ],
+          "value": 36,
+          "unit": "count",
+          "cad": {
+            "sha256": "66569385cc8e5924ce9743277fea6decba8a813d1f05e9b2a2abfa528a2d2595",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model_3.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 63 36T HTD Custom Pulley",
+            "method": "Nominal product label only. No tooth geometry measured.",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Beta am-3950 2.25N OverMolded 375Hex Compliant Wheel V6 · modeled OD (GLB 4)",
+          "basis": "inference",
+          "src": [
+            "s51"
+          ],
+          "value": 57.0,
+          "unit": "mm",
+          "cad": {
+            "sha256": "66569385cc8e5924ce9743277fea6decba8a813d1f05e9b2a2abfa528a2d2595",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model_3.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 4 am-3950 2.25N OverMolded 375Hex Compliant Wheel V6, axis x",
+            "method": "Mean radial spans about scene X on reviewed round mesh",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Beta am-3950 2.25N OverMolded 375Hex Compliant Wheel V6 · axis spacing to node 39 (GLB 4)",
+          "basis": "inference",
+          "src": [
+            "s51"
+          ],
+          "value": 105.1,
+          "unit": "mm",
+          "cad": {
+            "sha256": "66569385cc8e5924ce9743277fea6decba8a813d1f05e9b2a2abfa528a2d2595",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model_3.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 4 am-3950 2.25N OverMolded 375Hex Compliant Wheel V6 and node 39 am-3950 2.25N OverMolded 375Hex Compliant Wheel V6, axis x",
+            "method": "Bounds centers projected normal to scene X",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Beta am-3950 2.25N OverMolded 375Hex Compliant Wheel V6 · envelope gap to node 39 (GLB 4)",
+          "basis": "inference",
+          "src": [
+            "s51"
+          ],
+          "value": 48.1,
+          "unit": "mm",
+          "cad": {
+            "sha256": "66569385cc8e5924ce9743277fea6decba8a813d1f05e9b2a2abfa528a2d2595",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model_3.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 4 am-3950 2.25N OverMolded 375Hex Compliant Wheel V6 and node 39 am-3950 2.25N OverMolded 375Hex Compliant Wheel V6, axis x",
+            "method": "Projected spacing normal to X minus both mean radial half-spans",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Beta 4 Inch Thrifty Squish Wheel (TTB-0057) · modeled OD (GLB 55)",
+          "basis": "inference",
+          "src": [
+            "s51"
+          ],
+          "value": 101.4,
+          "unit": "mm",
+          "cad": {
+            "sha256": "66569385cc8e5924ce9743277fea6decba8a813d1f05e9b2a2abfa528a2d2595",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model_3.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 55 4 Inch Thrifty Squish Wheel (TTB-0057), axis x",
+            "method": "Mean radial spans about scene X on reviewed round mesh",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
         }
       ],
       "cost": [
@@ -956,7 +1807,49 @@
           "facts": [
             5
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "cad-x",
+            "fact": 6
+          },
+          {
+            "id": "cad-y",
+            "fact": 7
+          },
+          {
+            "id": "cad-z",
+            "fact": 8
+          },
+          {
+            "id": "cad-teeth",
+            "fact": 9
+          },
+          {
+            "id": "cad-pitch",
+            "fact": 10
+          },
+          {
+            "id": "cad-teeth",
+            "fact": 11
+          },
+          {
+            "id": "cad-roller-diameter",
+            "fact": 12
+          },
+          {
+            "id": "cad-spacing",
+            "fact": 13
+          },
+          {
+            "id": "cad-gap",
+            "fact": 14
+          },
+          {
+            "id": "cad-roller-diameter",
+            "fact": 15
+          }
+        ]
       }
     },
     {
@@ -1003,6 +1896,142 @@
           "src": [
             "s5"
           ]
+        },
+        {
+          "text": "Beta 1678-25-B-0200 Algae Intake <1> · X span (GLB 1)",
+          "basis": "inference",
+          "src": [
+            "s50"
+          ],
+          "value": 646.1,
+          "unit": "mm",
+          "cad": {
+            "sha256": "1f4af0af029e0bad97571a33bd2e6122856952bc12558a615a8d851cc6faba61",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model_0.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 1 1678-25-B-0200 Algae Intake <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Beta 1678-25-B-0200 Algae Intake <1> · Y span (GLB 1)",
+          "basis": "inference",
+          "src": [
+            "s50"
+          ],
+          "value": 236.1,
+          "unit": "mm",
+          "cad": {
+            "sha256": "1f4af0af029e0bad97571a33bd2e6122856952bc12558a615a8d851cc6faba61",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model_0.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 1 1678-25-B-0200 Algae Intake <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Beta 1678-25-B-0200 Algae Intake <1> · Z span (GLB 1)",
+          "basis": "inference",
+          "src": [
+            "s50"
+          ],
+          "value": 403.7,
+          "unit": "mm",
+          "cad": {
+            "sha256": "1f4af0af029e0bad97571a33bd2e6122856952bc12558a615a8d851cc6faba61",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model_0.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 1 1678-25-B-0200 Algae Intake <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Beta 18t 9mm Wide 1/2\" Hex Bore Double Flange 5mm HTD Aluminum Pulley (217-3225) · nominal teeth from part name (GLB 3)",
+          "basis": "inference",
+          "src": [
+            "s50"
+          ],
+          "value": 18,
+          "unit": "count",
+          "cad": {
+            "sha256": "1f4af0af029e0bad97571a33bd2e6122856952bc12558a615a8d851cc6faba61",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model_0.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 3 18t 9mm Wide 1/2\" Hex Bore Double Flange 5mm HTD Aluminum Pulley (217-3225)",
+            "method": "Nominal product label only. No tooth geometry measured.",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Beta 18t 9mm Wide 1/2\" Hex Bore Double Flange 5mm HTD Aluminum Pulley (217-3225) · nominal pitch from part name (GLB 3)",
+          "basis": "inference",
+          "src": [
+            "s50"
+          ],
+          "value": 5.0,
+          "unit": "mm",
+          "cad": {
+            "sha256": "1f4af0af029e0bad97571a33bd2e6122856952bc12558a615a8d851cc6faba61",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model_0.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 3 18t 9mm Wide 1/2\" Hex Bore Double Flange 5mm HTD Aluminum Pulley (217-3225)",
+            "method": "Nominal product label only. No tooth geometry measured.",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Beta 12t 9mm Wide Falcon Bore Double Flange 5mm HTD Aluminum Pulley (WCP-0454) · nominal teeth from part name (GLB 55)",
+          "basis": "inference",
+          "src": [
+            "s50"
+          ],
+          "value": 12,
+          "unit": "count",
+          "cad": {
+            "sha256": "1f4af0af029e0bad97571a33bd2e6122856952bc12558a615a8d851cc6faba61",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model_0.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 55 12t 9mm Wide Falcon Bore Double Flange 5mm HTD Aluminum Pulley (WCP-0454)",
+            "method": "Nominal product label only. No tooth geometry measured.",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Beta 12t 9mm Wide Falcon Bore Double Flange 5mm HTD Aluminum Pulley (WCP-0454) · nominal pitch from part name (GLB 55)",
+          "basis": "inference",
+          "src": [
+            "s50"
+          ],
+          "value": 5.0,
+          "unit": "mm",
+          "cad": {
+            "sha256": "1f4af0af029e0bad97571a33bd2e6122856952bc12558a615a8d851cc6faba61",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model_0.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 55 12t 9mm Wide Falcon Bore Double Flange 5mm HTD Aluminum Pulley (WCP-0454)",
+            "method": "Nominal product label only. No tooth geometry measured.",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Beta 2\" OD 1/2\" Hex ID Stealth Wheel 40A (am-3155) · modeled OD (GLB 2)",
+          "basis": "inference",
+          "src": [
+            "s50"
+          ],
+          "value": 50.8,
+          "unit": "mm",
+          "cad": {
+            "sha256": "1f4af0af029e0bad97571a33bd2e6122856952bc12558a615a8d851cc6faba61",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model_0.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 2 2\" OD 1/2\" Hex ID Stealth Wheel 40A (am-3155), axis x",
+            "method": "Mean radial spans about scene X on reviewed round mesh",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
         }
       ],
       "cost": [
@@ -1052,7 +2081,41 @@
             0,
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "cad-x",
+            "fact": 3
+          },
+          {
+            "id": "cad-y",
+            "fact": 4
+          },
+          {
+            "id": "cad-z",
+            "fact": 5
+          },
+          {
+            "id": "cad-teeth",
+            "fact": 6
+          },
+          {
+            "id": "cad-pitch",
+            "fact": 7
+          },
+          {
+            "id": "cad-teeth",
+            "fact": 8
+          },
+          {
+            "id": "cad-pitch",
+            "fact": 9
+          },
+          {
+            "id": "cad-roller-diameter",
+            "fact": 10
+          }
+        ]
       }
     },
     {
@@ -1136,6 +2199,57 @@
           "src": [
             "s37"
           ]
+        },
+        {
+          "text": "Beta 1678-2025-B-0800 Everybot Climber <1> · X span (GLB 152)",
+          "basis": "inference",
+          "src": [
+            "s49"
+          ],
+          "value": 628.7,
+          "unit": "mm",
+          "cad": {
+            "sha256": "a7708d8162c52075d57cbc0a144e8508948c4e9f232d8aeb8cb38657378a1708",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 152 1678-2025-B-0800 Everybot Climber <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Beta 1678-2025-B-0800 Everybot Climber <1> · Y span (GLB 152)",
+          "basis": "inference",
+          "src": [
+            "s49"
+          ],
+          "value": 260.7,
+          "unit": "mm",
+          "cad": {
+            "sha256": "a7708d8162c52075d57cbc0a144e8508948c4e9f232d8aeb8cb38657378a1708",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 152 1678-2025-B-0800 Everybot Climber <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Beta 1678-2025-B-0800 Everybot Climber <1> · Z span (GLB 152)",
+          "basis": "inference",
+          "src": [
+            "s49"
+          ],
+          "value": 254.0,
+          "unit": "mm",
+          "cad": {
+            "sha256": "a7708d8162c52075d57cbc0a144e8508948c4e9f232d8aeb8cb38657378a1708",
+            "member": "C2025-Public-HEAD/src/main/assets/Robot_Beta/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 152 1678-2025-B-0800 Everybot Climber <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
         }
       ],
       "design_types": [],
@@ -1168,6 +2282,18 @@
           {
             "id": "gear-ratio",
             "fact": 5
+          },
+          {
+            "id": "cad-x",
+            "fact": 8
+          },
+          {
+            "id": "cad-y",
+            "fact": 9
+          },
+          {
+            "id": "cad-z",
+            "fact": 10
           }
         ],
         "evidence": {

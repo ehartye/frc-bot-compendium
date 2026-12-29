@@ -2,7 +2,7 @@
 
 Site: https://ehartye.github.io/frc-bot-compendium/
 
-[Engineering workbench](#engineering-workbench) · [Search dimensions and units](#search-dimensions-and-units) · [Performance by function](#performance-by-function) · [Lift and launch requirements](#lift-and-launch-requirements)
+[Engineering workbench](#engineering-workbench) · [CAD geometry](#cad-geometry) · [Search dimensions and units](#search-dimensions-and-units) · [Performance by function](#performance-by-function) · [Lift and launch requirements](#lift-and-launch-requirements)
 
 FRC robot design examples from 2017 through 2026. Ranked seasons include the top 20 by pooled championship division OPR. The 2020 and 2021 pages feature selected robots from played events and At Home respectively. The compendium records how each robot worked, what it cost, and where its team published CAD, pictures, binders and code.
 
@@ -33,6 +33,20 @@ Visit [the local workbench](http://127.0.0.1:8765/workbench/). All calculations 
 3. **Find measured trials.** Under **Compare by** choose **Time to 95% position change** (`position-95-time`). Enter 0.30 s and ±0.03 s. Check 2025 team 111’s arm. The 0.299 s trial fits, while 0.583 s falls outside. Narrow the margin. Explore any of the [performance metrics and units](#search-dimensions-and-units), or combine launch range, speed and angle or lift travel and extension time.
 4. **Try a design.** Choose Drive, select wheel diameter and enter 0.0963676 m ±0. Pin the 2025 team 254 drivebase. In **Compare**, use **Try** for its effective radius and reduction. Inspect the revised free speed. Encoder calibration and unloaded speed both need verification under load.
 5. **Save the study.** **Export study** keeps your model, filters, case and pins. **Save fit JSON** produces a CLI request. **Import** accepts either file and Agent FRC reports. **Copy link** exposes assumptions in the URL. Use private files for team work. See the [round-trip guide](docs/workbench.md) and [model equations](docs/fit/README.md).
+
+## CAD geometry
+
+Search the [workbench](https://ehartye.github.io/frc-bot-compendium/workbench/) by **CAD x**. Enter **355.6 ±1 mm** and set the optional Y and Z targets to **990.6** and **50.8 mm** with the same margin. Inspect team 1778’s 2025 elevator base in **CAD source and method**. The spans describe one visualization component in its file frame. They cannot establish lift stroke, installed clearance or the size of the whole robot.
+
+For a model input, choose **Drive**, select **CAD wheel diameter** and include grade D. Search for **101.6 ±1 mm** and pin team 1678’s 2025 drivetrain. Under **Compare**, **Try 0.0508 m** sets the wheel radius. That wheel comes from the Beta visualization. Verify the actual wheel and loaded radius before using the estimate.
+
+For a single-axis search from the repository checkout, run
+
+```sh
+python tools/discovery.py motion performance cad-x --target 355.6 --margin 1 --include-unverified
+```
+
+Each CAD result carries a model hash, member, selection, frame, extraction method, limits and source. A tolerance compares modeled dimensions. Always verify the part revision, coordinate axes and physical fit. See [extraction and replay](docs/cad-geometry.md), [units](#search-dimensions-and-units) and [comparison and handoff](docs/workbench.md#cad-geometry).
 
 ## Compare mechanisms on the site
 
@@ -187,7 +201,7 @@ Every metric points to a numbered fact with its original value, unit, basis and 
 - **Near** requires a point within tolerance on every requested field. For multiple trials the closest one wins, so inspect the others. Approximate values can match. A command can match another command target. Neither establishes a loaded result.
 - **Partial** covers a matching subset with unknowns, a nearby endpoint or bound, or overlap with a range. Limits and ideal free speeds count as bounds even on grade A. A range requires exactly two ordered endpoints with the same source list. Overlap alone establishes no successful test inside the range.
 - **Outside** takes precedence if a point misses its window. **Context** includes relevant designs with no usable values or only distant bounds. Missing fields stay unknown. Performance omits examples lacking the requested comparable metric.
-- Motion skips unsupported units and usually skips inferred facts. It accepts inference for free-speed estimates, command and limit conversions, `output-reduction`, `roller-reduction`, `roller-spec-rpm` and `wheel-diameter`. A number in prose alone does not make a searchable metric.
+- Motion skips unsupported units and usually skips inferred facts. It accepts inference for validated `cad-*` geometry, free-speed estimates, command and limit conversions, `output-reduction`, `roller-reduction`, `roller-spec-rpm` and `wheel-diameter`. A number in prose alone does not make a searchable metric.
 
 ### Categorical and game-piece filters
 
@@ -245,6 +259,20 @@ Use the first ID in each row for `motion performance`. Additional `-min` and `-m
 
 | Metric IDs | Query | Source | Reference and interpretation |
 |---|---|---|---|
+| `cad-x` | mm | mm | X span of the selected model in its stated frame and pose. |
+| `cad-y` | mm | mm | Y span of the selected model in its stated frame and pose. |
+| `cad-z` | mm | mm | Z span of the selected model in its stated frame and pose. |
+| `cad-volume` | cm3 | cm3 | Solid volume of the selected closed geometry. Check voids and overlapping parts. |
+| `cad-diameter` | mm | mm | Outside diameter of the indicated circular feature. |
+| `cad-link-length` | mm | mm | Distance between the pivot centers on one link. |
+| `cad-pivot-spacing` | mm | mm | Center distance between the indicated pivots. |
+| `cad-bore` | mm | mm | Inside diameter of the indicated bore. |
+| `cad-spacing` | mm | mm | Center distance between the indicated axes. |
+| `cad-wheel-diameter` | mm | mm | Modeled drive wheel outside diameter before compression. |
+| `cad-roller-diameter` | mm | mm | Modeled roller outside diameter. Check for omitted tread, sleeves and compression. |
+| `cad-teeth` | count | count | Gear or pulley tooth count. Check the method for a nominal label or geometric count. |
+| `cad-pitch` | mm | mm | Nominal tooth pitch from the indicated product label. |
+| `cad-gap` | mm | mm | Projected gap between modeled envelopes in the stated pose. Check covers and compression. |
 | `roller-diameter` | m | m, ft, in, cm, mm | Diameter of a contact roller. |
 | `roller-reduction` | motor rev/roller rev | motor rev/roller rev | Motor revolutions per contact roller revolution. |
 | `roller-duty-command` | % | % | Magnitude of a roller motor percent output request. |

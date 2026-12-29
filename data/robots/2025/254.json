@@ -371,6 +371,12 @@
       "title": "Constants.java L609-L680 (FRC-2025-Public)",
       "publisher": "Team254",
       "read": "2026-12-29"
+    },
+    "s62": {
+      "title": "2025-254 released STEP model",
+      "url": "https://drive.google.com/file/d/1uO6CgIp117k6t6U4rDMocJF60joQy8P2/view?usp=sharing",
+      "publisher": "Team 254",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -1558,6 +1564,91 @@
           "src": [
             "s15"
           ]
+        },
+        {
+          "text": "25-P-0150 · X span (STEP #17841)",
+          "basis": "inference",
+          "src": [
+            "s62"
+          ],
+          "value": 97.409,
+          "unit": "mm",
+          "cad": {
+            "sha256": "09f79e6c0354bf514ef8f15f5af07854f2cefd08642b55781a01a250f360a257",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, metre to mm via OCP",
+            "locator": "PRODUCT #17841 25-P-0150, B-rep #19",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "25-P-0150 · Y span (STEP #17841)",
+          "basis": "inference",
+          "src": [
+            "s62"
+          ],
+          "value": 129.735,
+          "unit": "mm",
+          "cad": {
+            "sha256": "09f79e6c0354bf514ef8f15f5af07854f2cefd08642b55781a01a250f360a257",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, metre to mm via OCP",
+            "locator": "PRODUCT #17841 25-P-0150, B-rep #19",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "25-P-0150 · Z span (STEP #17841)",
+          "basis": "inference",
+          "src": [
+            "s62"
+          ],
+          "value": 78.824,
+          "unit": "mm",
+          "cad": {
+            "sha256": "09f79e6c0354bf514ef8f15f5af07854f2cefd08642b55781a01a250f360a257",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, metre to mm via OCP",
+            "locator": "PRODUCT #17841 25-P-0150, B-rep #19",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "25-P-0150 · solid volume (STEP #17841)",
+          "basis": "inference",
+          "src": [
+            "s62"
+          ],
+          "value": 84.177,
+          "unit": "cm3",
+          "cad": {
+            "sha256": "09f79e6c0354bf514ef8f15f5af07854f2cefd08642b55781a01a250f360a257",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, metre to mm via OCP",
+            "locator": "PRODUCT #17841 25-P-0150, B-rep #19",
+            "method": "OCP closed-solid integration, mm³ divided by 1000",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "25-P-0150 · inside diameter (STEP #17841)",
+          "basis": "inference",
+          "src": [
+            "s62"
+          ],
+          "value": 5.105,
+          "unit": "mm",
+          "cad": {
+            "sha256": "09f79e6c0354bf514ef8f15f5af07854f2cefd08642b55781a01a250f360a257",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, metre to mm via OCP",
+            "locator": "PRODUCT #17841 25-P-0150, B-rep #19, face 49",
+            "method": "Twice cylindrical face radius",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
         }
       ],
       "cost": [
@@ -1612,7 +1703,29 @@
           "facts": [
             5
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "cad-x",
+            "fact": 6
+          },
+          {
+            "id": "cad-y",
+            "fact": 7
+          },
+          {
+            "id": "cad-z",
+            "fact": 8
+          },
+          {
+            "id": "cad-volume",
+            "fact": 9
+          },
+          {
+            "id": "cad-bore",
+            "fact": 10
+          }
+        ]
       }
     },
     {

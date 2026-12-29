@@ -105,6 +105,91 @@
           "src": [
             "s7"
           ]
+        },
+        {
+          "text": "148-INTAKE WHEEL-500-lite · X span (STEP #555505)",
+          "basis": "inference",
+          "src": [
+            "s5"
+          ],
+          "value": 25.4,
+          "unit": "mm",
+          "cad": {
+            "sha256": "a5a2e88c3e47f76fa6ae9f016f9c495784f679d8fb7b3720c834640ca112546b",
+            "member": "2018-000-000STEP.STEP",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #555505 148-INTAKE WHEEL-500-lite, B-rep #985704",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "148-INTAKE WHEEL-500-lite · Y span (STEP #555505)",
+          "basis": "inference",
+          "src": [
+            "s5"
+          ],
+          "value": 127.0,
+          "unit": "mm",
+          "cad": {
+            "sha256": "a5a2e88c3e47f76fa6ae9f016f9c495784f679d8fb7b3720c834640ca112546b",
+            "member": "2018-000-000STEP.STEP",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #555505 148-INTAKE WHEEL-500-lite, B-rep #985704",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "148-INTAKE WHEEL-500-lite · Z span (STEP #555505)",
+          "basis": "inference",
+          "src": [
+            "s5"
+          ],
+          "value": 127.0,
+          "unit": "mm",
+          "cad": {
+            "sha256": "a5a2e88c3e47f76fa6ae9f016f9c495784f679d8fb7b3720c834640ca112546b",
+            "member": "2018-000-000STEP.STEP",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #555505 148-INTAKE WHEEL-500-lite, B-rep #985704",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "148-INTAKE WHEEL-500-lite · solid volume (STEP #555505)",
+          "basis": "inference",
+          "src": [
+            "s5"
+          ],
+          "value": 182.89,
+          "unit": "cm3",
+          "cad": {
+            "sha256": "a5a2e88c3e47f76fa6ae9f016f9c495784f679d8fb7b3720c834640ca112546b",
+            "member": "2018-000-000STEP.STEP",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #555505 148-INTAKE WHEEL-500-lite, B-rep #985704",
+            "method": "OCP closed-solid integration, mm³ divided by 1000",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "148-INTAKE WHEEL-500-lite · outside diameter (STEP #555505)",
+          "basis": "inference",
+          "src": [
+            "s5"
+          ],
+          "value": 127.0,
+          "unit": "mm",
+          "cad": {
+            "sha256": "a5a2e88c3e47f76fa6ae9f016f9c495784f679d8fb7b3720c834640ca112546b",
+            "member": "2018-000-000STEP.STEP",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #555505 148-INTAKE WHEEL-500-lite, B-rep #985704, face 21",
+            "method": "Twice cylindrical face radius",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
         }
       ],
       "pieces": [
@@ -154,7 +239,29 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "cad-x",
+            "fact": 1
+          },
+          {
+            "id": "cad-y",
+            "fact": 2
+          },
+          {
+            "id": "cad-z",
+            "fact": 3
+          },
+          {
+            "id": "cad-volume",
+            "fact": 4
+          },
+          {
+            "id": "cad-roller-diameter",
+            "fact": 5
+          }
+        ]
       }
     },
     {

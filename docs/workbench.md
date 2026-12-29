@@ -12,6 +12,16 @@ Each family button loads the corresponding [example request](fit/). Export befor
 - **Compare** keeps up to three pins while filters change. Compare targets, selected-case calculations and cited readings with units and signed differences. Use **Adopt** to set a task target from a single known value. On drive and intake examples, **Try** applies a compatible wheel or roller diameter divided by two, or a motor-to-output ratio. A sweep edit changes all cases that share that input. Multiple candidate readings, isolated bounds and other shaft types are excluded from this action. Verify whether an effective calibration diameter represents the physical part.
 - **Prototype** the limiting case. Check repeatability, current limits, voltage, load, timing and required clearance. First-order predictions do not prove safety, performance, legality or suitability for competition.
 
+## CAD geometry
+
+Choose **CAD x**, **CAD y** or **CAD z** under **Compare by**. Add optional axes to compare one selected part in one pose. The best matching group shares a file hash, member, locator and frame. The comparison never rotates the part to fit a target. A missing axis stays unknown. Clear **Before year** for all seasons and include D and E for design leads. Set **Evidence basis** to **Inference** to isolate calculated and inferred readings.
+
+The X × Y × Z line summarizes the selected geometry when all three axes are known. Expand **CAD source and method** to check whether the number comes from a solid, visualization mesh or nominal label. Match the file hash and selection before [replaying a measurement](cad-geometry.md). A static pose cannot establish travel, collision clearance through a sweep, loaded dimensions or manufacturing tolerances.
+
+Pin a compatible drive or intake. **Try** converts a single modeled drive wheel or contact roller diameter from millimeters to radius in meters by dividing by 2,000. Generic cylindrical features, bores and axis spans never supply a radius. Check the indicated shaft against the design before trying the value.
+
+For combined axes, **Export study** and **Copy link** retain every tolerance. Agent FRC 0.203.0 can import one CAD axis per study. Set **Before year** and use **Export for Agent FRC** to save a separate `workbench-primary.json` with the primary axis, pins, scenario and model. The optional axis filters remain in your browser and full study.
+
 ## Exchange private JSON
 
 Use **Import** for a [design-fit/v1 request](../README.md#request-fields-for-design-fitv1), its report, a conceptual or preliminary Agent FRC report, or a saved `workbench/v1` file. The browser validates request fields, combinations and public pin IDs. It computes results from inputs and resolves sources from the local catalog. Imported links and calculations have no authority. Use files under 4 MiB. An incomplete or invalid edit leaves the last valid values active. Check the warning before exporting.

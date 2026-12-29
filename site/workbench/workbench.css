@@ -81,3 +81,7 @@
 @media(max-width: 22rem) {
   #families, .wb-tools { grid-template-columns:repeat(2,1fr); }
 }
+
+.wb-cad { overflow-wrap:anywhere; margin:.5rem 0 1rem; }
+.wb-cad code { white-space:normal; }
+.wb-size { font:600 .9rem var(--mono); margin-top:.5rem; }

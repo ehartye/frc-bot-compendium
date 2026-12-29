@@ -51,7 +51,7 @@ export function validate(s, db) {
 }
 
 export function siblings(metric) {
-  const groups = [["shot-distance","launch-angle","launch-speed"],["lift-travel","extension-time"]];
+  const groups = [["cad-x","cad-y","cad-z"],["shot-distance","launch-angle","launch-speed"],["lift-travel","extension-time"]];
   return groups.find(g=>g.includes(metric))?.filter(m=>m!==metric) ?? [];
 }
 function validBand({target,margin}) {
@@ -105,14 +105,26 @@ export function restore(input, db) {
 
 // Restrict reuse to like shafts. Generic output gearing on an intake
 // may drive deployment. A multi-roller observation may refer to either shaft.
-export function hardware(row,kind,key) {
-  if (!row.tasks.some(t=>t.kind===kind)) return;
+export function hardware(row,kind,key,selected) {
+  const compatible = row.tasks.some(t=>t.kind===kind);
   const metric = {
     drive:{radius_m:"wheel-diameter",reduction:"output-reduction"},
     intake:{radius_m:"roller-diameter",reduction:"roller-reduction"}
   }[kind]?.[key];
+  if (!metric) return;
+  const cadMetric = "cad-"+metric;
+  const modeled = key==="radius_m" && row.observations[cadMetric];
+  if (modeled?.length && (selected===cadMetric || !row.observations[metric])) {
+    // One modeled shaft only. Keep independent hardware values out of this conversion.
+    if (!compatible && !(kind==="drive" && row.functions?.includes("drive"))) return;
+    if (modeled.length!==1 || modeled[0].endpoint_or_bound || !modeled[0].fact.cad) return;
+    const value = modeled[0].value_si_or_deg / 2000;
+    if (value>0) return {value,metric:cadMetric,obs:modeled[0]};
+    return;
+  }
+  if (!compatible) return;
   const obs = row.observations[metric];
-  if (obs?.length !== 1 || obs[0].endpoint_or_bound || !metric) return;
+  if (obs?.length !== 1 || obs[0].endpoint_or_bound) return;
   if (kind === "intake" && ["roller-reduction","roller-diameter"].some(m=>row.observations[m]?.length > 1)) return;
   const value = obs[0].value_si_or_deg / (key==="radius_m" ? 2 : 1);
   if (value > 0) return {value,metric,obs:obs[0]};
@@ -162,26 +174,60 @@ export function bands(f) {
   return f.metric ? [f,...Object.entries(f.extra ?? {}).map(([metric,v])=>({metric,...v}))] : [];
 }
 
+function compareMetrics(a,b) {
+  return a.order-b.order || (b.count ?? 0)-(a.count ?? 0) || a.gap-b.gap;
+}
+
+function cadSelection({sha256,member,locator,frame}) {
+  return JSON.stringify([sha256,member,locator,frame]);
+}
+
+export function spans(row,selection) {
+  const values = [];
+  for (const axis of ["cad-x","cad-y","cad-z"]) {
+    const obs = row.observations[axis]?.filter(o=>cadSelection(o.fact.cad)===cadSelection(selection));
+    if (obs?.length!==1) return;
+    values.push(obs[0].value_si_or_deg);
+  }
+  return values;
+}
+
+export function matchMetrics(row,f) {
+  const criteria = bands(f);
+  const jointCAD = criteria.length>1 && f.metric.startsWith("cad-");
+  const groups = new Map();
+  for (const {metric} of criteria) {
+    for (const obs of row.observations[metric] ?? []) {
+      if (f.basis && obs.fact.basis!==f.basis) continue;
+      const id = jointCAD ? cadSelection(obs.fact.cad) : "";
+      if (!groups.has(id)) groups.set(id,new Map());
+      const samples = groups.get(id);
+      if (!samples.has(metric)) samples.set(metric,[]);
+      samples.get(metric).push(obs);
+    }
+  }
+  return [...groups.values()].map(samples=>{
+    const trials = criteria.map(band=>{
+      const rows = samples.get(band.metric);
+      return rows ? {...metricMatch(rows,band),band} : {band,status:"Unknown",rows:[]};
+    });
+    if (trials.length===1) return {row,trials,...trials[0]};
+    const order = trials.some(t=>t.order===2) ? 2 : trials.every(t=>t.order===0) ? 0 :
+      trials.some(t=>t.order<=1) ? 1 : 3;
+    const gap = trials.reduce((sum,t)=>sum+(t.gap ?? 0)/Math.max(1e-9,t.band.target),0);
+    const count = trials.filter(t=>t.order===0).length;
+    return {row,trials,order,gap,count,status:["Near","Partial","Outside","Context only"][order]};
+  }).sort(compareMetrics)[0];
+}
+
 export function ranked({scenario:s,filters:f}, db) {
   const results = [];
-  const criteria = bands(f);
   for (const row of db.rows) {
     if (row.season >= (s.before ?? 10000) || !(s.grades ?? ["A","B","C"]).includes(row.grade) ||
         f.type && !row.types.includes(f.type) || f.piece && !row.pieces.includes(f.piece)) continue;
     if (f.metric) {
-      const trials = criteria.map(band=>{
-        const rows = row.observations[band.metric]?.filter(o=>!f.basis || o.fact.basis===f.basis);
-        return rows?.length ? {...metricMatch(rows,band),band} : {band,status:"Unknown",rows:[]};
-      });
-      if (!trials.some(t=>t.rows.length)) continue;
-      if (trials.length===1) results.push({row,trials,...trials[0]});
-      else {
-        const order = trials.some(t=>t.order===2) ? 2 : trials.every(t=>t.order===0) ? 0 :
-          trials.some(t=>t.order<=1) ? 1 : 3;
-        const gap = trials.reduce((sum,t)=>sum+(t.gap ?? 0)/Math.max(1e-9,t.band.target),0);
-        const count = trials.filter(t=>t.order===0).length;
-        results.push({row,trials,order,gap,count,status:["Near","Partial","Outside","Context only"][order]});
-      }
+      const hit = matchMetrics(row,f);
+      if (hit) results.push(hit);
     } else {
       let best;
       for (const option of row.tasks) {
@@ -193,6 +239,6 @@ export function ranked({scenario:s,filters:f}, db) {
       if (best) results.push(best);
     }
   }
-  return results.sort((a,b) => (f.metric ? a.order-b.order || (b.count ?? 0)-(a.count ?? 0) || a.gap-b.gap : b.score-a.score) ||
+  return results.sort((a,b) => (f.metric ? compareMetrics(a,b) : b.score-a.score) ||
     a.row.grade.localeCompare(b.row.grade) || (a.row.id < b.row.id ? -1 : 1));
 }
