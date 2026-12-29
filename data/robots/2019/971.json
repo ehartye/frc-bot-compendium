@@ -41,6 +41,12 @@
       "url": "https://www.spartanrobotics.org/_files/ugd/00c1f8_39beba9b690d48febf9f90fa267cdf93.pdf",
       "publisher": "Spartan Robotics",
       "read": "2026-12-19"
+    },
+    "s7": {
+      "title": "2019 team 971 — Team 971 Spartan Robotics - 2019 Robot Reveal",
+      "url": "https://www.youtube.com/watch?v=T2goz1ghXXk",
+      "publisher": "smanrobotics",
+      "read": "2026-12-28"
     }
   },
   "story": {
@@ -106,6 +112,13 @@
           ],
           "value": 0.5,
           "unit": "s"
+        },
+        {
+          "text": "In the split-screen reveal, 971 repeatedly moves the orange cargo from near the bottom of the rails to above the chassis (0:13–0:16).",
+          "basis": "observer",
+          "src": [
+            "s7"
+          ]
         }
       ],
       "design_types": [
@@ -183,11 +196,10 @@
           }
         ],
         "evidence": {
-          "grade": "D",
-          "reason": "The team gives an extension-time upper bound and describes the offset.",
+          "grade": "B",
+          "reason": "The carriage lifts the ball through several cycles. Edited views cannot establish cycle time.",
           "facts": [
-            0,
-            1
+            2
           ]
         }
       }

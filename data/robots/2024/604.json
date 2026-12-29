@@ -519,15 +519,22 @@
           "src": [
             "s9"
           ]
+        },
+        {
+          "text": "At 8:50, 604 describes its first competition replay. Pose estimates spread during autonomous play without vision and clustered again when tag observations resumed.",
+          "basis": "team",
+          "src": [
+            "s9"
+          ]
         }
       ],
       "design_types": [],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions wheel and camera in describing the design (particle filter on AprilTag edges). Use on the robot remains unverified.",
+          "grade": "C",
+          "reason": "The replay account describes localization responding to real measurements. It gives no position error.",
           "facts": [
-            0
+            2
           ]
         }
       }

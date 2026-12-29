@@ -71,6 +71,12 @@
       "url": "https://www.chiefdelphi.com/t/444588/17",
       "publisher": "chiefdelphi.com",
       "read": "2026-11-25"
+    },
+    "s13": {
+      "title": "2023 team 1323 — 2023 HOPPER M11 R4 / FRC 1323 MADTOWN ROBOTICS / CLEAN ROBOT VIDEO",
+      "url": "https://www.youtube.com/watch?v=v9LpGpjBBas",
+      "publisher": "rzhov_xt4content",
+      "read": "2026-12-28"
     }
   },
   "story": {
@@ -354,6 +360,13 @@
             "s9",
             "s11"
           ]
+        },
+        {
+          "text": "At Hopper match 11, 1323 raises and reaches the carriage out to the grid, withdraws, then extends again after collecting a cone (0:08–0:11 and 0:14–0:17).",
+          "basis": "observer",
+          "src": [
+            "s13"
+          ]
         }
       ],
       "design_types": [
@@ -382,10 +395,10 @@
           }
         ],
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions chain in describing the design (horizontal and vertical elevators carrying an arm). Positioning under power remains unverified.",
+          "grade": "B",
+          "reason": "Two loaded reaches are visible. The footage does not establish the motion planning method.",
           "facts": [
-            0
+            2
           ]
         }
       }
@@ -432,6 +445,13 @@
           "src": [
             "s9"
           ]
+        },
+        {
+          "text": "1323 carries a yellow cone to the grid and releases it on a pole in the opening sequence of Hopper match 11 (0:13–0:17).",
+          "basis": "observer",
+          "src": [
+            "s13"
+          ]
         }
       ],
       "cost": [
@@ -446,10 +466,10 @@
       "design_types": [],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The design description (claw on an arm) alone cannot establish a pickup.",
+          "grade": "C",
+          "reason": "The claw retains a cone through the lift and leaves it on the grid.",
           "facts": [
-            0
+            3
           ]
         }
       }
@@ -554,15 +574,22 @@
           "src": [
             "s9"
           ]
+        },
+        {
+          "text": "At 7:48, 1323 reports using detection for the last autonomous cone because the accumulated position error sometimes put the robot off target.",
+          "basis": "team",
+          "src": [
+            "s9"
+          ]
         }
       ],
       "design_types": [],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The design description (Limelight with a co-processor) alone cannot establish live operation.",
+          "grade": "C",
+          "reason": "The team describes use in a specific pickup routine. The interview gives no detection rate.",
           "facts": [
-            0
+            2
           ]
         }
       }

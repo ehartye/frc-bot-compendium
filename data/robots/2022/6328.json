@@ -495,6 +495,13 @@
           "src": [
             "s23"
           ]
+        },
+        {
+          "text": "6328 logged 584.8 ft of driving in Einstein 4 and 585.5 ft in Einstein 12 at the 2022 Championship.",
+          "basis": "team",
+          "src": [
+            "s8"
+          ]
         }
       ],
       "design_types": [
@@ -507,11 +514,10 @@
       ],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The specification (6 motors) helps describe the design (six-motor west coast drive). It cannot establish driving.",
+          "grade": "C",
+          "reason": "The team logs establish movement in both matches. Integrated distance does not measure path accuracy.",
           "facts": [
-            0,
-            1
+            2
           ]
         }
       }
@@ -940,6 +946,13 @@
             "s26",
             "s28"
           ]
+        },
+        {
+          "text": "6328 logged 49 shots in Einstein 4 and 31 in Einstein 12 at the 2022 Championship.",
+          "basis": "team",
+          "src": [
+            "s8"
+          ]
         }
       ],
       "design_types": [
@@ -964,11 +977,10 @@
           }
         ],
         "evidence": {
-          "grade": "D",
-          "reason": "The dimension (6 in) helps describe the design (single main flywheel with top rollers). It cannot establish a scoring attempt.",
+          "grade": "B",
+          "reason": "Repeated firing is documented by the team. Counts include attempts and give no hit rate.",
           "facts": [
-            0,
-            1
+            6
           ]
         }
       }
@@ -1144,6 +1156,13 @@
           "src": [
             "s28"
           ]
+        },
+        {
+          "text": "6328 compared its on-field odometry to rotation-corrected Zebra tracking in its Einstein matches. Tracking was particularly unreliable in matches 12 and 15.",
+          "basis": "team",
+          "src": [
+            "s34"
+          ]
         }
       ],
       "design_types": [
@@ -1164,10 +1183,11 @@
           }
         ],
         "evidence": {
-          "grade": "D",
-          "reason": "The design description (Limelight circle fit fused with wheel odometry) alone cannot establish live operation.",
+          "grade": "A",
+          "reason": "The team reports a median discrepancy of 47 cm while shooting. This describes the shooting intervals only, with Zebra as the reference.",
           "facts": [
-            0
+            2,
+            4
           ]
         }
       }
@@ -1214,15 +1234,22 @@
           "src": [
             "s30"
           ]
+        },
+        {
+          "text": "In the pre-Houston update, 6328 reports sampling several balls through the sensor and seeing little change in the detected color under different lighting.",
+          "basis": "team",
+          "src": [
+            "s30"
+          ]
         }
       ],
       "design_types": [],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The design description (color sensor beside the ball path) alone cannot establish live operation.",
+          "grade": "C",
+          "reason": "The team reports live color readings in the ball path. It gives no count of sorting errors.",
           "facts": [
-            0
+            3
           ]
         }
       }

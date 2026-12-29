@@ -648,6 +648,13 @@
           "src": [
             "s8"
           ]
+        },
+        {
+          "text": "7558 reports that inconsistent autonomous runs with one camera improved after it added the side Limelight.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
         }
       ],
       "design_types": [
@@ -660,11 +667,10 @@
       ],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions camera and pose in describing the design (two Limelights fused with odometry). Use on the robot remains unverified.",
+          "grade": "C",
+          "reason": "The team compares actual runs before and after the change. There are no trial counts or measured gains.",
           "facts": [
-            0,
-            1
+            2
           ]
         }
       }

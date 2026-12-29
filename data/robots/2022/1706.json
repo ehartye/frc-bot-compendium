@@ -987,6 +987,13 @@
           "src": [
             "s20"
           ]
+        },
+        {
+          "text": "1706 reports using camera data every control loop to estimate position and shooting successfully while moving near top speed behind the ball circle.",
+          "basis": "team",
+          "src": [
+            "s19"
+          ]
         }
       ],
       "design_types": [
@@ -1029,10 +1036,10 @@
           }
         ],
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions pose and gyro in describing the design (Limelight correcting wheel odometry). Use on the robot remains unverified.",
+          "grade": "C",
+          "reason": "The team describes a working moving shot with the earlier yaw correction. The later off-season fit is separate.",
           "facts": [
-            0
+            4
           ]
         }
       }
