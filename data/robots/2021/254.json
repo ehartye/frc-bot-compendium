@@ -66,6 +66,24 @@
           "src": [
             "s3"
           ]
+        },
+        {
+          "text": "Low gear speed in the drive gearbox specifications. Load and measurement method unknown",
+          "basis": "team",
+          "src": [
+            "s4"
+          ],
+          "value": 13.2,
+          "unit": "ft/s"
+        },
+        {
+          "text": "High gear speed in the drive gearbox specifications. Load and measurement method unknown",
+          "basis": "team",
+          "src": [
+            "s4"
+          ],
+          "value": 21.4,
+          "unit": "ft/s"
         }
       ],
       "pieces": [],
@@ -112,7 +130,17 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "drive-gear-spec",
+            "fact": 1
+          },
+          {
+            "id": "drive-gear-spec",
+            "fact": 2
+          }
+        ]
       }
     },
     {

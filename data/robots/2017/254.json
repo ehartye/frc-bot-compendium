@@ -109,6 +109,24 @@
           "src": [
             "s5"
           ]
+        },
+        {
+          "text": "Low gear speed in the drive gearbox specifications. Load and measurement method unknown",
+          "basis": "team",
+          "src": [
+            "s5"
+          ],
+          "value": 7.66,
+          "unit": "ft/s"
+        },
+        {
+          "text": "High gear speed in the drive gearbox specifications. Load and measurement method unknown",
+          "basis": "team",
+          "src": [
+            "s5"
+          ],
+          "value": 19.6,
+          "unit": "ft/s"
         }
       ],
       "pieces": [],
@@ -175,7 +193,17 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "drive-gear-spec",
+            "fact": 1
+          },
+          {
+            "id": "drive-gear-spec",
+            "fact": 2
+          }
+        ]
       }
     },
     {
@@ -201,6 +229,13 @@
           ],
           "value": 40,
           "unit": "ft/s"
+        },
+        {
+          "text": "During prototyping, zip ties helped move fuel from the two ramp rollers into the hopper and reduced dead spots. The team found them optional.",
+          "basis": "team",
+          "src": [
+            "s5"
+          ]
         }
       ],
       "pieces": [
@@ -297,6 +332,15 @@
           ],
           "value": 15,
           "unit": "balls/s"
+        },
+        {
+          "text": "Wheel speed specified for the four 4-inch Fairlane wheels with 4:1 belt reduction. Loaded rpm unknown",
+          "basis": "team",
+          "src": [
+            "s5"
+          ],
+          "value": 3500,
+          "unit": "rpm"
         }
       ],
       "pieces": [
@@ -360,6 +404,10 @@
           {
             "id": "shot-rate",
             "fact": 1
+          },
+          {
+            "id": "shooter-speed-spec",
+            "fact": 2
           }
         ]
       }
@@ -376,6 +424,13 @@
       "facts": [
         {
           "text": "Conforming rollers and a plate swept the gear off the floor. A pneumatic cylinder turned the tool upright for scoring. The sprung lower pivot allowed the plate to follow the ground.",
+          "basis": "team",
+          "src": [
+            "s5"
+          ]
+        },
+        {
+          "text": "The team lists pickup at full speed as an advantage of the pivoting roller prototype. The binder gives no approach speed or success count.",
           "basis": "team",
           "src": [
             "s5"

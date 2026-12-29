@@ -79,6 +79,13 @@ class MotionTest(unittest.TestCase):
         self.assertIn("2024-254/intake", find("performance roller-speed --target 4.572 --margin 0")["near"])
         self.assertIn("2026-2910/shooter", find("performance shot-rate --target 34")["partial"])
         self.assertIn("2022-254/shooter", find("performance angle-travel --target 35")["near"])
+        spec = find("performance drive-gear-spec --target 5.97408 --margin 0 --include-unverified")
+        self.assertEqual(len(spec["near"]["2017-254/drivetrain"]["reported"]["drive-gear-spec"]), 2)
+        self.assertIn("2017-254/dual-shooters", find("performance shooter-speed-spec --target 3500")["near"])
+        free = find("performance free-speed --target 5.4864 --margin 0 --include-unverified")
+        self.assertIn("2022-254/drivebase", free["partial"])
+        self.assertIn("2024-3467/drivebase", free["partial"])
+        self.assertFalse(free["near"])
         playback = find("performance playback-shot-gap --target .54 --margin .01")
         pair = playback["near"]["2021-5813/two-position-shooter"]
         self.assertEqual(len(pair["reported"]["playback-shot-gap"]), 2)

@@ -19,6 +19,9 @@ PERFORMANCE = {
     "shooter-speed": ("rpm", {"rpm": 1}),
     "turret-speed": ("deg/s", {"deg/s": 1}),
     "shot-rate": ("pieces/s", {"balls/s": 1, "pieces/s": 1}),
+    "free-speed": ("m/s", {"m/s": 1, "ft/s": .3048}),
+    "drive-gear-spec": ("m/s", {"m/s": 1, "ft/s": .3048}),
+    "shooter-speed-spec": ("rpm", {"rpm": 1}),
     "drive-speed": ("m/s", {"m/s": 1, "ft/s": .3048}),
     "roller-speed": ("m/s", {"m/s": 1, "ft/s": .3048}),
     "angle-travel": ("deg", ANGLE),
@@ -84,6 +87,9 @@ def requirements(args):
             "playback-shot-gap": "Playback seconds only. Check retiming, frame resolution and the landmark before comparing cadence.",
             "position-95-time": "First crossing of 95% of the commanded change. Check stroke, direction, load and sampling. Settling may take longer.",
             "shot-rate": "Check burst length and whether the count covers makes or attempts.",
+            "free-speed": "Unloaded drivetrain ceiling. Use drive-speed for reported chassis travel.",
+            "drive-gear-spec": "Compare gear specifications only. Verify loaded speed with the intended payload.",
+            "shooter-speed-spec": "Wheel speed specification only. Check speed drop during feeding.",
             "drive-speed": "Check gear, traction and whether the value is a ceiling.",
             "roller-speed": "Surface speed can differ from piece speed under load.",
             "roller-angular-speed": "Compare shaft references and sample windows. Angular velocity is not piece velocity.",
@@ -134,7 +140,7 @@ def measurements(example, motion):
         bound = key.endswith(("-min", "-max")) or re.search(
             r"\b(under|less than|at most|at least|up to|over|more than)\b", fact["text"], re.I)
         if motion == "performance":
-            bound = key.endswith(("-min", "-max")) or re.search(
+            bound = key == "free-speed" or key.endswith(("-min", "-max")) or re.search(
                 r"\b(under|less than|at most|at least|up to|(?<!-)over|more than|maximum|max|top speed|"
                 r"each way|either side|each direction|both directions|below|fastest|free speed)\b", fact["text"], re.I)
         approximate = re.search(r"\b(?:about|roughly|approx\w*|estimate\w*)\b|~", fact["text"], re.I)
