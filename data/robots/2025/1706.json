@@ -77,6 +77,18 @@
       "url": "https://github.com/rr1706/konshu/blob/47dba2f2b57cf3b6d221c1cdd4cfbaa6f7669984/Konshu-2025/src/main/java/frc/robot/subsystems/AlgaeIntake.java#L25",
       "publisher": "rr1706",
       "read": "2026-12-29"
+    },
+    "s14": {
+      "url": "https://github.com/rr1706/konshu/blob/47dba2f2b57cf3b6d221c1cdd4cfbaa6f7669984/Konshu-2025/src/main/java/frc/robot/constants/ElevatorConstants.java#L43",
+      "title": "ElevatorConstants.java L43-L46 (konshu)",
+      "publisher": "rr1706",
+      "read": "2026-12-29"
+    },
+    "s15": {
+      "url": "https://github.com/rr1706/konshu/blob/47dba2f2b57cf3b6d221c1cdd4cfbaa6f7669984/Konshu-2025/src/main/java/frc/robot/constants/ArmConstants.java#L19",
+      "title": "ArmConstants.java L19-L21 (konshu)",
+      "publisher": "rr1706",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -324,6 +336,15 @@
           "src": [
             "s9"
           ]
+        },
+        {
+          "text": "Elevator pulley conversion. Code only, deployment unverified",
+          "basis": "inference",
+          "src": [
+            "s14"
+          ],
+          "value": 5,
+          "unit": "motor rev/output rev"
         }
       ],
       "cost": [
@@ -343,7 +364,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "output-reduction",
+            "fact": 2
+          }
+        ]
       }
     },
     {
@@ -385,6 +412,15 @@
           "src": [
             "s9"
           ]
+        },
+        {
+          "text": "Arm gearing before sensor conversion. Code only, deployment unverified",
+          "basis": "inference",
+          "src": [
+            "s15"
+          ],
+          "value": 51.428571,
+          "unit": "motor rev/output rev"
         }
       ],
       "design_types": [],
@@ -395,7 +431,13 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "output-reduction",
+            "fact": 2
+          }
+        ]
       }
     },
     {

@@ -269,6 +269,24 @@
       "url": "https://github.com/Team254/FRC-2024-Public/blob/040f653744c9b18182be5f6bc51a7e505e346e59/src/main/java/com/team254/frc2024/subsystems/feeder/FeederSubsystem.java#L143",
       "publisher": "Team254",
       "read": "2026-12-29"
+    },
+    "s45": {
+      "url": "https://github.com/Team254/FRC-2024-Public/blob/040f653744c9b18182be5f6bc51a7e505e346e59/src/main/java/com/team254/frc2024/subsystems/drive/CompTunerConstants.java#L46",
+      "title": "CompTunerConstants.java L46-L50 (FRC-2024-Public)",
+      "publisher": "Team254",
+      "read": "2026-12-29"
+    },
+    "s46": {
+      "url": "https://github.com/Team254/FRC-2024-Public/blob/040f653744c9b18182be5f6bc51a7e505e346e59/src/main/java/com/team254/frc2024/Constants.java#L121",
+      "title": "Constants.java L121-L122 (FRC-2024-Public)",
+      "publisher": "Team254",
+      "read": "2026-12-29"
+    },
+    "s47": {
+      "url": "https://github.com/Team254/FRC-2024-Public/blob/040f653744c9b18182be5f6bc51a7e505e346e59/src/main/java/com/team254/frc2024/Constants.java#L259",
+      "title": "Constants.java L259-L260 (FRC-2024-Public)",
+      "publisher": "Team254",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -463,6 +481,15 @@
           "src": [
             "s19"
           ]
+        },
+        {
+          "text": "CompTunerConstants drive ratio with 13 tooth pinion. Code only, deployment unverified",
+          "basis": "inference",
+          "src": [
+            "s45"
+          ],
+          "value": 6.593407,
+          "unit": "motor rev/output rev"
         }
       ],
       "design_types": [
@@ -478,6 +505,10 @@
           {
             "id": "robot-weight",
             "fact": 5
+          },
+          {
+            "id": "output-reduction",
+            "fact": 8
           }
         ],
         "evidence": {
@@ -837,6 +868,15 @@
             "s21",
             "s22"
           ]
+        },
+        {
+          "text": "Turret, reciprocal of 14/52 times 10/125. Code only, deployment unverified",
+          "basis": "inference",
+          "src": [
+            "s46"
+          ],
+          "value": 46.428571,
+          "unit": "motor rev/output rev"
         }
       ],
       "design_types": [
@@ -852,6 +892,10 @@
           {
             "id": "angle-travel",
             "fact": 0
+          },
+          {
+            "id": "output-reduction",
+            "fact": 6
           }
         ],
         "patterns": [
@@ -1013,6 +1057,15 @@
           ],
           "value": 50,
           "unit": "deg"
+        },
+        {
+          "text": "Hood, reciprocal of 14/48 times 15/36 times 10/160. Code only, deployment unverified",
+          "basis": "inference",
+          "src": [
+            "s47"
+          ],
+          "value": 131.657143,
+          "unit": "motor rev/output rev"
         }
       ],
       "design_types": [
@@ -1067,6 +1120,10 @@
           {
             "id": "launch-angle-max",
             "fact": 12
+          },
+          {
+            "id": "output-reduction",
+            "fact": 13
           }
         ]
       }

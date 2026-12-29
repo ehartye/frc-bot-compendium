@@ -149,6 +149,24 @@
       "url": "https://github.com/frc604/2025-public/blob/f178f14f165da90f894d02db1130c483b80241e3/FRC-2025/src/main/java/frc/quixlib/motorcontrol/QuixTalonFX.java#L515",
       "publisher": "frc604",
       "read": "2026-12-29"
+    },
+    "s25": {
+      "url": "https://docs.wcproducts.com/welcome/frc-build-system/electronics-and-pneumatics/brushless-motors",
+      "title": "Brushless Motors, Kraken X60 and X44 trapezoidal free speeds",
+      "publisher": "WestCoast Products",
+      "read": "2026-12-29"
+    },
+    "s26": {
+      "url": "https://github.com/frc604/2025-public/blob/f178f14f165da90f894d02db1130c483b80241e3/FRC-2025/src/main/java/frc/robot/Constants.java#L313",
+      "title": "Constants.java L313-L315 (2025-public)",
+      "publisher": "frc604",
+      "read": "2026-12-29"
+    },
+    "s27": {
+      "url": "https://github.com/frc604/2025-public/blob/f178f14f165da90f894d02db1130c483b80241e3/FRC-2025/src/main/java/frc/robot/Constants.java#L408",
+      "title": "Constants.java L408-L410 (2025-public)",
+      "publisher": "frc604",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -406,6 +424,34 @@
           "src": [
             "s10"
           ]
+        },
+        {
+          "text": "Elevator gearbox. Motor turns per output turn",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ],
+          "value": 3,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Elevator gearbox. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 3:1. Actual motor mode and load unknown. Output shaft",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s25"
+          ],
+          "value": 2000.0,
+          "unit": "rpm"
+        },
+        {
+          "text": "Elevator maxVelocity. Code CAD ratio marked tentative, differs from team report. Code only, deployment unverified",
+          "basis": "team",
+          "src": [
+            "s26"
+          ],
+          "value": 2,
+          "unit": "m/s"
         }
       ],
       "design_types": [],
@@ -429,6 +475,18 @@
           {
             "id": "lift-travel",
             "fact": 2
+          },
+          {
+            "id": "output-reduction",
+            "fact": 5
+          },
+          {
+            "id": "output-free-rpm",
+            "fact": 6
+          },
+          {
+            "id": "linear-speed-limit",
+            "fact": 7
           }
         ]
       }
@@ -493,6 +551,34 @@
           "src": [
             "s8"
           ]
+        },
+        {
+          "text": "Arm. Motor turns per output turn",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ],
+          "value": 51,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Arm. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 51:1. Actual motor mode and load unknown. Angular speed",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s25"
+          ],
+          "value": 705.882353,
+          "unit": "deg/s"
+        },
+        {
+          "text": "Arm parameter 10 rad/s converted to degrees per second, check placeholders. Code only, deployment unverified",
+          "basis": "team",
+          "src": [
+            "s27"
+          ],
+          "value": 572.957795,
+          "unit": "deg/s"
         }
       ],
       "cost": [
@@ -512,7 +598,21 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "output-reduction",
+            "fact": 5
+          },
+          {
+            "id": "angular-free-speed",
+            "fact": 6
+          },
+          {
+            "id": "angular-speed-limit",
+            "fact": 7
+          }
+        ]
       }
     },
     {
@@ -893,6 +993,25 @@
           "src": [
             "s6"
           ]
+        },
+        {
+          "text": "Climb winch. Before 2:1 pulley. Motor turns per output turn",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ],
+          "value": 15,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Climb winch. Before 2:1 pulley. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 15:1. Actual motor mode and load unknown. Output shaft",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s25"
+          ],
+          "value": 400.0,
+          "unit": "rpm"
         }
       ],
       "cost": [
@@ -920,7 +1039,17 @@
             0,
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "output-reduction",
+            "fact": 4
+          },
+          {
+            "id": "output-free-rpm",
+            "fact": 5
+          }
+        ]
       }
     },
     {

@@ -35,6 +35,12 @@
       "url": "https://www.cybersonics.net/robots.html",
       "publisher": "cybersonics.net",
       "read": "2026-11-25"
+    },
+    "s6": {
+      "url": "https://github.com/Cybersonics/2024-Robot/blob/e69fbcb65e5c512b2e5eb6cbbf9b60af9179c2fa/src/main/java/frc/robot/Constants.java#L30",
+      "title": "Constants.java L30-L32 (2024-Robot)",
+      "publisher": "Cybersonics",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -122,6 +128,15 @@
           "src": [
             "s3"
           ]
+        },
+        {
+          "text": "Drive constant, half the 6 m/s physical parameter. Code only, deployment unverified",
+          "basis": "team",
+          "src": [
+            "s6"
+          ],
+          "value": 3,
+          "unit": "m/s"
         }
       ],
       "design_types": [],
@@ -154,7 +169,13 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "linear-speed-limit",
+            "fact": 2
+          }
+        ]
       }
     },
     {

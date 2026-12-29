@@ -329,6 +329,18 @@
       "url": "https://www.youtube.com/watch?v=xP2E3VtpTvo",
       "publisher": "YouTube",
       "read": "2026-12-28"
+    },
+    "s57": {
+      "url": "https://github.com/FRCTeam2910/2024CompetitionRobot-Public/blob/5ddd175c4fbab9441025789ee2ed669b7933fd37/src/main/java/frc/robot/config/Loki.java#L45",
+      "title": "Loki.java L45-L46 (2024CompetitionRobot-Public)",
+      "publisher": "FRCTeam2910",
+      "read": "2026-12-29"
+    },
+    "s58": {
+      "url": "https://github.com/FRCTeam2910/2024CompetitionRobot-Public/blob/5ddd175c4fbab9441025789ee2ed669b7933fd37/src/main/java/frc/robot/config/Loki.java#L80",
+      "title": "Loki.java L80-L82 (2024CompetitionRobot-Public)",
+      "publisher": "FRCTeam2910",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -509,6 +521,24 @@
             "s56",
             "s5"
           ]
+        },
+        {
+          "text": "Loki drive gear product, other configurations excluded. Code only, deployment unverified",
+          "basis": "inference",
+          "src": [
+            "s57"
+          ],
+          "value": 5.357143,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Loki max speed parameter. Code only, deployment unverified",
+          "basis": "team",
+          "src": [
+            "s58"
+          ],
+          "value": 17.2,
+          "unit": "ft/s"
         }
       ],
       "design_types": [
@@ -542,7 +572,17 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "output-reduction",
+            "fact": 4
+          },
+          {
+            "id": "linear-speed-limit",
+            "fact": 5
+          }
+        ]
       }
     },
     {

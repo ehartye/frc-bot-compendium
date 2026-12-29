@@ -895,6 +895,44 @@
           ],
           "value": 73.5,
           "unit": "deg"
+        },
+        {
+          "text": "Turret. 40/8 times 100/10. Motor turns per output turn",
+          "basis": "inference",
+          "src": [
+            "s5"
+          ],
+          "value": 50,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Turret. 40/8 times 100/10. Ideal unloaded Kraken X44 trapezoidal reference at 7758 rpm and 50:1. Actual motor mode and load unknown. Angular speed",
+          "basis": "inference",
+          "src": [
+            "s5",
+            "s25"
+          ],
+          "value": 930.96,
+          "unit": "deg/s"
+        },
+        {
+          "text": "Hood. 40/8 times 155/10. Motor turns per output turn",
+          "basis": "inference",
+          "src": [
+            "s5"
+          ],
+          "value": 77.5,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Hood. 40/8 times 155/10. Ideal unloaded Kraken X44 trapezoidal reference at 7758 rpm and 77.5:1. Actual motor mode and load unknown. Angular speed",
+          "basis": "inference",
+          "src": [
+            "s5",
+            "s25"
+          ],
+          "value": 600.619355,
+          "unit": "deg/s"
         }
       ],
       "cost": [
@@ -974,6 +1012,22 @@
           {
             "id": "launch-angle-max",
             "fact": 11
+          },
+          {
+            "id": "output-reduction",
+            "fact": 12
+          },
+          {
+            "id": "angular-free-speed",
+            "fact": 13
+          },
+          {
+            "id": "output-reduction",
+            "fact": 14
+          },
+          {
+            "id": "angular-free-speed",
+            "fact": 15
           }
         ]
       }

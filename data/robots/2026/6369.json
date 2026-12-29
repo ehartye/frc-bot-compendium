@@ -41,6 +41,18 @@
       "url": "https://www.youtube.com/watch?v=FpoHvjmMULY",
       "publisher": "FUN Robotics Network (auto-caption transcript)",
       "read": "2026-11-25"
+    },
+    "s7": {
+      "url": "https://docs.wcproducts.com/welcome/frc-build-system/electronics-and-pneumatics/brushless-motors",
+      "title": "Brushless Motors, Kraken X60 and X44 trapezoidal free speeds",
+      "publisher": "WestCoast Products",
+      "read": "2026-12-29"
+    },
+    "s8": {
+      "url": "https://github.com/MercsMavs-MSA/2026-FRC-6369-Bravo/blob/1088a2841d96d94154f2b1cc715deb3a97c897c6/src/main/java/frc/robot/generated/TunerConstants.java#L75",
+      "title": "TunerConstants.java L75-L86 (2026-FRC-6369-Bravo)",
+      "publisher": "MercsMavs-MSA",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -150,6 +162,33 @@
           "src": [
             "s6"
           ]
+        },
+        {
+          "text": "TunerConstants in 2026-FRC-6369-Bravo, 12 V configuration speed parameter. Deployment and loaded speed unknown",
+          "basis": "team",
+          "src": [
+            "s8"
+          ],
+          "value": 5.12,
+          "unit": "m/s"
+        },
+        {
+          "text": "TunerConstants in 2026-FRC-6369-Bravo, 12 V configuration, effective wheel diameter from twice the 2 in radius. Calibration only",
+          "basis": "inference",
+          "src": [
+            "s8"
+          ],
+          "value": 4,
+          "unit": "in"
+        },
+        {
+          "text": "TunerConstants in 2026-FRC-6369-Bravo, 12 V configuration, drive motor turns per wheel turn",
+          "basis": "inference",
+          "src": [
+            "s8"
+          ],
+          "value": 6.026786,
+          "unit": "motor rev/output rev"
         }
       ],
       "design_types": [
@@ -167,7 +206,21 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "drive-gear-spec",
+            "fact": 2
+          },
+          {
+            "id": "wheel-diameter",
+            "fact": 3
+          },
+          {
+            "id": "output-reduction",
+            "fact": 4
+          }
+        ]
       }
     },
     {
@@ -502,6 +555,35 @@
           "src": [
             "s6"
           ]
+        },
+        {
+          "text": "Shooter drum. Rim only. Motor turns per output turn",
+          "basis": "inference",
+          "src": [
+            "s6"
+          ],
+          "value": 1,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Shooter drum. Rim only. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 1:1. Actual motor mode and load unknown. Output shaft",
+          "basis": "inference",
+          "src": [
+            "s6",
+            "s7"
+          ],
+          "value": 6000.0,
+          "unit": "rpm"
+        },
+        {
+          "text": "Shooter drum. Rim only. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 1:1. Actual motor mode and load unknown. Surface speed at 3 in nominal diameter, ignoring slip and wrap thickness",
+          "basis": "inference",
+          "src": [
+            "s6",
+            "s7"
+          ],
+          "value": 23.938936,
+          "unit": "m/s"
         }
       ],
       "design_types": [
@@ -525,7 +607,21 @@
           "facts": [
             4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "output-reduction",
+            "fact": 5
+          },
+          {
+            "id": "output-free-rpm",
+            "fact": 6
+          },
+          {
+            "id": "linear-free-speed",
+            "fact": 7
+          }
+        ]
       }
     },
     {

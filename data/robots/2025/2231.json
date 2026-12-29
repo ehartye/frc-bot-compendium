@@ -59,6 +59,12 @@
       "url": "https://www.chiefdelphi.com/t/493195/6",
       "publisher": "chiefdelphi.com",
       "read": "2026-11-25"
+    },
+    "s10": {
+      "url": "https://docs.wcproducts.com/welcome/frc-build-system/electronics-and-pneumatics/brushless-motors",
+      "title": "Brushless Motors, Kraken X60 and X44 trapezoidal free speeds",
+      "publisher": "WestCoast Products",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -402,6 +408,25 @@
           "src": [
             "s9"
           ]
+        },
+        {
+          "text": "End effector rotation. Motor turns per output turn",
+          "basis": "inference",
+          "src": [
+            "s5"
+          ],
+          "value": 95,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "End effector rotation. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 95:1. Actual motor mode and load unknown. Angular speed",
+          "basis": "inference",
+          "src": [
+            "s5",
+            "s10"
+          ],
+          "value": 378.947368,
+          "unit": "deg/s"
         }
       ],
       "cost": [
@@ -453,6 +478,14 @@
           {
             "id": "rotation-time",
             "fact": 3
+          },
+          {
+            "id": "output-reduction",
+            "fact": 11
+          },
+          {
+            "id": "angular-free-speed",
+            "fact": 12
           }
         ],
         "evidence": {
@@ -521,6 +554,25 @@
           "src": [
             "s5"
           ]
+        },
+        {
+          "text": "Elevator gearbox. Motor turns per output turn",
+          "basis": "inference",
+          "src": [
+            "s5"
+          ],
+          "value": 9.3,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Elevator gearbox. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 9.3:1. Actual motor mode and load unknown. Output shaft",
+          "basis": "inference",
+          "src": [
+            "s5",
+            "s10"
+          ],
+          "value": 645.16129,
+          "unit": "rpm"
         }
       ],
       "design_types": [],
@@ -533,6 +585,14 @@
           {
             "id": "extension-time",
             "fact": 1
+          },
+          {
+            "id": "output-reduction",
+            "fact": 4
+          },
+          {
+            "id": "output-free-rpm",
+            "fact": 5
           }
         ],
         "evidence": {
@@ -587,6 +647,25 @@
           "src": [
             "s5"
           ]
+        },
+        {
+          "text": "Climber gearbox. Motor turns per output turn",
+          "basis": "inference",
+          "src": [
+            "s5"
+          ],
+          "value": 21.6,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Climber gearbox. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 21.6:1. Actual motor mode and load unknown. Output shaft",
+          "basis": "inference",
+          "src": [
+            "s5",
+            "s10"
+          ],
+          "value": 277.777778,
+          "unit": "rpm"
         }
       ],
       "design_types": [
@@ -614,6 +693,14 @@
           {
             "id": "gear-ratio",
             "fact": 0
+          },
+          {
+            "id": "output-reduction",
+            "fact": 3
+          },
+          {
+            "id": "output-free-rpm",
+            "fact": 4
           }
         ],
         "patterns": [

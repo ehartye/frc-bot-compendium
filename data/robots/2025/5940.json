@@ -131,6 +131,18 @@
       "url": "https://github.com/BREAD5940/2025-Public/blob/b2bc1b5aa8d618fdc8a9eba3f2543d48cc522962/src/main/java/frc/robot/subsystems/indexer/Indexer.java#L74",
       "publisher": "BREAD5940",
       "read": "2026-12-29"
+    },
+    "s24": {
+      "url": "https://docs.wcproducts.com/welcome/frc-build-system/electronics-and-pneumatics/brushless-motors",
+      "title": "Brushless Motors, Kraken X60 and X44 trapezoidal free speeds",
+      "publisher": "WestCoast Products",
+      "read": "2026-12-29"
+    },
+    "s25": {
+      "url": "https://github.com/BREAD5940/2025-Public/blob/b2bc1b5aa8d618fdc8a9eba3f2543d48cc522962/src/main/java/frc/robot/constants/GammaTunerConstants.java#L96",
+      "title": "GammaTunerConstants.java L96-L107 (2025-Public)",
+      "publisher": "BREAD5940",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -245,6 +257,33 @@
           "src": [
             "s5"
           ]
+        },
+        {
+          "text": "GammaTunerConstants in 2025-Public, 12 V configuration speed parameter. Deployment and loaded speed unknown",
+          "basis": "team",
+          "src": [
+            "s25"
+          ],
+          "value": 4.68,
+          "unit": "m/s"
+        },
+        {
+          "text": "GammaTunerConstants in 2025-Public, 12 V configuration, effective wheel diameter from twice the 1.97075 in radius. Calibration only",
+          "basis": "inference",
+          "src": [
+            "s25"
+          ],
+          "value": 3.941508,
+          "unit": "in"
+        },
+        {
+          "text": "GammaTunerConstants in 2025-Public, 12 V configuration, drive motor turns per wheel turn",
+          "basis": "inference",
+          "src": [
+            "s25"
+          ],
+          "value": 6.821053,
+          "unit": "motor rev/output rev"
         }
       ],
       "design_types": [
@@ -260,6 +299,18 @@
           {
             "id": "free-speed",
             "fact": 0
+          },
+          {
+            "id": "drive-gear-spec",
+            "fact": 3
+          },
+          {
+            "id": "wheel-diameter",
+            "fact": 4
+          },
+          {
+            "id": "output-reduction",
+            "fact": 5
           }
         ],
         "evidence": {
@@ -676,6 +727,25 @@
           "src": [
             "s15"
           ]
+        },
+        {
+          "text": "Elevator gearbox. Motor turns per output turn",
+          "basis": "inference",
+          "src": [
+            "s5"
+          ],
+          "value": 7,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Elevator gearbox. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 7:1. Actual motor mode and load unknown. Output shaft",
+          "basis": "inference",
+          "src": [
+            "s5",
+            "s24"
+          ],
+          "value": 857.142857,
+          "unit": "rpm"
         }
       ],
       "design_types": [
@@ -715,6 +785,14 @@
           {
             "id": "extension-time",
             "fact": 0
+          },
+          {
+            "id": "output-reduction",
+            "fact": 6
+          },
+          {
+            "id": "output-free-rpm",
+            "fact": 7
           }
         ],
         "evidence": {
@@ -875,6 +953,44 @@
           "src": [
             "s20"
           ]
+        },
+        {
+          "text": "Algae side. Motor turns per roller turn",
+          "basis": "inference",
+          "src": [
+            "s5"
+          ],
+          "value": 6.66,
+          "unit": "motor rev/roller rev"
+        },
+        {
+          "text": "Algae side. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 6.66:1. Actual motor mode and load unknown. Roller shaft",
+          "basis": "inference",
+          "src": [
+            "s5",
+            "s24"
+          ],
+          "value": 900.900901,
+          "unit": "rpm"
+        },
+        {
+          "text": "Coral side. Motor turns per roller turn",
+          "basis": "inference",
+          "src": [
+            "s5"
+          ],
+          "value": 5.55,
+          "unit": "motor rev/roller rev"
+        },
+        {
+          "text": "Coral side. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 5.55:1. Actual motor mode and load unknown. Roller shaft",
+          "basis": "inference",
+          "src": [
+            "s5",
+            "s24"
+          ],
+          "value": 1081.081081,
+          "unit": "rpm"
         }
       ],
       "cost": [
@@ -911,7 +1027,25 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-reduction",
+            "fact": 7
+          },
+          {
+            "id": "roller-free-rpm",
+            "fact": 8
+          },
+          {
+            "id": "roller-reduction",
+            "fact": 9
+          },
+          {
+            "id": "roller-free-rpm",
+            "fact": 10
+          }
+        ]
       }
     },
     {

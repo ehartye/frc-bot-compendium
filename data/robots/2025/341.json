@@ -173,6 +173,24 @@
       "url": "https://www.youtube.com/watch?v=6DlGywSMCS4",
       "publisher": "Miss Daisy",
       "read": "2026-12-28"
+    },
+    "s29": {
+      "url": "https://docs.wcproducts.com/welcome/frc-build-system/electronics-and-pneumatics/brushless-motors",
+      "title": "Brushless Motors, Kraken X60 and X44 trapezoidal free speeds",
+      "publisher": "WestCoast Products",
+      "read": "2026-12-29"
+    },
+    "s30": {
+      "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java",
+      "title": "DCMotor.java v2024.3.2, getFalcon500, getNEO and getNeoVortex",
+      "publisher": "WPILib",
+      "read": "2026-12-29"
+    },
+    "s31": {
+      "url": "https://github.com/Team341/FRC2025-Public/blob/d7687079da0d0863cf31604b7e9762059888b5a5/src/main/java/frc/robot/generated/TunerConstants.java#L92",
+      "title": "TunerConstants.java L92-L103 (FRC2025-Public)",
+      "publisher": "Team341",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -336,6 +354,42 @@
           "src": [
             "s28"
           ]
+        },
+        {
+          "text": "TunerConstants in FRC2025-Public, 12 V configuration speed parameter. Deployment and loaded speed unknown",
+          "basis": "team",
+          "src": [
+            "s31"
+          ],
+          "value": 5.284,
+          "unit": "m/s"
+        },
+        {
+          "text": "TunerConstants in FRC2025-Public, 12 V configuration, effective wheel diameter from twice the 1.965 in radius. Calibration only",
+          "basis": "inference",
+          "src": [
+            "s31"
+          ],
+          "value": 3.93,
+          "unit": "in"
+        },
+        {
+          "text": "Team test comment pairs this chassis speed with 10.9 V max during battery drain. Load and method unspecified",
+          "basis": "team",
+          "src": [
+            "s31"
+          ],
+          "value": 4.8,
+          "unit": "m/s"
+        },
+        {
+          "text": "TunerConstants in FRC2025-Public, 12 V configuration, drive motor turns per wheel turn",
+          "basis": "inference",
+          "src": [
+            "s31"
+          ],
+          "value": 5.4,
+          "unit": "motor rev/output rev"
         }
       ],
       "design_types": [
@@ -351,6 +405,22 @@
           {
             "id": "drive-speed",
             "fact": 1
+          },
+          {
+            "id": "drive-gear-spec",
+            "fact": 4
+          },
+          {
+            "id": "wheel-diameter",
+            "fact": 5
+          },
+          {
+            "id": "drive-speed",
+            "fact": 6
+          },
+          {
+            "id": "output-reduction",
+            "fact": 7
           }
         ],
         "evidence": {
@@ -737,6 +807,44 @@
             "s21",
             "s22"
           ]
+        },
+        {
+          "text": "Claw. Later gearing. Motor turns per roller turn",
+          "basis": "inference",
+          "src": [
+            "s5"
+          ],
+          "value": 8.125,
+          "unit": "motor rev/roller rev"
+        },
+        {
+          "text": "Claw. Later gearing. Nominal diameter",
+          "basis": "team",
+          "src": [
+            "s5"
+          ],
+          "value": 2.25,
+          "unit": "in"
+        },
+        {
+          "text": "Claw. Later gearing. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 8.125:1. Actual motor mode and load unknown. Roller shaft",
+          "basis": "inference",
+          "src": [
+            "s5",
+            "s29"
+          ],
+          "value": 738.461538,
+          "unit": "rpm"
+        },
+        {
+          "text": "Claw. Later gearing. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 8.125:1. Actual motor mode and load unknown. Surface speed at 2.25 in nominal diameter, ignoring slip and wrap thickness",
+          "basis": "inference",
+          "src": [
+            "s5",
+            "s29"
+          ],
+          "value": 2.209748,
+          "unit": "m/s"
         }
       ],
       "cost": [
@@ -767,6 +875,22 @@
           {
             "id": "wheel-diameter",
             "fact": 0
+          },
+          {
+            "id": "roller-reduction",
+            "fact": 7
+          },
+          {
+            "id": "roller-diameter",
+            "fact": 8
+          },
+          {
+            "id": "roller-free-rpm",
+            "fact": 9
+          },
+          {
+            "id": "roller-free-speed",
+            "fact": 10
           }
         ],
         "evidence": {
@@ -850,6 +974,35 @@
           "src": [
             "s25"
           ]
+        },
+        {
+          "text": "Elevator spool. Cable only, carriage rigging excluded. Motor turns per output turn",
+          "basis": "inference",
+          "src": [
+            "s5"
+          ],
+          "value": 3,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Elevator spool. Cable only, carriage rigging excluded. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 3:1. Actual motor mode and load unknown. Output shaft",
+          "basis": "inference",
+          "src": [
+            "s5",
+            "s29"
+          ],
+          "value": 2000.0,
+          "unit": "rpm"
+        },
+        {
+          "text": "Elevator spool. Cable only, carriage rigging excluded. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 3:1. Actual motor mode and load unknown. Surface speed at 1.5 in nominal diameter, ignoring slip and wrap thickness",
+          "basis": "inference",
+          "src": [
+            "s5",
+            "s29"
+          ],
+          "value": 3.989823,
+          "unit": "m/s"
         }
       ],
       "cost": [
@@ -882,6 +1035,18 @@
           {
             "id": "lift-travel",
             "fact": 0
+          },
+          {
+            "id": "output-reduction",
+            "fact": 7
+          },
+          {
+            "id": "output-free-rpm",
+            "fact": 8
+          },
+          {
+            "id": "cable-free-speed",
+            "fact": 9
           }
         ]
       }
@@ -937,6 +1102,25 @@
             "s26",
             "s27"
           ]
+        },
+        {
+          "text": "Shoulder. Motor turns per output turn",
+          "basis": "inference",
+          "src": [
+            "s5"
+          ],
+          "value": 45,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Shoulder. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 45:1. Actual motor mode and load unknown. Angular speed",
+          "basis": "inference",
+          "src": [
+            "s5",
+            "s29"
+          ],
+          "value": 800.0,
+          "unit": "deg/s"
         }
       ],
       "design_types": [],
@@ -947,7 +1131,17 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "output-reduction",
+            "fact": 4
+          },
+          {
+            "id": "angular-free-speed",
+            "fact": 5
+          }
+        ]
       }
     },
     {
@@ -998,6 +1192,25 @@
           ],
           "value": 0.75,
           "unit": "in"
+        },
+        {
+          "text": "Wrist. Motor turns per output turn",
+          "basis": "inference",
+          "src": [
+            "s5"
+          ],
+          "value": 21.4,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Wrist. Ideal unloaded Falcon 500 non-FOC reference at 6380 rpm and 21.4:1. Actual motor mode and load unknown. Angular speed",
+          "basis": "inference",
+          "src": [
+            "s5",
+            "s30"
+          ],
+          "value": 1788.785047,
+          "unit": "deg/s"
         }
       ],
       "design_types": [],
@@ -1006,6 +1219,14 @@
           {
             "id": "angle-travel",
             "fact": 0
+          },
+          {
+            "id": "output-reduction",
+            "fact": 3
+          },
+          {
+            "id": "angular-free-speed",
+            "fact": 4
           }
         ],
         "evidence": {

@@ -365,6 +365,12 @@
       "url": "https://github.com/wildstang/2025_111_robot_software/blob/4cb46cedf183a41e9f00d44f76bebf23d385d195/src/main/java/org/wildstang/sample/subsystems/Superstructure/SuperstructureSubsystem.java",
       "publisher": "Team 111 on GitHub",
       "read": "2026-12-29"
+    },
+    "s61": {
+      "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java",
+      "title": "DCMotor.java v2024.3.2, getFalcon500, getNEO and getNeoVortex",
+      "publisher": "WPILib",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -594,6 +600,25 @@
           "src": [
             "s55"
           ]
+        },
+        {
+          "text": "Intake design. Motor turns per roller turn",
+          "basis": "inference",
+          "src": [
+            "s42"
+          ],
+          "value": 3.3,
+          "unit": "motor rev/roller rev"
+        },
+        {
+          "text": "Intake design. Ideal unloaded NEO reference at 5676 rpm and 3.3:1. Actual motor mode and load unknown. Roller shaft",
+          "basis": "inference",
+          "src": [
+            "s42",
+            "s61"
+          ],
+          "value": 1720.0,
+          "unit": "rpm"
         }
       ],
       "cost": [
@@ -678,7 +703,17 @@
           "facts": [
             8
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-reduction",
+            "fact": 11
+          },
+          {
+            "id": "roller-free-rpm",
+            "fact": 12
+          }
+        ]
       }
     },
     {
@@ -1001,6 +1036,38 @@
           ],
           "value": 0.624,
           "unit": "s"
+        },
+        {
+          "text": "Lift drum. Nominal cable speed only. Motor turns per output turn",
+          "basis": "inference",
+          "src": [
+            "s10",
+            "s47"
+          ],
+          "value": 5,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Lift drum. Nominal cable speed only. Ideal unloaded NEO Vortex reference at 6784 rpm and 5:1. Actual motor mode and load unknown. Output shaft",
+          "basis": "inference",
+          "src": [
+            "s10",
+            "s47",
+            "s61"
+          ],
+          "value": 1356.8,
+          "unit": "rpm"
+        },
+        {
+          "text": "Lift drum. Nominal cable speed only. Ideal unloaded NEO Vortex reference at 6784 rpm and 5:1. Actual motor mode and load unknown. Surface speed at 2 in nominal diameter, ignoring slip and wrap thickness",
+          "basis": "inference",
+          "src": [
+            "s10",
+            "s47",
+            "s61"
+          ],
+          "value": 3.608928,
+          "unit": "m/s"
         }
       ],
       "cost": [
@@ -1036,6 +1103,18 @@
           {
             "id": "position-95-time",
             "fact": 8
+          },
+          {
+            "id": "output-reduction",
+            "fact": 9
+          },
+          {
+            "id": "output-free-rpm",
+            "fact": 10
+          },
+          {
+            "id": "cable-free-speed",
+            "fact": 11
           }
         ]
       }

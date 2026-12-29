@@ -317,6 +317,24 @@
       "url": "https://www.youtube.com/watch?v=Tbclswg5LmA",
       "publisher": "LynkFRC | 9496",
       "read": "2026-12-28"
+    },
+    "s55": {
+      "url": "https://github.com/LynkRobotics/RobotCode2026Public/blob/6f60fc922916c545dad909ee42fa715b992a41e5/src/main/java/frc/robot/subsystems/swerve/SwerveConstants.java#L90",
+      "title": "SwerveConstants.java L90-L92 (RobotCode2026Public)",
+      "publisher": "LynkRobotics",
+      "read": "2026-12-29"
+    },
+    "s56": {
+      "url": "https://github.com/LynkRobotics/RobotCode2026Public/blob/6f60fc922916c545dad909ee42fa715b992a41e5/src/main/java/frc/robot/subsystems/shooter/ShooterConstants.java#L18",
+      "title": "ShooterConstants.java L18-L20 (RobotCode2026Public)",
+      "publisher": "LynkRobotics",
+      "read": "2026-12-29"
+    },
+    "s57": {
+      "url": "https://github.com/LynkRobotics/RobotCode2026Public/blob/6f60fc922916c545dad909ee42fa715b992a41e5/src/main/java/frc/robot/subsystems/shooter/Shooter.java#L109",
+      "title": "Shooter.java L109-L123 (RobotCode2026Public)",
+      "publisher": "LynkRobotics",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -798,6 +816,16 @@
           "src": [
             "s54"
           ]
+        },
+        {
+          "text": "Shooter idle request, controller reference only. Flywheel shaft scaling unverified",
+          "basis": "team",
+          "src": [
+            "s56",
+            "s57"
+          ],
+          "value": 2000,
+          "unit": "rpm"
         }
       ],
       "design_types": [
@@ -815,7 +843,13 @@
           "facts": [
             6
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "output-rpm-command",
+            "fact": 9
+          }
+        ]
       }
     },
     {
@@ -982,6 +1016,15 @@
             "s23",
             "s24"
           ]
+        },
+        {
+          "text": "Swerve maximum speed parameter. Code only, deployment unverified",
+          "basis": "team",
+          "src": [
+            "s55"
+          ],
+          "value": 14.4,
+          "unit": "ft/s"
         }
       ],
       "cost": [
@@ -1024,7 +1067,13 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "linear-speed-limit",
+            "fact": 2
+          }
+        ]
       }
     },
     {

@@ -311,6 +311,12 @@
       "url": "https://www.youtube.com/watch?v=zMFky_YAr40",
       "publisher": "frc2056",
       "read": "2026-12-28"
+    },
+    "s52": {
+      "url": "https://docs.wcproducts.com/welcome/frc-build-system/electronics-and-pneumatics/brushless-motors",
+      "title": "Brushless Motors, Kraken X60 and X44 trapezoidal free speeds",
+      "publisher": "WestCoast Products",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -656,6 +662,25 @@
           "src": [
             "s28"
           ]
+        },
+        {
+          "text": "Intake pivot. Motor turns per output turn",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ],
+          "value": 51,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Intake pivot. Ideal unloaded Kraken X44 trapezoidal reference at 7758 rpm and 51:1. Actual motor mode and load unknown. Angular speed",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s52"
+          ],
+          "value": 912.705882,
+          "unit": "deg/s"
         }
       ],
       "cost": [
@@ -710,7 +735,17 @@
           "facts": [
             5
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "output-reduction",
+            "fact": 9
+          },
+          {
+            "id": "angular-free-speed",
+            "fact": 10
+          }
+        ]
       }
     },
     {
@@ -770,6 +805,25 @@
           "src": [
             "s51"
           ]
+        },
+        {
+          "text": "Straightenator wheel. Motor turns per roller turn",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ],
+          "value": 3,
+          "unit": "motor rev/roller rev"
+        },
+        {
+          "text": "Straightenator wheel. Ideal unloaded Kraken X44 trapezoidal reference at 7758 rpm and 3:1. Actual motor mode and load unknown. Roller shaft",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s52"
+          ],
+          "value": 2586.0,
+          "unit": "rpm"
         }
       ],
       "cost": [
@@ -820,7 +874,17 @@
           "facts": [
             4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-reduction",
+            "fact": 5
+          },
+          {
+            "id": "roller-free-rpm",
+            "fact": 6
+          }
+        ]
       }
     },
     {
@@ -1001,6 +1065,63 @@
           "src": [
             "s32"
           ]
+        },
+        {
+          "text": "Gripper arm. Motor turns per output turn",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ],
+          "value": 59,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Gripper arm. Ideal unloaded Kraken X44 trapezoidal reference at 7758 rpm and 59:1. Actual motor mode and load unknown. Angular speed",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s52"
+          ],
+          "value": 788.949153,
+          "unit": "deg/s"
+        },
+        {
+          "text": "Algae wheels. Motor turns per roller turn",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ],
+          "value": 19.5,
+          "unit": "motor rev/roller rev"
+        },
+        {
+          "text": "Algae wheels. Nominal diameter",
+          "basis": "team",
+          "src": [
+            "s4"
+          ],
+          "value": 3,
+          "unit": "in"
+        },
+        {
+          "text": "Algae wheels. Ideal unloaded Kraken X44 trapezoidal reference at 7758 rpm and 19.5:1. Actual motor mode and load unknown. Roller shaft",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s52"
+          ],
+          "value": 397.846154,
+          "unit": "rpm"
+        },
+        {
+          "text": "Algae wheels. Ideal unloaded Kraken X44 trapezoidal reference at 7758 rpm and 19.5:1. Actual motor mode and load unknown. Surface speed at 3 in nominal diameter, ignoring slip and wrap thickness",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s52"
+          ],
+          "value": 1.587336,
+          "unit": "m/s"
         }
       ],
       "cost": [
@@ -1041,7 +1162,33 @@
           "facts": [
             9
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "output-reduction",
+            "fact": 11
+          },
+          {
+            "id": "angular-free-speed",
+            "fact": 12
+          },
+          {
+            "id": "roller-reduction",
+            "fact": 13
+          },
+          {
+            "id": "roller-diameter",
+            "fact": 14
+          },
+          {
+            "id": "roller-free-rpm",
+            "fact": 15
+          },
+          {
+            "id": "roller-free-speed",
+            "fact": 16
+          }
+        ]
       }
     },
     {
@@ -1130,6 +1277,35 @@
           "src": [
             "s34"
           ]
+        },
+        {
+          "text": "Elevator pulley. 30 teeth at 5 mm pitch. Belt only. Motor turns per output turn",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ],
+          "value": 5,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Elevator pulley. 30 teeth at 5 mm pitch. Belt only. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 5:1. Actual motor mode and load unknown. Output shaft",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s52"
+          ],
+          "value": 1200.0,
+          "unit": "rpm"
+        },
+        {
+          "text": "Elevator pulley. 30 teeth at 5 mm pitch. Belt only. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 5:1. Actual motor mode and load unknown. Belt speed, 0.15 m per turn",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s52"
+          ],
+          "value": 3.0,
+          "unit": "m/s"
         }
       ],
       "design_types": [
@@ -1159,6 +1335,18 @@
           {
             "id": "extension-time",
             "fact": 1
+          },
+          {
+            "id": "output-reduction",
+            "fact": 9
+          },
+          {
+            "id": "output-free-rpm",
+            "fact": 10
+          },
+          {
+            "id": "cable-free-speed",
+            "fact": 11
           }
         ],
         "patterns": [
@@ -1255,6 +1443,35 @@
           "src": [
             "s30"
           ]
+        },
+        {
+          "text": "Climber spool. Bare spool, cable only. Motor turns per output turn",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ],
+          "value": 18,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Climber spool. Bare spool, cable only. Ideal unloaded Kraken X44 trapezoidal reference at 7758 rpm and 18:1. Actual motor mode and load unknown. Output shaft",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s52"
+          ],
+          "value": 431.0,
+          "unit": "rpm"
+        },
+        {
+          "text": "Climber spool. Bare spool, cable only. Ideal unloaded Kraken X44 trapezoidal reference at 7758 rpm and 18:1. Actual motor mode and load unknown. Surface speed at 0.75 in nominal diameter, ignoring slip and wrap thickness",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s52"
+          ],
+          "value": 0.429903,
+          "unit": "m/s"
         }
       ],
       "design_types": [
@@ -1287,7 +1504,21 @@
             0,
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "output-reduction",
+            "fact": 7
+          },
+          {
+            "id": "output-free-rpm",
+            "fact": 8
+          },
+          {
+            "id": "cable-free-speed",
+            "fact": 9
+          }
+        ]
       }
     },
     {

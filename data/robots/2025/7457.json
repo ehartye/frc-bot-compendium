@@ -35,6 +35,12 @@
       "url": "https://www.youtube.com/watch?v=6BZlD7MsDrE",
       "publisher": "FUN Robotics Network",
       "read": "2026-11-25"
+    },
+    "s6": {
+      "url": "https://github.com/suPURDUEper/2025-Robot-Code/blob/232ba757f59beb7154997c5ddc91534ed4080768/src/main/java/org/supurdueper/robot2025/subsystems/drive/generated/TunerConstants.java#L76",
+      "title": "TunerConstants.java L76-L117 (2025-Robot-Code)",
+      "publisher": "suPURDUEper",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -129,6 +135,33 @@
           "src": [
             "s5"
           ]
+        },
+        {
+          "text": "TunerConstants in 2025-Robot-Code, 12 V configuration speed parameter. Deployment and loaded speed unknown",
+          "basis": "team",
+          "src": [
+            "s6"
+          ],
+          "value": 4.45,
+          "unit": "m/s"
+        },
+        {
+          "text": "TunerConstants in 2025-Robot-Code, 12 V configuration, effective wheel diameter from twice the 2 in radius. Calibration only",
+          "basis": "inference",
+          "src": [
+            "s6"
+          ],
+          "value": 4,
+          "unit": "in"
+        },
+        {
+          "text": "TunerConstants in 2025-Robot-Code, 12 V configuration, drive motor turns per wheel turn",
+          "basis": "inference",
+          "src": [
+            "s6"
+          ],
+          "value": 6.746032,
+          "unit": "motor rev/output rev"
         }
       ],
       "design_types": [],
@@ -139,7 +172,21 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "drive-gear-spec",
+            "fact": 1
+          },
+          {
+            "id": "wheel-diameter",
+            "fact": 2
+          },
+          {
+            "id": "output-reduction",
+            "fact": 3
+          }
+        ]
       }
     },
     {

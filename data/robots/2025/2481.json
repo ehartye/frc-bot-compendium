@@ -59,6 +59,18 @@
       "url": "https://www.chiefdelphi.com/t/498753/11",
       "publisher": "chiefdelphi.com",
       "read": "2026-11-25"
+    },
+    "s10": {
+      "url": "https://docs.wcproducts.com/welcome/frc-build-system/electronics-and-pneumatics/brushless-motors",
+      "title": "Brushless Motors, Kraken X60 and X44 trapezoidal free speeds",
+      "publisher": "WestCoast Products",
+      "read": "2026-12-29"
+    },
+    "s11": {
+      "url": "https://github.com/Frc2481/frc-2025/blob/c9adb4743d35acff3b807cdb5bf83cdeccd0470e/TunerConstantsComp.java#L82",
+      "title": "TunerConstantsComp.java L82-L93 (frc-2025)",
+      "publisher": "Frc2481",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -167,6 +179,33 @@
           "src": [
             "s8"
           ]
+        },
+        {
+          "text": "TunerConstantsComp in frc-2025, 12 V configuration speed parameter. Deployment and loaded speed unknown",
+          "basis": "team",
+          "src": [
+            "s11"
+          ],
+          "value": 7.09,
+          "unit": "m/s"
+        },
+        {
+          "text": "TunerConstantsComp in frc-2025, 12 V configuration, effective wheel diameter from twice the 2 in radius. Calibration only",
+          "basis": "inference",
+          "src": [
+            "s11"
+          ],
+          "value": 4,
+          "unit": "in"
+        },
+        {
+          "text": "TunerConstantsComp in frc-2025, 12 V configuration, drive motor turns per wheel turn",
+          "basis": "inference",
+          "src": [
+            "s11"
+          ],
+          "value": 4.5,
+          "unit": "motor rev/output rev"
         }
       ],
       "design_types": [
@@ -192,7 +231,21 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "drive-gear-spec",
+            "fact": 3
+          },
+          {
+            "id": "wheel-diameter",
+            "fact": 4
+          },
+          {
+            "id": "output-reduction",
+            "fact": 5
+          }
+        ]
       }
     },
     {
@@ -483,6 +536,25 @@
           "src": [
             "s4"
           ]
+        },
+        {
+          "text": "Elevator sprocket. Approximate later gearing. Motor turns per output turn",
+          "basis": "inference",
+          "src": [
+            "s9"
+          ],
+          "value": 6,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Elevator sprocket. Approximate later gearing. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 6:1. Actual motor mode and load unknown. Output shaft",
+          "basis": "inference",
+          "src": [
+            "s9",
+            "s10"
+          ],
+          "value": 1000.0,
+          "unit": "rpm"
         }
       ],
       "cost": [
@@ -557,7 +629,17 @@
           "facts": [
             7
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "output-reduction",
+            "fact": 8
+          },
+          {
+            "id": "output-free-rpm",
+            "fact": 9
+          }
+        ]
       }
     },
     {

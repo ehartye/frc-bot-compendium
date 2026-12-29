@@ -119,6 +119,18 @@
       "url": "https://www.youtube.com/watch?v=AaAfX_DwbJ0",
       "publisher": "FRC Team 4613 - Barker Redbacks",
       "read": "2026-12-28"
+    },
+    "s20": {
+      "url": "https://github.com/Team4613-BarkerRedbacks/Crescendo2024-Public/blob/96a41b27c00cda5a9f44eb55f2667b59299e9515/Robot/Scorpion/src/main/java/redbacks/robot/scorpion/subsystems/drivetrain/ScorpionDrivetrainConstants.java#L55",
+      "title": "ScorpionDrivetrainConstants.java L55-L57 (Crescendo2024-Public)",
+      "publisher": "Team4613-BarkerRedbacks",
+      "read": "2026-12-29"
+    },
+    "s21": {
+      "url": "https://github.com/Team4613-BarkerRedbacks/Crescendo2024-Public/blob/96a41b27c00cda5a9f44eb55f2667b59299e9515/Robot/Scorpion/src/main/java/redbacks/robot/scorpion/subsystems/drivetrain/ScorpionDrivetrainConstants.java#L45",
+      "title": "ScorpionDrivetrainConstants.java L45-L46 (Crescendo2024-Public)",
+      "publisher": "Team4613-BarkerRedbacks",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -272,6 +284,24 @@
           "src": [
             "s19"
           ]
+        },
+        {
+          "text": "Scorpion maximum translation. Code only, deployment unverified",
+          "basis": "team",
+          "src": [
+            "s20"
+          ],
+          "value": 6.1,
+          "unit": "m/s"
+        },
+        {
+          "text": "Scorpion drive gear ratio. Code only, deployment unverified",
+          "basis": "inference",
+          "src": [
+            "s21"
+          ],
+          "value": 5.357143,
+          "unit": "motor rev/output rev"
         }
       ],
       "design_types": [
@@ -289,7 +319,17 @@
           "facts": [
             7
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "linear-speed-limit",
+            "fact": 8
+          },
+          {
+            "id": "output-reduction",
+            "fact": 9
+          }
+        ]
       }
     },
     {

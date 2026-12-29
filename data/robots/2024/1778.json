@@ -95,6 +95,12 @@
       "url": "https://www.youtube.com/watch?v=A6M1BSTaMFw",
       "publisher": "Chill Out 1778",
       "read": "2026-12-28"
+    },
+    "s16": {
+      "url": "https://github.com/FIRST1778/2024-Robot-Code-Public/blob/955a9bc8c76fa185c61ccde67af98b8f45785730/src/main/java/org/chillout1778/Constants.kt#L48",
+      "title": "Constants.kt L48-L51 (2024-Robot-Code-Public)",
+      "publisher": "FIRST1778",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -491,6 +497,15 @@
           "src": [
             "s11"
           ]
+        },
+        {
+          "text": "Climber, reciprocal of 12/40 times 18/56. Code only, deployment unverified",
+          "basis": "inference",
+          "src": [
+            "s16"
+          ],
+          "value": 10.37037,
+          "unit": "motor rev/output rev"
         }
       ],
       "design_types": [],
@@ -509,7 +524,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "output-reduction",
+            "fact": 2
+          }
+        ]
       }
     },
     {

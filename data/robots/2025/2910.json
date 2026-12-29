@@ -539,6 +539,36 @@
       "url": "https://www.chiefdelphi.com/t/494648/169",
       "publisher": "chiefdelphi.com",
       "read": "2026-11-25"
+    },
+    "s91": {
+      "url": "https://docs.wcproducts.com/welcome/frc-build-system/electronics-and-pneumatics/brushless-motors",
+      "title": "Brushless Motors, Kraken X60 and X44 trapezoidal free speeds",
+      "publisher": "WestCoast Products",
+      "read": "2026-12-29"
+    },
+    "s92": {
+      "url": "https://github.com/FRCTeam2910/2025CompetitionRobot-Public/blob/1b9e161c7719da0522ec826e2a48d2afb63232a5/src/main/java/org/frc2910/robot/constants/Constants.java#L229",
+      "title": "Constants.java L229-L230 (2025CompetitionRobot-Public)",
+      "publisher": "FRCTeam2910",
+      "read": "2026-12-29"
+    },
+    "s93": {
+      "url": "https://github.com/FRCTeam2910/2025CompetitionRobot-Public/blob/1b9e161c7719da0522ec826e2a48d2afb63232a5/src/main/java/org/frc2910/robot/constants/Constants.java#L208",
+      "title": "Constants.java L208-L210 (2025CompetitionRobot-Public)",
+      "publisher": "FRCTeam2910",
+      "read": "2026-12-29"
+    },
+    "s94": {
+      "url": "https://github.com/FRCTeam2910/2025CompetitionRobot-Public/blob/1b9e161c7719da0522ec826e2a48d2afb63232a5/src/main/java/org/frc2910/robot/constants/Constants.java#L211",
+      "title": "Constants.java L211-L213 (2025CompetitionRobot-Public)",
+      "publisher": "FRCTeam2910",
+      "read": "2026-12-29"
+    },
+    "s95": {
+      "url": "https://github.com/FRCTeam2910/2025CompetitionRobot-Public/blob/1b9e161c7719da0522ec826e2a48d2afb63232a5/src/main/java/org/frc2910/robot/constants/Constants.java#L214",
+      "title": "Constants.java L214-L216 (2025CompetitionRobot-Public)",
+      "publisher": "FRCTeam2910",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -942,6 +972,34 @@
           "src": [
             "s13"
           ]
+        },
+        {
+          "text": "Pivot. Motor turns per output turn",
+          "basis": "inference",
+          "src": [
+            "s6"
+          ],
+          "value": 120.83,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Pivot. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 120.83:1. Actual motor mode and load unknown. Angular speed",
+          "basis": "inference",
+          "src": [
+            "s6",
+            "s91"
+          ],
+          "value": 297.939253,
+          "unit": "deg/s"
+        },
+        {
+          "text": "Shoulder profile input. Code only, deployment unverified",
+          "basis": "team",
+          "src": [
+            "s93"
+          ],
+          "value": 1000,
+          "unit": "deg/s"
         }
       ],
       "design_types": [
@@ -957,6 +1015,18 @@
           {
             "id": "gear-ratio",
             "fact": 1
+          },
+          {
+            "id": "output-reduction",
+            "fact": 10
+          },
+          {
+            "id": "angular-free-speed",
+            "fact": 11
+          },
+          {
+            "id": "angular-speed-limit",
+            "fact": 12
           }
         ],
         "evidence": {
@@ -1074,6 +1144,38 @@
           "src": [
             "s13"
           ]
+        },
+        {
+          "text": "Extension gearbox. Stationary pivot, coupling excluded. Motor turns per output turn",
+          "basis": "inference",
+          "src": [
+            "s6",
+            "s41",
+            "s42"
+          ],
+          "value": 6.28,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Extension gearbox. Stationary pivot, coupling excluded. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 6.28:1. Actual motor mode and load unknown. Output shaft",
+          "basis": "inference",
+          "src": [
+            "s6",
+            "s41",
+            "s42",
+            "s91"
+          ],
+          "value": 955.414013,
+          "unit": "rpm"
+        },
+        {
+          "text": "Arm extension profile input. Code only, deployment unverified",
+          "basis": "team",
+          "src": [
+            "s95"
+          ],
+          "value": 200,
+          "unit": "in/s"
         }
       ],
       "cost": [
@@ -1149,6 +1251,18 @@
           {
             "id": "gear-ratio",
             "fact": 1
+          },
+          {
+            "id": "output-reduction",
+            "fact": 11
+          },
+          {
+            "id": "output-free-rpm",
+            "fact": 12
+          },
+          {
+            "id": "linear-speed-limit",
+            "fact": 13
           }
         ],
         "patterns": [
@@ -1230,6 +1344,36 @@
           "src": [
             "s52"
           ]
+        },
+        {
+          "text": "Wrist. Code gearing, reported motor. Same build unconfirmed. Motor turns per output turn",
+          "basis": "inference",
+          "src": [
+            "s92",
+            "s6"
+          ],
+          "value": 55.709877,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Wrist. Code gearing, reported motor. Same build unconfirmed. Ideal unloaded Kraken X44 trapezoidal reference at 7758 rpm and 55.7099:1. Actual motor mode and load unknown. Angular speed",
+          "basis": "inference",
+          "src": [
+            "s92",
+            "s6",
+            "s91"
+          ],
+          "value": 835.543047,
+          "unit": "deg/s"
+        },
+        {
+          "text": "Wrist profile input. Code only, deployment unverified",
+          "basis": "team",
+          "src": [
+            "s94"
+          ],
+          "value": 2000,
+          "unit": "deg/s"
         }
       ],
       "cost": [
@@ -1278,7 +1422,21 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "output-reduction",
+            "fact": 5
+          },
+          {
+            "id": "angular-free-speed",
+            "fact": 6
+          },
+          {
+            "id": "angular-speed-limit",
+            "fact": 7
+          }
+        ]
       }
     },
     {
@@ -1470,6 +1628,25 @@
           "src": [
             "s62"
           ]
+        },
+        {
+          "text": "Lower algae roller. Approximate ratio. Motor turns per roller turn",
+          "basis": "inference",
+          "src": [
+            "s62"
+          ],
+          "value": 7.1,
+          "unit": "motor rev/roller rev"
+        },
+        {
+          "text": "Lower algae roller. Approximate ratio. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 7.1:1. Actual motor mode and load unknown. Roller shaft",
+          "basis": "inference",
+          "src": [
+            "s62",
+            "s91"
+          ],
+          "value": 845.070423,
+          "unit": "rpm"
         }
       ],
       "cost": [
@@ -1513,7 +1690,17 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-reduction",
+            "fact": 3
+          },
+          {
+            "id": "roller-free-rpm",
+            "fact": 4
+          }
+        ]
       }
     },
     {

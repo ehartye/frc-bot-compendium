@@ -179,6 +179,12 @@
       "url": "https://www.youtube.com/watch?v=9VpVZiApRFw",
       "publisher": "Team 4414 : HighTide",
       "read": "2026-12-28"
+    },
+    "s31": {
+      "url": "https://docs.wcproducts.com/welcome/frc-build-system/electronics-and-pneumatics/brushless-motors",
+      "title": "Brushless Motors, Kraken X60 and X44 trapezoidal free speeds",
+      "publisher": "WestCoast Products",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -579,6 +585,82 @@
           "src": [
             "s15"
           ]
+        },
+        {
+          "text": "Primary intake. Motor turns per roller turn",
+          "basis": "inference",
+          "src": [
+            "s7"
+          ],
+          "value": 3.45,
+          "unit": "motor rev/roller rev"
+        },
+        {
+          "text": "Primary intake. Nominal diameter",
+          "basis": "team",
+          "src": [
+            "s7"
+          ],
+          "value": 3,
+          "unit": "in"
+        },
+        {
+          "text": "Primary intake. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 3.45:1. Actual motor mode and load unknown. Roller shaft",
+          "basis": "inference",
+          "src": [
+            "s7",
+            "s31"
+          ],
+          "value": 1739.130435,
+          "unit": "rpm"
+        },
+        {
+          "text": "Primary intake. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 3.45:1. Actual motor mode and load unknown. Surface speed at 3 in nominal diameter, ignoring slip and wrap thickness",
+          "basis": "inference",
+          "src": [
+            "s7",
+            "s31"
+          ],
+          "value": 6.938822,
+          "unit": "m/s"
+        },
+        {
+          "text": "Bottom intake. Motor turns per roller turn",
+          "basis": "inference",
+          "src": [
+            "s7"
+          ],
+          "value": 1.5,
+          "unit": "motor rev/roller rev"
+        },
+        {
+          "text": "Bottom intake. Nominal diameter",
+          "basis": "team",
+          "src": [
+            "s7"
+          ],
+          "value": 1.5,
+          "unit": "in"
+        },
+        {
+          "text": "Bottom intake. Ideal unloaded Kraken X44 trapezoidal reference at 7758 rpm and 1.5:1. Actual motor mode and load unknown. Roller shaft",
+          "basis": "inference",
+          "src": [
+            "s7",
+            "s31"
+          ],
+          "value": 5172.0,
+          "unit": "rpm"
+        },
+        {
+          "text": "Bottom intake. Ideal unloaded Kraken X44 trapezoidal reference at 7758 rpm and 1.5:1. Actual motor mode and load unknown. Surface speed at 1.5 in nominal diameter, ignoring slip and wrap thickness",
+          "basis": "inference",
+          "src": [
+            "s7",
+            "s31"
+          ],
+          "value": 10.317681,
+          "unit": "m/s"
         }
       ],
       "cost": [
@@ -626,7 +708,41 @@
             6,
             9
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-reduction",
+            "fact": 10
+          },
+          {
+            "id": "roller-diameter",
+            "fact": 11
+          },
+          {
+            "id": "roller-free-rpm",
+            "fact": 12
+          },
+          {
+            "id": "roller-free-speed",
+            "fact": 13
+          },
+          {
+            "id": "roller-reduction",
+            "fact": 14
+          },
+          {
+            "id": "roller-diameter",
+            "fact": 15
+          },
+          {
+            "id": "roller-free-rpm",
+            "fact": 16
+          },
+          {
+            "id": "roller-free-speed",
+            "fact": 17
+          }
+        ]
       }
     },
     {
@@ -861,6 +977,44 @@
           "src": [
             "s14"
           ]
+        },
+        {
+          "text": "Dye rotor. Motor turns per output turn",
+          "basis": "inference",
+          "src": [
+            "s7"
+          ],
+          "value": 36.4,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Dye rotor. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 36.4:1. Actual motor mode and load unknown. Output shaft",
+          "basis": "inference",
+          "src": [
+            "s7",
+            "s31"
+          ],
+          "value": 164.835165,
+          "unit": "rpm"
+        },
+        {
+          "text": "Feeder wheels. Motor turns per roller turn",
+          "basis": "inference",
+          "src": [
+            "s7"
+          ],
+          "value": 2.5,
+          "unit": "motor rev/roller rev"
+        },
+        {
+          "text": "Feeder wheels. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 2.5:1. Actual motor mode and load unknown. Roller shaft",
+          "basis": "inference",
+          "src": [
+            "s7",
+            "s31"
+          ],
+          "value": 2400.0,
+          "unit": "rpm"
         }
       ],
       "design_types": [
@@ -906,7 +1060,25 @@
           "facts": [
             6
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "output-reduction",
+            "fact": 13
+          },
+          {
+            "id": "output-free-rpm",
+            "fact": 14
+          },
+          {
+            "id": "roller-reduction",
+            "fact": 15
+          },
+          {
+            "id": "roller-free-rpm",
+            "fact": 16
+          }
+        ]
       }
     },
     {
@@ -1009,6 +1181,54 @@
           "src": [
             "s14"
           ]
+        },
+        {
+          "text": "Flywheel. Rim speed only. Motor turns per output turn",
+          "basis": "inference",
+          "src": [
+            "s7"
+          ],
+          "value": 1,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Flywheel. Rim speed only. Ideal unloaded Kraken X44 trapezoidal reference at 7758 rpm and 1:1. Actual motor mode and load unknown. Output shaft",
+          "basis": "inference",
+          "src": [
+            "s7",
+            "s31"
+          ],
+          "value": 7758.0,
+          "unit": "rpm"
+        },
+        {
+          "text": "Flywheel. Rim speed only. Ideal unloaded Kraken X44 trapezoidal reference at 7758 rpm and 1:1. Actual motor mode and load unknown. Surface speed at 3 in nominal diameter, ignoring slip and wrap thickness",
+          "basis": "inference",
+          "src": [
+            "s7",
+            "s31"
+          ],
+          "value": 30.953044,
+          "unit": "m/s"
+        },
+        {
+          "text": "Hood. Motor turns per output turn",
+          "basis": "inference",
+          "src": [
+            "s7"
+          ],
+          "value": 85.3,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Hood. Ideal unloaded Kraken X44 trapezoidal reference at 7758 rpm and 85.3:1. Actual motor mode and load unknown. Angular speed",
+          "basis": "inference",
+          "src": [
+            "s7",
+            "s31"
+          ],
+          "value": 545.697538,
+          "unit": "deg/s"
         }
       ],
       "design_types": [
@@ -1054,7 +1274,29 @@
           "facts": [
             10
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "output-reduction",
+            "fact": 11
+          },
+          {
+            "id": "output-free-rpm",
+            "fact": 12
+          },
+          {
+            "id": "linear-free-speed",
+            "fact": 13
+          },
+          {
+            "id": "output-reduction",
+            "fact": 14
+          },
+          {
+            "id": "angular-free-speed",
+            "fact": 15
+          }
+        ]
       }
     },
     {
@@ -1138,6 +1380,25 @@
             "s14",
             "s19"
           ]
+        },
+        {
+          "text": "Turret. Motor turns per output turn",
+          "basis": "inference",
+          "src": [
+            "s7"
+          ],
+          "value": 55.7,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Turret. Ideal unloaded Kraken X44 trapezoidal reference at 7758 rpm and 55.7:1. Actual motor mode and load unknown. Angular speed",
+          "basis": "inference",
+          "src": [
+            "s7",
+            "s31"
+          ],
+          "value": 835.691203,
+          "unit": "deg/s"
         }
       ],
       "cost": [
@@ -1191,7 +1452,17 @@
             5,
             6
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "output-reduction",
+            "fact": 8
+          },
+          {
+            "id": "angular-free-speed",
+            "fact": 9
+          }
+        ]
       }
     },
     {

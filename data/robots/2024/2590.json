@@ -65,6 +65,24 @@
       "url": "https://github.com/Team2590/FRC2024-Robot-Code/blob/42fb44115b2c957866c36bd62eca75441fc88967/src/main/java/frc/robot/subsystems/intake/IntakeIOTalonFX.java#L25",
       "publisher": "Team2590",
       "read": "2026-12-29"
+    },
+    "s11": {
+      "url": "https://github.com/Team2590/FRC2024-Robot-Code/blob/42fb44115b2c957866c36bd62eca75441fc88967/src/main/java/frc/robot/subsystems/drive/Drive.java#L45",
+      "title": "Drive.java L45-L47 (FRC2024-Robot-Code)",
+      "publisher": "Team2590",
+      "read": "2026-12-29"
+    },
+    "s12": {
+      "url": "https://github.com/Team2590/FRC2024-Robot-Code/blob/42fb44115b2c957866c36bd62eca75441fc88967/src/main/java/frc/robot/subsystems/drive/ModuleIOTalonFX.java#L64",
+      "title": "ModuleIOTalonFX.java L64-L65 (FRC2024-Robot-Code)",
+      "publisher": "Team2590",
+      "read": "2026-12-29"
+    },
+    "s13": {
+      "url": "https://github.com/Team2590/FRC2024-Robot-Code/blob/42fb44115b2c957866c36bd62eca75441fc88967/src/main/java/frc/robot/Constants.java#L102",
+      "title": "Constants.java L102-L105 (FRC2024-Robot-Code)",
+      "publisher": "Team2590",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -143,6 +161,24 @@
           "src": [
             "s3"
           ]
+        },
+        {
+          "text": "Drive MAX_LINEAR_SPEED. Code only, deployment unverified",
+          "basis": "team",
+          "src": [
+            "s11"
+          ],
+          "value": 15.5,
+          "unit": "ft/s"
+        },
+        {
+          "text": "ModuleIOTalonFX drive gear product. Code only, deployment unverified",
+          "basis": "inference",
+          "src": [
+            "s12"
+          ],
+          "value": 6.746032,
+          "unit": "motor rev/output rev"
         }
       ],
       "design_types": [],
@@ -151,6 +187,14 @@
           {
             "id": "drive-speed",
             "fact": 0
+          },
+          {
+            "id": "linear-speed-limit",
+            "fact": 2
+          },
+          {
+            "id": "output-reduction",
+            "fact": 3
           }
         ],
         "evidence": {
@@ -321,6 +365,15 @@
           "src": [
             "s3"
           ]
+        },
+        {
+          "text": "Shoulder ARM_GEAR_RATIO. Code only, deployment unverified",
+          "basis": "inference",
+          "src": [
+            "s13"
+          ],
+          "value": 266.67,
+          "unit": "motor rev/output rev"
         }
       ],
       "design_types": [
@@ -338,7 +391,13 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "output-reduction",
+            "fact": 1
+          }
+        ]
       }
     },
     {

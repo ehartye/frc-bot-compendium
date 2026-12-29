@@ -125,6 +125,30 @@
       "url": "https://www.youtube.com/watch?v=vGajw5-vbo8",
       "publisher": "YouTube",
       "read": "2026-12-28"
+    },
+    "s21": {
+      "url": "https://docs.wcproducts.com/welcome/frc-build-system/electronics-and-pneumatics/brushless-motors",
+      "title": "Brushless Motors, Kraken X60 and X44 trapezoidal free speeds",
+      "publisher": "WestCoast Products",
+      "read": "2026-12-29"
+    },
+    "s22": {
+      "url": "https://github.com/BREAD5940/2024-Onseason/blob/72a8fd872f1e6f9de83fb1d200a3f1d9ab8dd47f/src/main/java/frc/robot/constants/Constants.java#L136",
+      "title": "Constants.java L136-L177 (2024-Onseason)",
+      "publisher": "BREAD5940",
+      "read": "2026-12-29"
+    },
+    "s23": {
+      "url": "https://github.com/BREAD5940/2024-Onseason/blob/72a8fd872f1e6f9de83fb1d200a3f1d9ab8dd47f/src/main/java/frc/robot/RobotContainer.java#L51",
+      "title": "RobotContainer.java L51-L52 (2024-Onseason)",
+      "publisher": "BREAD5940",
+      "read": "2026-12-29"
+    },
+    "s24": {
+      "url": "https://github.com/BREAD5940/2024-Onseason/blob/72a8fd872f1e6f9de83fb1d200a3f1d9ab8dd47f/src/main/java/frc/robot/constants/GammaTunerConstants.java#L44",
+      "title": "GammaTunerConstants.java L44-L55 (2024-Onseason)",
+      "publisher": "BREAD5940",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -278,6 +302,33 @@
             "s20",
             "s15"
           ]
+        },
+        {
+          "text": "GammaTunerConstants in 2024-Onseason, 12 V configuration speed parameter. Deployment and loaded speed unknown",
+          "basis": "team",
+          "src": [
+            "s24"
+          ],
+          "value": 5.7912,
+          "unit": "m/s"
+        },
+        {
+          "text": "GammaTunerConstants in 2024-Onseason, 12 V configuration, effective wheel diameter from twice the 2 in radius. Calibration only",
+          "basis": "inference",
+          "src": [
+            "s24"
+          ],
+          "value": 4,
+          "unit": "in"
+        },
+        {
+          "text": "GammaTunerConstants in 2024-Onseason, 12 V configuration, drive motor turns per wheel turn",
+          "basis": "inference",
+          "src": [
+            "s24"
+          ],
+          "value": 5.51,
+          "unit": "motor rev/output rev"
         }
       ],
       "design_types": [
@@ -297,6 +348,18 @@
           {
             "id": "robot-weight",
             "fact": 3
+          },
+          {
+            "id": "drive-gear-spec",
+            "fact": 5
+          },
+          {
+            "id": "wheel-diameter",
+            "fact": 6
+          },
+          {
+            "id": "output-reduction",
+            "fact": 7
           }
         ],
         "evidence": {
@@ -518,6 +581,35 @@
           ],
           "value": 18,
           "unit": "lb"
+        },
+        {
+          "text": "Shooter wheel. Twofold upduction, rim only. Motor turns per output turn",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ],
+          "value": 0.5,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Shooter wheel. Twofold upduction, rim only. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 0.5:1. Actual motor mode and load unknown. Output shaft",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s21"
+          ],
+          "value": 12000.0,
+          "unit": "rpm"
+        },
+        {
+          "text": "Shooter wheel. Twofold upduction, rim only. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 0.5:1. Actual motor mode and load unknown. Surface speed at 4 in nominal diameter, ignoring slip and wrap thickness",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s21"
+          ],
+          "value": 63.837163,
+          "unit": "m/s"
         }
       ],
       "design_types": [
@@ -539,6 +631,18 @@
           {
             "id": "gear-ratio",
             "fact": 0
+          },
+          {
+            "id": "output-reduction",
+            "fact": 8
+          },
+          {
+            "id": "output-free-rpm",
+            "fact": 9
+          },
+          {
+            "id": "linear-free-speed",
+            "fact": 10
           }
         ],
         "evidence": {
@@ -699,6 +803,41 @@
           "src": [
             "s4"
           ]
+        },
+        {
+          "text": "Elevator spool. BETA code lines 169–177 only, matching the reported 10.37:1 reduction. Alternate branch reverses the final stage. Cable speed only. Motor turns per output turn",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s22",
+            "s23"
+          ],
+          "value": 10.37037,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Elevator spool. BETA code lines 169–177 only, matching the reported 10.37:1 reduction. Alternate branch reverses the final stage. Cable speed only. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 10.3704:1. Actual motor mode and load unknown. Output shaft",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s22",
+            "s23",
+            "s21"
+          ],
+          "value": 578.571429,
+          "unit": "rpm"
+        },
+        {
+          "text": "Elevator spool. BETA code lines 169–177 only, matching the reported 10.37:1 reduction. Alternate branch reverses the final stage. Cable speed only. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 10.3704:1. Actual motor mode and load unknown. Surface speed at 1.463 in nominal diameter, ignoring slip and wrap thickness",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s22",
+            "s23",
+            "s21"
+          ],
+          "value": 1.125728,
+          "unit": "m/s"
         }
       ],
       "design_types": [
@@ -714,6 +853,18 @@
           {
             "id": "gear-ratio",
             "fact": 0
+          },
+          {
+            "id": "output-reduction",
+            "fact": 5
+          },
+          {
+            "id": "output-free-rpm",
+            "fact": 6
+          },
+          {
+            "id": "cable-free-speed",
+            "fact": 7
           }
         ],
         "patterns": [

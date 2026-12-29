@@ -125,6 +125,18 @@
       "url": "https://www.chiefdelphi.com/t/497928/4",
       "publisher": "chiefdelphi.com",
       "read": "2026-11-25"
+    },
+    "s21": {
+      "url": "https://github.com/team422/FRC-25/blob/63a48d4bc7f322a17d7716f3711b2d7a16efa481/src/main/java/frc/robot/Constants.java#L294",
+      "title": "Constants.java L294-L298 (FRC-25)",
+      "publisher": "team422",
+      "read": "2026-12-29"
+    },
+    "s22": {
+      "url": "https://github.com/team422/FRC-25/blob/63a48d4bc7f322a17d7716f3711b2d7a16efa481/src/main/java/frc/robot/Constants.java#L416",
+      "title": "Constants.java L416-L419 (FRC-25)",
+      "publisher": "team422",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -193,6 +205,15 @@
           "src": [
             "s13"
           ]
+        },
+        {
+          "text": "Intake roller gearing, 30/12. Code only, deployment unverified",
+          "basis": "team",
+          "src": [
+            "s22"
+          ],
+          "value": 2.5,
+          "unit": "motor rev/roller rev"
         }
       ],
       "design_types": [],
@@ -203,7 +224,13 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-reduction",
+            "fact": 2
+          }
+        ]
       }
     },
     {
@@ -227,6 +254,15 @@
           "src": [
             "s11"
           ]
+        },
+        {
+          "text": "Intake pivot, separate from encoder conversion. Code only, deployment unverified",
+          "basis": "inference",
+          "src": [
+            "s22"
+          ],
+          "value": 23.142857,
+          "unit": "motor rev/output rev"
         }
       ],
       "design_types": [],
@@ -237,7 +273,13 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "output-reduction",
+            "fact": 2
+          }
+        ]
       }
     },
     {
@@ -409,6 +451,15 @@
           "src": [
             "s16"
           ]
+        },
+        {
+          "text": "Elevator 54/12 before diameter conversion. Code only, deployment unverified",
+          "basis": "inference",
+          "src": [
+            "s21"
+          ],
+          "value": 4.5,
+          "unit": "motor rev/output rev"
         }
       ],
       "cost": [
@@ -435,7 +486,13 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "output-reduction",
+            "fact": 2
+          }
+        ]
       }
     },
     {

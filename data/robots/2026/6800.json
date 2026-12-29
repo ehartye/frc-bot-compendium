@@ -167,6 +167,12 @@
       "url": "https://www.chiefdelphi.com/t/515759/1",
       "publisher": "chiefdelphi.com",
       "read": "2026-11-25"
+    },
+    "s30": {
+      "url": "https://docs.wcproducts.com/welcome/frc-build-system/electronics-and-pneumatics/brushless-motors",
+      "title": "Brushless Motors, Kraken X60 and X44 trapezoidal free speeds",
+      "publisher": "WestCoast Products",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -450,6 +456,69 @@
           "src": [
             "s26"
           ]
+        },
+        {
+          "text": "Powered intake. Motor turns per roller turn",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s5"
+          ],
+          "value": 1.23,
+          "unit": "motor rev/roller rev"
+        },
+        {
+          "text": "Powered intake. Nominal diameter",
+          "basis": "team",
+          "src": [
+            "s4",
+            "s5"
+          ],
+          "value": 2,
+          "unit": "in"
+        },
+        {
+          "text": "Powered intake. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 1.23:1. Actual motor mode and load unknown. Roller shaft",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s5",
+            "s30"
+          ],
+          "value": 4878.04878,
+          "unit": "rpm"
+        },
+        {
+          "text": "Powered intake. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 1.23:1. Actual motor mode and load unknown. Surface speed at 2 in nominal diameter, ignoring slip and wrap thickness",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s5",
+            "s30"
+          ],
+          "value": 12.975033,
+          "unit": "m/s"
+        },
+        {
+          "text": "Intake pivot. Motor turns per output turn",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s5"
+          ],
+          "value": 69,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Intake pivot. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 69:1. Actual motor mode and load unknown. Angular speed",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s5",
+            "s30"
+          ],
+          "value": 521.73913,
+          "unit": "deg/s"
         }
       ],
       "cost": [
@@ -525,7 +594,33 @@
           "facts": [
             4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-reduction",
+            "fact": 7
+          },
+          {
+            "id": "roller-diameter",
+            "fact": 8
+          },
+          {
+            "id": "roller-free-rpm",
+            "fact": 9
+          },
+          {
+            "id": "roller-free-speed",
+            "fact": 10
+          },
+          {
+            "id": "output-reduction",
+            "fact": 11
+          },
+          {
+            "id": "angular-free-speed",
+            "fact": 12
+          }
+        ]
       }
     },
     {
@@ -872,6 +967,25 @@
           ],
           "value": 5,
           "unit": "lb"
+        },
+        {
+          "text": "Climber gearbox. Motor turns per output turn",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ],
+          "value": 74.1,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Climber gearbox. Ideal unloaded Kraken X44 trapezoidal reference at 7758 rpm and 74.1:1. Actual motor mode and load unknown. Output shaft",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s30"
+          ],
+          "value": 104.696356,
+          "unit": "rpm"
         }
       ],
       "design_types": [
@@ -903,7 +1017,17 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "output-reduction",
+            "fact": 3
+          },
+          {
+            "id": "output-free-rpm",
+            "fact": 4
+          }
+        ]
       }
     },
     {
