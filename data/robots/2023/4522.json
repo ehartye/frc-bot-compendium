@@ -103,7 +103,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (cube intake and shooter) alone cannot establish a pickup.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Vision pose estimate",
@@ -151,7 +160,32 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "failures": [
+          {
+            "id": "position-error",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "track-position",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Limelights and AprilTags in describing the design (front and back cameras). Use on the robot remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Auto trajectories",
@@ -186,7 +220,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (WPILib trajectories in segments) alone cannot establish live operation.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Swerve and arm control",
@@ -226,7 +269,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions PID and modules in describing the design (onboard motor control). Chassis motion remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Device checker",
@@ -253,7 +305,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (device configuration check) alone cannot establish live operation.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [],

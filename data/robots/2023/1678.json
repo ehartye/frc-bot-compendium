@@ -543,7 +543,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions MK4i and modules in describing the design (swerve). Chassis motion remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Low center of gravity layout",
@@ -618,7 +627,23 @@
             3
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "robot-weight",
+            "fact": 0
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The weight or load (87 lb) helps describe the design (motors and battery kept low, light robot). It cannot establish service under load.",
+          "facts": [
+            0,
+            3
+          ]
+        }
+      }
     },
     {
       "name": "Pivoting elevator",
@@ -814,7 +839,40 @@
             4
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "gear-ratio",
+            "fact": 14
+          }
+        ],
+        "patterns": [
+          {
+            "id": "guided-lift",
+            "facts": [
+              4
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "raise-tool",
+            "facts": [
+              4
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions aluminum and belts in describing the design (continuous three-stage elevator on a pivoting arm). Positioning under power remains unverified.",
+          "facts": [
+            0,
+            4,
+            12
+          ]
+        }
+      }
     },
     {
       "name": "Wrist",
@@ -869,7 +927,24 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "rotating-tool",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions gearbox in describing the design (chain-driven wrist with its motor lower in the arm). Positioning under power remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Intake",
@@ -1026,7 +1101,24 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "roller-intake",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions rollers in describing the design (wide roller intake based on the Everybot design). Pickup remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Forks",
@@ -1103,7 +1195,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions motor and wiring in describing the design (forks fixed to the arm). Endgame use remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Human player LEDs and node selection",
@@ -1152,7 +1253,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions LEDs in describing the design (LED signals and operator presets). Use on the robot remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Alignment without vision",
@@ -1212,7 +1322,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "Five successful runs formed the criterion for increasing speed. This fact does not establish how many runs passed.",
+          "facts": [
+            3
+          ]
+        }
+      }
     },
     {
       "name": "Bumper mounts",
@@ -1247,7 +1366,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions frame in describing the design (studs fixed to the bumper wood, held by flange nuts). Performance under load remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

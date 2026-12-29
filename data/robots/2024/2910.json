@@ -504,7 +504,32 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "share-space",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "limited-clearance",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (swerve with narrow SDS modules) alone cannot establish driving.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Under-bumper intake",
@@ -600,7 +625,32 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "failures": [
+          {
+            "id": "piece-escape",
+            "facts": [
+              2
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "roller-intake",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team reports stopping note escapes by changing roller grip with tape.",
+          "facts": [
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Load-from-any-angle feed",
@@ -705,7 +755,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (four vertical rollers on the turret) alone cannot establish a handoff.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Turret",
@@ -795,7 +854,38 @@
             3
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "angle-travel",
+            "fact": 0
+          }
+        ],
+        "patterns": [
+          {
+            "id": "rotating-tool",
+            "facts": [
+              3
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "vary-shot",
+            "facts": [
+              3
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The report describes bearing service without trouble. Load and duration are unknown.",
+          "facts": [
+            4
+          ]
+        }
+      }
     },
     {
       "name": "Shooter",
@@ -890,7 +980,38 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "wheel-diameter",
+            "fact": 3
+          }
+        ],
+        "patterns": [
+          {
+            "id": "rotating-tool",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "vary-shot",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (flywheel shooter on the turret) alone cannot establish a scoring attempt.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Amp bar",
@@ -929,7 +1050,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (light amp bar) alone cannot establish a scoring attempt.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Climber",
@@ -958,7 +1088,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (worm-gear climber) alone cannot establish a completed maneuver.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Turret tracking",
@@ -1024,7 +1163,17 @@
             2
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions camera and odometry in describing the design (one Limelight on the turret). Use on the robot remains unverified.",
+          "facts": [
+            0,
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Superstructure",
@@ -1065,7 +1214,17 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions WPILib in describing the design (superstructure state machine). Use on the robot remains unverified.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Low overall height",
@@ -1092,7 +1251,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The dimension (16.5 in) helps describe the design (packaging). It cannot establish service under load.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

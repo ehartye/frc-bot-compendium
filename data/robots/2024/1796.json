@@ -151,7 +151,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Krakens in describing the design (swerve with an unwelded frame). Chassis motion remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Intake",
@@ -213,7 +222,46 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "center-piece",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "off-center",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "passive-alignment",
+            "facts": [
+              1
+            ]
+          },
+          {
+            "id": "roller-intake",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions aluminum and Rollers in describing the design (under-bumper roller intake). Pickup remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Elevator",
@@ -261,7 +309,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Belts in describing the design (three-stage continuous belt elevator). Positioning under power remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Amp and trap rollers",
@@ -309,7 +366,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions rollers in describing the design (three-roller carriage). Scoring remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Shooter",
@@ -384,7 +450,18 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The angle (50 deg) helps describe the design (pivoting dual-wheel-set shooter). It cannot establish a scoring attempt.",
+          "facts": [
+            0,
+            1,
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Climber",
@@ -446,7 +523,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (belt-driven climber tubes) alone cannot establish a completed maneuver.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Vision",
@@ -522,7 +608,46 @@
             2
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "conditions": [
+          {
+            "id": "variable-range",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "vary-shot",
+            "facts": [
+              1
+            ]
+          },
+          {
+            "id": "track-position",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "feedback-control",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "Students report improvement after adding the side cameras without an error distribution.",
+          "facts": [
+            4
+          ]
+        }
+      }
     }
   ],
   "decisions": [

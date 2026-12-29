@@ -225,7 +225,24 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "roller-intake",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The specification (4 rollers) helps describe the design (over-bumper pivoting roller intake). It cannot establish a pickup.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Indexer rollers",
@@ -260,7 +277,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (rollers in the shooter shared by holding and amp scoring) alone cannot establish retention under load.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Amp bar",
@@ -306,7 +332,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions motor and pivot in describing the design (bar deployed by a virtual four-bar). Scoring remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Shooter",
@@ -386,7 +421,23 @@
             4
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "wheel-diameter",
+            "fact": 0
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The dimension (2 in) helps describe the design (pivoting wheeled shooter with separate top and bottom motors). It cannot establish a scoring attempt.",
+          "facts": [
+            0,
+            4
+          ]
+        }
+      }
     },
     {
       "name": "Climbers",
@@ -422,7 +473,24 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "problems": [
+          {
+            "id": "support-robot",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "B",
+          "reason": "The robot climbed in three matches at Bonney Lake with one climber removed.",
+          "facts": [
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Speaker lock",
@@ -459,7 +527,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (Limelight field pose with a lock-on check) alone cannot establish live operation.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Field angle alignment",
@@ -492,7 +569,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (automatic turn to source and amp angles) alone cannot establish live operation.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

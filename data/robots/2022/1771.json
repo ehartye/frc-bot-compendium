@@ -241,7 +241,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions modules in describing the design (swerve). Chassis motion remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Intake",
@@ -310,7 +319,25 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "roller-intake",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions rollers in describing the design (floating roller intake). Pickup remains unverified.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Elevator",
@@ -372,7 +399,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions sensor in describing the design (two-stage elevator with color sorting). Piece transfer remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Turreted shooter",
@@ -433,7 +469,33 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "rotating-tool",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "vary-shot",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (turret with hooded flywheel) alone cannot establish a scoring attempt.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Climber",
@@ -500,7 +562,17 @@
             2
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Falcon and aluminum in describing the design (center arm plus pivoted arms, swing driven). Endgame use remains unverified.",
+          "facts": [
+            0,
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Odometry and paths",
@@ -545,7 +617,17 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "Tuning used the previous year's robot. The autonomous role alone cannot establish performance on the new build.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Wooden structure",
@@ -602,7 +684,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (wood robot) alone cannot establish service under load.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

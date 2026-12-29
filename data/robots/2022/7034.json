@@ -180,7 +180,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (tank drive) alone cannot establish driving.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Intake",
@@ -253,7 +262,33 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "center-piece",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "roller-intake",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Mecanum wheels and wheels in describing the design (wheeled intake with mecanum centering). Pickup remains unverified.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Indexer",
@@ -319,7 +354,24 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "feedback-control",
+            "facts": [
+              3
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team reports experience with overfilling but accounts differ on which sensor raises the intake.",
+          "facts": [
+            3
+          ]
+        }
+      }
     },
     {
       "name": "Shooter",
@@ -386,7 +438,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "reason": "The off-season account describes improved consistency with added flywheels, without a shot count.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Climber",
@@ -461,7 +522,38 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "support-robot",
+            "facts": [
+              3
+            ]
+          }
+        ],
+        "metrics": [
+          {
+            "id": "climb-time",
+            "fact": 3
+          }
+        ],
+        "patterns": [
+          {
+            "id": "hook-lift",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team estimates manual traversal time from inside the hangar. Exact start and trial count are unknown.",
+          "facts": [
+            3
+          ]
+        }
+      }
     }
   ],
   "decisions": [

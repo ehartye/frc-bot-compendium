@@ -160,7 +160,32 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "problems": [
+          {
+            "id": "center-piece",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "passive-alignment",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (polycarbonate hopper with centering wheels) alone cannot establish a pickup.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Elevator",
@@ -215,7 +240,32 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "guided-lift",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "raise-tool",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (three-stage continuous elevator) alone cannot establish powered movement.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Coral end effector",
@@ -264,7 +314,32 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "passive-alignment",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "failures": [
+          {
+            "id": "jam",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "Testing exposed a jam point. Performance of the replacement funnel remains unclear.",
+          "facts": [
+            1
+          ]
+        }
+      }
     }
   ],
   "decisions": [

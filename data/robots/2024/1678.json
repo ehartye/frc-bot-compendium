@@ -642,7 +642,24 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "failures": [
+          {
+            "id": "structural-damage",
+            "facts": [
+              8
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team describes replacing dented drivetrain tubes. The cause is less certain.",
+          "facts": [
+            8
+          ]
+        }
+      }
     },
     {
       "name": "Over-the-bumper intake",
@@ -815,7 +832,45 @@
             13
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "load-spreading",
+            "facts": [
+              10
+            ]
+          },
+          {
+            "id": "roller-intake",
+            "facts": [
+              13
+            ]
+          }
+        ],
+        "failures": [
+          {
+            "id": "structural-damage",
+            "facts": [
+              7,
+              8
+            ]
+          }
+        ],
+        "metrics": [
+          {
+            "id": "gear-ratio",
+            "fact": 10
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "A damaged intake ran through several off-season practice matches. Pickup success was not counted.",
+          "facts": [
+            7
+          ]
+        }
+      }
     },
     {
       "name": "Indexer (triple point)",
@@ -872,7 +927,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions beam breaks in describing the design (roller indexer that routes the note to elevator or shooter). Piece transfer remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Elevator and ampvator",
@@ -928,7 +992,33 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "guided-lift",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "raise-tool",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Kraken X60s in describing the design (single-stage elevator with amp and trap scoring). Positioning under power remains unverified.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Shooter",
@@ -995,7 +1085,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (single-sided angled shooter) alone cannot establish a scoring attempt.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Climber",
@@ -1035,7 +1134,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions chain and rollers in describing the design (wide pivot climber). Endgame use remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Localization",
@@ -1118,7 +1226,24 @@
             5
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "track-position",
+            "facts": [
+              5
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team reports experience tuning the filter and its vision input.",
+          "facts": [
+            5
+          ]
+        }
+      }
     },
     {
       "name": "Driver interface",
@@ -1193,7 +1318,18 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions beam breaks in describing the design (single controller with LED feedback). Use on the robot remains unverified.",
+          "facts": [
+            0,
+            1,
+            4
+          ]
+        }
+      }
     },
     {
       "name": "Shooter pivot",
@@ -1271,7 +1407,17 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (cut aluminum rack with a dowel-pin pinion) alone cannot establish powered movement.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Shot table",
@@ -1320,7 +1466,24 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "conditions": [
+          {
+            "id": "variable-range",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "Recording selected shots at each step establishes firing during calibration.",
+          "facts": [
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Note detection",
@@ -1368,7 +1531,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Limelight in describing the design (camera check that picks the auto path). Use on the robot remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Wiring",
@@ -1393,7 +1565,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (soldered CAN and ferruled connections) alone cannot establish service under load.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Build sequence",
@@ -1432,7 +1613,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions rollers in describing the design (four robots in one build season). Performance under load remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

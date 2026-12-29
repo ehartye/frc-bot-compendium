@@ -305,7 +305,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The dimension (29 in) helps describe the design (swerve). It cannot establish driving.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Elevator",
@@ -369,7 +378,24 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "load-spreading",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (single-stage elevator) alone cannot establish powered movement.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Arm",
@@ -442,7 +468,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The dimension (5 in) helps describe the design (single pivoting arm). It cannot establish powered movement.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Gripper",
@@ -540,7 +575,26 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "rotating-tool",
+            "facts": [
+              5
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The specification (180 degrees) helps describe the design (open-top roller gripper on a wrist). It cannot establish retention under load.",
+          "facts": [
+            0,
+            1,
+            5
+          ]
+        }
+      }
     },
     {
       "name": "Funnel",
@@ -618,7 +672,25 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "center-piece",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The dimension (4 mm) helps describe the design (full-width funnel with powered rollers). It cannot establish a pickup.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Climb",
@@ -686,7 +758,17 @@
             2
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The weight or load (3.5 lb) helps describe the design (winch climber under the funnel). It cannot establish a completed maneuver.",
+          "facts": [
+            0,
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Auto scoring",
@@ -774,7 +856,17 @@
             5
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (single-button state machine) alone cannot establish live operation.",
+          "facts": [
+            0,
+            5
+          ]
+        }
+      }
     },
     {
       "name": "Localization",
@@ -827,7 +919,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions AprilTag and odometry in describing the design (two pose estimates). Use on the robot remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Game piece sensing",
@@ -889,7 +990,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "reason": "The team reports sensor operation in direct sunlight. Detection accuracy is unknown.",
+          "facts": [
+            2
+          ]
+        }
+      }
     }
   ],
   "decisions": [

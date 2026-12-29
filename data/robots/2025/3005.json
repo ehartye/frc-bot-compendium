@@ -278,7 +278,17 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The dimension (29 in) helps describe the design (swerve with printed wheels). It cannot establish driving.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Elevator",
@@ -331,7 +341,33 @@
             2
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "guided-lift",
+            "facts": [
+              2
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "raise-tool",
+            "facts": [
+              2
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions chain in describing the design (three-stage elevator). Positioning under power remains unverified.",
+          "facts": [
+            0,
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Laterator",
@@ -387,7 +423,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions frame in describing the design (lateral elevator nested in the third elevator stage). Positioning under power remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Coral serializer",
@@ -446,7 +491,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "reason": "The team estimates a cycle improvement with the new version without a comparison protocol.",
+          "facts": [
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Coral ejector",
@@ -524,7 +578,39 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "conditions": [
+          {
+            "id": "off-center",
+            "facts": [
+              2
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "passive-alignment",
+            "facts": [
+              2
+            ]
+          },
+          {
+            "id": "feedback-control",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions rollers in describing the design (sloped-roller ejector with mechanical guides). Scoring remains unverified.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Algae gripper",
@@ -583,7 +669,24 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "hold-piece",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (two pivoting arms with belt-driven rollers) alone cannot establish a pickup.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Climber",
@@ -642,7 +745,24 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "hook-lift",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions chain and hook in describing the design (side-mounted rotating climber). Endgame use remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Vision and reef targeting",
@@ -676,7 +796,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions PhotonVision in describing the design (single-camera vision). Use on the robot remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Carpet characterization",
@@ -710,7 +839,24 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "problems": [
+          {
+            "id": "track-position",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team compared tape measurements with robot readings in eight directions.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "MaxComposite parts",
@@ -744,7 +890,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (self-reinforced polypropylene) alone cannot establish service under load.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

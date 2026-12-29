@@ -172,7 +172,17 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The specification (6 Falcons) helps describe the design (six-wheel tank drive). It cannot establish driving.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Frame",
@@ -206,7 +216,22 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "robot-weight",
+            "fact": 1
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (28 x 34 in frame) alone cannot establish service under load.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Intake",
@@ -243,7 +268,32 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "problems": [
+          {
+            "id": "floor-pickup",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "floor",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Falcon in describing the design (over-bumper four-bar intake). Pickup remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Conveyor",
@@ -287,7 +337,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Falcon and motors in describing the design (polycord conveyor). Piece transfer remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Turret",
@@ -310,7 +369,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Falcon in describing the design (Limelight turret). Positioning under power remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Shooter",
@@ -356,7 +424,32 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "conditions": [
+          {
+            "id": "variable-range",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "vary-shot",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team describes operating the system with limited tuning.",
+          "facts": [
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Climb",
@@ -384,7 +477,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (two-Falcon climber) alone cannot establish a completed maneuver.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

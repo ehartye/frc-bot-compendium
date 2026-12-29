@@ -544,7 +544,22 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "drive-speed",
+            "fact": 0
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The speed (15 ft/s) helps describe the design (swerve). It cannot establish driving.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Intake",
@@ -665,7 +680,32 @@
             4
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "failures": [
+          {
+            "id": "structural-damage",
+            "facts": [
+              5
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "roller-intake",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The first roller bent and its wheels slipped. Results with the larger tube are unclear.",
+          "facts": [
+            5
+          ]
+        }
+      }
     },
     {
       "name": "Straightenator",
@@ -735,7 +775,40 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "problems": [
+          {
+            "id": "center-piece",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "failures": [
+          {
+            "id": "jam",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "feedback-control",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions wheels in describing the design (uncoupled two-sided coral straightener). Piece transfer remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Coral Cradle",
@@ -797,7 +870,17 @@
             2
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions beam break in describing the design (printed cradle). Retention under load remains unverified.",
+          "facts": [
+            0,
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Gripper Arm",
@@ -937,7 +1020,16 @@
             4
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "reason": "The team reports the original X60 ratio worked. The later X44 design uses a different ratio.",
+          "facts": [
+            9
+          ]
+        }
+      }
     },
     {
       "name": "Elevator",
@@ -1040,7 +1132,46 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "conditions": [
+          {
+            "id": "limited-clearance",
+            "facts": [
+              5
+            ]
+          }
+        ],
+        "metrics": [
+          {
+            "id": "extension-time",
+            "fact": 1
+          }
+        ],
+        "patterns": [
+          {
+            "id": "guided-lift",
+            "facts": [
+              6
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "raise-tool",
+            "facts": [
+              6
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The stated full-travel time lacks a load and trial count.",
+          "facts": [
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Climber",
@@ -1126,7 +1257,25 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "one-way-hold",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Dyneema in describing the design (winch climber with ratchet). Endgame use remains unverified.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Auto Aim and Vision",
@@ -1262,7 +1411,24 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "feedback-control",
+            "facts": [
+              9
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (Limelight 2D tracking) alone cannot establish live operation.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Driver feedback",
@@ -1303,7 +1469,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (LEDs and controller rumble) alone cannot establish live operation.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Weight Reduction",
@@ -1353,7 +1528,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions motor in describing the design (pocketing, formed sheet and lighter parts). Performance under load remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

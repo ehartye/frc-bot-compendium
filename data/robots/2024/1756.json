@@ -154,7 +154,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (swerve) alone cannot establish driving.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Intake",
@@ -210,7 +219,24 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "roller-intake",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions rollers and modules in describing the design (fixed under-bumper roller intake). Pickup remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Launcher",
@@ -297,7 +323,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions rollers and wheels in describing the design (top and bottom wheel shooter on a fully rotating carriage). Scoring remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Elevator",
@@ -360,7 +395,34 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "guided-lift",
+            "facts": [
+              2
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "raise-tool",
+            "facts": [
+              2
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The specification (4 ft) helps describe the design (linear rail elevator). It cannot establish powered movement.",
+          "facts": [
+            0,
+            1,
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Climber",
@@ -411,7 +473,25 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "hook-lift",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions polycarbonate and chain in describing the design (linear rail climber with two hooks). Endgame use remains unverified.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Vision and controls",
@@ -473,7 +553,17 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Limelight and beam breaks in describing the design (AprilTag aiming with automated handoff). Use on the robot remains unverified.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     }
   ],
   "decisions": [

@@ -273,7 +273,26 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "free-speed",
+            "fact": 0
+          },
+          {
+            "id": "robot-weight",
+            "fact": 3
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The speed figure for the drivebase is theoretical. Loaded travel remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Ground Intake",
@@ -493,7 +512,22 @@
             2
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "gear-ratio",
+            "fact": 0
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "Tests identified roller geometry as important for shot consistency without a shot count.",
+          "facts": [
+            3
+          ]
+        }
+      }
     },
     {
       "name": "Pivot",
@@ -567,7 +601,23 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "gear-ratio",
+            "fact": 0
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The transmission ratio (114.58:1) helps describe the design (chain-driven shooter pivot with gas springs). It cannot establish powered movement.",
+          "facts": [
+            0,
+            4
+          ]
+        }
+      }
     },
     {
       "name": "Elevator",
@@ -637,7 +687,39 @@
             3
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "gear-ratio",
+            "fact": 0
+          }
+        ],
+        "patterns": [
+          {
+            "id": "guided-lift",
+            "facts": [
+              3
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "raise-tool",
+            "facts": [
+              3
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The transmission ratio (10.37:1) helps describe the design (two-stage continuous rope elevator with overextending carriage). It cannot establish powered movement.",
+          "facts": [
+            0,
+            3
+          ]
+        }
+      }
     },
     {
       "name": "AprilTag cameras",
@@ -678,7 +760,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions AprilTags and Cameras in describing the design (camera localization with shoot on the move). Use on the robot remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

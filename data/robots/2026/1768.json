@@ -314,7 +314,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (swerve) alone cannot establish driving.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "4-Bar Intake",
@@ -414,7 +423,24 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "roller-intake",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Kraken X60s and rollers in describing the design (four-bar roller intake). Pickup remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Hopper",
@@ -454,7 +480,32 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "problems": [
+          {
+            "id": "share-space",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "limited-clearance",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (moving and stationary hopper with a stretchy net) alone cannot establish retention under load.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Roller Floor",
@@ -510,7 +561,17 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions silicone and aluminum in describing the design (powered roller floor). Piece transfer remains unverified.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Entry roller",
@@ -566,7 +627,16 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "reason": "The team reports accuracy changes at IRI with the off-season wheels. The result applies to that revision.",
+          "facts": [
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Full Width Hooded Drum Shooter",
@@ -657,7 +727,16 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "reason": "Short off-season testing addressed backlash. Long-term service remains unknown.",
+          "facts": [
+            5
+          ]
+        }
+      }
     },
     {
       "name": "Hood",
@@ -717,7 +796,24 @@
             2
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "failures": [
+          {
+            "id": "structural-damage",
+            "facts": [
+              3
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team reports good results with the sandwiched rack segments. Duration is unclear.",
+          "facts": [
+            3
+          ]
+        }
+      }
     },
     {
       "name": "Localization and shoot sequence",
@@ -753,7 +849,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions cameras in describing the design (three-camera pose with staged shot). Use on the robot remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

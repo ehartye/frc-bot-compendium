@@ -647,7 +647,22 @@
             6
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "drive-speed",
+            "fact": 1
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The mentor comments on speed in use with the L2 ratio. Maximum speed is a separate specification.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Intake",
@@ -888,7 +903,17 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (side omni wheels) alone cannot establish a handoff.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Indexer, or \"pooper\"",
@@ -993,7 +1018,16 @@
             2
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "reason": "The team reports a practical benefit from the compliance of the star wheels.",
+          "facts": [
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Shooter",
@@ -1241,7 +1275,17 @@
             3
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions LED and hood in describing the design (Limelight heading control through the drivetrain). Use on the robot remains unverified.",
+          "facts": [
+            0,
+            3
+          ]
+        }
+      }
     },
     {
       "name": "Climber",
@@ -1375,7 +1419,58 @@
             6
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "support-robot",
+            "facts": [
+              7
+            ]
+          },
+          {
+            "id": "track-position",
+            "facts": [
+              3
+            ]
+          }
+        ],
+        "failures": [
+          {
+            "id": "position-error",
+            "facts": [
+              3
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "feedback-control",
+            "facts": [
+              2
+            ]
+          },
+          {
+            "id": "motion-sequence",
+            "facts": [
+              2
+            ]
+          },
+          {
+            "id": "hook-lift",
+            "facts": [
+              4
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "A",
+          "reason": "An observer timed one traversal from two starting points. Compare only times using the same start.",
+          "facts": [
+            8
+          ]
+        }
+      }
     },
     {
       "name": "Low-mounted powertrain",
@@ -1416,7 +1511,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (motors at the base with long belts) alone cannot establish service under load.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

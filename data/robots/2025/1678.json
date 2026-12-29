@@ -439,7 +439,18 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions X2t and WCP in describing the design (swerve). Chassis motion remains unverified.",
+          "facts": [
+            0,
+            1,
+            3
+          ]
+        }
+      }
     },
     {
       "name": "Coral intake",
@@ -539,7 +550,49 @@
             4
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "floor-pickup",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "floor",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "failures": [
+          {
+            "id": "structural-damage",
+            "facts": [
+              5
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "roller-intake",
+            "facts": [
+              4
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions polycarbonate and silicone in describing the design (full-width four-bar roller intake). Pickup remains unverified.",
+          "facts": [
+            0,
+            4
+          ]
+        }
+      }
     },
     {
       "name": "Indexer and ramp",
@@ -579,7 +632,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (polycarbonate ramp and compact indexer) alone cannot establish a handoff.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Elevator",
@@ -703,7 +765,32 @@
             3
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "guided-lift",
+            "facts": [
+              3
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "raise-tool",
+            "facts": [
+              3
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team compares observed wear on the two sides of the lift.",
+          "facts": [
+            5
+          ]
+        }
+      }
     },
     {
       "name": "End effector",
@@ -787,7 +874,17 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions wheels and motor in describing the design (two-sided coral and algae end effector). Retention under load remains unverified.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Algae intake",
@@ -857,7 +954,33 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "floor-pickup",
+            "facts": [
+              2
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "floor",
+            "facts": [
+              2
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions gearbox in describing the design (pivoting ground algae intake). Pickup remains unverified.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Climber",
@@ -942,7 +1065,47 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "passive-alignment",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "support-robot",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "metrics": [
+          {
+            "id": "climb-time",
+            "fact": 3
+          },
+          {
+            "id": "climb-time",
+            "fact": 4
+          },
+          {
+            "id": "gear-ratio",
+            "fact": 5
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team estimates climb times for early and championship versions. Timing boundaries are unclear.",
+          "facts": [
+            3,
+            4
+          ]
+        }
+      }
     },
     {
       "name": "Vision and auto-align",
@@ -1024,7 +1187,18 @@
             3
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions AprilTags and pose in describing the design (two Limelight 4 cameras). Use on the robot remains unverified.",
+          "facts": [
+            0,
+            1,
+            3
+          ]
+        }
+      }
     },
     {
       "name": "Driver interface",
@@ -1082,7 +1256,17 @@
             2
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions LEDs in describing the design (one dual-mode controller with LED feedback). Use on the robot remains unverified.",
+          "facts": [
+            0,
+            2
+          ]
+        }
+      }
     }
   ],
   "decisions": [

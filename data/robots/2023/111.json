@@ -561,7 +561,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions MAXSwerve and motor in describing the design (swerve, full frame without cutouts). Chassis motion remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Open-top lift",
@@ -658,7 +667,17 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Constant force springs and springs in describing the design (continuous cord lift with no top cross member). Positioning under power remains unverified.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Carbon fiber arm",
@@ -748,7 +767,45 @@
             2
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "failures": [
+          {
+            "id": "position-error",
+            "facts": [
+              4
+            ]
+          },
+          {
+            "id": "drive-skip",
+            "facts": [
+              4
+            ]
+          },
+          {
+            "id": "structural-damage",
+            "facts": [
+              2
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "track-position",
+            "facts": [
+              4
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Onyx and Carbon fiber in describing the design (belt-driven single-joint arm on the carriage). Positioning under power remains unverified.",
+          "facts": [
+            0,
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Wrist",
@@ -807,7 +864,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions encoder in describing the design (virtual four-bar driven by belt). Positioning under power remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Gripper",
@@ -917,7 +983,24 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "conditions": [
+          {
+            "id": "off-center",
+            "facts": [
+              5
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "Initial tests describe pickup with the cone tip facing the robot. Success frequency is unknown.",
+          "facts": [
+            5
+          ]
+        }
+      }
     },
     {
       "name": "Superstructure control",
@@ -974,7 +1057,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions wrist in describing the design (preset positions with collision avoidance). Use on the robot remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "AprilTag auto align",
@@ -1047,7 +1139,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Limelights in describing the design (two-Limelight automatic alignment). Use on the robot remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Piece-request LEDs",
@@ -1079,7 +1180,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (LED signal to the human player) alone cannot establish live operation.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

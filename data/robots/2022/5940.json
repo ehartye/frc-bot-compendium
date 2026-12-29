@@ -262,7 +262,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions MK4i and Falcon 500s in describing the design (swerve). Chassis motion remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Intakes",
@@ -352,7 +361,50 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "failures": [
+          {
+            "id": "drive-skip",
+            "facts": [
+              3
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "multi-side",
+            "facts": [
+              0,
+              1
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "double-intake",
+            "facts": [
+              0,
+              1
+            ]
+          },
+          {
+            "id": "roller-intake",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team describes how each arm deploys and vectors cargo. Pickup trials are unreported in these facts.",
+          "facts": [
+            0,
+            1,
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Gut",
@@ -427,7 +479,16 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The off-season account describes an opponent-only collection mode the team says it never needed.",
+          "facts": [
+            3
+          ]
+        }
+      }
     },
     {
       "name": "Dual flywheel launcher",
@@ -480,7 +541,17 @@
             2
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Falcon 500s in describing the design (dual flywheel shooter). Scoring remains unverified.",
+          "facts": [
+            0,
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Rack and pinion hood",
@@ -535,7 +606,22 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "gear-ratio",
+            "fact": 0
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The transmission ratio (5:1) helps describe the design (rack and pinion hood). It cannot establish powered movement.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Vision and control",
@@ -588,7 +674,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Limelight 2 in describing the design (Limelight on the climber arm with PhotonVision). Use on the robot remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Climber",
@@ -664,7 +759,31 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "gear-ratio",
+            "fact": 0
+          }
+        ],
+        "patterns": [
+          {
+            "id": "hook-lift",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The transmission ratio (12.86:1) helps describe the design (belt-driven telescoping arm with two static hooks). It cannot establish a completed maneuver.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     }
   ],
   "decisions": [

@@ -351,7 +351,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions MK5n and SDS in describing the design (swerve). Chassis motion remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Intake",
@@ -448,7 +457,25 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "roller-intake",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (full-width, linearly deploying roller intake) alone cannot establish a pickup.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Hopper",
@@ -510,7 +537,31 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "failures": [
+          {
+            "id": "interference",
+            "facts": [
+              1
+            ]
+          },
+          {
+            "id": "structural-damage",
+            "facts": [
+              2,
+              3
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team describes net fastener failures and the result of a brand change.",
+          "facts": [
+            3
+          ]
+        }
+      }
     },
     {
       "name": "Hopper floor",
@@ -664,7 +715,48 @@
             6
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "failures": [
+          {
+            "id": "interference",
+            "facts": [
+              6
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "share-space",
+            "facts": [
+              6
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "limited-clearance",
+            "facts": [
+              6
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "motion-sequence",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team reports excess compression with the intake fully stowed while shooting.",
+          "facts": [
+            8
+          ]
+        }
+      }
     },
     {
       "name": "Feeder and drum shooter",
@@ -785,7 +877,16 @@
             6
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "reason": "The earlier feeder backing slipped. Performance of the replacement surface is unclear.",
+          "facts": [
+            3
+          ]
+        }
+      }
     },
     {
       "name": "Vision",
@@ -854,7 +955,17 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The specification (100 fps) helps describe the design (four AprilTag cameras on a Jetson). It cannot establish live operation.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Heading control",
@@ -900,7 +1011,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions feedforward in describing the design (predicted-pose heading control with a movable center of rotation). Positioning under power remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Autonomous routines",
@@ -969,7 +1089,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (pre-optimized paths with recovery) alone cannot establish live operation.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Current limits and battery charge",
@@ -1004,7 +1133,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "reason": "The team describes one practice run without a brownout after adjusting current limits.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

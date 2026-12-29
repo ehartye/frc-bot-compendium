@@ -326,7 +326,17 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "reason": "The team reports two seasons of use but the sources disagree about the module model.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Steel belly plate and clean frame",
@@ -383,7 +393,16 @@
           "unit": "motors"
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Steel in describing the design (ballast and packaging). Performance under load remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Intake",
@@ -551,7 +570,32 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "conditions": [
+          {
+            "id": "bumper-crossing",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "meter-feed",
+            "facts": [
+              2
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team reports a change in shot consistency with the kicker.",
+          "facts": [
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Shooter with adjustable hood",
@@ -595,7 +639,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Colson and wheels in describing the design (flywheel shooter with adjustable hood, no turret). Scoring remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Limelight aiming",
@@ -654,7 +707,32 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "conditions": [
+          {
+            "id": "variable-range",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "vary-shot",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team reports some success shooting on the move without a shot count.",
+          "facts": [
+            4
+          ]
+        }
+      }
     },
     {
       "name": "Auto path follower",
@@ -694,7 +772,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (custom path following) alone cannot establish live operation.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Climber",
@@ -767,7 +854,24 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "hook-lift",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (hook climber with flip-up holding hooks) alone cannot establish a completed maneuver.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

@@ -622,7 +622,17 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions MK5n and modules in describing the design (swerve). Chassis motion remains unverified.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Intake",
@@ -904,7 +914,38 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "failures": [
+          {
+            "id": "jam",
+            "facts": [
+              7
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "bulk-storage",
+            "facts": [
+              2
+            ]
+          }
+        ],
+        "metrics": [
+          {
+            "id": "hopper-capacity",
+            "fact": 2
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team describes fuel jams lifting the hopper without the ceiling liner.",
+          "facts": [
+            7
+          ]
+        }
+      }
     },
     {
       "name": "Feeder",
@@ -1032,7 +1073,40 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "meter-feed",
+            "facts": [
+              5
+            ]
+          },
+          {
+            "id": "increase-throughput",
+            "facts": [
+              3,
+              6,
+              7
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "variable-range",
+            "facts": [
+              5
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team describes an accuracy problem with separate drives at districts before joining them for Champs.",
+          "facts": [
+            5
+          ]
+        }
+      }
     },
     {
       "name": "Preload",
@@ -1081,7 +1155,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions flywheel in describing the design (two CANrange sensors). Use on the robot remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Shooter",
@@ -1388,7 +1471,24 @@
             2
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "track-position",
+            "facts": [
+              2
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The report describes correcting distortion when viewing tags at an angle.",
+          "facts": [
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Base Subsystems and state machine",
@@ -1431,7 +1531,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "reason": "The reported bring-up time covers basic functionality only.",
+          "facts": [
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Pass-on-the-move",
@@ -1453,7 +1562,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (pose extrapolation with a lookup table) alone cannot establish live operation.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Multi-ratio gearboxes",
@@ -1487,7 +1605,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (gearboxes designed for several ratios) alone cannot establish service under load.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Impact-resistant electronics",
@@ -1521,7 +1648,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions TPU in describing the design (soldered, shock-mounted electronics on a brainpan). Performance under load remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

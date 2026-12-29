@@ -290,7 +290,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "B",
+          "reason": "The team reports repeated cycles with different strut configurations at two championships. Whole-robot cycle counts cannot isolate the arm's contribution.",
+          "facts": [
+            4
+          ]
+        }
+      }
     },
     {
       "name": "Virtual four-bar",
@@ -335,7 +344,17 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions belts in describing the design (chain virtual four-bar). Positioning under power remains unverified.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Intake",
@@ -417,7 +436,24 @@
             4
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "roller-intake",
+            "facts": [
+              4
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "Testing established one-wheel cube handling. Success rate is unclear.",
+          "facts": [
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Weighted belly pan",
@@ -446,7 +482,16 @@
           "unit": "lb"
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The weight or load (15.5 lb) helps describe the design (3/16 in steel belly pan). It cannot establish service under load.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Arm motor area",
@@ -487,7 +532,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (arm motors and gearing grouped low on the robot) alone cannot establish service under load.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Swerve base",
@@ -550,7 +604,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions CANivore in describing the design (swerve with absolute CANcoders on its own CAN loop). Chassis motion remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Autonomous routines",
@@ -606,7 +669,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "reason": "The team reports how closely paths reached measured positions without a trial count.",
+          "facts": [
+            2
+          ]
+        }
+      }
     }
   ],
   "decisions": [

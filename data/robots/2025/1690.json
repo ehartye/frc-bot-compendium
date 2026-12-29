@@ -509,7 +509,23 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "free-speed",
+            "fact": 0
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The speed figure for the swerve drive is theoretical. Loaded travel remains unverified.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Weight distribution",
@@ -559,7 +575,32 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "failures": [
+          {
+            "id": "tip-over",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "stabilize-drive",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team describes driving at full speed with the arm and elevator extended without tipping.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Intake",
@@ -668,7 +709,24 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "roller-intake",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "A dead spot on the robot prompted another roller. Its effectiveness is unclear.",
+          "facts": [
+            3
+          ]
+        }
+      }
     },
     {
       "name": "Conveyor",
@@ -737,7 +795,25 @@
             3
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "center-piece",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions rollers and wheels in describing the design (V-shaped wheel indexer). Piece transfer remains unverified.",
+          "facts": [
+            0,
+            3
+          ]
+        }
+      }
     },
     {
       "name": "Differential elevator and arm",
@@ -876,7 +952,47 @@
             4
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "failures": [
+          {
+            "id": "drive-skip",
+            "facts": [
+              6,
+              7
+            ]
+          },
+          {
+            "id": "structural-damage",
+            "facts": [
+              5
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "guided-lift",
+            "facts": [
+              8
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "raise-tool",
+            "facts": [
+              8
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The belt skipped in a district championship impact. The proposed retaining rollers were absent.",
+          "facts": [
+            7
+          ]
+        }
+      }
     },
     {
       "name": "Suction cup",
@@ -1004,7 +1120,16 @@
             4
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "reason": "The reported vacuum delay changed during the season. The early value and later estimate describe separate configurations.",
+          "facts": [
+            7
+          ]
+        }
+      }
     },
     {
       "name": "Vacuum pump",
@@ -1091,7 +1216,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "reason": "Earlier cylinders overheated in use. Larger cylinders and a ratio change followed.",
+          "facts": [
+            5
+          ]
+        }
+      }
     },
     {
       "name": "Climber",
@@ -1161,7 +1295,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions aluminum and tubes in describing the design (two-tube cage latch with ratcheted winch). Endgame use remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Reef cameras",
@@ -1220,7 +1363,32 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "failures": [
+          {
+            "id": "position-error",
+            "facts": [
+              3
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "track-position",
+            "facts": [
+              3
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (Limelight tag cameras) alone cannot establish live operation.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Coral detection",
@@ -1279,7 +1447,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions PhotonVision and Orange Pi 5 in describing the design (color-mask camera). Use on the robot remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Reef automation",
@@ -1335,7 +1512,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (robot-kept map of the reef) alone cannot establish live operation.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Designed failure point",
@@ -1378,7 +1564,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "B",
+          "reason": "The team reports several successful interventions in testing. Competition exposure is unknown.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

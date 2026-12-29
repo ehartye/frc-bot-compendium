@@ -160,7 +160,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "reason": "The team reports a top speed for Treadrunner without a test protocol.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Clemen-Teeny intake",
@@ -190,7 +199,24 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "roller-intake",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (single pneumatically deployed roller) alone cannot establish a pickup.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [],

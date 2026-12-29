@@ -183,7 +183,22 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "drive-speed",
+            "fact": 1
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions MK4 and SDS in describing the design (swerve). Chassis motion remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Intake",
@@ -252,7 +267,17 @@
             2
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions wheels and linkage in describing the design (wide four-bar ground intake, pneumatic). Pickup remains unverified.",
+          "facts": [
+            0,
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Feeder",
@@ -331,7 +356,16 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "reason": "The report gives an upper bound for two balls reaching the shooter without test details.",
+          "facts": [
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Shooter",
@@ -400,7 +434,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "reason": "The team gives a two-ball interval without a trial count or starting condition.",
+          "facts": [
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Limelight and driver camera",
@@ -454,7 +497,25 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "conditions": [
+          {
+            "id": "variable-range",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Limelight in describing the design (vision targeting and rear camera driving). Use on the robot remains unverified.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Climber",
@@ -531,7 +592,26 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "hook-lift",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Falcons and NEO 550 in describing the design (one-stage elevator with a rotating arm and fixed spring hooks). Endgame use remains unverified.",
+          "facts": [
+            0,
+            1,
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Frame size and weight",
@@ -567,7 +647,22 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "robot-weight",
+            "fact": 0
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The weight specification establishes a design constraint only.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

@@ -195,7 +195,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (ground intake with a passive polycarbonate flap) alone cannot establish a pickup.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Intake pivot",
@@ -220,7 +229,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (SplineXL extrusion press-fit on machined hubs) alone cannot establish service under load.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Climber mount",
@@ -248,7 +266,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (tube plug and keyed gearbox plates) alone cannot establish a completed maneuver.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Battery strap",
@@ -266,7 +293,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team made the billet part but lacked the weight allowance to install it.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Pose estimation",
@@ -324,7 +360,24 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "problems": [
+          {
+            "id": "track-position",
+            "facts": [
+              2
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "Practice and event behavior differed with lighting and shutter settings.",
+          "facts": [
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Elevator control",
@@ -374,7 +427,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Krakens in describing the design (PID on built-in motor encoders). Positioning under power remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Tie rods",
@@ -392,7 +454,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions aluminum in describing the design (carbon fiber tubes with turned end caps). Performance under load remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Batteries",
@@ -417,7 +488,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "reason": "The team reports failures during eliminations and describes using borrowed replacements.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

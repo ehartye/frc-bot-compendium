@@ -561,7 +561,44 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "failures": [
+          {
+            "id": "tip-over",
+            "facts": [
+              4
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "stabilize-drive",
+            "facts": [
+              4
+            ]
+          },
+          {
+            "id": "track-position",
+            "facts": [
+              5
+            ]
+          }
+        ],
+        "metrics": [
+          {
+            "id": "free-speed",
+            "fact": 0
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The speed figure for the drivebase is theoretical. Loaded travel remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Intake",
@@ -818,7 +855,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The specification (1 ft) helps describe the design (passive polycarbonate funnel). It cannot establish a pickup.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Indexer",
@@ -880,7 +926,31 @@
             2
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "failures": [
+          {
+            "id": "jam",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "metrics": [
+          {
+            "id": "roller-speed",
+            "fact": 1
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions beam breaks and wheels in describing the design (flex and star wheel indexer). Piece transfer remains unverified.",
+          "facts": [
+            0,
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Elevator",
@@ -966,7 +1036,16 @@
             2
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "reason": "The approximate full travel duration lacks a load and trial count.",
+          "facts": [
+            1
+          ]
+        }
+      }
     },
     {
       "name": "End Effector",
@@ -1097,7 +1176,34 @@
             3
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "roller-speed",
+            "fact": 2
+          },
+          {
+            "id": "angle-travel",
+            "fact": 0
+          }
+        ],
+        "patterns": [
+          {
+            "id": "rotating-tool",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team estimates wrist rotation time without a test protocol.",
+          "facts": [
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Climber",
@@ -1186,7 +1292,24 @@
             2
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "support-robot",
+            "facts": [
+              5
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team distinguishes the gearbox ratio from the drum reduction. Lift performance remains unclear.",
+          "facts": [
+            3
+          ]
+        }
+      }
     },
     {
       "name": "Localization",
@@ -1280,7 +1403,25 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "track-position",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Limelight 4s and bearing in describing the design (Limelight AprilTag vision with swerve odometry). Use on the robot remains unverified.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Autonomous and auto-align paths",
@@ -1341,7 +1482,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (cached on-the-fly path planning) alone cannot establish live operation.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Tele-op state machine",
@@ -1401,7 +1551,40 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "failures": [
+          {
+            "id": "interference",
+            "facts": [
+              3
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "protect-motion",
+            "facts": [
+              3
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "motion-sequence",
+            "facts": [
+              3
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (centralized state machine with driver modes) alone cannot establish live operation.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Electronics and CAN",
@@ -1451,7 +1634,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (two CAN buses on CANivores, with protected sensor power) alone cannot establish service under load.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [
