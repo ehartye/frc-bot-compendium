@@ -35,6 +35,18 @@
       "url": "https://cad.onshape.com/documents/49e082af83cfd6954a3a3690/w/c59f6b442aedc6dbb973a846/e/ca9a9075585cabfd9c328271",
       "publisher": "Team 1678",
       "read": "2026-12-19"
+    },
+    "s6": {
+      "title": "1678 2021 Skills Competition Submission, opening post",
+      "url": "https://www.chiefdelphi.com/t/1678-2021-skills-competition-submission/393660",
+      "publisher": "Michael Corsetto on Chief Delphi",
+      "read": "2026-12-29"
+    },
+    "s7": {
+      "title": "2.8 Galactic Challenge Red B Path | Citrus Circuits Skills Challenge 2021",
+      "url": "https://www.youtube.com/watch?v=Q0r_Sp2BkqA",
+      "publisher": "Citrus Circuits",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -214,6 +226,17 @@
           "src": [
             "s3"
           ]
+        },
+        {
+          "text": "Galactic Search Red B submission. The first yellow cell meets the intake near frame 107 (3.570 s) and rides inside the chassis outline by frame 112 (3.737 s). The second follows at 4.07–4.27 s. Approximate playback time for the first pickup at 30000/1001 fps, allow two frames at each endpoint for distance and blur. Retiming unknown.",
+          "basis": "observer",
+          "src": [
+            "s7",
+            "s6",
+            "s3"
+          ],
+          "value": 0.167,
+          "unit": "s"
         }
       ],
       "pieces": [
@@ -240,12 +263,18 @@
           }
         ],
         "evidence": {
-          "grade": "D",
-          "reason": "The design description (single pneumatically deployed roller) alone cannot establish a pickup.",
+          "grade": "B",
+          "reason": "Citrus Circuits identifies the submission robot as the tank variant. Two visible pickups in one run support repeated operation on that robot only.",
           "facts": [
-            0
+            1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],
@@ -277,6 +306,13 @@
         "kind": "robot-photo",
         "img": "https://static.wixstatic.com/media/146bfa_8422036338bf4fac9ffc6ef01f8b3a4c~mv2.png/v1/fill/w_485,h_307,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/146bfa_8422036338bf4fac9ffc6ef01f8b3a4c~mv2.png",
         "hero": true
+      },
+      {
+        "what": "Galactic Search Red B, first two pickups",
+        "url": "https://www.youtube.com/watch?v=Q0r_Sp2BkqA",
+        "format": "video",
+        "state": "opened",
+        "src": "s7"
       }
     ],
     "documents": [

@@ -246,6 +246,15 @@
           "src": [
             "s10"
           ]
+        },
+        {
+          "text": "Reveal, second red cargo. First apparent contact with the white rollers at frame 1444 (48.133 s), ball fully behind the outer roller at 1451 (48.367 s). Approximate pickup time in playback at 30 fps, allow two frames per endpoint and possible retiming.",
+          "basis": "observer",
+          "src": [
+            "s15"
+          ],
+          "value": 0.233,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -266,12 +275,18 @@
           }
         ],
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions rollers in describing the design (over-bumper roller intake, pneumatic deploy). Pickup remains unverified.",
+          "grade": "C",
+          "reason": "One reveal pickup clears the bumper. The clip does not establish loaded roller speed or later revision performance.",
           "facts": [
-            0
+            2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 2
+          }
+        ]
       }
     },
     {

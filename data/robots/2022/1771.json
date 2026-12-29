@@ -317,6 +317,13 @@
           "src": [
             "s11"
           ]
+        },
+        {
+          "text": "Autonomous test, 9.15–10.83 s. The red ball ahead of the 1771 bumper moves into the floating intake and disappears beneath it as the robot retreats, leaving the blue ball on the floor.",
+          "basis": "observer",
+          "src": [
+            "s7"
+          ]
         }
       ],
       "design_types": [
@@ -337,11 +344,10 @@
           }
         ],
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions rollers in describing the design (floating roller intake). Pickup remains unverified.",
+          "grade": "C",
+          "reason": "Visible intake operation. The bumper hides the final ball position, so the clip cannot time complete capture.",
           "facts": [
-            0,
-            1
+            4
           ]
         }
       }

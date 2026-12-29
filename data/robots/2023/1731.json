@@ -39,8 +39,8 @@
     "s6": {
       "title": "Behind the Bumpers | 1731 Fresta Valley Robotics Club | CHS DCMP Winners",
       "url": "https://www.youtube.com/watch?v=Vnk96ijqEZw",
-      "publisher": "FUN Robotics Network (auto-caption transcript)",
-      "read": "2026-11-25"
+      "publisher": "FUN Robotics Network",
+      "read": "2026-12-29"
     },
     "s7": {
       "title": "Team 1731 Alexander Graham Cowbell (2023) (post 4)",
@@ -267,6 +267,15 @@
           "src": [
             "s6"
           ]
+        },
+        {
+          "text": "Interview match footage, red 1731. The flat hand meets the tip of a fallen cone near 125.234 s. The cone draws into the hand and clears the carpet at 126.400 s, still held as the arm rises. Approximate pickup duration including dwell from presentation times, allow two 33 ms frames per endpoint and possible retiming.",
+          "basis": "observer",
+          "src": [
+            "s6"
+          ],
+          "value": 1.166,
+          "unit": "s"
         }
       ],
       "cost": [
@@ -296,12 +305,18 @@
           }
         ],
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions NEO 550 and rollers in describing the design (motorized roller hand). Pickup remains unverified.",
+          "grade": "C",
+          "reason": "The match clip shows one cone pickup. It does not resolve individual wheel speeds or establish which intake revision ran in the March log.",
           "facts": [
-            0
+            3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 3
+          }
+        ]
       }
     },
     {
@@ -427,11 +442,11 @@
         "src": "s1"
       },
       {
-        "what": "Video listed on the team page (not watched)",
+        "what": "Behind the Bumpers | 1731 Fresta Valley Robotics Club | CHS DCMP Winners",
         "url": "https://www.youtube.com/watch?v=Vnk96ijqEZw",
         "format": "video",
-        "state": "listed",
-        "src": "s1"
+        "state": "opened",
+        "src": "s6"
       },
       {
         "what": "Photo listed on the team page (not opened)",

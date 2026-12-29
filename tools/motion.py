@@ -12,8 +12,10 @@ ANGLE = {"deg": 1, "degrees": 1}
 PERFORMANCE = {
     "prespin-95-time": ("s", {"s": 1, "ms": .001}),
     "roller-angular-speed": ("rad/s", {"rad/s": 1}),
+    "intake-peak-torque-current": ("A", {"A": 1}),
     **{key: ("s", {"s": 1, "ms": .001}) for key in (
-        "playback-shot-gap", "position-95-time", "climb-time", "deploy-time", "rotation-time",
+        "playback-shot-gap", "playback-transfer-time", "position-95-time", "climb-time",
+        "deploy-time", "rotation-time",
         "spinup-time", "trigger-delay")},
     "vision-rate": ("fps", {"fps": 1}),
     "shooter-speed": ("rpm", {"rpm": 1}),
@@ -85,6 +87,7 @@ def requirements(args):
             "shooter-speed": "Check shaft reference, load and whether the range describes calibration commands.",
             "turret-speed": "Free speed is a ceiling. Check tracking speed under load.",
             "playback-shot-gap": "Playback seconds only. Check retiming, frame resolution and the landmark before comparing cadence.",
+            "playback-transfer-time": "Playback seconds only. Match direction and capture or release landmarks. Check retiming and frame uncertainty.",
             "position-95-time": "First crossing of 95% of the commanded change. Check stroke, direction, load and sampling. Settling may take longer.",
             "shot-rate": "Check burst length and whether the count covers makes or attempts.",
             "free-speed": "Unloaded drivetrain ceiling. Use drive-speed for reported chassis travel.",
@@ -93,6 +96,7 @@ def requirements(args):
             "drive-speed": "Check gear, traction and whether the value is a ceiling.",
             "roller-speed": "Surface speed can differ from piece speed under load.",
             "roller-angular-speed": "Compare shaft references and sample windows. Angular velocity is not piece velocity.",
+            "intake-peak-torque-current": "Largest positive torque current sample in the cited window. Check sample rate, load and motor identity. Excludes supply current.",
             "prespin-95-time": "A match means at least one paired first crossing falls in the band. Check all trials and goal RPM. This is not time to settle.",
         }.get(args.metric, "Check the timing window, mechanism revision and load.")
         return {args.metric: (args.target, args.target)}, {

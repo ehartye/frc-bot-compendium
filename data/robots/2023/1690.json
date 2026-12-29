@@ -284,6 +284,15 @@
           "src": [
             "s10"
           ]
+        },
+        {
+          "text": "Dexter reveal, onboard view. Tipped cone meets the green wheel bank near frame 1815 (72.60 s), passes between the banks and clears the transverse green roller into the chassis at frame 1830 (73.20 s). Approximate playback time at 25 fps, allow two frames per endpoint and possible retiming. Another cone enters at 32.56–33.68 s.",
+          "basis": "observer",
+          "src": [
+            "s12"
+          ],
+          "value": 0.6,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -328,12 +337,18 @@
           }
         ],
         "evidence": {
-          "grade": "D",
-          "reason": "The team identifies the upper roller as protection against losing a cube at speed.",
+          "grade": "B",
+          "reason": "Two visible cone transfers on the reveal robot. The capture landmark excludes the subsequent arm handoff. Cube shooting performance remains unmeasured.",
           "facts": [
-            0
+            4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 4
+          }
+        ]
       }
     },
     {

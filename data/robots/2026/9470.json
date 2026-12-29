@@ -621,6 +621,15 @@
           "src": [
             "s8"
           ]
+        },
+        {
+          "text": "Interview match insert, follow blue 9470 crossing the bump at 18.500–19.033 s. The first two rising ball centers pass above row 180 at 19.867 and 19.967 s (854 × 480). Playback spacing, allow a 33 ms frame per crossing for motion blur.",
+          "basis": "observer",
+          "src": [
+            "s13"
+          ],
+          "value": 0.1,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -654,6 +663,10 @@
           {
             "id": "roller-diameter",
             "fact": 0
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 5
           }
         ],
         "patterns": [
@@ -673,12 +686,10 @@
           }
         ],
         "evidence": {
-          "grade": "D",
-          "reason": "The dimension (3 in) helps describe the design (full-width drum with pivoting hood rollers). It cannot establish a scoring attempt.",
+          "grade": "C",
+          "reason": "The match insert shows a burst from blue 9470. The hood revision is unknown. No sustained rate or scoring outcome is implied.",
           "facts": [
-            0,
-            1,
-            2
+            5
           ]
         }
       }

@@ -64,9 +64,15 @@ The [2017–2022 guide](classic-motion.md) covers cube and ball tracking, shot g
 
 ```sh
 python tools/discovery.py motion performance playback-shot-gap --target .25 --margin .03
+python tools/discovery.py motion performance playback-transfer-time --target .3 --margin .1
+python tools/discovery.py motion performance intake-peak-torque-current --target 30 --margin 5
 python tools/discovery.py motion performance free-speed --target 5.49 --margin .01
 python tools/discovery.py motion performance drive-gear-spec --target 6 --margin .05 --include-unverified
 python tools/discovery.py motion performance shooter-speed-spec --target 3500 --margin 100
 ```
 
 Playback gaps are measured between consecutive pieces at a landmark in the video. Use playback seconds even if the footage appears to run at normal speed. Free speed is an unloaded ceiling in m/s, so even an exact match gives a partial lead. Compare gearbox specifications in m/s and shooter wheel specifications in rpm. Check loaded speed separately.
+
+For intake torque current, compare the largest positive sample in the cited window in amperes. Check motor identity, sign convention, load, logging rate and window length. A brief peak can fall between samples. Supply current and current limits answer different questions.
+
+For a single piece, time the uninterrupted view from first visible contact to full capture or release. Match the direction, piece and endpoint landmark in the cited facts before comparing results. Subtract presentation timestamps, or divide the frame difference by the confirmed constant frame rate. If each endpoint is uncertain by one frame, allow two frames of timing error in the margin. Retiming can change the entire interval. These observations give neither shaft speed nor sustained throughput.

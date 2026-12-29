@@ -547,6 +547,114 @@
           ],
           "value": 258.58,
           "unit": "rad/s"
+        },
+        {
+          "text": "Q17 enabled, 316.019769–316.419769 s ending at a ShooterStaged rising edge. Median of 20 /Intake/VelocityRadsPerSec samples. Position advanced 92.87 rad. Intake encoder only.",
+          "basis": "observer",
+          "src": [
+            "s62"
+          ],
+          "value": 239.52,
+          "unit": "rad/s"
+        },
+        {
+          "text": "Q17 enabled, 316.019769–316.419769 s ending at a ShooterStaged rising edge. Largest positive /Intake/TorqueCurrentAmps reading in 20 samples, longest sample gap 28.3 ms. Actual peak may be higher. Intake motor only, load unknown. Separate supply peak 52.62 A.",
+          "basis": "observer",
+          "src": [
+            "s62"
+          ],
+          "value": 70.67,
+          "unit": "A"
+        },
+        {
+          "text": "Q17 enabled, 336.371753–336.771753 s ending at a ShooterStaged rising edge. Median of 20 /Intake/VelocityRadsPerSec samples. Position advanced 59.53 rad. Intake encoder only.",
+          "basis": "observer",
+          "src": [
+            "s62"
+          ],
+          "value": 167.13,
+          "unit": "rad/s"
+        },
+        {
+          "text": "Q17 enabled, 336.371753–336.771753 s ending at a ShooterStaged rising edge. Largest positive /Intake/TorqueCurrentAmps reading in 20 samples, longest sample gap 20.1 ms. Actual peak may be higher. Intake motor only, load unknown. Separate supply peak 56.18 A.",
+          "basis": "observer",
+          "src": [
+            "s62"
+          ],
+          "value": 111.08,
+          "unit": "A"
+        },
+        {
+          "text": "Q17 enabled, 340.677653–341.077653 s ending at a ShooterStaged rising edge. Median of 20 /Intake/VelocityRadsPerSec samples. Position advanced 49.56 rad. Intake encoder only.",
+          "basis": "observer",
+          "src": [
+            "s62"
+          ],
+          "value": 128.66,
+          "unit": "rad/s"
+        },
+        {
+          "text": "Q17 enabled, 340.677653–341.077653 s ending at a ShooterStaged rising edge. Largest positive /Intake/TorqueCurrentAmps reading in 20 samples, longest sample gap 22.7 ms. Actual peak may be higher. Intake motor only, load unknown. Separate supply peak 54.12 A.",
+          "basis": "observer",
+          "src": [
+            "s62"
+          ],
+          "value": 82.88,
+          "unit": "A"
+        },
+        {
+          "text": "Q17 enabled, 345.218452–345.618452 s ending at a ShooterStaged rising edge. Median of 20 /Intake/VelocityRadsPerSec samples. Position advanced 65.25 rad. Intake encoder only.",
+          "basis": "observer",
+          "src": [
+            "s62"
+          ],
+          "value": 174.96,
+          "unit": "rad/s"
+        },
+        {
+          "text": "Q17 enabled, 345.218452–345.618452 s ending at a ShooterStaged rising edge. Largest positive /Intake/TorqueCurrentAmps reading in 20 samples, longest sample gap 20.9 ms. Actual peak may be higher. Intake motor only, load unknown. Separate supply peak 52.94 A.",
+          "basis": "observer",
+          "src": [
+            "s62"
+          ],
+          "value": 79.44,
+          "unit": "A"
+        },
+        {
+          "text": "Q17 enabled, 359.186788–359.586788 s ending at a ShooterStaged rising edge. Median of 20 /Intake/VelocityRadsPerSec samples. Position advanced 98.14 rad. Intake encoder only.",
+          "basis": "observer",
+          "src": [
+            "s62"
+          ],
+          "value": 247.19,
+          "unit": "rad/s"
+        },
+        {
+          "text": "Q17 enabled, 359.186788–359.586788 s ending at a ShooterStaged rising edge. Largest positive /Intake/TorqueCurrentAmps reading in 20 samples, longest sample gap 40.0 ms. Actual peak may be higher. Intake motor only, load unknown. Separate supply peak 53.50 A.",
+          "basis": "observer",
+          "src": [
+            "s62"
+          ],
+          "value": 61.35,
+          "unit": "A"
+        },
+        {
+          "text": "Q17 enabled, 384.253903–384.653903 s ending at a ShooterStaged rising edge. Median of 20 /Intake/VelocityRadsPerSec samples. Position advanced 65.78 rad. Intake encoder only.",
+          "basis": "observer",
+          "src": [
+            "s62"
+          ],
+          "value": 167.16,
+          "unit": "rad/s"
+        },
+        {
+          "text": "Q17 enabled, 384.253903–384.653903 s ending at a ShooterStaged rising edge. Largest positive /Intake/TorqueCurrentAmps reading in 20 samples, longest sample gap 20.1 ms. Actual peak may be higher. Intake motor only, load unknown. Separate supply peak 52.76 A.",
+          "basis": "observer",
+          "src": [
+            "s62"
+          ],
+          "value": 66.36,
+          "unit": "A"
         }
       ],
       "design_types": [
@@ -585,6 +693,54 @@
           {
             "id": "roller-angular-speed",
             "fact": 5
+          },
+          {
+            "id": "roller-angular-speed",
+            "fact": 6
+          },
+          {
+            "id": "intake-peak-torque-current",
+            "fact": 7
+          },
+          {
+            "id": "roller-angular-speed",
+            "fact": 8
+          },
+          {
+            "id": "intake-peak-torque-current",
+            "fact": 9
+          },
+          {
+            "id": "roller-angular-speed",
+            "fact": 10
+          },
+          {
+            "id": "intake-peak-torque-current",
+            "fact": 11
+          },
+          {
+            "id": "roller-angular-speed",
+            "fact": 12
+          },
+          {
+            "id": "intake-peak-torque-current",
+            "fact": 13
+          },
+          {
+            "id": "roller-angular-speed",
+            "fact": 14
+          },
+          {
+            "id": "intake-peak-torque-current",
+            "fact": 15
+          },
+          {
+            "id": "roller-angular-speed",
+            "fact": 16
+          },
+          {
+            "id": "intake-peak-torque-current",
+            "fact": 17
           }
         ]
       }
@@ -694,6 +850,15 @@
           "src": [
             "s28"
           ]
+        },
+        {
+          "text": "In the March 23 follow-up to the dead-axle design, the team reports wobble in the 26 in bottom roller. Its 12:18 reduction corresponds to an input-to-output ratio of",
+          "basis": "team",
+          "src": [
+            "s30"
+          ],
+          "value": 1.5,
+          "unit": ":1"
         }
       ],
       "solves": [
@@ -738,13 +903,19 @@
       ],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions tubes in describing the design (polycarbonate tube rollers on stub axles). Pickup remains unverified.",
+          "grade": "C",
+          "reason": "The team observed wobble during operation. The Q17 intake encoder cannot resolve this roller individually, and the report gives no wobble amplitude or pickup rate.",
           "facts": [
-            0,
-            1
+            3,
+            5
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "gear-ratio",
+            "fact": 5
+          }
+        ]
       }
     },
     {

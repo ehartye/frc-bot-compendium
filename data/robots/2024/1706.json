@@ -311,6 +311,13 @@
           "src": [
             "s12"
           ]
+        },
+        {
+          "text": "In the Riot demo a note against the plywood wall slides under the blue 1706 bumper (62.167–62.367 s). As the robot backs out at 63.067–63.467 s the patch of carpet is empty.",
+          "basis": "observer",
+          "src": [
+            "s8"
+          ]
         }
       ],
       "cost": [
@@ -340,11 +347,10 @@
           }
         ],
         "evidence": {
-          "grade": "D",
-          "reason": "The design description (two roller intakes) alone cannot establish a pickup.",
+          "grade": "C",
+          "reason": "One end picks up a note at the wall. The bumper hides first roller contact and the opposite intake remains untested in this sequence.",
           "facts": [
-            0,
-            1
+            2
           ]
         }
       }

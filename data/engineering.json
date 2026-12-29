@@ -82,6 +82,7 @@
     "shooter-speed-max": "Upper endpoint of a reported shooter rotational speed range.",
     "turret-speed": "Reported turret angular speed. Distinguish unloaded free speed from tracking performance.",
     "playback-shot-gap": "Playback seconds between successive visible projectiles at a common landmark. Editing or slow motion can change this interval.",
+    "playback-transfer-time": "Playback seconds from first visible mechanism contact to full capture or release of one piece in a continuous shot. Compare like directions and endpoint landmarks only.",
     "position-95-time": "Delay from a position command to the first sensor reading crossing 95% of the change from the initial position toward the goal.",
     "shot-rate-min": "Lower endpoint of a reported firing rate.",
     "shot-rate-max": "Upper endpoint of a reported firing rate.",
@@ -112,6 +113,7 @@
     "angle-travel": "Angular travel. Check whether the figure covers the full arc or one direction.",
     "gear-ratio": "Reported transmission ratio. Check which stage, direction and revision it describes.",
     "prespin-95-time": "From the pre-spin goal change to the first paired wheel readings at or above 95% of their respective goals. Not a settled-speed test.",
-    "roller-angular-speed": "Sample median encoder angular speed for a stated roller subsystem and window. Check shaft reference and gearing before comparing."
+    "roller-angular-speed": "Sample median encoder angular speed for a stated roller subsystem and window. Check shaft reference and gearing before comparing.",
+    "intake-peak-torque-current": "Largest positive intake motor torque current sample (A) in a stated window. Sampling rate and window affect the peak. Excludes supply current."
   }
 }

@@ -302,6 +302,24 @@
           "src": [
             "s4"
           ]
+        },
+        {
+          "text": "Blue 2481 reveal, side view. The end of the white tube meets the bottom roller at 18.083 s. Its trailing edge disappears into the black receiver at the mast at 18.917 s. Inward pickup and transfer, allow one 42 ms frame per endpoint.",
+          "basis": "observer",
+          "src": [
+            "s8"
+          ],
+          "value": 0.833,
+          "unit": "s"
+        },
+        {
+          "text": "Same reveal, oblique coral on the carpet. At 25.542 s the intake meets its side. By 26.125 s the trailing edge is inside the black receiver at the mast. Inward pickup and transfer, allow one 42 ms frame per endpoint. Playback speed unverified.",
+          "basis": "observer",
+          "src": [
+            "s8"
+          ],
+          "value": 0.583,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -322,13 +340,23 @@
           }
         ],
         "evidence": {
-          "grade": "D",
-          "reason": "The design description (ramp intake with guide wall, all rollers on one motor) alone cannot establish a pickup.",
+          "grade": "B",
+          "reason": "The reveal shows repeat floor pickups through the ramp into the receiver. These samples include the handoff. Neither measures roller velocity or the time to score.",
           "facts": [
-            0,
-            2
+            4,
+            5
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 4
+          },
+          {
+            "id": "playback-transfer-time",
+            "fact": 5
+          }
+        ]
       }
     },
     {
