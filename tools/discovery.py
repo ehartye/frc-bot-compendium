@@ -11,6 +11,7 @@ from tempfile import TemporaryDirectory
 
 import compendium as catalog
 import artifacts
+import motion
 import semantic
 
 DATABASE = catalog.ROOT / "local/discovery.sqlite"
@@ -269,6 +270,7 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("build").add_argument("--semantic", action="store_true")
     commands.add_parser("evaluate")
+    motion.add_commands(commands.add_parser("motion", help=motion.__doc__))
     search = commands.add_parser("find")
     search.add_argument("--hybrid", action="store_true")
     search.add_argument("--historical", action="store_true",
@@ -282,6 +284,8 @@ def main():
     args = vars(parser.parse_args())
     try:
         command = args.pop("command")
+        if command == "motion":
+            return motion.run(argparse.Namespace(**args))
         if command == "evaluate":
             checks = list(evaluate())
             for check in checks:

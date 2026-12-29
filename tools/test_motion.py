@@ -1,4 +1,9 @@
+import json
 import math
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
 import unittest
 
 import compendium
@@ -6,6 +11,36 @@ import motion
 
 
 class MotionTest(unittest.TestCase):
+    def test_discovery_provider_matches_standalone_from_another_directory(self):
+        tools = Path(__file__).resolve().parent
+        with TemporaryDirectory() as cwd:
+            def run(*command):
+                return subprocess.run([sys.executable, *command], cwd=cwd, capture_output=True, encoding="utf-8")
+
+            for query in ("lift --travel-m 1.05 --time-s .4 --time-tol-s .05 --travel-tol-m .05",
+                          "launch --range-m 4 --range-tol-m .5 --shape sphere --angle-deg 30 60 "
+                          "--type flywheel-launcher"):
+                flags = [*query.split(), "--before", "2024", "--limit", "1", "--json"]
+                direct = run(tools / "motion.py", *flags)
+                provider = run(tools / "discovery.py", "motion", *flags)
+                self.assertEqual(provider.returncode, 0, provider.stderr)
+                self.assertEqual(json.loads(provider.stdout), json.loads(direct.stdout))
+                report = json.loads(provider.stdout)
+                self.assertNotIn("command", report["request"])
+                groups = report["precedents"]
+                self.assertTrue(all(len(rows) <= 1 for rows in groups.values()))
+                self.assertTrue(all(int(row["id"][:4]) < 2024 for rows in groups.values() for row in rows))
+                hit = (groups["near"] or groups["partial"])[0]
+                self.assertEqual(hit["season"], int(hit["id"][:4]))
+                self.assertIsInstance(hit["type_ids"], list)
+                if report["request"]["type"]:
+                    self.assertIn(report["request"]["type"], hit["type_ids"])
+                self.assertTrue(hit["grade_facts"][0]["sources"])
+
+            invalid = run(tools / "discovery.py", "motion", "lift", "--travel-m", "1", "--before", "0", "--json")
+            self.assertEqual((invalid.returncode, invalid.stdout), (2, ""))
+            self.assertIn("positive season", invalid.stderr)
+
     def test_real_launch_and_lift(self):
         seasons = compendium.seasons()
         examples = [e for r in compendium.robots().values() for e in compendium.examples(r, seasons[r["season"]])]
@@ -24,6 +59,8 @@ class MotionTest(unittest.TestCase):
         self.assertFalse(any(find(launch+" --before 2000").values()))
         lift = "lift --travel-m 1.05 --time-s 0.4 --time-tol-s 0"
         self.assertIn("2023-254/elevator", find(lift+" --travel-tol-m .05")["near"])
+        self.assertIn("2023-254/elevator", find(lift+" --piece cube --shape cube")["near"])
+        self.assertFalse(any(find(lift+" --piece cube --shape cone").values()))
         self.assertNotIn("2023-254/elevator", find(lift+" --travel-tol-m .001")["near"])
 
     def test_projectile(self):
@@ -44,7 +81,10 @@ class MotionTest(unittest.TestCase):
 
     def test_reject_invalid(self):
         for command in ["lift --travel-m nan", "lift --travel-m 0", "launch --range-m 1 --angle-deg 40 20",
-                        "launch --range-m 1 --height-m 2", "launch --range-m 1 --entry-deg 15 30"]:
+                        "launch --range-m 1 --height-m 2", "launch --range-m 1 --entry-deg 15 30",
+                        "launch --range-m 1 --speed-tol-m-s 0", "lift --travel-m 1 --time-tol-s .1",
+                        "launch --range-m 1 --range-tol-m inf", "lift --travel-m 1 --travel-tol-m -.1",
+                        "lift --travel-m 1 --limit 0", "launch --range-m 1 --angle-deg 0 90"]:
             with self.subTest(command=command), self.assertRaises(ValueError):
                 args = motion.parser().parse_args(command.split())
                 motion.validate(args)
@@ -87,5 +127,7 @@ class MotionTest(unittest.TestCase):
         self.assertAlmostEqual(obs[0]["value_si_or_deg"], 3.048)
         self.assertEqual(motion.compare("shot-distance", (3, 3), obs, .1)["status"], "near")
         self.assertEqual(motion.compare("shot-distance", (2, 2), obs, .1)["status"], "outside")
+        self.assertEqual(motion.compare("shot-distance", (3.048, 3.048), obs, 0)["status"], "near")
+        self.assertEqual(motion.compare("shot-distance", (3.0480000001,)*2, obs, 0)["status"], "outside")
         e["claims"][0]["basis"] = "inference"
         self.assertEqual(motion.measurements(e, "launch"), {})
