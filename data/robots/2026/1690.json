@@ -809,6 +809,24 @@
           "src": [
             "s38"
           ]
+        },
+        {
+          "text": "Post 75 floor speed for scoring, 75 rps times 60. Shaft reference unspecified",
+          "basis": "inference",
+          "src": [
+            "s38"
+          ],
+          "value": 4500,
+          "unit": "rpm"
+        },
+        {
+          "text": "Post 75 floor speed for passing, 85 rps times 60. Shaft reference unspecified",
+          "basis": "inference",
+          "src": [
+            "s38"
+          ],
+          "value": 5100,
+          "unit": "rpm"
         }
       ],
       "cost": [
@@ -864,7 +882,17 @@
             0,
             5
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-spec-rpm",
+            "fact": 6
+          },
+          {
+            "id": "roller-spec-rpm",
+            "fact": 7
+          }
+        ]
       }
     },
     {
@@ -972,6 +1000,15 @@
           "src": [
             "s38"
           ]
+        },
+        {
+          "text": "Post 75 vertical kicker speed, 60 rps times 60. Shaft reference unspecified",
+          "basis": "inference",
+          "src": [
+            "s38"
+          ],
+          "value": 3600,
+          "unit": "rpm"
         }
       ],
       "design_types": [
@@ -1013,7 +1050,13 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-spec-rpm",
+            "fact": 2
+          }
+        ]
       }
     },
     {

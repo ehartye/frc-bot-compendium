@@ -161,6 +161,18 @@
       "url": "https://www.youtube.com/watch?v=H5Jgxo5VBJE",
       "publisher": "frc2056",
       "read": "2026-12-28"
+    },
+    "s28": {
+      "title": "DCMotor.java v2024.3.2, getKrakenX60",
+      "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java",
+      "publisher": "WPILib",
+      "read": "2026-12-29"
+    },
+    "s29": {
+      "title": "Brushless Motors, Kraken X60 motor specifications",
+      "url": "https://docs.wcproducts.com/welcome/frc-build-system/electronics-and-pneumatics/brushless-motors",
+      "publisher": "WestCoast Products",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -525,6 +537,55 @@
           "src": [
             "s3"
           ]
+        },
+        {
+          "text": "Intake roller diameter in post 66",
+          "basis": "team",
+          "src": [
+            "s14"
+          ],
+          "value": 1,
+          "unit": "in"
+        },
+        {
+          "text": "Intake gearbox reduction in post 66",
+          "basis": "team",
+          "src": [
+            "s14"
+          ],
+          "value": 2,
+          "unit": "motor rev/roller rev"
+        },
+        {
+          "text": "Post 66 implies this roller speed at 25 ft/s on a 1 in roller. It exceeds the 2:1 model, so check the shaft or effective diameter",
+          "basis": "inference",
+          "src": [
+            "s14"
+          ],
+          "value": 5729.578,
+          "unit": "rpm"
+        },
+        {
+          "text": "Post 66, 2:1 gearbox and 1 in intake rollers. This predicts less than the reported 25 ft/s. Kraken X60 trapezoidal reference, robot mode unknown, 6000 rpm at 12 V. Ideal no-load model, ignoring drag, slip and cover thickness. Shaft speed",
+          "basis": "inference",
+          "src": [
+            "s14",
+            "s28",
+            "s29"
+          ],
+          "value": 3000.0,
+          "unit": "rpm"
+        },
+        {
+          "text": "Post 66, 2:1 gearbox and 1 in intake rollers. This predicts less than the reported 25 ft/s. Ideal unloaded surface speed at 1 in nominal diameter and 6000 motor rpm",
+          "basis": "inference",
+          "src": [
+            "s14",
+            "s28",
+            "s29"
+          ],
+          "value": 3.9898,
+          "unit": "m/s"
         }
       ],
       "cost": [
@@ -549,6 +610,26 @@
           {
             "id": "roller-speed",
             "fact": 0
+          },
+          {
+            "id": "roller-diameter",
+            "fact": 6
+          },
+          {
+            "id": "roller-reduction",
+            "fact": 7
+          },
+          {
+            "id": "roller-spec-rpm",
+            "fact": 8
+          },
+          {
+            "id": "roller-free-rpm",
+            "fact": 9
+          },
+          {
+            "id": "roller-free-speed",
+            "fact": 10
           }
         ],
         "patterns": [

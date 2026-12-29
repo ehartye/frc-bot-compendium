@@ -1041,6 +1041,15 @@
             "s17",
             "s18"
           ]
+        },
+        {
+          "text": "Algae Intake, polycarbonate roller before grip tape",
+          "basis": "team",
+          "src": [
+            "s4"
+          ],
+          "value": 2,
+          "unit": "in"
         }
       ],
       "design_types": [
@@ -1067,7 +1076,13 @@
             0,
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-diameter",
+            "fact": 6
+          }
+        ]
       }
     },
     {
@@ -1472,6 +1487,24 @@
           "src": [
             "s46"
           ]
+        },
+        {
+          "text": "End Effector, front flex wheels",
+          "basis": "team",
+          "src": [
+            "s4"
+          ],
+          "value": 3,
+          "unit": "in"
+        },
+        {
+          "text": "Rear wheels in the team discussion",
+          "basis": "team",
+          "src": [
+            "s44"
+          ],
+          "value": 2,
+          "unit": "in"
         }
       ],
       "cost": [
@@ -1506,7 +1539,17 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-diameter",
+            "fact": 9
+          },
+          {
+            "id": "roller-diameter",
+            "fact": 10
+          }
+        ]
       }
     },
     {

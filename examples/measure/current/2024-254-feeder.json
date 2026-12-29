@@ -1,0 +1,14 @@
+{
+  "method": "roller",
+  "robot": "2024-254/feeder",
+  "sources": [
+    "https://github.com/Team254/FRC-2024-Public/blob/040f653744c9b18182be5f6bc51a7e505e346e59/src/main/java/com/team254/frc2024/Constants.java#L216",
+    "https://github.com/Team254/FRC-2024-Public/blob/040f653744c9b18182be5f6bc51a7e505e346e59/src/main/java/com/team254/lib/subsystems/TalonFXIO.java#L60",
+    "https://github.com/Team254/FRC-2024-Public/blob/040f653744c9b18182be5f6bc51a7e505e346e59/src/main/java/com/team254/frc2024/command_factories/SuperstructureFactory.java#L159",
+    "https://github.com/Team254/FRC-2024-Public/blob/040f653744c9b18182be5f6bc51a7e505e346e59/src/main/java/com/team254/frc2024/command_factories/FeederFactory.java#L22",
+    "https://github.com/Team254/FRC-2024-Public/blob/040f653744c9b18182be5f6bc51a7e505e346e59/src/main/java/com/team254/frc2024/subsystems/feeder/FeederSubsystem.java#L143"
+  ],
+  "documented": "Intake magnitude 70 rps divided by 15/18 gives 84 rotor rps, or 5040 rpm. Directions vary during unjamming.",
+  "motor_command_rpm": 5040,
+  "motor_rev_per_roller_rev": 1.2
+}

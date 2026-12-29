@@ -1,0 +1,13 @@
+{
+  "method": "roller",
+  "robot": "2026-2056/intake",
+  "sources": [
+    "https://2056.ca/wp-content/uploads/2026/10/OPR26-B-2056-Technical-Binder.pdf",
+    "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java",
+    "https://docs.wcproducts.com/welcome/frc-build-system/electronics-and-pneumatics/brushless-motors"
+  ],
+  "documented": "Technical binder, 12:30 belt to polycarbonate rollers at 2 in nominal diameter. Kraken X60 trapezoidal reference, robot mode unknown, 6000 rpm at 12 V. Ideal no-load model, ignoring drag, slip and cover thickness",
+  "motor_free_rpm": 6000,
+  "motor_rev_per_roller_rev": 2.5,
+  "diameter_m": 0.0508
+}

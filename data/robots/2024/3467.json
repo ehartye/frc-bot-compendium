@@ -251,6 +251,24 @@
       "url": "https://www.youtube.com/watch?v=2M0SuMmesZM",
       "publisher": "YouTube",
       "read": "2026-12-28"
+    },
+    "s42": {
+      "title": "Constants.java L127-132 (Skip-5.14-Nocturne)",
+      "url": "https://github.com/WHS-FRC-3467/Skip-5.14-Nocturne/blob/7b10c8e0278b82250e5a627d608a2c6d3c5903e0/src/main/java/frc/robot/Constants.java#L127",
+      "publisher": "WHS-FRC-3467",
+      "read": "2026-12-29"
+    },
+    "s43": {
+      "title": "StageSubsystem.java L86-94, 113 (Skip-5.14-Nocturne)",
+      "url": "https://github.com/WHS-FRC-3467/Skip-5.14-Nocturne/blob/7b10c8e0278b82250e5a627d608a2c6d3c5903e0/src/main/java/frc/robot/Subsystems/Stage/StageSubsystem.java#L86",
+      "publisher": "WHS-FRC-3467",
+      "read": "2026-12-29"
+    },
+    "s44": {
+      "title": "DCMotor.java v2024.3.2, getBag",
+      "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java",
+      "publisher": "WPILib",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -818,6 +836,64 @@
           "src": [
             "s18"
           ]
+        },
+        {
+          "text": "StageConstants intake percent output",
+          "basis": "team",
+          "src": [
+            "s42",
+            "s43"
+          ],
+          "value": 30,
+          "unit": "%"
+        },
+        {
+          "text": "StageConstants feed to shooter percent output",
+          "basis": "team",
+          "src": [
+            "s42",
+            "s43"
+          ],
+          "value": 100,
+          "unit": "%"
+        },
+        {
+          "text": "The Stage, VersaRoller nominal diameter",
+          "basis": "team",
+          "src": [
+            "s33"
+          ],
+          "value": 1.125,
+          "unit": "in"
+        },
+        {
+          "text": "The Stage, VersaPlanetary reduction assuming no further ratio",
+          "basis": "team",
+          "src": [
+            "s33"
+          ],
+          "value": 3,
+          "unit": "motor rev/roller rev"
+        },
+        {
+          "text": "The Stage, 3:1 VersaPlanetary to 1.125 in VersaRoller, assuming no further reduction. BAG brushed, 13180 rpm at 12 V. Ideal no-load model, ignoring drag, slip and cover thickness. Shaft speed",
+          "basis": "inference",
+          "src": [
+            "s33",
+            "s44"
+          ],
+          "value": 4393.3333,
+          "unit": "rpm"
+        },
+        {
+          "text": "The Stage, 3:1 VersaPlanetary to 1.125 in VersaRoller, assuming no further reduction. Ideal unloaded surface speed at 1.125 in nominal diameter and 13180 motor rpm",
+          "basis": "inference",
+          "src": [
+            "s33",
+            "s44"
+          ],
+          "value": 6.5732,
+          "unit": "m/s"
         }
       ],
       "design_types": [
@@ -843,7 +919,33 @@
             1,
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-duty-command",
+            "fact": 3
+          },
+          {
+            "id": "roller-duty-command",
+            "fact": 4
+          },
+          {
+            "id": "roller-diameter",
+            "fact": 5
+          },
+          {
+            "id": "roller-reduction",
+            "fact": 6
+          },
+          {
+            "id": "roller-free-rpm",
+            "fact": 7
+          },
+          {
+            "id": "roller-free-speed",
+            "fact": 8
+          }
+        ]
       }
     },
     {

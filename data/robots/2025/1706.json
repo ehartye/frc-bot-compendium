@@ -65,6 +65,18 @@
       "url": "https://www.chiefdelphi.com/t/501912/6",
       "publisher": "Chief Delphi",
       "read": "2026-11-25"
+    },
+    "s12": {
+      "title": "AlgaeIntakeCommand.java L30 (konshu)",
+      "url": "https://github.com/rr1706/konshu/blob/47dba2f2b57cf3b6d221c1cdd4cfbaa6f7669984/Konshu-2025/src/main/java/frc/robot/commands/AlgaeIntakeCommand.java#L30",
+      "publisher": "rr1706",
+      "read": "2026-12-29"
+    },
+    "s13": {
+      "title": "AlgaeIntake.java L25, 69-70 (konshu)",
+      "url": "https://github.com/rr1706/konshu/blob/47dba2f2b57cf3b6d221c1cdd4cfbaa6f7669984/Konshu-2025/src/main/java/frc/robot/subsystems/AlgaeIntake.java#L25",
+      "publisher": "rr1706",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -218,6 +230,16 @@
           "src": [
             "s9"
           ]
+        },
+        {
+          "text": "AlgaeIntakeCommand passes -0.6 to the Nova on ID 16, magnitude",
+          "basis": "team",
+          "src": [
+            "s12",
+            "s13"
+          ],
+          "value": 60,
+          "unit": "%"
         }
       ],
       "design_types": [
@@ -257,7 +279,13 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-duty-command",
+            "fact": 2
+          }
+        ]
       }
     },
     {

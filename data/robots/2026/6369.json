@@ -396,6 +396,24 @@
           "src": [
             "s6"
           ]
+        },
+        {
+          "text": "Transfer roller diameter in the team interview",
+          "basis": "team",
+          "src": [
+            "s6"
+          ],
+          "value": 2,
+          "unit": "in"
+        },
+        {
+          "text": "Transfer roller diameter in the team interview",
+          "basis": "team",
+          "src": [
+            "s6"
+          ],
+          "value": 1.25,
+          "unit": "in"
         }
       ],
       "design_types": [
@@ -413,7 +431,17 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-diameter",
+            "fact": 2
+          },
+          {
+            "id": "roller-diameter",
+            "fact": 3
+          }
+        ]
       }
     },
     {

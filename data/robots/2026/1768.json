@@ -191,6 +191,48 @@
       "url": "https://www.youtube.com/watch?v=nvv9AfdpOD4",
       "publisher": "YouTube",
       "read": "2026-12-28"
+    },
+    "s34": {
+      "title": "Constants.java L74-95 (2026NashobaRobotics)",
+      "url": "https://github.com/Nashoba-Robotics/2026NashobaRobotics/blob/a5ed8b4dc20c851c750da72f90bad9e612e8436e/src/main/java/frc/robot/Constants.java#L74",
+      "publisher": "Nashoba-Robotics",
+      "read": "2026-12-29"
+    },
+    "s35": {
+      "title": "Presets.java L16-22 (2026NashobaRobotics)",
+      "url": "https://github.com/Nashoba-Robotics/2026NashobaRobotics/blob/a5ed8b4dc20c851c750da72f90bad9e612e8436e/src/main/java/frc/robot/Presets.java#L16",
+      "publisher": "Nashoba-Robotics",
+      "read": "2026-12-29"
+    },
+    "s36": {
+      "title": "RobotContainer.java L356, 370 (2026NashobaRobotics)",
+      "url": "https://github.com/Nashoba-Robotics/2026NashobaRobotics/blob/a5ed8b4dc20c851c750da72f90bad9e612e8436e/src/main/java/frc/robot/RobotContainer.java#L356",
+      "publisher": "Nashoba-Robotics",
+      "read": "2026-12-29"
+    },
+    "s37": {
+      "title": "RollerFloor.java L67-68 (2026NashobaRobotics)",
+      "url": "https://github.com/Nashoba-Robotics/2026NashobaRobotics/blob/a5ed8b4dc20c851c750da72f90bad9e612e8436e/src/main/java/frc/robot/subsystems/rollerfloor/RollerFloor.java#L67",
+      "publisher": "Nashoba-Robotics",
+      "read": "2026-12-29"
+    },
+    "s38": {
+      "title": "RollerFloorIOTalonFX.java L57-58, 170-172 (2026NashobaRobotics)",
+      "url": "https://github.com/Nashoba-Robotics/2026NashobaRobotics/blob/a5ed8b4dc20c851c750da72f90bad9e612e8436e/src/main/java/frc/robot/subsystems/rollerfloor/RollerFloorIOTalonFX.java#L57",
+      "publisher": "Nashoba-Robotics",
+      "read": "2026-12-29"
+    },
+    "s39": {
+      "title": "DCMotor.java v2024.3.2, getKrakenX60",
+      "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java",
+      "publisher": "WPILib",
+      "read": "2026-12-29"
+    },
+    "s40": {
+      "title": "Brushless Motors, Kraken X60 motor specifications",
+      "url": "https://docs.wcproducts.com/welcome/frc-build-system/electronics-and-pneumatics/brushless-motors",
+      "publisher": "WestCoast Products",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -581,6 +623,99 @@
           ],
           "value": 0.03,
           "unit": "in"
+        },
+        {
+          "text": "Presets feed default 280 rad/s converted to rpm. Code uses 1.33 sensor turns per mechanism turn, separate from the slide designs",
+          "basis": "inference",
+          "src": [
+            "s34",
+            "s35",
+            "s36",
+            "s37",
+            "s38"
+          ],
+          "value": 2673.803,
+          "unit": "rpm"
+        },
+        {
+          "text": "Technical slides, main roller reduction in the three-motor design",
+          "basis": "team",
+          "src": [
+            "s5"
+          ],
+          "value": 1,
+          "unit": "motor rev/roller rev"
+        },
+        {
+          "text": "Technical slides, main roller nominal diameter in the three-motor design",
+          "basis": "team",
+          "src": [
+            "s5"
+          ],
+          "value": 1.125,
+          "unit": "in"
+        },
+        {
+          "text": "Technical slides, main roller with 1:1 reduction and 1.125 in nominal diameter. Three-motor version only. Kraken X60 trapezoidal reference, robot mode unknown, 6000 rpm at 12 V. Ideal no-load model, ignoring drag, slip and cover thickness. Shaft speed",
+          "basis": "inference",
+          "src": [
+            "s5",
+            "s39",
+            "s40"
+          ],
+          "value": 6000.0,
+          "unit": "rpm"
+        },
+        {
+          "text": "Technical slides, main roller with 1:1 reduction and 1.125 in nominal diameter. Three-motor version only. Ideal unloaded surface speed at 1.125 in nominal diameter and 6000 motor rpm",
+          "basis": "inference",
+          "src": [
+            "s5",
+            "s39",
+            "s40"
+          ],
+          "value": 8.9771,
+          "unit": "m/s"
+        },
+        {
+          "text": "Technical slides, entry roller reduction in the three-motor design",
+          "basis": "team",
+          "src": [
+            "s5"
+          ],
+          "value": 2,
+          "unit": "motor rev/roller rev"
+        },
+        {
+          "text": "Technical slides, entry roller nominal diameter in the three-motor design",
+          "basis": "team",
+          "src": [
+            "s5"
+          ],
+          "value": 2.25,
+          "unit": "in"
+        },
+        {
+          "text": "Technical slides, entry roller with 2:1 reduction and 2.25 in nominal diameter. Three-motor version only. Kraken X60 trapezoidal reference, robot mode unknown, 6000 rpm at 12 V. Ideal no-load model, ignoring drag, slip and cover thickness. Shaft speed",
+          "basis": "inference",
+          "src": [
+            "s5",
+            "s39",
+            "s40"
+          ],
+          "value": 3000.0,
+          "unit": "rpm"
+        },
+        {
+          "text": "Technical slides, entry roller with 2:1 reduction and 2.25 in nominal diameter. Three-motor version only. Ideal unloaded surface speed at 2.25 in nominal diameter and 6000 motor rpm",
+          "basis": "inference",
+          "src": [
+            "s5",
+            "s39",
+            "s40"
+          ],
+          "value": 8.9771,
+          "unit": "m/s"
         }
       ],
       "design_types": [
@@ -599,7 +734,45 @@
             0,
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-rpm-command",
+            "fact": 3
+          },
+          {
+            "id": "roller-reduction",
+            "fact": 4
+          },
+          {
+            "id": "roller-diameter",
+            "fact": 5
+          },
+          {
+            "id": "roller-free-rpm",
+            "fact": 6
+          },
+          {
+            "id": "roller-free-speed",
+            "fact": 7
+          },
+          {
+            "id": "roller-reduction",
+            "fact": 8
+          },
+          {
+            "id": "roller-diameter",
+            "fact": 9
+          },
+          {
+            "id": "roller-free-rpm",
+            "fact": 10
+          },
+          {
+            "id": "roller-free-speed",
+            "fact": 11
+          }
+        ]
       }
     },
     {
