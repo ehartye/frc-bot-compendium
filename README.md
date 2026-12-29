@@ -60,6 +60,18 @@ Read `match` for the model digest, cosine similarity, keyword and semantic ranks
 
 The comparison requires embeddings. It rebuilds the word index at each historical cutoff and reuses only independently embedded, fingerprint-matched examples from earlier seasons. It compares the original questions and [seven paraphrases](tools/paraphrases.json) against text alone and the same filtered BM25. It checks claim text and URLs against the records, without verifying live links or source accuracy. It fails on leakage, broken claim references, lost original targets or no improvement over both baselines on paraphrases. Ordinary `find --before` excludes future hits but uses full-index word statistics.
 
+### Use examples during conceptual design
+
+Agent FRC 0.198.0 adds a lookup before the student candidate review. In a trusted checkout of this repository, run `python tools/discovery.py build` with Python 3.14 or newer. For hybrid ranking use `build --semantic` instead. Set `FRC_EXAMPLE_PROVIDER` in the agent's environment to the absolute path of this checkout's `tools/discovery.py`. This setting authorizes executing the script. Keep it outside robot projects. From the plugin root, try this kickoff replay with Node 22 or newer.
+
+```sh
+node scripts/concept-examples.mjs --job acquire --task "intake loose pieces" --piece "foam ball" --shape sphere --constraint "floor pickup" --before 2026
+```
+
+The adapter invokes `find --hybrid --historical`. With `--before`, historical mode rebuilds candidates and keyword statistics in memory from earlier robot seasons and uses the local index for matching embeddings. It excludes later robots, though accounts about earlier robots can be retrospective. The job and optional shape are exact filters. Check dimensions, compliance and constraints against the returned examples. Keep query text public and generic.
+
+Use the returned IDs, grades and claim-level source links to compare alternatives. Separate observed behavior from inference and weak leads. Check reported costs and failures, identify unknowns, propose a measured prototype test and verify current rules independently. An unavailable provider or empty result gives a visible gap. With a plain index the provider can still return keyword matches. See the [conceptual design guide](https://github.com/ehartye/agent-frc/blob/main/docs/concept-examples.md).
+
 ## Inventory private study materials
 
 Run `python tools/artifacts.py` to build an offline inventory of every robot's citations, assets and image previews. Use `python tools/artifacts.py --find 2022-67/double-intake` to look up supporting sources by example ID. The manifest and any imported files stay under the ignored `local/phase5/library/` directory. Treat the output as private. The public build does not need this directory.

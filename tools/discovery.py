@@ -232,6 +232,15 @@ def hybrid(db, *, text, limit=5, index=None, manifest=None, **filters):
         yield dict(candidates[key], match=match)
 
 
+def historical(index, *, before, **query):
+    """Keep later documents out of both candidate selection and BM25 statistics."""
+    if before is None:
+        raise ValueError("historical lookup requires --before")
+    with closing(sqlite3.connect(":memory:")) as db:
+        populate(db, before=before)
+        yield from hybrid(db, index=index, **query)
+
+
 def evaluate():
     """Rebuild each historical corpus so future terms cannot affect BM25 weights."""
     groups = defaultdict(list)
@@ -262,6 +271,8 @@ def main():
     commands.add_parser("evaluate")
     search = commands.add_parser("find")
     search.add_argument("--hybrid", action="store_true")
+    search.add_argument("--historical", action="store_true",
+                        help="rebuild hybrid search candidates and word statistics before the cutoff")
     for key in (*FACETS, "kind", "team", "piece", "shape", "material", "text"):
         search.add_argument("--" + key)
     search.add_argument("--season", type=int)
@@ -282,7 +293,12 @@ def main():
         if not DATABASE.exists():
             parser.error("run python tools/discovery.py build first")
         with closing(sqlite3.connect(DATABASE.as_uri() + "?mode=ro", uri=True)) as db:
-            if args.pop("hybrid"):
+            use_hybrid = args.pop("hybrid")
+            if args.pop("historical"):
+                if not use_hybrid:
+                    parser.error("--historical requires --hybrid")
+                hits = historical(db, **args)
+            elif use_hybrid:
                 path = artifacts.HOME / "manifest.json"
                 hits = hybrid(db, manifest=catalog.load(path) if path.exists() else None, **args)
             else:

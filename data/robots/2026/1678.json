@@ -1230,6 +1230,13 @@
           "src": [
             "s20"
           ]
+        },
+        {
+          "text": "1678 found slow pose recovery after gaps in vision and poor position estimates when ferrying far from visible tags. The team changed its vision weighting after Sacramento.",
+          "basis": "team",
+          "src": [
+            "s20"
+          ]
         }
       ],
       "cost": [
@@ -1244,10 +1251,10 @@
       "design_types": [],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions Limelight and cameras in describing the design (camera vision fused with odometry). Use on the robot remains unverified.",
+          "grade": "C",
+          "reason": "The team reports live localization problems and a tuning change. The early and later camera layouts differed.",
           "facts": [
-            0
+            6
           ]
         }
       }
@@ -1301,6 +1308,13 @@
           "src": [
             "s4"
           ]
+        },
+        {
+          "text": "At 14:24, 1678 describes a match replay with red LEDs when the shot criteria failed and yellow and blue while firing.",
+          "basis": "team",
+          "src": [
+            "s19"
+          ]
         }
       ],
       "design_types": [
@@ -1313,11 +1327,10 @@
       ],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions LEDs and hood in describing the design (six-part check with LED status). Use on the robot remains unverified.",
+          "grade": "C",
+          "reason": "The team identifies the readiness output in match two. The display cannot verify each individual input.",
           "facts": [
-            0,
-            1
+            4
           ]
         }
       }

@@ -35,6 +35,12 @@
       "url": "https://i.imgur.com/byxODxb.jpg",
       "publisher": "The Blue Alliance contributor",
       "read": "2026-12-19"
+    },
+    "s6": {
+      "title": "2019 team 3707 — FRC Team 3707 Robot Reveal Video",
+      "url": "https://www.youtube.com/watch?v=cgKF0w3puug",
+      "publisher": "BHS TechnoDogs",
+      "read": "2026-12-28"
     }
   },
   "story": {
@@ -66,6 +72,13 @@
           "src": [
             "s4"
           ]
+        },
+        {
+          "text": "In the reveal, 3707 carries orange cargo to the mock ship on separate approaches from the loading area (0:39–0:44 and 0:48–0:53).",
+          "basis": "observer",
+          "src": [
+            "s6"
+          ]
         }
       ],
       "design_types": [
@@ -78,10 +91,10 @@
       ],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The code describes drive commands and configuration. Hardware response remains unverified.",
+          "grade": "B",
+          "reason": "The drive repeatedly reaches the ship with a load.",
           "facts": [
-            0
+            1
           ]
         }
       }
@@ -100,6 +113,13 @@
           "basis": "observer",
           "src": [
             "s5"
+          ]
+        },
+        {
+          "text": "3707 lifts the orange ball from near bumper height as it leaves the loading area and approaches the mock cargo ship (0:48–0:52).",
+          "basis": "observer",
+          "src": [
+            "s6"
           ]
         }
       ],
@@ -129,10 +149,10 @@
           }
         ],
         "evidence": {
-          "grade": "D",
-          "reason": "The account mentions rails in describing the design (guided vertical carriage). Positioning under power remains unverified.",
+          "grade": "C",
+          "reason": "A loaded rise between the rails is visible in the practice sequence.",
           "facts": [
-            0
+            1
           ]
         }
       }

@@ -15,14 +15,19 @@ class EvidenceReviewTest(unittest.TestCase):
         for year, team, name, grade, detail in [
             (2017, 1986, "Climber", "C", "wound it onto a winch"),
             (2018, 2046, "Cube intake", "E", "chain is visible"),
-            (2019, 3707, "Drivetrain", "D", "configures a swerve chassis"),
+            (2019, 1114, "Drivebase", "D", "Six-wheel tank drive"),
+            (2019, 3707, "Drivetrain", "B", "0:39–0:44 and 0:48–0:53"),
             (2020, 1912, "Shooter mount", "D", "built on a Greyt turret"),
             (2021, 971, "Drivetrain", "C", "inconsistent autonomous driving on concrete"),
-            (2021, 1574, "Drive", "D", "dog-shifting gearbox"),
+            (2021, 254, "West Coast drive", "D", "two-speed gearbox"),
+            (2021, 1574, "Drive", "C", "turns in place on the gym floor"),
+            (2022, 6328, "Climber", "D", "Single-stage telescopes"),
+            (2022, 6328, "Vision and odometry", "A", "rotation-corrected Zebra"),
             (2022, 1706, "Shooter", "A", "33 scored and 4 missed in teleop of one match"),
             (2023, 5727, "Arm", "B", "9 or more cycles a match"),
             (2024, 1778, "Climbers", "B", "climbed for three matches"),
             (2025, 3683, "Deep cage climb", "C", "helped secure the barge ranking point"),
+            (2025, 111, "Reef localization", "C", "stationary at the reef"),
             (2026, 7769, "Harpoon climber", "D", "hook was off"),
         ]:
             with self.subTest(year=year, team=team, name=name):

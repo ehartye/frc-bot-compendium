@@ -647,6 +647,13 @@
           "src": [
             "s12"
           ]
+        },
+        {
+          "text": "At 8:24, 1706 reports having used note detection in autonomous play and switching to odometry because the pickup took too long.",
+          "basis": "team",
+          "src": [
+            "s12"
+          ]
         }
       ],
       "design_types": [
@@ -665,11 +672,10 @@
       ],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions Limelights and AprilTags in describing the design (Limelight pose, note detection and odometry). Use on the robot remains unverified.",
+          "grade": "C",
+          "reason": "The team tried the detection routine and reports a timing problem. This establishes operation without a speed measurement.",
           "facts": [
-            0,
-            2
+            3
           ]
         }
       }

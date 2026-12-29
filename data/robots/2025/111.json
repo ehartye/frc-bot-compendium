@@ -1210,6 +1210,13 @@
           "src": [
             "s38"
           ]
+        },
+        {
+          "text": "111 reports using latency-compensated MegaTag2 and getting approximately ±0.25 in accuracy while stationary at the reef.",
+          "basis": "team",
+          "src": [
+            "s51"
+          ]
         }
       ],
       "cost": [
@@ -1224,10 +1231,11 @@
       "design_types": [],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions cameras in describing the design (two crossed front Limelights). Use on the robot remains unverified.",
+          "grade": "C",
+          "reason": "The team describes live use at the reef. Its estimate lacks a reference measurement, axis and sample size.",
           "facts": [
-            0
+            1,
+            5
           ]
         }
       }

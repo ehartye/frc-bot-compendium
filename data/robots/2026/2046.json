@@ -775,6 +775,13 @@
           "src": [
             "s4"
           ]
+        },
+        {
+          "text": "At 21:35 in the championship interview, 2046 presents the last match log and describes recording wheel odometry and vision updates during play.",
+          "basis": "team",
+          "src": [
+            "s10"
+          ]
         }
       ],
       "design_types": [
@@ -795,10 +802,10 @@
           }
         ],
         "evidence": {
-          "grade": "D",
-          "reason": "The design description (Limelight 4 with Pigeon odometry) alone cannot establish live operation.",
+          "grade": "C",
+          "reason": "The team reports live inputs to localization on the rebuilt robot. The log description gives no position error.",
           "facts": [
-            0
+            3
           ]
         }
       }

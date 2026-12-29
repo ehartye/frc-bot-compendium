@@ -52,6 +52,19 @@ class SemanticSearch(unittest.TestCase):
                     self.assertEqual(e.pop("match")["mode"], "bm25")
                 self.assertEqual(hits, baseline)
 
+    def test_historical_word_index_excludes_later_seasons(self):
+        with self.assertRaisesRegex(ValueError, "before"):
+            list(discovery.historical(self.db, before=None, text="floor"))
+
+        def inspect(db, *, index, text):
+            self.assertIs(index, self.db)
+            self.assertTrue(list(discovery.find(index, season=2022)))
+            self.assertFalse(list(discovery.find(db, season=2022)))
+            return discovery.find(db, text=text)
+
+        with patch.object(discovery, "hybrid", side_effect=inspect):
+            self.assertTrue(list(discovery.historical(self.db, before=2022, text="floor")))
+
     def test_stale_projection_and_invalid_embeddings(self):
         with patch.object(semantic, "revision", return_value="stub"), patch.object(
                 semantic, "request", return_value={"embeddings": [[1, 0]]}):
