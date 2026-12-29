@@ -83,7 +83,42 @@
             0
           ]
         }
-      ]
+      ],
+      "solves": [
+        {
+          "text": "Let the driver check alignment during automatic aiming.",
+          "basis": "inference",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "cost": [
+        {
+          "text": "The manual views require two cameras in addition to the Limelight.",
+          "basis": "inference",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "driver-visibility",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team describes separate operator and automatic camera views.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Scoring elevator",
@@ -163,7 +198,63 @@
             "s4"
           ]
         }
-      ]
+      ],
+      "cost": [
+        {
+          "text": "Both directions of carriage travel rely on tensioned strings.",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "assist-lift",
+            "facts": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "id": "raise-tool",
+            "facts": [
+              0,
+              1,
+              2
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "counterbalance",
+            "facts": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "id": "guided-lift",
+            "facts": [
+              0,
+              1,
+              2
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team documents the spring count and bidirectional drum drive.",
+          "facts": [
+            0,
+            1,
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Cargo floor intake",
@@ -226,7 +317,42 @@
             "s4"
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "floor-pickup",
+            "facts": [
+              0,
+              1
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "compliant-mount",
+            "facts": [
+              0,
+              1
+            ]
+          },
+          {
+            "id": "roller-intake",
+            "facts": [
+              0,
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team describes the lost-motion joint that allows the deployed roller to float.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Hatch claws and slide",
@@ -300,7 +426,65 @@
             "s4"
           ]
         }
-      ]
+      ],
+      "cost": [
+        {
+          "text": "The head needs both forward travel and room to pivot.",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "center-piece",
+            "facts": [
+              0,
+              1,
+              2
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "passive-alignment",
+            "facts": [
+              0,
+              1,
+              2
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "off-center",
+            "facts": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "id": "bumper-crossing",
+            "facts": [
+              0,
+              1,
+              2
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team describes how the head pivots on uneven wall contact.",
+          "facts": [
+            0,
+            1,
+            2
+          ]
+        }
+      }
     }
   ],
   "decisions": [],

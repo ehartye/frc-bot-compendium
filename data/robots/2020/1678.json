@@ -85,7 +85,49 @@
             0
           ]
         }
-      ]
+      ],
+      "solves": [
+        {
+          "text": "Pick up loose Power Cells from the floor with three rollers.",
+          "basis": "inference",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "floor-pickup",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "roller-intake",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "floor",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team identifies the roller count and pickup location.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Wheel of Doom",
@@ -126,7 +168,41 @@
             0
           ]
         }
-      ]
+      ],
+      "cost": [
+        {
+          "text": "The drive keeps turning while the balls settle.",
+          "basis": "inference",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "meter-feed",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "rotary-feed",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team describes continuous rotation without individual pockets.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Shooter hood",
@@ -164,7 +240,50 @@
             0
           ]
         }
-      ]
+      ],
+      "solves": [
+        {
+          "text": "Make the launch angle predictable as the hood moves.",
+          "basis": "inference",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "cost": [
+        {
+          "text": "The hood pivot must share the larger wheel shaft.",
+          "basis": "inference",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "vary-shot",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "adjustable-hood",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team explains the shared pivot geometry.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

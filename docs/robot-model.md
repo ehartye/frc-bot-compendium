@@ -94,6 +94,37 @@ Every statement carries a basis and its sources.
 - An asset is a location, a format, and one of: `opened`, `listed` (seen on a page, not opened) or `withheld` (the team says it does not publish it). Nothing is downloaded or rehosted.
 - Fusion is claimed only when the link is an Autodesk share link.
 
+## Engineering search
+
+Each season piece keeps the original shape, size and compliance from the season manual. The optional `physical` object supplies a normalized `shape`, named `dimensions_mm` and, when stated, `material`. Convert inches at 25.4 mm per inch. Preserve tolerances separately and keep qualifiers in the original size text. A converted nominal or approximate value carries no additional precision. For example, 2019 cargo has a 330.2 mm diameter with a ±12.7 mm tolerance. Compare pieces by season as well as ID.
+
+An optional mechanism `engineering` object uses [controlled terms](../data/engineering.json). Each of these arrays holds entries such as `{"id":"double-intake","facts":[0,2]}`.
+
+| Field | Question |
+|---|---|
+| `problems` | What job or constraint motivated the design? |
+| `conditions` | Under what circumstances does it operate? |
+| `patterns` | What reusable approach addresses the problem? |
+| `failures` | What can go wrong, including hazards explicitly guarded against? |
+
+These tags are editorial interpretations. Read the linked facts to distinguish an observed failure from a preventive design feature. A missing field means unclassified or unknown. Existing `design_types` identify physical or control principles. Keep specific problem and tradeoff statements in `solves` and `cost`, with their own sources and basis. Mark a derived interpretation as `inference`.
+
+`metrics` entries such as `{"id":"pickup-rotation","fact":0}` point to one numeric fact with a unit. Read its text for bounds, test conditions, estimates and whether the number is theoretical. For all engineering fields, indexes start at zero within the same mechanism's `facts`. In exported examples use `[c for c in example["claims"] if c["part"] == "fact"]` to resolve them to statements, bases and source URLs. Check references after reordering or editing facts.
+
+### Evidence grades
+
+`evidence` records a `grade`, a nonempty `reason` and supporting `facts` indexes. Grade only the documented mechanism and version. Separate later experiments from competition results. A robot's ranking or an available CAD file cannot establish reliability.
+
+| Grade | Support required |
+|---|---|
+| A | Measured performance under stated conditions. Preserve who reported it and the test limits. |
+| B | Demonstrated repeated success, without a sufficiently specified performance measurement. |
+| C | The mechanism operated. A single demonstration can qualify. |
+| D | Documentation establishes the design. Operation remains unverified. |
+| E | The interpretation depends on inference, for example from a still photo. |
+
+For example, 2022 team 1706's competition controls establish operation of both intakes. Its off-season one-button change is a separate fact. The approximate 90° maximum pickup turn says nothing about pickup success rate. An ungraded record remains searchable. Validation checks structure and references. Reviewers must check that the cited facts support the tags and grade.
+
 ## Sources
 
 A statement cites a source id from the record's own source table: title, public URL, publisher and date read. Records never contain private paths or notes.

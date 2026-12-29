@@ -310,7 +310,51 @@
             0
           ]
         }
-      ]
+      ],
+      "cost": [
+        {
+          "text": "The roller command depends on chassis speed and needs a voltage schedule.",
+          "basis": "inference",
+          "src": [
+            "s5"
+          ]
+        }
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "roller-intake",
+            "facts": [
+              1,
+              2
+            ]
+          },
+          {
+            "id": "feedback-control",
+            "facts": [
+              1,
+              2
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "driving",
+            "facts": [
+              1,
+              2
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team specifies the speed-dependent voltage schedule without pickup trial results.",
+          "facts": [
+            1,
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Hopper",

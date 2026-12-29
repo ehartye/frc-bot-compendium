@@ -65,7 +65,41 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "solves": [
+        {
+          "text": "Recover a loose hatch from the floor for placement.",
+          "basis": "inference",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "floor-pickup",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "floor",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "A viewer identifies one recovery and placement in a specific Ontario Science playoff match.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Scoring elevator",

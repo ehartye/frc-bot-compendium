@@ -75,7 +75,33 @@
       "serves": [
         "outer-port"
       ],
-      "design_types": []
+      "design_types": [],
+      "solves": [
+        {
+          "text": "Automate the movement of Power Cells through the robot.",
+          "basis": "inference",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "meter-feed",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The competition feature list identifies automatic indexing without detailing its operation.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [],

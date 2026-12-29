@@ -138,7 +138,41 @@
       "serves": [
         "power-port"
       ],
-      "design_types": []
+      "design_types": [],
+      "solves": [
+        {
+          "text": "Interrupt the rotating feed during a shot.",
+          "basis": "inference",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "meter-feed",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "rotary-feed",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team explains how the folding wheel interrupts rotation.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Shooter",
@@ -176,7 +210,50 @@
             0
           ]
         }
-      ]
+      ],
+      "solves": [
+        {
+          "text": "Direct the launch assembly independently of the chassis.",
+          "basis": "inference",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "cost": [
+        {
+          "text": "The turret has less than a full turn of travel.",
+          "basis": "inference",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "reduce-turning",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "rotating-tool",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team gives the turret travel and identifies the components it carries.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [],

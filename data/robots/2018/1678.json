@@ -101,7 +101,41 @@
             0
           ]
         }
-      ]
+      ],
+      "solves": [
+        {
+          "text": "Ease turning while retaining traction at four wheels.",
+          "basis": "inference",
+          "src": [
+            "s6"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "ease-turns",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "turning",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team links the front omni wheels to easier turns.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Cube intake",
@@ -133,7 +167,33 @@
             0
           ]
         }
-      ]
+      ],
+      "solves": [
+        {
+          "text": "Hold the cube during travel after drawing it in.",
+          "basis": "inference",
+          "src": [
+            "s6"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "hold-piece",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team identifies two pneumatic intake arms.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Wrist and lift",
@@ -177,7 +237,64 @@
             0
           ]
         }
-      ]
+      ],
+      "solves": [
+        {
+          "text": "Place a cube on either side without reversing the chassis.",
+          "basis": "inference",
+          "src": [
+            "s6"
+          ]
+        }
+      ],
+      "cost": [
+        {
+          "text": "The moving elevator carries the wrist as well as the cube.",
+          "basis": "inference",
+          "src": [
+            "s6"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "reduce-turning",
+            "facts": [
+              0
+            ]
+          },
+          {
+            "id": "raise-tool",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "rotating-tool",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "multi-side",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team describes front and rear delivery using the wrist.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Buddy lift",
@@ -206,7 +323,64 @@
             0
           ]
         }
-      ]
+      ],
+      "solves": [
+        {
+          "text": "Carry a partner on the same ascent.",
+          "basis": "inference",
+          "src": [
+            "s6"
+          ]
+        }
+      ],
+      "cost": [
+        {
+          "text": "The hook carries the combined load during the shared lift.",
+          "basis": "inference",
+          "src": [
+            "s6"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "support-robot",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "partner-support",
+            "facts": [
+              0
+            ]
+          },
+          {
+            "id": "hook-lift",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "shared-climb",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team identifies the platform and rung hook.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [],

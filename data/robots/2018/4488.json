@@ -79,7 +79,41 @@
             0
           ]
         }
-      ]
+      ],
+      "solves": [
+        {
+          "text": "Guide a cube carriage along a fixed path.",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "raise-tool",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "guided-lift",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "E",
+          "reason": "The visible carriage sits inside a frame of rails.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [],

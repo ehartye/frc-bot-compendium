@@ -156,7 +156,62 @@
             0
           ]
         }
-      ]
+      ],
+      "solves": [
+        {
+          "text": "Track the target while adjusting launch angle.",
+          "basis": "inference",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "cost": [
+        {
+          "text": "The turret covers half a turn, leaving headings that require a chassis turn.",
+          "basis": "inference",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "vary-shot",
+            "facts": [
+              0
+            ]
+          },
+          {
+            "id": "reduce-turning",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "adjustable-hood",
+            "facts": [
+              0
+            ]
+          },
+          {
+            "id": "rotating-tool",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team reports reliable shooting from the trench run but gives no hit count.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Climber",
@@ -184,7 +239,41 @@
             0
           ]
         }
-      ]
+      ],
+      "solves": [
+        {
+          "text": "Engage the generator switch with a detachable hook.",
+          "basis": "inference",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "support-robot",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "hook-lift",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team specifies the hook and climb motor.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [],

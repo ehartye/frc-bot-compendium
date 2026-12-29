@@ -12,7 +12,14 @@
       "id": "power-cell",
       "shape": "ball",
       "size": "7 in diameter",
-      "compliance": "medium-bounce foam"
+      "compliance": "medium-bounce foam",
+      "physical": {
+        "shape": "sphere",
+        "dimensions_mm": {
+          "diameter": 177.8
+        },
+        "material": "foam"
+      }
     }
   ],
   "phases": [

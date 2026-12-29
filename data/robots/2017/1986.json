@@ -117,7 +117,50 @@
       "serves": [
         "boiler-high"
       ],
-      "design_types": []
+      "design_types": [],
+      "solves": [
+        {
+          "text": "Lift loose fuel into the indexer through the bumper opening.",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "cost": [
+        {
+          "text": "The pickup path occupies an opening in the bumper.",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "floor-pickup",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "bumper-crossing",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "An observer describes the path into the indexer.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Fuel indexer",
@@ -140,7 +183,41 @@
       "serves": [
         "boiler-high"
       ],
-      "design_types": []
+      "design_types": [],
+      "solves": [
+        {
+          "text": "Merge fuel from two sources into a single shooter feed.",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "meter-feed",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "rotary-feed",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "An observer identifies both inputs to the rotary mechanism.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Fuel shooter",
@@ -177,7 +254,41 @@
             0
           ]
         }
-      ]
+      ],
+      "solves": [
+        {
+          "text": "Change the launch angle without tilting the flywheel assembly.",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "vary-shot",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "adjustable-hood",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The observer describes a movable hood above the launch wheel.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Gear slot",
@@ -201,7 +312,42 @@
       "serves": [
         "rotor"
       ],
-      "design_types": []
+      "design_types": [],
+      "solves": [
+        {
+          "text": "Restrain the gear in transit and release it at the lift.",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "cost": [
+        {
+          "text": "Both flippers must clear the slot on release.",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "hold-piece",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "An observer explains the two retaining flippers.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Climber",

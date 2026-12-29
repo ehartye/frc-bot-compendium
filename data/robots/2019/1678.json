@@ -132,7 +132,66 @@
             0
           ]
         }
-      ]
+      ],
+      "solves": [
+        {
+          "text": "Keep the wrist and intakes clear as the elevator moves.",
+          "basis": "inference",
+          "src": [
+            "s6"
+          ]
+        }
+      ],
+      "cost": [
+        {
+          "text": "Some moves must wait until another mechanism clears the path.",
+          "basis": "inference",
+          "src": [
+            "s6"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "protect-motion",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "motion-sequence",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "limited-clearance",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "failures": [
+          {
+            "id": "interference",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The software documents the state machine and its bounds.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [],

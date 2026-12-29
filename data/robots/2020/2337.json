@@ -113,7 +113,50 @@
         "outer-port",
         "rotation-control"
       ],
-      "design_types": []
+      "design_types": [],
+      "solves": [
+        {
+          "text": "Drive the kicker and panel mechanism with one motor.",
+          "basis": "inference",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "cost": [
+        {
+          "text": "The two functions depend on the same motor.",
+          "basis": "inference",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "reuse-actuator",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "shared-drive",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team describes a redesign that used the nearby kicker drive.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

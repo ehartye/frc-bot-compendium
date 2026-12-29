@@ -12,13 +12,30 @@
       "id": "cargo",
       "shape": "ball",
       "size": "13 in diameter ± 1/2 in",
-      "compliance": "inflated rubber playground ball"
+      "compliance": "inflated rubber playground ball",
+      "physical": {
+        "shape": "sphere",
+        "dimensions_mm": {
+          "diameter": 330.2,
+          "diameter_tolerance": 12.7
+        },
+        "material": "rubber"
+      }
     },
     {
       "id": "hatch-panel",
       "shape": "ring-shaped panel",
       "size": "19 in outside diameter, 6 in center opening, 3/16 in thick",
-      "compliance": "polycarbonate with hook-and-loop contact surfaces"
+      "compliance": "polycarbonate with hook-and-loop contact surfaces",
+      "physical": {
+        "shape": "annulus",
+        "dimensions_mm": {
+          "outer_diameter": 482.6,
+          "inner_diameter": 152.4,
+          "thickness": 4.7625
+        },
+        "material": "polycarbonate"
+      }
     }
   ],
   "phases": [

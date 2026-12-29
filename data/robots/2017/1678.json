@@ -139,7 +139,53 @@
             0
           ]
         }
-      ]
+      ],
+      "solves": [
+        {
+          "text": "Feed the shooter from a reservoir of loose fuel.",
+          "basis": "inference",
+          "src": [
+            "s6"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "floor-pickup",
+            "facts": [
+              0
+            ]
+          },
+          {
+            "id": "meter-feed",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "floor",
+            "facts": [
+              0
+            ]
+          },
+          {
+            "id": "bulk-storage",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team traces the path from the floor through storage to the shooter.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Shooter",
@@ -170,7 +216,50 @@
             0
           ]
         }
-      ]
+      ],
+      "solves": [
+        {
+          "text": "Launch two streams of fuel at once.",
+          "basis": "inference",
+          "src": [
+            "s6"
+          ]
+        }
+      ],
+      "cost": [
+        {
+          "text": "Both flywheels need a supply of balls to maintain simultaneous streams.",
+          "basis": "inference",
+          "src": [
+            "s6"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "increase-throughput",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "parallel-paths",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team reports simultaneous firing from both flywheels.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Gear pickup",
@@ -202,7 +291,55 @@
             0
           ]
         }
-      ]
+      ],
+      "solves": [
+        {
+          "text": "Trap a loose gear directly from the floor for transport.",
+          "basis": "inference",
+          "src": [
+            "s6"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "floor-pickup",
+            "facts": [
+              0
+            ]
+          },
+          {
+            "id": "hold-piece",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "roller-intake",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "floor",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team describes trapping a gear collected from the floor.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Gear camera",
@@ -247,7 +384,24 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "driver-visibility",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team reports a live camera feed to the driver screen.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

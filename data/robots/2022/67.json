@@ -244,6 +244,13 @@
           "src": [
             "s9"
           ]
+        },
+        {
+          "text": "In an off-season interview the team explains the goal of picking up cargo from two sides while maneuvering on swerve.",
+          "basis": "team",
+          "src": [
+            "s5"
+          ]
         }
       ],
       "design_types": [
@@ -259,7 +266,58 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "reduce-turning",
+            "facts": [
+              3,
+              5
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "multi-side",
+            "facts": [
+              3,
+              5
+            ]
+          },
+          {
+            "id": "driving",
+            "facts": [
+              5
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "double-intake",
+            "facts": [
+              3,
+              5
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            3,
+            4
+          ],
+          "reason": "The team reports favoring one intake. A recap describes an in-match retraction problem without establishing its cause."
+        },
+        "failures": [
+          {
+            "id": "retraction-failure",
+            "facts": [
+              4
+            ]
+          }
+        ]
+      }
     },
     {
       "name": "Indexer",

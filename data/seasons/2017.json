@@ -12,13 +12,28 @@
       "id": "fuel",
       "shape": "ball",
       "size": "5 in nominal diameter",
-      "compliance": "dent-resistant polyethylene"
+      "compliance": "dent-resistant polyethylene",
+      "physical": {
+        "shape": "sphere",
+        "dimensions_mm": {
+          "diameter": 127
+        },
+        "material": "polyethylene"
+      }
     },
     {
       "id": "gear",
       "shape": "ten-tooth gear",
       "size": "11 in outside diameter, 2 in thick",
-      "compliance": "rigid polypropylene"
+      "compliance": "rigid polypropylene",
+      "physical": {
+        "shape": "gear",
+        "dimensions_mm": {
+          "outer_diameter": 279.4,
+          "thickness": 50.8
+        },
+        "material": "polypropylene"
+      }
     }
   ],
   "phases": [

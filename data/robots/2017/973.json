@@ -112,7 +112,62 @@
             0
           ]
         }
-      ]
+      ],
+      "solves": [
+        {
+          "text": "Feed both sides of the shooter independently through separate paths.",
+          "basis": "inference",
+          "src": [
+            "s5"
+          ]
+        }
+      ],
+      "cost": [
+        {
+          "text": "Each side needs its own feeder shaft and brush.",
+          "basis": "inference",
+          "src": [
+            "s5"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "meter-feed",
+            "facts": [
+              0
+            ]
+          },
+          {
+            "id": "increase-throughput",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "parallel-paths",
+            "facts": [
+              0
+            ]
+          },
+          {
+            "id": "rotary-feed",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The observer describes one brush shaft per feeder.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [],

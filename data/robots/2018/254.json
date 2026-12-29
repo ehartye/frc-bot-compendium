@@ -121,7 +121,41 @@
       "serves": [
         "auto-run"
       ],
-      "design_types": []
+      "design_types": [],
+      "solves": [
+        {
+          "text": "Switch ratios while the robot is moving.",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "change-speed",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "two-speed",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team specifies on-the-move shifting.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Elevator",
@@ -160,7 +194,58 @@
             0
           ]
         }
-      ]
+      ],
+      "solves": [
+        {
+          "text": "Move cubes through the chassis at low height without hitting gearboxes.",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s6"
+          ]
+        }
+      ],
+      "cost": [
+        {
+          "text": "Both gearboxes must fit outside the cube path.",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s6"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "share-space",
+            "facts": [
+              0
+            ]
+          },
+          {
+            "id": "raise-tool",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "limited-clearance",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team describes low clearance through the gearboxes.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Wristed cube intake",
@@ -200,7 +285,49 @@
             0
           ]
         }
-      ]
+      ],
+      "solves": [
+        {
+          "text": "Place cubes forward or backward with a gentle release.",
+          "basis": "inference",
+          "src": [
+            "s6"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "reduce-turning",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "rotating-tool",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "multi-side",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team identifies the wrist and pneumatic release.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Buddy-climb forks",
@@ -222,7 +349,49 @@
         "climb",
         "face-the-boss"
       ],
-      "design_types": []
+      "design_types": [],
+      "solves": [
+        {
+          "text": "Hold an alliance partner above the floor while hanging.",
+          "basis": "inference",
+          "src": [
+            "s6"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "support-robot",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "partner-support",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "shared-climb",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team specifies the fork material and support role.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

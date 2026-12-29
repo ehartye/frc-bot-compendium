@@ -29,6 +29,65 @@ def load(path):
 
 
 MECHANISM_TYPES = load(ROOT / "data/mechanism-types.json")
+ENGINEERING = load(ROOT / "data/engineering.json")
+FACETS = ("problems", "conditions", "failures", "patterns")
+DIMENSIONS = {
+    "sphere": {"diameter", "diameter_tolerance"},
+    "gear": {"outer_diameter", "thickness"},
+    "box": {"length", "width", "height"},
+    "annulus": {"outer_diameter", "inner_diameter", "thickness"},
+    "torus": {"outer_diameter", "inner_diameter", "thickness"},
+    "cone": {"height", "diameter"},
+    "cube": {"length"},
+    "tube": {"length", "outer_diameter", "inner_diameter"},
+}
+
+
+def nonblank(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def vocabulary_errors(vocab):
+    if not isinstance(vocab, dict) or set(vocab) != {*FACETS, "metrics"}:
+        yield "engineering vocabulary needs problems, conditions, failures, patterns and metrics"
+        return
+    for group, entries in vocab.items():
+        if not isinstance(entries, dict) or not entries:
+            yield f"{group} needs a dictionary of terms"
+            continue
+        for term, definition in entries.items():
+            if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", term) or not nonblank(definition):
+                yield f"invalid {group} term or definition for {term!r}"
+    if PRIVATE.search(json.dumps(vocab, ensure_ascii=False)):
+        yield "private reference in engineering vocabulary"
+
+
+def number(value):
+    return type(value) is int or (type(value) is float and math.isfinite(value))
+
+
+def physical_errors(piece):
+    if "physical" not in piece:
+        return
+    p = piece["physical"]
+    if not isinstance(p, dict) or p.keys() - {"shape", "material", "dimensions_mm"}:
+        yield "invalid physical description"
+        return
+    shape = p.get("shape")
+    if not nonblank(shape) or shape not in DIMENSIONS:
+        yield "unknown physical shape"
+        return
+    if "material" in p and not nonblank(p["material"]):
+        yield "material must be nonempty text"
+    dims = p.get("dimensions_mm", {})
+    if not isinstance(dims, dict) or any(
+        key not in DIMENSIONS[shape] or not number(value) or value <= 0 for key, value in dims.items()
+    ):
+        yield f"invalid dimensions_mm for {shape}"
+        return
+    for small, large in (("inner_diameter", "outer_diameter"), ("diameter_tolerance", "diameter")):
+        if small in dims and (large not in dims or dims[small] >= dims[large]):
+            yield f"{small} requires a larger {large}"
 
 
 def check_types():
@@ -50,27 +109,68 @@ def check_types():
 
 
 def type_errors(mechanism):
-    assigned = mechanism.get("design_types", [])
+    yield from tag_errors(mechanism, mechanism.get("design_types", []), "design type", MECHANISM_TYPES)
+
+
+def valid_refs(refs, mechanism):
+    return isinstance(refs, list) and bool(refs) and all(
+        type(i) is int and 0 <= i < len(mechanism["facts"]) for i in refs
+    )
+
+
+def tag_errors(mechanism, assigned, label, vocabulary):
     if not isinstance(assigned, list):
-        yield "design_types must be an array"
+        yield f"{label} tags must be an array"
         return
     seen = set()
     for tag in assigned:
         if not isinstance(tag, dict) or set(tag) != {"id", "facts"} or not isinstance(tag["id"], str):
-            yield "each design type needs an ID and fact indexes"
+            yield f"each {label} needs an ID and fact indexes"
             continue
         type_id, facts = tag["id"], tag["facts"]
-        if type_id not in MECHANISM_TYPES:
-            yield f"unknown design type {type_id!r}"
+        if type_id not in vocabulary:
+            yield f"unknown {label} {type_id!r}"
         if type_id in seen:
-            yield f"duplicate design type {type_id!r}"
+            yield f"duplicate {label} {type_id!r}"
         seen.add(type_id)
-        if not isinstance(facts, list) or not facts or not all(
-            type(index) is int and 0 <= index < len(mechanism["facts"]) for index in facts
-        ):
-            yield f"design type {type_id!r} needs valid zero-based mechanism fact indexes"
+        if not valid_refs(facts, mechanism):
+            yield f"{label} {type_id!r} needs valid zero-based mechanism fact indexes"
         elif len(facts) != len(set(facts)):
-            yield f"design type {type_id!r} repeats a fact index"
+            yield f"{label} {type_id!r} repeats a fact index"
+
+
+def engineering_errors(mechanism):
+    eng = mechanism.get("engineering", {})
+    if not isinstance(eng, dict) or eng.keys() - {*FACETS, "metrics", "evidence"}:
+        yield "invalid engineering fields"
+        return
+    for group in FACETS:
+        yield from tag_errors(mechanism, eng.get(group, []), group, ENGINEERING[group])
+    if "evidence" in eng:
+        e = eng["evidence"]
+        if (not isinstance(e, dict) or set(e) != {"grade", "facts", "reason"}
+                or e["grade"] not in tuple("ABCDE") or not nonblank(e["reason"])
+                or not valid_refs(e["facts"], mechanism) or len(set(e["facts"])) != len(e["facts"])):
+            yield "evidence needs a grade A-E, unique fact indexes and a reason"
+        elif e["grade"] != "E" and all(mechanism["facts"][i]["basis"] == "inference" for i in e["facts"]):
+            yield "inference alone supports only grade E"
+    metrics = eng.get("metrics", [])
+    if not isinstance(metrics, list):
+        yield "metrics must be an array"
+        return
+    seen = set()
+    for m in metrics:
+        if (not isinstance(m, dict) or set(m) != {"id", "fact"} or not nonblank(m["id"])
+                or m["id"] not in ENGINEERING["metrics"] or not valid_refs([m["fact"]], mechanism)):
+            yield "metric needs a known id and a valid fact index"
+            continue
+        key = m["id"], m["fact"]
+        if key in seen:
+            yield f"duplicate metric reference {key}"
+        seen.add(key)
+        fact = mechanism["facts"][m["fact"]]
+        if not number(fact.get("value")) or not nonblank(fact.get("unit")):
+            yield f"metric {m['id']} needs a numeric fact with a unit"
 
 
 def seasons():
@@ -153,6 +253,8 @@ def check_robot(path, rec, all_seasons):
             say(f"beat {beat} has {words} words, limit {BEATS[beat]}")
     for f in rec["functions"]:
         for error in type_errors(f):
+            say(f"{f['name']}: {error}")
+        for error in engineering_errors(f):
             say(f"{f['name']}: {error}")
         for x in f["does"]:
             if x not in FUNCTIONS:
@@ -239,6 +341,7 @@ def slug(s):
 def example_claim(claim, part, sources):
     value = f": {claim['value']} {claim['unit']}" if "value" in claim else ""
     return {"part": part, "text": claim["text"] + value, "basis": claim["basis"],
+            **{k: claim[k] for k in ("value", "unit") if k in claim},
             "sources": [sources[s]["url"] for s in claim["src"]]}
 
 
@@ -259,6 +362,7 @@ def examples(rec, season):
         ]
         yield {"id": f"{rec['id']}/{slug(f['name'])}", "kind": "mechanism", "name": f["name"], "type": f["type"],
                "type_ids": [tag["id"] for tag in design_types], "design_types": design_types, "functions": f["does"],
+               "engineering": f.get("engineering", {}),
                "pieces": [piece[x] for x in f.get("pieces", []) if x in piece], "serves": f.get("serves", []),
                "solves": [c["text"] for c in f.get("solves", [])],
                "facts": [c["text"] + (f": {c['value']} {c['unit']}" if "value" in c else "") for c in f["facts"]],
@@ -345,8 +449,13 @@ def main():
         return
     ss = seasons()
     if sys.argv[1] == "check":
+        invalid = list(vocabulary_errors(ENGINEERING))
+        if invalid:
+            raise SystemExit("\n".join(invalid))
         errs = check_types()
         for year, season in ss.items():
+            for piece in season["pieces"]:
+                errs.extend(f"{year} {piece['id']}: {error}" for error in physical_errors(piece))
             if "ranking" in season:
                 ranking = season["ranking"]
                 source = ranking.get("source", {})

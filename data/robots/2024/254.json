@@ -515,7 +515,70 @@
             3
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "center-piece",
+            "facts": [
+              0,
+              1,
+              3
+            ]
+          },
+          {
+            "id": "hold-piece",
+            "facts": [
+              0,
+              1,
+              3
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "roller-intake",
+            "facts": [
+              0,
+              1,
+              3
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "driving",
+            "facts": [
+              0,
+              1,
+              3
+            ]
+          },
+          {
+            "id": "off-center",
+            "facts": [
+              0,
+              1,
+              3
+            ]
+          }
+        ],
+        "metrics": [
+          {
+            "id": "roller-speed",
+            "fact": 1
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team describes capturing a note while driving, even with the intake motor off.",
+          "facts": [
+            0,
+            1,
+            3
+          ]
+        }
+      }
     },
     {
       "name": "Feeder",
