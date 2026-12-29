@@ -262,6 +262,22 @@
             "s19",
             "s20"
           ]
+        },
+        {
+          "text": "In the field-side practice clip at 8.733–8.933 s, a rising ball moved about 106 pixels relative to the hub. Scaling by a nominal 5.91 in ball at 17 pixels suggests 4.68 projected metres per playback second. Depth and retiming are unknown.",
+          "basis": "observer",
+          "src": [
+            "s26"
+          ]
+        },
+        {
+          "text": "Practice clip at 640 × 360, two successive rising ball centers first above row 120 on the right side at 8.767 and 8.867 s. Approximate playback spacing, one frame is about 0.033 s. This does not measure sustained output or makes.",
+          "basis": "observer",
+          "src": [
+            "s26"
+          ],
+          "value": 0.1,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -307,7 +323,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-shot-gap",
+            "fact": 5
+          }
+        ]
       }
     },
     {

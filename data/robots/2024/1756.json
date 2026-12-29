@@ -59,6 +59,12 @@
       "url": "https://imgur.com/kWF0A5U",
       "publisher": "The Blue Alliance / Imgur",
       "read": "2026-11-25"
+    },
+    "s11": {
+      "title": "FRC 1756 Argos | 2024 St Louis Regional Playoffs | Crescendo",
+      "url": "https://www.youtube.com/watch?v=VNQ4Rfli3XM",
+      "publisher": "MagayFly Adventures",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -145,6 +151,13 @@
           "src": [
             "s8"
           ]
+        },
+        {
+          "text": "At St Louis the black superstructure on red 1756 moves from the amp side to midfield and back under the stage (0:04–0:09), then returns to the center line (0:10–0:12).",
+          "basis": "observer",
+          "src": [
+            "s11"
+          ]
         }
       ],
       "design_types": [
@@ -157,10 +170,10 @@
       ],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The design description (swerve) alone cannot establish driving.",
+          "grade": "B",
+          "reason": "Repeated traversals are visible with the bumper number in view. The recording cannot resolve module steering angles.",
           "facts": [
-            0
+            1
           ]
         }
       }
@@ -210,6 +223,13 @@
           "src": [
             "s5"
           ]
+        },
+        {
+          "text": "At St Louis the far center-line note lies under the leading edge of red 1756 at 6.000 s. The spot is empty as it reverses at 7.000 s. A note flies from the robot toward the speaker at 10.000 s, four playback seconds after contact including travel.",
+          "basis": "observer",
+          "src": [
+            "s11"
+          ]
         }
       ],
       "design_types": [
@@ -230,10 +250,10 @@
           }
         ],
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions rollers and modules in describing the design (fixed under-bumper roller intake). Pickup remains unverified.",
+          "grade": "C",
+          "reason": "One center-line collection followed by a launch is visible. The rollers and internal handoff are hidden.",
           "facts": [
-            0
+            3
           ]
         }
       }
