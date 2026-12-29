@@ -368,6 +368,15 @@
           "src": [
             "s27"
           ]
+        },
+        {
+          "text": "The team reports occasional shots on the move at a chassis speed over",
+          "basis": "team",
+          "src": [
+            "s4"
+          ],
+          "value": 3,
+          "unit": "m/s"
         }
       ],
       "design_types": [
@@ -388,13 +397,18 @@
           }
         ],
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions PID and Wheel in describing the design (swerve). Chassis motion remains unverified.",
+          "grade": "C",
+          "reason": "The team describes driving during shots. The threshold gives no sustained speed or hit rate.",
           "facts": [
-            0,
-            1
+            3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "drive-speed",
+            "fact": 3
+          }
+        ]
       }
     },
     {
@@ -573,6 +587,13 @@
           "src": [
             "s6"
           ]
+        },
+        {
+          "text": "At 4:18 the team describes moving sensors until the balls slid in and stopped in contact, then reporting the count to the operator.",
+          "basis": "team",
+          "src": [
+            "s6"
+          ]
         }
       ],
       "design_types": [
@@ -585,10 +606,10 @@
       ],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The design description (sensor-staged ball elevator) alone cannot establish a handoff.",
+          "grade": "C",
+          "reason": "The team describes settling balls during tuning. Color classification accuracy remains unknown.",
           "facts": [
-            0
+            3
           ]
         }
       }

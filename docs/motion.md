@@ -57,6 +57,31 @@ python tools/motion.py lift --travel-m 1.05 --travel-tol-m 0.05 --time-s 0.4 --t
 
 [254â€™s 2023 elevator](https://ehartye.github.io/frc-bot-compendium/2023/254/#elevator) reports 41.5 in (1.0541 m) and 0.4 s. The requested average is 2.625 m/s. Check load, available acceleration, current, holding and repeated cycle times on a prototype. The broader extension search also includes arms. Use `--type guided-elevator` to require that exact annotation. This removes untagged elevators too.
 
+## Compare a single performance figure
+
+Run these directly through either Python command. The Agent FRC v0.200.0 preliminary request format accepts launch and lift only.
+
+```sh
+python tools/discovery.py motion performance shot-rate --target 2 --margin 0.2 --piece cargo
+python tools/motion.py performance climb-time --target 5.5 --margin 0 --before 2023
+python tools/motion.py performance vision-rate --target 25 --margin 2 --json
+python tools/motion.py performance roller-speed --target 12.2 --margin 0.1 --before 2018 --include-unverified
+```
+
+| Metric | Unit for both target and margin | What to check |
+| --- | --- | --- |
+| `shot-rate` | pieces/s | Burst length, pauses, ball wear and whether the count covers makes or attempts |
+| `vision-rate` | frames/s | Camera capture, pipeline throughput or accepted detections, resolution and processor |
+| `drive-speed`, `roller-speed` | m/s | Chassis travel or roller surface speed, gear, load and reported ceilings |
+| `angle-travel` | degrees | Joint, reference direction and whether the figure covers a full arc or one side |
+| `climb-time`, `deploy-time`, `rotation-time`, `spinup-time`, `trigger-delay` | seconds | Start and stop events, mechanism revision, load and target speed |
+
+`--margin` overrides the default relative tolerance for this metric. One metric per query keeps unrelated operating points separate. The result includes all cited observations of that metric on the mechanism. The closest is used for ranking. A near result can be an estimate. Read the source language alongside the JSON flags `approximate` and `endpoint_or_bound`, which use explicit qualifiers in the text. Absence of a qualifier does not establish a measurement method.
+
+For example, [27’s launcher](https://ehartye.github.io/frc-bot-compendium/2022/27/#launcher-with-automatic-aim) claims two cargo in one second. Test repeated bursts before projecting a sustained rate. [118’s revised climb](https://ehartye.github.io/frc-bot-compendium/2022/118/#climb-rotary-joint) spans roughly five to six seconds. A 5.5 s query returns interval overlap, even with a zero margin. [254’s 2017 intake](https://ehartye.github.io/frc-bot-compendium/2017/254/#fuel-intake) specifies 40 ft/s (12.192 m/s) at the roller. Use the unverified switch to inspect that grade D specification.
+
+For launch research, `launch --range-m 9 --include-unverified` also surfaces [6328’s long-distance control table](https://ehartye.github.io/frc-bot-compendium/2024/6328/#arm-angle-by-distance). Its predicted robot position and separate target define a calibration interval. Keep it separate from the shorter hand-loaded shooter trial.
+
 ## Reading a shortlist
 
 - The default tolerance is 15% of each requested scalar. Change it with `--tolerance 0.1` or override individual margins with `--range-tol-m`, `--speed-tol-m-s`, `--travel-tol-m` and `--time-tol-s`. Launch angle uses the explicit band. Signed differences are reported minus requested.

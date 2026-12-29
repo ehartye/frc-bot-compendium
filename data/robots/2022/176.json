@@ -429,6 +429,15 @@
           "src": [
             "s4"
           ]
+        },
+        {
+          "text": "Hose-limited turret arc stated in the interview",
+          "basis": "team",
+          "src": [
+            "s4"
+          ],
+          "value": 360,
+          "unit": "deg"
         }
       ],
       "design_types": [
@@ -462,7 +471,13 @@
           "facts": [
             5
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "angle-travel",
+            "fact": 6
+          }
+        ]
       }
     },
     {
@@ -594,6 +609,15 @@
           "src": [
             "s4"
           ]
+        },
+        {
+          "text": "Approximate pneumatic elevator pivot away from the frame",
+          "basis": "team",
+          "src": [
+            "s4"
+          ],
+          "value": 15,
+          "unit": "deg"
         }
       ],
       "design_types": [
@@ -638,7 +662,13 @@
             0,
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "angle-travel",
+            "fact": 5
+          }
+        ]
       }
     }
   ],

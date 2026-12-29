@@ -995,6 +995,33 @@
           "src": [
             "s13"
           ]
+        },
+        {
+          "text": "Driven joint rotation during deployment and climb, about",
+          "basis": "team",
+          "src": [
+            "s16"
+          ],
+          "value": 500,
+          "unit": "deg"
+        },
+        {
+          "text": "At 11:41 the team estimates traversal time after replacing the swing with a small backward rotation. Approximate lower endpoint",
+          "basis": "team",
+          "src": [
+            "s10"
+          ],
+          "value": 5,
+          "unit": "s"
+        },
+        {
+          "text": "At 11:41 the team estimates traversal time after replacing the swing with a small backward rotation. Approximate upper endpoint",
+          "basis": "team",
+          "src": [
+            "s10"
+          ],
+          "value": 6,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -1016,6 +1043,18 @@
           {
             "id": "gear-ratio",
             "fact": 1
+          },
+          {
+            "id": "angle-travel",
+            "fact": 9
+          },
+          {
+            "id": "climb-time-min",
+            "fact": 10
+          },
+          {
+            "id": "climb-time-max",
+            "fact": 11
           }
         ],
         "patterns": [
@@ -1151,6 +1190,15 @@
           "src": [
             "s15"
           ]
+        },
+        {
+          "text": "At half output the one-time deployment took well under",
+          "basis": "team",
+          "src": [
+            "s15"
+          ],
+          "value": 1,
+          "unit": "s"
         }
       ],
       "design_types": [],
@@ -1161,7 +1209,13 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "deploy-time",
+            "fact": 4
+          }
+        ]
       }
     },
     {

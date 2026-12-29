@@ -192,6 +192,15 @@
           "src": [
             "s5"
           ]
+        },
+        {
+          "text": "Intake roller surface speed specified in the technical binder",
+          "basis": "team",
+          "src": [
+            "s5"
+          ],
+          "value": 40,
+          "unit": "ft/s"
         }
       ],
       "pieces": [
@@ -257,7 +266,13 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-speed",
+            "fact": 1
+          }
+        ]
       }
     },
     {
@@ -273,6 +288,15 @@
           "src": [
             "s5"
           ]
+        },
+        {
+          "text": "Average firing rate reported for the twin shooter. The binder gives no sample length.",
+          "basis": "team",
+          "src": [
+            "s5"
+          ],
+          "value": 15,
+          "unit": "balls/s"
         }
       ],
       "pieces": [
@@ -331,7 +355,13 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "shot-rate",
+            "fact": 1
+          }
+        ]
       }
     },
     {

@@ -637,6 +637,15 @@
           "src": [
             "s4"
           ]
+        },
+        {
+          "text": "The team describes a small overlap to avoid reversing the turret. Travel is just over",
+          "basis": "team",
+          "src": [
+            "s3"
+          ],
+          "value": 360,
+          "unit": "deg"
         }
       ],
       "cost": [
@@ -681,7 +690,13 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "angle-travel",
+            "fact": 4
+          }
+        ]
       }
     },
     {

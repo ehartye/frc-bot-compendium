@@ -426,6 +426,15 @@
           "src": [
             "s7"
           ]
+        },
+        {
+          "text": "Team specification for a single two-ball burst in one second. Sustained rate unknown.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ],
+          "value": 2,
+          "unit": "balls/s"
         }
       ],
       "design_types": [
@@ -449,7 +458,13 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "shot-rate",
+            "fact": 4
+          }
+        ]
       }
     },
     {
@@ -582,6 +597,24 @@
           "src": [
             "s7"
           ]
+        },
+        {
+          "text": "Typical ground-to-traversal time at IRI (8:52). Approximate lower endpoint",
+          "basis": "team",
+          "src": [
+            "s7"
+          ],
+          "value": 12,
+          "unit": "s"
+        },
+        {
+          "text": "Typical ground-to-traversal time at IRI (8:52). Approximate upper endpoint",
+          "basis": "team",
+          "src": [
+            "s7"
+          ],
+          "value": 13,
+          "unit": "s"
         }
       ],
       "cost": [
@@ -622,7 +655,17 @@
           "facts": [
             4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "climb-time-min",
+            "fact": 5
+          },
+          {
+            "id": "climb-time-max",
+            "fact": 6
+          }
+        ]
       }
     },
     {

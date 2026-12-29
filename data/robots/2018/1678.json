@@ -95,6 +95,15 @@
           "src": [
             "s6"
           ]
+        },
+        {
+          "text": "Top speed with the two-speed gearbox",
+          "basis": "team",
+          "src": [
+            "s6"
+          ],
+          "value": 18,
+          "unit": "ft/s"
         }
       ],
       "pieces": [],
@@ -141,7 +150,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "drive-speed",
+            "fact": 2
+          }
+        ]
       }
     },
     {

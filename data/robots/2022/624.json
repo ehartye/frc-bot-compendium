@@ -680,6 +680,24 @@
           "src": [
             "s10"
           ]
+        },
+        {
+          "text": "Estimate for the group including 624, from entering the hangar to latching traversal. Approximate lower endpoint",
+          "basis": "team",
+          "src": [
+            "s10"
+          ],
+          "value": 8,
+          "unit": "s"
+        },
+        {
+          "text": "Estimate for the group including 624, from entering the hangar to latching traversal. Approximate upper endpoint",
+          "basis": "team",
+          "src": [
+            "s10"
+          ],
+          "value": 9,
+          "unit": "s"
         }
       ],
       "cost": [
@@ -728,7 +746,17 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "climb-time-min",
+            "fact": 4
+          },
+          {
+            "id": "climb-time-max",
+            "fact": 5
+          }
+        ]
       }
     }
   ],

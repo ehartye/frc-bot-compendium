@@ -165,6 +165,15 @@
           "src": [
             "s3"
           ]
+        },
+        {
+          "text": "Turret travel listed on the team page",
+          "basis": "team",
+          "src": [
+            "s3"
+          ],
+          "value": 180,
+          "unit": "deg"
         }
       ],
       "pieces": [
@@ -241,7 +250,13 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "angle-travel",
+            "fact": 1
+          }
+        ]
       }
     },
     {

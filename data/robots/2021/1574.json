@@ -233,6 +233,15 @@
           "src": [
             "s4"
           ]
+        },
+        {
+          "text": "Turret travel in the reveal specifications",
+          "basis": "team",
+          "src": [
+            "s3"
+          ],
+          "value": 270,
+          "unit": "deg"
         }
       ],
       "pieces": [
@@ -297,7 +306,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "angle-travel",
+            "fact": 2
+          }
+        ]
       }
     }
   ],
