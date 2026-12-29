@@ -10,6 +10,8 @@
   "pieces": [
     {
       "id": "cargo",
+      "mass_kg": 0.27,
+      "mass_reference": "2022 manual section 5.7, nominal 9.5 oz, approximate metric mass",
       "shape": "ball",
       "size": "9 1/2 in diameter",
       "compliance": "soft, fuzzy, inflated",
@@ -40,6 +42,8 @@
     },
     {
       "id": "hub-upper",
+      "opening_mm": 1219.2,
+      "opening_reference": "2022 manual section 5.3.1, nominal 4 ft upper hub diameter",
       "label": "Score cargo in the upper hub",
       "auto_points": 4,
       "teleop_points": 2

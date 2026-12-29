@@ -1,0 +1,23 @@
+{
+  "schema": "design-fit/v1",
+  "before": 2026,
+  "limit": 3,
+  "mechanism": "climber",
+  "tolerances": {"climb_s": 0.5},
+  "task": {
+    "mass_kg": 60,
+    "climb_s": 2
+  },
+  "model": {
+    "free_rpm": 6000,
+    "stall_nm": 3,
+    "motors": 2,
+    "reduction": [
+      3,
+      15
+    ],
+    "efficiency": 0.8,
+    "travel_m": 0.4,
+    "radius_m": 0.04
+  }
+}

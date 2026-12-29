@@ -91,6 +91,53 @@ The position query finds two arm responses within the requested window and a thi
 
 Add `--json` for a structured report. See [preliminary design setup, trajectory constraints, lift and performance examples](docs/motion.md). The optional [private CAD and silhouette pilot](docs/similarity.md) retrieved fewer functionally relevant mechanisms than text. Treat shape matches as leads.
 
+## Compare a task and size a candidate
+
+Use Python 3.14+ from the repository root. No index, network or package installation is needed. Both commands read one UTF-8 JSON object on standard input and emit a single report.
+
+```sh
+python -B tools/discovery.py fit --json < docs/fit/intake.json
+python -B tools/discovery.py fit --json < docs/fit/shooter.json
+```
+
+In PowerShell use `Get-Content -Raw docs/fit/intake.json | python -B tools/discovery.py fit --json`. See [all seven requests](docs/fit/) and the [calculation and evidence guide](docs/fit/README.md). Each example uses invented design inputs and retrieves real records. Omit `model` to compare tasks alone.
+
+For [Agent FRC conceptual and preliminary design](https://github.com/ehartye/agent-frc/blob/main/docs/design-fit.md), set `FRC_EXAMPLE_PROVIDER` to this checkout's trusted absolute `tools/discovery.py` path. From the plugin root, use a private directory for the illustrated files. Put the intake request without its model under `request` alongside `"candidate":"roller-a"` in `plan.json`. Put the same candidate and the model under `model` in `refinement.json`. Use the active season as `before`.
+
+```sh
+node scripts/design-fit.mjs conceptual plan.json > concept-report.json
+node scripts/design-fit.mjs preliminary concept-report.json refinement.json > sizing-report.json
+```
+
+### Request fields for design-fit/v1
+
+Supply `schema` as `design-fit/v1`, one `mechanism` below and a nonempty `task`. Optional `before` excludes that season and later records. Omit it locally for all seasons. Optional `grades` defaults to A, B and C. Opt into D or E explicitly. Set `limit` from 1 to 20 (local default 5, plugin default 3). Give positive absolute `tolerances` keyed by numeric task fields. The default for each is 10% of target magnitude or 0.01 in the field's unit, whichever is greater.
+
+| Task fields | Meaning and evidence |
+|---|---|
+| `shape`, `material`, `compliance` | Exact season descriptions ignoring case, for example sphere or foam. Compliance is descriptive. |
+| `diameter_mm`, `outer_diameter_mm`, `inner_diameter_mm`, `length_mm`, `width_mm`, `height_mm`, `thickness_mm` | Same named piece dimensions in mm. Keep ring and sphere diameters distinct. |
+| `mass_kg` | Piece mass for intake and shooting. For other models supply elevator or arm payload, suspended climber load or total drive mass. Historical mass comparisons use only documented piece specifications. |
+| `orientation`, `contact`, `compression_mm`, `approach_m_s` | Pickup orientation (upright or tipped), mechanism type ID such as roller-contact, interference in mm, closing speed in m/s. |
+| `distance_m`, `rise_m`, `opening_mm` | Horizontal range, signed height above release, nominal opening width or diameter. Read the goal geometry in the source. |
+| `throughput_per_s`, `cycle_s` | Nominal reported shots per second and playback time between shots in seconds, compared independently. Neither describes a whole field cycle. |
+| `drive_m_s`, `travel_deg`, `lift_m`, `climb_s` | Reported drive speed, arm or turret travel, elevator travel and climb time. Check reference points and load. |
+
+For `model`, supply `free_rpm` and `stall_nm` per motor at assumed supply, integer `motors`, `reduction` in motor turns per output turn and mechanical `efficiency` in (0,1]. Add the mechanism inputs below. Each model number may be a list of distinct alternatives. Up to 256 combinations are evaluated. Task values stay fixed.
+
+| Mechanism | Required task fields for calculation | Additional model fields |
+|---|---|---|
+| [shooter](docs/fit/shooter.json) | `mass_kg`, `distance_m`, `rise_m` | `radius_m`, `angle_deg` above horizontal (0–90 exclusive), `transfer` exit/rim speed in (0,1], `inertia_kg_m2` at wheel |
+| [intake](docs/fit/intake.json) | `diameter_mm`, `approach_m_s` | `radius_m`, `gap_mm`, `load_nm` resisting output torque |
+| [elevator](docs/fit/elevator.json) | `mass_kg` | effective `radius_m`, `carriage_kg`, `travel_m` |
+| [climber](docs/fit/climber.json) | `mass_kg` | effective `radius_m`, `travel_m` |
+| [arm](docs/fit/arm.json) | `mass_kg` | `length_m`, `arm_kg` for a uniform link |
+| [drive](docs/fit/drive.json) | `mass_kg` | `radius_m`, `friction` coefficient |
+| [turret](docs/fit/turret.json) | Any task field | `inertia_kg_m2`, `sweep_deg`, `latency_s` |
+
+Read `matches` as leads. Inspect coverage, `outside`, missing fields, cited facts and tests. Read each calculated sample's gaps before using its range. A season specification, playback interval or calculation cannot establish measured performance.
+
+
 ## Search dimensions and units
 
 Choose the search that answers your question.

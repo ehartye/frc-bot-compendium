@@ -13,6 +13,8 @@
       "shape": "ball",
       "size": "5.91 in diameter",
       "compliance": "foam",
+      "mass_range_kg": [0.203, 0.227],
+      "mass_reference": "2026 Game Manual TU22 section 5.10.1, approximate metric endpoints",
       "physical": {
         "shape": "sphere",
         "dimensions_mm": {
@@ -30,6 +32,8 @@
   "objectives": [
     {
       "id": "hub",
+      "opening_mm": 1059.18,
+      "opening_reference": "2026 Game Manual TU22 section 5.4, nominal 41.7 in across opposite flats",
       "label": "Score fuel in the active hub",
       "auto_points": 1,
       "teleop_points": 1,

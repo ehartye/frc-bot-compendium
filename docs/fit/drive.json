@@ -1,0 +1,23 @@
+{
+  "schema": "design-fit/v1",
+  "before": 2026,
+  "limit": 3,
+  "mechanism": "drive",
+  "tolerances": {"drive_m_s": 1},
+  "task": {
+    "mass_kg": 60,
+    "drive_m_s": 4
+  },
+  "model": {
+    "free_rpm": 6000,
+    "stall_nm": 3,
+    "motors": 4,
+    "reduction": 6,
+    "efficiency": 0.8,
+    "friction": [
+      0.6,
+      1
+    ],
+    "radius_m": 0.05
+  }
+}

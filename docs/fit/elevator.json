@@ -1,0 +1,24 @@
+{
+  "schema": "design-fit/v1",
+  "before": 2026,
+  "limit": 3,
+  "mechanism": "elevator",
+  "tolerances": {"lift_m": 0.5},
+  "task": {
+    "mass_kg": 3,
+    "lift_m": 1
+  },
+  "model": {
+    "free_rpm": 6000,
+    "stall_nm": 3,
+    "motors": 2,
+    "reduction": [
+      1,
+      5
+    ],
+    "efficiency": 0.8,
+    "carriage_kg": 4,
+    "travel_m": 1,
+    "radius_m": 0.04
+  }
+}
