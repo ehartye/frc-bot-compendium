@@ -1,0 +1,28 @@
+<link rel="stylesheet" href="../physics.css">
+<link rel="stylesheet" href="workbench.css">
+<div class="bench">
+  <header class="wb-head">
+    <div><div class="wb-kicker">Engineering</div><h1>Workbench</h1></div>
+    <div class="wb-tools">
+      <button id="open">Import</button><input type="file" accept=".json" id="file" hidden>
+      <button id="export">Export study</button><button id="request">Save fit JSON</button>
+      <button id="share">Copy link</button>
+    </div>
+  </header>
+  <p id="notice" role="status">Loading public evidence…</p>
+  <p id="validation" role="alert" hidden>Fix the highlighted input or reset the example before saving. Calculations and results show the last valid values.</p>
+  <noscript>Enable JavaScript to calculate and search. You can also browse the robot pages by season.</noscript>
+  <input id="url" aria-label="Shareable link" readonly hidden>
+  <div id="workspace" hidden>
+    <div id="families" role="group" aria-label="Load example"></div>
+    <div class="wb-nav"><span id="study"></span><a href="#search">Find evidence ↓</a><a href="#compare" id="jump">Compare (0)</a><button id="reset">Reset example</button></div>
+    <div id="physics"></div>
+    <section id="search">
+      <div class="wb-kicker">Public archive</div><h2>Find evidence</h2>
+      <div class="wb-search"><div class="sheet" id="controls"></div>
+      <div><p id="summary" role="status"></p><div id="results"></div></div></div>
+    </section>
+    <section id="compare"><div class="wb-kicker">Proposal &amp; references</div><h2>Compare</h2><div id="references"></div></section>
+  </div>
+</div>
+<script type="module" src="app.mjs"></script>

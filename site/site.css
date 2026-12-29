@@ -210,3 +210,7 @@ footer { margin-top: 5rem; border-top: 2px solid var(--line-deep); padding: 1.6r
   .comparison thead th { z-index: 1; }
   .comparison thead th:first-child { z-index: 2; }
 }
+
+.bench-link { display: block; padding: .8rem 1rem; border: 1px solid var(--line); background: var(--night); border-radius: .7rem; font-weight: 800; text-decoration: none; }
+.bench-link span { display: inline-block; color: var(--ink-soft); margin-inline-start: .4rem; font-weight: 500; }
+.bench-link:hover { border-color: var(--gold); }

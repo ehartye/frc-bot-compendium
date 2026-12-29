@@ -1,0 +1,198 @@
+// Browser boundary for public catalog lookups and private, untrusted input.
+const record = obj => !!obj && typeof obj === "object" && !Array.isArray(obj);
+function check(condition, message) { if (!condition) throw Error(message); }
+function keys(obj, allowed, name) {
+  check(record(obj) && Object.keys(obj).every(k => allowed.includes(k)), "Unexpected fields in " + name + ".");
+}
+function text(s) {
+  return typeof s === "string" && s.trim() && s.length <= 128 && !/[\x00-\x1f\x7f]/.test(s);
+}
+function number(key, v) {
+  const zero = ["load_nm", "latency_s", "compression_mm", "gap_mm"].includes(key);
+  check(Number.isFinite(v) && v <= 1e9 && (v >= 1e-9 || (zero && v === 0) ||
+    (key === "rise_m" && v >= -1e9 && v <= 0)) &&
+    (!["efficiency", "transfer"].includes(key) || v <= 1) &&
+    (key !== "motors" || Number.isInteger(v)) && (key !== "angle_deg" || v < 90),
+    "Check " + key + " and its units.");
+}
+
+export function validate(s, db) {
+  keys(s, ["schema","mechanism","task","tolerances","grades","limit","before","model"], "request");
+  check(s.schema === "design-fit/v1" && typeof s.mechanism === "string" && Object.hasOwn(db.presets,s.mechanism),
+    "Choose a design-fit/v1 request for one of the seven mechanisms.");
+  keys(s.task, [...db.text,...db.numeric], "task");
+  check(Object.keys(s.task).length, "Supply at least one task field.");
+  for (const [key,v] of Object.entries(s.task)) {
+    if (db.text.includes(key)) check(text(v), "Enter a short value for " + key + ".");
+    else number(key,v);
+  }
+  if ("tolerances" in s) {
+    keys(s.tolerances,db.numeric.filter(k => k in s.task),"tolerances");
+    for (const n of Object.values(s.tolerances)) number("tolerance",n);
+  }
+  if ("grades" in s) check(Array.isArray(s.grades) && s.grades.length &&
+    s.grades.every(g => typeof g === "string" && /^[A-E]$/.test(g)), "Choose at least one evidence grade.");
+  if ("before" in s) check(Number.isInteger(s.before) && s.before >= 1000 && s.before <= 9999, "Use a four-digit year.");
+  if ("limit" in s) check(Number.isInteger(s.limit) && s.limit >= 1 && s.limit <= 20, "Choose 1–20 results.");
+  if ("model" in s) {
+    const fields = Object.keys(db.presets[s.mechanism].model);
+    keys(s.model,fields,"model");
+    let size = 1;
+    for (const key of fields) {
+      const values = Array.isArray(s.model[key]) ? s.model[key] : [s.model[key]];
+      size *= values.length;
+      check(size > 0 && size <= 256 && new Set(values).size === values.length,
+        "Use distinct inputs and 1–256 total sweep cases.");
+      for (const value of values) number(key,value);
+    }
+    for (const key of db.needs[s.mechanism]) check(key in s.task, "This model requires " + key + ".");
+  }
+  return s;
+}
+
+export function siblings(metric) {
+  const groups = [["shot-distance","launch-angle","launch-speed"],["lift-travel","extension-time"]];
+  return groups.find(g=>g.includes(metric))?.filter(m=>m!==metric) ?? [];
+}
+function validBand({target,margin}) {
+  return [target,margin].every(v=>Number.isFinite(v) && v >= 0 && v <= 1e9);
+}
+export function restore(input, db) {
+  check(record(input),"Choose a JSON object.");
+  let scenario, study, filters = {}, pins = [];
+  if (input.schema === "workbench/v1") {
+    keys(input, ["schema","scenario","filters","pins","study","results","refs","caseIndex"], "study");
+    ({scenario,study,filters = {},pins = []} = input);
+  } else if (input.request) {
+    scenario = input.request;
+    if ("candidate" in input || "stage" in input) study = {candidate:input.candidate,stage:input.stage ?? "conceptual"};
+    if ("workbench" in input) {
+      check(record(input.workbench), "Invalid workbench data.");
+      ({filters = {},pins = []} = input.workbench);
+    }
+  } else scenario = input;
+  validate(scenario,db);
+  if (study !== undefined) {
+    keys(study,["candidate","stage"],"candidate");
+    check(text(study.candidate) && ["conceptual","preliminary"].includes(study.stage),"Check candidate name and stage.");
+  }
+  check(Array.isArray(pins) && pins.length <= 3 && new Set(pins).size === pins.length &&
+    pins.every(id => db.rows.some(r => r.id === id)), "Choose up to three distinct references in this archive.");
+  keys(filters,["metric","target","margin","basis","piece","type","extra"],"filters");
+  if ("metric" in filters || "target" in filters || "margin" in filters) {
+    check(typeof filters.metric === "string" && Object.hasOwn(db.metrics,filters.metric) && validBand(filters),
+      "Choose a metric, nonnegative target and absolute tolerance.");
+  }
+  if ("extra" in filters) {
+    keys(filters.extra,siblings(filters.metric),"motion criteria");
+    for (const band of Object.values(filters.extra)) {
+      keys(band,["target","margin"],"motion tolerance");
+      check(validBand(band),"Enter a nonnegative target and tolerance.");
+    }
+  }
+  if ("basis" in filters) check(["team","record","observer","inference"].includes(filters.basis),"Unknown evidence basis.");
+  for (const key of ["type","piece"]) if (key in filters) {
+    check(db.rows.some(r => r[key+"s"].includes(filters[key])), "Unknown " + key + ".");
+  }
+  const caseIndex = input.request ? input.workbench?.caseIndex : input.caseIndex;
+  if (caseIndex !== undefined) {
+    const size = scenario.model && Object.values(scenario.model).reduce((n,v)=>n*(Array.isArray(v)?v.length:1),1);
+    check(Number.isInteger(caseIndex) && caseIndex >= 0 && caseIndex < size, "Unknown sweep case.");
+  }
+  return {schema:"workbench/v1",scenario,filters,pins,...(study ? {study} : {}),
+    ...(caseIndex === undefined ? {} : {caseIndex})};
+}
+
+// Restrict reuse to like shafts. Generic output gearing on an intake
+// may drive deployment. A multi-roller observation may refer to either shaft.
+export function hardware(row,kind,key) {
+  if (!row.tasks.some(t=>t.kind===kind)) return;
+  const metric = {
+    drive:{radius_m:"wheel-diameter",reduction:"output-reduction"},
+    intake:{radius_m:"roller-diameter",reduction:"roller-reduction"}
+  }[kind]?.[key];
+  const obs = row.observations[metric];
+  if (obs?.length !== 1 || obs[0].endpoint_or_bound || !metric) return;
+  if (kind === "intake" && ["roller-reduction","roller-diameter"].some(m=>row.observations[m]?.length > 1)) return;
+  const value = obs[0].value_si_or_deg / (key==="radius_m" ? 2 : 1);
+  if (value > 0) return {value,metric,obs:obs[0]};
+}
+
+export const defaultTolerance = v => Math.max(.01, Math.abs(v)*.1);
+export function compare(task, tolerances, fields) {
+  let score = 0, hits = 0, known = 0;
+  const details = {};
+  for (const [key,target] of Object.entries(task)) {
+    const field = fields[key];
+    if (!field) continue;
+    known++;
+    const actual = field.actual;
+    if (typeof target === "string") {
+      const within = [actual].flat().some(x => x.toLowerCase() === target.trim().toLowerCase());
+      score += Number(within);
+      hits += Number(within);
+      details[key] = {...field,within};
+    } else {
+      const interval = Array.isArray(actual);
+      const delta = (interval ? Math.max(actual[0],Math.min(target,actual[1])) : actual) - target;
+      const tolerance = tolerances?.[key] ?? defaultTolerance(target);
+      const within = Math.abs(delta) <= tolerance * (1+1e-12);
+      score += (interval ? .5 : 1)/(1+Math.abs(delta)/tolerance);
+      hits += Number(within);
+      details[key] = {...field,within,delta,tolerance,interval};
+    }
+  }
+  return {score:score/Object.keys(task).length,hits,known,details};
+}
+
+export function metricMatch(rows,{metric,target,margin}) {
+  const low = rows.find(r => r.metric === metric+"-min"), high = rows.find(r => r.metric === metric+"-max");
+  if (rows.length === 2 && low && high && JSON.stringify(low.fact.sources) === JSON.stringify(high.fact.sources) &&
+      low.value_si_or_deg <= target && target <= high.value_si_or_deg)
+    return {status:"Interval overlap",order:1,gap:0,rows};
+  const gap = Math.min(...rows.map(r => Math.abs(r.value_si_or_deg-target)));
+  const nearest = rows.find(r => Math.abs(r.value_si_or_deg-target) === gap);
+  const near = gap <= margin + 2*Number.EPSILON*Math.max(target,Math.abs(nearest.value_si_or_deg),margin);
+  const bound = nearest.endpoint_or_bound;
+  return {status: bound ? (near ? "Endpoint near" : "Bound only") : (near ? "Near" : "Outside"),
+    order:bound ? (near ? 1 : 3) : (near ? 0 : 2),gap,rows,nearest};
+}
+
+export function bands(f) {
+  return f.metric ? [f,...Object.entries(f.extra ?? {}).map(([metric,v])=>({metric,...v}))] : [];
+}
+
+export function ranked({scenario:s,filters:f}, db) {
+  const results = [];
+  const criteria = bands(f);
+  for (const row of db.rows) {
+    if (row.season >= (s.before ?? 10000) || !(s.grades ?? ["A","B","C"]).includes(row.grade) ||
+        f.type && !row.types.includes(f.type) || f.piece && !row.pieces.includes(f.piece)) continue;
+    if (f.metric) {
+      const trials = criteria.map(band=>{
+        const rows = row.observations[band.metric]?.filter(o=>!f.basis || o.fact.basis===f.basis);
+        return rows?.length ? {...metricMatch(rows,band),band} : {band,status:"Unknown",rows:[]};
+      });
+      if (!trials.some(t=>t.rows.length)) continue;
+      if (trials.length===1) results.push({row,trials,...trials[0]});
+      else {
+        const order = trials.some(t=>t.order===2) ? 2 : trials.every(t=>t.order===0) ? 0 :
+          trials.some(t=>t.order<=1) ? 1 : 3;
+        const gap = trials.reduce((sum,t)=>sum+(t.gap ?? 0)/Math.max(1e-9,t.band.target),0);
+        const count = trials.filter(t=>t.order===0).length;
+        results.push({row,trials,order,gap,count,status:["Near","Partial","Outside","Context only"][order]});
+      }
+    } else {
+      let best;
+      for (const option of row.tasks) {
+        if (option.kind !== s.mechanism || f.piece && f.piece !== option.piece) continue;
+        const match = compare(s.task,s.tolerances,option.fields);
+        if (f.basis && !Object.values(match.details).some(d => d.basis.includes(f.basis))) continue;
+        if (match.hits && (!best || match.score > best.score)) best = {row,option,...match};
+      }
+      if (best) results.push(best);
+    }
+  }
+  return results.sort((a,b) => (f.metric ? a.order-b.order || (b.count ?? 0)-(a.count ?? 0) || a.gap-b.gap : b.score-a.score) ||
+    a.row.grade.localeCompare(b.row.grade) || (a.row.id < b.row.id ? -1 : 1));
+}
