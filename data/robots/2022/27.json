@@ -430,6 +430,24 @@
           "src": [
             "s10"
           ]
+        },
+        {
+          "text": "Nearest distance in the reported range from the hub. No success rate is given for this endpoint",
+          "basis": "team",
+          "src": [
+            "s4"
+          ],
+          "value": 1,
+          "unit": "ft"
+        },
+        {
+          "text": "Farthest distance in the reported range from the hub. No success rate is given for this endpoint",
+          "basis": "team",
+          "src": [
+            "s4"
+          ],
+          "value": 16,
+          "unit": "ft"
         }
       ],
       "design_types": [
@@ -469,7 +487,21 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "shot-distance-min",
+            "fact": 5
+          },
+          {
+            "id": "shot-distance-max",
+            "fact": 6
+          },
+          {
+            "id": "angle-travel",
+            "fact": 0
+          }
+        ]
       }
     },
     {

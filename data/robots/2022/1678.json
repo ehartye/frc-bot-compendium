@@ -1159,6 +1159,26 @@
           "src": [
             "s60"
           ]
+        },
+        {
+          "text": "Nearest distance in the reported shooter speed table. No success rate is given for this endpoint",
+          "basis": "team",
+          "src": [
+            "s36",
+            "s37"
+          ],
+          "value": 1,
+          "unit": "m"
+        },
+        {
+          "text": "Farthest distance in the reported shooter speed table. No success rate is given for this endpoint",
+          "basis": "team",
+          "src": [
+            "s36",
+            "s37"
+          ],
+          "value": 7,
+          "unit": "m"
         }
       ],
       "design_types": [
@@ -1214,7 +1234,21 @@
             11
           ],
           "reason": "Match records support repeated scoring. The published miss count and separate autonomous misses leave the overall percentage uncertain."
-        }
+        },
+        "metrics": [
+          {
+            "id": "shot-distance-min",
+            "fact": 13
+          },
+          {
+            "id": "shot-distance-max",
+            "fact": 14
+          },
+          {
+            "id": "angle-travel",
+            "fact": 7
+          }
+        ]
       }
     },
     {

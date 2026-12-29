@@ -129,6 +129,24 @@
           "src": [
             "s3"
           ]
+        },
+        {
+          "text": "Minimum release angle above horizontal in the technical binder. This is a design limit",
+          "basis": "team",
+          "src": [
+            "s4"
+          ],
+          "value": 45,
+          "unit": "deg"
+        },
+        {
+          "text": "Maximum release angle above horizontal in the technical binder. This is a design limit",
+          "basis": "team",
+          "src": [
+            "s4"
+          ],
+          "value": 70,
+          "unit": "deg"
         }
       ],
       "pieces": [
@@ -178,7 +196,17 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "launch-angle-min",
+            "fact": 1
+          },
+          {
+            "id": "launch-angle-max",
+            "fact": 2
+          }
+        ]
       }
     },
     {

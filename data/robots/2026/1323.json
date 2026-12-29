@@ -137,6 +137,12 @@
       "url": "https://www.chiefdelphi.com/t/521173/24",
       "publisher": "chiefdelphi.com",
       "read": "2026-11-25"
+    },
+    "s26": {
+      "title": "FRC 1323 MadTown Robotics Autonomous Test ",
+      "url": "https://www.youtube.com/watch?v=f4sY5EUBoZg",
+      "publisher": " Clean Robot Video ",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -323,6 +329,13 @@
           "src": [
             "s7"
           ]
+        },
+        {
+          "text": "In practice, 1323 drives into a pile beside the center structure and comes back out with fuel aboard (0:04–0:08).",
+          "basis": "observer",
+          "src": [
+            "s26"
+          ]
         }
       ],
       "design_types": [
@@ -335,10 +348,10 @@
       ],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The design description (four-bar linkage intake) alone cannot establish a pickup.",
+          "grade": "C",
+          "reason": "This shows a pickup on the practice field. The view cannot resolve individual linkage positions.",
           "facts": [
-            0
+            1
           ]
         }
       }
@@ -371,15 +384,22 @@
           "src": [
             "s18"
           ]
+        },
+        {
+          "text": "In practice, 1323 carries fuel out of the pile and across the bump before firing (0:06–0:09).",
+          "basis": "observer",
+          "src": [
+            "s26"
+          ]
         }
       ],
       "design_types": [],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The design description (large netted hopper) alone cannot establish retention under load.",
+          "grade": "C",
+          "reason": "The hopper holds a moving load. The clip gives no capacity measurement.",
           "facts": [
-            0
+            1
           ]
         }
       }

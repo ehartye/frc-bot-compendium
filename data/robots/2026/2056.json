@@ -742,6 +742,24 @@
           "src": [
             "s19"
           ]
+        },
+        {
+          "text": "Minimum release angle above horizontal in the technical binder. This is a design limit",
+          "basis": "team",
+          "src": [
+            "s5"
+          ],
+          "value": 39.5,
+          "unit": "deg"
+        },
+        {
+          "text": "Maximum release angle above horizontal in the technical binder. This is a design limit",
+          "basis": "team",
+          "src": [
+            "s5"
+          ],
+          "value": 73.5,
+          "unit": "deg"
         }
       ],
       "cost": [
@@ -812,7 +830,17 @@
             0,
             6
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "launch-angle-min",
+            "fact": 10
+          },
+          {
+            "id": "launch-angle-max",
+            "fact": 11
+          }
+        ]
       }
     },
     {
