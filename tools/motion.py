@@ -12,6 +12,7 @@ ANGLE = {"deg": 1, "degrees": 1}
 PERFORMANCE = {
     "prespin-95-time": ("s", {"s": 1, "ms": .001}),
     "roller-angular-speed": ("rad/s", {"rad/s": 1}),
+    "intake-peak-torque-current": ("A", {"A": 1}),
     **{key: ("s", {"s": 1, "ms": .001}) for key in (
         "playback-shot-gap", "playback-transfer-time", "position-95-time", "climb-time",
         "deploy-time", "rotation-time",
@@ -95,6 +96,7 @@ def requirements(args):
             "drive-speed": "Check gear, traction and whether the value is a ceiling.",
             "roller-speed": "Surface speed can differ from piece speed under load.",
             "roller-angular-speed": "Compare shaft references and sample windows. Angular velocity is not piece velocity.",
+            "intake-peak-torque-current": "Largest positive torque current sample in the cited window. Check sample rate, load and motor identity. Excludes supply current.",
             "prespin-95-time": "A match means at least one paired first crossing falls in the band. Check all trials and goal RPM. This is not time to settle.",
         }.get(args.metric, "Check the timing window, mechanism revision and load.")
         return {args.metric: (args.target, args.target)}, {

@@ -150,6 +150,15 @@
           "src": [
             "s6"
           ]
+        },
+        {
+          "text": "Season recap test, red 1577 bumpers. First apparent contact with the square base of a tipped cone at frame 2292 (91.68 s). The intake grips the base and carries the cone clear of the floor at frame 2302 (92.08 s). Approximate playback timing at 25 fps with two frames of uncertainty per endpoint and possible retiming.",
+          "basis": "observer",
+          "src": [
+            "s5"
+          ],
+          "value": 0.4,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -192,13 +201,18 @@
           }
         ],
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions rollers and omni wheels in describing the design (pivoting roller intake). Pickup remains unverified.",
+          "grade": "C",
+          "reason": "One floor pickup on the test robot. The cut prevents checking the arm handoff.",
           "facts": [
-            0,
-            1
+            3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 3
+          }
+        ]
       }
     },
     {

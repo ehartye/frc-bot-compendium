@@ -215,6 +215,14 @@ class MotionTest(unittest.TestCase):
         example["claims"][0]["unit"] = "m/s"
         self.assertFalse(motion.measurements(example, "performance"))
 
+    def test_intake_torque_current_accepts_amperes(self):
+        example = {"claims": [dict(part="fact", text="Window peak", value=25, unit="A", basis="observer")],
+                   "engineering": {"metrics": [dict(id="intake-peak-torque-current", fact=0)]}}
+        values = motion.measurements(example, "performance")
+        self.assertEqual(values["intake-peak-torque-current"][0]["value_si_or_deg"], 25)
+        example["claims"][0]["unit"] = "V"
+        self.assertFalse(motion.measurements(example, "performance"))
+
     def test_units_and_exclusions(self):
         e = {"claims": [dict(part="fact", text="Shot", value=10, unit="ft", basis="team"),
                         dict(part="fact", text="Hood", value=45, unit="deg", basis="team")],
