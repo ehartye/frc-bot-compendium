@@ -245,6 +245,6 @@ if __name__ == "__main__":
         if args.replay and replay(args.replay) != json.loads(DATA.read_text(encoding="utf8")):
             parser.error("replayed measurements differ")
         print(json.dumps(report(args.before, args.grades, {m: vars(args)[m] for m in UNITS if vars(args)[m] is not None}),
-                         indent=2, ensure_ascii=False, allow_nan=False))
+                         indent=2, allow_nan=False))
     except (ValueError, OSError) as exc:
         parser.error(str(exc))

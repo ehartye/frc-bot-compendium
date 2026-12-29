@@ -1,4 +1,4 @@
-import {restore, ranked, compare, matchMetrics, metricMatch, defaultTolerance, hardware, siblings, bands, spans} from "./state.mjs";
+import {checks, bandCounts, restore, ranked, compare, matchMetrics, metricMatch, defaultTolerance, hardware, siblings, bands, spans} from "./state.mjs";
 import {calculate, mountPhysics} from "../physics.mjs";
 
 const $ = id => document.getElementById(id);
@@ -287,7 +287,95 @@ function detail(parent,d) {
   const note = el(parent,"small",Array.isArray(d.basis) ? d.basis.map(b=>basis[b]).join(", ") : d.basis);
   cite(note,d.sources);
 }
+function historicalChecks() {
+  const {kind,grades,cases,gap} = checks(state,db);
+  const {scenario:s,filters:f} = state;
+  const root = $("check-cases");
+  root.replaceChildren();
+  $("check-scope").textContent = label(kind)+" · Grades "+grades.join(", ")+
+    (s.before ? " · Before "+s.before : " · All seasons")+" · "+gap;
+  if (!cases.length) {
+    el(root,"p",db.calibration[kind].cases.length ? "No checks match your evidence filters." :
+      "No paired model and observation yet. "+db.tests[kind],"muted");
+  }
+  for (const c of cases) {
+    const sheet = el(root,"article",null,"sheet wb-card");
+    sheet.id = "check-"+c.id.replace("/","-");
+    title(sheet,db.rows.find(r=>r.id===c.id));
+    const line = el(sheet,"p",c.conditions+" ");
+    cite(line,c.sources);
+    const counted = bandCounts(c,f);
+    if (counted) {
+      const scope = counted.split==="test" ? "Held-out trials" : "Checks";
+      el(sheet,"h3",scope+" inside "+fmt(f.target)+" ± "+fmt(f.margin)+" "+c.unit);
+      const bars = el(sheet,"div",null,"wb-bars");
+      for (const [key,n] of Object.entries(counted.inside)) {
+        const cell = el(bars,"div");
+        el(cell,"strong",label(key)+" "+n+"/"+counted.n);
+        const bar = el(cell,"meter");
+        bar.max = counted.n;
+        bar.value = n;
+        bar.setAttribute("aria-label",key+" inside target band");
+      }
+      const mismatches = ["modeled","corrected"].filter(k=>k in counted.inside).map(k=>
+        label(k)+" "+counted.decisions.filter(d=>d.observed!==d[k]).length+"/"+counted.n);
+      el(sheet,"p","Band decisions that disagree with observation · "+mismatches.join(" · "));
+      const edit = el(sheet,"div",null,"wb-row");
+      for (const scale of [.5,2]) {
+        const next = f.margin*scale;
+        if (next>0 && next<=1e9) button(edit,"Try ±"+fmt(next),()=>{
+          state.filters.margin = next;
+          controls();
+          results();
+          $("checks").scrollIntoView();
+        });
+      }
+      link(edit,"Edit target ↓","#search");
+    }
+    if (c.factor!=null) {
+      const {test,fit} = c.summary;
+      const delta = test.corrected_mae-test.mae;
+      const note = el(sheet,"p",null,"wb-verdict");
+      el(note,"strong",delta>0 ? "Higher error after fitting" : delta<0 ? "Lower error after fitting" : "Unchanged error",
+        delta>0 ? "outside" : "within");
+      note.append(" · Mean absolute error on "+test.n+" later windows changed from "+
+        fmt(test.mae)+" to "+fmt(test.corrected_mae)+" "+c.unit+".");
+      el(sheet,"p","Fitted ×"+fmt(c.factor)+" on "+fit.n+" earlier windows. Training error "+fmt(fit.mae)+
+        " → "+fmt(fit.corrected_mae)+" "+c.unit+". The proposal stays unchanged.");
+    } else if (c.summary.check) {
+      el(sheet,"p",c.summary.check.n+" check"+(c.summary.check.n===1?"":"s")+" · Mean absolute difference "+
+        fmt(c.summary.check.mae)+" "+c.unit+". No fitted factor.");
+    }
+    if (c.excluded) el(sheet,"p",c.excluded+" of "+c.trials.length+
+      " windows excluded. At least one torque current reading was negative under positive voltage.","outside");
+    el(sheet,"small",c.limitation);
+    const audit = el(sheet,"details");
+    el(audit,"summary","Trial values and model inputs");
+    el(audit,"p",Object.entries(c.inputs).map(([k,v])=>words(k)+" "+fmt(v)).join(" · "));
+    if (c.signals) {
+      el(audit,"p",c.signals.join(" · "));
+      el(audit,"small","Q17 SHA-256 "+c.sha256);
+    }
+    let trialIndex = 0;
+    for (const r of c.trials) {
+      const trial = el(audit,"div",null,"wb-trial");
+      el(trial,"strong",label(r.split)+" · "+r.locator);
+      if (r.voltage_v!=null) el(trial,"small",fmt(r.voltage_v)+" V · "+fmt(r.torque_a)+" A torque current");
+      const entries = ["Observed "+fmt(r.observed)];
+      if (r.modeled!=null) entries.push("Modeled "+fmt(r.modeled)+" (Δ "+fmt(r.error)+")");
+      if (r.corrected!=null) entries.push("Corrected "+fmt(r.corrected)+" (Δ "+fmt(r.corrected_error)+")");
+      el(trial,"div",entries.join(" · ")+" "+c.unit);
+      if (r.split===counted?.split) {
+        const decision = counted.decisions[trialIndex++];
+        el(trial,"small",Object.entries(decision).map(([key,ok])=>label(key)+(ok?" inside":" outside")).join(" · "));
+      }
+    }
+  }
+  return cases;
+}
+
 function results() {
+  const audited = historicalChecks();
   $("url").hidden = true;
   const {scenario:s,filters:f,pins} = state;
   const combined = f.metric?.startsWith("cad-") && bands(f).length>1;
@@ -336,6 +424,8 @@ function results() {
         detail(el(list,"dd"),hit.details[key]);
       }
     }
+    if (audited.some(c=>c.id===row.id && c.motion_metric===f.metric))
+      link(card,"Check all trials against this band ↑","#check-"+row.id.replace("/","-"));
     evidence(card,row);
   }
   if (pins.length) link(root,"Compare pinned references ↓","#compare");
@@ -492,7 +582,7 @@ async function start() {
   // save or share it as though it represented the unfinished edit.
   const guard = () => {
     const invalid = !!$("workspace").querySelector('[aria-invalid="true"]');
-    for (const id of ["share","export","request","single-axis"]) $(id).disabled = invalid;
+    for (const id of ["share","export","request","single-axis","example-check"]) $(id).disabled = invalid;
     $("validation").hidden = !invalid;
     if (invalid) $("url").hidden = true;
   };
@@ -500,6 +590,12 @@ async function start() {
     attributes:true,attributeFilter:["aria-invalid"],childList:true,subtree:true
   });
   for (const kind in db.presets) button($("families"),kind,()=>preset(kind));
+  $("example-check").onclick = ()=>{
+    const filters = {...state.filters,metric:"roller-angular-speed",target:175,margin:5};
+    delete filters.extra;
+    load({...state,filters});
+    $("checks").scrollIntoView();
+  };
   $("open").onclick = ()=>$("file").click();
   $("file").onchange = async event=>{
     const file = event.target.files[0];

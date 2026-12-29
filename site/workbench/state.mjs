@@ -242,3 +242,32 @@ export function ranked({scenario:s,filters:f}, db) {
   return results.sort((a,b) => (f.metric ? compareMetrics(a,b) : b.score-a.score) ||
     a.row.grade.localeCompare(b.row.grade) || (a.row.id < b.row.id ? -1 : 1));
 }
+
+export function bandCounts(c,band) {
+  if (!band.metric || c.motion_metric!==band.metric) return;
+  const split = c.factor==null ? "check" : "test";
+  const rows = c.trials.filter(r=>r.split===split);
+  const inside = {}, decisions = rows.map(()=>({}));
+  for (const key of ["observed","modeled","corrected"]) {
+    if (rows[0]?.[key]==null) continue;
+    rows.forEach((r,i)=>{
+      decisions[i][key] = Math.abs(r[key]-band.target)<=band.margin+
+        2*Number.EPSILON*Math.max(band.target,Math.abs(r[key]),band.margin);
+    });
+    inside[key] = decisions.filter(d=>d[key]).length;
+  }
+  return {n:rows.length,split,inside,decisions};
+}
+
+export function checks({scenario:s,filters:f},db) {
+  const kind = f.metric==="roller-angular-speed" ? "intake" : f.metric==="drive-speed" ? "drive" : s.mechanism;
+  const grades = s.grades ?? ["A","B","C"];
+  const family = db.calibration[kind];
+  const cases = family.cases.filter(c=>{
+    const row = db.rows.find(r=>r.id===c.id);
+    return grades.includes(c.grade) && c.season < (s.before ?? 10000) &&
+      (!f.type || row.types.includes(f.type)) && (!f.piece || row.pieces.includes(f.piece)) &&
+      (!f.basis || f.basis===(c.metric==="shaft_rad_s" ? "observer" : "team"));
+  });
+  return {kind,grades,cases,gap:family.gap};
+}

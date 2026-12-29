@@ -85,3 +85,18 @@
 .wb-cad { overflow-wrap:anywhere; margin:.5rem 0 1rem; }
 .wb-cad code { white-space:normal; }
 .wb-size { font:600 .9rem var(--mono); margin-top:.5rem; }
+
+#checks h2 { margin:0 auto 0 0; }
+#checks .wb-row { justify-content:space-between; }
+#checks { max-width:56rem; }
+#check-scope { margin-top:.65rem; }
+#checks .wb-bars + .wb-row { justify-content:flex-start; }
+.wb-bars { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin:.75rem 0; }
+.wb-bars meter { display:block; margin-top:.3rem; }
+.wb-trial,.wb-verdict { border-top:1px solid var(--sheet-line); padding-top:.7rem; margin-top:.7rem; }
+@media(max-width:32rem) {
+  .wb-bars { grid-template-columns:1fr; gap:.3rem; }
+  .wb-bars div { display:grid; grid-template-columns:1fr 1fr; align-items:center; }
+}
+
+#checks > small { color:var(--ink-soft); margin-top:.6rem; }
