@@ -712,6 +712,15 @@
           "src": [
             "s35"
           ]
+        },
+        {
+          "text": "Hood arc used for shooting, excluding extra rotation for climbing, about",
+          "basis": "team",
+          "src": [
+            "s13"
+          ],
+          "value": 30,
+          "unit": "deg"
         }
       ],
       "design_types": [
@@ -745,7 +754,13 @@
           "facts": [
             5
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "angle-travel",
+            "fact": 6
+          }
+        ]
       }
     },
     {

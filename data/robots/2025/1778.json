@@ -789,17 +789,33 @@
           "src": [
             "s30"
           ]
+        },
+        {
+          "text": "Approximate camera frame rate the team obtained at 800 × 600 resolution. This is a camera rate, with no count of accepted poses",
+          "basis": "team",
+          "src": [
+            "s31"
+          ],
+          "value": 40,
+          "unit": "fps"
         }
       ],
       "design_types": [],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions PhotonVision and Orange Pi in describing the design (full-field pose estimate with driver-confirmed auto align). Use on the robot remains unverified.",
+          "grade": "C",
+          "reason": "The team reports running the cameras at the stated resolution and frame rate. Alignment success was not measured here.",
           "facts": [
-            0
+            0,
+            4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "vision-rate",
+            "fact": 4
+          }
+        ]
       }
     },
     {

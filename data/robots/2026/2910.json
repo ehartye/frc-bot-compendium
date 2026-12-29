@@ -737,7 +737,7 @@
           ]
         },
         {
-          "text": "Powered lower rollers make no huge difference for scattered fuel but noticeably speed up collecting from dense clumps; a broken pulley let the team try them fixed, which worked",
+          "text": "When the upper kicker pulley broke in practice, the team taped the rollers together and finished the session with them stationary. Powered rollers made the most difference in dense groups of fuel.",
           "basis": "team",
           "src": [
             "s33"
@@ -819,12 +819,10 @@
           }
         ],
         "evidence": {
-          "grade": "D",
-          "reason": "The team gives a simultaneous pickup capacity and describes the protective bar.",
+          "grade": "C",
+          "reason": "The team compares powered collection with a temporary fixed bar during practice. It gives no pickup rate.",
           "facts": [
-            0,
-            3,
-            5
+            9
           ]
         }
       }
@@ -1306,6 +1304,15 @@
           "src": [
             "s55"
           ]
+        },
+        {
+          "text": "Estimated spin-up time from rest was a little over this with the 6.7:1 stainless flywheel before the switch to brass for the championship",
+          "basis": "team",
+          "src": [
+            "s54"
+          ],
+          "value": 2,
+          "unit": "s"
         }
       ],
       "cost": [
@@ -1394,6 +1401,10 @@
           {
             "id": "shot-rate",
             "fact": 2
+          },
+          {
+            "id": "spinup-time",
+            "fact": 14
           }
         ]
       }

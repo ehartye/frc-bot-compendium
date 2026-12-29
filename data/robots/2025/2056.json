@@ -1400,6 +1400,13 @@
           "src": [
             "s44"
           ]
+        },
+        {
+          "text": "The team reports that its 2D AprilTag tracking met its performance goals on Limelight 3Gs, so it stopped evaluating more complex approaches.",
+          "basis": "team",
+          "src": [
+            "s27"
+          ]
         }
       ],
       "cost": [
@@ -1435,10 +1442,11 @@
           }
         ],
         "evidence": {
-          "grade": "D",
-          "reason": "The design description (Limelight 2D tracking) alone cannot establish live operation.",
+          "grade": "C",
+          "reason": "The team reports the outcome of using 2D tracking without specifying an error bound or alignment success rate.",
           "facts": [
-            0
+            1,
+            12
           ]
         }
       }

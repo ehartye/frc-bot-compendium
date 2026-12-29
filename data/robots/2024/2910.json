@@ -1166,6 +1166,13 @@
           "src": [
             "s23"
           ]
+        },
+        {
+          "text": "In the interview at 6:05 the team describes match pickups with the stage blocking the speaker. The turret was already pointed at the goal when the robot returned to shoot.",
+          "basis": "team",
+          "src": [
+            "s12"
+          ]
         }
       ],
       "cost": [
@@ -1187,11 +1194,11 @@
       ],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions camera and odometry in describing the design (one Limelight on the turret). Use on the robot remains unverified.",
+          "grade": "C",
+          "reason": "The team describes tracking through an obstructed view in play. It gives no angular error or hit count.",
           "facts": [
-            0,
-            2
+            1,
+            4
           ]
         }
       }

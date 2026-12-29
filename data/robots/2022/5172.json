@@ -554,6 +554,24 @@
           "src": [
             "s4"
           ]
+        },
+        {
+          "text": "Traversal time reported at Championship (7:49). Approximate lower endpoint",
+          "basis": "team",
+          "src": [
+            "s4"
+          ],
+          "value": 15,
+          "unit": "s"
+        },
+        {
+          "text": "Traversal time reported at Championship (7:49). Approximate upper endpoint",
+          "basis": "team",
+          "src": [
+            "s4"
+          ],
+          "value": 20,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -579,7 +597,17 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "climb-time-min",
+            "fact": 3
+          },
+          {
+            "id": "climb-time-max",
+            "fact": 4
+          }
+        ]
       }
     }
   ],

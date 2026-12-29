@@ -940,6 +940,15 @@
           ],
           "value": 15,
           "unit": "ft"
+        },
+        {
+          "text": "Approximate flywheel spin-up time reported after drivers found themselves waiting for the wheels in practice.",
+          "basis": "team",
+          "src": [
+            "s20"
+          ],
+          "value": 1,
+          "unit": "s"
         }
       ],
       "cost": [
@@ -978,6 +987,10 @@
           {
             "id": "shot-distance",
             "fact": 15
+          },
+          {
+            "id": "spinup-time",
+            "fact": 16
           }
         ]
       }
@@ -1094,6 +1107,24 @@
           "src": [
             "s15"
           ]
+        },
+        {
+          "text": "Shortest distance in the long-distance arm and wheel tables, rounded. The code measures from predicted robot position to the midpoint between the subwoofer face center and amp center. Match use and shot success are unknown.",
+          "basis": "team",
+          "src": [
+            "s15"
+          ],
+          "value": 25.587,
+          "unit": "ft"
+        },
+        {
+          "text": "Longest distance in the long-distance arm and wheel tables, rounded. The code measures from predicted robot position to the midpoint between the subwoofer face center and amp center. Match use and shot success are unknown.",
+          "basis": "team",
+          "src": [
+            "s15"
+          ],
+          "value": 33.527,
+          "unit": "ft"
         }
       ],
       "cost": [
@@ -1132,7 +1163,17 @@
             0,
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "shot-distance-min",
+            "fact": 3
+          },
+          {
+            "id": "shot-distance-max",
+            "fact": 4
+          }
+        ]
       }
     },
     {
@@ -1447,6 +1488,24 @@
           "src": [
             "s43"
           ]
+        },
+        {
+          "text": "Low end of the reported pipeline rate at 1600 × 1200, two cameras per Orange Pi 5.",
+          "basis": "team",
+          "src": [
+            "s45"
+          ],
+          "value": 20,
+          "unit": "fps"
+        },
+        {
+          "text": "High end of the reported pipeline rate at 1600 × 1200, two cameras per Orange Pi 5.",
+          "basis": "team",
+          "src": [
+            "s45"
+          ],
+          "value": 30,
+          "unit": "fps"
         }
       ],
       "cost": [
@@ -1474,7 +1533,17 @@
           "facts": [
             7
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "vision-rate-min",
+            "fact": 8
+          },
+          {
+            "id": "vision-rate-max",
+            "fact": 9
+          }
+        ]
       }
     },
     {

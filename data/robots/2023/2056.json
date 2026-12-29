@@ -939,6 +939,13 @@
           "src": [
             "s8"
           ]
+        },
+        {
+          "text": "The team reports using AutoAlign in autonomous and teleop to line up while the arm rose. At the second cone drop it reset the pose estimate before driving to the third.",
+          "basis": "team",
+          "src": [
+            "s8"
+          ]
         }
       ],
       "design_types": [
@@ -973,10 +980,11 @@
           }
         ],
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions AprilTags in describing the design (Limelight pose alignment). Use on the robot remains unverified.",
+          "grade": "C",
+          "reason": "The team describes using alignment during scoring and identifies the odometry correction in its autonomous routine.",
           "facts": [
-            0
+            3,
+            4
           ]
         }
       }

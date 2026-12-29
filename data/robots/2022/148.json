@@ -456,6 +456,15 @@
           "src": [
             "s12"
           ]
+        },
+        {
+          "text": "At 5:35 the team describes turret travel of about",
+          "basis": "team",
+          "src": [
+            "s3"
+          ],
+          "value": 360,
+          "unit": "deg"
         }
       ],
       "cost": [
@@ -504,7 +513,13 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "angle-travel",
+            "fact": 3
+          }
+        ]
       }
     },
     {

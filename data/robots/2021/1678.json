@@ -73,6 +73,15 @@
           "src": [
             "s3"
           ]
+        },
+        {
+          "text": "Top speed reported for this chassis",
+          "basis": "team",
+          "src": [
+            "s3"
+          ],
+          "value": 17,
+          "unit": "ft/s"
         }
       ],
       "pieces": [],
@@ -129,7 +138,13 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "drive-speed",
+            "fact": 1
+          }
+        ]
       }
     },
     {
@@ -145,6 +160,15 @@
           "src": [
             "s3"
           ]
+        },
+        {
+          "text": "Top speed reported for this chassis",
+          "basis": "team",
+          "src": [
+            "s3"
+          ],
+          "value": 21,
+          "unit": "ft/s"
         }
       ],
       "pieces": [],
@@ -168,7 +192,13 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "drive-speed",
+            "fact": 1
+          }
+        ]
       }
     },
     {

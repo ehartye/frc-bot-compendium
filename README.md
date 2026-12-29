@@ -77,11 +77,12 @@ Use the returned IDs, grades and claim-level source links to compare alternative
 Start with a rough stroke and time budget, or a shot distance. Agent FRC preliminary design uses the same trusted `FRC_EXAMPLE_PROVIDER` as conceptual design. Motion search reads the public records directly, so it works without an index or embeddings. To replay a search from this checkout, run either command with Python 3.14 or newer.
 
 ```sh
+python tools/discovery.py motion performance shot-rate --target 2 --margin 0.2 --piece cargo
 python tools/discovery.py motion launch --range-m 4 --range-tol-m 0.5 --shape sphere --before 2026
 python tools/discovery.py motion lift --travel-m 1.05 --travel-tol-m 0.05 --time-s 0.4 --time-tol-s 0.05 --before 2026
 ```
 
-Add `--json` for a structured report. See [preliminary design setup, trajectory constraints and lift examples](docs/motion.md). The optional [private CAD and silhouette pilot](docs/similarity.md) retrieved fewer functionally relevant mechanisms than text. Treat shape matches as leads.
+Add `--json` for a structured report. See [preliminary design setup, trajectory constraints, lift and performance examples](docs/motion.md). The optional [private CAD and silhouette pilot](docs/similarity.md) retrieved fewer functionally relevant mechanisms than text. Treat shape matches as leads.
 
 ## Inventory private study materials
 

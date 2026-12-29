@@ -9,15 +9,27 @@ import compendium
 G = 9.80665
 LENGTH = {"m": 1, "ft": .3048, "in": .0254, "cm": .01, "mm": .001}
 ANGLE = {"deg": 1, "degrees": 1}
+PERFORMANCE = {
+    **{key: ("s", {"s": 1, "ms": .001}) for key in (
+        "climb-time", "deploy-time", "rotation-time", "spinup-time", "trigger-delay")},
+    "vision-rate": ("fps", {"fps": 1}),
+    "shot-rate": ("pieces/s", {"balls/s": 1, "pieces/s": 1}),
+    "drive-speed": ("m/s", {"m/s": 1, "ft/s": .3048}),
+    "roller-speed": ("m/s", {"m/s": 1, "ft/s": .3048}),
+    "angle-travel": ("deg", ANGLE),
+}
 FACTORS = {
+    **{key: factors for key, (_, factors) in PERFORMANCE.items()},
+    **{f"{key}-{end}": PERFORMANCE[key][1]
+       for key in ("climb-time", "vision-rate", "shot-rate") for end in ("min", "max")},
     "shot-distance": LENGTH, "shot-distance-min": LENGTH, "shot-distance-max": LENGTH,
     "lift-travel": LENGTH, "extension-time": {"s": 1, "ms": .001},
     "launch-speed": {"m/s": 1, "ft/s": .3048}, "launch-angle": ANGLE,
     "launch-angle-min": ANGLE, "launch-angle-max": ANGLE,
 }
-TYPES = {"launch": {"flywheel-launcher", "adjustable-hood"},
+TYPES = {"performance": set(), "launch": {"flywheel-launcher", "adjustable-hood"},
          "lift": {"guided-elevator", "continuous-elevator", "cascade-elevator"}}
-FIELDS = {"launch": ("shot-distance", "launch-speed", "launch-angle"),
+FIELDS = {"performance": tuple(PERFORMANCE), "launch": ("shot-distance", "launch-speed", "launch-angle"),
           "lift": ("lift-travel", "extension-time")}
 
 
@@ -58,9 +70,20 @@ def trajectory(distance, release, height, angles, speed_cap=None, entry=None):
 
 
 def requirements(args):
+    if args.motion == "performance":
+        context = {
+            "angle-travel": "Check whether the arc is total or per side.",
+            "vision-rate": "Distinguish camera capture, processed frames and accepted detections.",
+            "shot-rate": "Check burst length and whether the count covers makes or attempts.",
+            "drive-speed": "Check gear, traction and whether the value is a ceiling.",
+            "roller-speed": "Surface speed can differ from piece speed under load.",
+        }.get(args.metric, "Check the timing window, mechanism revision and load.")
+        return {args.metric: (args.target, args.target)}, {
+            "unit": PERFORMANCE[args.metric][0],
+            "assumptions": context}
     if args.motion == "lift":
         if not args.time_s:
-            return {"lift-travel": (args.travel_m, args.travel_m)}, {}
+            return {"lift-travel": (args.travel_m, args.travel_m)}, {"assumptions": "Stroke only. No time specified."}
         return {"lift-travel": (args.travel_m, args.travel_m),
                 "extension-time": (args.time_s, args.time_s)}, {
                     "mean_speed_m_s": args.travel_m / args.time_s,
@@ -96,16 +119,25 @@ def measurements(example, motion):
         if not factor or fact["basis"] == "inference":
             continue
         number = fact["value"] * factor
+        # The preliminary launch/lift consumer validates this exact set of bounds independently.
         bound = key.endswith(("-min", "-max")) or re.search(
             r"\b(under|less than|at most|at least|up to|over|more than)\b", fact["text"], re.I)
+        if motion == "performance":
+            bound = key.endswith(("-min", "-max")) or re.search(
+                r"\b(under|less than|at most|at least|up to|(?<!-)over|more than|maximum|max|top speed|"
+                r"each way|either side|each direction|both directions|below|fastest)\b", fact["text"], re.I)
+        approximate = re.search(r"\b(?:about|roughly|approx\w*|estimate\w*)\b|~", fact["text"], re.I)
         values.setdefault(field, []).append(dict(metric=key, value_si_or_deg=number,
-                                                endpoint_or_bound=bool(bound), fact=fact))
+                                                endpoint_or_bound=bool(bound),
+                                                approximate=bool(approximate),
+                                                fact=fact))
     return values
 
 
 def tolerances(args, targets):
     keys = {"shot-distance": "range_tol_m", "lift-travel": "travel_tol_m",
             "extension-time": "time_tol_s", "launch-speed": "speed_tol_m_s"}
+    keys.update(dict.fromkeys(PERFORMANCE, "margin"))
     result = {}
     for field, (_, high) in targets.items():
         absolute = getattr(args, keys.get(field, ""), None)
@@ -158,9 +190,14 @@ def search(examples, args, targets):
         if grade not in ("A", "B", "C") and not args.include_unverified:
             continue
         metrics = measurements(e, args.motion)
+        if args.motion == "performance":
+            if args.metric not in metrics:
+                continue
+            metrics = {args.metric: metrics[args.metric]}
         if not metrics and not TYPES[args.motion].intersection(e["type_ids"]):
             continue
-        if args.motion == "launch" and "deliver" not in e["functions"]:
+        if (args.motion == "launch" and "deliver" not in e["functions"]
+                and not ("position" in e["functions"] and "shot-distance" in metrics)):
             continue
         if args.motion == "lift" and "position" not in e["functions"]:
             continue
@@ -206,10 +243,15 @@ def add_commands(cli):
     lift.add_argument("--travel-tol-m", type=float)
     lift.add_argument("--time-s", type=float)
     lift.add_argument("--time-tol-s", type=float)
-    for command in (launch, lift):
+    performance = commands.add_parser("performance")
+    performance.add_argument("metric", choices=PERFORMANCE)
+    performance.add_argument("--target", type=float, required=True,
+                             help=", ".join(f"{key} in {unit}" for key, (unit, _) in PERFORMANCE.items()))
+    performance.add_argument("--margin", type=float, help="absolute target units")
+    for command in (launch, lift, performance):
         for key in ("shape", "piece", "type"):
             command.add_argument("--"+key)
-        command.add_argument("--tolerance", type=float, default=.15, help="relative difference, except angles")
+        command.add_argument("--tolerance", type=float, default=.15, help="relative difference, except launch angle")
         command.add_argument("--include-unverified", action="store_true")
         command.add_argument("--json", action="store_true")
         command.add_argument("--limit", type=int, default=3, help="per comparison group")
@@ -226,7 +268,7 @@ def validate(args):
     for key, value in vars(args).items():
         if isinstance(value, float):
             if not math.isfinite(value) or value < 0 or value > 1e6 or (
-                    "_tol_" not in key and key not in ("tolerance", "release_m", "height_m") and value < 1e-6):
+                    "_tol_" not in key and key not in ("margin", "tolerance", "release_m", "height_m") and value < 1e-6):
                 raise ValueError(f"invalid {key}")
         elif isinstance(value, list) and not -90 < value[0] <= value[1] < 90:
             raise ValueError(f"invalid {key} band")
@@ -244,10 +286,20 @@ def validate(args):
         raise ValueError("provide time before its tolerance")
 
 
+def observation_text(fact):
+    """Keep the provider's original claim intact, including punctuation."""
+    suffix = f": {fact['value']} {fact['unit']}"
+    text = fact["text"]
+    if text.endswith("."+suffix):
+        return text.removesuffix("."+suffix) + suffix
+    return text
+
+
 def display(report):
     model = report["model"]
     print(f"Exploratory search, relative tolerance {report['request']['tolerance']:.1%} unless overridden.")
     units = {"extension-time": "s", "launch-speed": "m/s", "launch-angle": "deg"}
+    units.update({k: unit for k, (unit, _) in PERFORMANCE.items()})
     for field, (low, high) in report["targets"].items():
         target = f"{low:g} to {high:g}" if low != high else f"{low:g}"
         print(f"  {field} {target} +/- {report['tolerances'][field]:g} {units.get(field, 'm')}")
@@ -280,7 +332,7 @@ def display(report):
                     lo, hi = report["targets"][field]
                     unit = units.get(field, "m")
                     delta = f" ({actual-lo:+.5g} {unit})" if lo == hi else ""
-                    print(f"    {actual:g} {unit}{delta}  "+obs["fact"]["text"])
+                    print(f"    {actual:g} {unit}{delta}  "+observation_text(obs["fact"]))
                     links.update(obs["fact"]["sources"])
             print("    "+evidence.get("reason", "No evidence review."))
             for fact in hit["grade_facts"]:
@@ -298,6 +350,8 @@ def run(args):
     checks = ("Measure exit speed, release angle and height, then film repeated shots with the actual piece "
               "at both ends of the range. Record entry angle, misses and recovery." if args.motion == "launch" else
               "Verify the revision and load. Time repeated loaded strokes and check peak current and holding.")
+    if args.motion == "performance":
+        checks = "Repeat loaded trials over a defined interval. Record starting conditions and variation."
     report = dict(request=vars(args), model=model, targets=targets, tolerances=tolerances(args, targets),
                   precedents=search(examples, args, targets),
                   caution="Grades apply to the cited mechanism only. Verify revision and reference points. "

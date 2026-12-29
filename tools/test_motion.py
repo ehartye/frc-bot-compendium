@@ -17,7 +17,8 @@ class MotionTest(unittest.TestCase):
             def run(*command):
                 return subprocess.run([sys.executable, *command], cwd=cwd, capture_output=True, encoding="utf-8")
 
-            for query in ("lift --travel-m 1.05 --time-s .4 --time-tol-s .05 --travel-tol-m .05",
+            for query in ("performance climb-time --target 7 --margin 0",
+                          "lift --travel-m 1.05 --time-s .4 --time-tol-s .05 --travel-tol-m .05",
                           "launch --range-m 4 --range-tol-m .5 --shape sphere --angle-deg 30 60 "
                           "--type flywheel-launcher"):
                 flags = [*query.split(), "--before", "2024", "--limit", "1", "--json"]
@@ -63,6 +64,73 @@ class MotionTest(unittest.TestCase):
         self.assertFalse(any(find(lift+" --piece cube --shape cone").values()))
         self.assertNotIn("2023-254/elevator", find(lift+" --travel-tol-m .001")["near"])
 
+    def test_performance_and_control_tables(self):
+        seasons = compendium.seasons()
+        examples = [e for r in compendium.robots().values() for e in compendium.examples(r, seasons[r["season"]])]
+
+        def find(command):
+            args = motion.parser().parse_args((command+" --limit 100").split())
+            motion.validate(args)
+            hits = motion.search(examples, args, motion.requirements(args)[0])
+            return {key: {hit["id"]: hit for hit in group} for key, group in hits.items()}
+
+        self.assertIn("2022-6800/climber", find("performance climb-time --target 7 --margin 0")["near"])
+        self.assertIn("2024-1690/swerve-drive", find("performance drive-speed --target 5.6")["partial"])
+        self.assertIn("2024-254/intake", find("performance roller-speed --target 4.572 --margin 0")["near"])
+        self.assertIn("2026-2910/shooter", find("performance shot-rate --target 34")["partial"])
+        self.assertIn("2022-254/shooter", find("performance angle-travel --target 35")["near"])
+        burst = find("performance shot-rate --target 2 --margin 0 --before 2023")
+        self.assertIn("2022-27/launcher-with-automatic-aim", burst["near"])
+        self.assertIn("2017-254/dual-shooters", burst["outside"])
+        climb = find("performance climb-time --target 5.5 --margin 0")
+        hit = climb["partial"]["2022-118/climb-rotary-joint"]
+        self.assertEqual(hit["comparison"]["climb-time"]["interval"], [5, 6])
+        self.assertTrue(hit["reported"]["climb-time"][0]["approximate"])
+        control = "2024-6328/arm-angle-by-distance"
+        launch = "launch --range-m 9 --range-tol-m 0"
+        self.assertNotIn(control, find(launch)["partial"])
+        leads = find(launch+" --include-unverified")
+        self.assertIn(control, leads["partial"])
+        self.assertIn("2024-6328/shooter", leads["outside"])
+        self.assertFalse(leads["near"])
+
+    def test_performance_units_and_interval_sources(self):
+        e = {"claims": [dict(part="fact", text="Deployment", value=250, unit="ms", basis="team")],
+             "engineering": {"metrics": [dict(id="deploy-time", fact=0)]}}
+        self.assertEqual(motion.measurements(e, "performance")["deploy-time"][0]["value_si_or_deg"], .25)
+        e["claims"][0]["unit"] = "rpm"
+        self.assertFalse(motion.measurements(e, "performance"))
+        e["engineering"]["metrics"] = [dict(id="vision-rate-"+end, fact=i)
+                                         for i, end in enumerate(("min", "max"))]
+        e["claims"] = [dict(part="fact", text="Processing", value=n, unit="fps", basis="team", sources=["A"])
+                       for n in (20, 30)]
+        def compare():
+            observations = motion.measurements(e, "performance")["vision-rate"]
+            return motion.compare("vision-rate", (25, 25), observations, 0)["status"]
+        self.assertEqual(compare(), "interval overlap")
+        e["claims"][1]["sources"] = ["B"]
+        self.assertEqual(compare(), "bound only")
+
+    def test_combined_targets_have_a_single_citation_and_unambiguous_values(self):
+        # A new combination needs human review for common load, variant and operating point.
+        seasons = compendium.seasons()
+        for robot in compendium.robots().values():
+            for e in compendium.examples(robot, seasons[robot["season"]]):
+                if e["kind"] != "mechanism":
+                    continue
+                for mode in ("lift", "launch"):
+                    values = motion.measurements(e, mode)
+                    if len(values) > 1:
+                        points = [row for rows in values.values() for row in rows if not row["endpoint_or_bound"]]
+                        if len(points) > 1:
+                            self.assertEqual(len({tuple(p["fact"]["sources"]) for p in points}), 1, e["id"])
+                            self.assertEqual(len({p["metric"] for p in points}), len(points), e["id"])
+
+    def test_observation_punctuation_is_display_only(self):
+        fact = dict(text="At full power.: 7 s", value=7, unit="s")
+        self.assertEqual(motion.observation_text(fact), "At full power: 7 s")
+        self.assertEqual(fact["text"], "At full power.: 7 s")
+
     def test_projectile(self):
         [arc] = motion.trajectory(4, 1, 1, (45, 45))
         self.assertAlmostEqual(arc["speed_m_s"], math.sqrt(4*motion.G))
@@ -80,7 +148,7 @@ class MotionTest(unittest.TestCase):
             self.assertAlmostEqual(vy*t-motion.G*t*t/2, 1)
 
     def test_reject_invalid(self):
-        for command in ["lift --travel-m nan", "lift --travel-m 0", "launch --range-m 1 --angle-deg 40 20",
+        for command in ["performance climb-time --target 1 --margin -1", "lift --travel-m nan", "lift --travel-m 0", "launch --range-m 1 --angle-deg 40 20",
                         "launch --range-m 1 --height-m 2", "launch --range-m 1 --entry-deg 15 30",
                         "launch --range-m 1 --speed-tol-m-s 0", "lift --travel-m 1 --time-tol-s .1",
                         "launch --range-m 1 --range-tol-m inf", "lift --travel-m 1 --travel-tol-m -.1",

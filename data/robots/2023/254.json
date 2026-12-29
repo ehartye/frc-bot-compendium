@@ -954,7 +954,7 @@
           "unit": "deg"
         },
         {
-          "text": "Total range of motion",
+          "text": "Total travel along the three-stage lateral elevator inclined 15 degrees above horizontal, distinct from vertical lift height",
           "basis": "team",
           "src": [
             "s9"
@@ -1003,6 +1003,15 @@
           "src": [
             "s29"
           ]
+        },
+        {
+          "text": "Time the V6 technical binder reports for the full 49.875 in inclined stroke on page 13. Load and timing method are unspecified",
+          "basis": "team",
+          "src": [
+            "s9"
+          ],
+          "value": 0.18,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -1042,7 +1051,17 @@
           "facts": [
             7
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "lift-travel",
+            "fact": 1
+          },
+          {
+            "id": "extension-time",
+            "fact": 8
+          }
+        ]
       }
     },
     {

@@ -861,6 +861,13 @@
             "s50",
             "s18"
           ]
+        },
+        {
+          "text": "The team reports that a volley sometimes started slightly off target and the robot corrected its aim during shooting as the position estimate improved.",
+          "basis": "team",
+          "src": [
+            "s50"
+          ]
         }
       ],
       "cost": [
@@ -898,11 +905,11 @@
           }
         ],
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions PhotonVision and Orange Pi in describing the design (pose-based turn-to-aim with AprilTag cameras). Use on the robot remains unverified.",
+          "grade": "C",
+          "reason": "The team describes an observed correction during a volley. It does not report final angular error.",
           "facts": [
-            0,
-            2
+            3,
+            4
           ]
         }
       }

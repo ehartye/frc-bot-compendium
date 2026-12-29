@@ -852,6 +852,13 @@
           "src": [
             "s42"
           ]
+        },
+        {
+          "text": "Midseason Onyx stubs still failed occasionally. Printing at 45 degrees reduced shearing but hurt print quality. The team credits a smaller bore with the largest improvement.",
+          "basis": "team",
+          "src": [
+            "s42"
+          ]
         }
       ],
       "cost": [
@@ -880,10 +887,12 @@
       ],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions rollers and wheel in describing the design (full-width roller floor). Piece transfer remains unverified.",
+          "grade": "C",
+          "reason": "The team reports stub failures in service and compares successive remedies. The account gives no floor throughput.",
           "facts": [
-            0
+            3,
+            5,
+            6
           ]
         }
       }
@@ -1115,7 +1124,13 @@
           "facts": [
             5
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "trigger-delay",
+            "fact": 5
+          }
+        ]
       }
     },
     {
@@ -1157,15 +1172,23 @@
           "src": [
             "s4"
           ]
+        },
+        {
+          "text": "In the interview at 11:37 the team reports that reused algae grip material worked well against both sides of the tower.",
+          "basis": "team",
+          "src": [
+            "s19"
+          ]
         }
       ],
       "design_types": [],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The design description (level 1 climber built into the hopper) alone cannot establish a completed maneuver.",
+          "grade": "C",
+          "reason": "The team reports level 1 climbing and describes how the grip material performed against the tower. No climb time is given.",
           "facts": [
-            0
+            1,
+            3
           ]
         }
       }

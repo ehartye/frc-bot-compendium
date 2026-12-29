@@ -90,6 +90,24 @@
           "src": [
             "s4"
           ]
+        },
+        {
+          "text": "Approximate top speed in low gear in the team specification",
+          "basis": "team",
+          "src": [
+            "s4"
+          ],
+          "value": 6,
+          "unit": "ft/s"
+        },
+        {
+          "text": "Approximate top speed in high gear in the team specification",
+          "basis": "team",
+          "src": [
+            "s4"
+          ],
+          "value": 18,
+          "unit": "ft/s"
         }
       ],
       "pieces": [],
@@ -142,7 +160,17 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "drive-speed",
+            "fact": 1
+          },
+          {
+            "id": "drive-speed",
+            "fact": 2
+          }
+        ]
       }
     },
     {

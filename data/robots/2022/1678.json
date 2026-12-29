@@ -898,6 +898,13 @@
           "src": [
             "s19"
           ]
+        },
+        {
+          "text": "In the reveal discussion a team member reports taking in two balls without encountering the singulation trouble another team described.",
+          "basis": "team",
+          "src": [
+            "s35"
+          ]
         }
       ],
       "design_types": [
@@ -916,11 +923,10 @@
       ],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The design description (side omni wheels) alone cannot establish a handoff.",
+          "grade": "C",
+          "reason": "The account covers actual two-ball intake. It gives no trial count or jam rate.",
           "facts": [
-            0,
-            1
+            4
           ]
         }
       }
@@ -1442,6 +1448,15 @@
           "src": [
             "s69"
           ]
+        },
+        {
+          "text": "Traversal time on the team robot page. The timing start is unspecified and other accounts use different starts.",
+          "basis": "team",
+          "src": [
+            "s10"
+          ],
+          "value": 8,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -1519,7 +1534,13 @@
           "facts": [
             8
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "climb-time",
+            "fact": 9
+          }
+        ]
       }
     },
     {

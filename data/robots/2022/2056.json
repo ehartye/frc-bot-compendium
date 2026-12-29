@@ -610,6 +610,24 @@
           "src": [
             "s3"
           ]
+        },
+        {
+          "text": "Fastest traversal estimate in the interview. Approximate lower endpoint",
+          "basis": "team",
+          "src": [
+            "s3"
+          ],
+          "value": 10,
+          "unit": "s"
+        },
+        {
+          "text": "Fastest traversal estimate in the interview. Approximate upper endpoint",
+          "basis": "team",
+          "src": [
+            "s3"
+          ],
+          "value": 15,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -665,7 +683,17 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "climb-time-min",
+            "fact": 3
+          },
+          {
+            "id": "climb-time-max",
+            "fact": 4
+          }
+        ]
       }
     }
   ],

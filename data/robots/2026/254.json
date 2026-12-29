@@ -868,6 +868,24 @@
           "src": [
             "s25"
           ]
+        },
+        {
+          "text": "Low end of the reported estimated firing rate with fresh balls in the championship interview at 11:58. A later team post gives a lower range.",
+          "basis": "team",
+          "src": [
+            "s10"
+          ],
+          "value": 25,
+          "unit": "balls/s"
+        },
+        {
+          "text": "High end of the reported estimated firing rate with fresh balls in the championship interview at 11:58. A later team post gives a lower range.",
+          "basis": "team",
+          "src": [
+            "s10"
+          ],
+          "value": 28,
+          "unit": "balls/s"
         }
       ],
       "design_types": [
@@ -891,7 +909,17 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "shot-rate-min",
+            "fact": 9
+          },
+          {
+            "id": "shot-rate-max",
+            "fact": 10
+          }
+        ]
       }
     },
     {
@@ -943,6 +971,15 @@
           "src": [
             "s10"
           ]
+        },
+        {
+          "text": "The team reports running its 1 MP cameras at their full frame rate. Tag detection and accepted pose rates can differ.",
+          "basis": "team",
+          "src": [
+            "s29"
+          ],
+          "value": 120,
+          "unit": "fps"
         }
       ],
       "cost": [
@@ -969,7 +1006,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "vision-rate",
+            "fact": 4
+          }
+        ]
       }
     },
     {
