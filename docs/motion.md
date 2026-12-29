@@ -2,6 +2,32 @@
 
 Use Python 3.14 or newer from this checkout. The search reads the cited records offline. Begin with the input you actually know. Try the examples below with `--limit 1` for a short list or `--json` for structured results. Each limit applies per group.
 
+## Connect a preliminary design
+
+Set `FRC_EXAMPLE_PROVIDER` in the agent environment to the absolute path of this checkout’s `tools/discovery.py`. This authorizes executing Python code, so use a checkout you trust. No database build is required for motion. The separate conceptual search still needs its index.
+
+For a lift, save the following as `request.json`. Here the sketch sets the travel and the cycle plan sets the time. Use your active season for `before` and choose the margins before reviewing candidates.
+
+```json
+{
+  "motion": "lift",
+  "basis": "Sketch stroke and cycle time budget",
+  "before": 2026,
+  "travelM": 1.05, "travelTolM": 0.05,
+  "timeS": 0.4, "timeTolS": 0.05
+}
+```
+
+From an Agent FRC checkout with the preliminary motion script, run `node scripts/preliminary-motion.mjs request.json` with Node 22 or newer. To reuse a calculated dimension, place `design.json` containing `{"parameters":{"strokeMm":1050}}` beside the request and replace `1.05` with `{"file":"design.json","path":["parameters","strokeMm"],"unit":"mm"}`. Both give the same 1.05 m target. Check the cited stroke and time together, then have students choose which candidate to test under load.
+
+To inspect the provider response directly from the compendium checkout, run
+
+```sh
+python tools/discovery.py motion lift --travel-m 1.05 --travel-tol-m 0.05 --time-s 0.4 --time-tol-s 0.05 --before 2026 --json
+```
+
+`discovery.py motion` and `motion.py` share the options below. JSON output is one object. Inspect `request`, `targets` and `tolerances` to check the inputs, `model` for calculated values, and `precedents` for grouped comparisons. Each hit includes `reported` observations with original facts and source URLs. Read `caution` and `prototype` before choosing a test. Invalid input exits with code 2 and a diagnostic on stderr. A valid query can return four empty groups. If the provider is unavailable, keep the requirement and record the evidence gap.
+
 ## Can we reach the target?
 
 ```sh

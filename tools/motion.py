@@ -132,7 +132,9 @@ def compare(field, target, observations, slack):
 
     nearest = min(observations, key=gap)
     delta = gap(nearest)
-    status = "near" if delta <= slack + 1e-9 else "outside"
+    # Allow only conversion roundoff at the boundary, including zero tolerance.
+    rounding = 2 * math.ulp(1.0) * max(abs(lo), abs(hi), abs(nearest["value_si_or_deg"]), slack)
+    status = "near" if delta <= slack + rounding else "outside"
     if nearest["endpoint_or_bound"]:
         status = "endpoint near" if status == "near" else "bound only"
     return dict(status=status, gap_si_or_deg=delta, nearest=nearest)
@@ -146,10 +148,10 @@ def search(examples, args, targets):
             continue
         if args.type and args.type not in e["type_ids"]:
             continue
-        if args.shape and not any(args.shape in (p["shape"], p.get("physical", {}).get("shape"))
-                                  for p in e["pieces"]):
-            continue
-        if args.piece and args.piece not in [p["id"] for p in e["pieces"]]:
+        if (args.piece or args.shape) and not any(
+                (not args.piece or args.piece == p["id"]) and
+                (not args.shape or args.shape in (p["shape"], p.get("physical", {}).get("shape")))
+                for p in e["pieces"]):
             continue
         evidence = e["engineering"].get("evidence", {})
         grade = evidence.get("grade")
@@ -176,7 +178,8 @@ def search(examples, args, targets):
         facts = [c for c in e["claims"] if c["part"] == "fact"]
         robot, slug = e["id"].split("/")
         page = f"https://ehartye.github.io/frc-bot-compendium/{robot.replace('-', '/')}/#{slug}"
-        result = dict(id=e["id"], page=page, type=e["type"], pieces=e["pieces"], comparison=comparisons,
+        result = dict(id=e["id"], page=page, season=e["season"], type=e["type"], type_ids=e["type_ids"],
+                      pieces=e["pieces"], comparison=comparisons,
                       reported=metrics, evidence=evidence,
                       grade_facts=[facts[i] for i in evidence.get("facts", [])])
         gap = sum(c.get("gap_si_or_deg", 0)/max(abs(targets[k][1]), 1e-9) for k, c in comparisons.items())
@@ -188,8 +191,7 @@ def search(examples, args, targets):
     return output
 
 
-def parser():
-    cli = argparse.ArgumentParser(description=__doc__)
+def add_commands(cli):
     commands = cli.add_subparsers(dest="motion", required=True)
     launch = commands.add_parser("launch")
     launch.add_argument("--range-m", type=float, required=True)
@@ -212,6 +214,11 @@ def parser():
         command.add_argument("--json", action="store_true")
         command.add_argument("--limit", type=int, default=3, help="per comparison group")
         command.add_argument("--before", type=int, help="exclusive season")
+
+
+def parser():
+    cli = argparse.ArgumentParser(description=__doc__)
+    add_commands(cli)
     return cli
 
 
@@ -225,6 +232,12 @@ def validate(args):
             raise ValueError(f"invalid {key} band")
     if args.limit < 1 or args.tolerance > 1:
         raise ValueError("positive limit and tolerance from 0 to 1 required")
+    if args.before is not None and args.before < 1:
+        raise ValueError("before must be a positive season")
+    for key in ("shape", "piece", "type"):
+        value = getattr(args, key)
+        if value is not None and not value.strip():
+            raise ValueError(f"empty {key} filter")
     if args.motion == "launch" and args.speed_tol_m_s is not None and args.speed_m_s is None:
         raise ValueError("provide speed before its tolerance")
     if args.motion == "lift" and args.time_tol_s is not None and args.time_s is None:
@@ -277,14 +290,9 @@ def display(report):
     print("\nNext test  "+report["prototype"])
 
 
-def main():
-    cli = parser()
-    args = cli.parse_args()
-    try:
-        validate(args)
-        targets, model = requirements(args)
-    except ValueError as exc:
-        cli.error(str(exc))
+def run(args):
+    validate(args)
+    targets, model = requirements(args)
     seasons = compendium.seasons()
     examples = (e for r in compendium.robots().values() for e in compendium.examples(r, seasons[r["season"]]))
     checks = ("Measure exit speed, release angle and height, then film repeated shots with the actual piece "
@@ -299,6 +307,14 @@ def main():
         print(json.dumps(report, allow_nan=False))
     else:
         display(report)
+
+
+def main():
+    cli = parser()
+    try:
+        run(cli.parse_args())
+    except ValueError as exc:
+        cli.error(str(exc))
 
 
 if __name__ == "__main__":
