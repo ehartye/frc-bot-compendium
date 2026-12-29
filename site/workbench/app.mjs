@@ -1,10 +1,10 @@
-import {restore, ranked, compare, metricMatch, defaultTolerance, hardware, siblings, bands} from "./state.mjs";
+import {restore, ranked, compare, matchMetrics, metricMatch, defaultTolerance, hardware, siblings, bands, spans} from "./state.mjs";
 import {calculate, mountPhysics} from "../physics.mjs";
 
 const $ = id => document.getElementById(id);
 const fmt = n => Number(n.toPrecision(5)).toString();
 const words = key => key.replaceAll(/[-_]/g," ");
-const metricName = k => k==="position-95-time" ? "Time to 95% position change" : words(k);
+const metricName = k => k==="position-95-time" ? "Time to 95% position change" : words(k).replace(/^cad /,"CAD ");
 const names = {
   mass_kg:"Mass (kg)", distance_m:"Range (m)", rise_m:"Rise (m)", diameter_mm:"Diameter (mm)",
   approach_m_s:"Approach (m/s)", throughput_per_s:"Shots/s", cycle_s:"Shot gap (s)", lift_m:"Lift (m)",
@@ -142,7 +142,7 @@ function controls() {
     for (const key of ["metric","target","margin","extra"]) delete f[key];
     if (k) {
       const first = db.rows.flatMap(r=>r.observations[k] ?? [])[0];
-      const target = first ? Number(fmt(first.value_si_or_deg)) : 1;
+      const target = first?.value_si_or_deg ?? 1;
       Object.assign(f,{metric:k,target,margin:Number(fmt(defaultTolerance(target)))});
     }
     controls();
@@ -159,7 +159,7 @@ function controls() {
     for (const key of siblings(metric)) {
       const row = el(root,"div",null,"wb-pair");
       const unit = db.metrics[key].unit;
-      const target = field(row,"Optional "+words(key)+" ("+unit+")",f.extra?.[key]?.target,({filters},v)=>{
+      const target = field(row,"Optional "+metricName(key)+" ("+unit+")",f.extra?.[key]?.target,({filters},v)=>{
         const extra = filters.extra ??= {};
         if (v===undefined) delete extra[key];
         else extra[key] = {target:v,margin:margin.valueAsNumber};
@@ -250,9 +250,10 @@ function evidence(parent,row) {
   el(details,"summary","Grade "+row.grade+" · Check sources");
   cite(el(details,"p",row.reason),row.sources);
 }
-function observation(parent,o,unit,band) {
+function observation(parent,o,unit,band,row) {
   const measured = /playback|95-time|peak-torque-current/.test(o.metric);
-  const category = o.fact.basis === "inference" ? "Calculated or inferred" :
+  const cad = o.fact.cad;
+  const category = cad ? "CAD inference" : o.fact.basis === "inference" ? "Calculated or inferred" :
     measured ? "Measured · "+basis[o.fact.basis] : basis[o.fact.basis];
   const line = el(parent,"p");
   el(line,"strong",category+" · "+(o.approximate ? "≈ " : "")+fmt(o.value_si_or_deg)+" "+unit+
@@ -265,6 +266,17 @@ function observation(parent,o,unit,band) {
   el(line,"br");
   line.append(o.fact.text);
   cite(line,o.fact.sources);
+  if (cad) {
+    const size = row && spans(row,cad);
+    if (size) el(parent,"div","X × Y × Z · "+size.map(fmt).join(" × ")+" mm","wb-size");
+    const details = el(parent,"details",null,"wb-cad");
+    el(details,"summary","CAD source and method");
+    el(details,"p",cad.member+" · "+cad.locator);
+    el(details,"p",cad.frame);
+    el(details,"p",cad.method);
+    el(details,"p",cad.limit);
+    el(details,"code","SHA-256 "+cad.sha256);
+  }
 }
 function detail(parent,d) {
   if (!d) return el(parent,"span","Unknown","muted");
@@ -278,6 +290,9 @@ function detail(parent,d) {
 function results() {
   $("url").hidden = true;
   const {scenario:s,filters:f,pins} = state;
+  const combined = f.metric?.startsWith("cad-") && bands(f).length>1;
+  $("cad-handoff").hidden = !combined;
+  if (combined) $("single-axis").textContent = "Export for Agent FRC · "+metricName(f.metric)+" only";
   const root = $("results");
   root.replaceChildren();
   const matches = ranked(state,db);
@@ -285,7 +300,9 @@ function results() {
   $("summary").textContent = matches.length ? "Showing "+shown.length+" of "+matches.length+" references · "+pins.length+" pinned" :
     "No matching evidence. Try all seasons, remove a filter or widen the tolerance.";
   if (matches.length) {
-    el(root,"p",f.metric ? "Each metric uses its nearest sample. More near values rank first in each group, then smaller gaps. Endpoints and intervals cannot verify performance between samples." :
+    el(root,"p",f.metric?.startsWith("cad-") ?
+      "Geometry leads only. Axis targets use one component and pose per reference. Inspect the frame and scale before checking physical fit." :
+      f.metric ? "Each metric uses its nearest sample. More near values rank first in each group, then smaller gaps. Endpoints and intervals cannot verify performance between samples." :
       "Similarity rewards matching categories and small differences. Unknowns score zero. Ranges earn half credit. A similar rate may still fall short.","muted");
   }
   for (const hit of shown) {
@@ -305,7 +322,7 @@ function results() {
         const unit = db.metrics[trial.band.metric].unit;
         el(card,"p",metricName(trial.band.metric)+" · "+trial.status+
           (trial.rows.length ? " · gap "+fmt(trial.gap)+" "+unit : ""));
-        for (const o of trial.rows) observation(card,o,unit,trial.band);
+        for (const o of trial.rows) observation(card,o,unit,trial.band,trial.band.metric===f.metric ? row : null);
       }
     } else {
       const keys = Object.keys(s.task);
@@ -332,7 +349,7 @@ function compareHardware(body,rows,s,sample) {
     el(th,"div",fmt(sample.inputs[key]));
     for (const row of rows) {
       const td = el(tr,"td");
-      const match = hardware(row,s.mechanism,key);
+      const match = hardware(row,s.mechanism,key,state.filters.metric);
       if (!match) {
         el(td,"span","No unambiguous compatible value","muted");
         continue;
@@ -423,17 +440,19 @@ function comparison() {
       }
     }
   }
+  const jointCAD = f.metric?.startsWith("cad-") && bands(f).length>1;
+  const pinned = jointCAD ? rows.map(row=>matchMetrics(row,{...f,basis:undefined})) : [];
   for (const band of bands(f)) {
     const tr = el(body,"tr");
     const unit = db.metrics[band.metric].unit;
     el(tr,"th",metricName(band.metric)+" · "+fmt(band.target)+" ± "+fmt(band.margin)+" "+unit);
-    for (const row of rows) {
+    for (const [i,row] of rows.entries()) {
       const td = el(tr,"td");
-      const obs = row.observations[band.metric];
-      if (!obs) td.textContent = "Unknown";
+      const obs = jointCAD ? pinned[i]?.trials.find(t=>t.band.metric===band.metric)?.rows : row.observations[band.metric];
+      if (!obs?.length) td.textContent = "Unknown";
       else {
         el(td,"strong",metricMatch(obs,band).status);
-        for (const o of obs) observation(td,o,unit,band);
+        for (const o of obs) observation(td,o,unit,band,band.metric===f.metric ? row : null);
       }
     }
   }
@@ -473,7 +492,7 @@ async function start() {
   // save or share it as though it represented the unfinished edit.
   const guard = () => {
     const invalid = !!$("workspace").querySelector('[aria-invalid="true"]');
-    for (const id of ["share","export","request"]) $(id).disabled = invalid;
+    for (const id of ["share","export","request","single-axis"]) $(id).disabled = invalid;
     $("validation").hidden = !invalid;
     if (invalid) $("url").hidden = true;
   };
@@ -492,11 +511,15 @@ async function start() {
       notify("Loaded "+file.name+". Recomputed from inputs.");
     } catch (err) { notify("Import failed. "+err.message); }
   };
-  $("export").onclick = ()=>{
+  function saveStudy(primaryOnly) {
     const refs = state.pins.map(id=>({id,sources:db.rows.find(r=>r.id===id).sources.filter(u=>u.startsWith("https://"))})).filter(r=>r.sources.length);
     if (!state.scenario.before) notify("Set Before year for Agent FRC. This file searches all seasons.");
-    download({...state,refs,results:calculate(state.scenario)},"workbench");
-  };
+    const filters = {...state.filters};
+    if (primaryOnly) delete filters.extra;
+    download({...state,filters,refs,results:calculate(state.scenario)},primaryOnly ? "workbench-primary" : "workbench");
+  }
+  $("export").onclick = ()=>saveStudy(false);
+  $("single-axis").onclick = ()=>saveStudy(true);
   $("request").onclick = ()=>download(state.scenario,"design-fit");
   $("share").onclick = async ()=>{
     const url = shareURL();

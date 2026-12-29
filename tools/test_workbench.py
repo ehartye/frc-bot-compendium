@@ -33,7 +33,7 @@ class Workbench(unittest.TestCase):
         if not shutil.which("node"):
             self.skipTest("Node needed for browser parity")
         script = """
-            import {ranked, restore, hardware, metricMatch} from "./site/workbench/state.mjs";
+            import {ranked, restore, hardware, metricMatch, spans} from "./site/workbench/state.mjs";
             import {readFileSync} from "node:fs";
             import assert from "node:assert/strict";
             const db = JSON.parse(readFileSync(0,"utf8"));
@@ -53,6 +53,55 @@ class Workbench(unittest.TestCase):
             for row, (key, score, count, piece) in zip(expected, actual, strict=True):
                 self.assertEqual((key, count, piece), (row["id"], len(row["comparisons"]), row["piece"]))
                 self.assertAlmostEqual(score, row["score"])
+
+    def test_joint_geometry_and_safe_radius_conversion(self):
+        self.browser("""
+            const sample = (metric,value,locator="A",frame="one")=>({
+              metric,value_si_or_deg:value,fact:{basis:"inference",cad:{sha256:"a",member:"b",locator,frame}}
+            });
+            const row = {id:"part",season:2024,grade:"C",tasks:[{kind:"intake"}],observations:{
+              "cad-x":[sample("cad-x",10)], "cad-y":[sample("cad-y",20,"B"),sample("cad-y",20,"A","two")],
+              "cad-diameter":[sample("cad-diameter",50)]
+            }};
+            db.rows=[row];
+            const state = restore({schema:"workbench/v1",scenario:db.presets.intake,filters:{
+              metric:"cad-x",target:10,margin:0,extra:{"cad-y":{target:20,margin:0}}}},db);
+            assert.equal(ranked(state,db)[0].status,"Partial");
+            row.observations["cad-y"].push(sample("cad-y",20));
+            assert.equal(ranked(state,db)[0].status,"Near");
+            const selected = row.observations["cad-x"][0].fact.cad;
+            assert.equal(spans(row,selected),undefined);
+            row.observations["cad-z"]=[sample("cad-z",30)];
+            assert.deepEqual(spans(row,selected),[10,20,30]);
+            state.filters.basis="team";
+            assert.equal(ranked(state,db).length,0);
+            assert.equal(hardware(row,"intake","radius_m"),undefined);
+            row.observations["cad-roller-diameter"]=[sample("cad-roller-diameter",100)];
+            assert.equal(hardware(row,"intake","radius_m").value,.05);
+            assert.equal(hardware(row,"drive","radius_m"),undefined);
+            row.observations["cad-roller-diameter"].push(sample("cad-roller-diameter",120));
+            assert.equal(hardware(row,"intake","radius_m"),undefined);
+        """)
+
+    def test_actual_cad_component_identity_and_hardware_roles(self):
+        self.browser("""
+            const find = id=>db.rows.find(r=>r.id===id);
+            const state = restore(db.presets.elevator,db);
+            state.filters={metric:"cad-x",target:355.6,margin:1,extra:{
+              "cad-y":{target:990.6,margin:1},"cad-z":{target:50.8,margin:1}
+            }};
+            const team = ()=>ranked(state,db).find(h=>h.row.id==="2025-1778/elevator");
+            assert.equal(team().status,"Near");
+            state.filters.extra["cad-y"].target=254; // carriage Y, base X and Z
+            assert.equal(team().status,"Outside");
+            const drive = find("2025-1678/drivetrain");
+            const key = "cad-wheel-diameter";
+            assert.equal(hardware(drive,"drive","radius_m",key).value,
+              drive.observations[key][0].value_si_or_deg/2000);
+            assert.equal(hardware(drive,"intake","radius_m",key),undefined);
+            assert.equal(hardware(find("2024-6328/shooter"),"intake","gap_mm","cad-gap"),undefined);
+            assert.equal(hardware(find("2025-1678/algae-intake"),"intake","radius_m").value,.0254);
+        """)
 
     def test_reference_adoption_and_filtering(self):
         self.browser("""

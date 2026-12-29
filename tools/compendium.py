@@ -189,6 +189,8 @@ def engineering_errors(mechanism):
         seen.add(key)
         fact = mechanism["facts"][m["fact"]]
         if m["id"] in CAD_UNITS:
+            if not isinstance(fact.get("src"), list) or len(fact["src"]) != 1:
+                yield f"{m['id']} needs one model source"
             yield from cad_errors(m["id"], fact)
         elif "cad" in fact:
             yield "CAD facts need dedicated CAD metrics"
@@ -367,7 +369,8 @@ def slug(s):
 def example_claim(claim, part, sources):
     value = f": {claim['value']} {claim['unit']}" if "value" in claim else ""
     return {"part": part, "text": claim["text"] + value, "basis": claim["basis"],
-            **{k: claim[k] for k in ("value", "unit", "cad") if k in claim},
+            **{k: claim[k] for k in ("value", "unit") if k in claim},
+            **({"cad": claim["cad"]} if part == "fact" and "cad" in claim else {}),
             "sources": [sources[s]["url"] for s in claim["src"]]}
 
 

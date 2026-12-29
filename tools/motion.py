@@ -179,7 +179,7 @@ def measurements(example, motion):
             continue
         fact = facts[tag["fact"]]
         cad = key in compendium.CAD_UNITS
-        if cad and list(compendium.cad_errors(key, fact)) or not cad and "cad" in fact:
+        if cad != ("cad" in fact) or (cad and any(compendium.cad_errors(key, fact))):
             continue
         factor = FACTORS[key].get(fact["unit"])
         if not factor or (fact["basis"] == "inference" and not cad and key not in ESTIMATES
