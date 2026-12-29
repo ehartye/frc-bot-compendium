@@ -13,6 +13,7 @@ import compendium as catalog
 import artifacts
 import motion
 import design_fit
+import archetypes
 import semantic
 
 DATABASE = catalog.ROOT / "local/discovery.sqlite"
@@ -273,6 +274,8 @@ def main():
     commands.add_parser("evaluate")
     fit = commands.add_parser("fit", help=design_fit.__doc__)
     fit.add_argument("--json", action="store_true", required=True, help="read one UTF-8 JSON request on stdin")
+    arch = commands.add_parser("archetypes", help=archetypes.__doc__)
+    arch.add_argument("--json", action="store_true", required=True, help="read one UTF-8 JSON request on stdin")
     motion.add_commands(commands.add_parser("motion", help=motion.__doc__))
     search = commands.add_parser("find")
     search.add_argument("--hybrid", action="store_true")
@@ -290,6 +293,10 @@ def main():
         if command == "fit":
             request = json.loads(sys.stdin.buffer.read().decode("utf-8-sig"))
             print(json.dumps(design_fit.report(request), allow_nan=False))
+            return
+        if command == "archetypes":
+            request = json.loads(sys.stdin.buffer.read().decode("utf-8-sig"))
+            print(json.dumps(archetypes.report(request), allow_nan=False))
             return
         if command == "motion":
             return motion.run(argparse.Namespace(**args))
