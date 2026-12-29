@@ -43,6 +43,29 @@ class Workbench(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         return json.loads(result.stdout or "null")
 
+    def test_calibration_bands_and_filters(self):
+        data = self.browser("""
+            import {checks, bandCounts} from "./site/workbench/state.mjs";
+            const filters = {metric:"roller-angular-speed",target:175,margin:5};
+            const state = restore({schema:"workbench/v1",scenario:db.presets.intake,filters},db);
+            const [c] = checks(state, db).cases;
+            assert.equal(c.id, "2024-6328/intake");
+            assert.equal(bandCounts(c, {...filters,metric:"drive-speed"}),undefined);
+            for(const f of [{basis:"team"},{piece:"cargo"}])
+              assert.deepEqual(checks({...state,filters:{...filters,...f}},db).cases,[]);
+            for(const s of [{before:2024},{grades:["A"]}])
+              assert.deepEqual(checks({...state,scenario:{...state.scenario,...s}},db).cases,[]);
+            console.log(JSON.stringify([5,1].map(margin=>bandCounts(c,{...filters,margin}).inside)));
+        """)
+        for margin, expected in zip((5, 1), data, strict=True):
+            args = motion.parser().parse_args(["performance", "roller-angular-speed", "--target", "175",
+                                               "--margin", str(margin)])
+            hits = motion.search(build_site.EXAMPLES, args, motion.requirements(args)[0])
+            audit, = [row["calibration"] for rows in hits.values() for row in rows if "calibration" in row]
+            self.assertEqual(audit["inside"], expected)
+        self.assertEqual(data[0], {"observed": 2, "modeled": 1, "corrected": 2})
+        self.assertEqual(data[1]["observed"], 0)
+
     def test_all_presets_match_design_fit(self):
         results = self.browser("""
             console.log(JSON.stringify(Object.values(db.presets).map(s =>

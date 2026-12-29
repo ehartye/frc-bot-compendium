@@ -12,6 +12,14 @@ Each family button loads the corresponding [example request](fit/). Export befor
 - **Compare** keeps up to three pins while filters change. Compare targets, selected-case calculations and cited readings with units and signed differences. Use **Adopt** to set a task target from a single known value. On drive and intake examples, **Try** applies a compatible wheel or roller diameter divided by two, or a motor-to-output ratio. A sweep edit changes all cases that share that input. Multiple candidate readings, isolated bounds and other shaft types are excluded from this action. Verify whether an effective calibration diameter represents the physical part.
 - **Prototype** the limiting case. Check repeatability, current limits, voltage, load, timing and required clearance. First-order predictions do not prove safety, performance, legality or suitability for competition.
 
+## Historical checks
+
+**Check models** shows paired observations for the selected family. Roller angular speed and drive speed searches select their own family here. Before year, grades, evidence basis, piece and design type constrain the checks. The search result limit applies to ranked cards. A family without an eligible case shows its evidence gap.
+
+**Try intake** sets the roller angular speed band to 175 ± 5 rad/s and clears companion bands. It preserves the model, pins and other filters. Use **Try ±2.5** to halve the margin or **Edit target** to enter a new band. The matching search card links back to the historical check. Open **Trial values and model inputs** to see which observations crossed the threshold. Saved studies retain the search inputs and recompute counts on load.
+
+A fit uses earlier windows only. The bars compare later observations with raw and corrected predictions, or show uncorrected checks where no fit was possible. Search and model error answer different questions. See [the paired trials, rejection criteria and replay commands](calibration.md).
+
 ## CAD geometry
 
 Choose **CAD x**, **CAD y** or **CAD z** under **Compare by**. Add optional axes to compare one selected part in one pose. The best matching group shares a file hash, member, locator and frame. The comparison never rotates the part to fit a target. A missing axis stays unknown. Clear **Before year** for all seasons and include D and E for design leads. Set **Evidence basis** to **Inference** to isolate calculated and inferred readings.

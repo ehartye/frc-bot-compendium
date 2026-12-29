@@ -293,7 +293,32 @@ def search(examples, args, targets):
     for (group, *_), result in sorted(results):
         if len(output[group]) < args.limit:
             output[group].append(result)
+    if args.motion == "performance" and args.metric in ("roller-angular-speed", "drive-speed"):
+        # Join after ranking. Calibration must never move a precedent or change its grade.
+        import calibration
+        families = calibration.report(grades="ABCDE")["families"]
+        cases = {c["id"]: c for family in families.values() for c in family["cases"]
+                 if c["motion_metric"] == args.metric}
+        for group in output.values():
+            for hit in group:
+                if case := cases.get(hit["id"]):
+                    hit["calibration"] = band_check(case, args.target, margins[args.metric])
     return output
+
+
+def band_check(case, target, margin):
+    split = "test" if case["factor"] is not None else "check"
+    rows = [dict(r, inside_band={}) for r in case["trials"] if r["split"] == split]
+    inside = {}
+    for key in ("observed", "modeled", "corrected"):
+        if rows and rows[0][key] is not None:
+            for r in rows:
+                rounding = 2*math.ulp(1.)*max(target, abs(r[key]), margin)
+                r["inside_band"][key] = abs(r[key]-target) <= margin + rounding
+            inside[key] = sum(r["inside_band"][key] for r in rows)
+    return dict(split=split, n=len(rows), inside=inside, unit=case["unit"], summary=case["summary"][split],
+                conditions=case["conditions"], limitation=case["limitation"], sources=case["sources"],
+                trials=rows, factor=case["factor"])
 
 
 def add_commands(cli):
@@ -393,7 +418,11 @@ def display(report):
             print(f"  {hit['id']}  [{evidence.get('grade', '?')}]  {hit['type']}")
             print("    "+hit["page"])
             print("    "+", ".join(k+" "+v["status"] for k, v in hit["comparison"].items()))
-            links = set()
+            if audit := hit.get("calibration"):
+                counts = ", ".join(f"{k} {v}/{audit['n']}" for k, v in audit["inside"].items())
+                print(f"    Historical {audit['split']} inside target band · {counts}")
+                print("    "+audit["conditions"]+" "+audit["limitation"])
+            links = set(hit.get("calibration", {}).get("sources", []))
             for field in hit["comparison"]:
                 for obs in hit["reported"].get(field, []):
                     actual = obs["value_si_or_deg"]

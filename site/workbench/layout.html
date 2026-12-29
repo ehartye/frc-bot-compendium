@@ -19,8 +19,15 @@
   <input id="url" aria-label="Shareable link" readonly hidden>
   <div id="workspace" hidden>
     <div id="families" role="group" aria-label="Load example"></div>
-    <div class="wb-nav"><span id="study"></span><a href="#search">Find evidence ↓</a><a href="#compare" id="jump">Compare (0)</a><button id="reset">Reset example</button></div>
+    <div class="wb-nav"><span id="study"></span><a href="#checks">Check models ↓</a><a href="#search">Find evidence ↓</a><a href="#compare" id="jump">Compare (0)</a><button id="reset">Reset example</button></div>
     <div id="physics"></div>
+    <section id="checks">
+      <div class="wb-kicker">Historical performance</div>
+      <div class="wb-row"><h2>Check models</h2><button id="example-check">Try intake · 175 ± 5 rad/s</button></div>
+      <small class="muted">Try intake replaces the search target and companion bands. Your model, pins and evidence filters stay in place.</small>
+      <p id="check-scope"></p>
+      <div id="check-cases"></div>
+    </section>
     <section id="search">
       <div class="wb-kicker">Public archive</div><h2>Find evidence</h2>
       <div class="wb-search"><div class="sheet" id="controls"></div>

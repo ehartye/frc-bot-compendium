@@ -66,8 +66,13 @@ def lift_time(travel, speed, acceleration):
     return hi
 
 
+def shaft_speed(free_rpm, reduction):
+    """Output rad/s for a specified motor rpm and motor turns per output turn."""
+    return free_rpm * pi / 30 / reduction
+
+
 def sample(kind, task, p):
-    w = p["free_rpm"] * pi / 30 / p["reduction"]
+    w = shaft_speed(p["free_rpm"], p["reduction"])
     torque = p["motors"] * p["stall_nm"] * p["reduction"] * p["efficiency"]
     out = dict(free_rad_s=w, stall_nm=torque, peak_power_w=torque*w/4)
     gaps = []

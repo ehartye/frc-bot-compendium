@@ -2,6 +2,7 @@
 import json
 from types import SimpleNamespace
 
+import calibration
 import design_fit
 import envelopes
 import motion
@@ -58,6 +59,7 @@ def catalog(examples, seasons):
                          grade=grade, reason=evidence.get("reason"), sources=e["sources"],
                          tasks=tasks, observations=observations))
     return dict(rows=rows, metrics=metrics, tests=envelopes.TESTS,
+                calibration=calibration.report(grades="ABCDE")["families"],
                 needs={k: v.split() for k, v in envelopes.NEEDS.items()},
                 text=sorted(design_fit.TEXT), numeric=sorted(design_fit.NUMERIC),
                 presets={kind: json.loads((ROOT / "docs" / "fit" / f"{kind}.json").read_text(encoding="utf-8"))

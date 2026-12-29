@@ -34,6 +34,17 @@ Visit [the local workbench](http://127.0.0.1:8765/workbench/). All calculations 
 4. **Try a design.** Choose Drive, select wheel diameter and enter 0.0963676 m ±0. Pin the 2025 team 254 drivebase. In **Compare**, use **Try** for its effective radius and reduction. Inspect the revised free speed. Encoder calibration and unloaded speed both need verification under load.
 5. **Save the study.** **Export study** keeps your model, filters, case and pins. **Save fit JSON** produces a CLI request. **Import** accepts either file and Agent FRC reports. **Copy link** exposes assumptions in the URL. Use private files for team work. See the [round-trip guide](docs/workbench.md) and [model equations](docs/fit/README.md).
 
+## Historical model checks
+
+In the [workbench](https://ehartye.github.io/frc-bot-compendium/workbench/), open **Check models** and choose **Try intake · 175 ± 5 rad/s**. Two of three later readings from team 6328 fall inside the band. The raw estimate places one inside and the fitted estimate places two inside. Narrow the margin to 1 rad/s and inspect each decision. Even though the fit gets the original band decisions right, its average speed error increased.
+
+```sh
+python -B tools/calibration.py --before 2026 --grades ABC
+python -B tools/motion.py performance roller-angular-speed --target 175 --margin 5 --json
+```
+
+The [reproduction guide](docs/calibration.md) covers all seven families, 43 telemetry windows and a separate team 341 drive check. Neither fitted factor improved mean absolute error on later events. Both remain local to the historical comparison. No independent robot test supports changing proposal calculations or evidence grades.
+
 ## CAD geometry
 
 Search the [workbench](https://ehartye.github.io/frc-bot-compendium/workbench/) by **CAD x**. Enter **355.6 ±1 mm** and set the optional Y and Z targets to **990.6** and **50.8 mm** with the same margin. Inspect team 1778’s 2025 elevator base in **CAD source and method**. The spans describe one visualization component in its file frame. They cannot establish lift stroke, installed clearance or the size of the whole robot.
