@@ -675,15 +675,22 @@
           "src": [
             "s5"
           ]
+        },
+        {
+          "text": "The team identified slow automatic agitation in a system check and benchmarked intake motion because the chain limited deployment speed.",
+          "basis": "team",
+          "src": [
+            "s5"
+          ]
         }
       ],
       "design_types": [],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The design description (software-prioritized intake motion) alone cannot establish a handoff.",
+          "grade": "C",
+          "reason": "The system check establishes motion of the intake under the default command. It gives no residual ball count.",
           "facts": [
-            0
+            2
           ]
         }
       }

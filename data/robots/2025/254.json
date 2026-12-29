@@ -1365,6 +1365,13 @@
           "src": [
             "s42"
           ]
+        },
+        {
+          "text": "The team reported strong pose estimates in good lighting with clean, connected and recently calibrated cameras. Bearing estimates degraded at range.",
+          "basis": "team",
+          "src": [
+            "s15"
+          ]
         }
       ],
       "cost": [
@@ -1414,11 +1421,10 @@
           }
         ],
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions Limelight 4s and bearing in describing the design (Limelight AprilTag vision with swerve odometry). Use on the robot remains unverified.",
+          "grade": "C",
+          "reason": "The team identifies conditions that affected localization in use, without measuring position error.",
           "facts": [
-            0,
-            1
+            5
           ]
         }
       }
@@ -1480,15 +1486,22 @@
           "src": [
             "s15"
           ]
+        },
+        {
+          "text": "The team ran modified PathPlanner trajectories in autonomous and teleop. Precomputing paths saved at least a tenth of a second per autonomous path by its estimate.",
+          "basis": "team",
+          "src": [
+            "s15"
+          ]
         }
       ],
       "design_types": [],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The design description (cached on-the-fly path planning) alone cannot establish live operation.",
+          "grade": "C",
+          "reason": "The team confirms both operating modes. Path completion and tracking errors are unquantified.",
           "facts": [
-            0
+            5
           ]
         }
       }

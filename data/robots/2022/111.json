@@ -630,6 +630,13 @@
           "src": [
             "s12"
           ]
+        },
+        {
+          "text": "WildStang reported success shooting on the move with joystick-based corrections, but had to limit speed to keep the goal in view.",
+          "basis": "team",
+          "src": [
+            "s13"
+          ]
         }
       ],
       "design_types": [
@@ -642,10 +649,10 @@
       ],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions Colson and wheels in describing the design (flywheel shooter with adjustable hood, no turret). Scoring remains unverified.",
+          "grade": "C",
+          "reason": "The team reports shooting with the adjusted aim. The account gives no make rate or isolated hood error.",
           "facts": [
-            0
+            2
           ]
         }
       }
@@ -763,6 +770,13 @@
           "src": [
             "s13"
           ]
+        },
+        {
+          "text": "In autonomous driving the team found open-loop translation accurate enough to leave encoder feedback disabled after testing feedforward.",
+          "basis": "team",
+          "src": [
+            "s13"
+          ]
         }
       ],
       "design_types": [
@@ -775,10 +789,10 @@
       ],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The design description (custom path following) alone cannot establish live operation.",
+          "grade": "C",
+          "reason": "The team reports using the follower on the robot. No path-error measurement is given.",
           "facts": [
-            0
+            3
           ]
         }
       }
@@ -845,6 +859,13 @@
           "src": [
             "s13"
           ]
+        },
+        {
+          "text": "Load-dependent cable winding made the encoder readings unreliable, so the operator took over the climb and the team reported error-free operation after practice.",
+          "basis": "team",
+          "src": [
+            "s13"
+          ]
         }
       ],
       "design_types": [
@@ -865,10 +886,10 @@
           }
         ],
         "evidence": {
-          "grade": "D",
-          "reason": "The design description (hook climber with flip-up holding hooks) alone cannot establish a completed maneuver.",
+          "grade": "B",
+          "reason": "The team reports repeated success under manual control. That result does not extend to the automated sequence.",
           "facts": [
-            0
+            4
           ]
         }
       }

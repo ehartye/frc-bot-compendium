@@ -1266,6 +1266,13 @@
           "src": [
             "s8"
           ]
+        },
+        {
+          "text": "The team observed sluggish fine corrections when aiming in open loop and also used a fixed-angle version to line up for climbs.",
+          "basis": "team",
+          "src": [
+            "s50"
+          ]
         }
       ],
       "design_types": [
@@ -1278,11 +1285,10 @@
       ],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions LED and hood in describing the design (Limelight heading control through the drivetrain). Use on the robot remains unverified.",
+          "grade": "C",
+          "reason": "The team describes actual aiming behavior and climb setup. It does not quantify the improvement from retuning.",
           "facts": [
-            0,
-            3
+            4
           ]
         }
       }
