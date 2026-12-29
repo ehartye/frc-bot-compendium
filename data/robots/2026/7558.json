@@ -397,6 +397,13 @@
           "src": [
             "s3"
           ]
+        },
+        {
+          "text": "At 4:59–6:41 the team traces fuel through the indexer, describes losing grip to debris in early events and reports that the revised grip tape, flaps and zip ties increased feed rate.",
+          "basis": "team",
+          "src": [
+            "s8"
+          ]
         }
       ],
       "design_types": [
@@ -409,10 +416,10 @@
       ],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions Kraken X60 in describing the design (five grip-tape rollers). Piece transfer remains unverified.",
+          "grade": "C",
+          "reason": "The comparison supports operation of the revised indexer. The team gives no numerical rate or independent roller speeds.",
           "facts": [
-            0
+            2
           ]
         }
       }
@@ -444,6 +451,15 @@
             "s3",
             "s8"
           ]
+        },
+        {
+          "text": "At 7:05 the team reports that the agitator directs balls into the feeder with less bouncing. Secondary rollers retain silicone while the main grip-tape roller has a reported diameter of",
+          "basis": "team",
+          "src": [
+            "s8"
+          ],
+          "value": 2,
+          "unit": "in"
         }
       ],
       "cost": [
@@ -465,12 +481,18 @@
       ],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions Kraken X60s and rollers in describing the design (continuous feeder pinch). Piece transfer remains unverified.",
+          "grade": "C",
+          "reason": "The report describes fuel moving into the feeder. The team does not isolate throughput for the main roller.",
           "facts": [
-            0
+            2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-diameter",
+            "fact": 2
+          }
+        ]
       }
     },
     {

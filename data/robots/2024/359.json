@@ -551,6 +551,24 @@
           "src": [
             "s10"
           ]
+        },
+        {
+          "text": "Reveal autonomous run, first floor note in front of the mock speaker. From first visible overlap with the intake at 42.242 s to the note fully upright above the bumper at 42.843 s. Inward pickup, allow two 33 ms frames per endpoint for distance and blur.",
+          "basis": "observer",
+          "src": [
+            "s18"
+          ],
+          "value": 0.601,
+          "unit": "s"
+        },
+        {
+          "text": "Same wide shot, floor note nearest the foreground rail. From intake contact at 46.914 s to the note upright above the red bumper at 47.514 s. Inward pickup, allow two 33 ms frames per endpoint. Playback speed unverified.",
+          "basis": "observer",
+          "src": [
+            "s18"
+          ],
+          "value": 0.601,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -566,6 +584,14 @@
           {
             "id": "gear-ratio",
             "fact": 1
+          },
+          {
+            "id": "playback-transfer-time",
+            "fact": 5
+          },
+          {
+            "id": "playback-transfer-time",
+            "fact": 6
           }
         ],
         "patterns": [
@@ -577,10 +603,11 @@
           }
         ],
         "evidence": {
-          "grade": "D",
-          "reason": "The design description (folding roller intake) alone cannot establish a pickup.",
+          "grade": "B",
+          "reason": "Two notes lift into the folded intake during the same autonomous demonstration. The timing includes folding and any dwell. No loaded roller speed is visible.",
           "facts": [
-            0
+            5,
+            6
           ]
         }
       }
