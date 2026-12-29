@@ -228,7 +228,7 @@ function draw(host,kind,t,{inputs:p,outputs:o,gaps}) {
   }
   const note = text=>el('p',host,text);
   if (kind === 'shooter') {
-    metric('Exit speed',o.speed_m_s,'m/s');
+    metric('Required exit speed',o.speed_m_s,'m/s');
     metric('Entry ↓',o.entry_down_deg,'°');
     metric('Recovery',o.recovery_s,'s');
     if (o.flight_s) {
@@ -282,7 +282,7 @@ function draw(host,kind,t,{inputs:p,outputs:o,gaps}) {
         const hold=o.hold_nm/o.stall_nm;
         plot(host,'Estimated motor current','Lift time (s)','% of stall current',o.lift_s,
           [['Per motor',x=>100*(hold+(1-hold)*accel(x))],['Static load',()=>100*hold]]);
-        note('Holding '+fmt(t.mass_kg)+' kg takes '+fmt(100*hold)+'% of stall current assuming current proportional to torque. Excludes idle current and controller limits.');
+        note('Holding '+fmt(t.mass_kg)+' kg needs about '+fmt(100*hold)+'% of each motor’s stall current. Assumes equal load sharing and current proportional to torque at fixed voltage. Omits idle current, brakes and controller limits.');
       } else {
         plot(host,'Stroke from rest','Time (s)','% of each scale',o.lift_s,[
           ['Position · '+fmt(p.travel_m)+' m',x=>100*o.loaded_m_s*(x+tau*Math.expm1(-x/tau))/p.travel_m],
@@ -301,7 +301,7 @@ function draw(host,kind,t,{inputs:p,outputs:o,gaps}) {
   for (const [k,v] of Object.entries(o)) el('div',details,k+' = '+fmt(v));
 }
 
-export function mountPhysics(container, scenario, onChange) {
+export function mountPhysics(container, scenario, onChange, caseIndex) {
   const state = structuredClone(scenario), kind = state.mechanism;
   container.replaceChildren();
   if (!state.model) {
@@ -311,6 +311,7 @@ export function mountPhysics(container, scenario, onChange) {
   const lab = el('div',container,null,'lab');
   const panel = el('div',lab,null,'lab-panel');
   const display = el('div',lab,null,'lab-display');
+  display.setAttribute('aria-live','polite');
   const title = el('div',panel,null,'lab-title');
   el('h3',title,'Model inputs');
   const picker = el('select',title);
@@ -319,11 +320,20 @@ export function mountPhysics(container, scenario, onChange) {
   error.setAttribute('role','alert');
   const fields = el('div',panel);
   let result = calculate(state), index = result.samples.length-1;
+  if (Number.isInteger(caseIndex) && result.samples[caseIndex]) index = caseIndex;
+  const axes = Object.keys(state.model).filter(k=>Array.isArray(state.model[k]));
+  function describe(k,v) {
+    if (k === 'reduction') return fmt(v)+':1';
+    if (k === 'angle_deg') return fmt(v)+'°';
+    const [label,unit] = controls[k][0].split(' · ');
+    return label+' '+fmt(v)+(unit && unit !== 'fraction' ? ' '+unit : '');
+  }
   function redraw() {
     const open = display.querySelector('details')?.open;
     picker.replaceChildren();
     for (const [i,row] of result.samples.entries()) {
-      const option = el('option',picker,'Case '+(i+1)+' / '+result.samples.length+(row.gaps.length?' · gaps':''));
+      const settings = axes.map(k=>describe(k,row.inputs[k]));
+      const option = el('option',picker,['Case '+(i+1)+' / '+result.samples.length,...settings].join(' · ')+(row.gaps.length?' · gaps':''));
       option.selected = i === index;
     }
     picker.disabled = result.samples.length === 1;
@@ -371,7 +381,7 @@ export function mountPhysics(container, scenario, onChange) {
         else data[k] = v;
         result = calculate(state);
         redraw();
-        onChange(structuredClone(state));
+        onChange(structuredClone(state),index);
       }
       number.oninput = ()=>update(number.valueAsNumber);
       number.onchange = ()=>sync(axis ? axis[pos] : data[k]);
@@ -382,7 +392,7 @@ export function mountPhysics(container, scenario, onChange) {
     }
     redraw();
   }
-  picker.onchange = ()=>{index=picker.selectedIndex; render();};
+  picker.onchange = ()=>{index=picker.selectedIndex; render(); onChange(structuredClone(state),index);};
   render();
   if (result.samples.length > 1)
     el('p',panel,'• Sweep input. Edits affect every case using this value. Other inputs apply to all cases.');
