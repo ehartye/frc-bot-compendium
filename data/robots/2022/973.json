@@ -59,6 +59,18 @@
       "url": "https://www.chiefdelphi.com/t/436276/10",
       "publisher": "Chief Delphi",
       "read": "2026-11-25"
+    },
+    "motion9": {
+      "title": "Team973/2022-inseason RobotInfo.h (L9–23)",
+      "url": "https://github.com/Team973/2022-inseason/blob/d4ba8955555977692bf534a268888130358c2ab0/src/main/include/src/RobotInfo.h",
+      "publisher": "github.com",
+      "read": "2026-12-29"
+    },
+    "motion10": {
+      "title": "WPILib v2024.3.2 DCMotor, getFalcon500 / getFalcon500Foc / getNEO / getNeo550 (L148–150, 218–241)",
+      "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java",
+      "publisher": "WPILib",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -161,6 +173,34 @@
           "src": [
             "s8"
           ]
+        },
+        {
+          "text": "Drive wheel, motor turns per output revolution. Wheel turns per motor turn = 11/72 × 34/36.",
+          "basis": "inference",
+          "src": [
+            "motion9"
+          ],
+          "value": 6.930481,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Drive wheel effective diameter from the code conversion. Verify tread and calibration",
+          "basis": "inference",
+          "src": [
+            "motion9"
+          ],
+          "value": 4.06,
+          "unit": "in"
+        },
+        {
+          "text": "Drive wheel, ideal unloaded estimate using the 12 V Falcon 500 standard (non-FOC) model at 6380 rpm ÷ 6.930481. Use π × 4.06 in × 0.0254 m/in per turn. Wheel turns per motor turn = 11/72 × 34/36. Verify configuration and loaded speed.",
+          "basis": "inference",
+          "src": [
+            "motion9",
+            "motion10"
+          ],
+          "value": 4.970678,
+          "unit": "m/s"
         }
       ],
       "cost": [
@@ -187,7 +227,21 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "output-reduction",
+            "fact": 3
+          },
+          {
+            "id": "wheel-diameter",
+            "fact": 4
+          },
+          {
+            "id": "free-speed",
+            "fact": 5
+          }
+        ]
       }
     },
     {

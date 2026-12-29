@@ -251,6 +251,24 @@
       "url": "https://www.chiefdelphi.com/t/2910-robot-2022/404659/55",
       "publisher": "chiefdelphi.com",
       "read": "2026-11-25"
+    },
+    "motion41": {
+      "title": "FRCTeam2910/2022CompetitionRobot ShooterSubsystem.java (L36–48, 57–65, 102, 277–283)",
+      "url": "https://github.com/FRCTeam2910/2022CompetitionRobot/blob/151cb50dc6d2101a1a6226ce6500c4c1158f9e67/src/main/java/org/frcteam2910/c2022/subsystems/ShooterSubsystem.java",
+      "publisher": "github.com",
+      "read": "2026-12-29"
+    },
+    "motion42": {
+      "title": "WPILib v2024.3.2 DCMotor, getFalcon500 / getFalcon500Foc / getNEO / getNeo550 (L148–150, 218–241)",
+      "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java",
+      "publisher": "WPILib",
+      "read": "2026-12-29"
+    },
+    "motion43": {
+      "title": "FRCTeam2910/2022CompetitionRobot ClimberSubsystem.java (L34–44, 56–61)",
+      "url": "https://github.com/FRCTeam2910/2022CompetitionRobot/blob/151cb50dc6d2101a1a6226ce6500c4c1158f9e67/src/main/java/org/frcteam2910/c2022/subsystems/ClimberSubsystem.java",
+      "publisher": "github.com",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -721,6 +739,44 @@
           ],
           "value": 30,
           "unit": "deg"
+        },
+        {
+          "text": "Hood, motor turns per output revolution. Motor turns per output = 54/14 × 38/18 × 18/38 × 220/10.",
+          "basis": "inference",
+          "src": [
+            "motion41"
+          ],
+          "value": 84.857143,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Hood, ideal unloaded estimate using the 12 V Falcon 500 standard (non-FOC) model at 6380 rpm ÷ 84.85714. Multiply rpm by 6 for deg/s. Motor turns per output = 54/14 × 38/18 × 18/38 × 220/10. Verify configuration and loaded speed.",
+          "basis": "inference",
+          "src": [
+            "motion41",
+            "motion42"
+          ],
+          "value": 451.111111,
+          "unit": "deg/s"
+        },
+        {
+          "text": "Flywheel sensor model, motor turns per output revolution. Use the 36/53 sensor factor. The simulation instead uses unity gearing.",
+          "basis": "inference",
+          "src": [
+            "motion41"
+          ],
+          "value": 1.472222,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Flywheel sensor model, ideal unloaded estimate using the 12 V Falcon 500 standard (non-FOC) model at 6380 rpm ÷ 1.472222. Use the 36/53 sensor factor. The simulation instead uses unity gearing. Verify configuration and loaded speed.",
+          "basis": "inference",
+          "src": [
+            "motion41",
+            "motion42"
+          ],
+          "value": 4333.584906,
+          "unit": "rpm"
         }
       ],
       "design_types": [
@@ -759,6 +815,22 @@
           {
             "id": "angle-travel",
             "fact": 6
+          },
+          {
+            "id": "output-reduction",
+            "fact": 7
+          },
+          {
+            "id": "angular-free-speed",
+            "fact": 8
+          },
+          {
+            "id": "output-reduction",
+            "fact": 9
+          },
+          {
+            "id": "output-free-rpm",
+            "fact": 10
           }
         ]
       }
@@ -830,6 +902,27 @@
           ],
           "value": 7,
           "unit": "s"
+        },
+        {
+          "text": "Code pulley, motor turns per output revolution. Pulley travel using 16/36 × 28/36 × 18/48 output turns per motor turn. Separate team description gives 13.2:1 and about 2 in.",
+          "basis": "inference",
+          "src": [
+            "motion43",
+            "s25"
+          ],
+          "value": 7.714286,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Code pulley, ideal unloaded estimate using the 12 V Falcon 500 standard (non-FOC) model at 6380 rpm ÷ 7.714286. Use π × 1.8 in × 0.0254 m/in per turn. Pulley travel using 16/36 × 28/36 × 18/48 output turns per motor turn. Separate team description gives 13.2:1 and about 2 in. Verify configuration and loaded speed.",
+          "basis": "inference",
+          "src": [
+            "motion43",
+            "s25",
+            "motion42"
+          ],
+          "value": 1.979839,
+          "unit": "m/s"
         }
       ],
       "design_types": [
@@ -891,6 +984,14 @@
           {
             "id": "climb-time",
             "fact": 4
+          },
+          {
+            "id": "output-reduction",
+            "fact": 5
+          },
+          {
+            "id": "cable-free-speed",
+            "fact": 6
           }
         ],
         "evidence": {

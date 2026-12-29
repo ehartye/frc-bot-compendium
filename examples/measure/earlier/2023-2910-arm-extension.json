@@ -1,0 +1,13 @@
+{
+  "method": "motion",
+  "robot": "2023-2910/telescoping-arm",
+  "sources": [
+    "https://github.com/FRCTeam2910/2023CompetitionRobot-Public/blob/7f38faa9afbd41e4372ae7e518dbff692a5abdeb/src/main/java/org/frcteam2910/c2023/subsystems/arm/ArmIOFalcon500.java",
+    "https://github.com/FRCTeam2910/2023CompetitionRobot-Public/blob/7f38faa9afbd41e4372ae7e518dbff692a5abdeb/src/main/java/org/frcteam2910/c2023/RobotContainer.java",
+    "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java"
+  ],
+  "documented": "Arm extension, ideal unloaded estimate using the 12 V Falcon 500 standard (non-FOC) model at 6380 rpm ÷ 4.266667. 64/15 reduction. Code multiplies π × 1.504 in pulley diameter by two for extension in metres. Verify configuration and loaded speed.",
+  "motor_free_rpm": 6380,
+  "motor_rev_per_output_rev": 4.266666666666667,
+  "travel_m_per_output_rev": 0.24002773183075168
+}

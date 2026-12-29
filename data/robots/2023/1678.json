@@ -377,6 +377,24 @@
       "url": "https://youtube.com/watch?v=B4irVP8ofzM",
       "publisher": "Citrus Circuits via Chief Delphi post 161",
       "read": "2026-12-29"
+    },
+    "motion62": {
+      "title": "frc1678/C2023-Public Constants.java (L61–68, 91)",
+      "url": "https://github.com/frc1678/C2023-Public/blob/3918db0720bc2d89c649dad6a2ea24ec801ef549/src/main/java/com/team1678/frc2023/Constants.java",
+      "publisher": "github.com",
+      "read": "2026-12-29"
+    },
+    "motion63": {
+      "title": "frc1678/C2023-Public SwerveModule.java (L32–33, 76, 114, 163)",
+      "url": "https://github.com/frc1678/C2023-Public/blob/3918db0720bc2d89c649dad6a2ea24ec801ef549/src/main/java/com/team1678/lib/swerve/SwerveModule.java",
+      "publisher": "github.com",
+      "read": "2026-12-29"
+    },
+    "motion64": {
+      "title": "WPILib v2024.3.2 DCMotor, getFalcon500 / getFalcon500Foc / getNEO / getNeo550 (L148–150, 218–241)",
+      "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java",
+      "publisher": "WPILib",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -538,6 +556,47 @@
           "src": [
             "s11"
           ]
+        },
+        {
+          "text": "Code drive wheel, motor turns per output revolution. FOC requested, activation unverified.",
+          "basis": "inference",
+          "src": [
+            "motion62",
+            "motion63"
+          ],
+          "value": 6.12,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Code drive wheel effective diameter from the code conversion. Verify tread and calibration",
+          "basis": "inference",
+          "src": [
+            "motion62",
+            "motion63"
+          ],
+          "value": 3.85,
+          "unit": "in"
+        },
+        {
+          "text": "Code drive wheel, ideal unloaded estimate using the 12 V Falcon 500 FOC model at 6080 rpm ÷ 6.12. Use π × 3.85 in × 0.0254 m/in per turn. FOC requested, activation unverified. Verify configuration and loaded speed.",
+          "basis": "inference",
+          "src": [
+            "motion62",
+            "motion63",
+            "motion64"
+          ],
+          "value": 5.086807,
+          "unit": "m/s"
+        },
+        {
+          "text": "Swerve maxSpeed constant. Software setting only, achieved speed unknown",
+          "basis": "inference",
+          "src": [
+            "motion62",
+            "motion63"
+          ],
+          "value": 5.4864,
+          "unit": "m/s"
         }
       ],
       "cost": [
@@ -564,7 +623,25 @@
           "facts": [
             5
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "output-reduction",
+            "fact": 6
+          },
+          {
+            "id": "wheel-diameter",
+            "fact": 7
+          },
+          {
+            "id": "free-speed",
+            "fact": 8
+          },
+          {
+            "id": "linear-speed-limit",
+            "fact": 9
+          }
+        ]
       }
     },
     {

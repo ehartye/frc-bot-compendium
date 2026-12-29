@@ -29,6 +29,12 @@
       "url": "https://www.youtube.com/watch?v=qoP7XocwR-M",
       "publisher": "Citrus Circuits",
       "read": "2026-12-28"
+    },
+    "motion4": {
+      "title": "frc1678/C2020 Constants.java (L159–189)",
+      "url": "https://github.com/frc1678/C2020/blob/dfb787767ca93b3e246a40a390af221f52412b39/src/main/java/com/team1678/frc2020/Constants.java",
+      "publisher": "github.com",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -231,6 +237,15 @@
           "src": [
             "s3"
           ]
+        },
+        {
+          "text": "Hood cruise, 20000 ticks/100 ms × 10 × 360° ÷ (2048 × 93.8). Software setting only, achieved speed unknown",
+          "basis": "inference",
+          "src": [
+            "motion4"
+          ],
+          "value": 374.800107,
+          "unit": "deg/s"
         }
       ],
       "pieces": [
@@ -295,7 +310,13 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "angular-speed-limit",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

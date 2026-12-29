@@ -341,6 +341,18 @@
       "url": "https://www.chiefdelphi.com/t/team-254-presents-2022-recap-technical-binder-and-strategy-presentation/415951/30",
       "publisher": "chiefdelphi.com",
       "read": "2026-11-25"
+    },
+    "motion56": {
+      "title": "WPILib v2024.3.2 DCMotor, getFalcon500 / getFalcon500Foc / getNEO / getNeo550 (L148–150, 218–241)",
+      "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java",
+      "publisher": "WPILib",
+      "read": "2026-12-29"
+    },
+    "motion57": {
+      "title": "Team254/FRC-2022-Public Constants.java (L52–64, 98–114)",
+      "url": "https://github.com/Team254/FRC-2022-Public/blob/6a24236b37f0fcb75ceb9d5dec767be58ea903c0/src/main/java/com/team254/frc2022/Constants.java",
+      "publisher": "github.com",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -521,6 +533,55 @@
           "src": [
             "s50"
           ]
+        },
+        {
+          "text": "Code drive wheel, motor turns per output revolution. 14/50 × 28/16 × 15/45 wheel turns per motor turn. Effective diameter 0.10033 m × 81/84.213. Measurement pending in code.",
+          "basis": "inference",
+          "src": [
+            "motion57",
+            "s8"
+          ],
+          "value": 6.122449,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Code drive wheel effective diameter from the code conversion. Verify tread and calibration",
+          "basis": "inference",
+          "src": [
+            "motion57",
+            "s8"
+          ],
+          "value": 3.799295,
+          "unit": "in"
+        },
+        {
+          "text": "Code drive wheel, ideal unloaded estimate using the 12 V Falcon 500 standard (non-FOC) model at 6380 rpm ÷ 6.122449. Use π × 3.799295 in × 0.0254 m/in per turn. 14/50 × 28/16 × 15/45 wheel turns per motor turn. Effective diameter 0.10033 m × 81/84.213. Measurement pending in code. Verify configuration and loaded speed.",
+          "basis": "inference",
+          "src": [
+            "motion57",
+            "s8",
+            "motion56"
+          ],
+          "value": 5.265393,
+          "unit": "m/s"
+        },
+        {
+          "text": "Teleop drive velocity limit. Software setting only, achieved speed unknown",
+          "basis": "inference",
+          "src": [
+            "motion57"
+          ],
+          "value": 4.959668,
+          "unit": "m/s"
+        },
+        {
+          "text": "Teleop module steering limit, distinct from chassis yaw. Software setting only, achieved speed unknown",
+          "basis": "inference",
+          "src": [
+            "motion57"
+          ],
+          "value": 1500,
+          "unit": "deg/s"
         }
       ],
       "cost": [
@@ -553,6 +614,26 @@
           {
             "id": "free-speed",
             "fact": 0
+          },
+          {
+            "id": "output-reduction",
+            "fact": 6
+          },
+          {
+            "id": "wheel-diameter",
+            "fact": 7
+          },
+          {
+            "id": "free-speed",
+            "fact": 8
+          },
+          {
+            "id": "linear-speed-limit",
+            "fact": 9
+          },
+          {
+            "id": "angular-speed-limit",
+            "fact": 10
           }
         ],
         "evidence": {
@@ -874,6 +955,25 @@
           ],
           "value": 0.8,
           "unit": "in"
+        },
+        {
+          "text": "Turret, motor turns per output revolution.",
+          "basis": "inference",
+          "src": [
+            "s8"
+          ],
+          "value": 45,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Turret, ideal unloaded estimate using the 12 V Falcon 500 standard (non-FOC) model at 6380 rpm ÷ 45. Multiply rpm by 6 for deg/s. Verify configuration and loaded speed.",
+          "basis": "inference",
+          "src": [
+            "s8",
+            "motion56"
+          ],
+          "value": 850.666667,
+          "unit": "deg/s"
         }
       ],
       "design_types": [
@@ -911,6 +1011,14 @@
           {
             "id": "gear-ratio",
             "fact": 2
+          },
+          {
+            "id": "output-reduction",
+            "fact": 6
+          },
+          {
+            "id": "angular-free-speed",
+            "fact": 7
           }
         ],
         "evidence": {

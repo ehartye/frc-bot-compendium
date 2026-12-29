@@ -1,0 +1,11 @@
+{
+  "method": "motion",
+  "robot": "2023-2056/shoulder-gearbox",
+  "sources": [
+    "https://2056.ca/wp-content/uploads/2023/05/2023_Tech_Binder_OPR2056.pdf",
+    "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java"
+  ],
+  "documented": "Shoulder using stated overall ratio, ideal unloaded estimate using the 12 V Falcon 500 standard (non-FOC) model at 6380 rpm ÷ 133. Multiply rpm by 6 for deg/s. Verify configuration and loaded speed.",
+  "motor_free_rpm": 6380,
+  "motor_rev_per_output_rev": 133
+}

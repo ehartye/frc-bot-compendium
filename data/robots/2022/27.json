@@ -95,6 +95,12 @@
       "url": "https://www.youtube.com/watch?v=XhE2_MfHbiw",
       "publisher": "Team Rush 27",
       "read": "2026-12-28"
+    },
+    "motion15": {
+      "title": "WPILib v2024.3.2 DCMotor, getFalcon500 / getFalcon500Foc / getNEO / getNeo550 (L148–150, 218–241)",
+      "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java",
+      "publisher": "WPILib",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -589,6 +595,52 @@
           ],
           "value": 8,
           "unit": "s"
+        },
+        {
+          "text": "Reveal climber, motor turns per output revolution.",
+          "basis": "inference",
+          "src": [
+            "s10",
+            "s11",
+            "s4"
+          ],
+          "value": 196,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Reveal climber, ideal unloaded estimate using the 12 V Falcon 500 standard (non-FOC) model at 6380 rpm ÷ 196. Multiply rpm by 6 for deg/s. Verify configuration and loaded speed.",
+          "basis": "inference",
+          "src": [
+            "s10",
+            "s11",
+            "s4",
+            "motion15"
+          ],
+          "value": 195.306122,
+          "unit": "deg/s"
+        },
+        {
+          "text": "Season page climber, motor turns per output revolution.",
+          "basis": "inference",
+          "src": [
+            "s10",
+            "s11",
+            "s4"
+          ],
+          "value": 163,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Season page climber, ideal unloaded estimate using the 12 V Falcon 500 standard (non-FOC) model at 6380 rpm ÷ 163. Multiply rpm by 6 for deg/s. Verify configuration and loaded speed.",
+          "basis": "inference",
+          "src": [
+            "s10",
+            "s11",
+            "s4",
+            "motion15"
+          ],
+          "value": 234.846626,
+          "unit": "deg/s"
         }
       ],
       "design_types": [
@@ -618,6 +670,22 @@
           {
             "id": "climb-time",
             "fact": 4
+          },
+          {
+            "id": "output-reduction",
+            "fact": 5
+          },
+          {
+            "id": "angular-free-speed",
+            "fact": 6
+          },
+          {
+            "id": "output-reduction",
+            "fact": 7
+          },
+          {
+            "id": "angular-free-speed",
+            "fact": 8
           }
         ],
         "patterns": [

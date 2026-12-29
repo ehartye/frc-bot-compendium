@@ -1,0 +1,13 @@
+{
+  "method": "motion",
+  "robot": "2022-2910/climber",
+  "sources": [
+    "https://github.com/FRCTeam2910/2022CompetitionRobot/blob/151cb50dc6d2101a1a6226ce6500c4c1158f9e67/src/main/java/org/frcteam2910/c2022/subsystems/ClimberSubsystem.java",
+    "https://www.chiefdelphi.com/t/404659/60",
+    "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java"
+  ],
+  "documented": "Code pulley, ideal unloaded estimate using the 12 V Falcon 500 standard (non-FOC) model at 6380 rpm ÷ 7.714286. Use π × 1.8 in × 0.0254 m/in per turn. Pulley travel using 16/36 × 28/36 × 18/48 output turns per motor turn. Separate team description gives 13.2:1 and about 2 in. Verify configuration and loaded speed.",
+  "motor_free_rpm": 6380,
+  "motor_rev_per_output_rev": 7.714285714285714,
+  "diameter_m": 0.04572
+}

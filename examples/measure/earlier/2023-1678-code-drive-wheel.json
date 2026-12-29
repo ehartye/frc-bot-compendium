@@ -1,0 +1,13 @@
+{
+  "method": "motion",
+  "robot": "2023-1678/drivetrain",
+  "sources": [
+    "https://github.com/frc1678/C2023-Public/blob/3918db0720bc2d89c649dad6a2ea24ec801ef549/src/main/java/com/team1678/frc2023/Constants.java",
+    "https://github.com/frc1678/C2023-Public/blob/3918db0720bc2d89c649dad6a2ea24ec801ef549/src/main/java/com/team1678/lib/swerve/SwerveModule.java",
+    "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java"
+  ],
+  "documented": "Code drive wheel, ideal unloaded estimate using the 12 V Falcon 500 FOC model at 6080 rpm ÷ 6.12. Use π × 3.85 in × 0.0254 m/in per turn. FOC requested, activation unverified. Verify configuration and loaded speed.",
+  "motor_free_rpm": 6080,
+  "motor_rev_per_output_rev": 6.12,
+  "diameter_m": 0.09779
+}

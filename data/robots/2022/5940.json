@@ -131,6 +131,18 @@
       "url": "https://github.com/BREAD5940/2022-Onseason/blob/0a322ca98a559c411e19f7ac19c5a8149b4a4c8b/src/main/java/frc/robot/subsystems/statemachines/Intake.java",
       "publisher": "github.com",
       "read": "2026-12-29"
+    },
+    "motion21": {
+      "title": "WPILib v2024.3.2 DCMotor, getFalcon500 / getFalcon500Foc / getNEO / getNeo550 (L148–150, 218–241)",
+      "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java",
+      "publisher": "WPILib",
+      "read": "2026-12-29"
+    },
+    "motion22": {
+      "title": "BREAD5940/2022-Onseason Constants.java (L55–63)",
+      "url": "https://github.com/BREAD5940/2022-Onseason/blob/0a322ca98a559c411e19f7ac19c5a8149b4a4c8b/src/main/java/frc/robot/Constants.java",
+      "publisher": "github.com",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -272,6 +284,37 @@
           "src": [
             "s23"
           ]
+        },
+        {
+          "text": "Code drive wheel, motor turns per output revolution. Wheel turns per motor turn = 14/50 × 28/16 × 15/45. Code scales 2 in radius by 0.9442667069.",
+          "basis": "inference",
+          "src": [
+            "motion22",
+            "s6"
+          ],
+          "value": 6.122449,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Code drive wheel effective diameter from the code conversion. Verify tread and calibration",
+          "basis": "inference",
+          "src": [
+            "motion22",
+            "s6"
+          ],
+          "value": 3.777067,
+          "unit": "in"
+        },
+        {
+          "text": "Code drive wheel, ideal unloaded estimate using the 12 V Falcon 500 standard (non-FOC) model at 6380 rpm ÷ 6.122449. Use π × 3.777067 in × 0.0254 m/in per turn. Wheel turns per motor turn = 14/50 × 28/16 × 15/45. Code scales 2 in radius by 0.9442667069. Verify configuration and loaded speed.",
+          "basis": "inference",
+          "src": [
+            "motion22",
+            "s6",
+            "motion21"
+          ],
+          "value": 5.234588,
+          "unit": "m/s"
         }
       ],
       "design_types": [
@@ -289,7 +332,21 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "output-reduction",
+            "fact": 3
+          },
+          {
+            "id": "wheel-diameter",
+            "fact": 4
+          },
+          {
+            "id": "free-speed",
+            "fact": 5
+          }
+        ]
       }
     },
     {
@@ -677,6 +734,25 @@
           "src": [
             "s6"
           ]
+        },
+        {
+          "text": "Hood pinion shaft, motor turns per output revolution.",
+          "basis": "inference",
+          "src": [
+            "s6"
+          ],
+          "value": 5,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Hood pinion shaft, ideal unloaded estimate using the 12 V NEO 550 model at 11000 rpm ÷ 5. Verify configuration and loaded speed.",
+          "basis": "inference",
+          "src": [
+            "s6",
+            "motion21"
+          ],
+          "value": 2200.0,
+          "unit": "rpm"
         }
       ],
       "design_types": [
@@ -692,6 +768,14 @@
           {
             "id": "gear-ratio",
             "fact": 0
+          },
+          {
+            "id": "output-reduction",
+            "fact": 3
+          },
+          {
+            "id": "output-free-rpm",
+            "fact": 4
           }
         ],
         "evidence": {
@@ -837,6 +921,25 @@
           "src": [
             "s3"
           ]
+        },
+        {
+          "text": "Extension belt drive shaft, motor turns per output revolution.",
+          "basis": "inference",
+          "src": [
+            "s6"
+          ],
+          "value": 12.86,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Extension belt drive shaft, ideal unloaded estimate using the 12 V Falcon 500 standard (non-FOC) model at 6380 rpm ÷ 12.86. Verify configuration and loaded speed.",
+          "basis": "inference",
+          "src": [
+            "s6",
+            "motion21"
+          ],
+          "value": 496.111975,
+          "unit": "rpm"
         }
       ],
       "design_types": [
@@ -852,6 +955,14 @@
           {
             "id": "gear-ratio",
             "fact": 0
+          },
+          {
+            "id": "output-reduction",
+            "fact": 6
+          },
+          {
+            "id": "output-free-rpm",
+            "fact": 7
           }
         ],
         "patterns": [

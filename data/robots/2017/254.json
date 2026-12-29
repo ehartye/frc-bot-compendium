@@ -37,7 +37,7 @@
       "read": "2026-12-19"
     },
     "s6": {
-      "title": "Team254/FRC-2017-Public Constants.java (L53–57)",
+      "title": "Team254/FRC-2017-Public Constants.java (L53–57) and Team254/FRC-2017-Public Constants.java (L40, 81)",
       "url": "https://github.com/Team254/FRC-2017-Public/blob/ab2b7a0c40a76d64e4be4f1c0471d8f2b3a4bcd4/src/com/team254/frc2017/Constants.java",
       "publisher": "github.com",
       "read": "2026-12-29"
@@ -58,6 +58,12 @@
       "title": "WPILib v2024.3.2 DCMotor.getBag and getVex775Pro",
       "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java",
       "publisher": "WPILib",
+      "read": "2026-12-29"
+    },
+    "motion9": {
+      "title": "Team254/FRC-2017-Public Drive.java (L710–716)",
+      "url": "https://github.com/Team254/FRC-2017-Public/blob/ab2b7a0c40a76d64e4be4f1c0471d8f2b3a4bcd4/src/com/team254/frc2017/subsystems/Drive.java",
+      "publisher": "github.com",
       "read": "2026-12-29"
     }
   },
@@ -151,6 +157,26 @@
           ],
           "value": 19.6,
           "unit": "ft/s"
+        },
+        {
+          "text": "Low gear Motion Magic cruise, 6 ft/s before the code converts to rpm. Software setting only, achieved speed unknown",
+          "basis": "inference",
+          "src": [
+            "s6",
+            "motion9"
+          ],
+          "value": 6,
+          "unit": "ft/s"
+        },
+        {
+          "text": "Effective wheel diameter in the low gear calibration",
+          "basis": "team",
+          "src": [
+            "s6",
+            "motion9"
+          ],
+          "value": 3.419,
+          "unit": "in"
         }
       ],
       "pieces": [],
@@ -226,6 +252,14 @@
           {
             "id": "drive-gear-spec",
             "fact": 2
+          },
+          {
+            "id": "linear-speed-limit",
+            "fact": 3
+          },
+          {
+            "id": "wheel-diameter",
+            "fact": 4
           }
         ]
       }

@@ -1,0 +1,11 @@
+{
+  "method": "motion",
+  "robot": "2020-2910/drivetrain",
+  "sources": [
+    "https://github.com/FRCTeam2910/2020CompetitionRobot/blob/4d992df9313130babf5297db5cc8aa6dc1f79b5f/src/main/java/org/frcteam2910/c2020/subsystems/DrivetrainSubsystem.java",
+    "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java"
+  ],
+  "documented": "MK2 drive wheel in public code, ideal unloaded estimate using the 12 V Falcon 500 standard (non-FOC) model at 6380 rpm ÷ 7.037037. Wheel diameter units unspecified. This models the Talon FX configuration only. Verify configuration and loaded speed.",
+  "motor_free_rpm": 6380,
+  "motor_rev_per_output_rev": 7.037037037037037
+}

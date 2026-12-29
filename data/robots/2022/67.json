@@ -77,6 +77,12 @@
       "url": "https://www.youtube.com/watch?v=89dDk1JabRw",
       "publisher": "DuckyNatalie",
       "read": "2026-12-28"
+    },
+    "motion12": {
+      "title": "WPILib v2024.3.2 DCMotor, getFalcon500 / getFalcon500Foc / getNEO / getNeo550 (L148–150, 218–241)",
+      "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java",
+      "publisher": "WPILib",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -181,6 +187,25 @@
           "src": [
             "s12"
           ]
+        },
+        {
+          "text": "Drive wheel, motor turns per output revolution.",
+          "basis": "inference",
+          "src": [
+            "s3"
+          ],
+          "value": 6.75,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Drive wheel, ideal unloaded estimate using the 12 V Falcon 500 standard (non-FOC) model at 6380 rpm ÷ 6.75. Verify configuration and loaded speed.",
+          "basis": "inference",
+          "src": [
+            "s3",
+            "motion12"
+          ],
+          "value": 945.185185,
+          "unit": "rpm"
         }
       ],
       "design_types": [
@@ -198,7 +223,17 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "output-reduction",
+            "fact": 4
+          },
+          {
+            "id": "output-free-rpm",
+            "fact": 5
+          }
+        ]
       }
     },
     {
@@ -596,6 +631,25 @@
           ],
           "value": 10,
           "unit": "s"
+        },
+        {
+          "text": "Climb gearbox output, motor turns per output revolution.",
+          "basis": "inference",
+          "src": [
+            "s3"
+          ],
+          "value": 347,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Climb gearbox output, ideal unloaded estimate using the 12 V Falcon 500 standard (non-FOC) model at 6380 rpm ÷ 347. Verify configuration and loaded speed.",
+          "basis": "inference",
+          "src": [
+            "s3",
+            "motion12"
+          ],
+          "value": 18.386167,
+          "unit": "rpm"
         }
       ],
       "design_types": [
@@ -618,6 +672,14 @@
           {
             "id": "climb-time",
             "fact": 6
+          },
+          {
+            "id": "output-reduction",
+            "fact": 7
+          },
+          {
+            "id": "output-free-rpm",
+            "fact": 8
           }
         ]
       }

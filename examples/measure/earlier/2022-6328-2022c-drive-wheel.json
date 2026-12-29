@@ -1,0 +1,14 @@
+{
+  "method": "motion",
+  "robot": "2022-6328/drivetrain",
+  "sources": [
+    "https://www.chiefdelphi.com/t/398645/51",
+    "https://github.com/Mechanical-Advantage/RobotCode2022/blob/422866cc2bca6434aeef52874537bddad0f9a7f2/src/main/java/frc/robot/subsystems/drive/Drive.java",
+    "https://github.com/Mechanical-Advantage/RobotCode2022/blob/422866cc2bca6434aeef52874537bddad0f9a7f2/src/main/java/frc/robot/subsystems/drive/DriveIOSparkMAX.java",
+    "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java"
+  ],
+  "documented": "2022C drive wheel, ideal unloaded estimate using the 12 V NEO model at 5676 rpm ÷ 6. Use π × 4.169951 in × 0.0254 m/in per turn. Verify configuration and loaded speed.",
+  "motor_free_rpm": 5676,
+  "motor_rev_per_output_rev": 6,
+  "diameter_m": 0.1059167554
+}

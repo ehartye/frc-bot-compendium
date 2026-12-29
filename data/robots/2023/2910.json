@@ -503,6 +503,30 @@
       "url": "https://www.youtube.com/watch?v=rHTqhPOUpqc",
       "publisher": "FRC Team 2910: Jack in the Bot",
       "read": "2026-12-29"
+    },
+    "motion83": {
+      "title": "FRCTeam2910/2023CompetitionRobot-Public ArmIOFalcon500.java (L10–11, 24–31, 154, 186)",
+      "url": "https://github.com/FRCTeam2910/2023CompetitionRobot-Public/blob/7f38faa9afbd41e4372ae7e518dbff692a5abdeb/src/main/java/org/frcteam2910/c2023/subsystems/arm/ArmIOFalcon500.java",
+      "publisher": "github.com",
+      "read": "2026-12-29"
+    },
+    "motion84": {
+      "title": "FRCTeam2910/2023CompetitionRobot-Public RobotContainer.java (L123–152)",
+      "url": "https://github.com/FRCTeam2910/2023CompetitionRobot-Public/blob/7f38faa9afbd41e4372ae7e518dbff692a5abdeb/src/main/java/org/frcteam2910/c2023/RobotContainer.java",
+      "publisher": "github.com",
+      "read": "2026-12-29"
+    },
+    "motion85": {
+      "title": "WPILib v2024.3.2 DCMotor, getFalcon500 / getFalcon500Foc / getNEO / getNeo550 (L148–150, 218–241)",
+      "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java",
+      "publisher": "WPILib",
+      "read": "2026-12-29"
+    },
+    "motion86": {
+      "title": "FRCTeam2910/2023CompetitionRobot-Public SwerveModuleIOFalcon500.java (L22–34)",
+      "url": "https://github.com/FRCTeam2910/2023CompetitionRobot-Public/blob/7f38faa9afbd41e4372ae7e518dbff692a5abdeb/src/main/java/org/frcteam2910/c2023/subsystems/drivetrain/SwerveModuleIOFalcon500.java",
+      "publisher": "github.com",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -766,6 +790,37 @@
           "src": [
             "s20"
           ]
+        },
+        {
+          "text": "16 tooth configuration, motor turns per output revolution. 50/16 × 16/28 × 45/15. Excludes the later 18 tooth gearing.",
+          "basis": "inference",
+          "src": [
+            "motion84",
+            "motion86"
+          ],
+          "value": 5.357143,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "16 tooth configuration effective diameter from the code conversion. Verify tread and calibration",
+          "basis": "inference",
+          "src": [
+            "motion84",
+            "motion86"
+          ],
+          "value": 3.9,
+          "unit": "in"
+        },
+        {
+          "text": "16 tooth configuration, ideal unloaded estimate using the 12 V Falcon 500 standard (non-FOC) model at 6380 rpm ÷ 5.357143. Use π × 3.9 in × 0.0254 m/in per turn. 50/16 × 16/28 × 45/15. Excludes the later 18 tooth gearing. Verify configuration and loaded speed.",
+          "basis": "inference",
+          "src": [
+            "motion84",
+            "motion86",
+            "motion85"
+          ],
+          "value": 6.177097,
+          "unit": "m/s"
         }
       ],
       "design_types": [
@@ -797,6 +852,18 @@
           {
             "id": "gear-ratio",
             "fact": 2
+          },
+          {
+            "id": "output-reduction",
+            "fact": 8
+          },
+          {
+            "id": "wheel-diameter",
+            "fact": 9
+          },
+          {
+            "id": "free-speed",
+            "fact": 10
           }
         ],
         "evidence": {
@@ -930,6 +997,27 @@
           "src": [
             "s70"
           ]
+        },
+        {
+          "text": "Arm extension, motor turns per output revolution. 64/15 reduction. Code multiplies π × 1.504 in pulley diameter by two for extension in metres.",
+          "basis": "inference",
+          "src": [
+            "motion83",
+            "motion84"
+          ],
+          "value": 4.266667,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Arm extension, ideal unloaded estimate using the 12 V Falcon 500 standard (non-FOC) model at 6380 rpm ÷ 4.266667. 64/15 reduction. Code multiplies π × 1.504 in pulley diameter by two for extension in metres. Verify configuration and loaded speed.",
+          "basis": "inference",
+          "src": [
+            "motion83",
+            "motion84",
+            "motion85"
+          ],
+          "value": 5.981941,
+          "unit": "m/s"
         }
       ],
       "design_types": [
@@ -975,7 +1063,17 @@
           "facts": [
             9
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "output-reduction",
+            "fact": 10
+          },
+          {
+            "id": "linear-free-speed",
+            "fact": 11
+          }
+        ]
       }
     },
     {
@@ -1086,6 +1184,27 @@
           "src": [
             "s63"
           ]
+        },
+        {
+          "text": "Shoulder, motor turns per output revolution. 60/12 × 50/36 × 50/18 × 58/10.",
+          "basis": "inference",
+          "src": [
+            "motion83",
+            "motion84"
+          ],
+          "value": 111.882716,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Shoulder, ideal unloaded estimate using the 12 V Falcon 500 standard (non-FOC) model at 6380 rpm ÷ 111.8827. Multiply rpm by 6 for deg/s. 60/12 × 50/36 × 50/18 × 58/10. Verify configuration and loaded speed.",
+          "basis": "inference",
+          "src": [
+            "motion83",
+            "motion84",
+            "motion85"
+          ],
+          "value": 342.144,
+          "unit": "deg/s"
         }
       ],
       "design_types": [
@@ -1107,6 +1226,14 @@
           {
             "id": "gear-ratio",
             "fact": 0
+          },
+          {
+            "id": "output-reduction",
+            "fact": 9
+          },
+          {
+            "id": "angular-free-speed",
+            "fact": 10
           }
         ],
         "evidence": {
@@ -1191,6 +1318,27 @@
           "src": [
             "s43"
           ]
+        },
+        {
+          "text": "Wrist, motor turns per output revolution. 50/9 × (40/15)².",
+          "basis": "inference",
+          "src": [
+            "motion83",
+            "motion84"
+          ],
+          "value": 39.506173,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Wrist, ideal unloaded estimate using the 12 V Falcon 500 standard (non-FOC) model at 6380 rpm ÷ 39.50617. Multiply rpm by 6 for deg/s. 50/9 × (40/15)². Verify configuration and loaded speed.",
+          "basis": "inference",
+          "src": [
+            "motion83",
+            "motion84",
+            "motion85"
+          ],
+          "value": 968.9625,
+          "unit": "deg/s"
         }
       ],
       "design_types": [
@@ -1206,6 +1354,14 @@
           {
             "id": "gear-ratio",
             "fact": 0
+          },
+          {
+            "id": "output-reduction",
+            "fact": 5
+          },
+          {
+            "id": "angular-free-speed",
+            "fact": 6
           }
         ],
         "patterns": [

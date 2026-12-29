@@ -1,0 +1,11 @@
+{
+  "method": "motion",
+  "robot": "2023-7407/wrist",
+  "sources": [
+    "https://drive.google.com/file/d/11biMlG-46t7_wTHimFI70R8YOEPH9r11/view",
+    "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java"
+  ],
+  "documented": "Wrist overall ratio, ideal unloaded estimate using the 12 V NEO 550 model at 11000 rpm ÷ 80. Multiply rpm by 6 for deg/s. Verify configuration and loaded speed.",
+  "motor_free_rpm": 11000,
+  "motor_rev_per_output_rev": 80
+}

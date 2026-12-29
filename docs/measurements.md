@@ -80,6 +80,45 @@ For rpm inputs add `diameter_m` for the rim speed. Where diameter is unknown, tr
 
 Search `roller-free-rpm` and `roller-free-speed` (m/s) for ideal estimates, `roller-spec-rpm` for specifications and `roller-speed` for reported surface speeds. Use `roller-rpm-command`, `roller-speed-command` (m/s) and `roller-motor-rpm-command` for requests at the specified reference. A match on `roller-duty-command` (%) or `roller-voltage-command` (V) compares request magnitudes only. Read the sign and control state in the fact. Neither establishes rpm. Search `roller-diameter` in metres and `roller-reduction` in motor turns per roller turn.
 
+## Convert a motor speed to output motion
+
+Use `method: "motion"` with the positive magnitudes `motor_free_rpm` and
+`motor_rev_per_output_rev`. Include the robot/function ID in `robot`, source
+URLs in `sources`, and identify the output, calculation and uncertainties in
+`documented`. For each gear stage use driven teeth divided by driving teeth.
+Multiply stage reductions together, or use a documented total once. A value
+below one increases speed. Several motors on the same shaft do not multiply
+its speed.
+
+The tool divides free rpm by the reduction for `output_rpm` and multiplies the
+result by six for `angular_deg_s`. Either of two optional inputs adds
+`linear_m_s` by multiplying output revolutions per second by travel per turn.
+
+- Use `diameter_m` for circular contact. Travel per turn is π times diameter.
+  Label a drive code calibration as effective diameter. With a drum, identify
+  the winding layer and search `cable-free-speed`. Changing layers change speed.
+- Use `travel_m_per_output_rev` when travel is known directly. A timing pulley
+  advances its tooth count times belt pitch. Include a rigging factor for tool
+  motion only when supported by the source. A stage count alone is insufficient.
+
+For example, the 2023 Team 2910 arm encoder conversion doubles travel at a
+1.504 in pulley. At the modeled 6380 rpm and 64/15 motor turns per pulley
+turn, the arm estimate is 5.982 m/s. The 2022 Team 2910 code instead supplies
+a 0.90 in climber pulley radius. Its 1.980 m/s result describes pulley travel.
+
+```sh
+python tools/measure.py examples/measure/earlier/2023-2910-arm-extension.json
+python tools/measure.py examples/measure/earlier/2022-2910-code-pulley.json
+python tools/discovery.py motion performance linear-free-speed --target 5.982 --margin .001
+python tools/discovery.py motion performance cable-free-speed --target 1.98 --margin .01 --include-unverified
+```
+
+Free speeds and software limits remain partial leads, even on a mechanism with
+match footage. A profile may never reach cruise on a short stroke. Battery sag,
+current limits, friction, payload and control mode all affect actual motion.
+Check the [earlier seasons](performance-earlier.md) and [later seasons](performance-newer.md)
+for coverage and unresolved references.
+
 ## Find other examples
 
 The [2017–2022 guide](classic-motion.md) covers cube and ball tracking, shot gaps and launcher models. The [2023–2026 guide](modern-motion.md) covers additional logs, video and models. Choose the metric that matches your evidence.

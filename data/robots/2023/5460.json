@@ -167,6 +167,12 @@
       "url": "https://www.youtube.com/watch?v=ff1TQMWaZ9M",
       "publisher": "Strike Zone | Team 5460",
       "read": "2026-12-28"
+    },
+    "motion27": {
+      "title": "WPILib v2024.3.2 DCMotor, getFalcon500 / getFalcon500Foc / getNEO / getNeo550 (L148–150, 218–241)",
+      "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java",
+      "publisher": "WPILib",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -336,6 +342,44 @@
             "s5",
             "s12"
           ]
+        },
+        {
+          "text": "Reveal deployment pivot, motor turns per output revolution.",
+          "basis": "inference",
+          "src": [
+            "s5"
+          ],
+          "value": 53.3,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Reveal deployment pivot, ideal unloaded estimate using the 12 V Falcon 500 standard (non-FOC) model at 6380 rpm ÷ 53.3. Multiply rpm by 6 for deg/s. Verify configuration and loaded speed.",
+          "basis": "inference",
+          "src": [
+            "s5",
+            "motion27"
+          ],
+          "value": 718.198874,
+          "unit": "deg/s"
+        },
+        {
+          "text": "Reveal rollers, motor turns per output revolution.",
+          "basis": "inference",
+          "src": [
+            "s5"
+          ],
+          "value": 3,
+          "unit": "motor rev/roller rev"
+        },
+        {
+          "text": "Reveal rollers, ideal unloaded estimate using the 12 V Falcon 500 standard (non-FOC) model at 6380 rpm ÷ 3. Verify configuration and loaded speed.",
+          "basis": "inference",
+          "src": [
+            "s5",
+            "motion27"
+          ],
+          "value": 2126.666667,
+          "unit": "rpm"
         }
       ],
       "design_types": [
@@ -355,6 +399,22 @@
           {
             "id": "gear-ratio",
             "fact": 3
+          },
+          {
+            "id": "output-reduction",
+            "fact": 5
+          },
+          {
+            "id": "angular-free-speed",
+            "fact": 6
+          },
+          {
+            "id": "roller-reduction",
+            "fact": 7
+          },
+          {
+            "id": "roller-free-rpm",
+            "fact": 8
           }
         ],
         "patterns": [
@@ -464,6 +524,25 @@
           "src": [
             "s12"
           ]
+        },
+        {
+          "text": "Reveal arm, motor turns per output revolution.",
+          "basis": "inference",
+          "src": [
+            "s5"
+          ],
+          "value": 140,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Reveal arm, ideal unloaded estimate using the 12 V Falcon 500 standard (non-FOC) model at 6380 rpm ÷ 140. Multiply rpm by 6 for deg/s. Verify configuration and loaded speed.",
+          "basis": "inference",
+          "src": [
+            "s5",
+            "motion27"
+          ],
+          "value": 273.428571,
+          "unit": "deg/s"
         }
       ],
       "cost": [
@@ -492,6 +571,14 @@
           {
             "id": "gear-ratio",
             "fact": 5
+          },
+          {
+            "id": "output-reduction",
+            "fact": 9
+          },
+          {
+            "id": "angular-free-speed",
+            "fact": 10
           }
         ],
         "evidence": {
@@ -558,6 +645,25 @@
           "src": [
             "s20"
           ]
+        },
+        {
+          "text": "Reveal claw drive shaft, motor turns per output revolution.",
+          "basis": "inference",
+          "src": [
+            "s5"
+          ],
+          "value": 8.4,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Reveal claw drive shaft, ideal unloaded estimate using the 12 V Falcon 500 standard (non-FOC) model at 6380 rpm ÷ 8.4. Verify configuration and loaded speed.",
+          "basis": "inference",
+          "src": [
+            "s5",
+            "motion27"
+          ],
+          "value": 759.52381,
+          "unit": "rpm"
         }
       ],
       "cost": [
@@ -575,6 +681,14 @@
           {
             "id": "gear-ratio",
             "fact": 0
+          },
+          {
+            "id": "output-reduction",
+            "fact": 5
+          },
+          {
+            "id": "output-free-rpm",
+            "fact": 6
           }
         ],
         "evidence": {

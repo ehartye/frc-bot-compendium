@@ -1,0 +1,11 @@
+{
+  "method": "motion",
+  "robot": "2023-254/elevator",
+  "sources": [
+    "https://media.team254.com/2023/10/90bc07c6-2023-Tech-Binder-V6.pdf",
+    "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java"
+  ],
+  "documented": "Elevator gearbox output, ideal unloaded estimate using the 12 V Falcon 500 standard (non-FOC) model at 6380 rpm ÷ 4.64. Verify configuration and loaded speed.",
+  "motor_free_rpm": 6380,
+  "motor_rev_per_output_rev": 4.64
+}
