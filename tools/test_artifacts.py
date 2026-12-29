@@ -71,6 +71,18 @@ class ArtifactTest(unittest.TestCase):
         v, = manifest[url]["versions"]
         self.assertEqual(v["match"], "same-topic")
         self.assertEqual(v["sha256"], hashlib.sha256(path.read_bytes()).hexdigest())
+        alias = self.urls[1]
+        artifacts.inventory(manifest, [(url, {"robot": "2022-1"}), (alias, {"robot": "2022-2"})])
+        self.ledger.write_text(json.dumps(dict(url=alias, accessed="2026-01-01", source_hash="1" * 64)))
+        artifacts.ingest(manifest, self.ledger, self.home)
+        artifacts.resolve_duplicates(manifest)
+        duplicate, = manifest[alias]["versions"]
+        self.assertEqual(duplicate["match"], "source-hash")
+        self.assertEqual(duplicate["path"], v["path"])
+        path.write_text(body + "\ncitation-status: retired\n---\n")
+        artifacts.link_clippings(manifest, self.root)
+        artifacts.resolve_duplicates(manifest)
+        self.assertFalse(manifest[alias]["versions"])
 
     def test_site_omits_private_data(self):
         marker = b"synthetic-private-archive-sentinel"

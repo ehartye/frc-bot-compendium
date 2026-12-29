@@ -125,6 +125,16 @@ def add_version(entry, version):
     entry["versions"].append(version)
 
 
+def resolve_duplicates(manifest):
+    """Follow a capture tool's verified content match across different URLs."""
+    captures = {v["source_hash"]: v for entry in manifest.values() for v in entry["versions"]
+                if v["match"] in ("url", "same-topic")}
+    for entry in manifest.values():
+        for sha, accessed in entry.get("duplicates", {}).items():
+            if original := captures.get(sha):
+                add_version(entry, dict(original, match="source-hash", confirmed=accessed))
+
+
 def store_file(path, home):
     """Write an opaque object once, even if two publishers supply the same bytes."""
     objects = home / "objects"
@@ -157,6 +167,11 @@ def ingest(manifest, ledger, home):
         try:
             if row.get("error"):
                 raise ValueError(row["error"])
+            if "source_hash" in row:
+                if not re.fullmatch("[0-9a-f]{64}", row["source_hash"]):
+                    raise ValueError("invalid duplicate source hash")
+                entry.setdefault("duplicates", {})[row["source_hash"]] = accessed
+                continue
             path = (ledger.parent / row["file"]).resolve()
             if not path.is_relative_to(ledger.resolve().parent) or not path.is_file():
                 raise ValueError("missing file or outside input directory")
@@ -208,6 +223,7 @@ def main():
         link_clippings(manifest, args.clippings)
     if args.ingest:
         ingest(manifest, args.ingest, HOME)
+    resolve_duplicates(manifest)
     if args.verify:
         verify(manifest)
     save(manifest, HOME)
@@ -220,7 +236,7 @@ def main():
     active = [e for e in manifest.values() if e["refs"]]
     print(len(active), "URLs,", sum(not e["versions"] for e in active), "without captures,",
           sum(bool(e["failures"]) for e in active), "with failure history")
-    for match in ("url", "same-topic", "file"):
+    for match in ("url", "same-topic", "source-hash", "file"):
         print(match, sum(any(v["match"] == match for v in e["versions"]) for e in active))
 
 

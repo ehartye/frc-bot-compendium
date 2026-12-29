@@ -37,4 +37,6 @@ The importer treats bytes as opaque, never unpacking or executing them. Check th
 
 `python tools/artifacts.py --clippings PATH --verify` replaces Markdown pointers with matches from one trusted private directory of immutable top-level Markdown captures. Each file needs frontmatter with `source` and a 64-character lowercase hexadecimal `source-hash`. Include `created` for the access date and `fidelity` for extraction limits. Restricted, retired and quarantined entries are excluded. The source hash comes from the capture tool. The inventory independently hashes the entire file, including metadata. No capture body is copied. Keep the directory available for verification.
 
+If a capture tool confirms identical extracted text under a second URL, record `url`, `accessed` and `source_hash` in a ledger row. Use the confirmed text digest, never a title match. The inventory resolves it against indexed Markdown and labels the pointer `source-hash`. Unresolved digests remain in `duplicates` without adding a version.
+
 Run `--verify` alone to check previously recorded file hashes before refreshing pointers. A missing or changed file fails verification. The public site builder reads the public records independently.
