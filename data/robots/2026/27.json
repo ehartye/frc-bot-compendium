@@ -602,6 +602,24 @@
           "src": [
             "s4"
           ]
+        },
+        {
+          "text": "Reveal, blue 27 stationary, 854 × 480. After two centers rise above row 100 together at 115.749 s, the next visible center crosses at 115.949 s. Playback gap between groups, allow one 33 ms frame per endpoint for blur.",
+          "basis": "observer",
+          "src": [
+            "s20"
+          ],
+          "value": 0.2,
+          "unit": "s"
+        },
+        {
+          "text": "Same uninterrupted burst, rising centers first above row 100 at 115.949 s (left) and 116.016 s (right). Playback spacing across lanes, allow one 33 ms frame per endpoint. Editing speed unknown.",
+          "basis": "observer",
+          "src": [
+            "s20"
+          ],
+          "value": 0.067,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -642,14 +660,23 @@
           }
         ],
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions Kraken X60s and steel in describing the design (drum shooter with adjustable hood). Scoring remains unverified.",
+          "grade": "C",
+          "reason": "The reveal shows repeated launches. Playback spacing cannot verify a sustained feed rate, drum speed, scoring or the hardware in later documentation.",
           "facts": [
-            0,
-            2,
-            7
+            8,
+            9
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-shot-gap",
+            "fact": 8
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 9
+          }
+        ]
       }
     },
     {
