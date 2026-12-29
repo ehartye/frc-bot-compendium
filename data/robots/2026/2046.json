@@ -736,6 +736,24 @@
           "src": [
             "s14"
           ]
+        },
+        {
+          "text": "Low end of the reported average firing rate in the interview at 5:22, excluding short peaks.",
+          "basis": "team",
+          "src": [
+            "s10"
+          ],
+          "value": 24,
+          "unit": "balls/s"
+        },
+        {
+          "text": "High end of the reported average firing rate in the interview at 5:22, excluding short peaks.",
+          "basis": "team",
+          "src": [
+            "s10"
+          ],
+          "value": 25,
+          "unit": "balls/s"
         }
       ],
       "cost": [
@@ -755,7 +773,17 @@
           "facts": [
             4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "shot-rate-min",
+            "fact": 5
+          },
+          {
+            "id": "shot-rate-max",
+            "fact": 6
+          }
+        ]
       }
     },
     {

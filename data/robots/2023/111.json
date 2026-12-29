@@ -883,15 +883,22 @@
             "s28",
             "s36"
           ]
+        },
+        {
+          "text": "A wrist encoder broke during a Seven Rivers qualification match and disabled the robot for the rest of that match. The team then supported the encoder axle on both sides.",
+          "basis": "team",
+          "src": [
+            "s36"
+          ]
         }
       ],
       "design_types": [],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions encoder in describing the design (virtual four-bar driven by belt). Positioning under power remains unverified.",
+          "grade": "C",
+          "reason": "The team traces a match failure to the wrist encoder. The account gives no durability result for the new support.",
           "facts": [
-            0
+            2
           ]
         }
       }
@@ -1151,6 +1158,20 @@
           "src": [
             "s36"
           ]
+        },
+        {
+          "text": "At Midwest, bad AprilTag alignments cost more time than the team expected from practice.",
+          "basis": "team",
+          "src": [
+            "s28"
+          ]
+        },
+        {
+          "text": "For the championship upgrade the team used the center tag to drive to the nearer double substation, with manual trim for residual error.",
+          "basis": "team",
+          "src": [
+            "s40"
+          ]
         }
       ],
       "design_types": [
@@ -1163,10 +1184,11 @@
       ],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions Limelights in describing the design (two-Limelight automatic alignment). Use on the robot remains unverified.",
+          "grade": "C",
+          "reason": "The team reports poor alignment at Midwest and describes using vision at the loading station after the upgrade.",
           "facts": [
-            0
+            3,
+            4
           ]
         }
       }

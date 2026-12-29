@@ -1456,6 +1456,13 @@
           "src": [
             "s20"
           ]
+        },
+        {
+          "text": "At the Israeli district championship the robot usually missed the stationary coral in vision and skipped the attempt. The team reports four five-piece autonomous runs in 16 matches, sometimes aided by a human player throwing another coral into reach.",
+          "basis": "team",
+          "src": [
+            "s20"
+          ]
         }
       ],
       "design_types": [
@@ -1468,10 +1475,10 @@
       ],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions PhotonVision and Orange Pi 5 in describing the design (color-mask camera). Use on the robot remains unverified.",
+          "grade": "C",
+          "reason": "The team describes missed detections during autonomous play. The four successful routines measure the whole sequence, so they cannot establish a detector success rate.",
           "facts": [
-            0
+            4
           ]
         }
       }
