@@ -1,0 +1,13 @@
+{
+  "method": "motion",
+  "robot": "2025-694/drivetrain",
+  "sources": [
+    "https://github.com/StuyPulse/Aunt-Mary/blob/fcc4862b7ef052ce03f924c0c5d5ee4b97515b74/src/main/java/com/stuypulse/robot/subsystems/swerve/TunerConstants.java#L86",
+    "https://docs.google.com/presentation/d/1s_U9d_HL5kcnSXfhK8LkODIbN81qvfXrugbYwAkdsmw/edit",
+    "https://docs.wcproducts.com/welcome/frc-build-system/electronics-and-pneumatics/brushless-motors"
+  ],
+  "documented": "Drive wheel. Configured diameter with matching published reduction, no slip. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 6.48:1. Actual motor mode and load unknown.",
+  "motor_free_rpm": 6000,
+  "motor_rev_per_output_rev": 6.48,
+  "diameter_m": 0.1016
+}

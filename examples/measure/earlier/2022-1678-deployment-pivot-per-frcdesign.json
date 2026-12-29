@@ -1,0 +1,11 @@
+{
+  "method": "motion",
+  "robot": "2022-1678/intake",
+  "sources": [
+    "https://frcdesign-org.pages.dev/mechanism-examples/intake/linkage/1678_2022_intake/",
+    "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java"
+  ],
+  "documented": "Deployment pivot per FRCDesign, ideal unloaded estimate using the 12 V Falcon 500 standard (non-FOC) model at 6380 rpm ÷ 30. Multiply rpm by 6 for deg/s. Verify configuration and loaded speed.",
+  "motor_free_rpm": 6380,
+  "motor_rev_per_output_rev": 30
+}

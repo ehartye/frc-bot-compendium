@@ -143,6 +143,12 @@
       "url": "https://github.com/frc9470/Beta2026/blob/eb730dc7619911c614f40d1e26fc4468ee931467/src/main/java/com/team9470/subsystems/hopper/Hopper.java#L138",
       "publisher": "frc9470",
       "read": "2026-12-29"
+    },
+    "s24": {
+      "url": "https://github.com/frc9470/Alpha2026/blob/404fa75ad89752f44d13eb09474767ada8e6cf3a/src/main/java/com/team9470/TunerConstants.java#L34",
+      "title": "TunerConstants.java L34-L103 (Alpha2026)",
+      "publisher": "frc9470",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -290,6 +296,33 @@
           "src": [
             "s8"
           ]
+        },
+        {
+          "text": "TunerConstants in Alpha2026, 12 V configuration speed parameter. Deployment and loaded speed unknown",
+          "basis": "team",
+          "src": [
+            "s24"
+          ],
+          "value": 14.4,
+          "unit": "ft/s"
+        },
+        {
+          "text": "TunerConstants in Alpha2026, 12 V configuration, effective wheel diameter from twice the 1.95 in radius. Calibration only",
+          "basis": "inference",
+          "src": [
+            "s24"
+          ],
+          "value": 3.9,
+          "unit": "in"
+        },
+        {
+          "text": "TunerConstants in Alpha2026, 12 V configuration, drive motor turns per wheel turn",
+          "basis": "inference",
+          "src": [
+            "s24"
+          ],
+          "value": 7.03,
+          "unit": "motor rev/output rev"
         }
       ],
       "design_types": [
@@ -307,7 +340,21 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "drive-gear-spec",
+            "fact": 1
+          },
+          {
+            "id": "wheel-diameter",
+            "fact": 2
+          },
+          {
+            "id": "output-reduction",
+            "fact": 3
+          }
+        ]
       }
     },
     {

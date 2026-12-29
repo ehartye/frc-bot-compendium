@@ -41,6 +41,24 @@
       "url": "https://www.chiefdelphi.com/t/frc-throwback-series-decoding-the-strategy-of-power-up-2018-top-3-robots-key-design-lessons/507677/3",
       "publisher": "Chief Delphi, Torrance",
       "read": "2026-12-19"
+    },
+    "motion6": {
+      "title": "Team254/FRC-2018-Public Constants.java (L20, 80–94, 115)",
+      "url": "https://github.com/Team254/FRC-2018-Public/blob/2c06c1ea5c81b6ed970fa8bc2611f69467a08075/src/main/java/com/team254/frc2018/Constants.java",
+      "publisher": "github.com",
+      "read": "2026-12-29"
+    },
+    "motion7": {
+      "title": "Team254/FRC-2018-Public Elevator.java (L25, 114–116, 258–263)",
+      "url": "https://github.com/Team254/FRC-2018-Public/blob/2c06c1ea5c81b6ed970fa8bc2611f69467a08075/src/main/java/com/team254/frc2018/subsystems/Elevator.java",
+      "publisher": "github.com",
+      "read": "2026-12-29"
+    },
+    "motion8": {
+      "title": "Team254/FRC-2018-Public Wrist.java (L117–119, 356–377)",
+      "url": "https://github.com/Team254/FRC-2018-Public/blob/2c06c1ea5c81b6ed970fa8bc2611f69467a08075/src/main/java/com/team254/frc2018/subsystems/Wrist.java",
+      "publisher": "github.com",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -115,6 +133,15 @@
           "src": [
             "s4"
           ]
+        },
+        {
+          "text": "Code rolling diameter, 3.92820959548 in × 0.99",
+          "basis": "inference",
+          "src": [
+            "motion6"
+          ],
+          "value": 3.888927,
+          "unit": "in"
         }
       ],
       "pieces": [],
@@ -154,7 +181,13 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "wheel-diameter",
+            "fact": 1
+          }
+        ]
       }
     },
     {
@@ -171,6 +204,16 @@
             "s4",
             "s6"
           ]
+        },
+        {
+          "text": "High gear cruise magnitude, 12500 ticks/100 ms × 10 ÷ 1271 ticks/in. Encoder sign reversed. Software setting only, achieved speed unknown",
+          "basis": "inference",
+          "src": [
+            "motion6",
+            "motion7"
+          ],
+          "value": 98.347758,
+          "unit": "in/s"
         }
       ],
       "pieces": [
@@ -244,7 +287,13 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "linear-speed-limit",
+            "fact": 1
+          }
+        ]
       }
     },
     {
@@ -262,6 +311,16 @@
           "src": [
             "s6"
           ]
+        },
+        {
+          "text": "Wrist cruise, 2500 ticks/100 ms × 10 × 360°/4096 ticks. Tuning marked unfinished. Software setting only, achieved speed unknown",
+          "basis": "inference",
+          "src": [
+            "motion6",
+            "motion8"
+          ],
+          "value": 2197.265625,
+          "unit": "deg/s"
         }
       ],
       "pieces": [
@@ -326,7 +385,13 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "angular-speed-limit",
+            "fact": 1
+          }
+        ]
       }
     },
     {

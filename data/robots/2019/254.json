@@ -35,6 +35,12 @@
       "url": "https://github.com/Team254/FRC-2019-Public",
       "publisher": "Team 254",
       "read": "2026-12-19"
+    },
+    "motion5": {
+      "title": "Team254/FRC-2019-Public Constants.java (L24, 106–129, 162–185, 204–234, 246–268)",
+      "url": "https://github.com/Team254/FRC-2019-Public/blob/576b25d15cb51aebbc73d0b95b49d762bb96ebe1/src/main/java/com/team254/frc2019/Constants.java",
+      "publisher": "github.com",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -75,6 +81,15 @@
           "src": [
             "s4"
           ]
+        },
+        {
+          "text": "Effective drive wheel diameter in code",
+          "basis": "team",
+          "src": [
+            "motion5"
+          ],
+          "value": 3.938,
+          "unit": "in"
         }
       ],
       "design_types": [
@@ -108,7 +123,13 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "wheel-diameter",
+            "fact": 1
+          }
+        ]
       }
     },
     {
@@ -133,6 +154,15 @@
           "src": [
             "s4"
           ]
+        },
+        {
+          "text": "Turret cruise, 5000 ticks/100 ms × 10 × 360° ÷ (4096 × 72/18 × 54/16). Software setting only, achieved speed unknown",
+          "basis": "inference",
+          "src": [
+            "motion5"
+          ],
+          "value": 325.520833,
+          "unit": "deg/s"
         }
       ],
       "design_types": [
@@ -181,7 +211,13 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "angular-speed-limit",
+            "fact": 1
+          }
+        ]
       }
     },
     {
@@ -212,6 +248,42 @@
           "src": [
             "s5"
           ]
+        },
+        {
+          "text": "Elevator cruise, 4000 ticks/100 ms × 10 × π × 1.75 in ÷ 4096. Software setting only, achieved speed unknown",
+          "basis": "inference",
+          "src": [
+            "motion5"
+          ],
+          "value": 53.689328,
+          "unit": "in/s"
+        },
+        {
+          "text": "Arm cruise, 700 ticks/100 ms × 10 × 360° ÷ (4096 × 3). Software setting only, achieved speed unknown",
+          "basis": "inference",
+          "src": [
+            "motion5"
+          ],
+          "value": 205.078125,
+          "unit": "deg/s"
+        },
+        {
+          "text": "Arm thrust cruise, 350 ticks/100 ms × 10 × 360° ÷ (4096 × 3). Software setting only, achieved speed unknown",
+          "basis": "inference",
+          "src": [
+            "motion5"
+          ],
+          "value": 102.539062,
+          "unit": "deg/s"
+        },
+        {
+          "text": "Wrist cruise, 800 ticks/100 ms × 10 × 360° ÷ (4096 × 3). Software setting only, achieved speed unknown",
+          "basis": "inference",
+          "src": [
+            "motion5"
+          ],
+          "value": 234.375,
+          "unit": "deg/s"
         }
       ],
       "design_types": [
@@ -296,7 +368,25 @@
             0,
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "linear-speed-limit",
+            "fact": 2
+          },
+          {
+            "id": "angular-speed-limit",
+            "fact": 3
+          },
+          {
+            "id": "angular-speed-limit",
+            "fact": 4
+          },
+          {
+            "id": "angular-speed-limit",
+            "fact": 5
+          }
+        ]
       }
     },
     {

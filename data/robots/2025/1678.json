@@ -275,6 +275,12 @@
       "publisher": "YouTube",
       "url": "https://www.youtube.com/watch?v=HNALhWLwJUo",
       "read": "2026-12-29"
+    },
+    "s48": {
+      "url": "https://github.com/frc1678/C2025-Public/blob/413a90e6e4c61083dc9497a07ede19749744192e/src/main/java/frc/robot/subsystems/drive/GeneratedConstants.java#L76",
+      "title": "GeneratedConstants.java L76-L87 (C2025-Public)",
+      "publisher": "frc1678",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -412,6 +418,33 @@
           "src": [
             "s36"
           ]
+        },
+        {
+          "text": "GeneratedConstants in C2025-Public, 12 V configuration speed parameter. Deployment and loaded speed unknown",
+          "basis": "team",
+          "src": [
+            "s48"
+          ],
+          "value": 5.91,
+          "unit": "m/s"
+        },
+        {
+          "text": "GeneratedConstants in C2025-Public, 12 V configuration, effective wheel diameter from twice the 1.94 in radius. Calibration only",
+          "basis": "inference",
+          "src": [
+            "s48"
+          ],
+          "value": 3.88,
+          "unit": "in"
+        },
+        {
+          "text": "GeneratedConstants in C2025-Public, 12 V configuration, drive motor turns per wheel turn",
+          "basis": "inference",
+          "src": [
+            "s48"
+          ],
+          "value": 6.48,
+          "unit": "motor rev/output rev"
         }
       ],
       "cost": [
@@ -455,7 +488,21 @@
             1,
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "drive-gear-spec",
+            "fact": 4
+          },
+          {
+            "id": "wheel-diameter",
+            "fact": 5
+          },
+          {
+            "id": "output-reduction",
+            "fact": 6
+          }
+        ]
       }
     },
     {

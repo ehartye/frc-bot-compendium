@@ -137,6 +137,42 @@
       "url": "https://www.youtube.com/watch?v=kVqYEoLIWE0",
       "publisher": "FRC3005 - RoboChargers",
       "read": "2026-12-28"
+    },
+    "s23": {
+      "url": "https://github.com/FRC3005/Reefscape-2025/blob/ca065503ac3186ddaf001d8cda638664a731502e/src/main/java/frc/robot/subsystems/drive/DriveConstants.java#L48",
+      "title": "DriveConstants.java L48-L58 (Reefscape-2025)",
+      "publisher": "FRC3005",
+      "read": "2026-12-29"
+    },
+    "s24": {
+      "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java",
+      "title": "DCMotor.java v2024.3.2, getFalcon500, getNEO and getNeoVortex",
+      "publisher": "WPILib",
+      "read": "2026-12-29"
+    },
+    "s25": {
+      "url": "https://github.com/FRC3005/Reefscape-2025/blob/ca065503ac3186ddaf001d8cda638664a731502e/src/main/java/frc/robot/subsystems/drive/DriveConstants.java#L26",
+      "title": "DriveConstants.java L26-L28 (Reefscape-2025)",
+      "publisher": "FRC3005",
+      "read": "2026-12-29"
+    },
+    "s26": {
+      "url": "https://github.com/FRC3005/Reefscape-2025/blob/ca065503ac3186ddaf001d8cda638664a731502e/src/main/java/frc/robot/subsystems/elevator/ElevatorConstants.java#L55",
+      "title": "ElevatorConstants.java L55-L57 (Reefscape-2025)",
+      "publisher": "FRC3005",
+      "read": "2026-12-29"
+    },
+    "s27": {
+      "url": "https://github.com/FRC3005/Reefscape-2025/blob/ca065503ac3186ddaf001d8cda638664a731502e/src/main/java/frc/robot/subsystems/algae/AlgaeConstants.java#L49",
+      "title": "AlgaeConstants.java L49-L50 (Reefscape-2025)",
+      "publisher": "FRC3005",
+      "read": "2026-12-29"
+    },
+    "s28": {
+      "url": "https://github.com/FRC3005/Reefscape-2025/blob/ca065503ac3186ddaf001d8cda638664a731502e/src/main/java/frc/robot/subsystems/climber/ClimberConstants.java#L38",
+      "title": "ClimberConstants.java L38-L39 (Reefscape-2025)",
+      "publisher": "FRC3005",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -282,6 +318,43 @@
           "src": [
             "s22"
           ]
+        },
+        {
+          "text": "Drive wheel. Team code motor model and effective radius only. Hardware unverified. Motor turns per output turn",
+          "basis": "inference",
+          "src": [
+            "s23"
+          ],
+          "value": 5.5,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Drive wheel. Team code motor model and effective radius only. Hardware unverified. Ideal unloaded NEO Vortex reference at 6784 rpm and 5.5:1. Actual motor mode and load unknown. Surface speed at 2.88 in nominal diameter, ignoring slip and wrap thickness",
+          "basis": "inference",
+          "src": [
+            "s23",
+            "s24"
+          ],
+          "value": 4.724414,
+          "unit": "m/s"
+        },
+        {
+          "text": "Twice the 1.44 in drive encoder calibration radius",
+          "basis": "inference",
+          "src": [
+            "s23"
+          ],
+          "value": 2.88,
+          "unit": "in"
+        },
+        {
+          "text": "Drive maxSpeedMetersPerSec. Code only, deployment unverified",
+          "basis": "team",
+          "src": [
+            "s25"
+          ],
+          "value": 4.2,
+          "unit": "m/s"
         }
       ],
       "design_types": [
@@ -299,7 +372,25 @@
           "facts": [
             4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "output-reduction",
+            "fact": 5
+          },
+          {
+            "id": "free-speed",
+            "fact": 6
+          },
+          {
+            "id": "wheel-diameter",
+            "fact": 7
+          },
+          {
+            "id": "linear-speed-limit",
+            "fact": 8
+          }
+        ]
       }
     },
     {
@@ -351,6 +442,15 @@
           "src": [
             "s22"
           ]
+        },
+        {
+          "text": "Elevator maxVelocity in profile constants, other constraints may apply. Code only, deployment unverified",
+          "basis": "team",
+          "src": [
+            "s26"
+          ],
+          "value": 2.8,
+          "unit": "m/s"
         }
       ],
       "design_types": [
@@ -384,7 +484,13 @@
           "facts": [
             4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "linear-speed-limit",
+            "fact": 5
+          }
+        ]
       }
     },
     {
@@ -681,6 +787,15 @@
           "src": [
             "s22"
           ]
+        },
+        {
+          "text": "Algae gripper pivot gearing. Code only, deployment unverified",
+          "basis": "inference",
+          "src": [
+            "s27"
+          ],
+          "value": 77.785714,
+          "unit": "motor rev/output rev"
         }
       ],
       "cost": [
@@ -716,7 +831,13 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "output-reduction",
+            "fact": 3
+          }
+        ]
       }
     },
     {
@@ -758,6 +879,15 @@
           "src": [
             "s13"
           ]
+        },
+        {
+          "text": "Climber position conversion gearing, separate from simulation. Code only, deployment unverified",
+          "basis": "inference",
+          "src": [
+            "s28"
+          ],
+          "value": 300,
+          "unit": "motor rev/output rev"
         }
       ],
       "cost": [
@@ -792,7 +922,13 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "output-reduction",
+            "fact": 3
+          }
+        ]
       }
     },
     {

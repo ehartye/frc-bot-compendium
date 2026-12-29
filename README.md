@@ -2,6 +2,8 @@
 
 Site: https://ehartye.github.io/frc-bot-compendium/
 
+[Search dimensions and units](#search-dimensions-and-units) · [Performance by function](#performance-by-function) · [Lift and launch requirements](#lift-and-launch-requirements)
+
 FRC robot design examples from 2017 through 2026. Ranked seasons include the top 20 by pooled championship division OPR. The 2020 and 2021 pages feature selected robots from played events and At Home respectively. The compendium records how each robot worked, what it cost, and where its team published CAD, pictures, binders and code.
 
 - `data/robots/<year>/<team>.json`: one record per robot. `data/seasons/<year>.json`: the game.
@@ -88,6 +90,168 @@ python tools/discovery.py motion lift --travel-m 1.05 --travel-tol-m 0.05 --time
 The position query finds two arm responses within the requested window and a third that took 0.583 s. See [how to measure motion](docs/measurements.md) for the log replay. Browse [2017–2022](docs/classic-motion.md) and [2023–2026](docs/modern-motion.md) for more examples. Video timing uses playback seconds. Launcher simulations stay outside measured performance search.
 
 Add `--json` for a structured report. See [preliminary design setup, trajectory constraints, lift and performance examples](docs/motion.md). The optional [private CAD and silhouette pilot](docs/similarity.md) retrieved fewer functionally relevant mechanisms than text. Treat shape matches as leads.
+
+## Search dimensions and units
+
+Choose the search that answers your question.
+
+| Question | Local command | What counts |
+|---|---|---|
+| What did a team build? | `compendium.py find` | Records directly, by function, design type, season, piece, objective or words. |
+| Which designs have a particular fact? | `discovery.py find --metric ID` | Indexed examples tagged with that exact ID, including bounds, estimates and unverified designs. No target value required. The site also supports engineering filters and side-by-side comparison. |
+| Will a game piece fit? | `discovery.py find --dimension NAME MIN_MM MAX_MM` | Inclusive limits on a recorded piece dimension. Check clearances separately. |
+| How close is the performance? | `discovery.py motion performance ID --target VALUE` | One comparable field in the query units below, read directly from records. |
+| Which lifts or launchers might work? | `discovery.py motion lift` or `discovery.py motion launch` | Several requirements at once, with context for relevant designs missing measurements. |
+
+For example, compare an elevator's cable speed with its actual travel time in separate searches. Follow the linked facts to see which shaft, stage and revision each value describes.
+
+```sh
+python tools/discovery.py find --metric output-reduction --function position --limit 3
+python tools/discovery.py motion performance cable-free-speed --target 4 --margin 0.1 --include-unverified
+python tools/measure.py examples/measure/newer/2025-341-elevator-spool.json
+python tools/discovery.py motion performance angular-speed-limit --target 525 --margin 20
+python tools/discovery.py motion lift --travel-m 1.05 --time-s 0.4 --tolerance 0.1
+python tools/discovery.py motion launch --range-m 3 --release-m 1 --height-m 2 --angle-deg 35 65 --entry-deg 30 40 --max-speed-m-s 7
+```
+
+### Reading a result
+
+Every metric points to a numbered fact with its original value, unit, basis and citations. Read the grade's own supporting facts too. **A** requires measured performance under stated conditions, **B** repeated success, **C** demonstrated operation, **D** design documentation and **E** an interpretation based on inference. The grade covers the mechanism and version. A calculation on a grade A robot remains a calculation.
+
+- Motion defaults to A–C. `--include-unverified` also admits D, E and ungraded records. Restrict by `--type`, `--piece`, `--shape` or exclusive `--before`. Use `--limit` per group and `--json` for reported values, sources, assumptions and gaps.
+- Targets use **±15%** unless you set `--tolerance` from 0 to 1. An absolute `--margin` overrides it for performance. Lift and launch have their own absolute overrides below. A zero margin requires equality within conversion roundoff. The launch angle band has no extra margin.
+- **Near** requires a point within tolerance on every requested field. For multiple trials the closest one wins, so inspect the others. Approximate values can match. A command can match another command target. Neither establishes a loaded result.
+- **Partial** covers a matching subset with unknowns, a nearby endpoint or bound, or overlap with a range. Limits and ideal free speeds count as bounds even on grade A. A range requires exactly two ordered endpoints with the same source list. Overlap alone establishes no successful test inside the range.
+- **Outside** takes precedence if a point misses its window. **Context** includes relevant designs with no usable values or only distant bounds. Missing fields stay unknown. Performance omits examples lacking the requested comparable metric.
+- Motion skips unsupported units and usually skips inferred facts. It accepts inference for free-speed estimates, command and limit conversions, `output-reduction`, `roller-reduction`, `roller-spec-rpm` and `wheel-diameter`. A number in prose alone does not make a searchable metric.
+
+### Categorical and game-piece filters
+
+Use `discovery.py find` with `--kind` (mechanism or decision), `--season`, `--before`, `--team`, `--function` (drive, acquire, retain, transfer, position, deliver, endgame, sense, structure), `--type` ([design ID](data/mechanism-types.json)), `--serves` (season objective ID), `--grade` or `--basis` (team, observer, record, inference). Basis matches any claim in the example. Decisions lack mechanism tags. The [engineering vocabulary](data/engineering.json) defines the following exact IDs.
+
+- Design goal (`--problem`) — `reduce-turning`, `floor-pickup`, `center-piece`, `hold-piece`, `meter-feed`, `vary-shot`, `raise-tool`, `protect-motion`, `assist-lift`, `support-robot`, `share-space`, `track-position`, `change-speed`, `ease-turns`, `reuse-actuator`, `increase-throughput`, `stabilize-drive`, `recover-state`, `driver-visibility`.
+- Operating condition (`--condition`) — `floor`, `multi-side`, `off-center`, `limited-clearance`, `shared-climb`, `variable-range`, `under-defense`, `after-disable`, `bulk-storage`, `bumper-crossing`, `turning`, `driving`, `bouncing`.
+- Failure mode (`--failure`) — `position-error`, `retraction-failure`, `driver-confusion`, `piece-escape`, `interference`, `backdrive`, `stall`, `tip-over`, `jam`, `drive-skip`, `structural-damage`.
+- Design pattern (`--pattern`) — `double-intake`, `roller-intake`, `passive-alignment`, `parallel-paths`, `guided-lift`, `counterbalance`, `rotating-tool`, `adjustable-hood`, `rotary-feed`, `one-way-hold`, `partner-support`, `shared-drive`, `feedback-control`, `motion-sequence`, `two-speed`, `load-spreading`, `compliant-mount`, `offset-mount`, `hook-lift`, `ground-support`.
+
+`--piece`, `--shape`, `--material` and `--dimension` must describe a single piece. Indexed search uses the physical shape below. Motion also accepts the season's own shape term. Look up the season's [piece IDs, materials and dimensions](data/seasons). All size values are in millimetres. Diameter tolerance is its own recorded allowance. Searching the nominal diameter does not expand the bounds by that allowance.
+
+| Physical shape | Allowed dimension names |
+|---|---|
+| `sphere` | `diameter`, `diameter_tolerance` |
+| `gear` | `outer_diameter`, `thickness` |
+| `box` | `height`, `length`, `width` |
+| `annulus` | `inner_diameter`, `outer_diameter`, `thickness` |
+| `torus` | `inner_diameter`, `outer_diameter`, `thickness` |
+| `cone` | `diameter`, `height` |
+| `cube` | `length` |
+| `tube` | `inner_diameter`, `length`, `outer_diameter` |
+
+### Performance by function
+
+Use the first ID in each row for `motion performance`. Additional `-min` and `-max` IDs are lower and upper endpoints of the same quantity. Use the exact endpoint ID with `find --metric`. For shooter speed, only the two endpoint IDs are stored. The source column lists unit spellings that motion can convert. Enter targets and margins as numbers in the query unit.
+
+#### Drive and steering
+
+| Metric IDs | Query | Source | Reference and interpretation |
+|---|---|---|---|
+| `drive-speed` | m/s | m/s, ft/s | Reported chassis speed. Check the fact for measurement method and maximum speed claims. |
+| `drive-gear-spec` | m/s | m/s, ft/s | Nominal chassis speed for a particular gear in a drivetrain specification. Load and test method may be unknown. |
+| `free-speed` | m/s | m/s, ft/s | Theoretical unloaded drive speed. |
+| `wheel-diameter` | m | m, ft, in, cm, mm | Contact wheel diameter. Code may use twice an effective calibration radius. Check against physical size. |
+
+#### Lift, arm, turret, climb and other outputs
+
+| Metric IDs | Query | Source | Reference and interpretation |
+|---|---|---|---|
+| `output-reduction` | motor rev/output rev | motor rev/output rev | Motor turns per output turn at the named shaft. Below one means overdrive. Check the selected gear. |
+| `output-free-rpm` | rpm | rpm | Ideal unloaded output shaft speed in rpm. |
+| `angular-free-speed` | deg/s | deg/s, rad/s | Ideal unloaded joint or steering speed. |
+| `linear-free-speed` | m/s | m/s, ft/s, in/s | Ideal unloaded travel at the stated stage, tool or wheel rim. Check the reference point before comparing. |
+| `cable-free-speed` | m/s | m/s, ft/s, in/s | Ideal cable, chain or belt speed at a drum or sprocket. Rigging can change carriage travel. |
+| `angle-travel` | deg | deg, degrees | Angular travel. Check whether the figure covers the full arc or one direction. |
+| `turret-speed` | deg/s | deg/s | Reported turret angular speed. Distinguish unloaded free speed from tracking performance. |
+| `output-rpm-command` | rpm | rpm | Speed request at the named output. Check controller scaling and shaft reference. |
+| `linear-speed-command` | m/s | m/s, ft/s, in/s | Requested linear speed magnitude. |
+| `angular-speed-command` | deg/s | deg/s, rad/s | Requested angular speed magnitude. |
+| `linear-speed-limit` | m/s | m/s, ft/s, in/s | Linear velocity limit in the selected software profile. Check units and operating mode. |
+| `angular-speed-limit` | deg/s | deg/s, rad/s | Angular velocity limit for the stated software profile. Check for alternate modes. |
+
+#### Pickup, transfer and contact rollers
+
+| Metric IDs | Query | Source | Reference and interpretation |
+|---|---|---|---|
+| `roller-diameter` | m | m, ft, in, cm, mm | Diameter of a contact roller. |
+| `roller-reduction` | motor rev/roller rev | motor rev/roller rev | Motor revolutions per contact roller revolution. |
+| `roller-duty-command` | % | % | Magnitude of a roller motor percent output request. |
+| `roller-voltage-command` | V | V | Magnitude of a roller motor voltage request. |
+| `roller-motor-rpm-command` | rpm | rpm | Motor shaft speed request for a roller drive. |
+| `roller-rpm-command` | rpm | rpm | Commanded roller shaft speed magnitude. |
+| `roller-speed-command` | m/s | m/s, ft/s | Requested surface speed at the roller. Check effective diameter and compression. |
+| `roller-spec-rpm` | rpm | rpm | Specified roller shaft speed, including conversions from nominal surface speed. |
+| `roller-speed` | m/s | m/s, ft/s | Reported surface speed at the roller. Slip can change piece speed. |
+| `roller-free-rpm` | rpm | rpm | Ideal unloaded roller rpm from motor free speed and reduction. |
+| `roller-free-speed` | m/s | m/s, ft/s | Ideal unloaded roller surface speed from motor free speed, reduction and diameter. |
+| `roller-angular-speed` | rad/s | rad/s | Sample median encoder angular speed for a stated roller subsystem and window. Check shaft reference and gearing before comparing. |
+| `intake-peak-torque-current` | A | A | Largest positive intake motor torque current sample (A) in a stated window. Sampling rate and window affect the peak. Excludes supply current. |
+
+#### Shooting and sensing
+
+| Metric IDs | Query | Source | Reference and interpretation |
+|---|---|---|---|
+| `shooter-speed`, `shooter-speed-min`, `shooter-speed-max` | rpm | rpm | Shooter rotational speed range. Check wheel versus motor shaft and whether these are calibration targets. |
+| `shooter-speed-spec` | rpm | rpm | Shooter wheel rotational speed in a design specification. Loaded speed may differ. |
+| `shot-rate`, `shot-rate-min`, `shot-rate-max` | pieces/s | balls/s, pieces/s | Number of pieces launched per unit time. |
+| `vision-rate`, `vision-rate-min`, `vision-rate-max` | fps | fps | Reported imaging or processing rate in frames per second. |
+
+#### Timing across functions
+
+| Metric IDs | Query | Source | Reference and interpretation |
+|---|---|---|---|
+| `deploy-time` | s | s, ms | Time to deploy a mechanism to the stated position. |
+| `rotation-time` | s | s, ms | Time to rotate through the stated arc. |
+| `climb-time`, `climb-time-min`, `climb-time-max` | s | s, ms | Reported duration of the climb. |
+| `spinup-time` | s | s, ms | Time to accelerate a wheel to the stated operating speed. |
+| `trigger-delay` | s | s, ms | Delay from a trigger to the stated response. |
+| `position-95-time` | s | s, ms | Delay from a position command to the first sensor reading crossing 95% of the change from the initial position toward the goal. |
+| `prespin-95-time` | s | s, ms | From the pre-spin goal change to the first paired wheel readings at or above 95% of their respective goals. Not a settled-speed test. |
+| `playback-shot-gap` | s | s, ms | Playback seconds between successive visible projectiles at a common landmark. Editing or slow motion can change this interval. |
+| `playback-transfer-time` | s | s, ms | Playback seconds from first visible mechanism contact to full capture or release of one piece in a continuous shot. Compare like directions and endpoint landmarks only. |
+
+**How to reproduce an estimate.** Divide motor free rpm by motor turns per output turn. Multiply output rpm by six for deg/s or by travel per turn in metres and divide by 60 for m/s. For a circular contact surface use π × effective diameter. For a toothed belt use tooth count × pitch. Parallel motors do not multiply speed. For example, Team 341's 2025 elevator gives 6000 ÷ 3 = 2000 spool rpm. At 1.5 in nominal diameter that gives 3.99 m/s at the cable. Check the [recipe](examples/measure/newer/2025-341-elevator-spool.json) for the motor reference.
+
+Motor variant, commutation mode, supply voltage, current limiting, drag, load, wheel compression, slip and cable buildup can change the result. A published reference mode such as trapezoidal commutation does not establish the mode used at an event. Check the source before combining stages or comparing outputs. Duty and voltage are request magnitudes. Check sign, overrides and control mode. See [measurement methods](docs/measurements.md), [2017–23 coverage](docs/performance-earlier.md) and [2024–26 coverage](docs/performance-newer.md).
+
+### Lift and launch requirements
+
+Lift searches positioning mechanisms with tagged values or guided, continuous or cascade elevators. Set `--travel-m` and optionally `--time-s`. Use `--travel-tol-m` and `--time-tol-s` for absolute margins. Travel divided by time gives the requested mean speed. A free-speed estimate alone cannot establish time under load.
+
+| Metric IDs | Query | Source | Reference and interpretation |
+|---|---|---|---|
+| `lift-travel` | m | m, ft, in, cm, mm | Reported lift stroke or extension. Check the stage, load and design revision. |
+| `extension-time` | s | s, ms | Reported time or upper bound for lift extension. |
+
+Launch searches delivery mechanisms with tagged values or flywheel launcher or adjustable hood designs, plus positioning mechanisms with shot distance. Set `--range-m`, optionally `--speed-m-s` and `--angle-deg LOW HIGH`. Use `--range-tol-m` and `--speed-tol-m-s` for absolute margins. Release angle is positive upward. Confirm that reported distance, angle and speed refer to the same trial.
+
+| Metric IDs | Query | Source | Reference and interpretation |
+|---|---|---|---|
+| `shot-distance`, `shot-distance-min`, `shot-distance-max` | m | m, ft, in, cm, mm | Reported horizontal shot distance. Check the reference points, variant and trial. |
+| `launch-angle`, `launch-angle-min`, `launch-angle-max` | deg | deg, degrees | Reported game piece angle above horizontal at release. Excludes hood travel. |
+| `launch-speed` | m/s | m/s, ft/s | Reported game piece speed at release. Excludes wheel and chassis speeds. |
+
+For an ideal trajectory supply both `--release-m` and `--height-m` on a common datum. Optional `--entry-deg LOW HIGH` is positive downward at the target and `--max-speed-m-s` caps the model. The comparison speed target does not cap it. The model assumes stationary point release, gravity of 9.80665 m/s² and a default angle window of 0–89.9°. It omits drag, spin, obstacles and clearance. Heights, entry and cap constrain the model only.
+
+### Presence filters without motion tolerances
+
+Use `find --metric` for these fields. Read the original units on the cited fact. The units shown are those currently recorded.
+
+| ID | Recorded units | Meaning |
+|---|---|---|
+| `pickup-rotation` | deg | Approximate maximum chassis rotation needed to collect a piece. |
+| `plate-thickness` | in | Thickness of a reinforcement plate. |
+| `robot-weight` | kg, lb | Whole robot weight. Check whether the battery, bumpers and ballast were included. |
+| `hopper-capacity` | balls, fuel | Number of pieces stored in the hopper in the stated configuration. |
+| `gear-ratio` | :1 | Reported transmission ratio. Check which stage, direction and revision it describes. |
 
 ## Inventory private study materials
 

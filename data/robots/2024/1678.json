@@ -401,6 +401,18 @@
       "url": "https://www.youtube.com/watch?v=RTVF_EQf5AA",
       "publisher": "YouTube",
       "read": "2026-12-28"
+    },
+    "s70": {
+      "url": "https://github.com/frc1678/C2024-Public/blob/17e78272e65a6ce4f87c00a3514c79f787439ca1/src/main/java/com/team1678/frc2024/Constants.java#L92",
+      "title": "Constants.java L92-L94 (C2024-Public)",
+      "publisher": "frc1678",
+      "read": "2026-12-29"
+    },
+    "s71": {
+      "url": "https://github.com/frc1678/C2024-Public/blob/17e78272e65a6ce4f87c00a3514c79f787439ca1/src/main/java/com/team1678/frc2024/Constants.java#L69",
+      "title": "Constants.java L69-L70 (C2024-Public)",
+      "publisher": "frc1678",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -633,6 +645,24 @@
           "src": [
             "s32"
           ]
+        },
+        {
+          "text": "Swerve maxSpeed before autonomous scaling. Code only, deployment unverified",
+          "basis": "team",
+          "src": [
+            "s70"
+          ],
+          "value": 5.2,
+          "unit": "m/s"
+        },
+        {
+          "text": "Drive motor to wheel, both branches. Code only, deployment unverified",
+          "basis": "inference",
+          "src": [
+            "s71"
+          ],
+          "value": 5.82,
+          "unit": "motor rev/output rev"
         }
       ],
       "design_types": [
@@ -664,7 +694,17 @@
           "facts": [
             8
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "linear-speed-limit",
+            "fact": 10
+          },
+          {
+            "id": "output-reduction",
+            "fact": 11
+          }
+        ]
       }
     },
     {

@@ -263,6 +263,18 @@
       "url": "https://www.chiefdelphi.com/t/443167/40",
       "publisher": "Chief Delphi",
       "read": "2026-11-25"
+    },
+    "motion43": {
+      "title": "WPILib v2024.3.2 DCMotor, getFalcon500 / getFalcon500Foc / getNEO / getNeo550 (L148–150, 218–241)",
+      "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java",
+      "publisher": "WPILib",
+      "read": "2026-12-29"
+    },
+    "motion44": {
+      "title": "Team254/FRC-2023-Public Constants.java (L59–71, 106–122)",
+      "url": "https://github.com/Team254/FRC-2023-Public/blob/3856510c06ea67407be9bad08557ddba35b62c71/src/main/java/com/team254/frc2023/Constants.java",
+      "publisher": "github.com",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -454,6 +466,55 @@
             "s18",
             "s17"
           ]
+        },
+        {
+          "text": "Code drive wheel, motor turns per output revolution. 14/50 × 28/16 × 15/45 wheel turns per motor turn. Effective diameter 0.10033 m × 81/84.213. Commutation mode unverified.",
+          "basis": "inference",
+          "src": [
+            "motion44",
+            "s9"
+          ],
+          "value": 6.122449,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Code drive wheel effective diameter from the code conversion. Verify tread and calibration",
+          "basis": "inference",
+          "src": [
+            "motion44",
+            "s9"
+          ],
+          "value": 3.799295,
+          "unit": "in"
+        },
+        {
+          "text": "Code drive wheel, ideal unloaded estimate using the 12 V Falcon 500 standard (non-FOC) model at 6380 rpm ÷ 6.122449. Use π × 3.799295 in × 0.0254 m/in per turn. 14/50 × 28/16 × 15/45 wheel turns per motor turn. Effective diameter 0.10033 m × 81/84.213. Commutation mode unverified. Verify configuration and loaded speed.",
+          "basis": "inference",
+          "src": [
+            "motion44",
+            "s9",
+            "motion43"
+          ],
+          "value": 5.265393,
+          "unit": "m/s"
+        },
+        {
+          "text": "Teleop drive velocity limit. Software setting only, achieved speed unknown",
+          "basis": "inference",
+          "src": [
+            "motion44"
+          ],
+          "value": 5.05,
+          "unit": "m/s"
+        },
+        {
+          "text": "Teleop module steering limit, distinct from chassis yaw. Software setting only, achieved speed unknown",
+          "basis": "inference",
+          "src": [
+            "motion44"
+          ],
+          "value": 1500,
+          "unit": "deg/s"
         }
       ],
       "cost": [
@@ -483,6 +544,26 @@
           {
             "id": "robot-weight",
             "fact": 5
+          },
+          {
+            "id": "output-reduction",
+            "fact": 7
+          },
+          {
+            "id": "wheel-diameter",
+            "fact": 8
+          },
+          {
+            "id": "free-speed",
+            "fact": 9
+          },
+          {
+            "id": "linear-speed-limit",
+            "fact": 10
+          },
+          {
+            "id": "angular-speed-limit",
+            "fact": 11
           }
         ],
         "evidence": {
@@ -884,6 +965,25 @@
           "src": [
             "s13"
           ]
+        },
+        {
+          "text": "Elevator gearbox output, motor turns per output revolution.",
+          "basis": "inference",
+          "src": [
+            "s9"
+          ],
+          "value": 4.64,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Elevator gearbox output, ideal unloaded estimate using the 12 V Falcon 500 standard (non-FOC) model at 6380 rpm ÷ 4.64. Verify configuration and loaded speed.",
+          "basis": "inference",
+          "src": [
+            "s9",
+            "motion43"
+          ],
+          "value": 1375.0,
+          "unit": "rpm"
         }
       ],
       "design_types": [],
@@ -904,6 +1004,14 @@
           {
             "id": "extension-time",
             "fact": 1
+          },
+          {
+            "id": "output-reduction",
+            "fact": 8
+          },
+          {
+            "id": "output-free-rpm",
+            "fact": 9
           }
         ]
       }
@@ -1157,6 +1265,25 @@
           "src": [
             "s34"
           ]
+        },
+        {
+          "text": "Fork winch before rigging, motor turns per output revolution.",
+          "basis": "inference",
+          "src": [
+            "s9"
+          ],
+          "value": 14.6,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Fork winch before rigging, ideal unloaded estimate using the 12 V Falcon 500 standard (non-FOC) model at 6380 rpm ÷ 14.6. Verify configuration and loaded speed.",
+          "basis": "inference",
+          "src": [
+            "s9",
+            "motion43"
+          ],
+          "value": 436.986301,
+          "unit": "rpm"
         }
       ],
       "design_types": [],
@@ -1176,7 +1303,17 @@
             1,
             5
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "output-reduction",
+            "fact": 7
+          },
+          {
+            "id": "output-free-rpm",
+            "fact": 8
+          }
+        ]
       }
     },
     {

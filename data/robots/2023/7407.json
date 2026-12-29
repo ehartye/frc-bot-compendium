@@ -239,6 +239,12 @@
       "url": "https://www.youtube.com/watch?v=-HpeQnS88Is",
       "publisher": "Choate Robotics",
       "read": "2026-12-28"
+    },
+    "motion39": {
+      "title": "WPILib v2024.3.2 DCMotor, getFalcon500 / getFalcon500Foc / getNEO / getNeo550 (L148–150, 218–241)",
+      "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java",
+      "publisher": "WPILib",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -742,6 +748,25 @@
             "s40",
             "s1"
           ]
+        },
+        {
+          "text": "Wrist overall ratio, motor turns per output revolution.",
+          "basis": "inference",
+          "src": [
+            "s6"
+          ],
+          "value": 80,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Wrist overall ratio, ideal unloaded estimate using the 12 V NEO 550 model at 11000 rpm ÷ 80. Multiply rpm by 6 for deg/s. Verify configuration and loaded speed.",
+          "basis": "inference",
+          "src": [
+            "s6",
+            "motion39"
+          ],
+          "value": 825.0,
+          "unit": "deg/s"
         }
       ],
       "cost": [
@@ -773,6 +798,14 @@
           {
             "id": "gear-ratio",
             "fact": 0
+          },
+          {
+            "id": "output-reduction",
+            "fact": 4
+          },
+          {
+            "id": "angular-free-speed",
+            "fact": 5
           }
         ],
         "evidence": {
@@ -864,6 +897,25 @@
           "src": [
             "s6"
           ]
+        },
+        {
+          "text": "Claw belt drive shaft, motor turns per output revolution.",
+          "basis": "inference",
+          "src": [
+            "s6"
+          ],
+          "value": 12,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Claw belt drive shaft, ideal unloaded estimate using the 12 V NEO 550 model at 11000 rpm ÷ 12. Verify configuration and loaded speed.",
+          "basis": "inference",
+          "src": [
+            "s6",
+            "motion39"
+          ],
+          "value": 916.666667,
+          "unit": "rpm"
         }
       ],
       "cost": [
@@ -915,6 +967,14 @@
           {
             "id": "gear-ratio",
             "fact": 4
+          },
+          {
+            "id": "output-reduction",
+            "fact": 7
+          },
+          {
+            "id": "output-free-rpm",
+            "fact": 8
           }
         ],
         "evidence": {
@@ -1159,6 +1219,25 @@
             "s33",
             "s34"
           ]
+        },
+        {
+          "text": "Fork spools, motor turns per output revolution.",
+          "basis": "inference",
+          "src": [
+            "s6"
+          ],
+          "value": 16,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Fork spools, ideal unloaded estimate using the 12 V NEO model at 5676 rpm ÷ 16. Verify configuration and loaded speed.",
+          "basis": "inference",
+          "src": [
+            "s6",
+            "motion39"
+          ],
+          "value": 354.75,
+          "unit": "rpm"
         }
       ],
       "cost": [
@@ -1248,6 +1327,14 @@
           {
             "id": "gear-ratio",
             "fact": 0
+          },
+          {
+            "id": "output-reduction",
+            "fact": 11
+          },
+          {
+            "id": "output-free-rpm",
+            "fact": 12
           }
         ],
         "evidence": {

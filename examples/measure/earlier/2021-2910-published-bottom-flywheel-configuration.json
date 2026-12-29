@@ -1,0 +1,12 @@
+{
+  "method": "motion",
+  "robot": "2021-2910/launcher",
+  "sources": [
+    "https://github.com/FRCTeam2910/2021CompetitionRobot/blob/5fabbff6814a8fa71ef614f691342847ad885bf5/src/main/java/org/frcteam2910/c2020/Constants.java",
+    "https://github.com/FRCTeam2910/2021CompetitionRobot/blob/5fabbff6814a8fa71ef614f691342847ad885bf5/src/main/java/org/frcteam2910/c2020/subsystems/ShooterSubsystem.java",
+    "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java"
+  ],
+  "documented": "Published bottom flywheel configuration, ideal unloaded estimate using the 12 V Falcon 500 standard (non-FOC) model at 6380 rpm ÷ 0.6666667. 2021 repository uses a c2020 package. Match to the video build unconfirmed. Verify configuration and loaded speed.",
+  "motor_free_rpm": 6380,
+  "motor_rev_per_output_rev": 0.6666666666666666
+}

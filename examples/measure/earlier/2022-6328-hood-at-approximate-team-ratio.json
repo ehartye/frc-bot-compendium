@@ -1,0 +1,11 @@
+{
+  "method": "motion",
+  "robot": "2022-6328/motorized-hood",
+  "sources": [
+    "https://www.chiefdelphi.com/t/398645/89",
+    "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java"
+  ],
+  "documented": "Hood at approximate team ratio, ideal unloaded estimate using the 12 V NEO 550 model at 11000 rpm ÷ 270. Multiply rpm by 6 for deg/s. Verify configuration and loaded speed.",
+  "motor_free_rpm": 11000,
+  "motor_rev_per_output_rev": 270
+}

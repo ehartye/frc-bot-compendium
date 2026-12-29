@@ -11,6 +11,26 @@ import motion
 
 
 class MotionTest(unittest.TestCase):
+    def test_joint_limits_and_free_speed_are_partial(self):
+        for key, unit, value, target in [
+            ("angular-speed-limit", "rad/s", math.pi, 180),
+            ("angular-free-speed", "deg/s", 180, 180),
+            ("linear-speed-limit", "in/s", 10, .254),
+            ("linear-free-speed", "m/s", 2, 2),
+            ("cable-free-speed", "m/s", 2, 2),
+            ("free-speed", "ft/s", 10, 3.048),
+            ("output-free-rpm", "rpm", 100, 100),
+        ]:
+            e = dict(id="2022-1/test", season=2022, type="test", type_ids=[], pieces=[], kind="mechanism",
+                     claims=[dict(part="fact", text="Model", value=value, unit=unit, basis="inference")],
+                     engineering=dict(evidence=dict(grade="A"), metrics=[
+                         dict(id=key, fact=0), dict(id="drive-speed", fact=0)]))
+            args = motion.parser().parse_args(["performance", key, "--target", str(target), "--margin", "0"])
+            targets, _ = motion.requirements(args)
+            hit, = motion.search([e], args, targets)["partial"]
+            self.assertEqual(list(motion.measurements(e, "performance")), [key])
+            self.assertEqual(list(hit["reported"]), [key])
+
     def test_roller_estimate_stays_separate(self):
         e = {"claims": [dict(part="fact", text="Unloaded", value=3, unit="m/s", basis="inference")],
              "engineering": {"metrics": [dict(id="roller-free-speed", fact=0), dict(id="roller-speed", fact=0)]}}

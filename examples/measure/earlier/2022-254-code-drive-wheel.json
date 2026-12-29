@@ -1,0 +1,13 @@
+{
+  "method": "motion",
+  "robot": "2022-254/drivebase",
+  "sources": [
+    "https://github.com/Team254/FRC-2022-Public/blob/6a24236b37f0fcb75ceb9d5dec767be58ea903c0/src/main/java/com/team254/frc2022/Constants.java",
+    "https://media.team254.com/2022/10/8f2407a5-Team_254_Tech_Binder_2022.pdf",
+    "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java"
+  ],
+  "documented": "Code drive wheel, ideal unloaded estimate using the 12 V Falcon 500 standard (non-FOC) model at 6380 rpm ÷ 6.122449. Use π × 3.799295 in × 0.0254 m/in per turn. 14/50 × 28/16 × 15/45 wheel turns per motor turn. Effective diameter 0.10033 m × 81/84.213. Measurement pending in code. Verify configuration and loaded speed.",
+  "motor_free_rpm": 6380,
+  "motor_rev_per_output_rev": 6.122448979591837,
+  "diameter_m": 0.09650208400128248
+}

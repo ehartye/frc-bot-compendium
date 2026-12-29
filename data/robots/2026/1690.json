@@ -287,6 +287,12 @@
       "url": "https://www.youtube.com/watch?v=Xjly7BCU3xQ",
       "publisher": "YouTube",
       "read": "2026-12-28"
+    },
+    "s56": {
+      "url": "https://docs.wcproducts.com/welcome/frc-build-system/electronics-and-pneumatics/brushless-motors",
+      "title": "Brushless Motors, Kraken X60 and X44 trapezoidal free speeds",
+      "publisher": "WestCoast Products",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -1214,6 +1220,25 @@
             "s55",
             "s17"
           ]
+        },
+        {
+          "text": "Hood. 4 times 19.333. Motor turns per output turn",
+          "basis": "inference",
+          "src": [
+            "s42"
+          ],
+          "value": 77.332,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Hood. 4 times 19.333. Ideal unloaded Kraken X44 trapezoidal reference at 7758 rpm and 77.332:1. Actual motor mode and load unknown. Angular speed",
+          "basis": "inference",
+          "src": [
+            "s42",
+            "s56"
+          ],
+          "value": 601.924171,
+          "unit": "deg/s"
         }
       ],
       "cost": [
@@ -1262,7 +1287,17 @@
           "facts": [
             9
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "output-reduction",
+            "fact": 10
+          },
+          {
+            "id": "angular-free-speed",
+            "fact": 11
+          }
+        ]
       }
     },
     {

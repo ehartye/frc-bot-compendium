@@ -143,6 +143,18 @@
       "url": "https://www.youtube.com/watch?v=i4QskCG2ttc",
       "publisher": "Valor 6800",
       "read": "2026-12-28"
+    },
+    "motion23": {
+      "title": "WPILib v2024.3.2 DCMotor, getFalcon500 / getFalcon500Foc / getNEO / getNeo550 (L148–150, 218–241)",
+      "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java",
+      "publisher": "WPILib",
+      "read": "2026-12-29"
+    },
+    "motion24": {
+      "title": "Valor6800/FRC-6800-2022-code Constants.h (L85–95)",
+      "url": "https://github.com/Valor6800/FRC-6800-2022-code/blob/77a8f91c8bffe0394b6f642b4843707e6e0954d7/Competition/src/main/include/Constants.h",
+      "publisher": "github.com",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -332,6 +344,37 @@
           "src": [
             "s23"
           ]
+        },
+        {
+          "text": "Competition code wheel, motor turns per output revolution. Code uses 5.12 and 0.1016 m. The team separately reports 5.14. Black tread comment differs.",
+          "basis": "inference",
+          "src": [
+            "motion24",
+            "s4"
+          ],
+          "value": 5.12,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Competition code wheel effective diameter from the code conversion. Verify tread and calibration",
+          "basis": "inference",
+          "src": [
+            "motion24",
+            "s4"
+          ],
+          "value": 4,
+          "unit": "in"
+        },
+        {
+          "text": "Competition code wheel, ideal unloaded estimate using the 12 V Falcon 500 standard (non-FOC) model at 6380 rpm ÷ 5.12. Use π × 4 in × 0.0254 m/in per turn. Code uses 5.12 and 0.1016 m. The team separately reports 5.14. Black tread comment differs. Verify configuration and loaded speed.",
+          "basis": "inference",
+          "src": [
+            "motion24",
+            "s4",
+            "motion23"
+          ],
+          "value": 6.628924,
+          "unit": "m/s"
         }
       ],
       "cost": [
@@ -367,6 +410,18 @@
           {
             "id": "gear-ratio",
             "fact": 0
+          },
+          {
+            "id": "output-reduction",
+            "fact": 7
+          },
+          {
+            "id": "wheel-diameter",
+            "fact": 8
+          },
+          {
+            "id": "free-speed",
+            "fact": 9
           }
         ],
         "evidence": {
@@ -702,6 +757,27 @@
           "src": [
             "s4"
           ]
+        },
+        {
+          "text": "Turret, motor turns per output revolution.",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s5"
+          ],
+          "value": 60,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Turret, ideal unloaded estimate using the 12 V NEO model at 5676 rpm ÷ 60. Multiply rpm by 6 for deg/s. Verify configuration and loaded speed.",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s5",
+            "motion23"
+          ],
+          "value": 567.6,
+          "unit": "deg/s"
         }
       ],
       "design_types": [
@@ -721,6 +797,14 @@
           {
             "id": "gear-ratio",
             "fact": 1
+          },
+          {
+            "id": "output-reduction",
+            "fact": 5
+          },
+          {
+            "id": "angular-free-speed",
+            "fact": 6
           }
         ],
         "patterns": [
@@ -812,6 +896,27 @@
           "src": [
             "s6"
           ]
+        },
+        {
+          "text": "Hood, motor turns per output revolution.",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s5"
+          ],
+          "value": 454,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Hood, ideal unloaded estimate using the 12 V NEO 550 model at 11000 rpm ÷ 454. Multiply rpm by 6 for deg/s. Verify configuration and loaded speed.",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s5",
+            "motion23"
+          ],
+          "value": 145.374449,
+          "unit": "deg/s"
         }
       ],
       "design_types": [],
@@ -820,6 +925,14 @@
           {
             "id": "gear-ratio",
             "fact": 0
+          },
+          {
+            "id": "output-reduction",
+            "fact": 4
+          },
+          {
+            "id": "angular-free-speed",
+            "fact": 5
           }
         ],
         "evidence": {
@@ -999,6 +1112,44 @@
           ],
           "value": 7,
           "unit": "s"
+        },
+        {
+          "text": "Chain drive shaft, motor turns per output revolution.",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ],
+          "value": 6.25,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Chain drive shaft, ideal unloaded estimate using the 12 V Falcon 500 standard (non-FOC) model at 6380 rpm ÷ 6.25. Verify configuration and loaded speed.",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "motion23"
+          ],
+          "value": 1020.8,
+          "unit": "rpm"
+        },
+        {
+          "text": "Arm pivot, motor turns per output revolution.",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ],
+          "value": 96.7,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Arm pivot, ideal unloaded estimate using the 12 V NEO 550 model at 11000 rpm ÷ 96.7. Multiply rpm by 6 for deg/s. Verify configuration and loaded speed.",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "motion23"
+          ],
+          "value": 682.523268,
+          "unit": "deg/s"
         }
       ],
       "cost": [
@@ -1044,6 +1195,22 @@
           {
             "id": "climb-time",
             "fact": 9
+          },
+          {
+            "id": "output-reduction",
+            "fact": 10
+          },
+          {
+            "id": "output-free-rpm",
+            "fact": 11
+          },
+          {
+            "id": "output-reduction",
+            "fact": 12
+          },
+          {
+            "id": "angular-free-speed",
+            "fact": 13
           }
         ]
       }

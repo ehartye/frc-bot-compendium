@@ -377,6 +377,30 @@
       "publisher": "Team 6328 on Chief Delphi",
       "title": "2024 build thread, post 283, Q17 AdvantageKit WPILOG attachment",
       "read": "2026-12-29"
+    },
+    "s63": {
+      "url": "https://github.com/Mechanical-Advantage/RobotCode2024Public/blob/45144b3daefaca93a54de1d5c5e163c29d9ad378/src/main/java/org/littletonrobotics/frc2024/subsystems/superstructure/arm/ArmConstants.java#L16",
+      "title": "ArmConstants.java L16-L19 (RobotCode2024Public)",
+      "publisher": "Mechanical-Advantage",
+      "read": "2026-12-29"
+    },
+    "s64": {
+      "url": "https://github.com/Mechanical-Advantage/RobotCode2024Public/blob/45144b3daefaca93a54de1d5c5e163c29d9ad378/src/main/java/org/littletonrobotics/frc2024/subsystems/superstructure/climber/ClimberIOKrakenFOC.java#L17",
+      "title": "ClimberIOKrakenFOC.java L17-L19 (RobotCode2024Public)",
+      "publisher": "Mechanical-Advantage",
+      "read": "2026-12-29"
+    },
+    "s65": {
+      "url": "https://github.com/Mechanical-Advantage/RobotCode2024Public/blob/45144b3daefaca93a54de1d5c5e163c29d9ad378/src/main/java/org/littletonrobotics/frc2024/subsystems/rollers/indexer/IndexerIOCompbot.java#L18",
+      "title": "IndexerIOCompbot.java L18-L20 (RobotCode2024Public)",
+      "publisher": "Mechanical-Advantage",
+      "read": "2026-12-29"
+    },
+    "s66": {
+      "url": "https://github.com/Mechanical-Advantage/RobotCode2024Public/blob/45144b3daefaca93a54de1d5c5e163c29d9ad378/src/main/java/org/littletonrobotics/frc2024/subsystems/rollers/intake/IntakeIOKrakenFOC.java#L18",
+      "title": "IntakeIOKrakenFOC.java L18-L20 (RobotCode2024Public)",
+      "publisher": "Mechanical-Advantage",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -655,6 +679,15 @@
           ],
           "value": 66.36,
           "unit": "A"
+        },
+        {
+          "text": "IntakeIOKrakenFOC reduction 18/12. Code only, deployment unverified",
+          "basis": "team",
+          "src": [
+            "s66"
+          ],
+          "value": 1.5,
+          "unit": "motor rev/roller rev"
         }
       ],
       "design_types": [
@@ -741,6 +774,10 @@
           {
             "id": "intake-peak-torque-current",
             "fact": 17
+          },
+          {
+            "id": "roller-reduction",
+            "fact": 18
           }
         ]
       }
@@ -978,6 +1015,15 @@
           ],
           "value": 194.52,
           "unit": "rad/s"
+        },
+        {
+          "text": "Competition indexer reduction 18/12. Code only, deployment unverified",
+          "basis": "team",
+          "src": [
+            "s65"
+          ],
+          "value": 1.5,
+          "unit": "motor rev/roller rev"
         }
       ],
       "cost": [
@@ -1009,6 +1055,10 @@
           {
             "id": "roller-angular-speed",
             "fact": 4
+          },
+          {
+            "id": "roller-reduction",
+            "fact": 5
           }
         ]
       }
@@ -1294,6 +1344,15 @@
           ],
           "value": 15.72,
           "unit": "deg"
+        },
+        {
+          "text": "Arm reduction, 62/12 times 60/18 times 65/12. Code only, deployment unverified",
+          "basis": "inference",
+          "src": [
+            "s63"
+          ],
+          "value": 93.287037,
+          "unit": "motor rev/output rev"
         }
       ],
       "cost": [
@@ -1325,6 +1384,10 @@
           {
             "id": "angle-travel",
             "fact": 5
+          },
+          {
+            "id": "output-reduction",
+            "fact": 6
           }
         ]
       }
@@ -1624,6 +1687,15 @@
           "src": [
             "s12"
           ]
+        },
+        {
+          "text": "ClimberIOKrakenFOC reduction. Code only, deployment unverified",
+          "basis": "inference",
+          "src": [
+            "s64"
+          ],
+          "value": 60,
+          "unit": "motor rev/output rev"
         }
       ],
       "design_types": [],
@@ -1634,7 +1706,13 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "output-reduction",
+            "fact": 3
+          }
+        ]
       }
     },
     {

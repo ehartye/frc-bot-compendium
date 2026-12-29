@@ -1,0 +1,13 @@
+{
+  "method": "motion",
+  "robot": "2023-2910/mk4i-swerve-drivetrain",
+  "sources": [
+    "https://github.com/FRCTeam2910/2023CompetitionRobot-Public/blob/7f38faa9afbd41e4372ae7e518dbff692a5abdeb/src/main/java/org/frcteam2910/c2023/RobotContainer.java",
+    "https://github.com/FRCTeam2910/2023CompetitionRobot-Public/blob/7f38faa9afbd41e4372ae7e518dbff692a5abdeb/src/main/java/org/frcteam2910/c2023/subsystems/drivetrain/SwerveModuleIOFalcon500.java",
+    "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java"
+  ],
+  "documented": "16 tooth configuration, ideal unloaded estimate using the 12 V Falcon 500 standard (non-FOC) model at 6380 rpm ÷ 5.357143. Use π × 3.9 in × 0.0254 m/in per turn. 50/16 × 16/28 × 45/15. Excludes the later 18 tooth gearing. Verify configuration and loaded speed.",
+  "motor_free_rpm": 6380,
+  "motor_rev_per_output_rev": 5.357142857142858,
+  "diameter_m": 0.09906
+}

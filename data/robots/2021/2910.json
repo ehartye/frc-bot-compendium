@@ -35,6 +35,24 @@
       "url": "https://www.youtube.com/watch?v=0rS_E13-6vU",
       "publisher": "Team 2910",
       "read": "2026-12-19"
+    },
+    "motion5": {
+      "title": "FRCTeam2910/2021CompetitionRobot Constants.java (L26–39)",
+      "url": "https://github.com/FRCTeam2910/2021CompetitionRobot/blob/5fabbff6814a8fa71ef614f691342847ad885bf5/src/main/java/org/frcteam2910/c2020/Constants.java",
+      "publisher": "github.com",
+      "read": "2026-12-29"
+    },
+    "motion6": {
+      "title": "FRCTeam2910/2021CompetitionRobot ShooterSubsystem.java (L19–20, 37–41, 68–89, 258–262)",
+      "url": "https://github.com/FRCTeam2910/2021CompetitionRobot/blob/5fabbff6814a8fa71ef614f691342847ad885bf5/src/main/java/org/frcteam2910/c2020/subsystems/ShooterSubsystem.java",
+      "publisher": "github.com",
+      "read": "2026-12-29"
+    },
+    "motion7": {
+      "title": "WPILib v2024.3.2 DCMotor, getFalcon500 / getFalcon500Foc / getNEO / getNeo550 (L148–150, 218–241)",
+      "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java",
+      "publisher": "WPILib",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -209,6 +227,48 @@
           ],
           "value": 0.133,
           "unit": "s"
+        },
+        {
+          "text": "Published hood configuration, motor turns per output revolution. 2021 repository uses a c2020 package. Match to the video build unconfirmed.",
+          "basis": "inference",
+          "src": [
+            "motion5",
+            "motion6"
+          ],
+          "value": 85.333333,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Published hood configuration, ideal unloaded estimate using the 12 V Falcon 500 standard (non-FOC) model at 6380 rpm ÷ 85.33333. Multiply rpm by 6 for deg/s. 2021 repository uses a c2020 package. Match to the video build unconfirmed. Verify configuration and loaded speed.",
+          "basis": "inference",
+          "src": [
+            "motion5",
+            "motion6",
+            "motion7"
+          ],
+          "value": 448.59375,
+          "unit": "deg/s"
+        },
+        {
+          "text": "Published bottom flywheel configuration, motor turns per output revolution. 2021 repository uses a c2020 package. Match to the video build unconfirmed.",
+          "basis": "inference",
+          "src": [
+            "motion5",
+            "motion6"
+          ],
+          "value": 0.666667,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Published bottom flywheel configuration, ideal unloaded estimate using the 12 V Falcon 500 standard (non-FOC) model at 6380 rpm ÷ 0.6666667. 2021 repository uses a c2020 package. Match to the video build unconfirmed. Verify configuration and loaded speed.",
+          "basis": "inference",
+          "src": [
+            "motion5",
+            "motion6",
+            "motion7"
+          ],
+          "value": 9570.0,
+          "unit": "rpm"
         }
       ],
       "pieces": [
@@ -238,6 +298,22 @@
           {
             "id": "playback-shot-gap",
             "fact": 2
+          },
+          {
+            "id": "output-reduction",
+            "fact": 3
+          },
+          {
+            "id": "angular-free-speed",
+            "fact": 4
+          },
+          {
+            "id": "output-reduction",
+            "fact": 5
+          },
+          {
+            "id": "output-free-rpm",
+            "fact": 6
           }
         ]
       }

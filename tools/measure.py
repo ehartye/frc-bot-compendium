@@ -274,6 +274,28 @@ def roller(recipe):
     return result
 
 
+def motion(recipe):
+    """Ideal output speed at motor free speed, with optional known travel."""
+    unknown = recipe.keys() - {
+        "method", "robot", "sources", "documented", "motor_free_rpm",
+        "motor_rev_per_output_rev", "diameter_m", "travel_m_per_output_rev",
+    }
+    if unknown:
+        raise ValueError(f"unexpected motion inputs: {sorted(unknown)}")
+    rpm = positive(positive(recipe["motor_free_rpm"]) / positive(recipe["motor_rev_per_output_rev"]))
+    result = dict(basis="ideal unloaded estimate", output_rpm=rpm, angular_deg_s=positive(rpm * 6))
+    if "diameter_m" in recipe:
+        if "travel_m_per_output_rev" in recipe:
+            raise ValueError("choose diameter or travel per turn")
+        travel = math.pi * positive(recipe["diameter_m"])
+    elif "travel_m_per_output_rev" in recipe:
+        travel = positive(recipe["travel_m_per_output_rev"])
+    else:
+        return result
+    result["linear_m_s"] = positive(travel * rpm / 60)
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("recipe", type=Path)
@@ -286,7 +308,7 @@ def main():
                 parser.error("telemetry requires --log")
             output = telemetry(r, args.log)
         else:
-            output = {"video": video, "simulate": simulate, "roller": roller}[r["method"]](r)
+            output = {"video": video, "simulate": simulate, "roller": roller, "motion": motion}[r["method"]](r)
         print(json.dumps(dict(inputs=r, result=output), indent=2, allow_nan=False))
     except (ValueError, KeyError, TypeError, OSError, struct.error, OverflowError) as exc:
         parser.error(str(exc))

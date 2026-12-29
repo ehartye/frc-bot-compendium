@@ -161,6 +161,12 @@
       "url": "https://cad.onshape.com/documents/7e546e827c2c9eb53c640101/w/05fff6a71dee438f0c142167/e/f31e2941325c435f08b172b8?renderMode=0&uiState=6268358f21e49719303e9573",
       "publisher": "cad.onshape.com",
       "read": "2026-11-25"
+    },
+    "motion26": {
+      "title": "WPILib v2024.3.2 DCMotor, getFalcon500 / getFalcon500Foc / getNEO / getNeo550 (L148–150, 218–241)",
+      "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java",
+      "publisher": "WPILib",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -467,6 +473,25 @@
           "src": [
             "s20"
           ]
+        },
+        {
+          "text": "Intake belt output, motor turns per output revolution.",
+          "basis": "inference",
+          "src": [
+            "s20"
+          ],
+          "value": 3,
+          "unit": "motor rev/roller rev"
+        },
+        {
+          "text": "Intake belt output, ideal unloaded estimate using the 12 V NEO model at 5676 rpm ÷ 3. Verify configuration and loaded speed.",
+          "basis": "inference",
+          "src": [
+            "s20",
+            "motion26"
+          ],
+          "value": 1892.0,
+          "unit": "rpm"
         }
       ],
       "design_types": [
@@ -500,7 +525,17 @@
             1,
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-reduction",
+            "fact": 5
+          },
+          {
+            "id": "roller-free-rpm",
+            "fact": 6
+          }
+        ]
       }
     },
     {

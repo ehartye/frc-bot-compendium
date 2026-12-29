@@ -53,6 +53,12 @@
       "url": "https://www.youtube.com/watch?v=6FvCHCjxjvc",
       "publisher": "FUN Robotics Network (YouTube)",
       "read": "2026-11-25"
+    },
+    "s9": {
+      "url": "https://docs.wcproducts.com/welcome/frc-build-system/electronics-and-pneumatics/brushless-motors",
+      "title": "Brushless Motors, Kraken X60 and X44 trapezoidal free speeds",
+      "publisher": "WestCoast Products",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -246,6 +252,63 @@
           "src": [
             "s8"
           ]
+        },
+        {
+          "text": "Intake. Motor turns per roller turn",
+          "basis": "inference",
+          "src": [
+            "s3"
+          ],
+          "value": 1.67,
+          "unit": "motor rev/roller rev"
+        },
+        {
+          "text": "Intake. Nominal diameter",
+          "basis": "team",
+          "src": [
+            "s3"
+          ],
+          "value": 2,
+          "unit": "in"
+        },
+        {
+          "text": "Intake. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 1.67:1. Actual motor mode and load unknown. Roller shaft",
+          "basis": "inference",
+          "src": [
+            "s3",
+            "s9"
+          ],
+          "value": 3592.814371,
+          "unit": "rpm"
+        },
+        {
+          "text": "Intake. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 1.67:1. Actual motor mode and load unknown. Surface speed at 2 in nominal diameter, ignoring slip and wrap thickness",
+          "basis": "inference",
+          "src": [
+            "s3",
+            "s9"
+          ],
+          "value": 9.556461,
+          "unit": "m/s"
+        },
+        {
+          "text": "Rack drive shaft. Motor turns per output turn",
+          "basis": "inference",
+          "src": [
+            "s3"
+          ],
+          "value": 15,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Rack drive shaft. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 15:1. Actual motor mode and load unknown. Output shaft",
+          "basis": "inference",
+          "src": [
+            "s3",
+            "s9"
+          ],
+          "value": 400.0,
+          "unit": "rpm"
         }
       ],
       "cost": [
@@ -286,7 +349,33 @@
           "facts": [
             4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-reduction",
+            "fact": 5
+          },
+          {
+            "id": "roller-diameter",
+            "fact": 6
+          },
+          {
+            "id": "roller-free-rpm",
+            "fact": 7
+          },
+          {
+            "id": "roller-free-speed",
+            "fact": 8
+          },
+          {
+            "id": "output-reduction",
+            "fact": 9
+          },
+          {
+            "id": "output-free-rpm",
+            "fact": 10
+          }
+        ]
       }
     },
     {
@@ -555,6 +644,27 @@
           "src": [
             "s3"
           ]
+        },
+        {
+          "text": "Shooter drum. Motor turns per output turn",
+          "basis": "inference",
+          "src": [
+            "s3",
+            "s8"
+          ],
+          "value": 1,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Shooter drum. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 1:1. Actual motor mode and load unknown. Output shaft",
+          "basis": "inference",
+          "src": [
+            "s3",
+            "s8",
+            "s9"
+          ],
+          "value": 6000.0,
+          "unit": "rpm"
         }
       ],
       "design_types": [
@@ -576,6 +686,14 @@
           {
             "id": "angle-travel",
             "fact": 3
+          },
+          {
+            "id": "output-reduction",
+            "fact": 5
+          },
+          {
+            "id": "output-free-rpm",
+            "fact": 6
           }
         ],
         "evidence": {

@@ -107,6 +107,18 @@
       "url": "https://www.youtube.com/watch?v=_hxATpue968",
       "publisher": "Waialua Robotics",
       "read": "2026-12-28"
+    },
+    "s19": {
+      "url": "https://docs.wcproducts.com/welcome/frc-build-system/electronics-and-pneumatics/brushless-motors",
+      "title": "Brushless Motors, Kraken X60 and X44 trapezoidal free speeds",
+      "publisher": "WestCoast Products",
+      "read": "2026-12-29"
+    },
+    "s20": {
+      "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java",
+      "title": "DCMotor.java v2024.3.2, getFalcon500, getNEO and getNeoVortex",
+      "publisher": "WPILib",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -249,6 +261,48 @@
             "s18",
             "s1"
           ]
+        },
+        {
+          "text": "Drive wheel. Motor turns per output turn",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s8"
+          ],
+          "value": 5.36,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Drive wheel. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 5.36:1. Actual motor mode and load unknown. Output shaft",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s8",
+            "s19"
+          ],
+          "value": 1119.402985,
+          "unit": "rpm"
+        },
+        {
+          "text": "Module azimuth. Motor turns per output turn",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s8"
+          ],
+          "value": 7,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Module azimuth. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 7:1. Actual motor mode and load unknown. Angular speed",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s8",
+            "s19"
+          ],
+          "value": 5142.857143,
+          "unit": "deg/s"
         }
       ],
       "design_types": [
@@ -266,7 +320,25 @@
           "facts": [
             4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "output-reduction",
+            "fact": 5
+          },
+          {
+            "id": "output-free-rpm",
+            "fact": 6
+          },
+          {
+            "id": "output-reduction",
+            "fact": 7
+          },
+          {
+            "id": "angular-free-speed",
+            "fact": 8
+          }
+        ]
       }
     },
     {
@@ -323,6 +395,25 @@
           "src": [
             "s8"
           ]
+        },
+        {
+          "text": "Pivot. Motor turns per output turn",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ],
+          "value": 111.88,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Pivot. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 111.88:1. Actual motor mode and load unknown. Angular speed",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s19"
+          ],
+          "value": 321.773329,
+          "unit": "deg/s"
         }
       ],
       "design_types": [
@@ -338,6 +429,14 @@
           {
             "id": "gear-ratio",
             "fact": 0
+          },
+          {
+            "id": "output-reduction",
+            "fact": 5
+          },
+          {
+            "id": "angular-free-speed",
+            "fact": 6
           }
         ],
         "evidence": {
@@ -404,6 +503,25 @@
           "src": [
             "s4"
           ]
+        },
+        {
+          "text": "Arm gearbox. Motor turns per output turn",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ],
+          "value": 4.27,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Arm gearbox. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 4.27:1. Actual motor mode and load unknown. Output shaft",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s19"
+          ],
+          "value": 1405.152225,
+          "unit": "rpm"
         }
       ],
       "design_types": [],
@@ -416,6 +534,14 @@
           {
             "id": "gear-ratio",
             "fact": 1
+          },
+          {
+            "id": "output-reduction",
+            "fact": 4
+          },
+          {
+            "id": "output-free-rpm",
+            "fact": 5
           }
         ],
         "evidence": {
@@ -464,6 +590,25 @@
           "src": [
             "s4"
           ]
+        },
+        {
+          "text": "Wrist. Motor turns per output turn",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ],
+          "value": 39.51,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Wrist. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 39.51:1. Actual motor mode and load unknown. Angular speed",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s19"
+          ],
+          "value": 911.161731,
+          "unit": "deg/s"
         }
       ],
       "design_types": [],
@@ -476,6 +621,14 @@
           {
             "id": "gear-ratio",
             "fact": 1
+          },
+          {
+            "id": "output-reduction",
+            "fact": 3
+          },
+          {
+            "id": "angular-free-speed",
+            "fact": 4
           }
         ],
         "evidence": {
@@ -569,6 +722,25 @@
           ],
           "value": 0.601,
           "unit": "s"
+        },
+        {
+          "text": "Intake. Motor turns per roller turn",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ],
+          "value": 2.5,
+          "unit": "motor rev/roller rev"
+        },
+        {
+          "text": "Intake. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 2.5:1. Actual motor mode and load unknown. Roller shaft",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s19"
+          ],
+          "value": 2400.0,
+          "unit": "rpm"
         }
       ],
       "design_types": [
@@ -592,6 +764,14 @@
           {
             "id": "playback-transfer-time",
             "fact": 6
+          },
+          {
+            "id": "roller-reduction",
+            "fact": 7
+          },
+          {
+            "id": "roller-free-rpm",
+            "fact": 8
           }
         ],
         "patterns": [
@@ -748,6 +928,25 @@
             "s18",
             "s1"
           ]
+        },
+        {
+          "text": "Climber spool. Motor turns per output turn",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ],
+          "value": 25,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Climber spool. Ideal unloaded NEO Vortex reference at 6784 rpm and 25:1. Actual motor mode and load unknown. Output shaft",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s20"
+          ],
+          "value": 271.36,
+          "unit": "rpm"
         }
       ],
       "cost": [
@@ -802,7 +1001,17 @@
           "facts": [
             6
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "output-reduction",
+            "fact": 7
+          },
+          {
+            "id": "output-free-rpm",
+            "fact": 8
+          }
+        ]
       }
     },
     {

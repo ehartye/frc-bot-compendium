@@ -143,6 +143,24 @@
       "url": "https://github.com/rr1706/2024-Riot/blob/d7ac5f4501526a11b7439f5572e217042b738975/src/main/java/frc/robot/subsystems/Manipulator.java#L38",
       "publisher": "rr1706",
       "read": "2026-12-29"
+    },
+    "s26": {
+      "url": "https://github.com/rr1706/2024-Riot/blob/d7ac5f4501526a11b7439f5572e217042b738975/src/main/java/frc/robot/Constants.java#L151",
+      "title": "Constants.java L151-L153 (2024-Riot)",
+      "publisher": "rr1706",
+      "read": "2026-12-29"
+    },
+    "s27": {
+      "url": "https://github.com/rr1706/2024-Riot/blob/d7ac5f4501526a11b7439f5572e217042b738975/src/main/java/frc/robot/Constants.java#L57",
+      "title": "Constants.java L57-L62 (2024-Riot)",
+      "publisher": "rr1706",
+      "read": "2026-12-29"
+    },
+    "s28": {
+      "url": "https://github.com/rr1706/2024-Riot/blob/d7ac5f4501526a11b7439f5572e217042b738975/src/main/java/frc/robot/Constants.java#L60",
+      "title": "Constants.java L60-L62 (2024-Riot)",
+      "publisher": "rr1706",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -272,6 +290,33 @@
           "src": [
             "s8"
           ]
+        },
+        {
+          "text": "Drive maximum parameter. Code only, deployment unverified",
+          "basis": "team",
+          "src": [
+            "s26"
+          ],
+          "value": 5.1,
+          "unit": "m/s"
+        },
+        {
+          "text": "Drive conversion, 36/13 times 16/24 times 45/15. Code only, deployment unverified",
+          "basis": "inference",
+          "src": [
+            "s27"
+          ],
+          "value": 5.538462,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Configured diameter in conversion to metres. Code only, deployment unverified",
+          "basis": "team",
+          "src": [
+            "s28"
+          ],
+          "value": 0.0985,
+          "unit": "m"
         }
       ],
       "design_types": [
@@ -289,7 +334,21 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "linear-speed-limit",
+            "fact": 4
+          },
+          {
+            "id": "output-reduction",
+            "fact": 5
+          },
+          {
+            "id": "wheel-diameter",
+            "fact": 6
+          }
+        ]
       }
     },
     {

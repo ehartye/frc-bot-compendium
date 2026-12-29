@@ -143,6 +143,12 @@
       "url": "https://www.revrobotics.com/content/docs/REV-21-1651-DS.pdf",
       "publisher": "REV Robotics",
       "read": "2026-12-29"
+    },
+    "motion23": {
+      "title": "WPILib v2024.3.2 DCMotor, getFalcon500 / getFalcon500Foc / getNEO / getNeo550 (L148–150, 218–241)",
+      "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java",
+      "publisher": "WPILib",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -1088,6 +1094,25 @@
           ],
           "value": 6,
           "unit": "s"
+        },
+        {
+          "text": "Rotary joint including final chain, motor turns per output revolution.",
+          "basis": "inference",
+          "src": [
+            "s15"
+          ],
+          "value": 120,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Rotary joint including final chain, ideal unloaded estimate using the 12 V Falcon 500 standard (non-FOC) model at 6380 rpm ÷ 120. Multiply rpm by 6 for deg/s. Verify configuration and loaded speed.",
+          "basis": "inference",
+          "src": [
+            "s15",
+            "motion23"
+          ],
+          "value": 319.0,
+          "unit": "deg/s"
         }
       ],
       "design_types": [
@@ -1121,6 +1146,14 @@
           {
             "id": "climb-time-max",
             "fact": 11
+          },
+          {
+            "id": "output-reduction",
+            "fact": 12
+          },
+          {
+            "id": "angular-free-speed",
+            "fact": 13
           }
         ],
         "patterns": [

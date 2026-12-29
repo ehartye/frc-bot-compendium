@@ -401,6 +401,24 @@
       "url": "https://www.youtube.com/watch?v=RiUaItTKomU",
       "publisher": "Citrus Circuits",
       "read": "2026-12-28"
+    },
+    "motion66": {
+      "title": "WPILib v2024.3.2 DCMotor, getFalcon500 / getFalcon500Foc / getNEO / getNeo550 (L148–150, 218–241)",
+      "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java",
+      "publisher": "WPILib",
+      "read": "2026-12-29"
+    },
+    "motion67": {
+      "title": "frc1678/C2022 Constants.java (L38–45, 85)",
+      "url": "https://github.com/frc1678/C2022/blob/4eed97279ddd93c63f70f0f1ea8be80a3645f683/src/main/java/com/team1678/frc2022/Constants.java",
+      "publisher": "github.com",
+      "read": "2026-12-29"
+    },
+    "motion68": {
+      "title": "frc1678/C2022 SwerveModule.java (L68–78, 132–133)",
+      "url": "https://github.com/frc1678/C2022/blob/4eed97279ddd93c63f70f0f1ea8be80a3645f683/src/main/java/com/team1678/frc2022/drivers/SwerveModule.java",
+      "publisher": "github.com",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -629,6 +647,47 @@
           "src": [
             "s19"
           ]
+        },
+        {
+          "text": "Code drive wheel, motor turns per output revolution. Falcon conversion in code.",
+          "basis": "inference",
+          "src": [
+            "motion67",
+            "motion68"
+          ],
+          "value": 6.75,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Code drive wheel effective diameter from the code conversion. Verify tread and calibration",
+          "basis": "inference",
+          "src": [
+            "motion67",
+            "motion68"
+          ],
+          "value": 4,
+          "unit": "in"
+        },
+        {
+          "text": "Code drive wheel, ideal unloaded estimate using the 12 V Falcon 500 standard (non-FOC) model at 6380 rpm ÷ 6.75. Use π × 4 in × 0.0254 m/in per turn. Falcon conversion in code. Verify configuration and loaded speed.",
+          "basis": "inference",
+          "src": [
+            "motion67",
+            "motion68",
+            "motion66"
+          ],
+          "value": 5.028162,
+          "unit": "m/s"
+        },
+        {
+          "text": "Swerve maxSpeed constant. Software setting only, achieved speed unknown",
+          "basis": "inference",
+          "src": [
+            "motion67",
+            "motion68"
+          ],
+          "value": 4.5,
+          "unit": "m/s"
         }
       ],
       "cost": [
@@ -659,6 +718,22 @@
           {
             "id": "drive-speed",
             "fact": 1
+          },
+          {
+            "id": "output-reduction",
+            "fact": 8
+          },
+          {
+            "id": "wheel-diameter",
+            "fact": 9
+          },
+          {
+            "id": "free-speed",
+            "fact": 10
+          },
+          {
+            "id": "linear-speed-limit",
+            "fact": 11
           }
         ],
         "evidence": {
@@ -792,6 +867,25 @@
           "src": [
             "s76"
           ]
+        },
+        {
+          "text": "Deployment pivot per FRCDesign, motor turns per output revolution.",
+          "basis": "inference",
+          "src": [
+            "s16"
+          ],
+          "value": 30,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Deployment pivot per FRCDesign, ideal unloaded estimate using the 12 V Falcon 500 standard (non-FOC) model at 6380 rpm ÷ 30. Multiply rpm by 6 for deg/s. Verify configuration and loaded speed.",
+          "basis": "inference",
+          "src": [
+            "s16",
+            "motion66"
+          ],
+          "value": 1276.0,
+          "unit": "deg/s"
         }
       ],
       "design_types": [
@@ -846,7 +940,17 @@
           "facts": [
             8
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "output-reduction",
+            "fact": 9
+          },
+          {
+            "id": "angular-free-speed",
+            "fact": 10
+          }
+        ]
       }
     },
     {

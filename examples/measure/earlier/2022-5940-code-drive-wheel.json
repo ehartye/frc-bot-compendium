@@ -1,0 +1,13 @@
+{
+  "method": "motion",
+  "robot": "2022-5940/drivetrain",
+  "sources": [
+    "https://github.com/BREAD5940/2022-Onseason/blob/0a322ca98a559c411e19f7ac19c5a8149b4a4c8b/src/main/java/frc/robot/Constants.java",
+    "https://docs.google.com/document/d/1PAp1KZtO0AWkfComA1-C95xSTY71_W9LfnUAKwccu8U/edit",
+    "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java"
+  ],
+  "documented": "Code drive wheel, ideal unloaded estimate using the 12 V Falcon 500 standard (non-FOC) model at 6380 rpm ÷ 6.122449. Use π × 3.777067 in × 0.0254 m/in per turn. Wheel turns per motor turn = 14/50 × 28/16 × 15/45. Code scales 2 in radius by 0.9442667069. Verify configuration and loaded speed.",
+  "motor_free_rpm": 6380,
+  "motor_rev_per_output_rev": 6.122448979591837,
+  "diameter_m": 0.09593749742104
+}

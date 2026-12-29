@@ -77,6 +77,24 @@
       "url": "https://www.chiefdelphi.com/t/477799/7",
       "publisher": "chiefdelphi.com",
       "read": "2026-11-25"
+    },
+    "s13": {
+      "url": "https://github.com/frc604/2024-public/blob/31c758308c80be75332c093158b5f338da31a5a3/FRC-2024-NEW/src/main/java/frc/robot/Constants.java#L332",
+      "title": "Constants.java L332-L334 (2024-public)",
+      "publisher": "frc604",
+      "read": "2026-12-29"
+    },
+    "s14": {
+      "url": "https://github.com/frc604/2024-public/blob/31c758308c80be75332c093158b5f338da31a5a3/FRC-2024-NEW/src/main/java/frc/robot/Constants.java#L323",
+      "title": "Constants.java L323-L328 (2024-public)",
+      "publisher": "frc604",
+      "read": "2026-12-29"
+    },
+    "s15": {
+      "url": "https://github.com/frc604/2024-public/blob/31c758308c80be75332c093158b5f338da31a5a3/FRC-2024-NEW/src/main/java/frc/robot/Constants.java#L305",
+      "title": "Constants.java L305-L307 (2024-public)",
+      "publisher": "frc604",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -228,6 +246,15 @@
           "src": [
             "s9"
           ]
+        },
+        {
+          "text": "Intake deployment, 12 rad/s converted to degrees per second. Code only, deployment unverified",
+          "basis": "team",
+          "src": [
+            "s15"
+          ],
+          "value": 687.549354,
+          "unit": "deg/s"
         }
       ],
       "cost": [
@@ -262,7 +289,13 @@
           "facts": [
             5
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "angular-speed-limit",
+            "fact": 6
+          }
+        ]
       }
     },
     {
@@ -422,6 +455,24 @@
           "src": [
             "s9"
           ]
+        },
+        {
+          "text": "Elevator maxVelocity, other profile constraints may be lower. Code only, deployment unverified",
+          "basis": "team",
+          "src": [
+            "s13"
+          ],
+          "value": 2,
+          "unit": "m/s"
+        },
+        {
+          "text": "Elevator sprocket gearing before pitch conversion. Code only, deployment unverified",
+          "basis": "inference",
+          "src": [
+            "s14"
+          ],
+          "value": 15.516667,
+          "unit": "motor rev/output rev"
         }
       ],
       "design_types": [],
@@ -432,7 +483,17 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "linear-speed-limit",
+            "fact": 1
+          },
+          {
+            "id": "output-reduction",
+            "fact": 2
+          }
+        ]
       }
     },
     {

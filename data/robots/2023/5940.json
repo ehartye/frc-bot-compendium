@@ -161,6 +161,12 @@
       "url": "https://www.youtube.com/watch?v=9lz-ed8U4ps",
       "publisher": "YouTube",
       "read": "2026-12-28"
+    },
+    "motion26": {
+      "title": "WPILib v2024.3.2 DCMotor, getFalcon500 / getFalcon500Foc / getNEO / getNeo550 (L148–150, 218–241)",
+      "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java",
+      "publisher": "WPILib",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -779,6 +785,25 @@
           "src": [
             "s23"
           ]
+        },
+        {
+          "text": "Dyneema spool, motor turns per output revolution.",
+          "basis": "inference",
+          "src": [
+            "s22"
+          ],
+          "value": 5,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Dyneema spool, ideal unloaded estimate using the 12 V Falcon 500 standard (non-FOC) model at 6380 rpm ÷ 5. Verify configuration and loaded speed.",
+          "basis": "inference",
+          "src": [
+            "s22",
+            "motion26"
+          ],
+          "value": 1276.0,
+          "unit": "rpm"
         }
       ],
       "design_types": [
@@ -812,7 +837,17 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "output-reduction",
+            "fact": 6
+          },
+          {
+            "id": "output-free-rpm",
+            "fact": 7
+          }
+        ]
       }
     },
     {

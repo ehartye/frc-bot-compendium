@@ -13,6 +13,17 @@ def recipe(name):
 
 
 class Measurements(unittest.TestCase):
+    def test_ideal_motion(self):
+        r = dict(motor_free_rpm=6000, motor_rev_per_output_rev=10)
+        self.assertEqual(measure.motion(r), dict(basis="ideal unloaded estimate",
+                                                 output_rpm=600, angular_deg_s=3600))
+        self.assertAlmostEqual(measure.motion(dict(r, diameter_m=.1))["linear_m_s"], math.pi)
+        self.assertAlmostEqual(measure.motion(dict(r, travel_m_per_output_rev=.4))["linear_m_s"], 4)
+        for invalid in [dict(diameter_m=.1, travel_m_per_output_rev=.4), dict(motor_command_rpm=100),
+                        dict(motor_rev_per_output_rev=0), dict(motor_free_rpm=True), dict(diameter_m=-1)]:
+            with self.assertRaises(ValueError):
+                measure.motion(r | invalid)
+
     def test_cargo_intake_two_reductions(self):
         result = measure.roller(recipe("legacy/2019-33-cargo-floor-intake"))
         self.assertAlmostEqual(result["roller_rpm"], 18730 / 3 * 12 / 24)

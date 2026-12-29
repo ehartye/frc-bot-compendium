@@ -359,6 +359,18 @@
       "url": "https://github.com/Team254/FRC-2025-Public/blob/ae1aa582b1cadb8462e6cb90718880d11a8f42b1/src/main/java/com/team254/lib/subsystems/TalonFXIO.java#L76",
       "publisher": "Team254",
       "read": "2026-12-29"
+    },
+    "s60": {
+      "url": "https://github.com/Team254/FRC-2025-Public/blob/ae1aa582b1cadb8462e6cb90718880d11a8f42b1/src/main/java/com/team254/frc2025/subsystems/drive/CompTunerConstants.java#L89",
+      "title": "CompTunerConstants.java L89-L100 (FRC-2025-Public)",
+      "publisher": "Team254",
+      "read": "2026-12-29"
+    },
+    "s61": {
+      "url": "https://github.com/Team254/FRC-2025-Public/blob/ae1aa582b1cadb8462e6cb90718880d11a8f42b1/src/main/java/com/team254/frc2025/Constants.java#L609",
+      "title": "Constants.java L609-L680 (FRC-2025-Public)",
+      "publisher": "Team254",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -573,6 +585,33 @@
           "src": [
             "s56"
           ]
+        },
+        {
+          "text": "CompTunerConstants in FRC-2025-Public, 12 V configuration speed parameter. Deployment and loaded speed unknown",
+          "basis": "team",
+          "src": [
+            "s60"
+          ],
+          "value": 4.16,
+          "unit": "m/s"
+        },
+        {
+          "text": "CompTunerConstants in FRC-2025-Public, 12 V configuration, effective wheel diameter from twice the 1.897 in radius. Calibration only",
+          "basis": "inference",
+          "src": [
+            "s60"
+          ],
+          "value": 3.794,
+          "unit": "in"
+        },
+        {
+          "text": "CompTunerConstants in FRC-2025-Public, 12 V configuration, drive motor turns per wheel turn",
+          "basis": "inference",
+          "src": [
+            "s60"
+          ],
+          "value": 7.673684,
+          "unit": "motor rev/output rev"
         }
       ],
       "cost": [
@@ -620,6 +659,18 @@
           {
             "id": "free-speed",
             "fact": 0
+          },
+          {
+            "id": "drive-gear-spec",
+            "fact": 7
+          },
+          {
+            "id": "wheel-diameter",
+            "fact": 8
+          },
+          {
+            "id": "output-reduction",
+            "fact": 9
           }
         ],
         "evidence": {
@@ -1266,6 +1317,24 @@
           "src": [
             "s38"
           ]
+        },
+        {
+          "text": "Wrist rotor to output, 1:1 encoder at output",
+          "basis": "inference",
+          "src": [
+            "s61"
+          ],
+          "value": 54.857143,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Wrist cruise limit from 80 rotor turns/s times wrist ratio times 360. Both profiles, no measured response",
+          "basis": "inference",
+          "src": [
+            "s61"
+          ],
+          "value": 525.0,
+          "unit": "deg/s"
         }
       ],
       "design_types": [
@@ -1295,6 +1364,14 @@
           {
             "id": "rotation-time",
             "fact": 1
+          },
+          {
+            "id": "output-reduction",
+            "fact": 9
+          },
+          {
+            "id": "angular-speed-limit",
+            "fact": 10
           }
         ],
         "patterns": [

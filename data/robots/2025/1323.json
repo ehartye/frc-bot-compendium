@@ -473,6 +473,12 @@
       "url": "https://www.chiefdelphi.com/t/495568/55",
       "publisher": "chiefdelphi.com",
       "read": "2026-11-25"
+    },
+    "s79": {
+      "url": "https://docs.wcproducts.com/welcome/frc-build-system/electronics-and-pneumatics/brushless-motors",
+      "title": "Brushless Motors, Kraken X60 and X44 trapezoidal free speeds",
+      "publisher": "WestCoast Products",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -771,6 +777,25 @@
           "src": [
             "s23"
           ]
+        },
+        {
+          "text": "Shoulder. Motor turns per output turn",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ],
+          "value": 182.25,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Shoulder. Ideal unloaded Kraken X44 trapezoidal reference at 7758 rpm and 182.25:1. Actual motor mode and load unknown. Angular speed",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s79"
+          ],
+          "value": 255.407407,
+          "unit": "deg/s"
         }
       ],
       "design_types": [
@@ -793,6 +818,14 @@
           {
             "id": "rotation-time",
             "fact": 0
+          },
+          {
+            "id": "output-reduction",
+            "fact": 6
+          },
+          {
+            "id": "angular-free-speed",
+            "fact": 7
           }
         ]
       }
@@ -1173,6 +1206,25 @@
           "src": [
             "s34"
           ]
+        },
+        {
+          "text": "Elevator gearbox. Motor turns per output turn",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ],
+          "value": 6.875,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Elevator gearbox. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 6.875:1. Actual motor mode and load unknown. Output shaft",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s79"
+          ],
+          "value": 872.727273,
+          "unit": "rpm"
         }
       ],
       "cost": [
@@ -1248,7 +1300,17 @@
           "facts": [
             7
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "output-reduction",
+            "fact": 9
+          },
+          {
+            "id": "output-free-rpm",
+            "fact": 10
+          }
+        ]
       }
     },
     {

@@ -1,0 +1,12 @@
+{
+  "method": "motion",
+  "robot": "2022-973/west-coast-drive",
+  "sources": [
+    "https://github.com/Team973/2022-inseason/blob/d4ba8955555977692bf534a268888130358c2ab0/src/main/include/src/RobotInfo.h",
+    "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java"
+  ],
+  "documented": "Drive wheel, ideal unloaded estimate using the 12 V Falcon 500 standard (non-FOC) model at 6380 rpm ÷ 6.930481. Use π × 4.06 in × 0.0254 m/in per turn. Wheel turns per motor turn = 11/72 × 34/36. Verify configuration and loaded speed.",
+  "motor_free_rpm": 6380,
+  "motor_rev_per_output_rev": 6.93048128342246,
+  "diameter_m": 0.10312399999999998
+}

@@ -311,6 +311,12 @@
       "url": "https://docs.wcproducts.com/welcome/frc-build-system/electronics-and-pneumatics/brushless-motors",
       "publisher": "WestCoast Products",
       "read": "2026-12-29"
+    },
+    "s53": {
+      "url": "https://github.com/frc1678/C2026-Public/blob/0f403dd8f3ad1f7d0dbe0c1bd23b24c210f41677/src/main/java/frc/robot/subsystems/drive/TunerConstants.java#L87",
+      "title": "TunerConstants.java L87-L98 (C2026-Public)",
+      "publisher": "frc1678",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -531,6 +537,33 @@
           "src": [
             "s35"
           ]
+        },
+        {
+          "text": "TunerConstants in C2026-Public, 12 V configuration speed parameter. Deployment and loaded speed unknown",
+          "basis": "team",
+          "src": [
+            "s53"
+          ],
+          "value": 4.39,
+          "unit": "m/s"
+        },
+        {
+          "text": "TunerConstants in C2026-Public, 12 V configuration, effective wheel diameter from twice the 2 in radius. Calibration only",
+          "basis": "inference",
+          "src": [
+            "s53"
+          ],
+          "value": 4,
+          "unit": "in"
+        },
+        {
+          "text": "TunerConstants in C2026-Public, 12 V configuration, drive motor turns per wheel turn",
+          "basis": "inference",
+          "src": [
+            "s53"
+          ],
+          "value": 7.03125,
+          "unit": "motor rev/output rev"
         }
       ],
       "cost": [
@@ -580,7 +613,21 @@
             0,
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "drive-gear-spec",
+            "fact": 4
+          },
+          {
+            "id": "wheel-diameter",
+            "fact": 5
+          },
+          {
+            "id": "output-reduction",
+            "fact": 6
+          }
+        ]
       }
     },
     {
@@ -972,6 +1019,82 @@
           "src": [
             "s42"
           ]
+        },
+        {
+          "text": "Floor large. Motor turns per roller turn",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ],
+          "value": 3,
+          "unit": "motor rev/roller rev"
+        },
+        {
+          "text": "Floor large. Nominal diameter",
+          "basis": "team",
+          "src": [
+            "s4"
+          ],
+          "value": 2,
+          "unit": "in"
+        },
+        {
+          "text": "Floor large. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 3:1. Actual motor mode and load unknown. Roller shaft",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s52"
+          ],
+          "value": 2000.0,
+          "unit": "rpm"
+        },
+        {
+          "text": "Floor large. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 3:1. Actual motor mode and load unknown. Surface speed at 2 in nominal diameter, ignoring slip and wrap thickness",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s52"
+          ],
+          "value": 5.319764,
+          "unit": "m/s"
+        },
+        {
+          "text": "Floor small. Motor turns per roller turn",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ],
+          "value": 1.5,
+          "unit": "motor rev/roller rev"
+        },
+        {
+          "text": "Floor small. Nominal diameter",
+          "basis": "team",
+          "src": [
+            "s4"
+          ],
+          "value": 1,
+          "unit": "in"
+        },
+        {
+          "text": "Floor small. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 1.5:1. Actual motor mode and load unknown. Roller shaft",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s52"
+          ],
+          "value": 4000.0,
+          "unit": "rpm"
+        },
+        {
+          "text": "Floor small. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 1.5:1. Actual motor mode and load unknown. Surface speed at 1 in nominal diameter, ignoring slip and wrap thickness",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s52"
+          ],
+          "value": 5.319764,
+          "unit": "m/s"
         }
       ],
       "cost": [
@@ -1007,7 +1130,41 @@
             5,
             6
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-reduction",
+            "fact": 7
+          },
+          {
+            "id": "roller-diameter",
+            "fact": 8
+          },
+          {
+            "id": "roller-free-rpm",
+            "fact": 9
+          },
+          {
+            "id": "roller-free-speed",
+            "fact": 10
+          },
+          {
+            "id": "roller-reduction",
+            "fact": 11
+          },
+          {
+            "id": "roller-diameter",
+            "fact": 12
+          },
+          {
+            "id": "roller-free-rpm",
+            "fact": 13
+          },
+          {
+            "id": "roller-free-speed",
+            "fact": 14
+          }
+        ]
       }
     },
     {

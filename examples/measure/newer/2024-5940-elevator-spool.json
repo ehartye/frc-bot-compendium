@@ -1,0 +1,14 @@
+{
+  "method": "motion",
+  "robot": "2024-5940/elevator",
+  "sources": [
+    "https://drive.google.com/file/d/1JueptXU9TRB6N2dDGX-fZ-d9fCz3nMKs/view",
+    "https://github.com/BREAD5940/2024-Onseason/blob/72a8fd872f1e6f9de83fb1d200a3f1d9ab8dd47f/src/main/java/frc/robot/constants/Constants.java#L136",
+    "https://github.com/BREAD5940/2024-Onseason/blob/72a8fd872f1e6f9de83fb1d200a3f1d9ab8dd47f/src/main/java/frc/robot/RobotContainer.java#L51",
+    "https://docs.wcproducts.com/welcome/frc-build-system/electronics-and-pneumatics/brushless-motors"
+  ],
+  "documented": "Elevator spool. BETA code lines 169–177 only, matching the reported 10.37:1 reduction. Alternate branch reverses the final stage. Cable speed only. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 10.3704:1. Actual motor mode and load unknown.",
+  "motor_free_rpm": 6000,
+  "motor_rev_per_output_rev": 10.370370370370372,
+  "diameter_m": 0.0371602
+}

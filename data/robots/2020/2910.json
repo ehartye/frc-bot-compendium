@@ -35,6 +35,18 @@
       "url": "https://www.youtube.com/watch?v=MrewC-tz3x8",
       "publisher": "FRC Team 2910: Jack in the Bot",
       "read": "2026-12-28"
+    },
+    "motion5": {
+      "title": "FRCTeam2910/2020CompetitionRobot DrivetrainSubsystem.java (L51–52, 64–101)",
+      "url": "https://github.com/FRCTeam2910/2020CompetitionRobot/blob/4d992df9313130babf5297db5cc8aa6dc1f79b5f/src/main/java/org/frcteam2910/c2020/subsystems/DrivetrainSubsystem.java",
+      "publisher": "github.com",
+      "read": "2026-12-29"
+    },
+    "motion6": {
+      "title": "WPILib v2024.3.2 DCMotor, getFalcon500 / getFalcon500Foc / getNEO / getNeo550 (L148–150, 218–241)",
+      "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java",
+      "publisher": "WPILib",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -97,6 +109,25 @@
           "src": [
             "s5"
           ]
+        },
+        {
+          "text": "MK2 drive wheel in public code, motor turns per output revolution. Wheel diameter units unspecified. This models the Talon FX configuration only.",
+          "basis": "inference",
+          "src": [
+            "motion5"
+          ],
+          "value": 7.037037,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "MK2 drive wheel in public code, ideal unloaded estimate using the 12 V Falcon 500 standard (non-FOC) model at 6380 rpm ÷ 7.037037. Wheel diameter units unspecified. This models the Talon FX configuration only. Verify configuration and loaded speed.",
+          "basis": "inference",
+          "src": [
+            "motion5",
+            "motion6"
+          ],
+          "value": 906.631579,
+          "unit": "rpm"
         }
       ],
       "pieces": [],
@@ -118,7 +149,17 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "output-reduction",
+            "fact": 2
+          },
+          {
+            "id": "output-free-rpm",
+            "fact": 3
+          }
+        ]
       }
     }
   ],

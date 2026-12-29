@@ -107,6 +107,12 @@
       "url": "https://www.chiefdelphi.com/t/437553/29",
       "publisher": "chiefdelphi.com",
       "read": "2026-11-25"
+    },
+    "motion17": {
+      "title": "WPILib v2024.3.2 DCMotor, getFalcon500 / getFalcon500Foc / getNEO / getNeo550 (L148–150, 218–241)",
+      "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java",
+      "publisher": "WPILib",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -612,6 +618,25 @@
             "s10",
             "s6"
           ]
+        },
+        {
+          "text": "Shoulder using stated overall ratio, motor turns per output revolution.",
+          "basis": "inference",
+          "src": [
+            "s3"
+          ],
+          "value": 133,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Shoulder using stated overall ratio, ideal unloaded estimate using the 12 V Falcon 500 standard (non-FOC) model at 6380 rpm ÷ 133. Multiply rpm by 6 for deg/s. Verify configuration and loaded speed.",
+          "basis": "inference",
+          "src": [
+            "s3",
+            "motion17"
+          ],
+          "value": 287.819549,
+          "unit": "deg/s"
         }
       ],
       "design_types": [
@@ -630,7 +655,17 @@
             0,
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "output-reduction",
+            "fact": 4
+          },
+          {
+            "id": "angular-free-speed",
+            "fact": 5
+          }
+        ]
       }
     },
     {
@@ -671,6 +706,25 @@
           "src": [
             "s3"
           ]
+        },
+        {
+          "text": "Elbow using stated overall ratio, motor turns per output revolution.",
+          "basis": "inference",
+          "src": [
+            "s3"
+          ],
+          "value": 138,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Elbow using stated overall ratio, ideal unloaded estimate using the 12 V Falcon 500 standard (non-FOC) model at 6380 rpm ÷ 138. Multiply rpm by 6 for deg/s. Verify configuration and loaded speed.",
+          "basis": "inference",
+          "src": [
+            "s3",
+            "motion17"
+          ],
+          "value": 277.391304,
+          "unit": "deg/s"
         }
       ],
       "design_types": [],
@@ -681,7 +735,17 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "output-reduction",
+            "fact": 2
+          },
+          {
+            "id": "angular-free-speed",
+            "fact": 3
+          }
+        ]
       }
     },
     {

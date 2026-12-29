@@ -1,0 +1,13 @@
+{
+  "method": "motion",
+  "robot": "2022-6800/swerve-drivetrain",
+  "sources": [
+    "https://github.com/Valor6800/FRC-6800-2022-code/blob/77a8f91c8bffe0394b6f642b4843707e6e0954d7/Competition/src/main/include/Constants.h",
+    "https://www.chiefdelphi.com/uploads/short-url/zCFdX2nzxX3hPzOB74NPXr8eYDK.pdf",
+    "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java"
+  ],
+  "documented": "Competition code wheel, ideal unloaded estimate using the 12 V Falcon 500 standard (non-FOC) model at 6380 rpm ÷ 5.12. Use π × 4 in × 0.0254 m/in per turn. Code uses 5.12 and 0.1016 m. The team separately reports 5.14. Black tread comment differs. Verify configuration and loaded speed.",
+  "motor_free_rpm": 6380,
+  "motor_rev_per_output_rev": 5.12,
+  "diameter_m": 0.1016
+}

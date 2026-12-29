@@ -725,6 +725,25 @@
             "s3",
             "s13"
           ]
+        },
+        {
+          "text": "Shoulder. Approximate overall reduction. Motor turns per output turn",
+          "basis": "inference",
+          "src": [
+            "s3"
+          ],
+          "value": 107,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Shoulder. Approximate overall reduction. Ideal unloaded Kraken X60 trapezoidal reference at 6000 rpm and 107:1. Actual motor mode and load unknown. Angular speed",
+          "basis": "inference",
+          "src": [
+            "s3",
+            "s29"
+          ],
+          "value": 336.448598,
+          "unit": "deg/s"
         }
       ],
       "cost": [
@@ -749,6 +768,14 @@
           {
             "id": "gear-ratio",
             "fact": 0
+          },
+          {
+            "id": "output-reduction",
+            "fact": 7
+          },
+          {
+            "id": "angular-free-speed",
+            "fact": 8
           }
         ],
         "evidence": {

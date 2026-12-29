@@ -65,6 +65,12 @@
       "url": "https://www.youtube.com/watch?v=VNQ4Rfli3XM",
       "publisher": "MagayFly Adventures",
       "read": "2026-12-29"
+    },
+    "s12": {
+      "url": "https://github.com/FRC1756-Argos/2024-Robot/blob/c37c2d8ae7d5ce037514892027049dc97bc0e776/src/main/include/utils/sensor_conversions.h#L38",
+      "title": "sensor_conversions.h L38-L39 (2024-Robot)",
+      "publisher": "FRC1756-Argos",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -158,6 +164,15 @@
           "src": [
             "s11"
           ]
+        },
+        {
+          "text": "Drive ratio in sensor conversions. Code only, deployment unverified",
+          "basis": "inference",
+          "src": [
+            "s12"
+          ],
+          "value": 5.49,
+          "unit": "motor rev/output rev"
         }
       ],
       "design_types": [
@@ -175,7 +190,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "output-reduction",
+            "fact": 2
+          }
+        ]
       }
     },
     {

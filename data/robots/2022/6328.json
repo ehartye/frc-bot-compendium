@@ -349,7 +349,7 @@
       "read": "2026-12-29"
     },
     "s62": {
-      "title": "Mechanical-Advantage/RobotCode2022 FeederIOSparkMAX.java (L42–46, 73–74, 84, 113–118, 148–149)",
+      "title": "Mechanical-Advantage/RobotCode2022 FeederIOSparkMAX.java (L42–46, 73–74, 84, 113–118, 148–149) and Mechanical-Advantage/RobotCode2022 FeederIOSparkMAX.java (L43–54, 84–86, 114–140)",
       "url": "https://github.com/Mechanical-Advantage/RobotCode2022/blob/422866cc2bca6434aeef52874537bddad0f9a7f2/src/main/java/frc/robot/subsystems/feeder/FeederIOSparkMAX.java",
       "publisher": "github.com",
       "read": "2026-12-29"
@@ -364,6 +364,30 @@
       "title": "NEO 550 REV-21-1651 data sheet, Specifications",
       "url": "https://www.revrobotics.com/content/docs/REV-21-1651-DS.pdf",
       "publisher": "REV Robotics",
+      "read": "2026-12-29"
+    },
+    "motion60": {
+      "title": "WPILib v2024.3.2 DCMotor, getFalcon500 / getFalcon500Foc / getNEO / getNeo550 (L148–150, 218–241)",
+      "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java",
+      "publisher": "WPILib",
+      "read": "2026-12-29"
+    },
+    "motion61": {
+      "title": "Mechanical-Advantage/RobotCode2022 Drive.java (L65–67)",
+      "url": "https://github.com/Mechanical-Advantage/RobotCode2022/blob/422866cc2bca6434aeef52874537bddad0f9a7f2/src/main/java/frc/robot/subsystems/drive/Drive.java",
+      "publisher": "github.com",
+      "read": "2026-12-29"
+    },
+    "motion62": {
+      "title": "Mechanical-Advantage/RobotCode2022 DriveIOSparkMAX.java (L45–48, 108–109, 175–182)",
+      "url": "https://github.com/Mechanical-Advantage/RobotCode2022/blob/422866cc2bca6434aeef52874537bddad0f9a7f2/src/main/java/frc/robot/subsystems/drive/DriveIOSparkMAX.java",
+      "publisher": "github.com",
+      "read": "2026-12-29"
+    },
+    "motion63": {
+      "title": "Mechanical-Advantage/RobotCode2022 ClimberIOSparkMAX.java (L37–44, 66, 85–88)",
+      "url": "https://github.com/Mechanical-Advantage/RobotCode2022/blob/422866cc2bca6434aeef52874537bddad0f9a7f2/src/main/java/frc/robot/subsystems/climber/ClimberIOSparkMAX.java",
+      "publisher": "github.com",
       "read": "2026-12-29"
     }
   },
@@ -526,6 +550,40 @@
           "src": [
             "s8"
           ]
+        },
+        {
+          "text": "2022C drive wheel, motor turns per output revolution.",
+          "basis": "inference",
+          "src": [
+            "s26",
+            "motion61",
+            "motion62"
+          ],
+          "value": 6,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "2022C drive wheel effective diameter from the code conversion. Verify tread and calibration",
+          "basis": "inference",
+          "src": [
+            "s26",
+            "motion61",
+            "motion62"
+          ],
+          "value": 4.169951,
+          "unit": "in"
+        },
+        {
+          "text": "2022C drive wheel, ideal unloaded estimate using the 12 V NEO model at 5676 rpm ÷ 6. Use π × 4.169951 in × 0.0254 m/in per turn. Verify configuration and loaded speed.",
+          "basis": "inference",
+          "src": [
+            "s26",
+            "motion61",
+            "motion62",
+            "motion60"
+          ],
+          "value": 5.246316,
+          "unit": "m/s"
         }
       ],
       "design_types": [
@@ -543,7 +601,21 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "output-reduction",
+            "fact": 3
+          },
+          {
+            "id": "wheel-diameter",
+            "fact": 4
+          },
+          {
+            "id": "free-speed",
+            "fact": 5
+          }
+        ]
       }
     },
     {
@@ -927,6 +999,48 @@
           "src": [
             "s33"
           ]
+        },
+        {
+          "text": "2022C tower shaft, motor turns per output revolution.",
+          "basis": "inference",
+          "src": [
+            "s26",
+            "s62"
+          ],
+          "value": 9,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "2022C tower shaft, ideal unloaded estimate using the 12 V NEO 550 model at 11000 rpm ÷ 9. Verify configuration and loaded speed.",
+          "basis": "inference",
+          "src": [
+            "s26",
+            "s62",
+            "motion60"
+          ],
+          "value": 1222.222222,
+          "unit": "rpm"
+        },
+        {
+          "text": "2022C kicker shaft, motor turns per output revolution.",
+          "basis": "inference",
+          "src": [
+            "s26",
+            "s62"
+          ],
+          "value": 5,
+          "unit": "motor rev/roller rev"
+        },
+        {
+          "text": "2022C kicker shaft, ideal unloaded estimate using the 12 V NEO 550 model at 11000 rpm ÷ 5. Verify configuration and loaded speed.",
+          "basis": "inference",
+          "src": [
+            "s26",
+            "s62",
+            "motion60"
+          ],
+          "value": 2200.0,
+          "unit": "rpm"
         }
       ],
       "design_types": [
@@ -944,7 +1058,25 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "output-reduction",
+            "fact": 4
+          },
+          {
+            "id": "output-free-rpm",
+            "fact": 5
+          },
+          {
+            "id": "roller-reduction",
+            "fact": 6
+          },
+          {
+            "id": "roller-free-rpm",
+            "fact": 7
+          }
+        ]
       }
     },
     {
@@ -1129,6 +1261,25 @@
           "src": [
             "s32"
           ]
+        },
+        {
+          "text": "Hood at approximate team ratio, motor turns per output revolution.",
+          "basis": "inference",
+          "src": [
+            "s31"
+          ],
+          "value": 270,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Hood at approximate team ratio, ideal unloaded estimate using the 12 V NEO 550 model at 11000 rpm ÷ 270. Multiply rpm by 6 for deg/s. Verify configuration and loaded speed.",
+          "basis": "inference",
+          "src": [
+            "s31",
+            "motion60"
+          ],
+          "value": 244.444444,
+          "unit": "deg/s"
         }
       ],
       "design_types": [],
@@ -1145,6 +1296,14 @@
           {
             "id": "gear-ratio",
             "fact": 0
+          },
+          {
+            "id": "output-reduction",
+            "fact": 5
+          },
+          {
+            "id": "angular-free-speed",
+            "fact": 6
           }
         ],
         "evidence": {
@@ -1400,6 +1559,27 @@
           "src": [
             "s61"
           ]
+        },
+        {
+          "text": "2022C winch shaft, motor turns per output revolution. 12 × 50/20. Spool dimensions unverified.",
+          "basis": "inference",
+          "src": [
+            "s26",
+            "motion63"
+          ],
+          "value": 30,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "2022C winch shaft, ideal unloaded estimate using the 12 V NEO model at 5676 rpm ÷ 30. 12 × 50/20. Spool dimensions unverified. Verify configuration and loaded speed.",
+          "basis": "inference",
+          "src": [
+            "s26",
+            "motion63",
+            "motion60"
+          ],
+          "value": 189.2,
+          "unit": "rpm"
         }
       ],
       "design_types": [
@@ -1444,7 +1624,17 @@
             4,
             5
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "output-reduction",
+            "fact": 6
+          },
+          {
+            "id": "output-free-rpm",
+            "fact": 7
+          }
+        ]
       }
     }
   ],

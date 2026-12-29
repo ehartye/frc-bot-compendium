@@ -173,6 +173,18 @@
       "url": "https://www.youtube.com/watch?v=ohGKEKJsuFs",
       "publisher": "YouTube",
       "read": "2026-12-28"
+    },
+    "s29": {
+      "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java",
+      "title": "DCMotor.java v2024.3.2, getFalcon500, getNEO and getNeoVortex",
+      "publisher": "WPILib",
+      "read": "2026-12-29"
+    },
+    "s30": {
+      "url": "https://github.com/WaltonRobotics/Crescendo/blob/7b2f42c7bf5fab413602c0ca564f5b18a32e20ce/src/main/java/frc/robot/generated/TunerConstants.java#L44",
+      "title": "TunerConstants.java L44-L55 (Crescendo)",
+      "publisher": "WaltonRobotics",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -340,6 +352,33 @@
             "s28",
             "s3"
           ]
+        },
+        {
+          "text": "TunerConstants in Crescendo, 12 V configuration speed parameter. Deployment and loaded speed unknown",
+          "basis": "team",
+          "src": [
+            "s30"
+          ],
+          "value": 5.21,
+          "unit": "m/s"
+        },
+        {
+          "text": "TunerConstants in Crescendo, 12 V configuration, effective wheel diameter from twice the 1.92 in radius. Calibration only",
+          "basis": "inference",
+          "src": [
+            "s30"
+          ],
+          "value": 3.84,
+          "unit": "in"
+        },
+        {
+          "text": "TunerConstants in Crescendo, 12 V configuration, drive motor turns per wheel turn",
+          "basis": "inference",
+          "src": [
+            "s30"
+          ],
+          "value": 6.122449,
+          "unit": "motor rev/output rev"
         }
       ],
       "design_types": [
@@ -357,7 +396,21 @@
           "facts": [
             4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "drive-gear-spec",
+            "fact": 5
+          },
+          {
+            "id": "wheel-diameter",
+            "fact": 6
+          },
+          {
+            "id": "output-reduction",
+            "fact": 7
+          }
+        ]
       }
     },
     {
@@ -693,6 +746,25 @@
           "src": [
             "s15"
           ]
+        },
+        {
+          "text": "Shooter. Twofold pulley speed increase. Motor turns per output turn",
+          "basis": "inference",
+          "src": [
+            "s5"
+          ],
+          "value": 0.5,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Shooter. Twofold pulley speed increase. Ideal unloaded Falcon 500 non-FOC reference at 6380 rpm and 0.5:1. Actual motor mode and load unknown. Output shaft",
+          "basis": "inference",
+          "src": [
+            "s5",
+            "s29"
+          ],
+          "value": 12760.0,
+          "unit": "rpm"
         }
       ],
       "cost": [
@@ -731,6 +803,14 @@
           {
             "id": "gear-ratio",
             "fact": 3
+          },
+          {
+            "id": "output-reduction",
+            "fact": 9
+          },
+          {
+            "id": "output-free-rpm",
+            "fact": 10
           }
         ],
         "evidence": {
@@ -823,6 +903,48 @@
           "src": [
             "s14"
           ]
+        },
+        {
+          "text": "Pivot after carrollton. The Worlds summary still gives 125:1. Motor turns per output turn",
+          "basis": "inference",
+          "src": [
+            "s5",
+            "s15"
+          ],
+          "value": 100,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Pivot after carrollton. The Worlds summary still gives 125:1. Ideal unloaded Falcon 500 non-FOC reference at 6380 rpm and 100:1. Actual motor mode and load unknown. Angular speed",
+          "basis": "inference",
+          "src": [
+            "s5",
+            "s15",
+            "s29"
+          ],
+          "value": 382.8,
+          "unit": "deg/s"
+        },
+        {
+          "text": "Pivot worlds summary. The earlier post gives 100:1 after Carrollton. Motor turns per output turn",
+          "basis": "inference",
+          "src": [
+            "s5",
+            "s15"
+          ],
+          "value": 125,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Pivot worlds summary. The earlier post gives 100:1 after Carrollton. Ideal unloaded Falcon 500 non-FOC reference at 6380 rpm and 125:1. Actual motor mode and load unknown. Angular speed",
+          "basis": "inference",
+          "src": [
+            "s5",
+            "s15",
+            "s29"
+          ],
+          "value": 306.24,
+          "unit": "deg/s"
         }
       ],
       "cost": [
@@ -888,6 +1010,22 @@
           {
             "id": "gear-ratio",
             "fact": 5
+          },
+          {
+            "id": "output-reduction",
+            "fact": 7
+          },
+          {
+            "id": "angular-free-speed",
+            "fact": 8
+          },
+          {
+            "id": "output-reduction",
+            "fact": 9
+          },
+          {
+            "id": "angular-free-speed",
+            "fact": 10
           }
         ],
         "evidence": {
@@ -956,6 +1094,25 @@
           "src": [
             "s18"
           ]
+        },
+        {
+          "text": "Climber gearbox. Motor turns per output turn",
+          "basis": "inference",
+          "src": [
+            "s5"
+          ],
+          "value": 36,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "Climber gearbox. Ideal unloaded NEO reference at 5676 rpm and 36:1. Actual motor mode and load unknown. Output shaft",
+          "basis": "inference",
+          "src": [
+            "s5",
+            "s29"
+          ],
+          "value": 157.666667,
+          "unit": "rpm"
         }
       ],
       "cost": [
@@ -1007,6 +1164,14 @@
           {
             "id": "gear-ratio",
             "fact": 0
+          },
+          {
+            "id": "output-reduction",
+            "fact": 5
+          },
+          {
+            "id": "output-free-rpm",
+            "fact": 6
           }
         ],
         "patterns": [

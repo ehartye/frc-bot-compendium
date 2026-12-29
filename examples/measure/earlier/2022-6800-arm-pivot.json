@@ -1,0 +1,11 @@
+{
+  "method": "motion",
+  "robot": "2022-6800/climber",
+  "sources": [
+    "https://www.chiefdelphi.com/uploads/short-url/zCFdX2nzxX3hPzOB74NPXr8eYDK.pdf",
+    "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java"
+  ],
+  "documented": "Arm pivot, ideal unloaded estimate using the 12 V NEO 550 model at 11000 rpm ÷ 96.7. Multiply rpm by 6 for deg/s. Verify configuration and loaded speed.",
+  "motor_free_rpm": 11000,
+  "motor_rev_per_output_rev": 96.7
+}
