@@ -44,6 +44,22 @@ The first search finds candidates for a prototype. Add `--condition driving` to 
 
 The evaluation command rebuilds an in-memory index for each cutoff in [the historical questions](tools/evaluation.json), excluding later records even from word statistics. It reports how many named precedents appear in the top five with and without filters. A missing expected ID, an uncited claim, a leaked season or a failed empty-result check makes the command fail. These examples test retrieval on a small set of questions. They do not measure performance on the field.
 
+### Optional semantic search
+
+Use Python 3.14 or newer and a running local Ollama with `nomic-embed-text:latest` already installed. The tools never pull a model. Rebuild after editing records or changing models. A failed build leaves your last index in place.
+
+```sh
+python tools/discovery.py build --semantic
+python tools/discovery.py find --hybrid --function acquire --shape sphere --text "gather loose spherical game pieces off the carpet" --before 2022
+python tools/compare_search.py
+```
+
+Only the query and public example names, types, piece shapes and cited claim text go to the loopback model. Vectors stay in the local database. Both rankings obey every exact filter. A semantic result can have no keyword match. Check its cited claims before relying on it. If the service or embeddings are unavailable, the search warns on stderr and returns filtered BM25 in the original order. A plain `build` removes embeddings.
+
+Read `match` for the model digest, cosine similarity, keyword and semantic ranks, and evidence adjustment. Relevance is `1.2 / (2 + keyword rank) + 1 / (2 + semantic rank)`, counting from one and omitting an absent keyword term. The final score adds 6%, 4% or 2% for grades A, B or C respectively, with no boost for other examples. Robot ranking and capture availability carry no weight. If a phase 5 manifest exists, local results include matching URL or file digests for provenance. Keep those results private.
+
+The comparison requires embeddings. It rebuilds the word index at each historical cutoff and reuses only independently embedded, fingerprint-matched examples from earlier seasons. It compares the original questions and [seven paraphrases](tools/paraphrases.json) against text alone and the same filtered BM25. It checks claim text and URLs against the records, without verifying live links or source accuracy. It fails on leakage, broken claim references, lost original targets or no improvement over both baselines on paraphrases. Ordinary `find --before` excludes future hits but uses full-index word statistics.
+
 ## Inventory private study materials
 
 Run `python tools/artifacts.py` to build an offline inventory of every robot's citations, assets and image previews. Use `python tools/artifacts.py --find 2022-67/double-intake` to look up supporting sources by example ID. The manifest and any imported files stay under the ignored `local/phase5/library/` directory. Treat the output as private. The public build does not need this directory.
