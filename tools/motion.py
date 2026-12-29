@@ -13,7 +13,8 @@ PERFORMANCE = {
     "prespin-95-time": ("s", {"s": 1, "ms": .001}),
     "roller-angular-speed": ("rad/s", {"rad/s": 1}),
     **{key: ("s", {"s": 1, "ms": .001}) for key in (
-        "playback-shot-gap", "position-95-time", "climb-time", "deploy-time", "rotation-time",
+        "playback-shot-gap", "playback-transfer-time", "position-95-time", "climb-time",
+        "deploy-time", "rotation-time",
         "spinup-time", "trigger-delay")},
     "vision-rate": ("fps", {"fps": 1}),
     "shooter-speed": ("rpm", {"rpm": 1}),
@@ -85,6 +86,7 @@ def requirements(args):
             "shooter-speed": "Check shaft reference, load and whether the range describes calibration commands.",
             "turret-speed": "Free speed is a ceiling. Check tracking speed under load.",
             "playback-shot-gap": "Playback seconds only. Check retiming, frame resolution and the landmark before comparing cadence.",
+            "playback-transfer-time": "Playback seconds only. Match direction and capture or release landmarks. Check retiming and frame uncertainty.",
             "position-95-time": "First crossing of 95% of the commanded change. Check stroke, direction, load and sampling. Settling may take longer.",
             "shot-rate": "Check burst length and whether the count covers makes or attempts.",
             "free-speed": "Unloaded drivetrain ceiling. Use drive-speed for reported chassis travel.",
