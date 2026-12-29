@@ -1,0 +1,34 @@
+{
+  "method": "telemetry",
+  "robot": "2024-6328",
+  "source": "https://www.chiefdelphi.com/t/442736/283",
+  "member": "Log_24-03-01_14-25-22_q17.wpilog",
+  "sha256": "f84ca423a120ac8771e779e210a504879037fd939beaf6a29d140c31a9c290b6",
+  "windows": [
+    {"signal": "/Indexer/PositionRads", "window_us": [331485022,331785012]},
+    {"signal": "/Indexer/VelocityRadsPerSec", "window_us": [331485022,331785012]},
+    {"signal": "/RollersSensors/ShooterStaged", "window_us": [318419793,331785012]},
+    {"signal": "/Backpack/PositionRads", "window_us": [391274751,391574704]},
+    {"signal": "/Backpack/VelocityRadsPerSec", "window_us": [391274751,391574704]},
+    {"signal": "/RollersSensors/BackbackStaged", "window_us": [391274751,391574704]},
+    {"signal": "/DriverStation/Enabled", "window_us": [303000000,457000000]}
+  ],
+  "spinups": [
+    {
+      "window_us": [332345055,334200000],
+      "fraction": 0.95,
+      "pairs": [
+        ["/RealOutputs/Flywheels/GoalLeftRpm","/Flywheels/LeftVelocityRpm"],
+        ["/RealOutputs/Flywheels/GoalRightRpm","/Flywheels/RightVelocityRpm"]
+      ]
+    },
+    {
+      "window_us": [336791750,338300000],
+      "fraction": 0.95,
+      "pairs": [
+        ["/RealOutputs/Flywheels/GoalLeftRpm","/Flywheels/LeftVelocityRpm"],
+        ["/RealOutputs/Flywheels/GoalRightRpm","/Flywheels/RightVelocityRpm"]
+      ]
+    }
+  ]
+}

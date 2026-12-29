@@ -371,6 +371,12 @@
       "url": "https://www.youtube.com/shorts/sKqUfEa6F9I",
       "publisher": "Littleton Robotics",
       "read": "2026-12-29"
+    },
+    "s62": {
+      "url": "https://www.chiefdelphi.com/t/442736/283",
+      "publisher": "Team 6328 on Chief Delphi",
+      "title": "2024 build thread, post 283, Q17 AdvantageKit WPILOG attachment",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -770,6 +776,15 @@
           "src": [
             "s32"
           ]
+        },
+        {
+          "text": "Q17 log 331.485022–331.785012 s, /Indexer/PositionRads advanced 59.24 rad. ShooterStaged went true at the end. Sample median of 16 /Indexer/VelocityRadsPerSec readings, encoder units only",
+          "basis": "observer",
+          "src": [
+            "s62"
+          ],
+          "value": 194.52,
+          "unit": "rad/s"
         }
       ],
       "cost": [
@@ -791,12 +806,18 @@
       ],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions roller in describing the design (double-sided belt indexer with two exits). Piece transfer remains unverified.",
+          "grade": "C",
           "facts": [
-            0
-          ]
-        }
+            4
+          ],
+          "reason": "Position and velocity confirm roller operation in Q17. They do not establish reliable transfers through both paths."
+        },
+        "metrics": [
+          {
+            "id": "roller-angular-speed",
+            "fact": 4
+          }
+        ]
       }
     },
     {
@@ -949,6 +970,24 @@
           ],
           "value": 1,
           "unit": "s"
+        },
+        {
+          "text": "Q17 pre-spin at 332.345055 s, left and right goals 4500 and 3000 rpm. First paired encoder sample with both at 95% or higher at 333.125009 s. Elapsed to first crossing, not settled or shot-ready time",
+          "basis": "observer",
+          "src": [
+            "s62"
+          ],
+          "value": 0.78,
+          "unit": "s"
+        },
+        {
+          "text": "Q17 pre-spin at 336.791750 s, left and right goals 4500 and 3000 rpm. First paired encoder sample with both at 95% or higher at 337.751768 s. Elapsed to first crossing, not settled or shot-ready time",
+          "basis": "observer",
+          "src": [
+            "s62"
+          ],
+          "value": 0.96,
+          "unit": "s"
         }
       ],
       "cost": [
@@ -977,11 +1016,12 @@
       ],
       "engineering": {
         "evidence": {
-          "grade": "C",
-          "reason": "The March wheel measurements establish operation. Hand-loaded prototype results describe a separate test.",
+          "grade": "A",
           "facts": [
-            11
-          ]
+            17,
+            18
+          ],
+          "reason": "Two Q17 command-to-encoder timings measure pre-spin response only. They do not measure projectile exit speed or scoring accuracy."
         },
         "metrics": [
           {
@@ -991,6 +1031,14 @@
           {
             "id": "spinup-time",
             "fact": 16
+          },
+          {
+            "id": "prespin-95-time",
+            "fact": 17
+          },
+          {
+            "id": "prespin-95-time",
+            "fact": 18
           }
         ]
       }
@@ -1303,17 +1351,32 @@
           "src": [
             "s14"
           ]
+        },
+        {
+          "text": "Q17 log 391.274751–391.574704 s, /Backpack/PositionRads advanced 159.84 rad. BackbackStaged toggled true and false during the window. Sample median of 16 /Backpack/VelocityRadsPerSec readings, encoder units only",
+          "basis": "observer",
+          "src": [
+            "s62"
+          ],
+          "value": 549.68,
+          "unit": "rad/s"
         }
       ],
       "design_types": [],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The design description (sliding carriage on top of the arm) alone cannot establish a scoring attempt.",
+          "grade": "C",
           "facts": [
-            0
-          ]
-        }
+            5
+          ],
+          "reason": "Position and velocity confirm roller operation in Q17. They do not establish carriage extension or successful scoring."
+        },
+        "metrics": [
+          {
+            "id": "roller-angular-speed",
+            "fact": 5
+          }
+        ]
       }
     },
     {
@@ -2101,6 +2164,13 @@
         "format": "Google Doc",
         "state": "listed",
         "src": "s58"
+      },
+      {
+        "what": "Qualification 17 sensor and controller telemetry (ZIP)",
+        "format": "WPILOG",
+        "url": "https://www.chiefdelphi.com/uploads/short-url/2DIC52Csd2890Lxe8fELFb6iVBY.zip",
+        "src": "s62",
+        "state": "opened"
       }
     ],
     "code": [

@@ -82,6 +82,8 @@ python tools/discovery.py motion launch --range-m 4 --range-tol-m 0.5 --shape sp
 python tools/discovery.py motion lift --travel-m 1.05 --travel-tol-m 0.05 --time-s 0.4 --time-tol-s 0.05 --before 2026
 ```
 
+See [how to measure motion](docs/measurements.md) for a match log, a calibrated video example and a launcher model.
+
 Add `--json` for a structured report. See [preliminary design setup, trajectory constraints, lift and performance examples](docs/motion.md). The optional [private CAD and silhouette pilot](docs/similarity.md) retrieved fewer functionally relevant mechanisms than text. Treat shape matches as leads.
 
 ## Inventory private study materials
