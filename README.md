@@ -72,6 +72,17 @@ The adapter invokes `find --hybrid --historical`. With `--before`, historical mo
 
 Use the returned IDs, grades and claim-level source links to compare alternatives. Separate observed behavior from inference and weak leads. Check reported costs and failures, identify unknowns, propose a measured prototype test and verify current rules independently. An unavailable provider or empty result gives a visible gap. With a plain index the provider can still return keyword matches. See the [conceptual design guide](https://github.com/ehartye/agent-frc/blob/main/docs/concept-examples.md).
 
+## From a concept to a mechanism
+
+Start with the rough motion you need. These local searches show reported values, evidence grades, gaps and links. Add `--json` for agent use.
+
+```sh
+python tools/motion.py launch --range-m 4 --range-tol-m 0.5 --shape sphere
+python tools/motion.py lift --travel-m 1.05 --time-s 0.4
+```
+
+See [trajectory constraints and lift examples](docs/motion.md). The optional [private CAD and silhouette pilot](docs/similarity.md) retrieved fewer functionally relevant mechanisms than text. Treat shape matches as leads.
+
 ## Inventory private study materials
 
 Run `python tools/artifacts.py` to build an offline inventory of every robot's citations, assets and image previews. Use `python tools/artifacts.py --find 2022-67/double-intake` to look up supporting sources by example ID. The manifest and any imported files stay under the ignored `local/phase5/library/` directory. Treat the output as private. The public build does not need this directory.
