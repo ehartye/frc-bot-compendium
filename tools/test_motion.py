@@ -11,6 +11,14 @@ import motion
 
 
 class MotionTest(unittest.TestCase):
+    def test_roller_estimate_stays_separate(self):
+        e = {"claims": [dict(part="fact", text="Unloaded", value=3, unit="m/s", basis="inference")],
+             "engineering": {"metrics": [dict(id="roller-free-speed", fact=0), dict(id="roller-speed", fact=0)]}}
+        values = motion.measurements(e, "performance")
+        self.assertEqual(list(values), ["roller-free-speed"])
+        comparison = motion.compare("roller-free-speed", (3, 3), values["roller-free-speed"], 0)
+        self.assertEqual(comparison["status"], "endpoint near")
+
     def test_discovery_provider_matches_standalone_from_another_directory(self):
         tools = Path(__file__).resolve().parent
         with TemporaryDirectory() as cwd:

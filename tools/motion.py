@@ -9,7 +9,21 @@ import compendium
 G = 9.80665
 LENGTH = {"m": 1, "ft": .3048, "in": .0254, "cm": .01, "mm": .001}
 ANGLE = {"deg": 1, "degrees": 1}
+ROLLER_ESTIMATES = {"roller-free-rpm", "roller-free-speed"}
+ROLLER_COMMANDS = {
+    "roller-duty-command": ("%", {"%": 1}),
+    "roller-voltage-command": ("V", {"V": 1}),
+    "roller-motor-rpm-command": ("rpm", {"rpm": 1}),
+    "roller-rpm-command": ("rpm", {"rpm": 1}),
+    "roller-speed-command": ("m/s", {"m/s": 1, "ft/s": .3048}),
+}
 PERFORMANCE = {
+    **ROLLER_COMMANDS,
+    "roller-spec-rpm": ("rpm", {"rpm": 1}),
+    "roller-free-rpm": ("rpm", {"rpm": 1}),
+    "roller-free-speed": ("m/s", {"m/s": 1, "ft/s": .3048}),
+    "roller-diameter": ("m", LENGTH),
+    "roller-reduction": ("motor rev/roller rev", {"motor rev/roller rev": 1}),
     "prespin-95-time": ("s", {"s": 1, "ms": .001}),
     "roller-angular-speed": ("rad/s", {"rad/s": 1}),
     "intake-peak-torque-current": ("A", {"A": 1}),
@@ -82,6 +96,11 @@ def trajectory(distance, release, height, angles, speed_cap=None, entry=None):
 def requirements(args):
     if args.motion == "performance":
         context = {
+            **dict.fromkeys(ROLLER_COMMANDS, "Command magnitude only. Check sign, mode, shaft and overrides. Duty or voltage cannot establish speed."),
+            **dict.fromkeys(ROLLER_ESTIMATES, "Ideal unloaded estimate only. Verify motor version, voltage and gearing. Measure speed under load."),
+            "roller-diameter": "Nominal outside diameter. Compression can change the effective radius.",
+            "roller-spec-rpm": "Roller specification. Check surface speed, contact diameter and load.",
+            "roller-reduction": "Motor revolutions per roller revolution. Values below one indicate overdrive.",
             "angle-travel": "Check whether the arc is total or per side.",
             "vision-rate": "Distinguish camera capture, processed frames and accepted detections.",
             "shooter-speed": "Check shaft reference, load and whether the range describes calibration commands.",
@@ -137,14 +156,15 @@ def measurements(example, motion):
             continue
         fact = facts[tag["fact"]]
         factor = FACTORS[key].get(fact["unit"])
-        if not factor or fact["basis"] == "inference":
+        if not factor or (fact["basis"] == "inference" and key not in ROLLER_ESTIMATES
+                          and key not in ROLLER_COMMANDS and key not in ("roller-reduction", "roller-spec-rpm")):
             continue
         number = fact["value"] * factor
         # The preliminary launch/lift consumer validates this exact set of bounds independently.
         bound = key.endswith(("-min", "-max")) or re.search(
             r"\b(under|less than|at most|at least|up to|over|more than)\b", fact["text"], re.I)
         if motion == "performance":
-            bound = key == "free-speed" or key.endswith(("-min", "-max")) or re.search(
+            bound = key in ROLLER_ESTIMATES or key == "free-speed" or key.endswith(("-min", "-max")) or re.search(
                 r"\b(under|less than|at most|at least|up to|(?<!-)over|more than|maximum|max|top speed|"
                 r"each way|either side|each direction|both directions|below|fastest|free speed)\b", fact["text"], re.I)
         approximate = re.search(r"\b(?:about|roughly|approx\w*|estimate\w*)\b|~", fact["text"], re.I)
@@ -267,7 +287,7 @@ def add_commands(cli):
     performance = commands.add_parser("performance")
     performance.add_argument("metric", choices=PERFORMANCE)
     performance.add_argument("--target", type=float, required=True,
-                             help=", ".join(f"{key} in {unit}" for key, (unit, _) in PERFORMANCE.items()))
+                             help=", ".join(f"{key} in {unit}" for key, (unit, _) in PERFORMANCE.items()).replace("%", "%%"))
     performance.add_argument("--margin", type=float, help="absolute target units")
     for command in (launch, lift, performance):
         for key in ("shape", "piece", "type"):
