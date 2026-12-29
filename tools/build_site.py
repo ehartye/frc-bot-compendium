@@ -460,6 +460,14 @@ def data():
     for r in RS.values():
         w(d / f"robots/{r['id']}.json", r)
     (DIST / "llms.txt").write_text("# FRC bot compendium\n\nFRC robot design examples grouped by season, job and design type. Ranked seasons show the championship top 20 and added robots that were strong all season. Disrupted seasons have separate curated selections. An example is a precedent to study under its own season's rules, not a design to copy.\n\n## Data\n- data/examples.json: every mechanism and decision. Fields: id, kind, name, type, functions, pieces, serves, solves, facts, cost, basis, sources, season, team, outcome, study (CAD, documents, code, graphics links). claims lists every statement with its part, basis and source URLs. Mechanisms have type_ids and design_types with cited evidence for each assigned type. An empty type_ids array means no type is assigned.\n- data/mechanism-types.json: design type IDs and their names, groups and descriptions. See types/ for cited examples.\n- data/<year>.json: the same for one season. data/seasons.json: pieces and objectives.\n- data/index.json: all robots; list is top20, added or curated. data/robots/<year>-<team>.json: one full record.\n\n## Functions\n" + "".join(f"- {f}: {QUESTION[f]}\n" for f in FUNCTIONS) + "\n## Basis\nteam = the team's claim; observer = someone else; record = results or rules; inference = this site's reading.\n", encoding="utf-8")
+    with (DIST / "llms.txt").open("a", encoding="utf-8") as guide:
+        guide.write("""
+## From a rough motion requirement
+In a trusted local checkout with Python 3.14+, try python tools/motion.py launch --range-m 3 --shape sphere --json
+or python tools/motion.py lift --travel-m 1.05 --time-s 0.4 --json. See docs/motion.md for trajectory constraints.
+Keep team reports, design limits, operation grades and ideal calculations distinct. Follow each fact's sources.
+Use the results to select prototype tests. A similar motion or shape cannot establish fit or scoring reliability.
+""")
     (DIST / ".nojekyll").write_text("")
 
 

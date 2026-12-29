@@ -119,6 +119,12 @@
       "url": "https://cad.onshape.com/documents/456258752934a9d51b4e2c35/w/fc69fa497b3a80cf764a6ecd/e/946f925a33bc7c7ba6066a21",
       "publisher": "cad.onshape.com",
       "read": "2026-11-25"
+    },
+    "s20": {
+      "title": "FRC604 7 piece funnel",
+      "url": "https://www.youtube.com/watch?v=cJjDpqV-3UM",
+      "publisher": "Leland Robotics",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -394,7 +400,13 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "lift-travel",
+            "fact": 2
+          }
+        ]
       }
     },
     {
@@ -663,6 +675,13 @@
           "src": [
             "s4"
           ]
+        },
+        {
+          "text": "In 604's seven-piece practice demonstration, coral lies crosswise in the funnel and pieces leave the robot onto the floor as the load decreases (0:01–0:07).",
+          "basis": "observer",
+          "src": [
+            "s20"
+          ]
         }
       ],
       "design_types": [
@@ -683,11 +702,10 @@
           }
         ],
         "evidence": {
-          "grade": "D",
-          "reason": "The dimension (4 mm) helps describe the design (full-width funnel with powered rollers). It cannot establish a pickup.",
+          "grade": "C",
+          "reason": "The funnel handles a live load in this test. It does not show seven successful transfers to the gripper.",
           "facts": [
-            0,
-            1
+            6
           ]
         }
       }
@@ -1127,10 +1145,10 @@
         "src": "s1"
       },
       {
-        "what": "Video: horizontal coral in the Funnel",
+        "what": "FRC604 7 piece funnel",
         "url": "https://www.youtube.com/watch?v=cJjDpqV-3UM",
         "format": "video",
-        "state": "listed",
+        "state": "opened",
         "src": "s12"
       },
       {

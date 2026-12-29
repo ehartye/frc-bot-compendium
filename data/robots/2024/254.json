@@ -912,6 +912,24 @@
           "src": [
             "s6"
           ]
+        },
+        {
+          "text": "Minimum release angle above horizontal in the technical binder. This is a design limit",
+          "basis": "team",
+          "src": [
+            "s9"
+          ],
+          "value": 10,
+          "unit": "deg"
+        },
+        {
+          "text": "Maximum release angle above horizontal in the technical binder. This is a design limit",
+          "basis": "team",
+          "src": [
+            "s9"
+          ],
+          "value": 50,
+          "unit": "deg"
         }
       ],
       "design_types": [
@@ -957,7 +975,17 @@
           "facts": [
             10
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "launch-angle-min",
+            "fact": 11
+          },
+          {
+            "id": "launch-angle-max",
+            "fact": 12
+          }
+        ]
       }
     },
     {
@@ -1139,6 +1167,10 @@
           {
             "id": "extension-time",
             "fact": 1
+          },
+          {
+            "id": "lift-travel",
+            "fact": 0
           }
         ],
         "patterns": [

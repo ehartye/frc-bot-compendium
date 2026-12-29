@@ -1,0 +1,305 @@
+"""Find cited mechanisms for a motion requirement. No index or network needed."""
+import argparse
+import json
+import math
+import re
+
+import compendium
+
+G = 9.80665
+LENGTH = {"m": 1, "ft": .3048, "in": .0254, "cm": .01, "mm": .001}
+ANGLE = {"deg": 1, "degrees": 1}
+FACTORS = {
+    "shot-distance": LENGTH, "shot-distance-min": LENGTH, "shot-distance-max": LENGTH,
+    "lift-travel": LENGTH, "extension-time": {"s": 1, "ms": .001},
+    "launch-speed": {"m/s": 1, "ft/s": .3048}, "launch-angle": ANGLE,
+    "launch-angle-min": ANGLE, "launch-angle-max": ANGLE,
+}
+TYPES = {"launch": {"flywheel-launcher", "adjustable-hood"},
+         "lift": {"guided-elevator", "continuous-elevator", "cascade-elevator"}}
+FIELDS = {"launch": ("shot-distance", "launch-speed", "launch-angle"),
+          "lift": ("lift-travel", "extension-time")}
+
+
+def trajectory(distance, release, height, angles, speed_cap=None, entry=None):
+    """Solve in tan(angle), intersecting the target plane at x=distance."""
+    rise = height - release
+    low, high = (math.tan(math.radians(a)) for a in angles)
+    if entry:
+        # The downward slope on arrival is tan(launch) - 2*rise/distance.
+        lo, hi = (math.tan(math.radians(a)) + 2*rise/distance for a in entry)
+        low, high = max(low, lo), min(high, hi)
+    low = max(low, rise / distance)
+    if speed_cap:
+        v2 = speed_cap ** 2
+        disc = v2**2 - G*(G*distance**2 + 2*rise*v2)
+        if disc < -1e-12 * v2**2:
+            return []
+        delta = math.sqrt(max(0, disc))
+        low = max(low, (v2-delta)/(G*distance))
+        high = min(high, (v2+delta)/(G*distance))
+    if high <= rise / distance or high < low and not math.isclose(high, low, abs_tol=1e-12):
+        return []
+    # Endpoints and minimum-speed solution. The line of sight needs infinite speed.
+    optimum = (rise + math.hypot(distance, rise)) / distance
+    samples = []
+    for slope in sorted({low, high, max(low, min(high, optimum))}):
+        drop = distance*slope - rise
+        if drop <= 0:
+            continue
+        time = math.sqrt(2*drop/G)
+        vx = distance/time
+        peak_t = min(time, max(0, slope*vx/G))
+        samples.append(dict(angle_deg=math.degrees(math.atan(slope)),
+                            speed_m_s=math.hypot(vx, slope*vx), flight_s=time,
+                            entry_down_deg=math.degrees(math.atan(slope-2*rise/distance)),
+                            max_height_to_target_m=release+slope*vx*peak_t-G*peak_t**2/2))
+    return samples
+
+
+def requirements(args):
+    if args.motion == "lift":
+        if not args.time_s:
+            return {"lift-travel": (args.travel_m, args.travel_m)}, {}
+        return {"lift-travel": (args.travel_m, args.travel_m),
+                "extension-time": (args.time_s, args.time_s)}, {
+                    "mean_speed_m_s": args.travel_m / args.time_s,
+                    "assumptions": "Straight stroke over the requested time. Peak speed, load and gearing unknown."}
+    targets = {"shot-distance": (args.range_m, args.range_m)}
+    if args.angle_deg:
+        targets["launch-angle"] = args.angle_deg
+    if args.speed_m_s:
+        targets["launch-speed"] = (args.speed_m_s, args.speed_m_s)
+    if args.release_m is None and args.height_m is None:
+        if args.entry_deg or args.max_speed_m_s:
+            raise ValueError("entry and speed cap require both heights")
+        return targets, {"assumptions": "Release and target heights unknown. No trajectory calculated."}
+    if args.release_m is None or args.height_m is None:
+        raise ValueError("provide both heights or neither")
+    arcs = trajectory(args.range_m, args.release_m, args.height_m,
+                      args.angle_deg or (0, 89.9), args.max_speed_m_s, args.entry_deg)
+    return targets, dict(samples=arcs, status="ideal solutions" if arcs else "no ideal solution within constraints",
+                         assumptions="Stationary point release. Gravity 9.80665 m/s², no drag, spin, obstacles or clearance. "
+                                     "Default angle window 0 to 89.9 deg. Reported speed target is for comparison only.")
+
+
+def measurements(example, motion):
+    facts = [c for c in example["claims"] if c["part"] == "fact"]
+    values = {}
+    for tag in example["engineering"].get("metrics", []):
+        key = tag["id"]
+        field = key.removesuffix("-min").removesuffix("-max")
+        if field not in FIELDS[motion]:
+            continue
+        fact = facts[tag["fact"]]
+        factor = FACTORS[key].get(fact["unit"])
+        if not factor or fact["basis"] == "inference":
+            continue
+        number = fact["value"] * factor
+        bound = key.endswith(("-min", "-max")) or re.search(
+            r"\b(under|less than|at most|at least|up to|over|more than)\b", fact["text"], re.I)
+        values.setdefault(field, []).append(dict(metric=key, value_si_or_deg=number,
+                                                endpoint_or_bound=bool(bound), fact=fact))
+    return values
+
+
+def tolerances(args, targets):
+    keys = {"shot-distance": "range_tol_m", "lift-travel": "travel_tol_m",
+            "extension-time": "time_tol_s", "launch-speed": "speed_tol_m_s"}
+    result = {}
+    for field, (_, high) in targets.items():
+        absolute = getattr(args, keys.get(field, ""), None)
+        result[field] = (absolute if absolute is not None else
+                         0 if field == "launch-angle" else args.tolerance*high)
+    return result
+
+
+def compare(field, target, observations, slack):
+    lo, hi = target
+    if not observations:
+        return {"status": "unknown"}
+    # One reviewed interval per mechanism/metric. Never infer success between endpoints.
+    ends = {o["metric"]: o for o in observations}
+    lower, upper = ends.get(field+"-min"), ends.get(field+"-max")
+    if len(observations) == 2 and lower and upper and lower["fact"]["sources"] == upper["fact"]["sources"]:
+        start, stop = lower["value_si_or_deg"], upper["value_si_or_deg"]
+        if start <= stop and lo <= stop and hi >= start:
+            return dict(status="interval overlap", gap_si_or_deg=0, interval=[start, stop])
+
+    def gap(row):
+        value = row["value_si_or_deg"]
+        return max(0, lo-value, value-hi)
+
+    nearest = min(observations, key=gap)
+    delta = gap(nearest)
+    status = "near" if delta <= slack + 1e-9 else "outside"
+    if nearest["endpoint_or_bound"]:
+        status = "endpoint near" if status == "near" else "bound only"
+    return dict(status=status, gap_si_or_deg=delta, nearest=nearest)
+
+
+def search(examples, args, targets):
+    results = []
+    margins = tolerances(args, targets)
+    for e in examples:
+        if e["kind"] != "mechanism" or (args.before and e["season"] >= args.before):
+            continue
+        if args.type and args.type not in e["type_ids"]:
+            continue
+        if args.shape and not any(args.shape in (p["shape"], p.get("physical", {}).get("shape"))
+                                  for p in e["pieces"]):
+            continue
+        if args.piece and args.piece not in [p["id"] for p in e["pieces"]]:
+            continue
+        evidence = e["engineering"].get("evidence", {})
+        grade = evidence.get("grade")
+        if grade not in ("A", "B", "C") and not args.include_unverified:
+            continue
+        metrics = measurements(e, args.motion)
+        if not metrics and not TYPES[args.motion].intersection(e["type_ids"]):
+            continue
+        if args.motion == "launch" and "deliver" not in e["functions"]:
+            continue
+        if args.motion == "lift" and "position" not in e["functions"]:
+            continue
+        comparisons = {field: compare(field, target, metrics.get(field), margins[field])
+                       for field, target in targets.items()}
+        statuses = [c["status"] for c in comparisons.values()]
+        if "outside" in statuses:
+            group = "outside"
+        elif all(s == "near" for s in statuses):
+            group = "near"
+        elif any(s in ("near", "endpoint near", "interval overlap") for s in statuses):
+            group = "partial"
+        else:
+            group = "context"
+        facts = [c for c in e["claims"] if c["part"] == "fact"]
+        robot, slug = e["id"].split("/")
+        page = f"https://ehartye.github.io/frc-bot-compendium/{robot.replace('-', '/')}/#{slug}"
+        result = dict(id=e["id"], page=page, type=e["type"], pieces=e["pieces"], comparison=comparisons,
+                      reported=metrics, evidence=evidence,
+                      grade_facts=[facts[i] for i in evidence.get("facts", [])])
+        gap = sum(c.get("gap_si_or_deg", 0)/max(abs(targets[k][1]), 1e-9) for k, c in comparisons.items())
+        results.append(((group, grade or "Z", -statuses.count("near"), gap, e["id"]), result))
+    output = {key: [] for key in ("near", "partial", "outside", "context")}
+    for (group, *_), result in sorted(results):
+        if len(output[group]) < args.limit:
+            output[group].append(result)
+    return output
+
+
+def parser():
+    cli = argparse.ArgumentParser(description=__doc__)
+    commands = cli.add_subparsers(dest="motion", required=True)
+    launch = commands.add_parser("launch")
+    launch.add_argument("--range-m", type=float, required=True)
+    launch.add_argument("--range-tol-m", type=float)
+    launch.add_argument("--speed-tol-m-s", type=float)
+    for key in ("release-m", "height-m", "speed-m-s", "max-speed-m-s"):
+        launch.add_argument("--"+key, type=float)
+    launch.add_argument("--angle-deg", type=float, nargs=2, metavar=("LOW", "HIGH"))
+    launch.add_argument("--entry-deg", type=float, nargs=2, help="downward positive at target")
+    lift = commands.add_parser("lift")
+    lift.add_argument("--travel-m", type=float, required=True)
+    lift.add_argument("--travel-tol-m", type=float)
+    lift.add_argument("--time-s", type=float)
+    lift.add_argument("--time-tol-s", type=float)
+    for command in (launch, lift):
+        for key in ("shape", "piece", "type"):
+            command.add_argument("--"+key)
+        command.add_argument("--tolerance", type=float, default=.15, help="relative difference, except angles")
+        command.add_argument("--include-unverified", action="store_true")
+        command.add_argument("--json", action="store_true")
+        command.add_argument("--limit", type=int, default=3, help="per comparison group")
+        command.add_argument("--before", type=int, help="exclusive season")
+    return cli
+
+
+def validate(args):
+    for key, value in vars(args).items():
+        if isinstance(value, float):
+            if not math.isfinite(value) or value < 0 or value > 1e6 or (
+                    "_tol_" not in key and key not in ("tolerance", "release_m", "height_m") and value < 1e-6):
+                raise ValueError(f"invalid {key}")
+        elif isinstance(value, list) and not -90 < value[0] <= value[1] < 90:
+            raise ValueError(f"invalid {key} band")
+    if args.limit < 1 or args.tolerance > 1:
+        raise ValueError("positive limit and tolerance from 0 to 1 required")
+    if args.motion == "launch" and args.speed_tol_m_s is not None and args.speed_m_s is None:
+        raise ValueError("provide speed before its tolerance")
+    if args.motion == "lift" and args.time_tol_s is not None and args.time_s is None:
+        raise ValueError("provide time before its tolerance")
+
+
+def display(report):
+    model = report["model"]
+    print(f"Exploratory search, relative tolerance {report['request']['tolerance']:.1%} unless overridden.")
+    units = {"extension-time": "s", "launch-speed": "m/s", "launch-angle": "deg"}
+    for field, (low, high) in report["targets"].items():
+        target = f"{low:g} to {high:g}" if low != high else f"{low:g}"
+        print(f"  {field} {target} +/- {report['tolerances'][field]:g} {units.get(field, 'm')}")
+    print(model["assumptions"])
+    if "mean_speed_m_s" in model:
+        print(f"Required average speed {model['mean_speed_m_s']:.2f} m/s")
+    if "samples" in model:
+        print(model["status"])
+        for arc in model["samples"]:
+            print("  {angle_deg:.1f} deg at {speed_m_s:.2f} m/s, flight {flight_s:.2f} s, "
+                  "entry {entry_down_deg:.1f} deg down, peak to target {max_height_to_target_m:.2f} m".format(**arc))
+    print(report["caution"])
+    labels = {"near": "Within tolerance on all requested metrics", "partial": "Partial or interval leads",
+              "outside": "Outside tolerance", "context": "Related designs without a close measurement"}
+    for group, hits in report["precedents"].items():
+        if not hits:
+            if group == "near":
+                print("No direct numeric match.")
+            continue
+        print("\n"+labels[group])
+        for hit in hits:
+            evidence = hit["evidence"]
+            print(f"  {hit['id']}  [{evidence.get('grade', '?')}]  {hit['type']}")
+            print("    "+hit["page"])
+            print("    "+", ".join(k+" "+v["status"] for k, v in hit["comparison"].items()))
+            links = set()
+            for field in hit["comparison"]:
+                for obs in hit["reported"].get(field, []):
+                    actual = obs["value_si_or_deg"]
+                    lo, hi = report["targets"][field]
+                    unit = units.get(field, "m")
+                    delta = f" ({actual-lo:+.5g} {unit})" if lo == hi else ""
+                    print(f"    {actual:g} {unit}{delta}  "+obs["fact"]["text"])
+                    links.update(obs["fact"]["sources"])
+            print("    "+evidence.get("reason", "No evidence review."))
+            for fact in hit["grade_facts"]:
+                links.update(fact["sources"])
+            for source in sorted(links):
+                print("    "+source)
+    print("\nNext test  "+report["prototype"])
+
+
+def main():
+    cli = parser()
+    args = cli.parse_args()
+    try:
+        validate(args)
+        targets, model = requirements(args)
+    except ValueError as exc:
+        cli.error(str(exc))
+    seasons = compendium.seasons()
+    examples = (e for r in compendium.robots().values() for e in compendium.examples(r, seasons[r["season"]]))
+    checks = ("Measure exit speed, release angle and height, then film repeated shots with the actual piece "
+              "at both ends of the range. Record entry angle, misses and recovery." if args.motion == "launch" else
+              "Verify the revision and load. Time repeated loaded strokes and check peak current and holding.")
+    report = dict(request=vars(args), model=model, targets=targets, tolerances=tolerances(args, targets),
+                  precedents=search(examples, args, targets),
+                  caution="Grades apply to the cited mechanism only. Verify revision and reference points. "
+                          "The comparisons do not test trajectory feasibility or prove fit.",
+                  prototype=checks)
+    if args.json:
+        print(json.dumps(report, allow_nan=False))
+    else:
+        display(report)
+
+
+if __name__ == "__main__":
+    main()

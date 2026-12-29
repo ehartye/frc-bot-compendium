@@ -491,6 +491,18 @@
       "url": "https://www.chiefdelphi.com/t/436653",
       "publisher": "chiefdelphi.com",
       "read": "2026-11-25"
+    },
+    "s82": {
+      "title": "FRC 2910, Simultaneous 3-Piece Autos, 4/16/23",
+      "url": "https://www.youtube.com/watch?v=GRmIriirBhg",
+      "publisher": "FRC Team 2910: Jack in the Bot",
+      "read": "2026-12-29"
+    },
+    "s83": {
+      "title": "FRC 2910, Auto-aligned Cone Scoring, 4/16/23",
+      "url": "https://www.youtube.com/watch?v=rHTqhPOUpqc",
+      "publisher": "FRC Team 2910: Jack in the Bot",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -1574,6 +1586,14 @@
           "src": [
             "s56"
           ]
+        },
+        {
+          "text": "In the team's auto-aligned cone scoring demonstration, the red robot approaches the grid with a cone and reaches out to a high node (1:03–1:08).",
+          "basis": "observer",
+          "src": [
+            "s83",
+            "s31"
+          ]
         }
       ],
       "design_types": [
@@ -1586,11 +1606,10 @@
       ],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions PhotonVision and Orange Pi 5 in describing the design (AprilTag localization with time of flight cone sensing). Use on the robot remains unverified.",
+          "grade": "C",
+          "reason": "The team identifies the alignment mode on this design. The clip cannot identify the camera inputs or distinguish the two identical builds.",
           "facts": [
-            0,
-            1
+            5
           ]
         }
       }
@@ -1644,15 +1663,23 @@
           "src": [
             "s7"
           ]
+        },
+        {
+          "text": "In the team's simultaneous autonomous demonstration, the red robot crosses the bump, takes a cube and returns to the grid (0:04–0:10).",
+          "basis": "observer",
+          "src": [
+            "s82",
+            "s7"
+          ]
         }
       ],
       "design_types": [],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The design description (PathPlanner trajectories with custom command scheduling) alone cannot establish live operation.",
+          "grade": "C",
+          "reason": "The robots shared the competition design. The run demonstrates an autonomous path without isolating the scheduler or identifying which chassis ran it.",
           "facts": [
-            0
+            4
           ]
         }
       }
@@ -1944,17 +1971,17 @@
         "src": "s5"
       },
       {
-        "what": "Bump-side three-piece auto (not watched)",
+        "what": "FRC 2910, Simultaneous 3-Piece Autos, 4/16/23",
         "url": "https://youtu.be/GRmIriirBhg",
         "format": "video",
-        "state": "listed",
+        "state": "opened",
         "src": "s7"
       },
       {
-        "what": "Automatic cone scoring (not watched)",
+        "what": "FRC 2910, Auto-aligned Cone Scoring, 4/16/23",
         "url": "https://youtu.be/rHTqhPOUpqc",
         "format": "video",
-        "state": "listed",
+        "state": "opened",
         "src": "s31"
       },
       {

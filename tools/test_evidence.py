@@ -21,14 +21,18 @@ class EvidenceReviewTest(unittest.TestCase):
             (2021, 971, "Drivetrain", "C", "inconsistent autonomous driving on concrete"),
             (2021, 254, "West Coast drive", "D", "two-speed gearbox"),
             (2021, 1574, "Drive", "C", "turns in place on the gym floor"),
-            (2022, 6328, "Climber", "D", "Single-stage telescopes"),
+            (2022, 6328, "Climber", "C", "Greater Boston recap"),
+            (2022, 67, "Shooter", "B", "0:12–0:14 and 0:24–0:26"),
+            (2022, 624, "Ball rejection", "D", "Added after the first district"),
             (2022, 6328, "Vision and odometry", "A", "rotation-corrected Zebra"),
             (2022, 1706, "Shooter", "A", "33 scored and 4 missed in teleop of one match"),
             (2023, 5727, "Arm", "B", "9 or more cycles a match"),
             (2024, 1778, "Climbers", "B", "climbed for three matches"),
+            (2024, 6328, "Auto align for amp and climb", "C", "climb auto-align demonstration"),
             (2025, 3683, "Deep cage climb", "C", "helped secure the barge ranking point"),
             (2025, 111, "Reef localization", "C", "stationary at the reef"),
             (2026, 7769, "Harpoon climber", "D", "hook was off"),
+            (2026, 6329, "Drum shooter", "B", "Roman II on the practice field"),
         ]:
             with self.subTest(year=year, team=team, name=name):
                 m = mechanism(year, team, name)
@@ -36,6 +40,18 @@ class EvidenceReviewTest(unittest.TestCase):
                 self.assertEqual(assessment["grade"], grade)
                 linked = [m["facts"][i] for i in assessment["facts"]]
                 self.assertTrue(any(detail in f["text"] and f["src"] for f in linked))
+
+    def test_design_limits_and_observations_have_separate_citations(self):
+        m = mechanism(2024, 254, "Shooter")
+        e = m["engineering"]
+        limits = {metric["id"]: m["facts"][metric["fact"]] for metric in e["metrics"]
+                  if metric["id"].startswith("launch-angle-")}
+        self.assertEqual({key: (x["value"], x["unit"]) for key, x in limits.items()},
+                         {"launch-angle-min": (10, "deg"), "launch-angle-max": (50, "deg")})
+        self.assertTrue(all(x["basis"] == "team" and x["src"] for x in limits.values()))
+        observations = [m["facts"][i] for i in e["evidence"]["facts"]]
+        self.assertTrue(any("Newton finals" in x["text"] for x in observations))
+        self.assertFalse(any(x in observations for x in limits.values()))
 
     def test_climb_estimates_retain_both_configurations(self):
         m = mechanism(2025, 1678, "Climber")

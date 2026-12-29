@@ -365,6 +365,12 @@
       "url": "https://www.youtube.com/shorts/8YzjC43fl3Y",
       "publisher": "YouTube",
       "read": "2026-12-28"
+    },
+    "s61": {
+      "title": "FRC6328 2024 Climb Auto Align #crescendo #robotics",
+      "url": "https://www.youtube.com/shorts/sKqUfEa6F9I",
+      "publisher": "Littleton Robotics",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -925,6 +931,15 @@
           "src": [
             "s39"
           ]
+        },
+        {
+          "text": "Approximate distance in the hand-loaded prototype test. The team reports making nearly every shot",
+          "basis": "team",
+          "src": [
+            "s31"
+          ],
+          "value": 15,
+          "unit": "ft"
         }
       ],
       "cost": [
@@ -958,7 +973,13 @@
           "facts": [
             11
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "shot-distance",
+            "fact": 15
+          }
+        ]
       }
     },
     {
@@ -1145,6 +1166,14 @@
           "src": [
             "s20"
           ]
+        },
+        {
+          "text": "In the team's climb auto-align demonstration, 6328 drives in from outside the practice stage, backs away and approaches the chain again (0:15–0:23).",
+          "basis": "observer",
+          "src": [
+            "s61",
+            "s44"
+          ]
         }
       ],
       "solves": [
@@ -1168,10 +1197,10 @@
       "design_types": [],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The design description (driver-held automatic alignment) alone cannot establish live operation.",
+          "grade": "C",
+          "reason": "The team identifies the alignment routine. The footage shows the approach but gives no pose error or evidence of amp alignment.",
           "facts": [
-            0
+            3
           ]
         }
       }
@@ -1954,10 +1983,10 @@
         "src": "s12"
       },
       {
-        "what": "Auto climb align, video",
+        "what": "FRC6328 2024 Climb Auto Align #crescendo #robotics",
         "url": "https://www.youtube.com/shorts/sKqUfEa6F9I",
         "format": "video",
-        "state": "listed",
+        "state": "opened",
         "src": "s44"
       },
       {
