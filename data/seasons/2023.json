@@ -12,13 +12,25 @@
       "id": "cone",
       "shape": "cone",
       "size": "about 33 cm tall",
-      "compliance": "semi-rigid"
+      "compliance": "semi-rigid",
+      "physical": {
+        "shape": "cone",
+        "dimensions_mm": {
+          "height": 330
+        }
+      }
     },
     {
       "id": "cube",
       "shape": "inflatable cube",
       "size": "about 24 cm",
-      "compliance": "soft"
+      "compliance": "soft",
+      "physical": {
+        "shape": "cube",
+        "dimensions_mm": {
+          "length": 240
+        }
+      }
     }
   ],
   "phases": [

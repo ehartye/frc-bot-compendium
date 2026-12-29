@@ -12,13 +12,26 @@
       "id": "coral",
       "shape": "pipe",
       "size": "11 7/8 in long, 4 1/2 in outside",
-      "compliance": "rigid"
+      "compliance": "rigid",
+      "physical": {
+        "shape": "tube",
+        "dimensions_mm": {
+          "length": 301.625,
+          "outer_diameter": 114.3
+        }
+      }
     },
     {
       "id": "algae",
       "shape": "ball",
       "size": "16 1/4 in diameter",
-      "compliance": "soft"
+      "compliance": "soft",
+      "physical": {
+        "shape": "sphere",
+        "dimensions_mm": {
+          "diameter": 412.75
+        }
+      }
     }
   ],
   "phases": [

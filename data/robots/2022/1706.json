@@ -451,7 +451,50 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "reduce-turning",
+            "facts": [
+              0,
+              2
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "multi-side",
+            "facts": [
+              0,
+              2
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "double-intake",
+            "facts": [
+              0,
+              2
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0,
+            2
+          ],
+          "reason": "The team describes operating both intakes in the Hopper division and identifies awkward driver controls."
+        },
+        "metrics": [
+          {
+            "id": "pickup-rotation",
+            "fact": 0
+          }
+        ]
+      }
     },
     {
       "name": "Indexer",

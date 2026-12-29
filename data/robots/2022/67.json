@@ -244,6 +244,13 @@
           "src": [
             "s9"
           ]
+        },
+        {
+          "text": "The team described collecting cargo from two sides while maneuvering on swerve.",
+          "basis": "team",
+          "src": [
+            "s5"
+          ]
         }
       ],
       "design_types": [
@@ -259,7 +266,44 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "reduce-turning",
+            "facts": [
+              3,
+              5
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "multi-side",
+            "facts": [
+              3,
+              5
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "double-intake",
+            "facts": [
+              3,
+              5
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            3,
+            5
+          ],
+          "reason": "The team describes using both intakes and favoring one side. It gives no pickup success rate."
+        }
+      }
     },
     {
       "name": "Indexer",

@@ -12,7 +12,16 @@
       "id": "note",
       "shape": "torus ring",
       "size": "14 in outside, 10 in inside, 2 in thick",
-      "compliance": "foam"
+      "compliance": "foam",
+      "physical": {
+        "shape": "torus",
+        "dimensions_mm": {
+          "outer_diameter": 355.6,
+          "inner_diameter": 254,
+          "thickness": 50.8
+        },
+        "material": "foam"
+      }
     }
   ],
   "phases": [
