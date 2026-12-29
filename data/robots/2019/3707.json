@@ -75,7 +75,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The code describes drive commands and configuration. Hardware response remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Scoring elevator",
@@ -101,7 +110,32 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "guided-lift",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "raise-tool",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The account mentions rails in describing the design (guided vertical carriage). Positioning under power remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [],

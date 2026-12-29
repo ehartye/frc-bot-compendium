@@ -15,7 +15,15 @@ FRC robot design examples from 2017 through 2026. Ranked seasons include the top
 
 Python 3.14 or newer, standard library only.
 
-## Search by engineering problem
+## Compare mechanisms on the site
+
+In [Find a design example](https://ehartye.github.io/frc-bot-compendium/#find), choose **acquire**, then open **Engineering filters** and select **reduce turning** and **double intake**. Under **Game piece & size**, choose **diameter** and enter 240 to 242 mm. Pin the 2022 examples from teams 67 and 1706 and select **Compare**. Only 1706 reports a pickup rotation. Expand **Check facts** to see the basis and source of a label. Unknown means there is no matching evidence in this record.
+
+Pins stay on the page while you clear filters or switch seasons. Pin up to three mechanisms. On a narrow screen, scroll the comparison sideways. Decisions appear in search and link to the robot page.
+
+The static site loads `data/search.json` on demand and fetches the selected seasons' public examples for comparisons. Its exact filters use the same categories and inclusive dimensions as local search. Browser keyword ranking differs from SQLite. Run `python -m unittest discover -s tools` to check the data and exports. With Node.js installed, the suite also compares browser filters with SQLite.
+
+## Search locally by engineering problem
 
 Use Python with SQLite FTS5 enabled. Run the first command after changing the records. It builds a fresh database in the ignored `local/` directory and replaces `local/discovery.sqlite` only after a successful build.
 

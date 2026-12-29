@@ -425,7 +425,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions aluminum and wheel in describing the design (swerve). Chassis motion remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Clutch intake",
@@ -471,7 +480,32 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "problems": [
+          {
+            "id": "reuse-actuator",
+            "facts": [
+              2
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "shared-drive",
+            "facts": [
+              2
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions sprocket in describing the design (rigid deployed intake with a compliant drive). Pickup remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Two-part conveyor with IR sensors",
@@ -570,7 +604,39 @@
             4
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "reuse-actuator",
+            "facts": [
+              0
+            ]
+          },
+          {
+            "id": "meter-feed",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "shared-drive",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The dimension (10 mm) helps describe the design (belt conveyor, horizontal and vertical). It cannot establish a handoff.",
+          "facts": [
+            0,
+            4
+          ]
+        }
+      }
     },
     {
       "name": "Turret",
@@ -661,7 +727,32 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "rotating-tool",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "vary-shot",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions gearbox in describing the design (turret with more than one rotation). Positioning under power remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Shooter and hood",
@@ -735,7 +826,32 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "failures": [
+          {
+            "id": "piece-escape",
+            "facts": [
+              4
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "variable-range",
+            "facts": [
+              4
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The reveal account describes bounce-outs from different shooting positions.",
+          "facts": [
+            4
+          ]
+        }
+      }
     },
     {
       "name": "Shooting simulation",
@@ -798,7 +914,40 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "failures": [
+          {
+            "id": "piece-escape",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "variable-range",
+            "facts": [
+              2
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "vary-shot",
+            "facts": [
+              2
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (physics simulation fitted to polynomials) alone cannot establish a scoring attempt.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Truss reactor climber",
@@ -864,7 +1013,24 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "hook-lift",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "Testing used an improvised truss. Competition performance is unresolved.",
+          "facts": [
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Climb aiming camera",
@@ -908,7 +1074,33 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "feedback-control",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "track-position",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions rubber and tube in describing the design (deployed camera arm). Endgame use remains unverified.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Position tracker and skid detection",
@@ -973,7 +1165,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions encoders in describing the design (odometry, gyro and Limelight fusion). Use on the robot remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Fault checks and LEDs",
@@ -1014,7 +1215,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions encoders and sensors in describing the design (periodic self-checks with driver lights). Use on the robot remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Corner guards",
@@ -1032,7 +1242,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The photograph documents the guards. Their response to an impact is unclear.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

@@ -256,7 +256,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (beltless swerve (Thrifty beta)) alone cannot establish driving.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Front and back intakes",
@@ -313,7 +322,25 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "roller-intake",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (two roller intakes) alone cannot establish a pickup.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Differential shooter",
@@ -345,7 +372,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Kraken in describing the design (two-speed side-to-side wheel shooter). Scoring remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Shooter hood",
@@ -391,7 +427,17 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions feedforward in describing the design (rack-and-pinion hood). Positioning under power remains unverified.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Handoff",
@@ -431,7 +477,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions rollers in describing the design (shooter-to-carriage roller handoff). Piece transfer remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Elevator and carriage",
@@ -509,7 +564,33 @@
             2
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "guided-lift",
+            "facts": [
+              2
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "raise-tool",
+            "facts": [
+              2
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions gearbox and tubes in describing the design (belt-driven elevator with roller carriage). Positioning under power remains unverified.",
+          "facts": [
+            0,
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Vision and odometry",
@@ -568,7 +649,17 @@
             2
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Limelights and AprilTags in describing the design (Limelight pose, note detection and odometry). Use on the robot remains unverified.",
+          "facts": [
+            0,
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Plate structure",
@@ -601,7 +692,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "B",
+          "reason": "The team reports the structure survived the season without structural failure. Impact loads are unknown.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Climber",
@@ -622,7 +722,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (Thrifty climber kit) alone cannot establish a completed maneuver.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

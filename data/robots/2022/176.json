@@ -133,7 +133,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (tank) alone cannot establish driving.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Four-bar intake",
@@ -191,7 +200,40 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "conditions": [
+          {
+            "id": "bumper-crossing",
+            "facts": [
+              2
+            ]
+          }
+        ],
+        "failures": [
+          {
+            "id": "structural-damage",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "protect-motion",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team reports experimenting with compression to get the ball over the bumper.",
+          "facts": [
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Tunnel",
@@ -236,7 +278,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions NEOs and belts in describing the design (belt feed). Piece transfer remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Color sensors and LED strips",
@@ -302,7 +353,17 @@
             2
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The specification (2 sensors) helps describe the design (sensor feedback to drivers). It cannot establish live operation.",
+          "facts": [
+            0,
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Turret",
@@ -370,7 +431,33 @@
             3
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "rotating-tool",
+            "facts": [
+              3
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "vary-shot",
+            "facts": [
+              3
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The specification (4 sections) helps describe the design (turret with Limelight). It cannot establish powered movement.",
+          "facts": [
+            0,
+            3
+          ]
+        }
+      }
     },
     {
       "name": "Shooter",
@@ -435,7 +522,16 @@
             3
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "reason": "The team observed wheel expansion during shooting while experimenting with hardness.",
+          "facts": [
+            3
+          ]
+        }
+      }
     },
     {
       "name": "Climber",
@@ -513,7 +609,31 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "guided-lift",
+            "facts": [
+              0
+            ]
+          },
+          {
+            "id": "hook-lift",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The specification (15 degrees) helps describe the design (pivoting elevator with fixed hooks). It cannot establish a completed maneuver.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     }
   ],
   "decisions": [

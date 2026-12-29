@@ -268,7 +268,17 @@
             2
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The dimension (25 mm) helps describe the design (one-piece machined plate chassis). It cannot establish service under load.",
+          "facts": [
+            0,
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Under-bumper intake (regional robot)",
@@ -320,7 +330,25 @@
             2
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "roller-intake",
+            "facts": [
+              2
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Rollers in describing the design (under-the-bumper intake on low-friction sliders). Pickup remains unverified.",
+          "facts": [
+            0,
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Fixed shooter (reveal and regional robot)",
@@ -377,7 +405,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions rollers and motors in describing the design (two-roller shooter without a pivot). Scoring remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Climber (regional robot)",
@@ -435,7 +472,30 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "protect-motion",
+            "facts": [
+              2
+            ]
+          }
+        ],
+        "metrics": [
+          {
+            "id": "gear-ratio",
+            "fact": 1
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Falcon and constant force springs in describing the design (single-hook two-stage climber). Endgame use remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

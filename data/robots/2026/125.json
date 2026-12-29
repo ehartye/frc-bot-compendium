@@ -161,7 +161,17 @@
             3
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions WCP and modules in describing the design (swerve on a trapezoidal frame). Chassis motion remains unverified.",
+          "facts": [
+            0,
+            3
+          ]
+        }
+      }
     },
     {
       "name": "Intake",
@@ -230,7 +240,40 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "failures": [
+          {
+            "id": "structural-damage",
+            "facts": [
+              2
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "protect-motion",
+            "facts": [
+              2
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "roller-intake",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The dimension (3 in) helps describe the design (four-bar drum-roller intake). It cannot establish a pickup.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Hopper",
@@ -253,7 +296,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (hopper mounted on the bumpers) alone cannot establish retention under load.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Dye rotor",
@@ -301,7 +353,24 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "failures": [
+          {
+            "id": "jam",
+            "facts": [
+              2
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The piece count (11 balls) helps describe the design (coaxial dye rotor). It cannot establish a handoff.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Turret",
@@ -347,7 +416,32 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "rotating-tool",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "vary-shot",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions belt and gear in describing the design (single-motor turret). Positioning under power remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Shooter",
@@ -402,7 +496,17 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The dimension (3 in) helps describe the design (three-motor flywheel shooter with hood). It cannot establish a scoring attempt.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Robot desires class",
@@ -455,7 +559,17 @@
             2
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions hood in describing the design (trigger-based control with pose-based aiming). Use on the robot remains unverified.",
+          "facts": [
+            0,
+            2
+          ]
+        }
+      }
     }
   ],
   "decisions": [

@@ -377,7 +377,25 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "feedback-control",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions PID and Wheel in describing the design (swerve). Chassis motion remains unverified.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Double intake",
@@ -564,7 +582,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (sensor-staged ball elevator) alone cannot establish a handoff.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Turret",
@@ -624,7 +651,34 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "rotating-tool",
+            "facts": [
+              0,
+              3
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "vary-shot",
+            "facts": [
+              0,
+              3
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team's retrospective compares turret aiming with turning the chassis.",
+          "facts": [
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Adjustable hood",
@@ -663,7 +717,24 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "feedback-control",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions PID in describing the design (fully adjustable hood). Positioning under power remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Shooter",
@@ -730,7 +801,24 @@
             4
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "feedback-control",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "A",
+          "reason": "The team counted makes and misses in teleop for one match. The sample covers that match only.",
+          "facts": [
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Move and shoot",
@@ -826,7 +914,32 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "conditions": [
+          {
+            "id": "variable-range",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "vary-shot",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The report describes some shots while moving above the stated speed. Frequency is unknown.",
+          "facts": [
+            3
+          ]
+        }
+      }
     },
     {
       "name": "Limelight pose",
@@ -883,7 +996,46 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "conditions": [
+          {
+            "id": "off-center",
+            "facts": [
+              2
+            ]
+          },
+          {
+            "id": "variable-range",
+            "facts": [
+              3
+            ]
+          }
+        ],
+        "failures": [
+          {
+            "id": "position-error",
+            "facts": [
+              2
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "track-position",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions pose and gyro in describing the design (Limelight correcting wheel odometry). Use on the robot remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Climber",
@@ -955,7 +1107,30 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "motion-sequence",
+            "facts": [
+              1
+            ]
+          },
+          {
+            "id": "hook-lift",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team gives a rough interval for the pull to high. The timing boundaries vary.",
+          "facts": [
+            3
+          ]
+        }
+      }
     }
   ],
   "decisions": [

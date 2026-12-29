@@ -88,7 +88,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The vendor identifies the swerve design on the champion. Placement alone cannot verify drive performance.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Scoring elevator",
@@ -114,7 +123,32 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "guided-lift",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "raise-tool",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The event image establishes the nested tower behind the handling assembly. Lift travel is unseen.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [],

@@ -130,7 +130,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "reason": "The team reports slow driving before regearing after the first events. The gain remains unclear.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Arm",
@@ -185,7 +194,17 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions rack and pinion and sprocket in describing the design (ball-screw pivoting, telescoping arm). Positioning under power remains unverified.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Intake/Placer",
@@ -303,7 +322,31 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "rotating-tool",
+            "facts": [
+              2
+            ]
+          },
+          {
+            "id": "roller-intake",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions wheels in describing the design (dual-axle compliant wheel intake on a wrist). Pickup remains unverified.",
+          "facts": [
+            0,
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Bash guards",
@@ -353,7 +396,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions sprocket and tubes in describing the design (deployable side guards). Performance under load remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Cone Slammer",
@@ -390,7 +442,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (cone placing attachment) alone cannot establish a scoring attempt.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Assisted alignment",
@@ -432,7 +493,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions sensors in describing the design (camera alignment with piece offset). Use on the robot remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Operator control panel",
@@ -478,7 +548,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (button panel with preset configurations) alone cannot establish live operation.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

@@ -200,7 +200,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (swerve that aims the shooter) alone cannot establish driving.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Vector intake",
@@ -268,7 +277,25 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "roller-intake",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The dimension (9 in) helps describe the design (over-the-bumper vector intake with mecanum wheels). It cannot establish a pickup.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Feeder",
@@ -329,7 +356,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions rollers and motor in describing the design (roller feeder right at the intake). Piece transfer remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Ball rejection",
@@ -359,7 +395,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (color sensor rejection) alone cannot establish live operation.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Shooter",
@@ -419,7 +464,17 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions rollers in describing the design (fixed two-roller shooter with a two-position hood). Scoring remains unverified.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Vision",
@@ -469,7 +524,40 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "failures": [
+          {
+            "id": "position-error",
+            "facts": [
+              3
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "feedback-control",
+            "facts": [
+              3
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "track-position",
+            "facts": [
+              3
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Limelight in describing the design (co-processor vision on reflective tape). Use on the robot remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Autonomous system",
@@ -494,7 +582,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (web app and ROS path generation) alone cannot establish live operation.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Climber",
@@ -568,7 +665,32 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "support-robot",
+            "facts": [
+              3
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "hook-lift",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "A",
+          "reason": "The team times one match from hangar entry to latch using the match clock.",
+          "facts": [
+            3
+          ]
+        }
+      }
     }
   ],
   "decisions": [

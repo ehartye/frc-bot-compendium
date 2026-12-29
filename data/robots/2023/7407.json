@@ -412,7 +412,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions MK4i and SDS in describing the design (swerve). Chassis motion remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Arm Rotary Joint",
@@ -528,7 +537,24 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "feedback-control",
+            "facts": [
+              4
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team describes unsatisfactory performance without profiling. Results after changing the control are unclear.",
+          "facts": [
+            4
+          ]
+        }
+      }
     },
     {
       "name": "Elevator",
@@ -632,7 +658,22 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "gear-ratio",
+            "fact": 1
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions NEO and gears in describing the design (modified Thrifty elevator used as a linear arm). Positioning under power remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Wrist",
@@ -697,7 +738,22 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "gear-ratio",
+            "fact": 0
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The transmission ratio (80:1) helps describe the design (planetary and printed-gear wrist). It cannot establish powered movement.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Claw",
@@ -817,7 +873,24 @@
             5
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "gear-ratio",
+            "fact": 4
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The dimension (20 in) helps describe the design (gear-linked claw with squish wheels and belts). It cannot establish a pickup.",
+          "facts": [
+            0,
+            2,
+            5
+          ]
+        }
+      }
     },
     {
       "name": "Floor Intake",
@@ -916,7 +989,40 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "floor-pickup",
+            "facts": [
+              5
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "floor",
+            "facts": [
+              5
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "roller-intake",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "Early practice cycles revealed a time saving from cube floor pickup.",
+          "facts": [
+            5
+          ]
+        }
+      }
     },
     {
       "name": "Forks",
@@ -1062,7 +1168,62 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "support-robot",
+            "facts": [
+              10
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "shared-climb",
+            "facts": [
+              10
+            ]
+          },
+          {
+            "id": "after-disable",
+            "facts": [
+              5
+            ]
+          },
+          {
+            "id": "turning",
+            "facts": [
+              7
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "load-spreading",
+            "facts": [
+              4
+            ]
+          }
+        ],
+        "metrics": [
+          {
+            "id": "climb-time",
+            "fact": 1
+          },
+          {
+            "id": "gear-ratio",
+            "fact": 0
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "A successful test used a partner without a battery. Other partner loads remain unverified.",
+          "facts": [
+            10
+          ]
+        }
+      }
     },
     {
       "name": "PhotonVision odometry",
@@ -1122,7 +1283,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "reason": "The February accuracy estimate indicates use without a reference procedure.",
+          "facts": [
+            3
+          ]
+        }
+      }
     },
     {
       "name": "Numpad routing",
@@ -1172,7 +1342,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (operator-selected automatic driving) alone cannot establish live operation.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Landing gear",
@@ -1217,7 +1396,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (drop-down caster wheels) alone cannot establish a completed maneuver.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Printed tube plugs",
@@ -1244,7 +1432,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Onyx in describing the design (printed inserts inside grid-pattern tube). Performance under load remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

@@ -170,7 +170,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions MK4i and modules in describing the design (swerve). Chassis motion remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Under-the-bumper intake",
@@ -211,7 +220,38 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "conditions": [
+          {
+            "id": "bumper-crossing",
+            "facts": [
+              0
+            ]
+          },
+          {
+            "id": "limited-clearance",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "share-space",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (under-the-bumper intake with raised bumpers) alone cannot establish a pickup.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Polycord conveyor",
@@ -236,7 +276,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (polycord conveyor) alone cannot establish a handoff.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Pivoting arm",
@@ -291,7 +340,17 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions belts and motors in describing the design (single long arm on a high pivot). Positioning under power remains unverified.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Shooter",
@@ -337,7 +396,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions wheels in describing the design (two-sided stealth wheel shooter). Scoring remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Chameleon climber",
@@ -396,7 +464,32 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "counterbalance",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "assist-lift",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions constant-force spring and motor in describing the design (carbon fiber boat hook climber with spool). Endgame use remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Wood structure",
@@ -430,7 +523,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (mostly wood robot cut on a router) alone cannot establish service under load.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Procedural autonomous",
@@ -462,7 +564,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (routines assembled from pieces) alone cannot establish live operation.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

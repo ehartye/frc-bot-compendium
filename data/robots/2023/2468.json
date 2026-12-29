@@ -159,7 +159,44 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "problems": [
+          {
+            "id": "floor-pickup",
+            "facts": [
+              1
+            ]
+          },
+          {
+            "id": "share-space",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "floor",
+            "facts": [
+              1
+            ]
+          },
+          {
+            "id": "limited-clearance",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The dimension (18 in) helps describe the design (narrow ground roller intake). It cannot establish a pickup.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Arm and wrist",
@@ -205,7 +242,17 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions chain and gear in describing the design (static arm with a wrist). Positioning under power remains unverified.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Cascade",
@@ -268,7 +315,33 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "guided-lift",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "raise-tool",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The angle (57 deg) helps describe the design (tilted two-stage cascade elevator). It cannot establish powered movement.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Presets and piece memory",
@@ -306,7 +379,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (stored state in place of a piece sensor) alone cannot establish live operation.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Path planner",
@@ -333,7 +415,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (clothoid path planner) alone cannot establish live operation.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

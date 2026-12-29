@@ -547,7 +547,22 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "free-speed",
+            "fact": 0
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "Waiting for encoder readings produced an observed boot delay. Drive performance is unquantified.",
+          "facts": [
+            4
+          ]
+        }
+      }
     },
     {
       "name": "Dual intakes",
@@ -652,7 +667,42 @@
             2
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "conditions": [
+          {
+            "id": "multi-side",
+            "facts": [
+              0,
+              6
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "double-intake",
+            "facts": [
+              0,
+              6
+            ]
+          },
+          {
+            "id": "roller-intake",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "Prototype compression trials and later geometry revisions do not establish fifth-version pickup performance.",
+          "facts": [
+            0,
+            3,
+            7
+          ]
+        }
+      }
     },
     {
       "name": "Serializer",
@@ -731,7 +781,17 @@
             4
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Falcon and polycarbonate in describing the design (two-sided funnel with color sorting). Piece transfer remains unverified.",
+          "facts": [
+            0,
+            4
+          ]
+        }
+      }
     },
     {
       "name": "Turret",
@@ -812,7 +872,44 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "rotating-tool",
+            "facts": [
+              0,
+              1
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "vary-shot",
+            "facts": [
+              0,
+              1
+            ]
+          }
+        ],
+        "metrics": [
+          {
+            "id": "angle-travel",
+            "fact": 1
+          },
+          {
+            "id": "gear-ratio",
+            "fact": 2
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (turret on a large thin bearing) alone cannot establish powered movement.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Shooter",
@@ -897,7 +994,26 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "wheel-diameter",
+            "fact": 0
+          },
+          {
+            "id": "angle-travel",
+            "fact": 2
+          }
+        ],
+        "evidence": {
+          "grade": "A",
+          "reason": "An observer counted makes and attempts in one Einstein match. This is a single observer's sample.",
+          "facts": [
+            5
+          ]
+        }
+      }
     },
     {
       "name": "Elevator Climber and Reaction Arm",
@@ -1014,7 +1130,57 @@
             4
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "passive-alignment",
+            "facts": [
+              5
+            ]
+          },
+          {
+            "id": "motion-sequence",
+            "facts": [
+              0
+            ]
+          },
+          {
+            "id": "guided-lift",
+            "facts": [
+              0
+            ]
+          },
+          {
+            "id": "hook-lift",
+            "facts": [
+              4
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "support-robot",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "metrics": [
+          {
+            "id": "climb-time",
+            "fact": 6
+          }
+        ],
+        "evidence": {
+          "grade": "A",
+          "reason": "The team timed from the mid-rung pull. An observer timed from the floor and hangar entry, so the durations describe different intervals.",
+          "facts": [
+            6,
+            8
+          ]
+        }
+      }
     },
     {
       "name": "Stinger",
@@ -1071,7 +1237,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions constant-force springs and tubes in describing the design (passive telescoping arm). Endgame use remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Wrong-ball rejection",
@@ -1142,7 +1317,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions sensors in describing the design (color sensing with aimed ejection). Use on the robot remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Goal tracking",
@@ -1180,7 +1364,24 @@
           "unit": "ms"
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "failures": [
+          {
+            "id": "position-error",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "A tracking failure after wheel slip prompted a change in target selection.",
+          "facts": [
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Shooting on the fly",
@@ -1236,7 +1437,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (turret feedforward plus regression) alone cannot establish live operation.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Autonomous path following",
@@ -1274,7 +1484,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (quintic Hermite splines) alone cannot establish live operation.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

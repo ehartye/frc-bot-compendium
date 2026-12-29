@@ -362,7 +362,17 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The dimension (27 in) helps describe the design (square swerve drive). It cannot establish driving.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Intake",
@@ -471,7 +481,52 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "failures": [
+          {
+            "id": "interference",
+            "facts": [
+              4
+            ]
+          },
+          {
+            "id": "structural-damage",
+            "facts": [
+              4
+            ]
+          },
+          {
+            "id": "stall",
+            "facts": [
+              4
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "protect-motion",
+            "facts": [
+              4
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "roller-intake",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "A bent crash bar stalled the rollers. Performance of the replacement bar remains unclear.",
+          "facts": [
+            4
+          ]
+        }
+      }
     },
     {
       "name": "Hopper",
@@ -541,7 +596,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The specification (4613.4 in3) helps describe the design (expanding hopper with top net and bumper-mounted panels). It cannot establish retention under load.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Indexer",
@@ -596,7 +660,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Kraken X44s and rollers in describing the design (four-wide accelerating roller bed). Piece transfer remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Feeder and Shooter",
@@ -732,7 +805,22 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "angle-travel",
+            "fact": 2
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team gives an approximate spin-up time without a target speed in this timing statement.",
+          "facts": [
+            3
+          ]
+        }
+      }
     },
     {
       "name": "Climber",
@@ -788,7 +876,24 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "hook-lift",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Dyneema and aluminum in describing the design (two pivoting hooks with surgical tubing and spool). Endgame use remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Electrical panel",
@@ -830,7 +935,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (single belly pan, electronics on top) alone cannot establish service under load.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Valkyrie software library",
@@ -885,7 +999,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "reason": "The script processes actual match logs to analyze scoring and flywheel behavior.",
+          "facts": [
+            2
+          ]
+        }
+      }
     }
   ],
   "decisions": [

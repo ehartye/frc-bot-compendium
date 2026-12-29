@@ -248,7 +248,22 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "free-speed",
+            "fact": 0
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The speed figure for the drivebase is theoretical. Loaded travel remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Intake",
@@ -353,7 +368,46 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "center-piece",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "passive-alignment",
+            "facts": [
+              0
+            ]
+          },
+          {
+            "id": "roller-intake",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "failures": [
+          {
+            "id": "structural-damage",
+            "facts": [
+              7
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team describes wear and slippage during pre-Worlds foam roller trials.",
+          "facts": [
+            7
+          ]
+        }
+      }
     },
     {
       "name": "L1 bar",
@@ -399,7 +453,33 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "hold-piece",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "failures": [
+          {
+            "id": "piece-escape",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Kraken X44 and polycarbonate in describing the design (carbon fiber blocking bar on the intake). Scoring remains unverified.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Indexer",
@@ -473,7 +553,25 @@
             3
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "failures": [
+          {
+            "id": "jam",
+            "facts": [
+              2
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions beam break and wheels in describing the design (star and flex wheel indexer). Piece transfer remains unverified.",
+          "facts": [
+            0,
+            3
+          ]
+        }
+      }
     },
     {
       "name": "Elevator",
@@ -553,7 +651,46 @@
             2
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "counterbalance",
+            "facts": [
+              2
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "assist-lift",
+            "facts": [
+              2
+            ]
+          }
+        ],
+        "failures": [
+          {
+            "id": "drive-skip",
+            "facts": [
+              3
+            ]
+          }
+        ],
+        "metrics": [
+          {
+            "id": "extension-time",
+            "fact": 0
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team reports time to full height without specifying the load.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Pivot",
@@ -618,7 +755,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (chain-driven cantilevered pivot on the carriage) alone cannot establish powered movement.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "End effector",
@@ -707,7 +853,32 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "problems": [
+          {
+            "id": "floor-pickup",
+            "facts": [
+              3
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "floor",
+            "facts": [
+              3
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Kraken X60 in describing the design (single-motor coral and algae end effector). Scoring remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Climber",
@@ -782,7 +953,30 @@
             2
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "support-robot",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "metrics": [
+          {
+            "id": "climb-time",
+            "fact": 1
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team gives a full lift duration without a timing procedure.",
+          "facts": [
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Pi Motel",
@@ -847,7 +1041,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions AprilTags and modules in describing the design (AprilTag cameras on four Rock 5C computers). Use on the robot remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Underside electronics",
@@ -883,7 +1086,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (electronics facing the floor behind removable panels) alone cannot establish service under load.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

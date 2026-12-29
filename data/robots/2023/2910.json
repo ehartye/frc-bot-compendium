@@ -763,7 +763,39 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "failures": [
+          {
+            "id": "position-error",
+            "facts": [
+              5
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "turning",
+            "facts": [
+              5
+            ]
+          }
+        ],
+        "metrics": [
+          {
+            "id": "gear-ratio",
+            "fact": 2
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team reports correcting drift and retuning after gear changes. The crossing time elsewhere is a target.",
+          "facts": [
+            5,
+            6
+          ]
+        }
+      }
     },
     {
       "name": "Telescoping arm",
@@ -900,7 +932,34 @@
             8
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "guided-lift",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "raise-tool",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Dyneema and belt in describing the design (two-stage cascade telescope). Positioning under power remains unverified.",
+          "facts": [
+            0,
+            7,
+            8
+          ]
+        }
+      }
     },
     {
       "name": "Arm pivot",
@@ -1018,7 +1077,24 @@
             3
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "gear-ratio",
+            "fact": 0
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The transmission ratio (110:1) helps describe the design (chain-driven rear shoulder on a dead axle). It cannot establish powered movement.",
+          "facts": [
+            0,
+            1,
+            3
+          ]
+        }
+      }
     },
     {
       "name": "Wrist",
@@ -1102,7 +1178,31 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "gear-ratio",
+            "fact": 0
+          }
+        ],
+        "patterns": [
+          {
+            "id": "rotating-tool",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The transmission ratio (40:1) helps describe the design (belt-driven wrist with its motor on the intake). It cannot establish powered movement.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Intake",
@@ -1193,7 +1293,24 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "roller-intake",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions rollers in describing the design (dead axle roller intake for both pieces). Pickup remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "A-frame superstructure and brass bar",
@@ -1277,7 +1394,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The dimension (17 in) helps describe the design (box tube A-frame with front ballast). It cannot establish service under load.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Arm homing and LEDs",
@@ -1348,7 +1474,17 @@
             3
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions LEDs and motors in describing the design (button homing on motor encoders). Use on the robot remains unverified.",
+          "facts": [
+            0,
+            3
+          ]
+        }
+      }
     },
     {
       "name": "Vision and automatic cone scoring",
@@ -1430,7 +1566,17 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions PhotonVision and Orange Pi 5 in describing the design (AprilTag localization with time of flight cone sensing). Use on the robot remains unverified.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Autonomous software",
@@ -1483,7 +1629,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (PathPlanner trajectories with custom command scheduling) alone cannot establish live operation.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Wiring",
@@ -1533,7 +1688,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions sensor and motor in describing the design (soldered wiring with connectors only at the arm). Performance under load remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

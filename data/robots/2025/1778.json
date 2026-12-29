@@ -470,7 +470,25 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "roller-intake",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (wide ground intake with centering wheels and handoff to an arm) alone cannot establish a pickup.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Elevator",
@@ -553,7 +571,32 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "guided-lift",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "raise-tool",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (internal belted continuous elevator) alone cannot establish powered movement.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Arm and manipulator",
@@ -662,7 +705,27 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "gear-ratio",
+            "fact": 0
+          },
+          {
+            "id": "gear-ratio",
+            "fact": 1
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The transmission ratio (64.5:1) helps describe the design (rotating arm with a roller manipulator). It cannot establish powered movement.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Auto align and vision",
@@ -715,7 +778,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions PhotonVision and Orange Pi in describing the design (full-field pose estimate with driver-confirmed auto align). Use on the robot remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Monolithic state machine",
@@ -749,7 +821,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions rollers in describing the design (one state machine for every subsystem). Use on the robot remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

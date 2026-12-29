@@ -177,7 +177,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team specifies MK4i modules, Falcon motors and the L2 drive ratio. These details describe the drivetrain hardware only.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Double intake",
@@ -402,7 +411,25 @@
             2
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "center-piece",
+            "facts": [
+              2
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions NEO 550s and rollers in describing the design (two-zone centering ball elevator). Piece transfer remains unverified.",
+          "facts": [
+            0,
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Shooter",
@@ -463,7 +490,17 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Falcon and roller in describing the design (flywheel shooter with a second set of opposite-spinning wheels). Scoring remains unverified.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Climber",
@@ -534,7 +571,17 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Falcon in describing the design (windmill climber with pneumatic latches). Endgame use remains unverified.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     }
   ],
   "decisions": [

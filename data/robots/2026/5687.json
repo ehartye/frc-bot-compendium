@@ -351,7 +351,38 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "reuse-actuator",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "shared-drive",
+            "facts": [
+              1
+            ]
+          },
+          {
+            "id": "roller-intake",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team observed motor slowdown while varying compression.",
+          "facts": [
+            3
+          ]
+        }
+      }
     },
     {
       "name": "Belt floor",
@@ -410,7 +441,16 @@
             2
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "reason": "The team describes improved volley consistency after leaving gaps between belts.",
+          "facts": [
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Drum shooter",
@@ -480,7 +520,17 @@
             3
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions roller in describing the design (coated drum with rotating hood). Scoring remains unverified.",
+          "facts": [
+            0,
+            3
+          ]
+        }
+      }
     },
     {
       "name": "C++ code",
@@ -532,7 +582,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The specification (1.5 ms) helps describe the design (state tracking and shot calculator). It cannot establish live operation.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Frame",
@@ -557,7 +616,24 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "conditions": [
+          {
+            "id": "under-defense",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (wide frame) alone cannot establish service under load.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

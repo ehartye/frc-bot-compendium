@@ -420,7 +420,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions MK4 and SDS in describing the design (swerve). Chassis motion remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Lift",
@@ -497,7 +506,46 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "counterbalance",
+            "facts": [
+              1,
+              5
+            ]
+          },
+          {
+            "id": "guided-lift",
+            "facts": [
+              2
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "assist-lift",
+            "facts": [
+              1,
+              5
+            ]
+          },
+          {
+            "id": "raise-tool",
+            "facts": [
+              2
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team describes using the lift for L4 and barge tasks only.",
+          "facts": [
+            6
+          ]
+        }
+      }
     },
     {
       "name": "Arm",
@@ -550,7 +598,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Kraken X44 in describing the design (pivoting arm on the elevator carriage). Positioning under power remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Cycloidal",
@@ -608,7 +665,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions pivot in describing the design (custom cycloidal gearbox). Positioning under power remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Coral Intake",
@@ -745,7 +811,25 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "roller-intake",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Kraken X60 and rollers in describing the design (floor roller intake with re-orienting belt). Pickup remains unverified.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Algae Intake",
@@ -823,7 +907,24 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "roller-intake",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Kraken X44 and pivot in describing the design (two counter-rotating floor rollers). Pickup remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "End-Effector",
@@ -902,7 +1003,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (internal coral gripper with algae rollers) alone cannot establish a pickup.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Climb",
@@ -966,7 +1076,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Kraken X44 in describing the design (winched cage intake with one-way latches). Endgame use remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Avionics",
@@ -998,7 +1117,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (custom power and CAN boards) alone cannot establish service under load.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Automated scoring",
@@ -1061,7 +1189,24 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "conditions": [
+          {
+            "id": "variable-range",
+            "facts": [
+              3
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Limelight 4s in describing the design (Limelight alignment with scripted sequences). Use on the robot remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Lua configuration",
@@ -1106,7 +1251,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "reason": "The team compares actual build times on different computers. This concerns software builds only.",
+          "facts": [
+            1
+          ]
+        }
+      }
     }
   ],
   "decisions": [

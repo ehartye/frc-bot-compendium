@@ -508,7 +508,24 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "roller-intake",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team identifies the roller motors in use at its first event.",
+          "facts": [
+            3
+          ]
+        }
+      }
     },
     {
       "name": "Hopper",
@@ -540,7 +557,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (unpowered sliding hopper) alone cannot establish retention under load.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Roller floor and indexer",
@@ -642,7 +668,32 @@
             4
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "share-space",
+            "facts": [
+              3
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "limited-clearance",
+            "facts": [
+              3
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team reports the relative running speeds in February before the first event.",
+          "facts": [
+            4
+          ]
+        }
+      }
     },
     {
       "name": "Shooter",
@@ -735,7 +786,16 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "reason": "The report compares range spread with earlier footage after a feed change.",
+          "facts": [
+            6
+          ]
+        }
+      }
     },
     {
       "name": "Automatic aiming",
@@ -805,7 +865,33 @@
             2
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "failures": [
+          {
+            "id": "position-error",
+            "facts": [
+              3
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "track-position",
+            "facts": [
+              3
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions PhotonVision and Orange Pi in describing the design (pose-based turn-to-aim with AprilTag cameras). Use on the robot remains unverified.",
+          "facts": [
+            0,
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Driver LEDs",
@@ -834,7 +920,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (LED shift countdown) alone cannot establish live operation.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Swerve drive",
@@ -877,7 +972,32 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "share-space",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "limited-clearance",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team reports no disruption to feeding from the module. This addresses packaging only.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Autonomous routines",
@@ -925,7 +1045,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Pigeon in describing the design (planned paths with tilt recovery). Use on the robot remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

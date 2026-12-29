@@ -475,7 +475,22 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "robot-weight",
+            "fact": 7
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions MK4i and SDS in describing the design (swerve with two drive motors per module). Chassis motion remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Continuous belt elevator",
@@ -613,7 +628,47 @@
             6
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "failures": [
+          {
+            "id": "structural-damage",
+            "facts": [
+              3,
+              8
+            ]
+          }
+        ],
+        "metrics": [
+          {
+            "id": "gear-ratio",
+            "fact": 0
+          }
+        ],
+        "patterns": [
+          {
+            "id": "guided-lift",
+            "facts": [
+              2
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "raise-tool",
+            "facts": [
+              2
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team compares bent aluminum stops with stainless replacements that held.",
+          "facts": [
+            8
+          ]
+        }
+      }
     },
     {
       "name": "Virtual non-parallel four-bar arm",
@@ -692,7 +747,17 @@
             4
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Sprockets and gears in describing the design (chain virtual four-bar with a roller claw). Positioning under power remains unverified.",
+          "facts": [
+            0,
+            4
+          ]
+        }
+      }
     },
     {
       "name": "Cube intake",
@@ -747,7 +812,25 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "roller-intake",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Lexan and Rollers in describing the design (pass-through cube intake). Pickup remains unverified.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Button board and auto drive",
@@ -846,7 +929,24 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "problems": [
+          {
+            "id": "track-position",
+            "facts": [
+              3
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The specification (27 buttons) helps describe the design (operator-selected auto drive with on-the-fly trajectories). It cannot establish live operation.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

@@ -339,7 +339,34 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "gear-ratio",
+            "fact": 2
+          },
+          {
+            "id": "gear-ratio",
+            "fact": 3
+          }
+        ],
+        "patterns": [
+          {
+            "id": "roller-intake",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The account describes cube pickup at the first event. Cone pickup depends on a later roller.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Carbon fiber arm",
@@ -449,7 +476,26 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "gear-ratio",
+            "fact": 3
+          },
+          {
+            "id": "gear-ratio",
+            "fact": 5
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team reports experience with the joints under different axial loads.",
+          "facts": [
+            7
+          ]
+        }
+      }
     },
     {
       "name": "Claw",
@@ -517,7 +563,22 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "gear-ratio",
+            "fact": 0
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team compares how well different tooth depths held on the printed gears.",
+          "facts": [
+            3
+          ]
+        }
+      }
     },
     {
       "name": "Drivetrain",
@@ -543,7 +604,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions MK4i and L2 in describing the design (swerve). Chassis motion remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Node targeting",
@@ -611,7 +681,16 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "reason": "The team describes driver experience with tape tracking compared with tags.",
+          "facts": [
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Arm states",
@@ -638,7 +717,32 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "problems": [
+          {
+            "id": "protect-motion",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "motion-sequence",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (nested switch statement for arm motion) alone cannot establish live operation.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Driver-station PCB",
@@ -672,7 +776,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (custom input board at the driver station) alone cannot establish live operation.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Frame and layout",
@@ -723,7 +836,22 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "robot-weight",
+            "fact": 0
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The weight or load (87 lb) helps describe the design (compact frame with the battery as counterweight). It cannot establish service under load.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Ten-motor swerve (offseason)",
@@ -814,7 +942,26 @@
             2
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "free-speed",
+            "fact": 0
+          },
+          {
+            "id": "robot-weight",
+            "fact": 6
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The post-championship figure is calculated free speed. Loaded driving remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

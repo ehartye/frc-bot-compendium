@@ -314,7 +314,38 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "share-space",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "limited-clearance",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "metrics": [
+          {
+            "id": "drive-speed",
+            "fact": 0
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The speed (16 ft/s) helps describe the design (swerve, two modules with inverted motors). It cannot establish driving.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Chassis and tower",
@@ -394,7 +425,22 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "robot-weight",
+            "fact": 3
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (tube frame with solid baseplate) alone cannot establish service under load.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Under-bumper intake",
@@ -484,7 +530,30 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "roller-speed",
+            "fact": 0
+          }
+        ],
+        "patterns": [
+          {
+            "id": "roller-intake",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The speed (25 ft/s) helps describe the design (under-bumper roller intake with side kickers). It cannot establish a pickup.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Shoulder gearbox",
@@ -580,7 +649,22 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "gear-ratio",
+            "fact": 0
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The transmission ratio (107:1) helps describe the design (single low-backlash pivot). It cannot establish powered movement.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Shooter",
@@ -674,7 +758,17 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The dimension (0.625 in) helps describe the design (top and bottom flywheel shooter). It cannot establish a scoring attempt.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "After-buzzer climber",
@@ -748,7 +842,32 @@
             2
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "failures": [
+          {
+            "id": "structural-damage",
+            "facts": [
+              4
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "hook-lift",
+            "facts": [
+              2
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team describes a season of cylinder use without bent rods. Climb success is a separate question.",
+          "facts": [
+            4
+          ]
+        }
+      }
     },
     {
       "name": "Auto aim",
@@ -819,7 +938,33 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "conditions": [
+          {
+            "id": "variable-range",
+            "facts": [
+              1,
+              2
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "vary-shot",
+            "facts": [
+              2
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Limelight in describing the design (2D tag tracking with lookup maps). Use on the robot remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Note tracking",
@@ -874,7 +1019,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Limelight 3 in describing the design (2D color tracking camera). Use on the robot remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Driver feedback",
@@ -930,7 +1084,16 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "reason": "The team describes frequent use of heading control for amping and passing.",
+          "facts": [
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Wiring and strain relief",
@@ -978,7 +1141,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (3D printed strain reliefs) alone cannot establish service under load.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Bumpers",
@@ -996,7 +1168,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions aluminum in describing the design (single-side bumper segments). Performance under load remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

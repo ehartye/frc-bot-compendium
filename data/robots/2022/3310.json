@@ -320,7 +320,32 @@
             2
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "failures": [
+          {
+            "id": "structural-damage",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "roller-intake",
+            "facts": [
+              2
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The two-plate revision had survived through the Texas championship at the time of reporting.",
+          "facts": [
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Indexer and S-curve",
@@ -366,7 +391,24 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "feedback-control",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions sensor in describing the design (indexer with an S-curve ball path). Piece transfer remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Shooter and hood",
@@ -443,7 +485,32 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "adjustable-hood",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "vary-shot",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team compared wheel sizes in compression tests. Trial counts are unavailable.",
+          "facts": [
+            3
+          ]
+        }
+      }
     },
     {
       "name": "Climber",
@@ -566,7 +633,52 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "support-robot",
+            "facts": [
+              5
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "shared-climb",
+            "facts": [
+              7
+            ]
+          }
+        ],
+        "metrics": [
+          {
+            "id": "climb-time",
+            "fact": 3
+          }
+        ],
+        "patterns": [
+          {
+            "id": "guided-lift",
+            "facts": [
+              0
+            ]
+          },
+          {
+            "id": "hook-lift",
+            "facts": [
+              2
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "A",
+          "reason": "The match account places mid-bar contact and traversal against the match clock in one Roebling climb.",
+          "facts": [
+            5
+          ]
+        }
+      }
     },
     {
       "name": "Drivetrain",
@@ -600,7 +712,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (swerve) alone cannot establish driving.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

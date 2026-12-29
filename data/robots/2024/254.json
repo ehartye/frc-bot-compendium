@@ -442,7 +442,22 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "robot-weight",
+            "fact": 5
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The interview compares current and speed after a pinion swap. The binder gives a separate specification.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Intake",
@@ -648,7 +663,24 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "failures": [
+          {
+            "id": "jam",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions rollers in describing the design (roller feeder around a turret). Piece transfer remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Turret",
@@ -731,7 +763,46 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "angle-travel",
+            "fact": 0
+          }
+        ],
+        "patterns": [
+          {
+            "id": "rotating-tool",
+            "facts": [
+              0,
+              4
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "vary-shot",
+            "facts": [
+              0,
+              4
+            ]
+          },
+          {
+            "id": "track-position",
+            "facts": [
+              2
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The angle (720 deg) helps describe the design (turret on a thin-section bearing). It cannot establish powered movement.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Shooter",
@@ -855,7 +926,33 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "adjustable-hood",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "vary-shot",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Kraken and rollers in describing the design (quad-flywheel shooter with an adjustable hood). Scoring remains unverified.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Amplifier",
@@ -1030,7 +1127,38 @@
             2
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "extension-time",
+            "fact": 1
+          }
+        ],
+        "patterns": [
+          {
+            "id": "guided-lift",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "raise-tool",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The reported elevator travel bound lacks a load and test protocol.",
+          "facts": [
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Climber",
@@ -1093,7 +1221,23 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "climb-time",
+            "fact": 1
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team gives a winch duration and describes how the arms stayed down after play.",
+          "facts": [
+            1,
+            3
+          ]
+        }
+      }
     },
     {
       "name": "Operator modes",
@@ -1137,7 +1281,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Limelight in describing the design (mode-based controls). Use on the robot remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Branching autos",
@@ -1177,7 +1330,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (split trajectories that branch on the fly) alone cannot establish live operation.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Localization",
@@ -1276,7 +1438,32 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "failures": [
+          {
+            "id": "position-error",
+            "facts": [
+              5
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "track-position",
+            "facts": [
+              5
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team inspected position errors in match logs to refine rejection rules.",
+          "facts": [
+            5
+          ]
+        }
+      }
     }
   ],
   "decisions": [

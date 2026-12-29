@@ -354,7 +354,25 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "roller-intake",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Kraken X60s and Silicone in describing the design (front roller intake on an extending hopper). Pickup remains unverified.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Extending hopper",
@@ -454,7 +472,30 @@
             2
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "conditions": [
+          {
+            "id": "bulk-storage",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "metrics": [
+          {
+            "id": "hopper-capacity",
+            "fact": 0
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team reports more consistent feeding after reducing contact with fixed surfaces.",
+          "facts": [
+            6
+          ]
+        }
+      }
     },
     {
       "name": "Roller elevator and drum shooter",
@@ -537,7 +578,16 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "reason": "The team estimates an accuracy gain after changing tape without giving shot counts.",
+          "facts": [
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Localization",
@@ -602,7 +652,24 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "track-position",
+            "facts": [
+              2
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "Tuning exposed a tradeoff between noisy estimates and recovery time after the bump.",
+          "facts": [
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Swerve drive",
@@ -634,7 +701,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The software template and logging wrapper establish implementation. Hardware behavior remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

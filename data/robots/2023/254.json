@@ -473,7 +473,26 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "drive-speed",
+            "fact": 1
+          },
+          {
+            "id": "robot-weight",
+            "fact": 5
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions MK4i and SDS in describing the design (swerve). Chassis motion remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Floor Intake",
@@ -582,7 +601,33 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "protect-motion",
+            "facts": [
+              4
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "roller-intake",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Falcon 500 and polycarbonate in describing the design (linear rack-and-pinion roller intake). Pickup remains unverified.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Articulating Roller Claw",
@@ -835,7 +880,17 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "reason": "The reported travel time and holding current indicate motion and holding under power.",
+          "facts": [
+            1,
+            4
+          ]
+        }
+      }
     },
     {
       "name": "Laterator",
@@ -953,7 +1008,32 @@
             4
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "guided-lift",
+            "facts": [
+              4
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "raise-tool",
+            "facts": [
+              4
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team compares bushing and tube wear over a season.",
+          "facts": [
+            7
+          ]
+        }
+      }
     },
     {
       "name": "Forks",
@@ -1044,7 +1124,25 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "failures": [
+          {
+            "id": "structural-damage",
+            "facts": [
+              3
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The travel duration and brake behavior describe operation through the match.",
+          "facts": [
+            1,
+            5
+          ]
+        }
+      }
     },
     {
       "name": "Superstructure state machine",
@@ -1092,7 +1190,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (coordinated state machine) alone cannot establish live operation.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Autonomous path following",
@@ -1136,7 +1243,17 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (spline trajectories with Pure Pursuit) alone cannot establish live operation.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Localization",
@@ -1194,7 +1311,24 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "track-position",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team reports limited use of vision and compares settling time with driver alignment.",
+          "facts": [
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Battery mount",
@@ -1229,7 +1363,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (printed connector guide, thin cage and straps) alone cannot establish service under load.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

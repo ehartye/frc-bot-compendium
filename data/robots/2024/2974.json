@@ -335,7 +335,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions MK4i and SDS in describing the design (swerve). Chassis motion remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Intake",
@@ -443,7 +452,24 @@
             4
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "roller-intake",
+            "facts": [
+              4
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "Testing established note compression. Pickup success is unquantified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Conveyor",
@@ -529,7 +555,31 @@
             3
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "conditions": [
+          {
+            "id": "off-center",
+            "facts": [
+              3
+            ]
+          }
+        ],
+        "metrics": [
+          {
+            "id": "gear-ratio",
+            "fact": 0
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The transmission ratio (2:1) helps describe the design (guide plates with one powered top roller). It cannot establish a handoff.",
+          "facts": [
+            0,
+            3
+          ]
+        }
+      }
     },
     {
       "name": "Shooter",
@@ -647,7 +697,31 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "failures": [
+          {
+            "id": "drive-skip",
+            "facts": [
+              6
+            ]
+          }
+        ],
+        "metrics": [
+          {
+            "id": "gear-ratio",
+            "fact": 3
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The championship shot count establishes use. Attempts alone cannot establish accuracy after the adjustment and belt slip.",
+          "facts": [
+            6,
+            7
+          ]
+        }
+      }
     },
     {
       "name": "Shooter Pivot",
@@ -776,7 +850,34 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "failures": [
+          {
+            "id": "drive-skip",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "metrics": [
+          {
+            "id": "gear-ratio",
+            "fact": 0
+          },
+          {
+            "id": "gear-ratio",
+            "fact": 5
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "Belt skipping prompted a change after Carrollton. Performance of the replacement is unclear.",
+          "facts": [
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Climber",
@@ -880,7 +981,32 @@
             3
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "gear-ratio",
+            "fact": 0
+          }
+        ],
+        "patterns": [
+          {
+            "id": "hook-lift",
+            "facts": [
+              3
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The transmission ratio (36:1) helps describe the design (two winches with flip-out hooks). It cannot establish a completed maneuver.",
+          "facts": [
+            0,
+            1,
+            3
+          ]
+        }
+      }
     },
     {
       "name": "Trap",
@@ -934,7 +1060,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions spring in describing the design (double actuating arm that opens the trap door). Scoring remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Note-tracking state machine",
@@ -1002,7 +1137,17 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (photoelectric and beam break sensors driving a state machine) alone cannot establish live operation.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Note cover",
@@ -1032,7 +1177,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions tubes in describing the design (polycarbonate cover sheets). Performance under load remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Bumpers",
@@ -1076,7 +1230,24 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "conditions": [
+          {
+            "id": "limited-clearance",
+            "facts": [
+              2
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (two-piece bumper at one height) alone cannot establish service under load.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Shooter camera",
@@ -1112,7 +1283,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions aluminum in describing the design (camera in the shooter structure). Use on the robot remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Auto path following",
@@ -1142,7 +1322,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "reason": "The team's comparison with manual measurement describes use of the calibration routine.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

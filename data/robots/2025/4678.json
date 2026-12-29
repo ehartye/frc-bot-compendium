@@ -181,7 +181,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (coral chute on gas shocks, released by the arm) alone cannot establish a pickup.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Cantilevered arm",
@@ -213,7 +222,22 @@
           "unit": "s"
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "extension-time",
+            "fact": 0
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The rest-to-L4 estimate indicates motion without a load or trial count.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "End effector",
@@ -284,7 +308,24 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "failures": [
+          {
+            "id": "structural-damage",
+            "facts": [
+              2
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "ABS hub breakage establishes use of that version. Replacement life is unknown.",
+          "facts": [
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Algae handling",
@@ -331,7 +372,44 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "floor-pickup",
+            "facts": [
+              1
+            ]
+          },
+          {
+            "id": "hold-piece",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "floor",
+            "facts": [
+              1
+            ]
+          },
+          {
+            "id": "bumper-crossing",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (arm knock-off and bumper carry) alone cannot establish a pickup.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Climber",
@@ -416,7 +494,26 @@
             4
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "one-way-hold",
+            "facts": [
+              4
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Kraken and Dyneema in describing the design (gas-spring jaws with a winch and a power-off ratchet). Endgame use remains unverified.",
+          "facts": [
+            0,
+            3,
+            4
+          ]
+        }
+      }
     },
     {
       "name": "Auto align",
@@ -467,7 +564,34 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "feedback-control",
+            "facts": [
+              0,
+              1
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "track-position",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (distance sensor and camera alignment) alone cannot establish live operation.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Custom operator controller",
@@ -510,7 +634,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (3D-printed button controller) alone cannot establish live operation.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

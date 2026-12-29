@@ -642,7 +642,32 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "failures": [
+          {
+            "id": "structural-damage",
+            "facts": [
+              8
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "roller-intake",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "Plates jumped their stops in use. Later slots and material changes describe the championship revision.",
+          "facts": [
+            8
+          ]
+        }
+      }
     },
     {
       "name": "Coral gripper",
@@ -769,7 +794,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (gripper with internal rollers) alone cannot establish retention under load.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Algae gripper",
@@ -838,7 +872,17 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions roller and gear in describing the design (gripper on the other end of the arm). Pickup remains unverified.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Lift",
@@ -914,7 +958,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "reason": "The team reports the lift still worked with overlapping wraps.",
+          "facts": [
+            3
+          ]
+        }
+      }
     },
     {
       "name": "Climber",
@@ -1025,7 +1078,30 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "hook-lift",
+            "facts": [
+              6
+            ]
+          },
+          {
+            "id": "one-way-hold",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team reports changing the latch at its first event and describes how bolts prevented cage rotation.",
+          "facts": [
+            6
+          ]
+        }
+      }
     },
     {
       "name": "Covered belly pan",
@@ -1055,7 +1131,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (electronics on the underside with a polycarbonate piece added) alone cannot establish service under load.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Reef localization",
@@ -1123,7 +1208,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions cameras in describing the design (two crossed front Limelights). Use on the robot remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Coral detection",
@@ -1177,7 +1271,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (third Limelight for object detection) alone cannot establish live operation.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Arm",
@@ -1283,7 +1386,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions aluminum and bearings in describing the design (chain-driven dead-axle arm with a gripper at each end). Positioning under power remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Automated driver controls",
@@ -1332,7 +1444,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (one score button, with robot-chosen side and target) alone cannot establish live operation.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Maximum-size frame and weight cuts",
@@ -1395,7 +1516,32 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "failures": [
+          {
+            "id": "tip-over",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "stabilize-drive",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team calculated acceleration limits for two module choices. Tipping in actual use is untested here.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

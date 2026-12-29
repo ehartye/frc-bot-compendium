@@ -125,6 +125,17 @@ These tags are editorial interpretations. Read the linked facts to distinguish a
 
 For example, 2022 team 1706's competition controls establish operation of both intakes. Its off-season one-button change is a separate fact. The approximate 90° maximum pickup turn says nothing about pickup success rate. An ungraded record remains searchable. Validation checks structure and references. Reviewers must check that the cited facts support the tags and grade.
 
+### Comparing evidence
+
+Read the grade together with its reason and linked facts. The grade describes what the evidence can establish. A failed attempt can show that a mechanism operated. A team can also report a precise dimension, design target or free speed without demonstrating operation. A measurement of one subsystem applies only to that subsystem.
+
+- [2022 team 1706](../data/robots/2022/1706.json) counted shooter makes and misses during teleop in one match. The grade applies to that sample. It does not predict a season average.
+- [2024 team 1778](../data/robots/2024/1778.json) climbed in three matches with one climber removed. This supports repeated operation in that configuration.
+- [2025 team 1678](../data/robots/2025/1678.json) gives two approximate climb times. Compare the championship configuration with the earlier version separately. Keep both metric references and read their timing limits before comparing them to another team.
+- [2026 team 7769](../data/robots/2026/7769.json) describes a detachable climbing hook that was absent at Worlds. The hook design remains searchable even though that event cannot demonstrate its use.
+
+The 2017–2026 review uses the cited facts already in the records. Additional sources may change a grade or fill gaps in the engineering tags. When adding facts, review the affected assessment and keep prototype, competition and off-season evidence distinguishable.
+
 ## Sources
 
 A statement cites a source id from the record's own source table: title, public URL, publisher and date read. Records never contain private paths or notes.

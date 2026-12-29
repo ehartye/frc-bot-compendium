@@ -227,7 +227,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The specification (4 modules) helps describe the design (swerve). It cannot establish driving.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Double-jointed arm",
@@ -316,7 +325,16 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team states a pickup-to-set-point timing goal. Achieved travel time remains unclear.",
+          "facts": [
+            3
+          ]
+        }
+      }
     },
     {
       "name": "Rollers",
@@ -362,7 +380,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions gear in describing the design (high-ratio rollers on the arm). Pickup remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Cube intake",
@@ -420,7 +447,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "reason": "The team reports the cantilevered tensioner worked under low chain loads.",
+          "facts": [
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Automatic placement",
@@ -502,7 +538,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "reason": "The software captain reports faster placement but provides no trial count or timing data.",
+          "facts": [
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Arm trajectories",
@@ -554,7 +599,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "B",
+          "reason": "The software captain reports repeated cycles each match. The contribution of arm motion alone is unclear.",
+          "facts": [
+            3
+          ]
+        }
+      }
     },
     {
       "name": "Status screen",
@@ -602,7 +656,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions module in describing the design (pre-match check screen). Use on the robot remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Arm at one end",
@@ -629,7 +692,32 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "problems": [
+          {
+            "id": "share-space",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "offset-mount",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (compact arm packaging) alone cannot establish service under load.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

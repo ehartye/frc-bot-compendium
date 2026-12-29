@@ -211,7 +211,22 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "gear-ratio",
+            "fact": 0
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The transmission ratio (7.2:1) helps describe the design (swerve, closed frame with inner profiles). It cannot establish driving.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Ground intake",
@@ -260,7 +275,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (algae floor intake, second version) alone cannot establish a pickup.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "End Effector",
@@ -403,7 +427,34 @@
             4
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "feedback-control",
+            "facts": [
+              5
+            ]
+          }
+        ],
+        "metrics": [
+          {
+            "id": "gear-ratio",
+            "fact": 1
+          },
+          {
+            "id": "gear-ratio",
+            "fact": 2
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The intake-to-score duration describes rotation without a test protocol.",
+          "facts": [
+            3
+          ]
+        }
+      }
     },
     {
       "name": "Elevator",
@@ -464,7 +515,22 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "gear-ratio",
+            "fact": 0
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team gives a duration for opening fully without specifying test conditions.",
+          "facts": [
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Climber",
@@ -518,7 +584,42 @@
             2
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "support-robot",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "metrics": [
+          {
+            "id": "climb-time",
+            "fact": 1
+          },
+          {
+            "id": "gear-ratio",
+            "fact": 0
+          }
+        ],
+        "patterns": [
+          {
+            "id": "hook-lift",
+            "facts": [
+              2
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team reports time to lift clear of the floor. The complete climb interval is unknown.",
+          "facts": [
+            1
+          ]
+        }
+      }
     },
     {
       "name": "AutoPilot",
@@ -568,7 +669,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The specification (70%) helps describe the design (automatic driving with three PID controllers). It cannot establish live operation.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Vision",
@@ -642,7 +752,17 @@
             4
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Limelight and AprilTags in describing the design (AprilTag cameras with a Kalman filter). Use on the robot remains unverified.",
+          "facts": [
+            0,
+            4
+          ]
+        }
+      }
     },
     {
       "name": "Match logging",
@@ -669,7 +789,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (full match logs with replay) alone cannot establish live operation.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

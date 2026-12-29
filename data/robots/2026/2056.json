@@ -326,7 +326,22 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "drive-speed",
+            "fact": 0
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The speed (15 ft/s) helps describe the design (swerve). It cannot establish driving.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Intake",
@@ -430,7 +445,24 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "roller-intake",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions polycarbonate and silicone in describing the design (linear-extending two-roller intake). Pickup remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Hopper",
@@ -508,7 +540,38 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "failures": [
+          {
+            "id": "jam",
+            "facts": [
+              3
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "bulk-storage",
+            "facts": [
+              2
+            ]
+          }
+        ],
+        "metrics": [
+          {
+            "id": "hopper-capacity",
+            "fact": 2
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions polycarbonate and silicone in describing the design (roller-floor hopper with net top). Retention under load remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Singulator",
@@ -575,7 +638,17 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions belts in describing the design (two-belt conveyor with kicker roller). Piece transfer remains unverified.",
+          "facts": [
+            0,
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Turret",
@@ -693,7 +766,54 @@
             6
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "failures": [
+          {
+            "id": "position-error",
+            "facts": [
+              9
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "track-position",
+            "facts": [
+              9
+            ]
+          },
+          {
+            "id": "vary-shot",
+            "facts": [
+              0,
+              6
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "rotating-tool",
+            "facts": [
+              0
+            ]
+          },
+          {
+            "id": "adjustable-hood",
+            "facts": [
+              6
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions chain and flywheel in describing the design (single-ball turret with continuously variable hood). Positioning under power remains unverified.",
+          "facts": [
+            0,
+            6
+          ]
+        }
+      }
     },
     {
       "name": "Auto Aim and Vision",
@@ -785,7 +905,31 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "track-position",
+            "facts": [
+              0,
+              4
+            ]
+          },
+          {
+            "id": "vary-shot",
+            "facts": [
+              2
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team reports tuning the camera and odometry weighting through trials.",
+          "facts": [
+            4
+          ]
+        }
+      }
     },
     {
       "name": "Hopper Level Control",
@@ -832,7 +976,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions CANrange in describing the design (distance sensor in the hopper). Use on the robot remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Automatic Shift Timing",
@@ -872,7 +1025,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (timed shooting from match data) alone cannot establish live operation.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "LEDs and Driver Feedback",
@@ -905,7 +1067,17 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (lights and controller rumble) alone cannot establish live operation.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     }
   ],
   "decisions": [

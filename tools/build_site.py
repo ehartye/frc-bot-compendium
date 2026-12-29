@@ -11,8 +11,9 @@ from pathlib import Path
 
 from compendium import (
     BEATS, FUNCTIONS, MATCH, MECHANISM_TYPES, PRIVATE, ROOT, TITLES,
-    empty_beats, examples, robots, seasons, slug,
+    ENGINEERING, empty_beats, examples, robots, seasons, slug, texts,
 )
+from discovery import facets
 
 DIST = ROOT / "dist"
 E = html.escape
@@ -141,6 +142,64 @@ def seat(r):
     return f'<a class="seat" href="{r["season"]}/{r["team"]}/" aria-label="{E(label(r))}{": " + E(r["robot_name"]) if r.get("robot_name") else ""}, {r["season"]}"><figure class="keep">{art(r["season"])}{img}</figure><span class="bumper">{r["team"]}</span><small>{E(name)}</small></a>'
 
 
+GRADES = dict(A="Measured performance", B="Repeated success", C="Operated",
+              D="Design documented", E="Inference")
+
+
+def search_index():
+    """Keep search text and exact filters. Load full claims only for pinned seasons."""
+    rows = []
+    for e in EXAMPLES:
+        row = {key: e[key] for key in ("id", "name", "team", "season", "kind")}
+        row.update({k: sorted(set(v)) for k, v in facets(e) if v})
+        row["pieces"] = [p["id"] for p in e["pieces"]]
+        row["robot"] = e["robot"] or e["team_name"]
+        row["title"] = e["name"] + " " + e.get("type", "")
+        row["goal"] = " ".join(e["solves"])
+        row["text"] = texts(e)[1]
+        if e["claims"]:
+            row["preview"] = e["claims"][0]["text"]
+            row["by"] = e["claims"][0]["basis"]
+        if e["cost"]:
+            row["costCount"] = len(e["cost"])
+        rows.append(row)
+    return dict(rows=rows, labels=ENGINEERING, grades=GRADES, say=SAY,
+                pieces={y: {p["id"]: p for p in s["pieces"]} for y, s in SS.items()},
+                manuals={y: s["manual"]["url"] for y, s in SS.items()})
+
+
+def filters():
+    def select(name, label, options):
+        if not isinstance(options, dict):
+            options = {v: str(v).replace("-", " ").replace("_", " ") for v in sorted(options)}
+        items = "".join(f'<option value="{E(str(k))}">{E(v)}</option>' for k, v in options.items())
+        return f'<label>{label}<select name="{name}"><option value="">Any</option>{items}</select></label>'
+
+    pieces = [p for s in SS.values() for p in s["pieces"]]
+    physical = [p["physical"] for p in pieces if "physical" in p]
+    labels = {"problems": "Problem", "patterns": "Design pattern", "conditions": "Operating condition",
+              "failures": "Failure mode", "metrics": "Reported metric"}
+    tags = "".join(select(k[:-1], label, {v: v.replace("-", " ") + " · " + ENGINEERING[k][v]
+                                        for v in sorted(ENGINEERING[k])}) for k, label in labels.items())
+    return f"""<details><summary>Engineering filters</summary><div class="criteria">{tags}
+{select("grade", "Evidence grade", {k: f"{k} · {v}" for k, v in GRADES.items()})}</div></details>
+<details><summary>Game piece &amp; size</summary><div class="criteria">
+{select("piece", "Game piece", {p["id"] for p in pieces})}
+{select("shape", "Shape", {p["shape"] for p in physical})}
+{select("material", "Material", {p["material"] for p in physical if "material" in p})}
+{select("dimension", "Dimension", {d for p in physical for d in p.get("dimensions_mm", {})})}
+<label>Minimum (mm)<input name="low" type="number" min="0" step="any"></label>
+<label>Maximum (mm)<input name="high" type="number" min="0" step="any"></label>
+</div></details>
+<details><summary>Team &amp; evidence</summary><div class="criteria">
+{select("team", "Team", {r["team"]: label(r) for r in sorted(RS.values(), key=lambda r: int(r["team"]))})}
+{select("before", "Before season", set(SS))}
+{select("example", "Example", ["mechanism", "decision"])}
+{select("serves", "Game objective", {o for e in EXAMPLES for o in e["serves"]})}
+{select("basis", "Claim source", SAY)}
+</div></details>"""
+
+
 def home():
     lanes = ""
     for y, s in SS.items():
@@ -157,8 +216,12 @@ def home():
     span = f"{min(SS)} to {max(SS)}"
     body = f"""<div class="lead"><h1>Pick a bumper</h1><p>Explore FRC robots from {span}. See what teams built, what they gave up, and where they published CAD, pictures, binders, and code. <a href="types/">Browse by design type</a> to find similar designs across seasons.</p></div>
 <h2 id="find">Find a design example</h2>
-<form class="finder" data-base=""><input name="q" type="search" placeholder="align without stopping" aria-label="What are you trying to do?"><select name="fn" aria-label="Job"><option value="">Any job</option>{opts}</select><select name="kind" aria-label="Design type"><option value="">Any design type</option>{kinds}</select><select name="season" aria-label="Season"><option value="">Any season</option>{ys}</select></form>
-<ul class="hits" aria-live="polite"></ul>
+<p>Pin up to three mechanisms across seasons to compare their evidence and tradeoffs.</p>
+<form class="finder"><input name="q" type="search" placeholder="align without stopping" aria-label="What are you trying to do?"><select name="fn" aria-label="Job"><option value="">Any job</option>{opts}</select><select name="kind" aria-label="Design type"><option value="">Any design type</option>{kinds}</select><select name="season" aria-label="Season"><option value="">Any season</option>{ys}</select>
+<div class="refine">{filters()}<button type="reset">Clear filters</button></div></form>
+<div id="pins" hidden></div>
+<p id="matches" role="status"></p><ul class="hits"></ul>
+<button id="more" hidden>Show more</button>
 <noscript><p>Search needs JavaScript. Browse <a href="functions/">by job</a> or <a href="types/">by design type</a>.</p></noscript>
 {lanes}"""
     page("index.html", "FRC bot compendium", body, 0, desc=f"Robot design examples from FRC seasons {span}.")
@@ -388,6 +451,7 @@ def data():
         p.write_text(json.dumps(o, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     w(d / "examples.json", EXAMPLES)
+    w(d / "search.json", search_index())
     w(d / "mechanism-types.json", MECHANISM_TYPES)
     w(d / "seasons.json", list(SS.values()))
     w(d / "index.json", [{"id": r["id"], "season": r["season"], "team": r["team"], "team_name": r["team_name"], "robot": r.get("robot_name"), "list": "curated" if r["results"].get("selection") else "added" if r["results"].get("added") else "top20", "page": f"{r['season']}/{r['team']}/", "record": f"data/robots/{r['id']}.json", "mechanisms": len(r["functions"]), "decisions": len(r["decisions"])} for r in RS.values()])

@@ -382,7 +382,16 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "reason": "The team reports easier escape from balls after stiffening the electronics sheet.",
+          "facts": [
+            7
+          ]
+        }
+      }
     },
     {
       "name": "Bumpers",
@@ -462,7 +471,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The dimension (1 in) helps describe the design (structural bumpers that form the hopper walls). It cannot establish service under load.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Intake",
@@ -578,7 +596,25 @@
             4
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "roller-intake",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Kraken X60s and polycarbonate in describing the design (linear extending roller intake with independent sides). Pickup remains unverified.",
+          "facts": [
+            0,
+            4
+          ]
+        }
+      }
     },
     {
       "name": "Extending hopper and net",
@@ -658,7 +694,35 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "conditions": [
+          {
+            "id": "bulk-storage",
+            "facts": [
+              0,
+              1
+            ]
+          }
+        ],
+        "metrics": [
+          {
+            "id": "hopper-capacity",
+            "fact": 0
+          },
+          {
+            "id": "hopper-capacity",
+            "fact": 1
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The piece count (85 balls) helps describe the design (extending hopper with a flexible net). It cannot establish retention under load.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Dye Rotor",
@@ -791,7 +855,38 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "meter-feed",
+            "facts": [
+              6
+            ]
+          },
+          {
+            "id": "increase-throughput",
+            "facts": [
+              10
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "rotary-feed",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The report distinguishes actual ball exit rate from theoretical capacity.",
+          "facts": [
+            6
+          ]
+        }
+      }
     },
     {
       "name": "Shooter",
@@ -914,7 +1009,32 @@
             7
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "adjustable-hood",
+            "facts": [
+              7
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "vary-shot",
+            "facts": [
+              7
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team identifies which versions played at each event. The championship version was the eleventh.",
+          "facts": [
+            10
+          ]
+        }
+      }
     },
     {
       "name": "Turret",
@@ -1015,7 +1135,43 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "rotating-tool",
+            "facts": [
+              1,
+              4
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "vary-shot",
+            "facts": [
+              1,
+              4
+            ]
+          }
+        ],
+        "failures": [
+          {
+            "id": "structural-damage",
+            "facts": [
+              5
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "An observer estimates alignment downtime in championship play. This figure also includes driving time.",
+          "facts": [
+            5,
+            6
+          ]
+        }
+      }
     },
     {
       "name": "Software",
@@ -1153,7 +1309,16 @@
             9
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "reason": "The team used slow-motion footage and adjusted shot calibration for ball wear.",
+          "facts": [
+            8
+          ]
+        }
+      }
     }
   ],
   "decisions": [

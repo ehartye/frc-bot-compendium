@@ -44,7 +44,9 @@
     "backdrive": "A suspended load can drive the transmission backward.",
     "stall": "The driven mechanism can stop under load.",
     "tip-over": "The chassis can tip while maneuvering.",
-    "jam": "A piece can lodge in the handling path."
+    "jam": "A piece can lodge in the handling path.",
+    "drive-skip": "A belt, chain or gear can skip teeth under load.",
+    "structural-damage": "A part can bend permanently, crack or break."
   },
   "patterns": {
     "double-intake": "Separate intake assemblies admit pieces from two sides.",
@@ -76,6 +78,12 @@
     "wheel-diameter": "Outside diameter of a contact wheel.",
     "plate-thickness": "Thickness of a reinforcement plate.",
     "roller-speed": "Linear speed at the surface of the roller.",
-    "shot-rate": "Number of pieces launched per unit time."
+    "shot-rate": "Number of pieces launched per unit time.",
+    "drive-speed": "Reported chassis speed. Check the fact for measurement method and maximum speed claims.",
+    "robot-weight": "Whole robot weight. Check whether the battery, bumpers and ballast were included.",
+    "hopper-capacity": "Number of pieces stored in the hopper in the stated configuration.",
+    "roller-diameter": "Diameter of a contact roller.",
+    "angle-travel": "Angular travel. Check whether the figure covers the full arc or one direction.",
+    "gear-ratio": "Reported transmission ratio. Check which stage, direction and revision it describes."
   }
 }

@@ -253,7 +253,22 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "robot-weight",
+            "fact": 1
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions MK4i and SDS in describing the design (swerve). Chassis motion remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Ramp",
@@ -339,7 +354,32 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "conditions": [
+          {
+            "id": "off-center",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "failures": [
+          {
+            "id": "jam",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions sensors in describing the design (station-fed pass-through funnel). Pickup remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Elevator",
@@ -414,7 +454,22 @@
             3
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "extension-time",
+            "fact": 0
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team reports a full extension duration without specifying the load.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Gantry",
@@ -501,7 +556,33 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "floor-pickup",
+            "facts": [
+              5
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "floor",
+            "facts": [
+              5
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (fixed-angle coral rollers with a pivoting algae roller) alone cannot establish a scoring attempt.",
+          "facts": [
+            0,
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Deep cage climb",
@@ -530,7 +611,24 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "problems": [
+          {
+            "id": "support-robot",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team credits the climber with helping earn alliance ranking points. Individual successful climbs were not counted.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Four-coral auto",
@@ -569,7 +667,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "B",
+          "reason": "An observer reports repeated four-piece runs at one station with occasional final misses.",
+          "facts": [
+            1
+          ]
+        }
+      }
     }
   ],
   "decisions": [

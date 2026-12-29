@@ -699,7 +699,26 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "drive-speed",
+            "fact": 2
+          },
+          {
+            "id": "gear-ratio",
+            "fact": 1
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The top speed was measured but the test conditions are missing.",
+          "facts": [
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Low packaging",
@@ -789,7 +808,58 @@
             6
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "failures": [
+          {
+            "id": "structural-damage",
+            "facts": [
+              2
+            ]
+          },
+          {
+            "id": "tip-over",
+            "facts": [
+              6
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "stabilize-drive",
+            "facts": [
+              6
+            ]
+          },
+          {
+            "id": "share-space",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "metrics": [
+          {
+            "id": "robot-weight",
+            "fact": 5
+          }
+        ],
+        "conditions": [
+          {
+            "id": "limited-clearance",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team reports chassis stability during fast arm moves.",
+          "facts": [
+            6
+          ]
+        }
+      }
     },
     {
       "name": "Intake",
@@ -880,7 +950,60 @@
             2
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "center-piece",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "off-center",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "failures": [
+          {
+            "id": "drive-skip",
+            "facts": [
+              5
+            ]
+          },
+          {
+            "id": "structural-damage",
+            "facts": [
+              5
+            ]
+          }
+        ],
+        "metrics": [
+          {
+            "id": "wheel-diameter",
+            "fact": 0
+          }
+        ],
+        "patterns": [
+          {
+            "id": "roller-intake",
+            "facts": [
+              2
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "A roller bent and belts skipped in use. The subsequent brace has no stated test result here.",
+          "facts": [
+            5
+          ]
+        }
+      }
     },
     {
       "name": "Trigger",
@@ -968,7 +1091,41 @@
             6
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "hold-piece",
+            "facts": [
+              5
+            ]
+          }
+        ],
+        "failures": [
+          {
+            "id": "piece-escape",
+            "facts": [
+              5
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "feedback-control",
+            "facts": [
+              2
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "B",
+          "reason": "The team reports consistent stopping after the loop change. Earlier missed readings belong to the slower loop.",
+          "facts": [
+            2,
+            5
+          ]
+        }
+      }
     },
     {
       "name": "Shooter",
@@ -1101,7 +1258,16 @@
             9
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "reason": "Uneven roller contact bent notes in use and affected shots.",
+          "facts": [
+            7
+          ]
+        }
+      }
     },
     {
       "name": "Arm pivot",
@@ -1188,7 +1354,18 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Steel and absolute encoder in describing the design (rack and pinion arm). Positioning under power remains unverified.",
+          "facts": [
+            0,
+            1,
+            4
+          ]
+        }
+      }
     },
     {
       "name": "Note deflector",
@@ -1232,7 +1409,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions servos in describing the design (servo-lifted plate that becomes a slide). Piece transfer remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Climb",
@@ -1331,7 +1517,26 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "hook-lift",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (four-bar carbon tube arms with magnet-held hooks and winches) alone cannot establish a completed maneuver.",
+          "facts": [
+            0,
+            1,
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Trap mechanism",
@@ -1394,7 +1599,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions constant-force springs and linear slides in describing the design (spring-driven trap door opener released by one servo). Endgame use remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Pose tracker",
@@ -1476,7 +1690,24 @@
           "unit": "fps"
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "problems": [
+          {
+            "id": "track-position",
+            "facts": [
+              5
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The practice-field calibration reportedly improved accuracy across the field.",
+          "facts": [
+            5
+          ]
+        }
+      }
     },
     {
       "name": "Shooting on the move",
@@ -1525,7 +1756,32 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "conditions": [
+          {
+            "id": "variable-range",
+            "facts": [
+              3
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "vary-shot",
+            "facts": [
+              3
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (pose-based shot with robot velocity subtracted) alone cannot establish live operation.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Note detection",
@@ -1579,7 +1835,17 @@
             2
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions PhotonVision and Orange Pi in describing the design (camera that places notes in field coordinates). Use on the robot remains unverified.",
+          "facts": [
+            0,
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Drive limits and assists",
@@ -1651,7 +1917,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (physics-limited swerve commands with driver assists) alone cannot establish driving.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

@@ -244,7 +244,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions MAXSwerve and modules in describing the design (swerve). Chassis motion remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Pivoting telescoping arm",
@@ -367,7 +376,24 @@
             6
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "angle-travel",
+            "fact": 0
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The angle (180 deg) helps describe the design (pivoting telescoping arm). It cannot establish powered movement.",
+          "facts": [
+            0,
+            3,
+            6
+          ]
+        }
+      }
     },
     {
       "name": "Intake and wrist",
@@ -428,7 +454,31 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "angle-travel",
+            "fact": 0
+          }
+        ],
+        "patterns": [
+          {
+            "id": "rotating-tool",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The angle (360 deg) helps describe the design (rotating wrist with separate cone and cube intakes). It cannot establish a pickup.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "A-frame and cables",
@@ -480,7 +530,26 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "robot-weight",
+            "fact": 1
+          },
+          {
+            "id": "robot-weight",
+            "fact": 2
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (A-frame braced by tension cables) alone cannot establish service under load.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Cable carrier",
@@ -521,7 +590,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The design description (bent thin polycarbonate strip) alone cannot establish service under load.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Bumper mounts",
@@ -540,7 +618,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions frame in describing the design (slide-snap latches). Performance under load remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Light bars",
@@ -565,7 +652,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions polycarbonate in describing the design (addressable LEDs in diffuser tubes). Use on the robot remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

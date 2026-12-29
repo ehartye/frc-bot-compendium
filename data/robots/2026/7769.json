@@ -398,7 +398,32 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "load-spreading",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "protect-motion",
+            "facts": [
+              3
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "B",
+          "reason": "The team reports two events of trouble-free chain operation even without the idler.",
+          "facts": [
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Hopper",
@@ -444,7 +469,24 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "conditions": [
+          {
+            "id": "bulk-storage",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team reports a typical fuel load in play. Maximum capacity is a separate claim.",
+          "facts": [
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Belt floor",
@@ -497,7 +539,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Kraken X60 and Belts in describing the design (flip-up belt floor). Piece transfer remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Injector",
@@ -558,7 +609,16 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team mentions Kraken and wheels in describing the design (compliant-wheel feed with static lower surface). Piece transfer remains unverified.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Shooter",
@@ -612,7 +672,24 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "failures": [
+          {
+            "id": "jam",
+            "facts": [
+              2
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team reports that jams stopped once fuel reached the faster wheels.",
+          "facts": [
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Harpoon climber",
@@ -666,7 +743,25 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "patterns": [
+          {
+            "id": "hook-lift",
+            "facts": [
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The climb camera had a dedicated role, but the hook was absent at Worlds and a completed climb is unverified.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Auto aim",
@@ -707,7 +802,16 @@
           ]
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "reason": "Repeated first-event camera outages disrupted aim. The account establishes use despite poor performance.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [
