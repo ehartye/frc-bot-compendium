@@ -9,15 +9,23 @@ import compendium
 G = 9.80665
 LENGTH = {"m": 1, "ft": .3048, "in": .0254, "cm": .01, "mm": .001}
 ANGLE = {"deg": 1, "degrees": 1}
+PERFORMANCE = {
+    "climb-time": ("s", {"s": 1, "ms": .001}),
+    "shot-rate": ("pieces/s", {"balls/s": 1, "pieces/s": 1}),
+    "drive-speed": ("m/s", {"m/s": 1, "ft/s": .3048}),
+    "roller-speed": ("m/s", {"m/s": 1, "ft/s": .3048}),
+    "angle-travel": ("deg", ANGLE),
+}
 FACTORS = {
+    **{key: factors for key, (_, factors) in PERFORMANCE.items()},
     "shot-distance": LENGTH, "shot-distance-min": LENGTH, "shot-distance-max": LENGTH,
     "lift-travel": LENGTH, "extension-time": {"s": 1, "ms": .001},
     "launch-speed": {"m/s": 1, "ft/s": .3048}, "launch-angle": ANGLE,
     "launch-angle-min": ANGLE, "launch-angle-max": ANGLE,
 }
-TYPES = {"launch": {"flywheel-launcher", "adjustable-hood"},
+TYPES = {"performance": set(), "launch": {"flywheel-launcher", "adjustable-hood"},
          "lift": {"guided-elevator", "continuous-elevator", "cascade-elevator"}}
-FIELDS = {"launch": ("shot-distance", "launch-speed", "launch-angle"),
+FIELDS = {"performance": tuple(PERFORMANCE), "launch": ("shot-distance", "launch-speed", "launch-angle"),
           "lift": ("lift-travel", "extension-time")}
 
 
@@ -58,9 +66,14 @@ def trajectory(distance, release, height, angles, speed_cap=None, entry=None):
 
 
 def requirements(args):
+    if args.motion == "performance":
+        return {args.metric: (args.target, args.target)}, {
+            "unit": PERFORMANCE[args.metric][0],
+            "assumptions": "Reported figures can describe different trials, loads and revisions. "
+                           "Check the timing window and whether angular travel is total or per side."}
     if args.motion == "lift":
         if not args.time_s:
-            return {"lift-travel": (args.travel_m, args.travel_m)}, {}
+            return {"lift-travel": (args.travel_m, args.travel_m)}, {"assumptions": "Stroke only. No time specified."}
         return {"lift-travel": (args.travel_m, args.travel_m),
                 "extension-time": (args.time_s, args.time_s)}, {
                     "mean_speed_m_s": args.travel_m / args.time_s,
@@ -97,7 +110,7 @@ def measurements(example, motion):
             continue
         number = fact["value"] * factor
         bound = key.endswith(("-min", "-max")) or re.search(
-            r"\b(under|less than|at most|at least|up to|over|more than)\b", fact["text"], re.I)
+            r"\b(under|less than|at most|at least|up to|(?<!-)over|more than|maximum|max|top speed|each way|either side|each direction)\b", fact["text"], re.I)
         values.setdefault(field, []).append(dict(metric=key, value_si_or_deg=number,
                                                 endpoint_or_bound=bool(bound), fact=fact))
     return values
@@ -106,6 +119,7 @@ def measurements(example, motion):
 def tolerances(args, targets):
     keys = {"shot-distance": "range_tol_m", "lift-travel": "travel_tol_m",
             "extension-time": "time_tol_s", "launch-speed": "speed_tol_m_s"}
+    keys.update(dict.fromkeys(PERFORMANCE, "absolute_tol_margin"))
     result = {}
     for field, (_, high) in targets.items():
         absolute = getattr(args, keys.get(field, ""), None)
@@ -158,6 +172,10 @@ def search(examples, args, targets):
         if grade not in ("A", "B", "C") and not args.include_unverified:
             continue
         metrics = measurements(e, args.motion)
+        if args.motion == "performance":
+            if args.metric not in metrics:
+                continue
+            metrics = {args.metric: metrics[args.metric]}
         if not metrics and not TYPES[args.motion].intersection(e["type_ids"]):
             continue
         if args.motion == "launch" and "deliver" not in e["functions"]:
@@ -206,10 +224,15 @@ def add_commands(cli):
     lift.add_argument("--travel-tol-m", type=float)
     lift.add_argument("--time-s", type=float)
     lift.add_argument("--time-tol-s", type=float)
-    for command in (launch, lift):
+    performance = commands.add_parser("performance")
+    performance.add_argument("metric", choices=PERFORMANCE)
+    performance.add_argument("--target", type=float, required=True,
+                             help=", ".join(f"{key} in {unit}" for key, (unit, _) in PERFORMANCE.items()))
+    performance.add_argument("--margin", dest="absolute_tol_margin", type=float, help="absolute target units")
+    for command in (launch, lift, performance):
         for key in ("shape", "piece", "type"):
             command.add_argument("--"+key)
-        command.add_argument("--tolerance", type=float, default=.15, help="relative difference, except angles")
+        command.add_argument("--tolerance", type=float, default=.15, help="relative difference, except launch angle")
         command.add_argument("--include-unverified", action="store_true")
         command.add_argument("--json", action="store_true")
         command.add_argument("--limit", type=int, default=3, help="per comparison group")
@@ -248,6 +271,7 @@ def display(report):
     model = report["model"]
     print(f"Exploratory search, relative tolerance {report['request']['tolerance']:.1%} unless overridden.")
     units = {"extension-time": "s", "launch-speed": "m/s", "launch-angle": "deg"}
+    units.update({k: unit for k, (unit, _) in PERFORMANCE.items()})
     for field, (low, high) in report["targets"].items():
         target = f"{low:g} to {high:g}" if low != high else f"{low:g}"
         print(f"  {field} {target} +/- {report['tolerances'][field]:g} {units.get(field, 'm')}")
@@ -298,6 +322,8 @@ def run(args):
     checks = ("Measure exit speed, release angle and height, then film repeated shots with the actual piece "
               "at both ends of the range. Record entry angle, misses and recovery." if args.motion == "launch" else
               "Verify the revision and load. Time repeated loaded strokes and check peak current and holding.")
+    if args.motion == "performance":
+        checks = "Repeat loaded trials over a defined interval. Record starting conditions and variation."
     report = dict(request=vars(args), model=model, targets=targets, tolerances=tolerances(args, targets),
                   precedents=search(examples, args, targets),
                   caution="Grades apply to the cited mechanism only. Verify revision and reference points. "

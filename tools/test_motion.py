@@ -17,7 +17,8 @@ class MotionTest(unittest.TestCase):
             def run(*command):
                 return subprocess.run([sys.executable, *command], cwd=cwd, capture_output=True, encoding="utf-8")
 
-            for query in ("lift --travel-m 1.05 --time-s .4 --time-tol-s .05 --travel-tol-m .05",
+            for query in ("performance climb-time --target 7 --margin 0",
+                          "lift --travel-m 1.05 --time-s .4 --time-tol-s .05 --travel-tol-m .05",
                           "launch --range-m 4 --range-tol-m .5 --shape sphere --angle-deg 30 60 "
                           "--type flywheel-launcher"):
                 flags = [*query.split(), "--before", "2024", "--limit", "1", "--json"]
@@ -51,6 +52,11 @@ class MotionTest(unittest.TestCase):
             hits = motion.search(examples, args, motion.requirements(args)[0])
             return {key: [hit["id"] for hit in group] for key, group in hits.items()}
 
+        self.assertIn("2022-6800/climber", find("performance climb-time --target 7 --margin 0")["near"])
+        self.assertIn("2024-1690/swerve-drive", find("performance drive-speed --target 5.6")["partial"])
+        self.assertIn("2024-254/intake", find("performance roller-speed --target 4.572 --margin 0")["near"])
+        self.assertIn("2026-2910/shooter", find("performance shot-rate --target 34")["partial"])
+        self.assertIn("2022-254/shooter", find("performance angle-travel --target 35")["near"])
         launch = "launch --range-m 4 --range-tol-m 0.5"
         self.assertIn("2022-1678/shooter", find(launch+" --shape sphere")["partial"])
         self.assertNotIn("2022-1678/shooter", find(launch+" --shape torus")["partial"])
@@ -80,7 +86,7 @@ class MotionTest(unittest.TestCase):
             self.assertAlmostEqual(vy*t-motion.G*t*t/2, 1)
 
     def test_reject_invalid(self):
-        for command in ["lift --travel-m nan", "lift --travel-m 0", "launch --range-m 1 --angle-deg 40 20",
+        for command in ["performance climb-time --target 1 --margin -1", "lift --travel-m nan", "lift --travel-m 0", "launch --range-m 1 --angle-deg 40 20",
                         "launch --range-m 1 --height-m 2", "launch --range-m 1 --entry-deg 15 30",
                         "launch --range-m 1 --speed-tol-m-s 0", "lift --travel-m 1 --time-tol-s .1",
                         "launch --range-m 1 --range-tol-m inf", "lift --travel-m 1 --travel-tol-m -.1",
