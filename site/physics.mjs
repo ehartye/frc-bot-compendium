@@ -160,3 +160,231 @@ export function calculate({mechanism:kind,task,model}) {
     'Calculated candidate only. Linear torque-speed curve at assumed supply, constant efficiency. No current limit, battery sag or thermal model. Stall is instantaneous.',
     NOTES[kind]]};
 }
+
+const fmt = v => v == null ? '—' : Number(v.toPrecision(4)).toString();
+const controls = {
+  free_rpm:['Motor speed · rpm',100,12000,50], stall_nm:['Motor stall · N·m',.1,12,.1],
+  motors:['Motors',1,8,1], reduction:['Input turns / output turn',.1,20,.1],
+  efficiency:['Efficiency · fraction',.01,1,.01], radius_m:['Radius · m',.001,.15,.001],
+  angle_deg:['Launch · °',1,89,.5], transfer:['Speed transfer · fraction',.01,1,.01],
+  inertia_kg_m2:['Inertia · kg·m²',.0001,.01,.0001], gap_mm:['Gap · mm',0,250,1],
+  load_nm:['Resistance · N·m',0,10,.1], carriage_kg:['Carriage · kg',.1,20,.1],
+  travel_m:['Stroke · m',.01,3,.01], arm_kg:['Link · kg',.1,20,.1],
+  length_m:['Link length · m',.01,2,.01], friction:['Friction coefficient',.01,2,.01],
+  sweep_deg:['Sweep · °',1,360,1], latency_s:['Latency · s',0,.5,.005],
+  distance_m:['Range · m',.1,10,.1], rise_m:['Rise · m',-3,5,.05], mass_kg:['Load · kg',.01,5,.01],
+  diameter_mm:['Diameter · mm',1,300,1], approach_m_s:['Approach · m/s',.1,8,.1]
+};
+
+function el(tag, parent, text, cls) {
+  const node = document.createElement(tag);
+  if (text != null) node.textContent = text;
+  if (cls) node.className = cls;
+  parent.append(node);
+  return node;
+}
+
+const ns = 'http://www.w3.org/2000/svg';
+function svg(parent,tag,attrs,text) {
+  const node = document.createElementNS(ns,tag);
+  for (const [key,v] of Object.entries(attrs)) node.setAttribute(key,v);
+  if (text) node.textContent = text;
+  parent.append(node);
+  return node;
+}
+
+// Curves use independent axes only for the dimensionless elevator profile.
+function plot(host, title, xLabel, yLabel, horizon, series, floor=0, ceiling=0) {
+  el('h3',host,title);
+  const chart = svg(host,'svg',{viewBox:'0 0 400 212',role:'img','aria-label':title+' · '+yLabel+' vs '+xLabel});
+  const points = series.map(([,fn])=>Array.from({length:101},(_,i)=>fn(horizon*i/100)));
+  const lo = Math.min(floor,...points.flat()), hi = Math.max(ceiling,...points.flat());
+  const y = value=>169-(value-lo)/(hi-lo || 1)*138;
+  const label = (x,y,text,anchor='middle')=>svg(chart,'text',{x,y,'text-anchor':anchor},text);
+  label(58,15,yLabel,'start');
+  for (let i=0; i<=4; i++) {
+    const v = lo+(hi-lo)*i/4;
+    svg(chart,'line',{x1:58,x2:386,y1:y(v),y2:y(v),stroke:'#544a98'});
+    label(52,y(v)+4,Number(v.toPrecision(3)).toString(),'end');
+    label(58+i*82,186,Number((horizon*i/4).toPrecision(3)).toString(),i===4?'end':'middle');
+  }
+  label(222,207,xLabel);
+  const legend = el('div',host,null,'lab-legend');
+  series.forEach(([name],i)=>{
+    const color = ['#ffd86b','#7ae6eb','#ff91bd'][i];
+    const span = el('span',legend,['━ ','┅ ','··· '][i]+name);
+    span.style.color = color;
+    svg(chart,'polyline',{points:points[i].map((v,j)=>(58+j*3.28)+','+y(v)).join(' '),
+      fill:'none',stroke:color,'stroke-width':2.6,'stroke-dasharray':['none','7 4','2 3'][i]});
+  });
+}
+
+function draw(host,kind,t,{inputs:p,outputs:o,gaps}) {
+  host.replaceChildren();
+  const metrics = el('div',host,null,'lab-metrics');
+  function metric(name,value,unit) {
+    const cell = el('div',metrics,name);
+    el('strong',cell,fmt(value)+' '+unit);
+  }
+  const note = text=>el('p',host,text);
+  if (kind === 'shooter') {
+    metric('Exit speed',o.speed_m_s,'m/s');
+    metric('Entry ↓',o.entry_down_deg,'°');
+    metric('Recovery',o.recovery_s,'s');
+    if (o.flight_s) {
+      const d=t.distance_m, slope=Math.tan(p.angle_deg*rad);
+      const path=x=>slope*x-(slope*d-t.rise_m)*(x/d)**2;
+      plot(host,'Flight to target','Range (m)','Rise (m)',d,[['Path',path],['Target height',()=>t.rise_m]],0,o.max_height_to_target_m);
+      const minimum = Math.max(0,Math.atan(2*t.rise_m/d)/rad);
+      note('Descending entry requires launch above '+fmt(minimum)+'°. Speed margin '+fmt(o.speed_margin_m_s)+' m/s. '+
+        (o.clearance_mm == null ? 'Set opening and diameter to check clearance.' : 'Nominal clearance '+fmt(o.clearance_mm)+' mm. Angle and spin can reduce clearance.'));
+    }
+  } else if (kind === 'intake') {
+    metric('Compression',o.compression_mm,'mm');
+    metric('Surface',o.surface_m_s,'m/s');
+    metric('Speed ratio',o.approach_ratio,'×');
+    plot(host,'Compression across gaps','Roller gap (mm)','Interference (mm)',Math.max(t.diameter_mm*1.2,p.gap_mm),
+      [['Piece − gap',x=>t.diameter_mm-x],['Selected interference',()=>o.interference_mm]]);
+    note('Negative interference leaves space around the piece. Positive interference requires deformation.');
+  } else if (kind === 'arm') {
+    metric('Hold',o.hold_nm,'N·m');
+    metric('Reserve',o.hold_margin_nm,'N·m');
+    metric('Loaded',o.loaded_deg_s,'°/s');
+    plot(host,'Gravity through rotation','Angle from horizontal (°)','Torque (N·m)',t.travel_deg ?? 180,
+      [['Gravity load',x=>o.hold_nm*Math.cos(x*rad)],['Instantaneous stall',()=>o.stall_nm]]);
+    note('Negative torque reverses the holding direction. The sweep shows static demand only.');
+  } else if (kind === 'drive') {
+    metric('Push',o.push_n,'N');
+    metric('At rest',o.initial_accel_m_s2,'m/s²');
+    metric('Free speed',o.free_m_s,'m/s');
+    plot(host,'Acceleration under traction','Wheel speed (m/s)','Acceleration (m/s²)',o.free_m_s,
+      [['Available',v=>Math.min(o.traction_n,o.stall_force_n*(1-v/o.free_m_s))/t.mass_kg],
+       ['Traction limit',()=>o.traction_n/t.mass_kg]]);
+    note((o.stall_force_n > o.traction_n ? 'Traction' : 'Motor torque')+' limits the initial push.');
+  } else if (kind === 'turret') {
+    metric('Slew',o.slew_s,'s');
+    metric('Acquisition',o.acquisition_s,'s');
+    metric('Peak',o.peak_deg_s,'°/s');
+    const a=o.stall_nm/(2*p.inertia_kg_m2*rad), ramp=o.peak_deg_s/a;
+    plot(host,'Acquisition after latency','Time (s)','Rotation (°)',o.acquisition_s,[['Aim',time=>{
+      const x=Math.max(0,time-p.latency_s);
+      return x<ramp ? a*x*x/2 : x>o.slew_s-ramp ? p.sweep_deg-a*(o.slew_s-x)**2/2 : o.peak_deg_s*(x-ramp/2);
+    }],['Target',()=>p.sweep_deg]]);
+    note('Motion starts after '+fmt(p.latency_s)+' s. Add measured settling time before firing.');
+  } else {
+    metric('Lift time',o.lift_s,'s');
+    metric('Hold',o.hold_nm,'N·m');
+    metric('Reserve',o.hold_margin_nm,'N·m');
+    if (o.lift_s) {
+      const tau=o.loaded_m_s/o.initial_accel_m_s2;
+      const accel=x=>Math.exp(-x/tau);
+      if (kind === 'climber') {
+        const hold=o.hold_nm/o.stall_nm;
+        plot(host,'Estimated motor current','Lift time (s)','% of stall current',o.lift_s,
+          [['Per motor',x=>100*(hold+(1-hold)*accel(x))],['Static load',()=>100*hold]]);
+        note('Holding '+fmt(t.mass_kg)+' kg takes '+fmt(100*hold)+'% of stall current assuming current proportional to torque. Excludes idle current and controller limits.');
+      } else {
+        plot(host,'Stroke from rest','Time (s)','% of each scale',o.lift_s,[
+          ['Position · '+fmt(p.travel_m)+' m',x=>100*o.loaded_m_s*(x+tau*Math.expm1(-x/tau))/p.travel_m],
+          ['Speed · '+fmt(o.loaded_m_s)+' m/s',x=>100*(1-accel(x))],
+          ['Acceleration · '+fmt(o.initial_accel_m_s2)+' m/s²',x=>100*accel(x)]]);
+        note('Each legend value is its 100% scale. Allow additional distance for braking.');
+      }
+    }
+  }
+  const status = el('div',host,null,'lab-status');
+  status.setAttribute('role','status');
+  for (const gap of gaps) el('p',status,gap,'lab-gap');
+  el('p',status,'Prototype test · '+TESTS[kind]);
+  const details = el('details',host);
+  el('summary',details,'All calculated values');
+  for (const [k,v] of Object.entries(o)) el('div',details,k+' = '+fmt(v));
+}
+
+export function mountPhysics(container, scenario, onChange) {
+  const state = structuredClone(scenario), kind = state.mechanism;
+  container.replaceChildren();
+  if (!state.model) {
+    el('p',container,'Task-only study. Add a complete model to calculate performance.');
+    return;
+  }
+  const lab = el('div',container,null,'lab');
+  const panel = el('div',lab,null,'lab-panel');
+  const display = el('div',lab,null,'lab-display');
+  const title = el('div',panel,null,'lab-title');
+  el('h3',title,'Model inputs');
+  const picker = el('select',title);
+  picker.setAttribute('aria-label','Sweep case');
+  const error = el('p',panel,null,'lab-error');
+  error.setAttribute('role','alert');
+  const fields = el('div',panel);
+  let result = calculate(state), index = result.samples.length-1;
+  function redraw() {
+    const open = display.querySelector('details')?.open;
+    picker.replaceChildren();
+    for (const [i,row] of result.samples.entries()) {
+      const option = el('option',picker,'Case '+(i+1)+' / '+result.samples.length+(row.gaps.length?' · gaps':''));
+      option.selected = i === index;
+    }
+    picker.disabled = result.samples.length === 1;
+    draw(display,kind,state.task,result.samples[index]);
+    if (open) display.querySelector('details').open = true;
+  }
+  function render() {
+    fields.replaceChildren();
+    error.textContent = '';
+    const row = result.samples[index];
+    for (const k of [...NEEDS[kind].split(' ').filter(Boolean), ...FIELDS[kind].split(' '), ...COMMON.split(' ')]) {
+      const data = Object.hasOwn(row.inputs,k) ? state.model : state.task;
+      const axis = Array.isArray(data[k]) ? data[k] : null;
+      const pos = axis ? axis.indexOf(row.inputs[k]) : null;
+      const value = axis ? axis[pos] : data[k];
+      const [label,min,max,step] = controls[k];
+      const line = el('div',fields,null,'lab-control');
+      const caption = el('label',line,label+(axis ? ' •' : ''));
+      const slider = el('input',line);
+      slider.type = 'range';
+      slider.setAttribute('aria-label',label+' slider');
+      const number = el('input',line);
+      number.id = caption.htmlFor = 'lab-'+k;
+      number.type = 'number';
+      number.step = k === 'motors' ? 1 : 'any';
+      number.required = true;
+      function sync(v) {
+        slider.min = Math.min(min,v);
+        slider.max = Math.max(max,v>max ? v*1.5 : v);
+        if (k === 'angle_deg') slider.max = Math.max(max,v);
+        slider.step = step;
+        slider.value = v;
+      }
+      sync(value);
+      number.value = value;
+      function update(v) {
+        if (!valid(k,v) || axis?.some((n,i)=>i!==pos && n===v)) {
+          error.textContent = 'Check '+label+'. Use a distinct value in range. Showing last valid case.';
+          number.setAttribute('aria-invalid','true');
+          return;
+        }
+        number.removeAttribute('aria-invalid');
+        if (!fields.querySelector('[aria-invalid]')) error.textContent = '';
+        if (axis) axis[pos] = v;
+        else data[k] = v;
+        result = calculate(state);
+        redraw();
+        onChange(structuredClone(state));
+      }
+      number.oninput = ()=>update(number.valueAsNumber);
+      number.onchange = ()=>sync(axis ? axis[pos] : data[k]);
+      slider.oninput = ()=>{
+        number.value = slider.value;
+        update(slider.valueAsNumber);
+      };
+    }
+    redraw();
+  }
+  picker.onchange = ()=>{index=picker.selectedIndex; render();};
+  render();
+  if (result.samples.length > 1)
+    el('p',panel,'• Sweep input. Edits affect every case using this value. Other inputs apply to all cases.');
+  el('p',container,result.limitations.join(' '),'lab-notes');
+}
