@@ -6,19 +6,20 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import shutil
+import tempfile
 from urllib.parse import urlsplit, urlunsplit
 
 import compendium
 
 HOME = compendium.ROOT / "local/phase5/library"
-TODAY = date.today().isoformat()
 
 
 def canonical(url):
     p = urlsplit(url)
     if p.scheme not in ("http", "https") or not p.hostname or p.username is not None:
         raise ValueError("expected a public HTTP(S) URL without credentials")
-    host = p.hostname
+    host = f"[{p.hostname}]" if ":" in p.hostname else p.hostname
     if p.port is not None and p.port != {"http": 80, "https": 443}[p.scheme]:
         host += f":{p.port}"
     if host in ("youtube.com", "www.youtube.com", "youtu.be"):
@@ -54,6 +55,7 @@ def inventory(manifest, refs):
         entry = manifest.setdefault(canonical(url), dict(
             refs=[], versions=[], failures=[], license="unknown", redistribution="link-only"))
         entry["refs"].append(ref)
+        entry["host"] = urlsplit(url).hostname
 
 
 def clipping_index(directory):
@@ -68,7 +70,9 @@ def clipping_index(directory):
             continue
         fields = dict(re.findall(r"^([\w-]+): +(.*?) *$", head.partition("\n---\n")[0], re.M))
         url = fields.get("source", "").strip("\"'")
-        if url.startswith(("http://", "https://")):
+        if fields.get("citation-status", "").strip("\"'") in {"restricted", "retired", "quarantined"}:
+            continue
+        if url.startswith(("http://", "https://")) and re.fullmatch("[0-9a-f]{64}", fields.get("source-hash", "")):
             try:
                 index[canonical(url)].append((path, fields))
             except ValueError:
@@ -88,6 +92,8 @@ def link_clippings(manifest, directory):
             topics[m[1]].extend(files)
     digests = {}
     for url, entry in manifest.items():
+        # Reconcile pointers against the selected directory, including withdrawals.
+        entry["versions"] = [v for v in entry["versions"] if v["match"] == "file"]
         if not entry["refs"]:
             continue
         files = index.get(url)
@@ -99,6 +105,7 @@ def link_clippings(manifest, directory):
             if path not in digests:
                 digests[path] = digest(path)
             add_version(entry, dict(path=str(path.resolve()), format="text/markdown",
+                                    extraction=fields.get("extraction", "unspecified"),
                                     sha256=digests[path], accessed=fields.get("created"),
                                     source_hash=fields.get("source-hash"), match=match,
                                     captured_url=fields["source"].strip("\"'"),
@@ -111,8 +118,69 @@ def digest(path):
 
 
 def add_version(entry, version):
-    if version not in entry["versions"]:
-        entry["versions"].append(version)
+    for item in entry["versions"]:
+        if item["sha256"] == version["sha256"]:
+            item.update(version)
+            return
+    entry["versions"].append(version)
+
+
+def store_file(path, home):
+    """Write an opaque object once, even if two publishers supply the same bytes."""
+    objects = home / "objects"
+    objects.mkdir(exist_ok=True, parents=True)
+    with tempfile.NamedTemporaryFile(dir=objects, delete_on_close=False) as temp:
+        with path.open("rb") as stream:
+            shutil.copyfileobj(stream, temp)
+        temp.close()
+        staged = Path(temp.name)
+        if not staged.stat().st_size:
+            raise ValueError("empty download")
+        sha = digest(staged)
+        target = objects / sha
+        if not target.exists():
+            staged.replace(target)
+        elif digest(target) != sha:
+            raise ValueError("stored object has changed")
+        return sha, target
+
+
+def ingest(manifest, ledger, home):
+    """Import explicit local downloads and failed attempts, without opening URLs."""
+    for line in ledger.read_text(encoding="utf-8-sig").splitlines():
+        row = json.loads(line)
+        url = canonical(row["url"])
+        if url not in manifest or not manifest[url]["refs"]:
+            raise ValueError(f"not in current inventory: {url}")
+        entry = manifest[url]
+        accessed = date.fromisoformat(row["accessed"]).isoformat()
+        try:
+            if row.get("error"):
+                raise ValueError(row["error"])
+            path = (ledger.parent / row["file"]).resolve()
+            if not path.is_relative_to(ledger.resolve().parent) or not path.is_file():
+                raise ValueError("missing file or outside input directory")
+            sha, target = store_file(path, home)
+            add_version(entry, dict(path=str(target.resolve()), sha256=sha, accessed=accessed,
+                                    publisher=row["publisher"], format=row["format"],
+                                    license=row.get("license", "unknown"), match="file",
+                                    captured_url=row.get("resolved_url", row["url"])))
+        except (OSError, ValueError) as exc:
+            failure = dict(accessed=accessed, error=str(exc))
+            if failure not in entry["failures"]:
+                entry["failures"].append(failure)
+
+
+def verify(manifest):
+    checked = {}
+    for entry in manifest.values():
+        for version in entry["versions"]:
+            path = Path(version["path"])
+            if path not in checked:
+                checked[path] = digest(path)
+            if checked[path] != version["sha256"]:
+                raise ValueError(f"content changed: {path}")
+    return len(checked)
 
 
 def save(manifest, home):
@@ -125,6 +193,9 @@ def save(manifest, home):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--clippings", type=Path)
+    parser.add_argument("--ingest", type=Path, help="private JSON Lines download ledger")
+    parser.add_argument("--find", help="robot ID, example ID or URL")
+    parser.add_argument("--verify", action="store_true", help="check captured file digests")
     args = parser.parse_args()
     path = HOME / "manifest.json"
     manifest = compendium.load(path) if path.exists() else {}
@@ -132,12 +203,26 @@ def main():
     inventory(manifest, (ref for r in compendium.robots().values()
                          for ref in references(r, compendium.examples(r, seasons[r["season"]]))))
     if args.clippings:
+        if not args.clippings.is_dir():
+            parser.error("clippings directory does not exist")
         link_clippings(manifest, args.clippings)
+    if args.ingest:
+        ingest(manifest, args.ingest, HOME)
+    if args.verify:
+        verify(manifest)
     save(manifest, HOME)
+    if args.find:
+        for url, entry in manifest.items():
+            if url == args.find or any(args.find in (r["robot"], r.get("url"), *r.get("examples", []))
+                                       for r in entry["refs"]):
+                print(json.dumps(dict(url=url, **entry)))
+        return
     active = [e for e in manifest.values() if e["refs"]]
-    print(len(active), "URLs,", sum(bool(e["versions"]) for e in active), "with related material")
+    print(len(active), "URLs,", sum(not e["versions"] for e in active), "without captures,",
+          sum(bool(e["failures"]) for e in active), "with failure history")
+    for match in ("url", "same-topic", "file"):
+        print(match, sum(any(v["match"] == match for v in e["versions"]) for e in active))
 
 
 if __name__ == "__main__":
     main()
-
