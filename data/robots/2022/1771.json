@@ -492,6 +492,15 @@
           ],
           "value": 2900,
           "unit": "rpm"
+        },
+        {
+          "text": "Blue cargo clears the top of the launcher at 5.348 and 5.617 s in the autonomous demonstration. Approximate gap in playback time only, with possible retiming",
+          "basis": "observer",
+          "src": [
+            "s7"
+          ],
+          "value": 0.269,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -534,6 +543,10 @@
           {
             "id": "shooter-speed-max",
             "fact": 6
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 7
           }
         ]
       }

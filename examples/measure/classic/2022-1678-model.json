@@ -1,0 +1,27 @@
+{
+  "method": "simulate",
+  "robot": "2022-1678",
+  "source": "https://www.chiefdelphi.com/t/404113/105",
+  "supporting_sources": [
+    "https://www.chiefdelphi.com/t/404113/189",
+    "https://www.chiefdelphi.com/t/404113/95",
+    "https://www.chiefdelphi.com/t/404113/98"
+  ],
+  "documented": "4 inch flywheel and back rollers at equal shaft speeds. Reported table endpoints are 2050 and 3150 rpm.",
+  "wheel_diameter_m": 0.1016,
+  "wheel_rev_per_motor_rev": 1,
+  "opposed_surface_ratio": 0.5,
+  "assumed": "Treat table speeds as achievable wheel rpm, try direct drive with a hypothetical 2 inch opposing roller and add a midpoint. The 3 m test plane is independent of table distances. Loaded motor speeds, transfer, release angle and horizontal distance are hypothetical unless separately identified.",
+  "motor_rpm": [
+    2050,
+    2600,
+    3150
+  ],
+  "transfer": [
+    0.8,
+    0.9,
+    1
+  ],
+  "angle_deg": 50,
+  "range_m": 3
+}

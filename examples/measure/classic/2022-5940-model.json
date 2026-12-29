@@ -1,0 +1,22 @@
+{
+  "method": "simulate",
+  "robot": "2022-5940",
+  "source": "https://docs.google.com/document/d/1PAp1KZtO0AWkfComA1-C95xSTY71_W9LfnUAKwccu8U/edit",
+  "documented": "2 inch top and 4 inch bottom wheels match surface speeds. Two Falcon 500s at 1:1. The separate brass flywheel uses a speed increase.",
+  "wheel_diameter_m": 0.1016,
+  "wheel_rev_per_motor_rev": 1,
+  "opposed_surface_ratio": 1,
+  "assumed": "Apply 1:1 to the lower contact wheel and use equal forward surface speeds. Exclude the inertia wheel from contact. Loaded motor speeds, transfer, release angle and horizontal distance are hypothetical unless separately identified.",
+  "motor_rpm": [
+    1500,
+    2000,
+    2500
+  ],
+  "transfer": [
+    0.8,
+    0.9,
+    1
+  ],
+  "angle_deg": 50,
+  "range_m": 3
+}

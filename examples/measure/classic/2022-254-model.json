@@ -1,0 +1,25 @@
+{
+  "method": "simulate",
+  "robot": "2022-254",
+  "source": "https://media.team254.com/2022/10/8f2407a5-Team_254_Tech_Binder_2022.pdf",
+  "supporting_sources": [
+    "https://www.youtube.com/watch?v=cKDmHCTDQW8"
+  ],
+  "documented": "9 inch flywheel and back rollers with matching surface speeds.",
+  "wheel_diameter_m": 0.2286,
+  "wheel_rev_per_motor_rev": 0.5,
+  "opposed_surface_ratio": 1,
+  "assumed": "Try a 2:1 reduction. Both contact surfaces advance the ball. Loaded motor speeds, transfer, release angle and horizontal distance are hypothetical unless separately identified.",
+  "motor_rpm": [
+    1500,
+    2000,
+    2500
+  ],
+  "transfer": [
+    0.8,
+    0.9,
+    1
+  ],
+  "angle_deg": 50,
+  "range_m": 3
+}

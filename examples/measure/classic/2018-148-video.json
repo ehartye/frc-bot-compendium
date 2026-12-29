@@ -1,0 +1,25 @@
+{
+  "method": "video",
+  "robot": "2018-148",
+  "source": "https://www.youtube.com/watch?v=cwLyksdgTMA",
+  "clip_sha256": "0840ab91fe93e56b02adee0c2381d8c0792d074314909ab9e565ffca5105a510",
+  "track": "Yellow cube relative to the center of the 148 on the near red bumper. Approximate the visible face width as the nominal crate width. Rotation of the chassis and cube limits the comparison.",
+  "frame_px": [
+    640,
+    360
+  ],
+  "scale_source": "https://firstfrc.blob.core.windows.net/frc2018/Manual/2018FRCGameSeasonManual.pdf",
+  "reference_m": 0.3302,
+  "reference_px": 26,
+  "width_error_px": 6,
+  "endpoint_error_px": 5,
+  "columns": ["presentation_s", "piece_x", "piece_y", "reference_x", "reference_y"],
+  "samples": [
+    [105.872, 353, 220, 348, 266],
+    [105.972, 338, 202, 334, 269],
+    [106.073, 324, 178, 323, 271],
+    [106.173, 313, 152, 312, 272],
+    [106.273, 302, 129, 304, 272],
+    [106.373, 297, 113, 296, 272]
+  ]
+}

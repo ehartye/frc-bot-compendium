@@ -1,0 +1,25 @@
+{
+  "method": "simulate",
+  "robot": "2022-6800",
+  "source": "https://sites.google.com/view/valor6800/robot/2022-robot",
+  "supporting_sources": [
+    "https://www.chiefdelphi.com/uploads/short-url/zCFdX2nzxX3hPzOB74NPXr8eYDK.pdf"
+  ],
+  "documented": "4 inch main roller at 1:1 with a Falcon 500 and a 2 inch top roller belted 1:1.",
+  "wheel_diameter_m": 0.1016,
+  "wheel_rev_per_motor_rev": 1,
+  "opposed_surface_ratio": 0.5,
+  "assumed": "Assume equal shaft rpm with both surfaces advancing the ball. Nominal diameters give a 1:2 surface speed ratio. Loaded motor speeds, transfer, release angle and horizontal distance are hypothetical unless separately identified.",
+  "motor_rpm": [
+    2000,
+    2500,
+    3000
+  ],
+  "transfer": [
+    0.8,
+    0.9,
+    1
+  ],
+  "angle_deg": 50,
+  "range_m": 3
+}

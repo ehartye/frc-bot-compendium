@@ -256,6 +256,15 @@
           "src": [
             "s5"
           ]
+        },
+        {
+          "text": "Two successive yellow balls pass near (280, 176) in the 640 × 360 practice video at 9.009 and 9.176 s. Approximate playback gap with repeated frames",
+          "basis": "observer",
+          "src": [
+            "s5"
+          ],
+          "value": 0.167,
+          "unit": "s"
         }
       ],
       "pieces": [
@@ -310,7 +319,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-shot-gap",
+            "fact": 2
+          }
+        ]
       }
     },
     {
