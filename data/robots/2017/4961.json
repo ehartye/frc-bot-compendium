@@ -64,7 +64,33 @@
             0
           ]
         }
-      ]
+      ],
+      "solves": [
+        {
+          "text": "Support the chassis from the airship rope.",
+          "basis": "inference",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "support-robot",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "E",
+          "reason": "The visible rope wrap suggests a drum. The photo does not resolve the drive.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [],

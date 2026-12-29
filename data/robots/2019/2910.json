@@ -126,7 +126,69 @@
             1
           ]
         }
-      ]
+      ],
+      "solves": [
+        {
+          "text": "Fit a roller beside a pulley and maintain contact after capture.",
+          "basis": "inference",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "cost": [
+        {
+          "text": "The pulley clearance excludes a full-width wheel. The top roller still runs during the hold.",
+          "basis": "inference",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "hold-piece",
+            "facts": [
+              0,
+              1
+            ]
+          },
+          {
+            "id": "share-space",
+            "facts": [
+              0,
+              1
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "feedback-control",
+            "facts": [
+              0,
+              1
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "limited-clearance",
+            "facts": [
+              0,
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team explains the wheel clearance and beam-break holding logic.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "HAB kickstands",
@@ -155,7 +217,55 @@
             0
           ]
         }
-      ]
+      ],
+      "solves": [
+        {
+          "text": "Support both the chassis and a second robot on the platform.",
+          "basis": "inference",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "support-robot",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "ground-support",
+            "facts": [
+              0
+            ]
+          },
+          {
+            "id": "partner-support",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "shared-climb",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team distinguishes the functions of the front and rear cylinders.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [],

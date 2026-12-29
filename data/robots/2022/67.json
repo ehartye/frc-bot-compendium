@@ -246,7 +246,7 @@
           ]
         },
         {
-          "text": "The team described collecting cargo from two sides while maneuvering on swerve.",
+          "text": "In an off-season interview the team explains the goal of picking up cargo from two sides while maneuvering on swerve.",
           "basis": "team",
           "src": [
             "s5"
@@ -284,6 +284,12 @@
               3,
               5
             ]
+          },
+          {
+            "id": "driving",
+            "facts": [
+              5
+            ]
           }
         ],
         "patterns": [
@@ -299,10 +305,18 @@
           "grade": "C",
           "facts": [
             3,
-            5
+            4
           ],
-          "reason": "The team describes using both intakes and favoring one side. It gives no pickup success rate."
-        }
+          "reason": "The team reports favoring one intake. A recap describes an in-match retraction problem without establishing its cause."
+        },
+        "failures": [
+          {
+            "id": "retraction-failure",
+            "facts": [
+              4
+            ]
+          }
+        ]
       }
     },
     {

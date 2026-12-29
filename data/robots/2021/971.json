@@ -130,7 +130,66 @@
             0
           ]
         }
-      ]
+      ],
+      "solves": [
+        {
+          "text": "Estimate position from wheel travel and heading.",
+          "basis": "inference",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "cost": [
+        {
+          "text": "Position estimates weakened under defense while IMU integration remained unfinished.",
+          "basis": "inference",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "track-position",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "feedback-control",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "under-defense",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "failures": [
+          {
+            "id": "position-error",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team demonstrated localization and reported poor estimates under defense.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [],

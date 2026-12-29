@@ -122,7 +122,61 @@
             0
           ]
         }
-      ]
+      ],
+      "solves": [
+        {
+          "text": "Leave room for fuel storage and reduce scrub when turning.",
+          "basis": "inference",
+          "src": [
+            "s5"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "share-space",
+            "facts": [
+              0
+            ]
+          },
+          {
+            "id": "ease-turns",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "two-speed",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "limited-clearance",
+            "facts": [
+              0
+            ]
+          },
+          {
+            "id": "turning",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team explains both the wheel placement and gearbox packaging.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Fuel intake",
@@ -153,7 +207,58 @@
             0
           ]
         }
-      ]
+      ],
+      "solves": [
+        {
+          "text": "Draw fuel over the bumper with tubing-covered rollers.",
+          "basis": "inference",
+          "src": [
+            "s5"
+          ]
+        }
+      ],
+      "cost": [
+        {
+          "text": "Fuel has to rise above the bumper before entering the robot.",
+          "basis": "inference",
+          "src": [
+            "s5"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "floor-pickup",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "roller-intake",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "bumper-crossing",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team identifies the roller surfaces and intake path.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Dual shooters",
@@ -184,7 +289,50 @@
             0
           ]
         }
-      ]
+      ],
+      "solves": [
+        {
+          "text": "Send fuel through two launch paths at once.",
+          "basis": "inference",
+          "src": [
+            "s5"
+          ]
+        }
+      ],
+      "cost": [
+        {
+          "text": "The fixed hoods rule out changing angle with the hood during play.",
+          "basis": "inference",
+          "src": [
+            "s5"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "increase-throughput",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "parallel-paths",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "B",
+          "reason": "The team reports average throughput and accuracy across shots. The cited fact does not specify test conditions.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Gear manipulator",
@@ -238,7 +386,55 @@
             0
           ]
         }
-      ]
+      ],
+      "solves": [
+        {
+          "text": "Follow the floor during pickup and stand the gear upright for delivery.",
+          "basis": "inference",
+          "src": [
+            "s5"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "floor-pickup",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "roller-intake",
+            "facts": [
+              0
+            ]
+          },
+          {
+            "id": "compliant-mount",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "floor",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team describes how the sprung plate follows the ground.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Rope climber",
@@ -266,7 +462,56 @@
             0
           ]
         }
-      ]
+      ],
+      "solves": [
+        {
+          "text": "Reuse shooter motors for the rope climb.",
+          "basis": "inference",
+          "src": [
+            "s5"
+          ]
+        }
+      ],
+      "cost": [
+        {
+          "text": "Climbing requires reversing the shooter motors, so the two jobs cannot run together.",
+          "basis": "inference",
+          "src": [
+            "s5"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "reuse-actuator",
+            "facts": [
+              0
+            ]
+          },
+          {
+            "id": "support-robot",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "shared-drive",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team identifies the bearing that couples reverse rotation to the drum.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Autonomous position estimation",
@@ -302,7 +547,41 @@
             0
           ]
         }
-      ]
+      ],
+      "solves": [
+        {
+          "text": "Track field position in autonomous from heading and distance.",
+          "basis": "inference",
+          "src": [
+            "s5"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "track-position",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "feedback-control",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team names the sensor inputs to its estimator.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [

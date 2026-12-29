@@ -109,7 +109,41 @@
             0
           ]
         }
-      ]
+      ],
+      "solves": [
+        {
+          "text": "Change wheel speed without replacing sprockets between runs.",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "change-speed",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "two-speed",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team specifies a two-speed transmission and its chain drive.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Fuel shooter",
@@ -152,7 +186,50 @@
             0
           ]
         }
-      ]
+      ],
+      "solves": [
+        {
+          "text": "Turn the launch wheel toward the target without steering the chassis.",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "cost": [
+        {
+          "text": "The turret needs a second belt drive and a bearing track.",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "reduce-turning",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "rotating-tool",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The bearing track and independent turret drive establish the layout.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Gear plates and pusher",
@@ -190,7 +267,48 @@
             0
           ]
         }
-      ]
+      ],
+      "solves": [
+        {
+          "text": "Center the gear before pushing it onto the peg.",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "cost": [
+        {
+          "text": "The plates must leave a clear path for the pusher.",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "center-piece",
+            "facts": [
+              0
+            ]
+          },
+          {
+            "id": "hold-piece",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team describes the plate action and specifies pusher travel.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Climb shaft",
@@ -224,7 +342,49 @@
             0
           ]
         }
-      ]
+      ],
+      "solves": [
+        {
+          "text": "Hold the robot up when the rope pulls back on the shaft.",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "support-robot",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "one-way-hold",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "failures": [
+          {
+            "id": "backdrive",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team identifies the ratchet and its purpose.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Targeting and feedback",
@@ -262,7 +422,49 @@
             0
           ]
         }
-      ]
+      ],
+      "solves": [
+        {
+          "text": "Match shot direction and wheel speed to target position.",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "vary-shot",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "feedback-control",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "variable-range",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team identifies the camera inputs to the shooter.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [],

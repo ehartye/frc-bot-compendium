@@ -432,7 +432,84 @@
             5
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "floor-pickup",
+            "facts": [
+              0,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "roller-intake",
+            "facts": [
+              0,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "bouncing",
+            "facts": [
+              0,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        ],
+        "failures": [
+          {
+            "id": "stall",
+            "facts": [
+              0,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "id": "jam",
+            "facts": [
+              0,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team changed the reduction after early stalls. The wheel spacing is a preventive measure against jams.",
+          "facts": [
+            0,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "metrics": [
+          {
+            "id": "wheel-diameter",
+            "fact": 2
+          }
+        ]
+      }
     },
     {
       "name": "Feeder",

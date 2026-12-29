@@ -357,7 +357,41 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "center-piece",
+            "facts": [
+              1,
+              2
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "roller-intake",
+            "facts": [
+              1,
+              2
+            ]
+          }
+        ],
+        "metrics": [
+          {
+            "id": "roller-speed",
+            "fact": 1
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team specifies separate speeds for the rollers and centering wheels.",
+          "facts": [
+            1,
+            2
+          ]
+        }
+      }
     },
     {
       "name": "Shooter",

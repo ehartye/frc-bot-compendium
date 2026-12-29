@@ -83,7 +83,41 @@
             0
           ]
         }
-      ]
+      ],
+      "solves": [
+        {
+          "text": "Engage a hatch with closely spaced compliant wheels.",
+          "basis": "inference",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "hold-piece",
+            "facts": [
+              0,
+              1
+            ]
+          }
+        ],
+        "metrics": [
+          {
+            "id": "wheel-diameter",
+            "fact": 1
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team specifies wheel spacing qualitatively and gives the diameter.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Reach and wrist",
@@ -130,7 +164,41 @@
             "s3"
           ]
         }
-      ]
+      ],
+      "solves": [
+        {
+          "text": "Reinforce the wrist where the arm projects outside the chassis.",
+          "basis": "inference",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "protect-motion",
+            "facts": [
+              0,
+              1
+            ]
+          }
+        ],
+        "metrics": [
+          {
+            "id": "plate-thickness",
+            "fact": 1
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team identifies the reinforcement material and thickness.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     }
   ],
   "decisions": [],

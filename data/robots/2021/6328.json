@@ -109,7 +109,50 @@
             0
           ]
         }
-      ]
+      ],
+      "solves": [
+        {
+          "text": "Present one ball at a time to the flywheel.",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "cost": [
+        {
+          "text": "The accelerator wheels require a separate power source from the flywheel.",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "meter-feed",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "bulk-storage",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team describes how the accelerator wheels separate the feed.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Four-position launcher",
@@ -174,7 +217,100 @@
             2
           ]
         }
-      ]
+      ],
+      "solves": [
+        {
+          "text": "Cover an intermediate shooting distance and recover hood position after a disable.",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "cost": [
+        {
+          "text": "A failed retraction after a disable requires a full reset on the next move.",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "vary-shot",
+            "facts": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "id": "recover-state",
+            "facts": [
+              0,
+              1,
+              2
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "adjustable-hood",
+            "facts": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "id": "motion-sequence",
+            "facts": [
+              0,
+              1,
+              2
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "after-disable",
+            "facts": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "id": "variable-range",
+            "facts": [
+              0,
+              1,
+              2
+            ]
+          }
+        ],
+        "failures": [
+          {
+            "id": "retraction-failure",
+            "facts": [
+              0,
+              1,
+              2
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team reports test shots at multiple distances and describes the recovery logic. The facts give no success rate.",
+          "facts": [
+            0,
+            1,
+            2
+          ]
+        }
+      }
     }
   ],
   "decisions": [

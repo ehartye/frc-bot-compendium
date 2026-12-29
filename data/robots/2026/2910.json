@@ -766,7 +766,46 @@
             3
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "increase-throughput",
+            "facts": [
+              0,
+              3,
+              5
+            ]
+          },
+          {
+            "id": "protect-motion",
+            "facts": [
+              0,
+              3,
+              5
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "roller-intake",
+            "facts": [
+              0,
+              3,
+              5
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team gives a simultaneous pickup capacity and describes the protective bar.",
+          "facts": [
+            0,
+            3,
+            5
+          ]
+        }
+      }
     },
     {
       "name": "Hopper",
@@ -1225,7 +1264,44 @@
             1
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "increase-throughput",
+            "facts": [
+              2,
+              3,
+              5
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "bulk-storage",
+            "facts": [
+              2,
+              3,
+              5
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "A",
+          "reason": "The team reports a sustained maximum over a full hopper. The outside estimate differs slightly. This is a peak rate, not a match average.",
+          "facts": [
+            2,
+            3,
+            5
+          ]
+        },
+        "metrics": [
+          {
+            "id": "shot-rate",
+            "fact": 2
+          }
+        ]
+      }
     },
     {
       "name": "Vision relocalization",

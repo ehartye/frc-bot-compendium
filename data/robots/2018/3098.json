@@ -67,7 +67,41 @@
             0
           ]
         }
-      ]
+      ],
+      "solves": [
+        {
+          "text": "Guide a cube carriage along a fixed path.",
+          "basis": "inference",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "raise-tool",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "guided-lift",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "E",
+          "reason": "The photograph shows a raised cube alongside straight carriage guides.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [],

@@ -92,7 +92,23 @@
             0
           ]
         }
-      ]
+      ],
+      "engineering": {
+        "metrics": [
+          {
+            "id": "free-speed",
+            "fact": 1
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The stated speed is a theoretical free speed.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Cascade elevator",
@@ -137,7 +153,67 @@
             0
           ]
         }
-      ]
+      ],
+      "solves": [
+        {
+          "text": "Reach all rocket levels while distributing load across the lift.",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "cost": [
+        {
+          "text": "A crossbar must span the space between the gearboxes.",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "raise-tool",
+            "facts": [
+              0,
+              1
+            ]
+          },
+          {
+            "id": "assist-lift",
+            "facts": [
+              0,
+              1
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "counterbalance",
+            "facts": [
+              0,
+              1
+            ]
+          },
+          {
+            "id": "load-spreading",
+            "facts": [
+              0,
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team describes the gearbox connection and spring assistance.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Floor cargo intake",
@@ -171,7 +247,56 @@
             0
           ]
         }
-      ]
+      ],
+      "solves": [
+        {
+          "text": "Pull cargo toward the middle during floor pickup.",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "cost": [
+        {
+          "text": "The most consistent tested setting used only half the available power.",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "center-piece",
+            "facts": [
+              0
+            ]
+          },
+          {
+            "id": "floor-pickup",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "roller-intake",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team compared acquisition consistency across power settings and favored half power. No numerical success rate is given.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Chain bar climber",
@@ -201,7 +326,41 @@
           "unit": "s"
         }
       ],
-      "design_types": []
+      "design_types": [],
+      "solves": [
+        {
+          "text": "Raise the chassis for the HAB climb.",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "support-robot",
+            "facts": [
+              0,
+              1
+            ]
+          }
+        ],
+        "metrics": [
+          {
+            "id": "climb-time",
+            "fact": 1
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The team gives a climb duration without a trial count or test conditions.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     }
   ],
   "decisions": [],

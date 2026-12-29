@@ -15,9 +15,10 @@
     "change-speed": "Select a drive ratio for the situation.",
     "ease-turns": "Reduce resistance when steering.",
     "reuse-actuator": "Use one motor for more than one task.",
-    "increase-throughput": "Process multiple pieces in parallel.",
+    "increase-throughput": "Process more pieces per unit time.",
     "stabilize-drive": "Limit tipping during motion.",
-    "recover-state": "Restore a known configuration after an interruption."
+    "recover-state": "Restore a known configuration after an interruption.",
+    "driver-visibility": "Give the driver a view of a mechanism or piece during alignment."
   },
   "conditions": {
     "floor": "The piece starts on the floor.",
@@ -30,7 +31,9 @@
     "after-disable": "A robot disable can interrupt a cycle.",
     "bulk-storage": "Multiple loose pieces accumulate ahead of the feed.",
     "bumper-crossing": "A piece or tool must pass the bumper.",
-    "turning": "The chassis changes heading."
+    "turning": "The chassis changes heading.",
+    "driving": "The chassis moves during acquisition.",
+    "bouncing": "A piece may still be bouncing during pickup."
   },
   "failures": {
     "position-error": "Estimated position becomes unreliable.",
@@ -40,7 +43,8 @@
     "interference": "Moving parts can obstruct one another.",
     "backdrive": "A suspended load can drive the transmission backward.",
     "stall": "The driven mechanism can stop under load.",
-    "tip-over": "The chassis can tip while maneuvering."
+    "tip-over": "The chassis can tip while maneuvering.",
+    "jam": "A piece can lodge in the handling path."
   },
   "patterns": {
     "double-intake": "Separate intake assemblies admit pieces from two sides.",
@@ -70,6 +74,8 @@
     "extension-time": "Reported time or upper bound for lift extension.",
     "free-speed": "Theoretical unloaded drive speed.",
     "wheel-diameter": "Outside diameter of a contact wheel.",
-    "plate-thickness": "Thickness of a reinforcement plate."
+    "plate-thickness": "Thickness of a reinforcement plate.",
+    "roller-speed": "Linear speed at the surface of the roller.",
+    "shot-rate": "Number of pieces launched per unit time."
   }
 }

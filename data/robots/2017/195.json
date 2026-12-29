@@ -83,7 +83,55 @@
             0
           ]
         }
-      ]
+      ],
+      "solves": [
+        {
+          "text": "Aim the shooter using target direction and range.",
+          "basis": "inference",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "vary-shot",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "rotating-tool",
+            "facts": [
+              0
+            ]
+          },
+          {
+            "id": "feedback-control",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "variable-range",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "A sponsor describes the turret and camera operating in a demonstration.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Floor gear mechanism",
@@ -107,7 +155,41 @@
       "serves": [
         "rotor"
       ],
-      "design_types": []
+      "design_types": [],
+      "solves": [
+        {
+          "text": "Recover gears dropped on the carpet.",
+          "basis": "inference",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "floor-pickup",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "floor",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "C",
+          "reason": "The sponsor describes floor recovery with the prongs.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [],

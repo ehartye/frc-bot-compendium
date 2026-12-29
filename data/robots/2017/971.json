@@ -64,7 +64,41 @@
         "fuel"
       ],
       "serves": [],
-      "design_types": []
+      "design_types": [],
+      "solves": [
+        {
+          "text": "Confine loose fuel beneath an exit guide.",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "hold-piece",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "bulk-storage",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "E",
+          "reason": "A still image establishes containment only.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [],

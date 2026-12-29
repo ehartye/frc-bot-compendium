@@ -121,7 +121,76 @@
             0
           ]
         }
-      ]
+      ],
+      "solves": [
+        {
+          "text": "Leave the wrist room to swing next to the elevator.",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s6"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "share-space",
+            "facts": [
+              0,
+              1
+            ]
+          },
+          {
+            "id": "raise-tool",
+            "facts": [
+              0,
+              1
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "offset-mount",
+            "facts": [
+              0,
+              1
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "limited-clearance",
+            "facts": [
+              0,
+              1
+            ]
+          }
+        ],
+        "failures": [
+          {
+            "id": "interference",
+            "facts": [
+              0,
+              1
+            ]
+          }
+        ],
+        "metrics": [
+          {
+            "id": "extension-time",
+            "fact": 1
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team gives an extension-time upper bound and describes the offset.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Cargo floor intake",
@@ -170,7 +239,55 @@
             "s4"
           ]
         }
-      ]
+      ],
+      "cost": [
+        {
+          "text": "The rollers require a separate motor with current limiting.",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "center-piece",
+            "facts": [
+              0
+            ]
+          },
+          {
+            "id": "protect-motion",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "roller-intake",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "failures": [
+          {
+            "id": "stall",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team describes centering wheels and a stall current limit.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "HAB stilts",
@@ -204,7 +321,41 @@
             0
           ]
         }
-      ]
+      ],
+      "solves": [
+        {
+          "text": "Keep the feet extended through the lift, then fold them during the transition.",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "support-robot",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "ground-support",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team explains when the over-center springs allow the feet to fold.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [],

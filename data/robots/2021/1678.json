@@ -88,7 +88,49 @@
             0
           ]
         }
-      ]
+      ],
+      "solves": [
+        {
+          "text": "Lower heavy components to resist tipping in turns.",
+          "basis": "inference",
+          "src": [
+            "s3"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "stabilize-drive",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "turning",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "failures": [
+          {
+            "id": "tip-over",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team explains why it mounted the battery and motors low.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Clemen-Teeny drive",

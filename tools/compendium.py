@@ -341,6 +341,7 @@ def slug(s):
 def example_claim(claim, part, sources):
     value = f": {claim['value']} {claim['unit']}" if "value" in claim else ""
     return {"part": part, "text": claim["text"] + value, "basis": claim["basis"],
+            **{k: claim[k] for k in ("value", "unit") if k in claim},
             "sources": [sources[s]["url"] for s in claim["src"]]}
 
 

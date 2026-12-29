@@ -117,7 +117,47 @@
             0
           ]
         }
-      ]
+      ],
+      "solves": [
+        {
+          "text": "Track a target by turning a turret independently of the chassis.",
+          "basis": "inference",
+          "src": [
+            "s4"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "reduce-turning",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "rotating-tool",
+            "facts": [
+              0
+            ]
+          },
+          {
+            "id": "feedback-control",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team specifies the vision device and rotating mount.",
+          "facts": [
+            0
+          ]
+        }
+      }
     },
     {
       "name": "Elevator and arm",
@@ -168,7 +208,71 @@
             1
           ]
         }
-      ]
+      ],
+      "solves": [
+        {
+          "text": "Keep the wrist inside the frame during arm motion.",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s5"
+          ]
+        }
+      ],
+      "cost": [
+        {
+          "text": "The planner must account for wrist clearance as other joints move.",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "s5"
+          ]
+        }
+      ],
+      "engineering": {
+        "problems": [
+          {
+            "id": "protect-motion",
+            "facts": [
+              0,
+              1
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "id": "motion-sequence",
+            "facts": [
+              0,
+              1
+            ]
+          },
+          {
+            "id": "rotating-tool",
+            "facts": [
+              0,
+              1
+            ]
+          }
+        ],
+        "conditions": [
+          {
+            "id": "limited-clearance",
+            "facts": [
+              0,
+              1
+            ]
+          }
+        ],
+        "evidence": {
+          "grade": "D",
+          "reason": "The team describes the planner's tuck condition.",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      }
     },
     {
       "name": "Suction-pad climber",
