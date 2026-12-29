@@ -35,6 +35,12 @@
       "url": "https://www.youtube.com/watch?v=Aln5Wp0ieaE",
       "publisher": "youtube.com",
       "read": "2026-11-25"
+    },
+    "s6": {
+      "title": "2026 team 125 — FRC125 - The NUTRONs - 2026 Reveal",
+      "url": "https://www.youtube.com/watch?v=Lau18b6xAIs",
+      "publisher": "NUTRONS",
+      "read": "2026-12-28"
     }
   },
   "story": {
@@ -152,6 +158,14 @@
           "src": [
             "s4"
           ]
+        },
+        {
+          "text": "At 0:26–0:29 of the FLUX reveal, 125 drives across the gym with fuel aboard and turns into a patch of loose balls.",
+          "basis": "observer",
+          "src": [
+            "s6",
+            "s1"
+          ]
         }
       ],
       "design_types": [
@@ -164,11 +178,10 @@
       ],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions WCP and modules in describing the design (swerve on a trapezoidal frame). Chassis motion remains unverified.",
+          "grade": "C",
+          "reason": "The chassis carries a load through a turn.",
           "facts": [
-            0,
-            3
+            4
           ]
         }
       }
@@ -294,15 +307,23 @@
           "src": [
             "s4"
           ]
+        },
+        {
+          "text": "At 0:35–0:40 in the reveal, yellow fuel sits within the hopper walls and the load falls as 125 shoots toward the wooden hub.",
+          "basis": "observer",
+          "src": [
+            "s6",
+            "s1"
+          ]
         }
       ],
       "design_types": [],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The design description (hopper mounted on the bumpers) alone cannot establish retention under load.",
+          "grade": "C",
+          "reason": "The hopper contains fuel during one firing sequence. The camera cannot isolate the rotor.",
           "facts": [
-            0
+            1
           ]
         }
       }
@@ -487,6 +508,14 @@
           "src": [
             "s4"
           ]
+        },
+        {
+          "text": "At 0:16–0:19 and 0:36–0:40 of the FLUX reveal, 125 sends successive balls in arcs toward the practice hub.",
+          "basis": "observer",
+          "src": [
+            "s6",
+            "s1"
+          ]
         }
       ],
       "design_types": [
@@ -499,11 +528,10 @@
       ],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The dimension (3 in) helps describe the design (three-motor flywheel shooter with hood). It cannot establish a scoring attempt.",
+          "grade": "B",
+          "reason": "Two firing sequences demonstrate repeated launches. The edited footage gives no reliable accuracy figure.",
           "facts": [
-            0,
-            1
+            3
           ]
         }
       }
@@ -622,10 +650,10 @@
     "cad": [],
     "graphics": [
       {
-        "what": "Video listed on the team page (not watched)",
+        "what": "FRC125 - The NUTRONs - 2026 Reveal",
         "url": "https://www.youtube.com/watch?v=Lau18b6xAIs",
         "format": "video",
-        "state": "listed",
+        "state": "opened",
         "src": "s1"
       },
       {

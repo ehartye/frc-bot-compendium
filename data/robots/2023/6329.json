@@ -77,6 +77,12 @@
       "url": "https://www.chiefdelphi.com/t/428274/2",
       "publisher": "Chief Delphi",
       "read": "2026-11-25"
+    },
+    "s15": {
+      "title": "2023 team 6329 — 6329 Robot Reveal: Shock",
+      "url": "https://www.youtube.com/watch?v=0AOR5bi8PvY",
+      "publisher": "FRC Team 6329 The Bucks' Wrath",
+      "read": "2026-12-28"
     }
   },
   "story": {
@@ -157,6 +163,14 @@
           "src": [
             "s12"
           ]
+        },
+        {
+          "text": "At 1:04–1:07 of the Shock reveal, 6329 turns with a cube and drives to the practice grid.",
+          "basis": "observer",
+          "src": [
+            "s15",
+            "s1"
+          ]
         }
       ],
       "design_types": [
@@ -169,11 +183,10 @@
       ],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The dimension (24 in) helps describe the design (swerve). It cannot establish driving.",
+          "grade": "C",
+          "reason": "The loaded approach shows the robot moving under power.",
           "facts": [
-            0,
-            1
+            3
           ]
         }
       }
@@ -203,15 +216,23 @@
           "src": [
             "s13"
           ]
+        },
+        {
+          "text": "In the Shock reveal at 0:32–0:35 and 1:06–1:09, the mast tips forward toward the wooden grid and the robot leaves a purple cube each time.",
+          "basis": "observer",
+          "src": [
+            "s15",
+            "s1"
+          ]
         }
       ],
       "design_types": [],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The design description (two-position tipping, two-stage cascade elevator) alone cannot establish powered movement.",
+          "grade": "B",
+          "reason": "The reveal shows two loaded approaches with a change in mast angle.",
           "facts": [
-            0
+            2
           ]
         }
       }
@@ -249,15 +270,23 @@
           "src": [
             "s10"
           ]
+        },
+        {
+          "text": "At 1:04–1:06 in the Shock reveal, the green intake takes a cube off the floor and turns it up against the mast.",
+          "basis": "observer",
+          "src": [
+            "s15",
+            "s1"
+          ]
         }
       ],
       "design_types": [],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions wheel in describing the design (dual-motor roller intake on a wrist). Pickup remains unverified.",
+          "grade": "C",
+          "reason": "One pickup and rotation are visible on the practice field.",
           "facts": [
-            0
+            3
           ]
         }
       }
@@ -353,10 +382,10 @@
     "cad": [],
     "graphics": [
       {
-        "what": "Video listed on the team page (not watched)",
+        "what": "6329 Robot Reveal: Shock",
         "url": "https://www.youtube.com/watch?v=0AOR5bi8PvY",
         "format": "video",
-        "state": "listed",
+        "state": "opened",
         "src": "s1"
       },
       {

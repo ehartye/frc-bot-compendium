@@ -227,6 +227,12 @@
       "url": "https://www.chiefdelphi.com/t/442547/7",
       "publisher": "Chief Delphi",
       "read": "2026-11-25"
+    },
+    "s38": {
+      "title": "2023 team 4414 — Reveal video, TSUNAMI",
+      "url": "https://www.youtube.com/watch?v=yemH1sbKSQ4",
+      "publisher": "YouTube",
+      "read": "2026-12-28"
     }
   },
   "story": {
@@ -450,6 +456,14 @@
             "s20",
             "s21"
           ]
+        },
+        {
+          "text": "At 0:05–0:07 of the Tsunami reveal, the robot turns to face the camera and drives toward it.",
+          "basis": "observer",
+          "src": [
+            "s38",
+            "s1"
+          ]
         }
       ],
       "cost": [
@@ -484,10 +498,10 @@
           }
         ],
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions MK4i and SDS in describing the design (swerve with two drive motors per module). Chassis motion remains unverified.",
+          "grade": "C",
+          "reason": "The turn demonstrates chassis motion. The view cannot confirm the number of active motors.",
           "facts": [
-            0
+            9
           ]
         }
       }
@@ -738,6 +752,14 @@
             "s9",
             "s14"
           ]
+        },
+        {
+          "text": "At 0:03–0:05 of the Tsunami reveal, the arm swings out to the left of the chassis, rises and folds back inside.",
+          "basis": "observer",
+          "src": [
+            "s38",
+            "s1"
+          ]
         }
       ],
       "design_types": [
@@ -750,11 +772,10 @@
       ],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions Sprockets and gears in describing the design (chain virtual four-bar with a roller claw). Positioning under power remains unverified.",
+          "grade": "C",
+          "reason": "The arm moves through an unloaded cycle in the reveal.",
           "facts": [
-            0,
-            4
+            6
           ]
         }
       }
@@ -1044,10 +1065,10 @@
         "src": "s1"
       },
       {
-        "what": "Reveal video, TSUNAMI (not watched)",
+        "what": "Reveal video, TSUNAMI",
         "url": "https://www.youtube.com/watch?v=yemH1sbKSQ4",
         "format": "video",
-        "state": "listed",
+        "state": "opened",
         "src": "s1"
       },
       {

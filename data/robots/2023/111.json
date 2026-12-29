@@ -281,6 +281,12 @@
       "url": "https://cad.onshape.com/documents/5ae68917e8b44208b1678234/w/287d82b951af3794d3b1c016",
       "publisher": "cad.onshape.com",
       "read": "2026-11-25"
+    },
+    "s48": {
+      "title": "2023 team 111 — Full-link autonomous, called the reveal video",
+      "url": "https://www.youtube.com/watch?v=Owx0vMR-j-A",
+      "publisher": "YouTube",
+      "read": "2026-12-28"
     }
   },
   "story": {
@@ -552,6 +558,14 @@
           ],
           "value": 13,
           "unit": "motors"
+        },
+        {
+          "text": "At 0:04–0:09 and 0:10–0:15 in the gym demonstration, 111 drives from the grid to a cone and then a cube, returning to the grid after each pickup.",
+          "basis": "observer",
+          "src": [
+            "s48",
+            "s43"
+          ]
         }
       ],
       "design_types": [
@@ -564,10 +578,10 @@
       ],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions MAXSwerve and motor in describing the design (swerve, full frame without cutouts). Chassis motion remains unverified.",
+          "grade": "B",
+          "reason": "Two round trips show repeated driving with a load. The view cannot identify individual module behavior.",
           "facts": [
-            0
+            6
           ]
         }
       }
@@ -758,6 +772,14 @@
           "src": [
             "s16"
           ]
+        },
+        {
+          "text": "At 0:11–0:13 in the gym demonstration, 111 swings the arm up from the carpet with a purple cube and carries it over the chassis.",
+          "basis": "observer",
+          "src": [
+            "s48",
+            "s43"
+          ]
         }
       ],
       "design_types": [
@@ -798,11 +820,10 @@
           }
         ],
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions Onyx and Carbon fiber in describing the design (belt-driven single-joint arm on the carriage). Positioning under power remains unverified.",
+          "grade": "C",
+          "reason": "The arm moves a load through its arc. The view cannot separate lift and wrist control.",
           "facts": [
-            0,
-            2
+            5
           ]
         }
       }

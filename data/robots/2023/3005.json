@@ -167,6 +167,12 @@
       "url": "https://www.chiefdelphi.com/t/428495/33",
       "publisher": "chiefdelphi.com",
       "read": "2026-11-25"
+    },
+    "s30": {
+      "title": "2023 team 3005 — 3005 RoboChargers 2023 Robot Reveal Video - \"AMP\"",
+      "url": "https://www.youtube.com/watch?v=63VciN6goR8",
+      "publisher": "FRC3005 - RoboChargers",
+      "read": "2026-12-28"
     }
   },
   "story": {
@@ -235,6 +241,14 @@
           "src": [
             "s11"
           ]
+        },
+        {
+          "text": "In the AMP reveal at 0:43–0:47, 3005 drives up and over the practice charge station toward the grid.",
+          "basis": "observer",
+          "src": [
+            "s30",
+            "s1"
+          ]
         }
       ],
       "design_types": [
@@ -247,10 +261,10 @@
       ],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions MAXSwerve and modules in describing the design (swerve). Chassis motion remains unverified.",
+          "grade": "C",
+          "reason": "The robot crosses the tilting platform under power.",
           "facts": [
-            0
+            1
           ]
         }
       }
@@ -352,6 +366,14 @@
           "src": [
             "s28"
           ]
+        },
+        {
+          "text": "In the AMP reveal at 0:35–0:38 and 0:47–0:49, 3005 raises a cube to the upper wooden grid on separate approaches.",
+          "basis": "observer",
+          "src": [
+            "s30",
+            "s1"
+          ]
         }
       ],
       "cost": [
@@ -385,12 +407,10 @@
           }
         ],
         "evidence": {
-          "grade": "D",
-          "reason": "The angle (180 deg) helps describe the design (pivoting telescoping arm). It cannot establish powered movement.",
+          "grade": "B",
+          "reason": "Two loaded reaches are visible in the edited practice footage.",
           "facts": [
-            0,
-            3,
-            6
+            10
           ]
         }
       }
@@ -436,6 +456,14 @@
           "src": [
             "s11"
           ]
+        },
+        {
+          "text": "At 0:32–0:34 of the AMP reveal, the intake grips a tipped cone and raises it above the red bumper while backing away.",
+          "basis": "observer",
+          "src": [
+            "s30",
+            "s1"
+          ]
         }
       ],
       "cost": [
@@ -471,11 +499,10 @@
           }
         ],
         "evidence": {
-          "grade": "D",
-          "reason": "The angle (360 deg) helps describe the design (rotating wrist with separate cone and cube intakes). It cannot establish a pickup.",
+          "grade": "C",
+          "reason": "The assembly lifts a cone from the floor. The view does not separately measure wrist rotation.",
           "facts": [
-            0,
-            1
+            2
           ]
         }
       }
@@ -744,10 +771,10 @@
     ],
     "graphics": [
       {
-        "what": "Video listed on the team page (not watched)",
+        "what": "3005 RoboChargers 2023 Robot Reveal Video - \"AMP\"",
         "url": "https://www.youtube.com/watch?v=63VciN6goR8",
         "format": "video",
-        "state": "listed",
+        "state": "opened",
         "src": "s1"
       },
       {

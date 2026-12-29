@@ -311,6 +311,12 @@
       "url": "https://www.chiefdelphi.com/t/511797/38",
       "publisher": "chiefdelphi.com",
       "read": "2026-11-25"
+    },
+    "s54": {
+      "title": "2026 team 9496 — Matterhorn | FRC 9496 LYNK 2026 Robot Reveal",
+      "url": "https://www.youtube.com/watch?v=Tbclswg5LmA",
+      "publisher": "LynkFRC | 9496",
+      "read": "2026-12-28"
     }
   },
   "story": {
@@ -555,15 +561,23 @@
           "src": [
             "s4"
           ]
+        },
+        {
+          "text": "At 0:28–0:31 of the Matterhorn reveal, the hopper holds a load of fuel as the robot moves and shoots it toward the practice hub.",
+          "basis": "observer",
+          "src": [
+            "s54",
+            "s1"
+          ]
         }
       ],
       "design_types": [],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The design description (unpowered sliding hopper) alone cannot establish retention under load.",
+          "grade": "C",
+          "reason": "The container holds fuel during a run. Its sliding action is not resolved.",
           "facts": [
-            0
+            1
           ]
         }
       }
@@ -1135,10 +1149,10 @@
     ],
     "graphics": [
       {
-        "what": "Video listed on the team page (not watched)",
+        "what": "Matterhorn | FRC 9496 LYNK 2026 Robot Reveal",
         "url": "https://www.youtube.com/watch?v=Tbclswg5LmA",
         "format": "video",
-        "state": "listed",
+        "state": "opened",
         "src": "s1"
       },
       {
