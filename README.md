@@ -2,7 +2,7 @@
 
 Site: https://ehartye.github.io/frc-bot-compendium/
 
-[Engineering workbench](#engineering-workbench) · [CAD geometry](#cad-geometry) · [Search dimensions and units](#search-dimensions-and-units) · [Performance by function](#performance-by-function) · [Lift and launch requirements](#lift-and-launch-requirements)
+[Engineering workbench](#engineering-workbench) · [CAD geometry](#cad-geometry) · [Whole-robot archetypes](#whole-robot-archetypes) · [Search dimensions and units](#search-dimensions-and-units) · [Performance by function](#performance-by-function) · [Lift and launch requirements](#lift-and-launch-requirements)
 
 FRC robot design examples from 2017 through 2026. Ranked seasons include the top 20 by pooled championship division OPR. The 2020 and 2021 pages feature selected robots from played events and At Home respectively. The compendium records how each robot worked, what it cost, and where its team published CAD, pictures, binders and code.
 
@@ -179,6 +179,15 @@ For `model`, supply `free_rpm` and `stall_nm` per motor at assumed supply, integ
 
 Read `matches` as leads. Inspect coverage, `outside`, missing fields, cited facts and tests. Read each calculated sample's gaps before using its range. A season specification, playback interval or calculation cannot establish measured performance.
 
+## Whole-robot archetypes
+
+Group historical robots into four-slot morphological families (`acquire+storage+deliver+endgame`) and check whether proposed mechanism combinations and targets were co-packaged on a single robot before a cutoff year. No index or network access is needed.
+
+```sh
+python -B -X utf8 tools/discovery.py archetypes --json < request.json
+```
+
+See [whole-robot archetypes](docs/archetypes.md) for the `archetype-search/v1` request contract, novel-shape fallback, grade-filtered SI metrics (`drive_spec_m_s` separated from `drive_m_s`, `cad_z_m` flagged component-only), and co-packaging checks.
 
 ## Search dimensions and units
 
