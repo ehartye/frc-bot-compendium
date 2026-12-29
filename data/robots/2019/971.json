@@ -65,6 +65,12 @@
       "url": "https://github.com/frc971/971-Robot-Code/blob/fce615bd7ce3134e532799449e22402f45492dcf/y2019/wpilib_interface.cc",
       "publisher": "github.com",
       "read": "2026-12-29"
+    },
+    "s11": {
+      "title": "2019-971 released STEP model",
+      "url": "https://drive.google.com/file/d/15uidvXHQ3VIanO0loUZjGLo0wPPWoyRn/view",
+      "publisher": "Team 971",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -137,6 +143,74 @@
           "src": [
             "s7"
           ]
+        },
+        {
+          "text": "971-19-P-0194_Elevator Gearbox Plate2 · X span (STEP #1070625)",
+          "basis": "inference",
+          "src": [
+            "s11"
+          ],
+          "value": 225.425,
+          "unit": "mm",
+          "cad": {
+            "sha256": "d482655c97e944b3a3ddbf65bba12d73141c1dd00c6fae45e99cc042d786ac79",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #1070625 971-19-P-0194_Elevator Gearbox Plate2, B-rep #475865",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "971-19-P-0194_Elevator Gearbox Plate2 · Y span (STEP #1070625)",
+          "basis": "inference",
+          "src": [
+            "s11"
+          ],
+          "value": 110.236,
+          "unit": "mm",
+          "cad": {
+            "sha256": "d482655c97e944b3a3ddbf65bba12d73141c1dd00c6fae45e99cc042d786ac79",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #1070625 971-19-P-0194_Elevator Gearbox Plate2, B-rep #475865",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "971-19-P-0194_Elevator Gearbox Plate2 · Z span (STEP #1070625)",
+          "basis": "inference",
+          "src": [
+            "s11"
+          ],
+          "value": 2.286,
+          "unit": "mm",
+          "cad": {
+            "sha256": "d482655c97e944b3a3ddbf65bba12d73141c1dd00c6fae45e99cc042d786ac79",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #1070625 971-19-P-0194_Elevator Gearbox Plate2, B-rep #475865",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "971-19-P-0194_Elevator Gearbox Plate2 · solid volume (STEP #1070625)",
+          "basis": "inference",
+          "src": [
+            "s11"
+          ],
+          "value": 31.612,
+          "unit": "cm3",
+          "cad": {
+            "sha256": "d482655c97e944b3a3ddbf65bba12d73141c1dd00c6fae45e99cc042d786ac79",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #1070625 971-19-P-0194_Elevator Gearbox Plate2, B-rep #475865",
+            "method": "OCP closed-solid integration, mm³ divided by 1000",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
         }
       ],
       "design_types": [
@@ -211,6 +285,22 @@
           {
             "id": "extension-time",
             "fact": 1
+          },
+          {
+            "id": "cad-x",
+            "fact": 3
+          },
+          {
+            "id": "cad-y",
+            "fact": 4
+          },
+          {
+            "id": "cad-z",
+            "fact": 5
+          },
+          {
+            "id": "cad-volume",
+            "fact": 6
           }
         ],
         "evidence": {
@@ -272,6 +362,244 @@
           ],
           "value": 75,
           "unit": "%"
+        },
+        {
+          "text": "971-19-P-0089_Intake Fourbar Link · X span (STEP #670067)",
+          "basis": "inference",
+          "src": [
+            "s11"
+          ],
+          "value": 292.1,
+          "unit": "mm",
+          "cad": {
+            "sha256": "d482655c97e944b3a3ddbf65bba12d73141c1dd00c6fae45e99cc042d786ac79",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #670067 971-19-P-0089_Intake Fourbar Link, B-rep #1099764",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "971-19-P-0089_Intake Fourbar Link · Y span (STEP #670067)",
+          "basis": "inference",
+          "src": [
+            "s11"
+          ],
+          "value": 38.1,
+          "unit": "mm",
+          "cad": {
+            "sha256": "d482655c97e944b3a3ddbf65bba12d73141c1dd00c6fae45e99cc042d786ac79",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #670067 971-19-P-0089_Intake Fourbar Link, B-rep #1099764",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "971-19-P-0089_Intake Fourbar Link · Z span (STEP #670067)",
+          "basis": "inference",
+          "src": [
+            "s11"
+          ],
+          "value": 6.35,
+          "unit": "mm",
+          "cad": {
+            "sha256": "d482655c97e944b3a3ddbf65bba12d73141c1dd00c6fae45e99cc042d786ac79",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #670067 971-19-P-0089_Intake Fourbar Link, B-rep #1099764",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "971-19-P-0089_Intake Fourbar Link · solid volume (STEP #670067)",
+          "basis": "inference",
+          "src": [
+            "s11"
+          ],
+          "value": 67.082,
+          "unit": "cm3",
+          "cad": {
+            "sha256": "d482655c97e944b3a3ddbf65bba12d73141c1dd00c6fae45e99cc042d786ac79",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #670067 971-19-P-0089_Intake Fourbar Link, B-rep #1099764",
+            "method": "OCP closed-solid integration, mm³ divided by 1000",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "971-19-P-0089_Intake Fourbar Link · inside diameter (STEP #670067)",
+          "basis": "inference",
+          "src": [
+            "s11"
+          ],
+          "value": 12.7,
+          "unit": "mm",
+          "cad": {
+            "sha256": "d482655c97e944b3a3ddbf65bba12d73141c1dd00c6fae45e99cc042d786ac79",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #670067 971-19-P-0089_Intake Fourbar Link, B-rep #1099764, face 0",
+            "method": "Twice cylindrical face radius",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "971-19-P-0089_Intake Fourbar Link · effective link length (STEP #670067)",
+          "basis": "inference",
+          "src": [
+            "s11"
+          ],
+          "value": 254.0,
+          "unit": "mm",
+          "cad": {
+            "sha256": "d482655c97e944b3a3ddbf65bba12d73141c1dd00c6fae45e99cc042d786ac79",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #670067 971-19-P-0089_Intake Fourbar Link, B-rep #1099764, faces 0 and 1",
+            "method": "Perpendicular separation of parallel bore axes",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "971-19-P-0094_Intake Fourbar Long Link · X span (STEP #713990)",
+          "basis": "inference",
+          "src": [
+            "s11"
+          ],
+          "value": 523.927,
+          "unit": "mm",
+          "cad": {
+            "sha256": "d482655c97e944b3a3ddbf65bba12d73141c1dd00c6fae45e99cc042d786ac79",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #713990 971-19-P-0094_Intake Fourbar Long Link, B-rep #1333640",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "971-19-P-0094_Intake Fourbar Long Link · Y span (STEP #713990)",
+          "basis": "inference",
+          "src": [
+            "s11"
+          ],
+          "value": 88.129,
+          "unit": "mm",
+          "cad": {
+            "sha256": "d482655c97e944b3a3ddbf65bba12d73141c1dd00c6fae45e99cc042d786ac79",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #713990 971-19-P-0094_Intake Fourbar Long Link, B-rep #1333640",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "971-19-P-0094_Intake Fourbar Long Link · Z span (STEP #713990)",
+          "basis": "inference",
+          "src": [
+            "s11"
+          ],
+          "value": 6.35,
+          "unit": "mm",
+          "cad": {
+            "sha256": "d482655c97e944b3a3ddbf65bba12d73141c1dd00c6fae45e99cc042d786ac79",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #713990 971-19-P-0094_Intake Fourbar Long Link, B-rep #1333640",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "971-19-P-0094_Intake Fourbar Long Link · solid volume (STEP #713990)",
+          "basis": "inference",
+          "src": [
+            "s11"
+          ],
+          "value": 136.945,
+          "unit": "cm3",
+          "cad": {
+            "sha256": "d482655c97e944b3a3ddbf65bba12d73141c1dd00c6fae45e99cc042d786ac79",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #713990 971-19-P-0094_Intake Fourbar Long Link, B-rep #1333640",
+            "method": "OCP closed-solid integration, mm³ divided by 1000",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "971-19-P-0126_Intake Front Link Plate · X span (STEP #45061)",
+          "basis": "inference",
+          "src": [
+            "s11"
+          ],
+          "value": 176.922,
+          "unit": "mm",
+          "cad": {
+            "sha256": "d482655c97e944b3a3ddbf65bba12d73141c1dd00c6fae45e99cc042d786ac79",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #45061 971-19-P-0126_Intake Front Link Plate, B-rep #332183",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "971-19-P-0126_Intake Front Link Plate · Y span (STEP #45061)",
+          "basis": "inference",
+          "src": [
+            "s11"
+          ],
+          "value": 160.02,
+          "unit": "mm",
+          "cad": {
+            "sha256": "d482655c97e944b3a3ddbf65bba12d73141c1dd00c6fae45e99cc042d786ac79",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #45061 971-19-P-0126_Intake Front Link Plate, B-rep #332183",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "971-19-P-0126_Intake Front Link Plate · Z span (STEP #45061)",
+          "basis": "inference",
+          "src": [
+            "s11"
+          ],
+          "value": 6.35,
+          "unit": "mm",
+          "cad": {
+            "sha256": "d482655c97e944b3a3ddbf65bba12d73141c1dd00c6fae45e99cc042d786ac79",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #45061 971-19-P-0126_Intake Front Link Plate, B-rep #332183",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "971-19-P-0126_Intake Front Link Plate · solid volume (STEP #45061)",
+          "basis": "inference",
+          "src": [
+            "s11"
+          ],
+          "value": 57.46,
+          "unit": "cm3",
+          "cad": {
+            "sha256": "d482655c97e944b3a3ddbf65bba12d73141c1dd00c6fae45e99cc042d786ac79",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #45061 971-19-P-0126_Intake Front Link Plate, B-rep #332183",
+            "method": "OCP closed-solid integration, mm³ divided by 1000",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
         }
       ],
       "design_types": [
@@ -362,6 +690,66 @@
           {
             "id": "roller-duty-command",
             "fact": 3
+          },
+          {
+            "id": "cad-x",
+            "fact": 4
+          },
+          {
+            "id": "cad-y",
+            "fact": 5
+          },
+          {
+            "id": "cad-z",
+            "fact": 6
+          },
+          {
+            "id": "cad-volume",
+            "fact": 7
+          },
+          {
+            "id": "cad-bore",
+            "fact": 8
+          },
+          {
+            "id": "cad-link-length",
+            "fact": 9
+          },
+          {
+            "id": "cad-pivot-spacing",
+            "fact": 9
+          },
+          {
+            "id": "cad-x",
+            "fact": 10
+          },
+          {
+            "id": "cad-y",
+            "fact": 11
+          },
+          {
+            "id": "cad-z",
+            "fact": 12
+          },
+          {
+            "id": "cad-volume",
+            "fact": 13
+          },
+          {
+            "id": "cad-x",
+            "fact": 14
+          },
+          {
+            "id": "cad-y",
+            "fact": 15
+          },
+          {
+            "id": "cad-z",
+            "fact": 16
+          },
+          {
+            "id": "cad-volume",
+            "fact": 17
           }
         ]
       }
@@ -383,6 +771,108 @@
           "src": [
             "s4"
           ]
+        },
+        {
+          "text": "971-19-P-0099_Stilt Compression Tube · X span (STEP #721995)",
+          "basis": "inference",
+          "src": [
+            "s11"
+          ],
+          "value": 19.05,
+          "unit": "mm",
+          "cad": {
+            "sha256": "d482655c97e944b3a3ddbf65bba12d73141c1dd00c6fae45e99cc042d786ac79",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #721995 971-19-P-0099_Stilt Compression Tube, B-rep #199857",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "971-19-P-0099_Stilt Compression Tube · Y span (STEP #721995)",
+          "basis": "inference",
+          "src": [
+            "s11"
+          ],
+          "value": 856.682,
+          "unit": "mm",
+          "cad": {
+            "sha256": "d482655c97e944b3a3ddbf65bba12d73141c1dd00c6fae45e99cc042d786ac79",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #721995 971-19-P-0099_Stilt Compression Tube, B-rep #199857",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "971-19-P-0099_Stilt Compression Tube · Z span (STEP #721995)",
+          "basis": "inference",
+          "src": [
+            "s11"
+          ],
+          "value": 19.05,
+          "unit": "mm",
+          "cad": {
+            "sha256": "d482655c97e944b3a3ddbf65bba12d73141c1dd00c6fae45e99cc042d786ac79",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #721995 971-19-P-0099_Stilt Compression Tube, B-rep #199857",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "971-19-P-0099_Stilt Compression Tube · solid volume (STEP #721995)",
+          "basis": "inference",
+          "src": [
+            "s11"
+          ],
+          "value": 43.452,
+          "unit": "cm3",
+          "cad": {
+            "sha256": "d482655c97e944b3a3ddbf65bba12d73141c1dd00c6fae45e99cc042d786ac79",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #721995 971-19-P-0099_Stilt Compression Tube, B-rep #199857",
+            "method": "OCP closed-solid integration, mm³ divided by 1000",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "971-19-P-0099_Stilt Compression Tube · outside diameter (STEP #721995)",
+          "basis": "inference",
+          "src": [
+            "s11"
+          ],
+          "value": 19.05,
+          "unit": "mm",
+          "cad": {
+            "sha256": "d482655c97e944b3a3ddbf65bba12d73141c1dd00c6fae45e99cc042d786ac79",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #721995 971-19-P-0099_Stilt Compression Tube, B-rep #199857, face 1",
+            "method": "Twice cylindrical face radius",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "971-19-P-0099_Stilt Compression Tube · inside diameter (STEP #721995)",
+          "basis": "inference",
+          "src": [
+            "s11"
+          ],
+          "value": 17.272,
+          "unit": "mm",
+          "cad": {
+            "sha256": "d482655c97e944b3a3ddbf65bba12d73141c1dd00c6fae45e99cc042d786ac79",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #721995 971-19-P-0099_Stilt Compression Tube, B-rep #199857, face 0",
+            "method": "Twice cylindrical face radius",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
         }
       ],
       "design_types": [
@@ -431,7 +921,33 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "cad-x",
+            "fact": 1
+          },
+          {
+            "id": "cad-y",
+            "fact": 2
+          },
+          {
+            "id": "cad-z",
+            "fact": 3
+          },
+          {
+            "id": "cad-volume",
+            "fact": 4
+          },
+          {
+            "id": "cad-diameter",
+            "fact": 5
+          },
+          {
+            "id": "cad-bore",
+            "fact": 6
+          }
+        ]
       }
     }
   ],

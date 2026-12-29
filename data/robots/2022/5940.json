@@ -143,6 +143,12 @@
       "url": "https://github.com/BREAD5940/2022-Onseason/blob/0a322ca98a559c411e19f7ac19c5a8149b4a4c8b/src/main/java/frc/robot/Constants.java",
       "publisher": "github.com",
       "read": "2026-12-29"
+    },
+    "s25": {
+      "title": "2022-5940 released STEP model",
+      "url": "https://drive.google.com/file/d/1K4WmgKO2AWadxuIo6biRZ5wGNK3x4nt5/view",
+      "publisher": "Team 5940",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -452,6 +458,108 @@
           ],
           "value": 2,
           "unit": "in"
+        },
+        {
+          "text": "intake roller · X span (STEP #2302924)",
+          "basis": "inference",
+          "src": [
+            "s25"
+          ],
+          "value": 31.75,
+          "unit": "mm",
+          "cad": {
+            "sha256": "f985173b5ca23dfc4e02ca5e896ffb884426584550fc8e00920692673e8d0309",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #2302924 intake roller, B-rep #2833984",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "intake roller · Y span (STEP #2302924)",
+          "basis": "inference",
+          "src": [
+            "s25"
+          ],
+          "value": 717.55,
+          "unit": "mm",
+          "cad": {
+            "sha256": "f985173b5ca23dfc4e02ca5e896ffb884426584550fc8e00920692673e8d0309",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #2302924 intake roller, B-rep #2833984",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "intake roller · Z span (STEP #2302924)",
+          "basis": "inference",
+          "src": [
+            "s25"
+          ],
+          "value": 31.75,
+          "unit": "mm",
+          "cad": {
+            "sha256": "f985173b5ca23dfc4e02ca5e896ffb884426584550fc8e00920692673e8d0309",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #2302924 intake roller, B-rep #2833984",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "intake roller · solid volume (STEP #2302924)",
+          "basis": "inference",
+          "src": [
+            "s25"
+          ],
+          "value": 107.94,
+          "unit": "cm3",
+          "cad": {
+            "sha256": "f985173b5ca23dfc4e02ca5e896ffb884426584550fc8e00920692673e8d0309",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #2302924 intake roller, B-rep #2833984",
+            "method": "OCP closed-solid integration, mm³ divided by 1000",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "intake roller · part OD before any additional covering (STEP #2302924)",
+          "basis": "inference",
+          "src": [
+            "s25"
+          ],
+          "value": 31.75,
+          "unit": "mm",
+          "cad": {
+            "sha256": "f985173b5ca23dfc4e02ca5e896ffb884426584550fc8e00920692673e8d0309",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #2302924 intake roller, B-rep #2833984, face 0",
+            "method": "Twice cylindrical face radius",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "intake roller · inside diameter (STEP #2302924)",
+          "basis": "inference",
+          "src": [
+            "s25"
+          ],
+          "value": 28.575,
+          "unit": "mm",
+          "cad": {
+            "sha256": "f985173b5ca23dfc4e02ca5e896ffb884426584550fc8e00920692673e8d0309",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #2302924 intake roller, B-rep #2833984, face 1",
+            "method": "Twice cylindrical face radius",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
         }
       ],
       "design_types": [
@@ -532,6 +640,30 @@
           {
             "id": "roller-diameter",
             "fact": 8
+          },
+          {
+            "id": "cad-x",
+            "fact": 9
+          },
+          {
+            "id": "cad-y",
+            "fact": 10
+          },
+          {
+            "id": "cad-z",
+            "fact": 11
+          },
+          {
+            "id": "cad-volume",
+            "fact": 12
+          },
+          {
+            "id": "cad-diameter",
+            "fact": 13
+          },
+          {
+            "id": "cad-bore",
+            "fact": 14
           }
         ]
       }
@@ -669,6 +801,142 @@
           "src": [
             "s6"
           ]
+        },
+        {
+          "text": "main launcher wheel shaft · X span (STEP #544579)",
+          "basis": "inference",
+          "src": [
+            "s25"
+          ],
+          "value": 14.665,
+          "unit": "mm",
+          "cad": {
+            "sha256": "f985173b5ca23dfc4e02ca5e896ffb884426584550fc8e00920692673e8d0309",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #544579 main launcher wheel shaft, B-rep #3397428",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "main launcher wheel shaft · Y span (STEP #544579)",
+          "basis": "inference",
+          "src": [
+            "s25"
+          ],
+          "value": 12.7,
+          "unit": "mm",
+          "cad": {
+            "sha256": "f985173b5ca23dfc4e02ca5e896ffb884426584550fc8e00920692673e8d0309",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #544579 main launcher wheel shaft, B-rep #3397428",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "main launcher wheel shaft · Z span (STEP #544579)",
+          "basis": "inference",
+          "src": [
+            "s25"
+          ],
+          "value": 333.155,
+          "unit": "mm",
+          "cad": {
+            "sha256": "f985173b5ca23dfc4e02ca5e896ffb884426584550fc8e00920692673e8d0309",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #544579 main launcher wheel shaft, B-rep #3397428",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "main launcher wheel shaft · solid volume (STEP #544579)",
+          "basis": "inference",
+          "src": [
+            "s25"
+          ],
+          "value": 42.268,
+          "unit": "cm3",
+          "cad": {
+            "sha256": "f985173b5ca23dfc4e02ca5e896ffb884426584550fc8e00920692673e8d0309",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #544579 main launcher wheel shaft, B-rep #3397428",
+            "method": "OCP closed-solid integration, mm³ divided by 1000",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "upper launcher wheel hex shaft · X span (STEP #2853872)",
+          "basis": "inference",
+          "src": [
+            "s25"
+          ],
+          "value": 14.665,
+          "unit": "mm",
+          "cad": {
+            "sha256": "f985173b5ca23dfc4e02ca5e896ffb884426584550fc8e00920692673e8d0309",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #2853872 upper launcher wheel hex shaft, B-rep #1014718",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "upper launcher wheel hex shaft · Y span (STEP #2853872)",
+          "basis": "inference",
+          "src": [
+            "s25"
+          ],
+          "value": 12.7,
+          "unit": "mm",
+          "cad": {
+            "sha256": "f985173b5ca23dfc4e02ca5e896ffb884426584550fc8e00920692673e8d0309",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #2853872 upper launcher wheel hex shaft, B-rep #1014718",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "upper launcher wheel hex shaft · Z span (STEP #2853872)",
+          "basis": "inference",
+          "src": [
+            "s25"
+          ],
+          "value": 247.65,
+          "unit": "mm",
+          "cad": {
+            "sha256": "f985173b5ca23dfc4e02ca5e896ffb884426584550fc8e00920692673e8d0309",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #2853872 upper launcher wheel hex shaft, B-rep #1014718",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "upper launcher wheel hex shaft · solid volume (STEP #2853872)",
+          "basis": "inference",
+          "src": [
+            "s25"
+          ],
+          "value": 31.42,
+          "unit": "cm3",
+          "cad": {
+            "sha256": "f985173b5ca23dfc4e02ca5e896ffb884426584550fc8e00920692673e8d0309",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #2853872 upper launcher wheel hex shaft, B-rep #1014718",
+            "method": "OCP closed-solid integration, mm³ divided by 1000",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
         }
       ],
       "design_types": [
@@ -687,7 +955,41 @@
             0,
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "cad-x",
+            "fact": 3
+          },
+          {
+            "id": "cad-y",
+            "fact": 4
+          },
+          {
+            "id": "cad-z",
+            "fact": 5
+          },
+          {
+            "id": "cad-volume",
+            "fact": 6
+          },
+          {
+            "id": "cad-x",
+            "fact": 7
+          },
+          {
+            "id": "cad-y",
+            "fact": 8
+          },
+          {
+            "id": "cad-z",
+            "fact": 9
+          },
+          {
+            "id": "cad-volume",
+            "fact": 10
+          }
+        ]
       }
     },
     {
@@ -940,6 +1242,74 @@
           ],
           "value": 496.111975,
           "unit": "rpm"
+        },
+        {
+          "text": "Climber Gearbox Plate · X span (STEP #3787900)",
+          "basis": "inference",
+          "src": [
+            "s25"
+          ],
+          "value": 6.35,
+          "unit": "mm",
+          "cad": {
+            "sha256": "f985173b5ca23dfc4e02ca5e896ffb884426584550fc8e00920692673e8d0309",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #3787900 Climber Gearbox Plate, B-rep #4227702",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "Climber Gearbox Plate · Y span (STEP #3787900)",
+          "basis": "inference",
+          "src": [
+            "s25"
+          ],
+          "value": 172.307,
+          "unit": "mm",
+          "cad": {
+            "sha256": "f985173b5ca23dfc4e02ca5e896ffb884426584550fc8e00920692673e8d0309",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #3787900 Climber Gearbox Plate, B-rep #4227702",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "Climber Gearbox Plate · Z span (STEP #3787900)",
+          "basis": "inference",
+          "src": [
+            "s25"
+          ],
+          "value": 141.605,
+          "unit": "mm",
+          "cad": {
+            "sha256": "f985173b5ca23dfc4e02ca5e896ffb884426584550fc8e00920692673e8d0309",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #3787900 Climber Gearbox Plate, B-rep #4227702",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "Climber Gearbox Plate · solid volume (STEP #3787900)",
+          "basis": "inference",
+          "src": [
+            "s25"
+          ],
+          "value": 38.744,
+          "unit": "cm3",
+          "cad": {
+            "sha256": "f985173b5ca23dfc4e02ca5e896ffb884426584550fc8e00920692673e8d0309",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #3787900 Climber Gearbox Plate, B-rep #4227702",
+            "method": "OCP closed-solid integration, mm³ divided by 1000",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
         }
       ],
       "design_types": [
@@ -963,6 +1333,22 @@
           {
             "id": "output-free-rpm",
             "fact": 7
+          },
+          {
+            "id": "cad-x",
+            "fact": 8
+          },
+          {
+            "id": "cad-y",
+            "fact": 9
+          },
+          {
+            "id": "cad-z",
+            "fact": 10
+          },
+          {
+            "id": "cad-volume",
+            "fact": 11
           }
         ],
         "patterns": [

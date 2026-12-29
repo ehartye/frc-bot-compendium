@@ -101,6 +101,12 @@
       "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java",
       "publisher": "WPILib",
       "read": "2026-12-29"
+    },
+    "s16": {
+      "title": "2022-27 released STEP model",
+      "url": "https://drive.google.com/file/d/1CynSvsOb4LVCn93DJ8J9ghLUIWIQtD0F/view",
+      "publisher": "Team 27",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -261,6 +267,74 @@
           ],
           "value": 0.233,
           "unit": "s"
+        },
+        {
+          "text": "Intake pivot reinforcement · X span (STEP #3565056)",
+          "basis": "inference",
+          "src": [
+            "s16"
+          ],
+          "value": 25.4,
+          "unit": "mm",
+          "cad": {
+            "sha256": "007d473c83e2ecb58965bcd3ffc7482a334f09533e0a9d06d51fa6adda0f09e6",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #3565056 Intake pivot reinforcement, B-rep #519417",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "Intake pivot reinforcement · Y span (STEP #3565056)",
+          "basis": "inference",
+          "src": [
+            "s16"
+          ],
+          "value": 193.675,
+          "unit": "mm",
+          "cad": {
+            "sha256": "007d473c83e2ecb58965bcd3ffc7482a334f09533e0a9d06d51fa6adda0f09e6",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #3565056 Intake pivot reinforcement, B-rep #519417",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "Intake pivot reinforcement · Z span (STEP #3565056)",
+          "basis": "inference",
+          "src": [
+            "s16"
+          ],
+          "value": 25.4,
+          "unit": "mm",
+          "cad": {
+            "sha256": "007d473c83e2ecb58965bcd3ffc7482a334f09533e0a9d06d51fa6adda0f09e6",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #3565056 Intake pivot reinforcement, B-rep #519417",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "Intake pivot reinforcement · solid volume (STEP #3565056)",
+          "basis": "inference",
+          "src": [
+            "s16"
+          ],
+          "value": 20.726,
+          "unit": "cm3",
+          "cad": {
+            "sha256": "007d473c83e2ecb58965bcd3ffc7482a334f09533e0a9d06d51fa6adda0f09e6",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #3565056 Intake pivot reinforcement, B-rep #519417",
+            "method": "OCP closed-solid integration, mm³ divided by 1000",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
         }
       ],
       "design_types": [
@@ -291,6 +365,22 @@
           {
             "id": "playback-transfer-time",
             "fact": 2
+          },
+          {
+            "id": "cad-x",
+            "fact": 3
+          },
+          {
+            "id": "cad-y",
+            "fact": 4
+          },
+          {
+            "id": "cad-z",
+            "fact": 5
+          },
+          {
+            "id": "cad-volume",
+            "fact": 6
           }
         ]
       }
@@ -478,6 +568,108 @@
           ],
           "value": 2,
           "unit": "balls/s"
+        },
+        {
+          "text": "PolyTubeHoodRoller · X span (STEP #5827044)",
+          "basis": "inference",
+          "src": [
+            "s16"
+          ],
+          "value": 38.1,
+          "unit": "mm",
+          "cad": {
+            "sha256": "007d473c83e2ecb58965bcd3ffc7482a334f09533e0a9d06d51fa6adda0f09e6",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #5827044 PolyTubeHoodRoller, B-rep #4836074",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "PolyTubeHoodRoller · Y span (STEP #5827044)",
+          "basis": "inference",
+          "src": [
+            "s16"
+          ],
+          "value": 38.1,
+          "unit": "mm",
+          "cad": {
+            "sha256": "007d473c83e2ecb58965bcd3ffc7482a334f09533e0a9d06d51fa6adda0f09e6",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #5827044 PolyTubeHoodRoller, B-rep #4836074",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "PolyTubeHoodRoller · Z span (STEP #5827044)",
+          "basis": "inference",
+          "src": [
+            "s16"
+          ],
+          "value": 55.118,
+          "unit": "mm",
+          "cad": {
+            "sha256": "007d473c83e2ecb58965bcd3ffc7482a334f09533e0a9d06d51fa6adda0f09e6",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #5827044 PolyTubeHoodRoller, B-rep #4836074",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "PolyTubeHoodRoller · solid volume (STEP #5827044)",
+          "basis": "inference",
+          "src": [
+            "s16"
+          ],
+          "value": 10.114,
+          "unit": "cm3",
+          "cad": {
+            "sha256": "007d473c83e2ecb58965bcd3ffc7482a334f09533e0a9d06d51fa6adda0f09e6",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #5827044 PolyTubeHoodRoller, B-rep #4836074",
+            "method": "OCP closed-solid integration, mm³ divided by 1000",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "PolyTubeHoodRoller · part OD before any additional covering (STEP #5827044)",
+          "basis": "inference",
+          "src": [
+            "s16"
+          ],
+          "value": 38.1,
+          "unit": "mm",
+          "cad": {
+            "sha256": "007d473c83e2ecb58965bcd3ffc7482a334f09533e0a9d06d51fa6adda0f09e6",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #5827044 PolyTubeHoodRoller, B-rep #4836074, face 1",
+            "method": "Twice cylindrical face radius",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "PolyTubeHoodRoller · inside diameter (STEP #5827044)",
+          "basis": "inference",
+          "src": [
+            "s16"
+          ],
+          "value": 34.9,
+          "unit": "mm",
+          "cad": {
+            "sha256": "007d473c83e2ecb58965bcd3ffc7482a334f09533e0a9d06d51fa6adda0f09e6",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #5827044 PolyTubeHoodRoller, B-rep #4836074, face 0",
+            "method": "Twice cylindrical face radius",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
         }
       ],
       "design_types": [
@@ -534,6 +726,30 @@
           {
             "id": "shot-rate",
             "fact": 7
+          },
+          {
+            "id": "cad-x",
+            "fact": 8
+          },
+          {
+            "id": "cad-y",
+            "fact": 9
+          },
+          {
+            "id": "cad-z",
+            "fact": 10
+          },
+          {
+            "id": "cad-volume",
+            "fact": 11
+          },
+          {
+            "id": "cad-diameter",
+            "fact": 12
+          },
+          {
+            "id": "cad-bore",
+            "fact": 13
           }
         ]
       }
@@ -641,6 +857,108 @@
           ],
           "value": 234.846626,
           "unit": "deg/s"
+        },
+        {
+          "text": "4127_HookLink1 · X span (STEP #2702130)",
+          "basis": "inference",
+          "src": [
+            "s16"
+          ],
+          "value": 72.39,
+          "unit": "mm",
+          "cad": {
+            "sha256": "007d473c83e2ecb58965bcd3ffc7482a334f09533e0a9d06d51fa6adda0f09e6",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #2702130 4127_HookLink1, B-rep #2540044",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "4127_HookLink1 · Y span (STEP #2702130)",
+          "basis": "inference",
+          "src": [
+            "s16"
+          ],
+          "value": 19.05,
+          "unit": "mm",
+          "cad": {
+            "sha256": "007d473c83e2ecb58965bcd3ffc7482a334f09533e0a9d06d51fa6adda0f09e6",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #2702130 4127_HookLink1, B-rep #2540044",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "4127_HookLink1 · Z span (STEP #2702130)",
+          "basis": "inference",
+          "src": [
+            "s16"
+          ],
+          "value": 6.35,
+          "unit": "mm",
+          "cad": {
+            "sha256": "007d473c83e2ecb58965bcd3ffc7482a334f09533e0a9d06d51fa6adda0f09e6",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #2702130 4127_HookLink1, B-rep #2540044",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "4127_HookLink1 · solid volume (STEP #2702130)",
+          "basis": "inference",
+          "src": [
+            "s16"
+          ],
+          "value": 4.76,
+          "unit": "cm3",
+          "cad": {
+            "sha256": "007d473c83e2ecb58965bcd3ffc7482a334f09533e0a9d06d51fa6adda0f09e6",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #2702130 4127_HookLink1, B-rep #2540044",
+            "method": "OCP closed-solid integration, mm³ divided by 1000",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "4127_HookLink1 · inside diameter (STEP #2702130)",
+          "basis": "inference",
+          "src": [
+            "s16"
+          ],
+          "value": 6.35,
+          "unit": "mm",
+          "cad": {
+            "sha256": "007d473c83e2ecb58965bcd3ffc7482a334f09533e0a9d06d51fa6adda0f09e6",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #2702130 4127_HookLink1, B-rep #2540044, face 0",
+            "method": "Twice cylindrical face radius",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "4127_HookLink1 · effective link length (STEP #2702130)",
+          "basis": "inference",
+          "src": [
+            "s16"
+          ],
+          "value": 53.34,
+          "unit": "mm",
+          "cad": {
+            "sha256": "007d473c83e2ecb58965bcd3ffc7482a334f09533e0a9d06d51fa6adda0f09e6",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #2702130 4127_HookLink1, B-rep #2540044, faces 0 and 1",
+            "method": "Perpendicular separation of parallel bore axes",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
         }
       ],
       "design_types": [
@@ -686,6 +1004,34 @@
           {
             "id": "angular-free-speed",
             "fact": 8
+          },
+          {
+            "id": "cad-x",
+            "fact": 9
+          },
+          {
+            "id": "cad-y",
+            "fact": 10
+          },
+          {
+            "id": "cad-z",
+            "fact": 11
+          },
+          {
+            "id": "cad-volume",
+            "fact": 12
+          },
+          {
+            "id": "cad-bore",
+            "fact": 13
+          },
+          {
+            "id": "cad-link-length",
+            "fact": 14
+          },
+          {
+            "id": "cad-pivot-spacing",
+            "fact": 14
           }
         ],
         "patterns": [

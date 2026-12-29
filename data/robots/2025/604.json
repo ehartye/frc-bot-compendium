@@ -167,6 +167,30 @@
       "title": "Constants.java L408-L410 (2025-public)",
       "publisher": "frc604",
       "read": "2026-12-29"
+    },
+    "s28": {
+      "title": "2025-604 visualization mesh, FRC-2025/advantagescope_assets/Robot_2025-FRC604/model.glb",
+      "url": "https://github.com/frc604/2025-public/blob/f178f14f165da90f894d02db1130c483b80241e3/FRC-2025/advantagescope_assets/Robot_2025-FRC604/model.glb",
+      "publisher": "Team 604",
+      "read": "2026-12-29"
+    },
+    "s29": {
+      "title": "2025-604 visualization mesh, FRC-2025/advantagescope_assets/Robot_2025-FRC604/model_0.glb",
+      "url": "https://github.com/frc604/2025-public/blob/f178f14f165da90f894d02db1130c483b80241e3/FRC-2025/advantagescope_assets/Robot_2025-FRC604/model_0.glb",
+      "publisher": "Team 604",
+      "read": "2026-12-29"
+    },
+    "s30": {
+      "title": "2025-604 visualization mesh, FRC-2025/advantagescope_assets/Robot_2025-FRC604/model_1.glb",
+      "url": "https://github.com/frc604/2025-public/blob/f178f14f165da90f894d02db1130c483b80241e3/FRC-2025/advantagescope_assets/Robot_2025-FRC604/model_1.glb",
+      "publisher": "Team 604",
+      "read": "2026-12-29"
+    },
+    "s31": {
+      "title": "2025-604 visualization mesh, FRC-2025/advantagescope_assets/Robot_2025-FRC604/model_2.glb",
+      "url": "https://github.com/frc604/2025-public/blob/f178f14f165da90f894d02db1130c483b80241e3/FRC-2025/advantagescope_assets/Robot_2025-FRC604/model_2.glb",
+      "publisher": "Team 604",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -344,6 +368,57 @@
           "src": [
             "s4"
           ]
+        },
+        {
+          "text": "Chassis <1> · X span (GLB 420)",
+          "basis": "inference",
+          "src": [
+            "s28"
+          ],
+          "value": 920.8,
+          "unit": "mm",
+          "cad": {
+            "sha256": "0337eb2932991f977a859ae44d7c64e3f69f66e34ce1cc5550464940647210ba",
+            "member": "2025-public-HEAD/FRC-2025/advantagescope_assets/Robot_2025-FRC604/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 420 Chassis <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim. Includes modeled bumpers."
+          }
+        },
+        {
+          "text": "Chassis <1> · Y span (GLB 420)",
+          "basis": "inference",
+          "src": [
+            "s28"
+          ],
+          "value": 177.8,
+          "unit": "mm",
+          "cad": {
+            "sha256": "0337eb2932991f977a859ae44d7c64e3f69f66e34ce1cc5550464940647210ba",
+            "member": "2025-public-HEAD/FRC-2025/advantagescope_assets/Robot_2025-FRC604/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 420 Chassis <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim. Includes modeled bumpers."
+          }
+        },
+        {
+          "text": "Chassis <1> · Z span (GLB 420)",
+          "basis": "inference",
+          "src": [
+            "s28"
+          ],
+          "value": 920.8,
+          "unit": "mm",
+          "cad": {
+            "sha256": "0337eb2932991f977a859ae44d7c64e3f69f66e34ce1cc5550464940647210ba",
+            "member": "2025-public-HEAD/FRC-2025/advantagescope_assets/Robot_2025-FRC604/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 420 Chassis <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim. Includes modeled bumpers."
+          }
         }
       ],
       "design_types": [
@@ -361,7 +436,21 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "cad-x",
+            "fact": 3
+          },
+          {
+            "id": "cad-y",
+            "fact": 4
+          },
+          {
+            "id": "cad-z",
+            "fact": 5
+          }
+        ]
       }
     },
     {
@@ -452,6 +541,108 @@
           ],
           "value": 2,
           "unit": "m/s"
+        },
+        {
+          "text": "Elevator Assembly <1> · X span (GLB 11)",
+          "basis": "inference",
+          "src": [
+            "s28"
+          ],
+          "value": 685.8,
+          "unit": "mm",
+          "cad": {
+            "sha256": "0337eb2932991f977a859ae44d7c64e3f69f66e34ce1cc5550464940647210ba",
+            "member": "2025-public-HEAD/FRC-2025/advantagescope_assets/Robot_2025-FRC604/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 11 Elevator Assembly <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Elevator Assembly <1> · Y span (GLB 11)",
+          "basis": "inference",
+          "src": [
+            "s28"
+          ],
+          "value": 993.8,
+          "unit": "mm",
+          "cad": {
+            "sha256": "0337eb2932991f977a859ae44d7c64e3f69f66e34ce1cc5550464940647210ba",
+            "member": "2025-public-HEAD/FRC-2025/advantagescope_assets/Robot_2025-FRC604/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 11 Elevator Assembly <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Elevator Assembly <1> · Z span (GLB 11)",
+          "basis": "inference",
+          "src": [
+            "s28"
+          ],
+          "value": 304.4,
+          "unit": "mm",
+          "cad": {
+            "sha256": "0337eb2932991f977a859ae44d7c64e3f69f66e34ce1cc5550464940647210ba",
+            "member": "2025-public-HEAD/FRC-2025/advantagescope_assets/Robot_2025-FRC604/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 11 Elevator Assembly <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "1st Stage · X span (GLB 0)",
+          "basis": "inference",
+          "src": [
+            "s29"
+          ],
+          "value": 587.7,
+          "unit": "mm",
+          "cad": {
+            "sha256": "372a80400253f3ca7e09f478b1c1183373b81bec720da4b53f67856d267c700c",
+            "member": "2025-public-HEAD/FRC-2025/advantagescope_assets/Robot_2025-FRC604/model_0.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 0 1st Stage",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "1st Stage · Y span (GLB 0)",
+          "basis": "inference",
+          "src": [
+            "s29"
+          ],
+          "value": 889.0,
+          "unit": "mm",
+          "cad": {
+            "sha256": "372a80400253f3ca7e09f478b1c1183373b81bec720da4b53f67856d267c700c",
+            "member": "2025-public-HEAD/FRC-2025/advantagescope_assets/Robot_2025-FRC604/model_0.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 0 1st Stage",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "1st Stage · Z span (GLB 0)",
+          "basis": "inference",
+          "src": [
+            "s29"
+          ],
+          "value": 175.5,
+          "unit": "mm",
+          "cad": {
+            "sha256": "372a80400253f3ca7e09f478b1c1183373b81bec720da4b53f67856d267c700c",
+            "member": "2025-public-HEAD/FRC-2025/advantagescope_assets/Robot_2025-FRC604/model_0.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 0 1st Stage",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
         }
       ],
       "design_types": [],
@@ -487,6 +678,30 @@
           {
             "id": "linear-speed-limit",
             "fact": 7
+          },
+          {
+            "id": "cad-x",
+            "fact": 8
+          },
+          {
+            "id": "cad-y",
+            "fact": 9
+          },
+          {
+            "id": "cad-z",
+            "fact": 10
+          },
+          {
+            "id": "cad-x",
+            "fact": 11
+          },
+          {
+            "id": "cad-y",
+            "fact": 12
+          },
+          {
+            "id": "cad-z",
+            "fact": 13
           }
         ]
       }
@@ -579,6 +794,57 @@
           ],
           "value": 572.957795,
           "unit": "deg/s"
+        },
+        {
+          "text": "Arm Assembly · X span (GLB 0)",
+          "basis": "inference",
+          "src": [
+            "s30"
+          ],
+          "value": 453.9,
+          "unit": "mm",
+          "cad": {
+            "sha256": "2202bcd948ff9960a3adccaba5eeaae5291e1413602b916afb4943108521f188",
+            "member": "2025-public-HEAD/FRC-2025/advantagescope_assets/Robot_2025-FRC604/model_1.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 0 Arm Assembly",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Arm Assembly · Y span (GLB 0)",
+          "basis": "inference",
+          "src": [
+            "s30"
+          ],
+          "value": 659.3,
+          "unit": "mm",
+          "cad": {
+            "sha256": "2202bcd948ff9960a3adccaba5eeaae5291e1413602b916afb4943108521f188",
+            "member": "2025-public-HEAD/FRC-2025/advantagescope_assets/Robot_2025-FRC604/model_1.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 0 Arm Assembly",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Arm Assembly · Z span (GLB 0)",
+          "basis": "inference",
+          "src": [
+            "s30"
+          ],
+          "value": 173.4,
+          "unit": "mm",
+          "cad": {
+            "sha256": "2202bcd948ff9960a3adccaba5eeaae5291e1413602b916afb4943108521f188",
+            "member": "2025-public-HEAD/FRC-2025/advantagescope_assets/Robot_2025-FRC604/model_1.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 0 Arm Assembly",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
         }
       ],
       "cost": [
@@ -611,6 +877,18 @@
           {
             "id": "angular-speed-limit",
             "fact": 7
+          },
+          {
+            "id": "cad-x",
+            "fact": 8
+          },
+          {
+            "id": "cad-y",
+            "fact": 9
+          },
+          {
+            "id": "cad-z",
+            "fact": 10
           }
         ]
       }
@@ -768,6 +1046,159 @@
           ],
           "value": 100,
           "unit": "%"
+        },
+        {
+          "text": "Gripper Assembly · X span (GLB 0)",
+          "basis": "inference",
+          "src": [
+            "s31"
+          ],
+          "value": 381.0,
+          "unit": "mm",
+          "cad": {
+            "sha256": "fc8825ae9b9bfd4db8d56c6f76cd5301ea7ef004def9d86d9b4196bdc1c36201",
+            "member": "2025-public-HEAD/FRC-2025/advantagescope_assets/Robot_2025-FRC604/model_2.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 0 Gripper Assembly",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Gripper Assembly · Y span (GLB 0)",
+          "basis": "inference",
+          "src": [
+            "s31"
+          ],
+          "value": 190.5,
+          "unit": "mm",
+          "cad": {
+            "sha256": "fc8825ae9b9bfd4db8d56c6f76cd5301ea7ef004def9d86d9b4196bdc1c36201",
+            "member": "2025-public-HEAD/FRC-2025/advantagescope_assets/Robot_2025-FRC604/model_2.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 0 Gripper Assembly",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Gripper Assembly · Z span (GLB 0)",
+          "basis": "inference",
+          "src": [
+            "s31"
+          ],
+          "value": 314.1,
+          "unit": "mm",
+          "cad": {
+            "sha256": "fc8825ae9b9bfd4db8d56c6f76cd5301ea7ef004def9d86d9b4196bdc1c36201",
+            "member": "2025-public-HEAD/FRC-2025/advantagescope_assets/Robot_2025-FRC604/model_2.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 0 Gripper Assembly",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "2\" Flex Wheel (30A, 1/2\" Wide, 1/2\" Hex Stretch Bore) · modeled OD (GLB 9)",
+          "basis": "inference",
+          "src": [
+            "s31"
+          ],
+          "value": 50.8,
+          "unit": "mm",
+          "cad": {
+            "sha256": "fc8825ae9b9bfd4db8d56c6f76cd5301ea7ef004def9d86d9b4196bdc1c36201",
+            "member": "2025-public-HEAD/FRC-2025/advantagescope_assets/Robot_2025-FRC604/model_2.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 9 2\" Flex Wheel (30A, 1/2\" Wide, 1/2\" Hex Stretch Bore), axis y",
+            "method": "Mean radial spans about scene Y on reviewed round mesh",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "2\" Flex Wheel (30A, 1/2\" Wide, 1/2\" Hex Stretch Bore) · axis spacing to node 28 (GLB 9)",
+          "basis": "inference",
+          "src": [
+            "s31"
+          ],
+          "value": 139.7,
+          "unit": "mm",
+          "cad": {
+            "sha256": "fc8825ae9b9bfd4db8d56c6f76cd5301ea7ef004def9d86d9b4196bdc1c36201",
+            "member": "2025-public-HEAD/FRC-2025/advantagescope_assets/Robot_2025-FRC604/model_2.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 9 2\" Flex Wheel (30A, 1/2\" Wide, 1/2\" Hex Stretch Bore) and node 28 2\" Flex Wheel (30A, 1/2\" Wide, 1/2\" Hex Stretch Bore), axis y",
+            "method": "Bounds centers projected normal to scene Y",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "2\" Flex Wheel (30A, 1/2\" Wide, 1/2\" Hex Stretch Bore) · envelope gap to node 28 (GLB 9)",
+          "basis": "inference",
+          "src": [
+            "s31"
+          ],
+          "value": 88.9,
+          "unit": "mm",
+          "cad": {
+            "sha256": "fc8825ae9b9bfd4db8d56c6f76cd5301ea7ef004def9d86d9b4196bdc1c36201",
+            "member": "2025-public-HEAD/FRC-2025/advantagescope_assets/Robot_2025-FRC604/model_2.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 9 2\" Flex Wheel (30A, 1/2\" Wide, 1/2\" Hex Stretch Bore) and node 28 2\" Flex Wheel (30A, 1/2\" Wide, 1/2\" Hex Stretch Bore), axis y",
+            "method": "Projected spacing normal to Y minus both mean radial half-spans",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "am-3946 3IN 500Hex Molded Compliant Wheel VER 2 · modeled OD (GLB 25)",
+          "basis": "inference",
+          "src": [
+            "s31"
+          ],
+          "value": 76.2,
+          "unit": "mm",
+          "cad": {
+            "sha256": "fc8825ae9b9bfd4db8d56c6f76cd5301ea7ef004def9d86d9b4196bdc1c36201",
+            "member": "2025-public-HEAD/FRC-2025/advantagescope_assets/Robot_2025-FRC604/model_2.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 25 am-3946 3IN 500Hex Molded Compliant Wheel VER 2, axis y",
+            "method": "Mean radial spans about scene Y on reviewed round mesh",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "am-3946 3IN 500Hex Molded Compliant Wheel VER 2 · axis spacing to node 42 (GLB 25)",
+          "basis": "inference",
+          "src": [
+            "s31"
+          ],
+          "value": 304.8,
+          "unit": "mm",
+          "cad": {
+            "sha256": "fc8825ae9b9bfd4db8d56c6f76cd5301ea7ef004def9d86d9b4196bdc1c36201",
+            "member": "2025-public-HEAD/FRC-2025/advantagescope_assets/Robot_2025-FRC604/model_2.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 25 am-3946 3IN 500Hex Molded Compliant Wheel VER 2 and node 42 am-3946 3IN 500Hex Molded Compliant Wheel VER 2, axis y",
+            "method": "Bounds centers projected normal to scene Y",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "am-3946 3IN 500Hex Molded Compliant Wheel VER 2 · envelope gap to node 42 (GLB 25)",
+          "basis": "inference",
+          "src": [
+            "s31"
+          ],
+          "value": 228.6,
+          "unit": "mm",
+          "cad": {
+            "sha256": "fc8825ae9b9bfd4db8d56c6f76cd5301ea7ef004def9d86d9b4196bdc1c36201",
+            "member": "2025-public-HEAD/FRC-2025/advantagescope_assets/Robot_2025-FRC604/model_2.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 25 am-3946 3IN 500Hex Molded Compliant Wheel VER 2 and node 42 am-3946 3IN 500Hex Molded Compliant Wheel VER 2, axis y",
+            "method": "Projected spacing normal to Y minus both mean radial half-spans",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
         }
       ],
       "cost": [
@@ -839,6 +1270,42 @@
           {
             "id": "roller-duty-command",
             "fact": 12
+          },
+          {
+            "id": "cad-x",
+            "fact": 13
+          },
+          {
+            "id": "cad-y",
+            "fact": 14
+          },
+          {
+            "id": "cad-z",
+            "fact": 15
+          },
+          {
+            "id": "cad-roller-diameter",
+            "fact": 16
+          },
+          {
+            "id": "cad-spacing",
+            "fact": 17
+          },
+          {
+            "id": "cad-gap",
+            "fact": 18
+          },
+          {
+            "id": "cad-roller-diameter",
+            "fact": 19
+          },
+          {
+            "id": "cad-spacing",
+            "fact": 20
+          },
+          {
+            "id": "cad-gap",
+            "fact": 21
           }
         ]
       }
@@ -917,6 +1384,91 @@
           "src": [
             "s20"
           ]
+        },
+        {
+          "text": "Funnel Assembly v2C <1> · X span (GLB 340)",
+          "basis": "inference",
+          "src": [
+            "s28"
+          ],
+          "value": 673.7,
+          "unit": "mm",
+          "cad": {
+            "sha256": "0337eb2932991f977a859ae44d7c64e3f69f66e34ce1cc5550464940647210ba",
+            "member": "2025-public-HEAD/FRC-2025/advantagescope_assets/Robot_2025-FRC604/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 340 Funnel Assembly v2C <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Funnel Assembly v2C <1> · Y span (GLB 340)",
+          "basis": "inference",
+          "src": [
+            "s28"
+          ],
+          "value": 965.2,
+          "unit": "mm",
+          "cad": {
+            "sha256": "0337eb2932991f977a859ae44d7c64e3f69f66e34ce1cc5550464940647210ba",
+            "member": "2025-public-HEAD/FRC-2025/advantagescope_assets/Robot_2025-FRC604/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 340 Funnel Assembly v2C <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "Funnel Assembly v2C <1> · Z span (GLB 340)",
+          "basis": "inference",
+          "src": [
+            "s28"
+          ],
+          "value": 496.1,
+          "unit": "mm",
+          "cad": {
+            "sha256": "0337eb2932991f977a859ae44d7c64e3f69f66e34ce1cc5550464940647210ba",
+            "member": "2025-public-HEAD/FRC-2025/advantagescope_assets/Robot_2025-FRC604/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 340 Funnel Assembly v2C <1>",
+            "method": "Scene triangle bounds excluding named reference cubes",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "36t Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore) · nominal teeth from part name (GLB 366)",
+          "basis": "inference",
+          "src": [
+            "s28"
+          ],
+          "value": 36,
+          "unit": "count",
+          "cad": {
+            "sha256": "0337eb2932991f977a859ae44d7c64e3f69f66e34ce1cc5550464940647210ba",
+            "member": "2025-public-HEAD/FRC-2025/advantagescope_assets/Robot_2025-FRC604/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 366 36t Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
+            "method": "Nominal product label only. No tooth geometry measured.",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
+        },
+        {
+          "text": "36t Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore) · nominal pitch from part name (GLB 366)",
+          "basis": "inference",
+          "src": [
+            "s28"
+          ],
+          "value": 5.0,
+          "unit": "mm",
+          "cad": {
+            "sha256": "0337eb2932991f977a859ae44d7c64e3f69f66e34ce1cc5550464940647210ba",
+            "member": "2025-public-HEAD/FRC-2025/advantagescope_assets/Robot_2025-FRC604/model.glb",
+            "frame": "GLB default scene, composed node transforms, m to mm",
+            "locator": "node 366 36t Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
+            "method": "Nominal product label only. No tooth geometry measured.",
+            "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
+          }
         }
       ],
       "design_types": [
@@ -942,7 +1494,29 @@
           "facts": [
             6
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "cad-x",
+            "fact": 7
+          },
+          {
+            "id": "cad-y",
+            "fact": 8
+          },
+          {
+            "id": "cad-z",
+            "fact": 9
+          },
+          {
+            "id": "cad-teeth",
+            "fact": 10
+          },
+          {
+            "id": "cad-pitch",
+            "fact": 11
+          }
+        ]
       }
     },
     {

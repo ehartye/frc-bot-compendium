@@ -275,6 +275,12 @@
       "url": "https://github.com/Team254/FRC-2023-Public/blob/3856510c06ea67407be9bad08557ddba35b62c71/src/main/java/com/team254/frc2023/Constants.java",
       "publisher": "github.com",
       "read": "2026-12-29"
+    },
+    "s44": {
+      "title": "2023-254 released STEP model",
+      "url": "https://drive.google.com/file/d/16xrq8Ut4CnQ5_g0Dg-lcrBiKjq3MAddC/view",
+      "publisher": "Team 254",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -1524,6 +1530,91 @@
           "src": [
             "s39"
           ]
+        },
+        {
+          "text": "254 BATTERY ANDERSON WEDGE · X span (STEP #1336)",
+          "basis": "inference",
+          "src": [
+            "s44"
+          ],
+          "value": 190.5,
+          "unit": "mm",
+          "cad": {
+            "sha256": "6097213f3825904ced43feddf2d821bee06539814a97ce132100377c484458e7",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #1336 254 BATTERY ANDERSON WEDGE, B-rep #1784",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "254 BATTERY ANDERSON WEDGE · Y span (STEP #1336)",
+          "basis": "inference",
+          "src": [
+            "s44"
+          ],
+          "value": 30.552,
+          "unit": "mm",
+          "cad": {
+            "sha256": "6097213f3825904ced43feddf2d821bee06539814a97ce132100377c484458e7",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #1336 254 BATTERY ANDERSON WEDGE, B-rep #1784",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "254 BATTERY ANDERSON WEDGE · Z span (STEP #1336)",
+          "basis": "inference",
+          "src": [
+            "s44"
+          ],
+          "value": 82.55,
+          "unit": "mm",
+          "cad": {
+            "sha256": "6097213f3825904ced43feddf2d821bee06539814a97ce132100377c484458e7",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #1336 254 BATTERY ANDERSON WEDGE, B-rep #1784",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "254 BATTERY ANDERSON WEDGE · solid volume (STEP #1336)",
+          "basis": "inference",
+          "src": [
+            "s44"
+          ],
+          "value": 202.185,
+          "unit": "cm3",
+          "cad": {
+            "sha256": "6097213f3825904ced43feddf2d821bee06539814a97ce132100377c484458e7",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #1336 254 BATTERY ANDERSON WEDGE, B-rep #1784",
+            "method": "OCP closed-solid integration, mm³ divided by 1000",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "254 BATTERY ANDERSON WEDGE · inside diameter (STEP #1336)",
+          "basis": "inference",
+          "src": [
+            "s44"
+          ],
+          "value": 4.496,
+          "unit": "mm",
+          "cad": {
+            "sha256": "6097213f3825904ced43feddf2d821bee06539814a97ce132100377c484458e7",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #1336 254 BATTERY ANDERSON WEDGE, B-rep #1784, face 1",
+            "method": "Twice cylindrical face radius",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
         }
       ],
       "cost": [
@@ -1543,7 +1634,29 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "cad-x",
+            "fact": 2
+          },
+          {
+            "id": "cad-y",
+            "fact": 3
+          },
+          {
+            "id": "cad-z",
+            "fact": 4
+          },
+          {
+            "id": "cad-volume",
+            "fact": 5
+          },
+          {
+            "id": "cad-bore",
+            "fact": 6
+          }
+        ]
       }
     }
   ],
