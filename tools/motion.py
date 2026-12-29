@@ -3,6 +3,7 @@ import argparse
 import json
 import math
 import re
+import sys
 
 import compendium
 
@@ -405,6 +406,7 @@ def run(args):
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8")
     cli = parser()
     try:
         run(cli.parse_args())

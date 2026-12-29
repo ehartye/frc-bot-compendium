@@ -53,6 +53,12 @@
       "url": "https://www.chiefdelphi.com/t/501812/26",
       "publisher": "chiefdelphi.com",
       "read": "2026-11-25"
+    },
+    "s11": {
+      "title": "FRC1756-Argos/2023-Robot intake_subsystem.cpp (L59–88)",
+      "url": "https://github.com/FRC1756-Argos/2023-Robot/blob/6375116c9331d3840823979990460ac4b9a83bfb/src/main/cpp/subsystems/intake_subsystem.cpp",
+      "publisher": "github.com",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -307,6 +313,33 @@
           "src": [
             "s10"
           ]
+        },
+        {
+          "text": "IntakeCone requests +1.0. PercentOutput magnitude for the first request",
+          "basis": "team",
+          "src": [
+            "s11"
+          ],
+          "value": 100,
+          "unit": "%"
+        },
+        {
+          "text": "IntakeCube requests −0.7 and EjectCube +0.7. PercentOutput magnitude for the first request",
+          "basis": "team",
+          "src": [
+            "s11"
+          ],
+          "value": 70,
+          "unit": "%"
+        },
+        {
+          "text": "EjectCone requests −0.2. EjectConeForReal requests −1.0. PercentOutput magnitude for the first request",
+          "basis": "team",
+          "src": [
+            "s11"
+          ],
+          "value": 20,
+          "unit": "%"
         }
       ],
       "design_types": [
@@ -345,7 +378,21 @@
             0,
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-duty-command",
+            "fact": 6
+          },
+          {
+            "id": "roller-duty-command",
+            "fact": 7
+          },
+          {
+            "id": "roller-duty-command",
+            "fact": 8
+          }
+        ]
       }
     },
     {

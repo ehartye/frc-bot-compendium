@@ -347,6 +347,24 @@
       "url": "https://www.youtube.com/watch?v=vqE9pJ7EwIw",
       "publisher": "Littleton Robotics",
       "read": "2026-12-29"
+    },
+    "s62": {
+      "title": "Mechanical-Advantage/RobotCode2022 FeederIOSparkMAX.java (L42–46, 73–74, 84, 113–118, 148–149)",
+      "url": "https://github.com/Mechanical-Advantage/RobotCode2022/blob/422866cc2bca6434aeef52874537bddad0f9a7f2/src/main/java/frc/robot/subsystems/feeder/FeederIOSparkMAX.java",
+      "publisher": "github.com",
+      "read": "2026-12-29"
+    },
+    "s63": {
+      "title": "Mechanical-Advantage/RobotCode2022 Feeder.java (L41–54, 240–248, 282, 327)",
+      "url": "https://github.com/Mechanical-Advantage/RobotCode2022/blob/422866cc2bca6434aeef52874537bddad0f9a7f2/src/main/java/frc/robot/subsystems/feeder/Feeder.java",
+      "publisher": "github.com",
+      "read": "2026-12-29"
+    },
+    "s64": {
+      "title": "NEO 550 REV-21-1651 data sheet, Specifications",
+      "url": "https://www.revrobotics.com/content/docs/REV-21-1651-DS.pdf",
+      "publisher": "REV Robotics",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -770,6 +788,36 @@
           ],
           "value": 12,
           "unit": "in"
+        },
+        {
+          "text": "Tunable defaults request +12 V on forward intake and −12 V backward. Magnitude",
+          "basis": "team",
+          "src": [
+            "s62",
+            "s63"
+          ],
+          "value": 12,
+          "unit": "V"
+        },
+        {
+          "text": "ROBOT_2022C divides hopper motor encoder speed by 9 × (48/24). Nominal reduction used in software",
+          "basis": "inference",
+          "src": [
+            "s62"
+          ],
+          "value": 18,
+          "unit": "motor rev/roller rev"
+        },
+        {
+          "text": "NEO 550 at 12 V, default SPARK MAX settings, 11000 motor rpm / 18 using the code’s nominal ratio. Ideal unloaded hopper estimate",
+          "basis": "inference",
+          "src": [
+            "s26",
+            "s62",
+            "s64"
+          ],
+          "value": 611.11,
+          "unit": "rpm"
         }
       ],
       "design_types": [
@@ -802,7 +850,21 @@
             0,
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-voltage-command",
+            "fact": 3
+          },
+          {
+            "id": "roller-reduction",
+            "fact": 4
+          },
+          {
+            "id": "roller-free-rpm",
+            "fact": 5
+          }
+        ]
       }
     },
     {

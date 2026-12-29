@@ -18,6 +18,16 @@ class MotionTest(unittest.TestCase):
         self.assertEqual(list(values), ["roller-free-speed"])
         comparison = motion.compare("roller-free-speed", (3, 3), values["roller-free-speed"], 0)
         self.assertEqual(comparison["status"], "endpoint near")
+        e.update(id="2022-1/roller", season=2022, type="roller", type_ids=[], pieces=[], kind="mechanism")
+        e["engineering"]["evidence"] = dict(grade="D")
+        e["engineering"]["metrics"].append(dict(id="roller-speed-command", fact=0))
+        for key, group in (("roller-free-speed", "partial"), ("roller-speed-command", "near")):
+            args = motion.parser().parse_args(["performance", key, "--target", "3", "--margin", "0"])
+            targets, _ = motion.requirements(args)
+            self.assertFalse(any(motion.search([e], args, targets).values()))
+            args.include_unverified = True
+            hit, = motion.search([e], args, targets)[group]
+            self.assertEqual(list(hit["reported"]), [key])
 
     def test_discovery_provider_matches_standalone_from_another_directory(self):
         tools = Path(__file__).resolve().parent

@@ -77,6 +77,18 @@
       "url": "https://www.youtube.com/watch?v=UUrBm5_JU9w",
       "publisher": "CRyptonite Robotics: FRC Team 624",
       "read": "2026-12-29"
+    },
+    "s13": {
+      "title": "Team624/2022Robot Constants.java (L160–172)",
+      "url": "https://github.com/Team624/2022Robot/blob/587cc16e255be375c3edc4a19f0c53b93f40dddd/src/main/java/frc/robot/Constants.java",
+      "publisher": "github.com",
+      "read": "2026-12-29"
+    },
+    "s14": {
+      "title": "Team624/2022Robot Tower.java (L87, 155–161, 316–323)",
+      "url": "https://github.com/Team624/2022Robot/blob/587cc16e255be375c3edc4a19f0c53b93f40dddd/src/main/java/frc/robot/subsystems/Tower.java",
+      "publisher": "github.com",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -366,6 +378,35 @@
           "src": [
             "s5"
           ]
+        },
+        {
+          "text": "Approximate green feeder roller diameter",
+          "basis": "team",
+          "src": [
+            "s5"
+          ],
+          "value": 2,
+          "unit": "in"
+        },
+        {
+          "text": "powerFeeder requests 2 × 5700 on the motor velocity loop. This exceeds the code’s own speed scale. Attainment and roller ratio unknown",
+          "basis": "inference",
+          "src": [
+            "s13",
+            "s14"
+          ],
+          "value": 11400,
+          "unit": "rpm"
+        },
+        {
+          "text": "reverseFeeder requests −(2/3) × 5700 on the motor velocity loop. Magnitude",
+          "basis": "inference",
+          "src": [
+            "s13",
+            "s14"
+          ],
+          "value": 3800,
+          "unit": "rpm"
         }
       ],
       "design_types": [
@@ -383,7 +424,21 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-diameter",
+            "fact": 4
+          },
+          {
+            "id": "roller-motor-rpm-command",
+            "fact": 5
+          },
+          {
+            "id": "roller-motor-rpm-command",
+            "fact": 6
+          }
+        ]
       }
     },
     {

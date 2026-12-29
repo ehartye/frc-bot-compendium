@@ -13,6 +13,11 @@ def recipe(name):
 
 
 class Measurements(unittest.TestCase):
+    def test_cargo_intake_two_reductions(self):
+        result = measure.roller(recipe("legacy/2019-33-cargo-floor-intake"))
+        self.assertAlmostEqual(result["roller_rpm"], 18730 / 3 * 12 / 24)
+        self.assertAlmostEqual(result["rim_m_s"], 8.303, places=3)
+
     def test_roller_shaft_reference(self):
         r = dict(motor_free_rpm=6000, motor_rev_per_roller_rev=5)
         self.assertEqual(measure.roller(r), dict(basis="ideal unloaded estimate", roller_rpm=1200))

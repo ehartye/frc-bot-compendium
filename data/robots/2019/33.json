@@ -29,6 +29,12 @@
       "url": "https://www.chiefdelphi.com/uploads/default/original/3X/c/4/c42425a92e455df2d1ca3f2b90c3f4cbd2711a23.pdf",
       "publisher": "Team 33",
       "read": "2026-12-19"
+    },
+    "motorModel": {
+      "title": "WPILib v2024.3.2 DCMotor.getVex775Pro",
+      "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java",
+      "publisher": "WPILib",
+      "read": "2026-12-29"
     }
   },
   "story": {
@@ -281,6 +287,44 @@
           "src": [
             "s4"
           ]
+        },
+        {
+          "text": "Delrin cargo intake tube diameter",
+          "basis": "team",
+          "src": [
+            "s4"
+          ],
+          "value": 2,
+          "unit": "in"
+        },
+        {
+          "text": "A 775pro drives a 3:1 VersaPlanetary and a 12 to 24 tooth GT2 stage. Team reduction",
+          "basis": "team",
+          "src": [
+            "s4"
+          ],
+          "value": 6,
+          "unit": "motor rev/roller rev"
+        },
+        {
+          "text": "VEX 775pro at 12 V, WPILib free speed 18730 rpm / 6. Ideal unloaded shaft estimate",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "motorModel"
+          ],
+          "value": 3121.67,
+          "unit": "rpm"
+        },
+        {
+          "text": "Ideal unloaded rim estimate using 2 in diameter and 18730 motor rpm at 12 V / 6",
+          "basis": "inference",
+          "src": [
+            "s4",
+            "motorModel"
+          ],
+          "value": 8.303,
+          "unit": "m/s"
         }
       ],
       "design_types": [
@@ -351,7 +395,25 @@
             0,
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-diameter",
+            "fact": 2
+          },
+          {
+            "id": "roller-reduction",
+            "fact": 3
+          },
+          {
+            "id": "roller-free-rpm",
+            "fact": 4
+          },
+          {
+            "id": "roller-free-speed",
+            "fact": 5
+          }
+        ]
       }
     },
     {
