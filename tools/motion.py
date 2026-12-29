@@ -10,8 +10,16 @@ import compendium
 G = 9.80665
 LENGTH = {"m": 1, "ft": .3048, "in": .0254, "cm": .01, "mm": .001}
 ANGLE = {"deg": 1, "degrees": 1}
-ROLLER_ESTIMATES = {"roller-free-rpm", "roller-free-speed"}
-ROLLER_COMMANDS = {
+ESTIMATES = {"roller-free-rpm", "roller-free-speed", "free-speed", "output-free-rpm",
+             "linear-free-speed", "angular-free-speed", "cable-free-speed"}
+LIMITS = {
+    "linear-speed-limit": ("m/s", {"m/s": 1, "ft/s": .3048, "in/s": .0254}),
+    "angular-speed-limit": ("deg/s", {"deg/s": 1, "rad/s": 180/math.pi}),
+}
+COMMANDS = {
+    "output-rpm-command": ("rpm", {"rpm": 1}),
+    "linear-speed-command": LIMITS["linear-speed-limit"],
+    "angular-speed-command": LIMITS["angular-speed-limit"],
     "roller-duty-command": ("%", {"%": 1}),
     "roller-voltage-command": ("V", {"V": 1}),
     "roller-motor-rpm-command": ("rpm", {"rpm": 1}),
@@ -19,7 +27,14 @@ ROLLER_COMMANDS = {
     "roller-speed-command": ("m/s", {"m/s": 1, "ft/s": .3048}),
 }
 PERFORMANCE = {
-    **ROLLER_COMMANDS,
+    **COMMANDS,
+    **LIMITS,
+    "output-reduction": ("motor rev/output rev", {"motor rev/output rev": 1}),
+    "output-free-rpm": ("rpm", {"rpm": 1}),
+    "angular-free-speed": LIMITS["angular-speed-limit"],
+    "linear-free-speed": LIMITS["linear-speed-limit"],
+    "cable-free-speed": LIMITS["linear-speed-limit"],
+    "wheel-diameter": ("m", LENGTH),
     "roller-spec-rpm": ("rpm", {"rpm": 1}),
     "roller-free-rpm": ("rpm", {"rpm": 1}),
     "roller-free-speed": ("m/s", {"m/s": 1, "ft/s": .3048}),
@@ -97,8 +112,11 @@ def trajectory(distance, release, height, angles, speed_cap=None, entry=None):
 def requirements(args):
     if args.motion == "performance":
         context = {
-            **dict.fromkeys(ROLLER_COMMANDS, "Command magnitude only. Check sign, mode, shaft and overrides. Duty or voltage cannot establish speed."),
-            **dict.fromkeys(ROLLER_ESTIMATES, "Ideal unloaded estimate only. Verify motor version, voltage and gearing. Measure speed under load."),
+            **dict.fromkeys(COMMANDS, "Command magnitude only. Check sign, mode, shaft and overrides. Duty or voltage cannot establish speed."),
+            **dict.fromkeys(ESTIMATES, "Ideal unloaded estimate only. Verify motor version, voltage and gearing. Measure speed under load."),
+            **dict.fromkeys(LIMITS, "Software limit. Verify the selected mode and actual speed under load."),
+            "output-reduction": "Motor revolutions per output turn. Check shaft and gear selection.",
+            "wheel-diameter": "Check nominal versus effective rolling diameter.",
             "roller-diameter": "Nominal outside diameter. Compression can change the effective radius.",
             "roller-spec-rpm": "Roller specification. Check surface speed, contact diameter and load.",
             "roller-reduction": "Motor revolutions per roller revolution. Values below one indicate overdrive.",
@@ -157,15 +175,16 @@ def measurements(example, motion):
             continue
         fact = facts[tag["fact"]]
         factor = FACTORS[key].get(fact["unit"])
-        if not factor or (fact["basis"] == "inference" and key not in ROLLER_ESTIMATES
-                          and key not in ROLLER_COMMANDS and key not in ("roller-reduction", "roller-spec-rpm")):
+        if not factor or (fact["basis"] == "inference" and key not in ESTIMATES
+                          and key not in COMMANDS and key not in LIMITS
+                          and key not in ("roller-reduction", "roller-spec-rpm", "output-reduction", "wheel-diameter")):
             continue
         number = fact["value"] * factor
         # The preliminary launch/lift consumer validates this exact set of bounds independently.
         bound = key.endswith(("-min", "-max")) or re.search(
             r"\b(under|less than|at most|at least|up to|over|more than)\b", fact["text"], re.I)
         if motion == "performance":
-            bound = key in ROLLER_ESTIMATES or key == "free-speed" or key.endswith(("-min", "-max")) or re.search(
+            bound = key in ESTIMATES or key in LIMITS or key.endswith(("-min", "-max")) or re.search(
                 r"\b(under|less than|at most|at least|up to|(?<!-)over|more than|maximum|max|top speed|"
                 r"each way|either side|each direction|both directions|below|fastest|free speed)\b", fact["text"], re.I)
         approximate = re.search(r"\b(?:about|roughly|approx\w*|estimate\w*)\b|~", fact["text"], re.I)
