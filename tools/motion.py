@@ -10,6 +10,8 @@ G = 9.80665
 LENGTH = {"m": 1, "ft": .3048, "in": .0254, "cm": .01, "mm": .001}
 ANGLE = {"deg": 1, "degrees": 1}
 PERFORMANCE = {
+    "prespin-95-time": ("s", {"s": 1, "ms": .001}),
+    "roller-angular-speed": ("rad/s", {"rad/s": 1}),
     **{key: ("s", {"s": 1, "ms": .001}) for key in (
         "climb-time", "deploy-time", "rotation-time", "spinup-time", "trigger-delay")},
     "vision-rate": ("fps", {"fps": 1}),
@@ -77,6 +79,8 @@ def requirements(args):
             "shot-rate": "Check burst length and whether the count covers makes or attempts.",
             "drive-speed": "Check gear, traction and whether the value is a ceiling.",
             "roller-speed": "Surface speed can differ from piece speed under load.",
+            "roller-angular-speed": "Compare shaft references and sample windows. Angular velocity is not piece velocity.",
+            "prespin-95-time": "A match means at least one paired first crossing falls in the band. Check all trials and goal RPM. This is not time to settle.",
         }.get(args.metric, "Check the timing window, mechanism revision and load.")
         return {args.metric: (args.target, args.target)}, {
             "unit": PERFORMANCE[args.metric][0],
