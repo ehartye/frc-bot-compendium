@@ -416,6 +416,13 @@
           "src": [
             "s21"
           ]
+        },
+        {
+          "text": "Orbit displayed a short segment of a match trace showing the driver moving between pickup and shot locations.",
+          "basis": "team",
+          "src": [
+            "s12"
+          ]
         }
       ],
       "design_types": [
@@ -428,10 +435,10 @@
       ],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions aluminum and wheel in describing the design (swerve). Chassis motion remains unverified.",
+          "grade": "C",
+          "reason": "The team traced chassis motion in a match. The trace gives no measured maximum speed.",
           "facts": [
-            0
+            2
           ]
         }
       }
@@ -912,6 +919,13 @@
             "s35",
             "s36"
           ]
+        },
+        {
+          "text": "Orbit reports that all shots went in on the first robot trial of the simulation output and describes scoring while moving in the reveal.",
+          "basis": "team",
+          "src": [
+            "s11"
+          ]
         }
       ],
       "design_types": [],
@@ -941,10 +955,10 @@
           }
         ],
         "evidence": {
-          "grade": "D",
-          "reason": "The design description (physics simulation fitted to polynomials) alone cannot establish a scoring attempt.",
+          "grade": "B",
+          "reason": "The team reports multiple makes in early testing without a shot count or an error distribution.",
           "facts": [
-            0
+            5
           ]
         }
       }
@@ -1141,6 +1155,13 @@
           "src": [
             "s38"
           ]
+        },
+        {
+          "text": "The team pointed to skid alerts on its position display and identified impacts as one possible cause.",
+          "basis": "team",
+          "src": [
+            "s12"
+          ]
         }
       ],
       "cost": [
@@ -1168,10 +1189,10 @@
       ],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions encoders in describing the design (odometry, gyro and Limelight fusion). Use on the robot remains unverified.",
+          "grade": "C",
+          "reason": "The display shows the detector firing. The team did not independently verify the cause of each alert.",
           "facts": [
-            0
+            3
           ]
         }
       }

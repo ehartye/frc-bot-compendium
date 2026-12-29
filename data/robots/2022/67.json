@@ -562,6 +562,15 @@
           "src": [
             "s6"
           ]
+        },
+        {
+          "text": "In the off-season interview the team reported some climbs below this time after switching to stopping the rotation at a set angle.",
+          "basis": "team",
+          "src": [
+            "s5"
+          ],
+          "value": 10,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -574,13 +583,18 @@
       ],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions Falcon in describing the design (windmill climber with pneumatic latches). Endgame use remains unverified.",
+          "grade": "C",
+          "reason": "The reported bound applies to occasional climbs with the revised control method. It is not an average.",
           "facts": [
-            0,
-            1
+            6
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "climb-time",
+            "fact": 6
+          }
+        ]
       }
     }
   ],

@@ -547,6 +547,13 @@
           "src": [
             "s11"
           ]
+        },
+        {
+          "text": "At its first event the robot fell from the traversal bar.",
+          "basis": "team",
+          "src": [
+            "s6"
+          ]
         }
       ],
       "design_types": [
@@ -565,11 +572,10 @@
       ],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions Falcon and aluminum in describing the design (center arm plus pivoted arms, swing driven). Endgame use remains unverified.",
+          "grade": "C",
+          "reason": "The fall establishes a climb attempt. It does not establish a completed hang.",
           "facts": [
-            0,
-            2
+            3
           ]
         }
       }
@@ -615,16 +621,22 @@
           "src": [
             "s6"
           ]
+        },
+        {
+          "text": "The team found its odometry most useful during autonomous and observed more drift over the full match.",
+          "basis": "team",
+          "src": [
+            "s6"
+          ]
         }
       ],
       "design_types": [],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "Tuning used the previous year's robot. The autonomous role alone cannot establish performance on the new build.",
+          "grade": "C",
+          "reason": "The team compares behavior over two operating intervals without defining a position error metric.",
           "facts": [
-            0,
-            1
+            2
           ]
         }
       }
@@ -682,15 +694,22 @@
           "src": [
             "s11"
           ]
+        },
+        {
+          "text": "The team reports that the mostly wooden robot survived a fall from the traversal bar at its first event without critical breakage.",
+          "basis": "team",
+          "src": [
+            "s6"
+          ]
         }
       ],
       "design_types": [],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The design description (wood robot) alone cannot establish service under load.",
+          "grade": "C",
+          "reason": "The fall tested the structure under impact. The team did not measure the load or rule out minor damage.",
           "facts": [
-            0
+            4
           ]
         }
       }

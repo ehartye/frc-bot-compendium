@@ -153,15 +153,22 @@
             "s7",
             "s8"
           ]
+        },
+        {
+          "text": "The team found that starting autonomous with the arm folded back saved roughly one second.",
+          "basis": "team",
+          "src": [
+            "s6"
+          ]
         }
       ],
       "design_types": [],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions aluminum in describing the design (carbon fiber arm, each arm moving independently). Positioning under power remains unverified.",
+          "grade": "C",
+          "reason": "The team reports an autonomous timing difference without isolating the arm’s travel time.",
           "facts": [
-            0
+            3
           ]
         }
       }

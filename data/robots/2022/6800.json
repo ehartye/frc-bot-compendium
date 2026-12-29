@@ -956,6 +956,15 @@
           "src": [
             "s8"
           ]
+        },
+        {
+          "text": "At the Texas Championship the team reported an approximate ground-to-traversal time with automated sequencing and full retraction power.",
+          "basis": "team",
+          "src": [
+            "s6"
+          ],
+          "value": 7,
+          "unit": "s"
         }
       ],
       "cost": [
@@ -991,14 +1000,18 @@
           }
         ],
         "evidence": {
-          "grade": "D",
-          "reason": "The dimension (75 in) helps describe the design (two-stage climber with a pivoting center arm). It cannot establish a completed maneuver.",
+          "grade": "A",
+          "reason": "This team estimate applies to the revised settings. The earlier lower-power sequence took longer.",
           "facts": [
-            0,
-            1,
-            5
+            9
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "climb-time",
+            "fact": 9
+          }
+        ]
       }
     },
     {

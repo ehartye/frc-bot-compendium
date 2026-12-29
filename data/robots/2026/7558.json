@@ -519,6 +519,13 @@
           ],
           "value": 26,
           "unit": "deg"
+        },
+        {
+          "text": "During calibration the team recorded successful shots at multiple measured distances along with heading, hood angle and flywheel speed.",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
         }
       ],
       "design_types": [
@@ -543,12 +550,10 @@
           }
         ],
         "evidence": {
-          "grade": "D",
-          "reason": "The team mentions Kraken X60s and steel in describing the design (four-wide drum shooter with adjustable hood). Scoring remains unverified.",
+          "grade": "B",
+          "reason": "The tests establish makes at different distances. The binder does not count attempts at each distance.",
           "facts": [
-            0,
-            1,
-            2
+            4
           ]
         }
       }
@@ -598,8 +603,8 @@
       ],
       "engineering": {
         "evidence": {
-          "grade": "D",
-          "reason": "The design description (interpolated lookup table) alone cannot establish live operation.",
+          "grade": "C",
+          "reason": "The team populated the table from real scoring trials. The accuracy of interpolated shots between rows remains unmeasured.",
           "facts": [
             0
           ]
