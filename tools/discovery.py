@@ -10,6 +10,8 @@ import sys
 from tempfile import TemporaryDirectory
 
 import compendium as catalog
+import artifacts
+import semantic
 
 DATABASE = catalog.ROOT / "local/discovery.sqlite"
 TAGS = ("problem", "condition", "failure", "pattern", "metric")
@@ -122,12 +124,14 @@ def populate(db, before=None):
     return db.execute("SELECT count(*) FROM example").fetchone()[0]
 
 
-def rebuild(path=DATABASE):
+def rebuild(path=DATABASE, *, embeddings=False):
     path.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=path.parent) as temp:
         fresh = Path(temp) / "new.sqlite"
         with closing(sqlite3.connect(fresh)) as db, db:
             count = populate(db)
+            if embeddings:
+                semantic.build(db)
         fresh.replace(path)
     return count
 
@@ -180,6 +184,54 @@ def find(db, *, text=None, limit=5, before=None, dimension=None, **filters):
         yield json.loads(payload)
 
 
+def provenance(example, manifest):
+    """Link citations to phase 5 metadata without reading or exporting private bodies."""
+    links = []
+    for url in example["sources"]:
+        entry = manifest.get(artifacts.canonical(url), {})
+        versions = [{"match": v["match"], "sha256": v["sha256"]}
+                    for v in entry.get("versions", []) if v["match"] in ("url", "file")]
+        if versions:
+            links.append({"url": url, "versions": versions})
+    return links
+
+
+def hybrid(db, *, text, limit=5, index=None, manifest=None, **filters):
+    if not text or limit < 1:
+        raise ValueError("hybrid search requires text and a positive limit")
+    count = max(1, db.execute("SELECT count(*) FROM example").fetchone()[0])
+    lexical = {e["id"]: i for i, e in enumerate(find(db, text=text, limit=count, **filters), 1)}
+    candidates = {e["id"]: e for e in find(db, limit=count, **filters)}
+    if not candidates:
+        return
+    try:
+        digest, scores = semantic.similarities(index or db, text, candidates)
+    except semantic.Unavailable as exc:
+        print(f"Using filtered BM25: {exc}", file=sys.stderr)
+        for key in list(lexical)[:limit]:
+            yield dict(candidates[key], match=dict(mode="bm25", lexical_rank=lexical[key],
+                                                   fallback=str(exc)))
+        return
+    ordered = sorted(scores, key=lambda k: (-scores[k], k))
+    ranked = []
+    for rank, key in enumerate(ordered, 1):
+        example = candidates[key]
+        grade = example.get("engineering", {}).get("evidence", {}).get("grade")
+        relevance = 1 / (2 + rank)
+        if key in lexical:
+            relevance += 1.2 / (2 + lexical[key])
+        bonus = {"A": .06, "B": .04, "C": .02}.get(grade, 0)
+        score = relevance * (1 + bonus)
+        match = dict(mode="hybrid", model=semantic.MODEL, digest=digest, lexical_rank=lexical.get(key),
+                     semantic_rank=rank, cosine=scores[key], relevance=relevance,
+                     grade=grade, evidence_bonus=bonus, score=score)
+        ranked.append((-score, key, match))
+    for _, key, match in sorted(ranked)[:limit]:
+        if manifest is not None:
+            match["captures"] = provenance(candidates[key], manifest)
+        yield dict(candidates[key], match=match)
+
+
 def evaluate():
     """Rebuild each historical corpus so future terms cannot affect BM25 weights."""
     groups = defaultdict(list)
@@ -206,9 +258,10 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("build")
+    commands.add_parser("build").add_argument("--semantic", action="store_true")
     commands.add_parser("evaluate")
     search = commands.add_parser("find")
+    search.add_argument("--hybrid", action="store_true")
     for key in (*FACETS, "kind", "team", "piece", "shape", "material", "text"):
         search.add_argument("--" + key)
     search.add_argument("--season", type=int)
@@ -224,14 +277,19 @@ def main():
                 print(json.dumps(check, ensure_ascii=False))
             raise SystemExit(0 if checks and all(c["passed"] for c in checks) else 1)
         if command == "build":
-            print(f"Indexed {rebuild()} examples")
+            print(f"Indexed {rebuild(embeddings=args['semantic'])} examples")
             return
         if not DATABASE.exists():
             parser.error("run python tools/discovery.py build first")
         with closing(sqlite3.connect(DATABASE.as_uri() + "?mode=ro", uri=True)) as db:
-            for e in find(db, **args):
+            if args.pop("hybrid"):
+                path = artifacts.HOME / "manifest.json"
+                hits = hybrid(db, manifest=catalog.load(path) if path.exists() else None, **args)
+            else:
+                hits = find(db, **args)
+            for e in hits:
                 print(json.dumps(e, ensure_ascii=False))
-    except (ValueError, OSError, sqlite3.Error) as exc:
+    except (ValueError, OSError, sqlite3.Error, semantic.Unavailable) as exc:
         parser.error(str(exc))
 
 
