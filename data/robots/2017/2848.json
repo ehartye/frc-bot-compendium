@@ -98,6 +98,15 @@
           "src": [
             "video1"
           ]
+        },
+        {
+          "text": "With hands clear, the loaded pocket tips the gear from its shallow resting angle around 179.45 s to upright near 179.65 s in playback. Allow about 0.07 s for frame spacing and the last small movement",
+          "basis": "observer",
+          "src": [
+            "video1"
+          ],
+          "value": 0.2,
+          "unit": "s"
         }
       ],
       "pieces": [
@@ -114,7 +123,13 @@
             0
           ],
           "reason": "Houston pit demonstration footage shows this action in one sequence. It cannot establish repeatability or a success rate."
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-deploy-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

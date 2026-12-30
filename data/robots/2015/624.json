@@ -41,6 +41,12 @@
       "url": "https://github.com/team624/2015robot/blob/e0055fc1393cf6e2384d0fd222bfe033eb8fa516/624%20Dashboard%20Values.ini#L78-L90",
       "publisher": "Team 624",
       "read": "2026-12-30"
+    },
+    "code3": {
+      "title": "Drivetrain settings in 624 Dashboard Values.ini",
+      "url": "https://github.com/team624/2015robot/blob/e0055fc1393cf6e2384d0fd222bfe033eb8fa516/624%20Dashboard%20Values.ini#L67-L75",
+      "publisher": "Team 624",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -138,6 +144,64 @@
           "reason": "Team code documents the control design. Match deployment and achieved performance remain unverified."
         }
       }
+    },
+    {
+      "name": "Drivebase",
+      "type": "throttle and strafe ramps",
+      "does": [
+        "drive"
+      ],
+      "pieces": [],
+      "serves": [
+        "robot-set"
+      ],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The dashboard assigns the same ramp duration to throttle and strafe. It gives no output span, so the settings alone cannot establish acceleration.",
+          "basis": "team",
+          "src": [
+            "code3"
+          ]
+        },
+        {
+          "text": "Throttle ramp setting",
+          "basis": "team",
+          "src": [
+            "code3"
+          ],
+          "value": 250,
+          "unit": "ms"
+        },
+        {
+          "text": "Strafe ramp setting",
+          "basis": "team",
+          "src": [
+            "code3"
+          ],
+          "value": 250,
+          "unit": "ms"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "facts": [
+            0
+          ],
+          "reason": "The archived settings document control intent. Competition use and achieved motion remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "drive-ramp-command",
+            "fact": 1
+          },
+          {
+            "id": "drive-ramp-command",
+            "fact": 2
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -169,6 +233,13 @@
         "url": "https://github.com/team624/2015robot/blob/e0055fc1393cf6e2384d0fd222bfe033eb8fa516/624%20Dashboard%20Values.ini#L78-L90",
         "state": "opened",
         "src": "code2",
+        "format": "GitHub"
+      },
+      {
+        "what": "Drivetrain settings in 624 Dashboard Values.ini",
+        "url": "https://github.com/team624/2015robot/blob/e0055fc1393cf6e2384d0fd222bfe033eb8fa516/624%20Dashboard%20Values.ini#L67-L75",
+        "state": "opened",
+        "src": "code3",
         "format": "GitHub"
       }
     ]

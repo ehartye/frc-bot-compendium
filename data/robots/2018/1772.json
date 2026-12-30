@@ -41,6 +41,12 @@
       "url": "https://github.com/Team1772/frc-2018/blob/d720db9bdec819f1f1674726d6f24a509a337c67/src/org/team1772/robot/subsystems/IntakeBox.java#L19",
       "publisher": "Team 1772 • The Brazilian Trail Blazers",
       "read": "2026-12-30"
+    },
+    "film9": {
+      "publisher": "Robotique FIRST Québec",
+      "title": "Montréal Regional qualification 68, opening lift",
+      "url": "https://www.youtube.com/watch?v=0LZf8-Qpk6Q&t=9s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -158,6 +164,51 @@
           ]
         }
       }
+    },
+    {
+      "name": "Opening lift",
+      "type": "Loaded mast",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "Blue 1772 lifts its starting cube before driving toward the pyramid. The number is visible as it clears the field wall at 0:11.9.",
+          "basis": "observer",
+          "src": [
+            "film9"
+          ]
+        },
+        {
+          "text": "About 0.25 s of playback. Cube rises relative to the mast around 0:09.98 and stops near mid-height around 0:10.23. Allow ±0.07 s for the oblique view at 30 fps.",
+          "basis": "observer",
+          "src": [
+            "film9"
+          ],
+          "value": 0.25,
+          "unit": "s"
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The camera follows the entire initial rise. Neither stroke distance nor a link to a particular code revision is established."
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 1
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -173,6 +224,13 @@
         "kind": "robot-photo",
         "img": "https://i.ytimg.com/vi/0LZf8-Qpk6Q/maxresdefault.jpg",
         "hero": true
+      },
+      {
+        "what": "Montréal Regional qualification 68, opening lift",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=0LZf8-Qpk6Q&t=9s",
+        "state": "opened",
+        "src": "film9"
       }
     ],
     "documents": [],
@@ -197,7 +255,8 @@
     "The Blue Alliance team and event results",
     "Team-season imagery",
     "Historical FRC community CAD index",
-    "Team source code at Team1772/frc-2018 d720db9b"
+    "Team source code at Team1772/frc-2018 d720db9b",
+    "Time-indexed playback of Montréal Regional qualification 68, opening lift"
   ],
   "results": {
     "division": null,

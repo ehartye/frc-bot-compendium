@@ -172,6 +172,20 @@ class MotionTest(unittest.TestCase):
                             for v in onboard))
         pickup = find("performance playback-transfer-time --target .7 --margin 0")["near"]
         self.assertEqual(pickup["2018-2590/cube-pickup"]["evidence"]["grade"], "C")
+        release = find("performance playback-release-time --target .25 --margin 0")
+        sample, = release["near"]["2018-1796/switch-release"]["reported"]["playback-release-time"]
+        self.assertTrue(sample["approximate"])
+        self.assertIn("9rER1JJaBig&t=44s", sample["fact"]["sources"][0])
+        self.assertNotIn("2018-1796/switch-release", pickup)
+        for metric, target, example, group, expected in (
+            ("drive-ramp-command", .25, "2015-624/drivebase", "near", [.25, .25]),
+            ("linear-speed-limit", 3, "2018-2767/drive", "partial", [3.5, 3.0]),
+        ):
+            query = f"performance {metric} --target {target} --margin 0"
+            self.assertFalse(any(example in hits for hits in find(query).values()))
+            hit = find(query + " --include-unverified")[group][example]
+            self.assertEqual(hit["evidence"]["grade"], "D")
+            self.assertEqual([s["value_si_or_deg"] for s in hit["reported"][metric]], expected)
         rpm = find("performance shooter-speed --target 2500 --margin 0")
         self.assertEqual(rpm["partial"]["2022-1678/shooter"]["comparison"]["shooter-speed"]["interval"],
                          [2050, 3150])

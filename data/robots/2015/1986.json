@@ -99,6 +99,15 @@
           "src": [
             "video1"
           ]
+        },
+        {
+          "text": "Gray tote descent in playback, from the first downward movement near 148.2 s to seating on the black tote near 148.5 s. Allow about 0.1 s for the overlapping rims",
+          "basis": "observer",
+          "src": [
+            "video1"
+          ],
+          "value": 0.3,
+          "unit": "s"
         }
       ],
       "pieces": [
@@ -115,7 +124,13 @@
             0
           ],
           "reason": "Demo footage shows this action in one sequence. It cannot establish repeatability or a success rate."
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

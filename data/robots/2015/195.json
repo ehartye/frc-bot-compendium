@@ -108,7 +108,7 @@
           ]
         },
         {
-          "text": "One upward stroke in playback, from the stack starting to rise near 102.3 s to its next high position around 104.0 s. Allow 0.3 s for the partly obscured lower edge",
+          "text": "One upward stroke in playback, from the stack starting to rise near 102.3 s to its next high position around 104.0 s. Allow about 0.3 s for the partly obscured lower edge",
           "basis": "observer",
           "src": [
             "match"
@@ -124,7 +124,13 @@
             0
           ],
           "reason": "One continuous match view supports the visible motion. Playback timing may differ from elapsed time and cannot establish repeatability."
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

@@ -104,6 +104,15 @@
           "src": [
             "film86"
           ]
+        },
+        {
+          "text": "About 2.3 s of playback. Scale approach, from first loaded rise near 1:26.5 to the high stop near 1:28.8. Allow ±0.2 s for the moving chassis and brief pause before lowering. Excludes the release.",
+          "basis": "observer",
+          "src": [
+            "film86"
+          ],
+          "value": 2.3,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -121,7 +130,13 @@
             0
           ],
           "reason": "The rear view shows the numbered bumper and the release. The chassis advances during the lift, so image displacement cannot establish carriage speed."
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

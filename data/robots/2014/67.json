@@ -47,6 +47,18 @@
       "url": "https://github.com/hot67/2014/blob/0ae7c3352ed6428351a1c9580f4edbebcc1242b7/ArmWrapper.cpp#L69-L120",
       "publisher": "Team 67",
       "read": "2026-12-30"
+    },
+    "code3": {
+      "title": "Ball grabber Talon assignment",
+      "url": "https://github.com/hot67/2014/blob/0ae7c3352ed6428351a1c9580f4edbebcc1242b7/further-suggestions.cpp#L274-L278",
+      "publisher": "Team 67",
+      "read": "2026-12-30"
+    },
+    "code4": {
+      "title": "TeleopBGrabber roller control",
+      "url": "https://github.com/hot67/2014/blob/0ae7c3352ed6428351a1c9580f4edbebcc1242b7/further-suggestions.cpp#L1757-L1785",
+      "publisher": "Team 67",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -131,6 +143,55 @@
           "reason": "Team code documents the control design. Match deployment and achieved performance remain unverified."
         }
       }
+    },
+    {
+      "name": "Ball roller",
+      "type": "Talon with timed override",
+      "does": [
+        "acquire"
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [
+        "catch"
+      ],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The operator can reverse the roller. When the arm encoder rate exceeds 250 in magnitude and the ram state is −1, the automatic branch starts a timer and applies negative output. The timed branch takes priority until the half-second check passes.",
+          "basis": "team",
+          "src": [
+            "code3",
+            "code4"
+          ]
+        },
+        {
+          "text": "Talon command magnitude in either manual direction and during the timed −1 override",
+          "basis": "team",
+          "src": [
+            "code3",
+            "code4"
+          ],
+          "value": 100,
+          "unit": "%"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "facts": [
+            0
+          ],
+          "reason": "The archived settings document control intent. Competition use and achieved motion remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "roller-duty-command",
+            "fact": 1
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -170,6 +231,20 @@
         "url": "https://github.com/hot67/2014/blob/0ae7c3352ed6428351a1c9580f4edbebcc1242b7/ArmWrapper.cpp#L69-L120",
         "state": "opened",
         "src": "code2",
+        "format": "GitHub"
+      },
+      {
+        "what": "Ball grabber Talon assignment",
+        "url": "https://github.com/hot67/2014/blob/0ae7c3352ed6428351a1c9580f4edbebcc1242b7/further-suggestions.cpp#L274-L278",
+        "state": "opened",
+        "src": "code3",
+        "format": "GitHub"
+      },
+      {
+        "what": "TeleopBGrabber roller control",
+        "url": "https://github.com/hot67/2014/blob/0ae7c3352ed6428351a1c9580f4edbebcc1242b7/further-suggestions.cpp#L1757-L1785",
+        "state": "opened",
+        "src": "code4",
         "format": "GitHub"
       }
     ]

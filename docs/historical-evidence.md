@@ -1,8 +1,62 @@
 # Engineering evidence for the 73 historical additions
 
-The follow-up found a visible action for **all 21 previously unchanged robots**. Eleven now have values in performance search, up from one. Across the 73 historical additions, performance search now has **183 values on 38 robots** with all grades enabled. The default A–C filter returns **33 playback intervals**. Each measures a particular sequence in the recording. No sustained rate or reliability estimate follows from these samples.
+## Performance review of the remaining 35
 
-## Follow-up on the 21 robots
+**All 35 robots gained searchable values**, bringing coverage to **73 of 73** with all grades enabled. The default A–C search gained 37 video intervals across 32 robots. Including grade D adds five settings from team code on the other three robots. The 42 additions comprise 39 new numeric facts and three existing facts connected to new metrics.
+
+The baseline is `20e4d66`. The 35 are the additions with no values returned by `motion.measurements(example, "performance")` on any mechanism at that revision. A pair of shots yields one interval. Several intervals or settings on a function count separately, while that robot counts once. The original robot weight for 2016 Team 1501 accounts for the one metric reference outside performance search in the group of 35.
+
+| Measure | Earlier 35 | Revised 35 | Earlier 73 | Revised 73 |
+| --- | ---: | ---: | ---: | ---: |
+| Functions | 77 | 90 | 202 | 215 |
+| Robots with numeric facts | 5 | 35 | 43 | 73 |
+| Numeric facts | 6 | 45 | 210 | 249 |
+| Metric references | 1 | 43 | 193 | 235 |
+| Robots in performance search | 0 | 35 | 38 | 73 |
+| Functions in performance search | 0 | 35 | 64 | 99 |
+| Performance values, all grades | 0 | 42 | 183 | 225 |
+| Performance values, default grades | 0 | 37 | 33 | 70 |
+| Robots in performance search, default grades | 0 | 32 | 17 | 49 |
+
+### Values by metric
+
+Each link opens a robot record with source URLs, settings or timestamps, and measurement limits. The table uses search units. All C values are approximate playback seconds. The D values come from configuration or control logic and require `--include-unverified`.
+
+| Grade | Metric and unit | Values | Season-team and values |
+| --- | --- | ---: | --- |
+| C | `playback-clearance-time` (s) | 5 | [2015-1519](../data/robots/2015/1519.json) 0.7, [2017-1574](../data/robots/2017/1574.json) 0.4, [2017-1619](../data/robots/2017/1619.json) 0.4, [2018-6579](../data/robots/2018/6579.json) 0.5, [2019-987](../data/robots/2019/987.json) 0.35 |
+| C | `playback-climb-time` (s) | 1 | [2019-359](../data/robots/2019/359.json) 1.6 |
+| C | `playback-crossing-time` (s) | 2 | [2016-1501](../data/robots/2016/1501.json) 2, [2016-987](../data/robots/2016/987.json) 1.5 |
+| C | `playback-deploy-time` (s) | 2 | [2017-2848](../data/robots/2017/2848.json) 0.2, [2020-176](../data/robots/2020/176.json) 0.4 |
+| C | `playback-descent-time` (s) | 1 | [2019-2851](../data/robots/2019/2851.json) 0.7 |
+| C | `playback-lift-time` (s) | 9 | [2014-1986](../data/robots/2014/1986.json) 0.6, [2015-195](../data/robots/2015/195.json) 1.7, [2015-1986](../data/robots/2015/1986.json) 0.3, [2016-225](../data/robots/2016/225.json) 0.8, [2018-1772](../data/robots/2018/1772.json) 0.25, [2018-233](../data/robots/2018/233.json) 1.8, [2018-269](../data/robots/2018/269.json) 0.4, [2018-2996](../data/robots/2018/2996.json) 0.8, [2018-3005](../data/robots/2018/3005.json) 2.3 |
+| C | `playback-release-time` (s) | 5 | [2014-1507](../data/robots/2014/1507.json) 0.13, [2014-180](../data/robots/2014/180.json) 0.13, [2018-1796](../data/robots/2018/1796.json) 0.25, [2018-1986](../data/robots/2018/1986.json) 0.3, [2018-624](../data/robots/2018/624.json) 0.21 |
+| C | `playback-shot-gap` (s) | 8 | [2020-148](../data/robots/2020/148.json) 0.16, 0.17, [2020-67](../data/robots/2020/67.json) 0.33, 0.37, [2020-973](../data/robots/2020/973.json) 0.2, 0.66, [2020-987](../data/robots/2020/987.json) 0.2, 0.46 |
+| C | `playback-transfer-time` (s) | 4 | [2016-225](../data/robots/2016/225.json) 0.5, [2017-118](../data/robots/2017/118.json) 0.35, [2018-118](../data/robots/2018/118.json) 0.6, [2020-7498](../data/robots/2020/7498.json) 1.7 |
+| D | `drive-ramp-command` (s) | 2 | [2015-624](../data/robots/2015/624.json) 0.25, 0.25 |
+| D | `linear-speed-limit` (m/s) | 2 | [2018-2767](../data/robots/2018/2767.json) 3.5, 3 |
+| D | `roller-duty-command` (%) | 1 | [2014-67](../data/robots/2014/67.json) 100 |
+
+### What the evidence supports
+
+**Control settings.** [Team 67’s 2014 roller code](https://github.com/hot67/2014/blob/0ae7c3352ed6428351a1c9580f4edbebcc1242b7/further-suggestions.cpp#L1757-L1785) sends ±1 to the Talon. The timed override uses −1 and checks a half-second timer. [Team 624’s 2015 dashboard](https://github.com/team624/2015robot/blob/e0055fc1393cf6e2384d0fd222bfe033eb8fa516/624%20Dashboard%20Values.ini#L67-L75) explicitly labels throttle and strafe ramps in milliseconds. Each 250 ms setting converts to 0.25 s. Its roller settings still lack a documented scale. [Team 2767’s 2018 paths](../data/robots/2018/2767.json) limit center-left travel to 3.5 m/s and center-right to 3 m/s. Actual acceleration, achieved speed and match deployment remain unknown.
+
+**Motor and geometry checks.** A no-load estimate requires a specific motor speed at a stated voltage and a verified reduction for the same shaft. Divide motor rpm by motor revolutions per output revolution, then multiply by π times the effective diameter in metres and divide by 60 for surface speed in m/s. [Team 1501](../data/robots/2016/1501.json) identifies six CIMs and two speeds on Rhino tracks. Motor count cannot supply either reduction or the track sprocket’s pitch diameter. Team 67’s arm presets lack a counts-to-angle conversion. The 2017 CAD listings for 118 and 2848 did not establish complete as-built transmissions. The available inputs were insufficient for a new no-load speed estimate. Load, slip and voltage sag would still affect the result.
+
+**Frame timing.** Subtract the first visible action timestamp from the stated endpoint within one uninterrupted shot. The allowances below reflect frame spacing, blur, occlusion and perspective. Editing can change playback speed. Check direction, payload and endpoints before comparing the samples.
+
+- [2014 Team 1507](https://www.youtube.com/watch?v=kMAcTgN3fgU&t=6s) is identifiable by its bumper in the 1080p recording. The ball starts rising around 6.91 s and clears the guide near 7.04 s. Four frames at roughly 0.033 s per frame give 0.13 ± 0.06 s. This is the visible release interval. Exit speed and flight time remain unknown.
+- [2016 Team 225](https://www.youtube.com/watch?v=nngWALGgy10&t=133s) takes about 0.5 ± 0.15 s from wheel contact to seating and 0.8 ± 0.15 s for the subsequent loaded arm rise to its first pause. A separate climbing montage opens mid-ascent and cannot establish climb duration.
+- [2016 Team 1501](https://www.youtube.com/watch?v=A1tSdP6zuzw&t=2s) crosses the moat toward the tower in about 2.0 ± 0.2 s. [Team 987](https://www.youtube.com/watch?v=Pwt9qeWAJSc&t=129s) crosses toward midfield in 1.5 ± 0.2 s. These whole-robot intervals run from initial pitch to leveling and depend on approach speed.
+- [2017 Team 2848](https://www.youtube.com/watch?v=NUZMADIODME&t=179s) tips a manually seated gear upright in 0.20 ± 0.07 s. Powered pickup time remains unknown. [2020 Team 973](../data/robots/2020/973.json) has adjacent shot gaps of 0.20 and 0.66 s, each with about 0.07 s uncertainty. A single gap cannot predict sustained throughput.
+
+**Previously timed actions.** The [1519 withdrawal](../data/robots/2015/1519.json) and [2851 platform descent](../data/robots/2019/2851.json) measure whole-robot movement after stack placement or while carrying a panel. The [195 stack lift](../data/robots/2015/195.json) measures one loaded upward stroke. These three facts already had values and sources. Separate clearance, descent and lift metrics now make them searchable.
+
+## Earlier follow-up on the 21 robots
+
+The earlier follow-up through `20e4d66` found a visible action for **all 21 previously unchanged robots**. Eleven then had values in performance search, up from one. Across the 73 historical additions, performance search then had **183 values on 38 robots** with all grades enabled. The default A–C filter returned **33 playback intervals**. Each measures a particular sequence in the recording. No sustained rate or reliability estimate follows from these samples.
+
+### Earlier results for the 21 robots
 
 The 35 additional search values comprise 19 playback intervals, 11 speed or duty requests from code and five design values from a team board. The comparison starts at `7dbc34e`. All 21 earlier photo layouts and their IDs remain intact. The 31 new functions comprise 21 grade C video observations and ten grade D design or control descriptions.
 
@@ -24,7 +78,7 @@ The 35 additional search values comprise 19 playback intervals, 11 speed or duty
 
 ### Match and demonstration review
 
-Team links open the recording at the reviewed window. The [robot records](../data/robots/) give the landmarks and evidence grades. The four durations for 1519, 195, 1241 and 2851 stay in the records because their endpoints differ from the indexed transfer, deployment and climb definitions. In particular, the 2478 climb ends at a tilt and the 2056 climb ends with the supports retracted. Comparing those times as completed ascents would be misleading.
+Team links open the recording at the reviewed window. The [robot records](../data/robots/) give the landmarks and evidence grades. At that revision, four durations for 1519, 195, 1241 and 2851 fell outside the indexed transfer, deployment and climb definitions. The first, second and fourth now have dedicated metrics. In particular, the 2478 climb ends at a tilt and the 2056 climb ends with the supports retracted. Comparing those times as completed ascents would be misleading.
 
 | Season | Team and footage | Observation and limits in playback seconds |
 | --- | --- | --- |
@@ -115,7 +169,7 @@ Timestamps preserve frame locations for replay. The uncertainty allowances cover
 
 ## Limits of the initial review
 
-The screen used team-season pages, linked GitHub accounts, team archives and discussions, available model files and video leads. Some repositories contained only images, scripts or incomplete code. Some match views could not isolate a robot. [2014 Team 1507](../data/robots/2014/1507.json) retains grade E because its distinctive guide colors are visible but the bumper number is unresolved.
+The screen used team-season pages, linked GitHub accounts, team archives and discussions, available model files and video leads. Some repositories contained only images, scripts or incomplete code. Some match views could not isolate a robot. [2014 Team 1507](../data/robots/2014/1507.json) initially retained grade E because the bumper number was unresolved. The later 1080p review above identifies the launcher separately.
 
 These 21 records kept their previous evidence in the first pass. The follow-up above revisits each one. A missing value means the screen did not establish a defensible new claim.
 

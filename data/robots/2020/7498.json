@@ -98,6 +98,15 @@
           "src": [
             "film112"
           ]
+        },
+        {
+          "text": "About 1.7 s of playback. In the lower right view the rightmost cell of the pair meets the intake near 1:53.1 and disappears fully behind the front roller near 1:54.8. Allow ±0.3 s for overlap and the small inset. This times entry, without establishing the final storage position.",
+          "basis": "observer",
+          "src": [
+            "film112"
+          ],
+          "value": 1.7,
+          "unit": "s"
         }
       ],
       "design_types": [],
@@ -108,7 +117,13 @@
             0
           ],
           "reason": "The bumper is readable before the turn. Overlapping cells at the inlet obscure the exact contact and seating times."
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

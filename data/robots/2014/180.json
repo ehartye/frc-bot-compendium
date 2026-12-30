@@ -106,6 +106,15 @@
           "src": [
             "video1"
           ]
+        },
+        {
+          "text": "About four playback frames at 0.033 s per frame. The blue ball starts rising relative to the frame near 37.83 s and separates visibly from the swinging arm near 37.96 s. Allow 0.06 s for overlap and frame selection",
+          "basis": "observer",
+          "src": [
+            "video1"
+          ],
+          "value": 0.13,
+          "unit": "s"
         }
       ],
       "pieces": [
@@ -127,7 +136,13 @@
             1
           ],
           "reason": "Demo footage shows this action in one sequence. It cannot establish repeatability or a success rate."
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
+            "fact": 2
+          }
+        ]
       }
     }
   ],

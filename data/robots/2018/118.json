@@ -41,6 +41,12 @@
       "title": "Team 118 Robonauts 2018",
       "url": "https://www.youtube.com/watch?v=0fRt6sdKN7Y&t=51s",
       "read": "2026-12-30"
+    },
+    "film99": {
+      "publisher": "Justin Ridley",
+      "title": "Team 118 Robonauts 2018, floor pickup",
+      "url": "https://www.youtube.com/watch?v=0fRt6sdKN7Y&t=99s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -119,6 +125,51 @@
           "reason": "The practice demonstration shows a paired lift. The load split and latch details are unclear."
         }
       }
+    },
+    {
+      "name": "Floor pickup",
+      "type": "Opposed wheel intake",
+      "does": [
+        "acquire"
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "In a side view the white arms flank a loose cube and guide it back to the red bumper before lifting.",
+          "basis": "observer",
+          "src": [
+            "film99"
+          ]
+        },
+        {
+          "text": "About 0.6 s of playback. Floor pickup from first contact near 1:39.57 to the cube seating against the inner end of the tool at 1:40.17. Allow ±0.10 s for the changing camera angle and final small shifts. Excludes lifting.",
+          "basis": "observer",
+          "src": [
+            "film99"
+          ],
+          "value": 0.6,
+          "unit": "s"
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "One uninterrupted practice pickup. Playback may differ from match speed."
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 1
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -149,6 +200,13 @@
         "url": "https://www.youtube.com/watch?v=0fRt6sdKN7Y&t=51s",
         "state": "opened",
         "src": "film51"
+      },
+      {
+        "what": "Team 118 Robonauts 2018, floor pickup",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=0fRt6sdKN7Y&t=99s",
+        "state": "opened",
+        "src": "film99"
       }
     ],
     "documents": [],
@@ -158,7 +216,8 @@
     "The Blue Alliance team and event results",
     "Team-season imagery",
     "Historical FRC community CAD index",
-    "Time-indexed playback of Team 118 Robonauts 2018"
+    "Time-indexed playback of Team 118 Robonauts 2018",
+    "Time-indexed playback of Team 118 Robonauts 2018, floor pickup"
   ],
   "results": {
     "division": "Newton",

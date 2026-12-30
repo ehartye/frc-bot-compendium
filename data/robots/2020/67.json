@@ -29,6 +29,12 @@
       "title": "Milford district final 2, Team 67 close view",
       "url": "https://www.youtube.com/watch?v=5VIWjm0QJjU&t=24s",
       "read": "2026-12-30"
+    },
+    "film14": {
+      "publisher": "DuckyNatalie",
+      "title": "Milford district final 2, Team 67 volley",
+      "url": "https://www.youtube.com/watch?v=5VIWjm0QJjU&t=14s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -110,6 +116,64 @@
           "reason": "The close view shows cells moving into the upper frame. The wall rail obscures the lower path and two visible cells do not establish capacity."
         }
       }
+    },
+    {
+      "name": "Close shot sequence",
+      "type": "Upper port launcher",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "At 0:14.5–0:15.6 the camera tracks three consecutive cells from the black robot toward the red upper opening.",
+          "basis": "observer",
+          "src": [
+            "film14"
+          ]
+        },
+        {
+          "text": "About 0.33 s of playback. First to second yellow cell crossing the top of the black shooter at 0:14.55 and 0:14.88. Allow ±0.07 s for frame choice and blur. Flight and scoring are excluded.",
+          "basis": "observer",
+          "src": [
+            "film14"
+          ],
+          "value": 0.33,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.37 s of playback between the next pair at the same landmark, 0:14.88 to 0:15.25. Allow ±0.07 s for two frames at 30 fps.",
+          "basis": "observer",
+          "src": [
+            "film14"
+          ],
+          "value": 0.37,
+          "unit": "s"
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The continuous view shows the departure sequence. It does not establish sustained throughput or scoring."
+        },
+        "metrics": [
+          {
+            "id": "playback-shot-gap",
+            "fact": 1
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 2
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -132,6 +196,13 @@
         "url": "https://www.youtube.com/watch?v=5VIWjm0QJjU&t=24s",
         "state": "opened",
         "src": "film24"
+      },
+      {
+        "what": "Milford district final 2, Team 67 volley",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=5VIWjm0QJjU&t=14s",
+        "state": "opened",
+        "src": "film14"
       }
     ],
     "documents": [],
@@ -141,7 +212,8 @@
     "The Blue Alliance team and event results",
     "Team-season imagery",
     "Historical FRC community CAD index",
-    "Time-indexed playback of Milford district final 2, Team 67 close view"
+    "Time-indexed playback of Milford district final 2, Team 67 close view",
+    "Time-indexed playback of Milford district final 2, Team 67 volley"
   ],
   "results": {
     "division": null,

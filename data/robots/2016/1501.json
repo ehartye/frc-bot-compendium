@@ -35,6 +35,12 @@
       "publisher": "TeamThrust1501",
       "url": "https://www.youtube.com/watch?v=ahPHh8D42fc&t=21s",
       "read": "2026-12-30"
+    },
+    "match": {
+      "title": "2016 Guilford qualification 53, autonomous moat crossing",
+      "url": "https://www.youtube.com/watch?v=A1tSdP6zuzw&t=2s",
+      "publisher": "FRC Team 4561: TerrorBytes Robotics",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -108,6 +114,15 @@
           ],
           "value": 115,
           "unit": "lb"
+        },
+        {
+          "text": "About 2 s in playback across the moat toward the tower. The blue 1501 bumper tilts up near 3.6 s and levels on the far side near 5.6 s. Allow 0.2 s because the adjacent defense briefly masks the rear track",
+          "basis": "observer",
+          "src": [
+            "match"
+          ],
+          "value": 2,
+          "unit": "s"
         }
       ],
       "pieces": [],
@@ -127,6 +142,10 @@
           {
             "id": "robot-weight",
             "fact": 2
+          },
+          {
+            "id": "playback-crossing-time",
+            "fact": 3
           }
         ]
       }

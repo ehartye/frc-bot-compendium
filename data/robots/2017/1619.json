@@ -99,6 +99,15 @@
           "src": [
             "video1"
           ]
+        },
+        {
+          "text": "Practice peg withdrawal in playback, from the chassis starting back near 147.0 s until the white intake clears the peg tip in side view near 147.4 s. Allow about 0.1 s for the moving camera",
+          "basis": "observer",
+          "src": [
+            "video1"
+          ],
+          "value": 0.4,
+          "unit": "s"
         }
       ],
       "pieces": [
@@ -115,7 +124,13 @@
             0
           ],
           "reason": "Build season test footage shows this action in one sequence. It cannot establish repeatability or a success rate."
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-clearance-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

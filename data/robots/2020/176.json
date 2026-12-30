@@ -29,6 +29,12 @@
       "title": "Waterbury district final 2",
       "url": "https://www.youtube.com/watch?v=TMAY0d6kNLc&t=151s",
       "read": "2026-12-30"
+    },
+    "film135": {
+      "publisher": "FirstTeam2168",
+      "title": "Waterbury District qualification 3, climber deployment",
+      "url": "https://www.youtube.com/watch?v=bhX0RWJl64I&t=135s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -98,6 +104,49 @@
           "reason": "The side view shows suspension and the bumper number becomes clear at 2:34. The truss blocks the beginning of the lift."
         }
       }
+    },
+    {
+      "name": "Climber deployment",
+      "type": "Paired climbing arms",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [],
+      "facts": [
+        {
+          "text": "In the wide view red 176 stops under the bar and swings two black arms upright.",
+          "basis": "observer",
+          "src": [
+            "film135"
+          ]
+        },
+        {
+          "text": "About 0.4 s of playback. First pivot upward of the two folded members at 2:16.43 to both standing upright by 2:16.83. Allow ±0.1 s for the distant view. Excludes attachment and lift.",
+          "basis": "observer",
+          "src": [
+            "film135"
+          ],
+          "value": 0.4,
+          "unit": "s"
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The continuous shot resolves deployment. The truss obscures the hook tips."
+        },
+        "metrics": [
+          {
+            "id": "playback-deploy-time",
+            "fact": 1
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -120,6 +169,13 @@
         "url": "https://www.youtube.com/watch?v=TMAY0d6kNLc&t=151s",
         "state": "opened",
         "src": "film151"
+      },
+      {
+        "what": "Waterbury District qualification 3, climber deployment",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=bhX0RWJl64I&t=135s",
+        "state": "opened",
+        "src": "film135"
       }
     ],
     "documents": [],
@@ -129,7 +185,8 @@
     "The Blue Alliance team and event results",
     "Team-season imagery",
     "Historical FRC community CAD index",
-    "Time-indexed playback of Waterbury district final 2"
+    "Time-indexed playback of Waterbury district final 2",
+    "Time-indexed playback of Waterbury District qualification 3, climber deployment"
   ],
   "results": {
     "division": null,

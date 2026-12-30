@@ -106,6 +106,15 @@
           "src": [
             "video1"
           ]
+        },
+        {
+          "text": "Loaded guide rise in playback, from the lower bar lifting the captured ball near 59.6 s to the bar reaching its high position above the lens near 60.2 s. Allow about 0.1 s for the curved view and partly hidden endpoint",
+          "basis": "observer",
+          "src": [
+            "video1"
+          ],
+          "value": 0.6,
+          "unit": "s"
         }
       ],
       "pieces": [
@@ -120,7 +129,13 @@
             0
           ],
           "reason": "Greater Kansas City Regional match montage footage shows this action in one sequence. It cannot establish repeatability or a success rate."
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],
