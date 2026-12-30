@@ -1065,7 +1065,7 @@ function projectPanels() {
   const {rows,eligible,chosen} = report;
   const requirement = titleText+(dir>0?" ≥ ":" ≤ ")+fmt(p.limit);
   const conditional = rows.filter(r=>r.status==="conditional").length;
-  const count = (eligible-conditional)+" of "+rows.length+" designs meet the modeled limits"+
+  const count = (eligible-conditional)+" of "+rows.length+" hardware combinations meet the modeled limits"+
     (p.robustness?" before stress checks":"")+(conditional?" · "+conditional+" more need extra checks":"");
   el(projectSummary,"span",requirement+" · ≤ "+p.maxMotors+" motors");
   el(projectSummary,"strong",count+(chosen?" · Prototype selected":""),"wb-result");
@@ -1154,7 +1154,7 @@ function projectPanels() {
   });
   button(panel,"Undo edits",()=>{ projectPanels(); jumpTo(grid); });
   const lead = ranked({scenario:s,filters:{}},db).slice(0,s.limit ?? 5);
-  el(list,"h2","Hardware · "+count);
+  el(list,"h2",count);
   el(list,"p",requirement+" · "+rows.filter(r=>r.frontier).length+" Pareto options · "+(eligible?"Select a prototype, then compare it with pins below.":"Check rejection reasons. Revisit the task or try other hardware."));
   explain(list,"How are these ranked?","Positive margin means room to spare. Score scales margin and motor savings from worst to best within eligible cases. A tied criterion earns full credit. Performance earns up to "+p.weight+" points and fewer motors the rest. Pareto means no other case improves either without a loss. Conditional rows have open checks. Historical grades never affect the score.");
   if (report.robustness) {
