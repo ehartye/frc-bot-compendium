@@ -28,9 +28,13 @@ python -m http.server 8765 --bind 127.0.0.1 --directory dist
 
 Visit [the local workbench](http://127.0.0.1:8765/workbench/). All calculations and searches run in the browser. The local build needs HTTP for modules and JSON. Only serve `dist/`. Keep private studies outside it.
 
-Open **Start here** to choose a fresh mechanism or run a saved example search. **Intake calibration** opens historical model checks. **Arm response** and **Elevator base** open the matching evidence. These searches replace the target and companion bands while keeping the design, pins and filters. Restrictive filters can hide example robots. Export before switching mechanisms or resetting.
+Use **Define** to choose a fresh mechanism or **Start here** to run a saved example search. **Intake calibration** opens historical model checks. **Arm response** and **Elevator base** open the matching evidence. These searches replace the target and companion bands while keeping the design, pins and filters. Restrictive filters can hide example robots. Export before switching mechanisms or resetting.
 
-Use the persistent section links to move between inputs, trade studies, model checks, evidence and pinned comparisons. Open **?** beside an input for units and effects. Each section has help for interpreting results and recovering from errors.
+**Define** sets a task and performance limits. **Research** finds precedents. **Design** varies hardware. **Compare** ranks eligible options and shows pins. **Test** records the prototype plan and evidence. **Decide** preserves the trade-off and open risks. Move freely between them.
+
+**[Try a guided hardware search](docs/workbench.md#guided-hardware-search).** The shooter sends a 0.3 kg piece 4 m with a 2 m rise. Require descending entry, at most two motors and recovery within 0.33 s. The example screens 52 of 192 configurations. Inspect rejections and select an eligible case with a reason. Export a private study for [Agent FRC conceptual and preliminary review](https://github.com/ehartye/agent-frc/blob/main/docs/design-fit.md#guided-hardware-search). The motor profiles are synthetic.
+
+In **Design**, expand **Adjust a model** to use the original model controls. Open **?** beside an input for units and effects. Each section has help for interpreting results and recovering from errors.
 
 1. **Model a shot.** In Shooter, compare the 45° and 55° cases at 4 m range and 2 m rise. At 45° the shot reaches the apex at the target. Inspect descending entry, wheel recovery and the warning for each case. Change inputs with sliders, arrow keys or numbers. Choosing another family starts a fresh example.
 2. **[Run a trade study](docs/workbench.md#mechanism-trade-studies).** From the default 55° shooter case, generate nine gearing and motor alternatives. Six clear the modeled limits. Inspect the three Pareto options and the rejected 4∶1 cases. Change the recovery limit and the priority given to performance. Select a prototype with a reason. Export the study for [Agent FRC conceptual and preliminary review](https://github.com/ehartye/agent-frc/blob/main/docs/design-fit.md#mechanism-trade-studies).

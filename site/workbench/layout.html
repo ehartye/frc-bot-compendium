@@ -14,7 +14,7 @@
     <p>Copy link includes your inputs, search, pins and trade settings. It leaves out the candidate, project notes, hardware search and decision. Anyone with the link can read the included values. Verify sources before using them. A highlighted error pauses saving until fixed.</p>
   </details>
   <div id="cad-handoff" hidden>
-    <p>Export study keeps every axis. Agent FRC 0.203.0 accepts only the primary CAD filter. Set Before year to the design season for handoff.</p>
+    <p>Export study keeps every axis. Agent FRC 0.208.0 accepts only the primary CAD filter. Set Before year to the design season for handoff.</p>
     <div class="wb-tools"><button id="single-axis"></button></div>
   </div>
   <p id="notice" role="status">Loading public evidence…</p>
@@ -22,10 +22,16 @@
   <noscript>Enable JavaScript to calculate and search. You can also browse the robot pages by season.</noscript>
   <input id="url" aria-label="Shareable link" readonly hidden>
   <div id="workspace" hidden>
+    <details class="wb-help" id="start-here">
+      <summary>Start here · How to use the workbench and example searches</summary>
+      <p>Open Define to load a worked project and set your limits. Research finds similar robots. Design searches hardware and opens the adjustable model. Compare shows trade-offs and pinned evidence. Test keeps your trial plan. Decide records your choice and risks. Visit any workspace in any order.</p>
+      <p>Search examples replace the archive targets only. Your model, filters and pins stay in place.</p>
+      <div id="queries" role="group" aria-label="Example searches"></div>
+    </details>
     <nav class="wb-nav" aria-label="Workbench sections">
       <span id="active-design"></span>
       <a href="#define" aria-current="location">Define</a><a href="#research">Research</a><a href="#design">Design</a>
-      <a href="#compare" id="jump">Compare (0)</a><a href="#test">Test</a><a href="#decide">Decide</a>
+      <a href="#compare" id="jump">Compare</a><a href="#test">Test</a><a href="#decide">Decide</a>
     </nav>
     <section id="define" data-step>
       <div class="wb-row"><span id="study"></span><button id="reset">Reset example</button></div>
@@ -67,7 +73,7 @@
     </section>
     </section>
     <section id="research" data-step hidden>
-      <div id="queries" role="group" aria-label="Example searches"></div>
+      <a href="#queries">Browse example searches</a>
       <section id="search">
       <div class="wb-kicker">Public archive</div><h2>Find evidence</h2>
       <details class="wb-help"><summary>Search targets, filters and grades</summary>

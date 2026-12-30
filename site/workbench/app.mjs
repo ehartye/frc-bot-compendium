@@ -89,7 +89,7 @@ function physics() {
   }
   mountPhysics($("physics"),structuredClone(s),(next,index) => {
     if (state.trade && JSON.stringify(next)!==JSON.stringify(state.scenario)) delete state.trade.choice;
-    if (state.project && JSON.stringify(next.model)!==JSON.stringify(state.scenario.model)) clearProjectChoice(state);
+    if (state.project && JSON.stringify(next)!==JSON.stringify(state.scenario)) clearProjectChoice(state);
     state.caseIndex = index;
     inputHelp();
     // Preserve independently edited search fields across slider changes.
@@ -325,7 +325,6 @@ function historicalChecks() {
   const {scenario:s,filters:f} = state;
   const root = $("check-cases");
   root.replaceChildren();
-  $("active-design").textContent = label(s.mechanism)+(f.metric ? " · Search "+fmt(f.target)+" ± "+fmt(f.margin)+" "+db.metrics[f.metric].unit : "");
   $("check-scope").textContent = "Design · "+s.mechanism+" / Archive check · "+label(kind)+" · Grades "+grades.join(", ")+
     (s.before ? " · Before "+s.before : " · All seasons")+" · "+gap;
   if (kind!==s.mechanism) button(root,"Return to "+s.mechanism+" task search",()=>{
@@ -507,7 +506,6 @@ function comparison() {
   const {scenario:s,filters:f,pins} = state;
   const root = $("references");
   root.replaceChildren();
-  $("jump").textContent = "Compare ("+pins.length+")";
   if (!pins.length) {
     el(root,"p","Pin up to three references from the archive to compare them with your proposal.");
     link(root,"Find evidence ↑","#search");
@@ -628,7 +626,7 @@ function tradePanel() {
   const base = (env.samples[state.caseIndex] ?? env.samples.at(-1)).inputs;
   const [metric,title,dir,defaultLimit] = criteria[s.mechanism];
   const panel = el(host,"div",null,"sheet trade-box");
-  el(panel,"p","Generate replaces the model sweep. It holds the displayed case’s geometry, motor type and load fixed. Edit these example lists to match available hardware.");
+  el(panel,"p","Export first. Generate replaces any hardware search, notes and the model sweep. It holds the displayed case’s geometry, motor type and load fixed. Edit these example lists to match available hardware.");
   explain(panel,"How to build a comparison","Enter comma-separated positive ratios and whole motor counts. For example 2, 4, 6 with 1, 2 produces six options. Use 2–64 combinations. The limit is a required minimum (≥) or maximum (≤). Give performance 0–100 points and leave the balance for fewer motors. Generate clears any decision. Undo discards pending list edits.");
   const grid = el(panel,"div",null,"trade-inputs");
   function entry(name,value,type="text") {
@@ -801,6 +799,9 @@ function projectPanels() {
   const lesson=$("lesson"), grid=$("generator"), list=$("shortlist"), test=$("protocol"), decision=$("record");
   for (const host of [lesson,grid,list,test,decision,$("drawing")]) host.replaceChildren();
   const [metric,titleText,dir] = criteria[s.mechanism];
+  const f = state.filters;
+  $("active-design").textContent = (state.study ? state.study.candidate+" · " : "")+label(s.mechanism)+(f.metric ? " · Search "+fmt(f.target)+" ± "+fmt(f.margin)+" "+db.metrics[f.metric].unit : "");
+  $("active-design").append(" · "+state.pins.length+" pinned");
   const testText=db.tests[s.mechanism];
   if (!p) {
     el(test,"p",testText);
@@ -813,7 +814,9 @@ function projectPanels() {
   const report = synthesis(s,p,calculate);
   const {rows,eligible,chosen} = report;
   const requirement = titleText+(dir>0?" ≥ ":" ≤ ")+fmt(p.limit);
-  $("active-design").append(" · "+requirement+" · ≤ "+p.maxMotors+" motors · "+(chosen?"selected":eligible+" / "+rows.length));
+  const conditional = rows.filter(r=>r.status==="conditional").length;
+  const count = (eligible-conditional)+"/"+rows.length+" pass"+(conditional?" · "+conditional+" conditional":"");
+  $("active-design").append(" · "+requirement+" · ≤ "+p.maxMotors+" motors · "+count+(chosen?" · selected":""));
   sketch(s,report);
   el(lesson,"h3",(chosen?"Your prototype":eligible?"Leading estimate":"First rejected case")+" · "+label(s.mechanism));
   el(lesson,"p",{
@@ -825,10 +828,11 @@ function projectPanels() {
     turret:"Double the inertia. How much of the acquisition budget remains after latency?",
     drive:"Try a larger wheel. What push do you sacrifice for free speed?"
   }[s.mechanism]);
-  el(lesson,"p","Research similar tasks, change the hardware in Design and inspect the ranking in Compare. Test and Decide keep your private notes.");
+  el(lesson,"p","Motor profiles are assumptions. Research similar tasks, change the hardware in Design and inspect the ranking in Compare. Test and Decide keep your private notes.");
   link(lesson,"Find precedents →","#research");
   const panel = el(grid,"div",null,"sheet trade-box");
   el(panel,"p",rows.length+" combinations · "+eligible+" eligible · "+requirement);
+  el(panel,"strong","Example motor pairs are synthetic. Verify speed and stall torque together at the same voltage.");
   explain(panel,"How do I set the search?","Use comma-separated lists. Each synthetic motor pairs unloaded rpm with stall torque in N·m. Replace both with measured or catalog values at the same voltage. Change cap and performance threshold in Define. Transfer, friction and load are assumptions. Compare uncertain conditions separately before deciding.");
   const form = el(panel,"div",null,"trade-inputs");
   function entry(name,value) {
@@ -862,7 +866,7 @@ function projectPanels() {
   });
   button(panel,"Undo edits",projectPanels);
   const lead = ranked({scenario:s,filters:{}},db).slice(0,s.limit ?? 5);
-  el(list,"h2",eligible+" of "+rows.length+" meet the modeled limits");
+  el(list,"h2","Hardware · "+count);
   el(list,"p",requirement+" · "+rows.filter(r=>r.frontier).length+" Pareto options · "+(eligible?"Select a prototype, then compare it with pins below.":"Check rejection reasons. Revisit the task or try other hardware."));
   explain(list,"How are these ranked?","Positive margin means room to spare. Score scales margin and motor savings from worst to best within eligible cases. A tied criterion earns full credit. Performance earns up to "+p.weight+" points and fewer motors the rest. Pareto means no other case improves either without a loss. Conditional rows have open checks. Historical grades never affect the score.");
   const reasons = new Map();
@@ -928,6 +932,7 @@ function projectPanels() {
     for (const gap of chosen.unknown) el(record,"p",gap);
     button(record,"Clear choice",()=>load(withoutChoice()));
   } else link(record,"Review cases","#compare");
+  el(record,"p","Motor pairs are assumed. Check the exact catalog revision, voltage and current limits.");
   el(record,"p","Pins · "+(state.pins.join(", ")||"None. Check sources in Research."));
   el(record,"p","Plan · "+(p.plan||testText));
   el(record,"p","Trial evidence · "+(p.evidence||"Missing. Record measurements in Test."));
@@ -948,6 +953,7 @@ function precedents(host,row,lead) {
   title(host,hit.row);
   if (near) {
     el(host,"small",metricName(key)+" · nearest observation "+fmt(near.o.value_si_or_deg)+" · calculated target "+fmt(target)+" "+db.metrics[key].unit+" · verify bounds and conditions");
+    el(host,"small",(near.o.endpoint_or_bound?"Bound · ":"")+basis[near.o.fact.basis]+" · "+near.o.fact.text);
     cite(host,near.o.fact.sources);
   }
   evidence(host,hit.row);
@@ -991,7 +997,7 @@ function navigation() {
     const a = event.target.closest('a[href^="#"]');
     if (!a || !$(a.hash.slice(1))) return;
     event.preventDefault();
-    if (a.hash==="#examples") $("examples").open = true;
+    if (a.hash==="#queries") $("start-here").open = true;
     jumpTo($(a.hash.slice(1)));
   });
   new ResizeObserver(()=>{
@@ -1020,6 +1026,7 @@ async function start() {
   for (const kind in db.presets) button($("families"),kind,()=>preset(kind));
   for (const query of exampleQueries) {
     const b = button($("queries"),query.name,()=>{
+      $("start-here").open = false;
       state.filters = exampleFilters(state.filters,query);
       notify();
       controls();
