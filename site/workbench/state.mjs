@@ -85,7 +85,7 @@ export function restore(input, db) {
     ({scenario,study,filters = {},pins = []} = input);
   } else if (input.request) {
     scenario = input.request;
-    if ("candidate" in input || "stage" in input) study = {candidate:input.candidate,stage:input.stage ?? "conceptual"};
+    if ("candidate" in input || "stage" in input) study = {candidate:input.candidate,stage:input.stage ?? "conceptual",...(input.conceptRevision && {conceptRevision:input.conceptRevision})};
     if ("workbench" in input) {
       check(record(input.workbench), "Invalid workbench data.");
       ({filters = {},pins = []} = input.workbench);
@@ -93,7 +93,9 @@ export function restore(input, db) {
   } else scenario = input;
   validate(scenario,db);
   if (study !== undefined) {
-    keys(study,["candidate","stage"],"candidate");
+    keys(study,["candidate","stage","conceptRevision"],"candidate");
+    if ("conceptRevision" in study) check(study.stage==="preliminary" && typeof study.conceptRevision==="string" &&
+      /^[a-f0-9]{64}$/.test(study.conceptRevision),"Invalid conceptual revision.");
     check(text(study.candidate) && ["conceptual","preliminary"].includes(study.stage),"Check candidate name and stage.");
   }
   check(Array.isArray(pins) && pins.length <= 3 && new Set(pins).size === pins.length &&

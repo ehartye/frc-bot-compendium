@@ -30,6 +30,8 @@ Visit [the local workbench](http://127.0.0.1:8765/workbench/). All calculations 
 
 **Learn how it works.** Try the Shooter example. In **Compare**, check why 40° shots fail. In **Design**, uncheck 40° and watch the preview drop from 192 combinations to 128. Choose **Apply and compare**. Why do the same 52 still pass?
 
+**[Review a decision](docs/workbench.md#review-a-decision).** Shortlist three cases in Compare. Use **Compare motors** to vary just the count. Inspect the first rejection and return directly. Before changing a decision, cancel or save the original study and apply the edit. Check `node scripts/design-fit.mjs capabilities` from Agent FRC 0.216.0 before exchanging private studies.
+
 **Research a design question.** Start with a measurable requirement such as recovery within 0.33 seconds. [Find evidence, compare hardware and plan a test](docs/workbench.md#design-inputs). Keep a private **Export study** file for [Agent FRC review](docs/workbench.md#guided-hardware-search).
 
 Use **Define** to choose a fresh mechanism or **Start here** to run a saved example search. **Intake calibration** opens historical model checks. **Arm response** and **Elevator base** open the matching evidence. These searches replace the target and companion bands while keeping the design, pins and filters. Restrictive filters can hide example robots. Export before switching mechanisms or resetting.

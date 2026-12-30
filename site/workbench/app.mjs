@@ -1,3 +1,4 @@
+import {same} from "./engineering.mjs";
 import {choices,choiceName} from "./choices.mjs";
 import {journal} from "./journal.mjs";
 import {assembly} from "./assembly.mjs";
@@ -58,6 +59,89 @@ function download(value, name, extension="json") {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href),1000);
 }
+function saveStudy(primaryOnly) {
+  const refs = state.pins.map(id=>({id,sources:db.rows.find(r=>r.id===id).sources.filter(u=>u.startsWith("https://"))})).filter(r=>r.sources.length);
+  if (!state.scenario.before) notify("Set Before year for Agent FRC. This file searches all seasons.");
+  const filters = {...state.filters};
+  if (primaryOnly) delete filters.extra;
+  download({...state,filters,refs,results:calculate(state.scenario)},primaryOnly ? "workbench-primary" : "workbench");
+}
+
+function excluded(row,s=state.scenario) {
+  return row.season >= (s.before??10000) || !(s.grades??["A","B","C"]).includes(row.grade);
+}
+function pinLabel(id,s=state.scenario) {
+  return id+(excluded(db.rows.find(row=>row.id===id),s)?" · Outside scope":"");
+}
+function hasDecision() {
+  const p=state.project;
+  return state.trade?.choice || p?.choice || p?.risk || p?.plan || p?.evidence || p?.shortlist?.length;
+}
+function differences(a,b) {
+  return [...new Set([...Object.keys(a),...Object.keys(b)])].filter(k=>!same(a[k],b[k]))
+    .map(k=>label(k)+" "+(display(a[k])??"none")+" → "+(display(b[k])??"none"));
+}
+
+// Keep applied inputs intact until the student authorizes the change.
+function propose(input,after=()=>{}) {
+  const next=restore(input,db);
+  const old=state.project, revised=next.project;
+  const choice=old?.choice??state.trade?.choice;
+  const clears=[];
+  if (choice) {
+    const row=old && synthesis(state.scenario,old,calculate).chosen;
+    clears.push(row?"Case "+(row.index+1)+" and its reason":"trade decision and reason");
+  }
+  for (const [key,name] of [["plan","prototype plan"],["evidence","trial notes"],["risk","risks"],["shortlist","shortlist"]])
+    if (old?.[key] && !revised?.[key]) clears.push(name);
+  const pins=next.pins.filter(id=>excluded(db.rows.find(row=>row.id===id),next.scenario));
+  const {model,task,tolerances,...scope}=state.scenario;
+  const {model:m,task:t,tolerances:tol,...other}=next.scenario;
+  const changes=[...differences(scope,other),...differences(task,t),...differences(tolerances??{},tol??{}),
+    ...differences(model??{},m??{}),...differences(old?.axes??{},revised?.axes??{}),
+    ...differences(old?.robustness??{},revised?.robustness??{})];
+  if (old && revised) {
+    const settings=({profiles,maxMotors,limit,weight})=>({profiles,maxMotors,limit,weight});
+    changes.push(...differences(settings(old),settings(revised)));
+  }
+  if (next.trade?.choice) changes.push("New trade · "+next.trade.choice.motors+" motors · "+next.trade.choice.reduction+"∶1");
+  const apply=()=>{
+    load(next);
+    after();
+    if (clears.length) {
+      const message="Cleared "+clears.join(", ")+".";
+      notify(message);
+      const panel=document.querySelector("[data-step]:not([hidden])");
+      const status=el(panel,"p",message,"decision-status");
+      status.setAttribute("role","status");
+      panel.prepend(status);
+    }
+  };
+  if (!clears.length && !pins.some(id=>!excluded(db.rows.find(row=>row.id===id)))) return apply();
+  const modal=el(document.querySelector(".bench"),"dialog",null,"sheet trade-box impact");
+  modal.setAttribute("aria-labelledby","impact-title");
+  el(modal,"h2","Review this change").id="impact-title";
+  el(modal,"p",changes.join(" · ")||"Replace the current decision.");
+  if (clears.length) el(modal,"strong","Will clear "+clears.join(", ")+".");
+  if (choice) el(modal,"p",choice.reason);
+  if (next.project?.choice) el(modal,"p","New reason · "+next.project.choice.reason);
+  if (pins.length) el(modal,"p","Outside scope · "+pins.join(", ")+". Kept for context only.","outside");
+  if (state.notebook) el(modal,"p","Recorded runs remain under their original conditions.");
+  if (state.study?.stage==="preliminary" && (!same(scope,other)||!same(task,t)||!same(tolerances,tol)))
+    el(modal,"p","Changing scope requires a new conceptual review.");
+  const actions=el(modal,"div",null,"wb-row");
+  button(actions,"Cancel",()=>modal.close());
+  button(actions,"Export then apply",()=>{saveStudy(false); modal.close("apply");});
+  button(actions,"Apply change",()=>modal.close("apply"));
+  modal.onclose=()=>{
+    modal.remove();
+    if (modal.returnValue==="apply") apply();
+    else render();
+  };
+  modal.showModal();
+  modal.scrollTop=0;
+}
+
 function load(input) {
   const next = restore(input,db);
   calculate(next.scenario);
@@ -70,6 +154,7 @@ function preset(kind) {
   load({schema:"workbench/v1",scenario,project:exampleProject(scenario)});
 }
 function render() {
+  document.querySelector(".decision-status")?.remove();
   const {scenario:s,study} = state;
   for (const b of $("families").children) b.setAttribute("aria-pressed",b.textContent === s.mechanism);
   $("study").textContent = study ? study.candidate+" · "+study.stage : "Current design · "+label(s.mechanism);
@@ -88,13 +173,15 @@ function physics() {
       const example = structuredClone(db.presets[s.mechanism]);
       const task = {...s.task};
       for (const field of db.needs[s.mechanism]) task[field] ??= example.task[field];
-      load({...withoutChoice(),scenario:{...s,task,model:example.model}});
+      propose({...withoutChoice(),scenario:{...s,task,model:example.model}});
     });
     return;
   }
   mountPhysics($("physics"),structuredClone(s),(next,index) => {
-    if (state.trade && JSON.stringify(next)!==JSON.stringify(state.scenario)) delete state.trade.choice;
-    if (state.project && JSON.stringify(next)!==JSON.stringify(state.scenario)) clearProjectChoice(state);
+    if (hasDecision() && !same(next,state.scenario)) {
+      propose({...withoutChoice(),scenario:next,caseIndex:index});
+      return;
+    }
     state.caseIndex = index;
     inputHelp();
     // Preserve independently edited search fields across slider changes.
@@ -136,18 +223,36 @@ function field(parent,title,value,action,type="number") {
   input.type = type;
   if (type === "number") input.step = "any";
   input.value = value ?? "";
-  input.oninput = () => update(input,copy => {
+  const commit=() => update(input,copy => {
     if (input.validity.badInput) throw Error("Enter a number.");
     action(copy,input.value === "" ? undefined : type === "number" ? input.valueAsNumber : input.value);
   });
+  input.oninput=()=>{
+    if ((hasDecision() || state.pins.length) && (input.closest("#brief") || ["Before year","Show up to"].includes(title)))
+      input.dataset.pending="yes";
+    else commit();
+  };
+  input.onchange=()=>{
+    if (input.dataset.pending) {
+      delete input.dataset.pending;
+      commit();
+    }
+  };
   return input;
 }
 function update(input,action) {
   try {
     const copy = structuredClone(state);
     action(copy);
-    if (copy.trade && JSON.stringify(copy.scenario)!==JSON.stringify(state.scenario)) delete copy.trade.choice;
-    if (JSON.stringify(copy.scenario)!==JSON.stringify(state.scenario)) clearProjectChoice(copy);
+    if (same(copy,state)) { input?.removeAttribute("aria-invalid"); checkErrors(); notify(); return; }
+    if (copy.trade && !same(copy.scenario,state.scenario)) delete copy.trade.choice;
+    if (!same(copy.scenario,state.scenario)) clearProjectChoice(copy);
+    if (!same(copy.scenario,state.scenario) || !same(copy.project,state.project)) {
+      if (hasDecision() || state.pins.some(id=>{
+        const row=db.rows.find(row=>row.id===id);
+        return excluded(row,copy.scenario) && !excluded(row);
+      })) return propose(copy);
+    }
     state = restore(copy,db);
     input?.removeAttribute("aria-invalid"); notify();
     checkErrors();
@@ -232,12 +337,11 @@ function controls() {
   }
   link(root,"Edit task and tolerances","#define");
   button(root,"Clear filters",()=>{
-    state.filters = {};
-    if (state.trade) delete state.trade.choice;
-    clearProjectChoice(state);
-    delete state.scenario.before;
-    delete state.scenario.grades;
-    render();
+    const next=withoutChoice();
+    next.filters={};
+    delete next.scenario.before;
+    delete next.scenario.grades;
+    propose(next);
   });
 }
 function shapeControl(parent,s) {
@@ -254,6 +358,7 @@ function shapeControl(parent,s) {
     if (v==="custom") custom.focus();
     ring.hidden=!isRing(v);
     custom.dispatchEvent(new Event("input"));
+    custom.dispatchEvent(new Event("change"));
   });
   pick.id="piece-shape";
   const custom=field(parent,"Custom shape",selected,({scenario},v)=>put(scenario.task,"shape",v),"text");
@@ -538,9 +643,9 @@ function compareHardware(body,rows,s,sample) {
       if (key === "radius_m") el(td,"div","Diameter ÷ 2 = "+fmt(value)+" m");
       const axis = s.model[key];
       if ([axis].flat().includes(value)) el(td,"small","Already in model");
-      else button(td,"Try "+fmt(value)+(key==="radius_m" ? " m" : "∶1"),()=>{
+      else if (!excluded(row)) button(td,"Try "+fmt(value)+(key==="radius_m" ? " m" : "∶1"),()=>{
         const replacement = Array.isArray(axis) ? axis.map(v=>v===sample.inputs[key] ? value : v) : value;
-        load({...withoutChoice(),scenario:{...s,model:{...s.model,[key]:replacement}}});
+        propose({...withoutChoice(),scenario:{...s,model:{...s.model,[key]:replacement}}});
         $("lab-"+key).focus();
       });
     }
@@ -564,7 +669,7 @@ function comparison() {
   const wrap = el(root,"div",null,"sheet scroll");
   if (rows.length>1) {
     const picker = el(root,"div",null,"pin-picker");
-    const pick = select(picker,"Compare with",rows.map((row,i)=>[i,row.season+" · "+row.team+" · "+row.name]),0,
+    const pick = select(picker,"Compare with",rows.map((row,i)=>[i,row.season+" · "+row.team+" · "+row.name+(excluded(row)?" · Outside scope":"")]),0,
       value=>wrap.dataset.pin=value);
     wrap.dataset.pin = pick.value;
     root.insertBefore(picker,wrap);
@@ -578,6 +683,7 @@ function comparison() {
   for (const [i,row] of rows.entries()) {
     const th = el(header,"th");
     title(th,row);
+    if (excluded(row)) el(th,"strong","Outside scope · context only","outside");
     if (fields[i]?.piece) el(th,"div","Compared piece · "+fields[i].piece);
     button(th,"Remove",()=>togglePin(row));
   }
@@ -613,13 +719,13 @@ function comparison() {
     const tr = el(body,"tr");
     const th = el(tr,"th",label(key));
     el(th,"div",display(target)+(typeof target==="number" ? " ± "+fmt(s.tolerances?.[key] ?? defaultTolerance(target)) : ""));
-    for (const match of fields) {
+    for (const [index,match] of fields.entries()) {
       const td = el(tr,"td");
       const d = match?.details[key];
       detail(td,d);
-      if (d && !Array.isArray(d.actual) && d.actual !== target) {
+      if (!excluded(rows[index]) && d && !Array.isArray(d.actual) && d.actual !== target) {
         button(td,"Adopt "+display(d.actual),()=>{
-          load({...withoutChoice(),scenario:{...s,task:{...s.task,[key]:d.actual}}});
+          propose({...withoutChoice(),scenario:{...s,task:{...s.task,[key]:d.actual}}});
           $("compare").scrollIntoView();
         });
       }
@@ -723,8 +829,7 @@ function tradePanel() {
     try {
       const model = {...base,...data};
       const trade = {schema:"trade-study/v1",limit:limit.valueAsNumber,weight:weight.valueAsNumber};
-      load({...state,project:undefined,scenario:{...s,model},trade,caseIndex:0});
-      jumpTo($("trade-panel").querySelector("h3"));
+      propose({...state,project:undefined,scenario:{...s,model},trade,caseIndex:0},()=>jumpTo($("trade-panel").querySelector("h3")));
     } catch (err) {
       message.textContent = err.message;
       message.tabIndex = -1;
@@ -748,7 +853,7 @@ function tradePanel() {
   const decision = el(output,"div",null,"trade-decision");
   el(decision,"strong",chosen ? "Selected · "+chosen.motors+" motors at "+chosen.reduction+"∶1 · "+trade.choice.reason : "No configuration selected");
   el(decision,"p","Prototype · "+db.tests[s.mechanism]+" Check "+title+" "+(dir>0?"≥ ":"≤ ")+trade.limit+" under the modeled conditions.");
-  if (chosen) button(decision,"Clear decision",()=>load(withoutChoice()));
+  if (chosen) button(decision,"Clear decision",()=>propose(withoutChoice()));
   const list = el(output,"div",null,"trade-list");
   for (const row of rows) {
     const card = el(list,"article",null,"sheet trade-box");
@@ -783,7 +888,7 @@ function tradePanel() {
     button(details,"Select for prototype",()=>{
       if (!reason.value.trim()) { warning.textContent = "Record the trade-off first."; reason.focus(); return; }
       const choice = {motors:row.motors,reduction:row.reduction,reason:reason.value.trim()};
-      load({...state,trade:{...trade,choice},caseIndex:row.index});
+      propose({...state,trade:{...trade,choice},caseIndex:row.index});
       jumpTo(document.querySelector(".trade-decision"));
     });
   }
@@ -793,6 +898,9 @@ function clearProjectChoice(doc) {
   if (!doc.project) return;
   delete doc.project.choice;
   delete doc.project.evidence;
+  delete doc.project.plan;
+  delete doc.project.risk;
+  delete doc.project.shortlist;
 }
 
 function define() {
@@ -804,12 +912,12 @@ function define() {
     const pair = el(root,"div",null,"wb-pair");
     for (const [key,name] of [["limit",title+(dir>0?" ≥":" ≤")],["maxMotors","Motor cap"]]) {
       field(pair,name,p[key],(copy,v)=>{
-        clearProjectChoice(copy);
+        if (copy.project[key]!==v) clearProjectChoice(copy);
         copy.project[key]=v;
       });
     }
     explain(root,"What does the cap include?","The search tries every count from one to the cap with identical motors. Use 1–8 and keep the full grid at or below 256. Edit hardware lists in Design first for larger caps.");
-  } else button(root,"Start hardware search",()=>load({...state,trade:undefined,project:exampleProject(s)}));
+  } else button(root,"Start hardware search",()=>propose({...state,trade:undefined,project:exampleProject(s)}));
   taskControls(root,s);
 }
 
@@ -911,6 +1019,7 @@ function projectPanels() {
   const f = state.filters;
   $("active-design").textContent = (state.study ? state.study.candidate+" · " : "")+label(s.mechanism)+(f.metric ? " · Search "+fmt(f.target)+" ± "+fmt(f.margin)+" "+db.metrics[f.metric].unit : "");
   $("active-design").append(" · "+state.pins.length+" pinned");
+  for (const id of state.pins) if (pinLabel(id)!==id) $("active-design").append(" · "+pinLabel(id));
   const testText=db.tests[s.mechanism];
   function lab(record) {
     notebook(state,test,record,{el,button,select,validate:s=>validate({schema:"design-fit/v1",...s},db),
@@ -924,7 +1033,7 @@ function projectPanels() {
     el(test,"p",testText);
     el(decision,"p",state.trade?.choice?.reason ?? "Select a trade option in Design or start a hardware search.");
     for (const host of [lesson,grid,decision]) button(host,"Start hardware search · replaces trade",()=>{
-      load({...state,trade:undefined,project:exampleProject(s)});
+      propose({...state,trade:undefined,project:exampleProject(s)});
     });
     return;
   }
@@ -977,7 +1086,7 @@ function projectPanels() {
   const enable=el(el(bounds,"label","Run combined stresses"),"input");
   enable.type="checkbox";
   enable.checked=!!p.robustness;
-  el(bounds,"p","Enter relative changes from nominal (0–50%). Zero holds a factor fixed. Replace the example bounds with measurements. Applying clears the choice and trial notes. Recorded runs stay in history.");
+  el(bounds,"p","Enter relative changes from nominal (0–50%). Zero holds a factor fixed. Replace the example bounds with measurements. Review the impact before applying. Recorded runs stay in history.");
   const defaults=p.robustness??exampleBounds(s.mechanism);
   const group=el(bounds,"div",null,"trade-inputs");
   const limits=Object.entries(factors(s.mechanism)).map(([key,f])=>{
@@ -998,7 +1107,7 @@ function projectPanels() {
     validateSettings();
   };
   explain(bounds,"How do these proxies work?","Supply scales motor speed and torque together. Control reduces free speed. Wear reduces traction on a drive, transfer on a shooter and available torque elsewhere. Losses multiply. Tolerance varies the listed dimension or inertia. A turret has no modeled piece load. No dynamic battery, controller or wear model. Drive traction affects push, not the unloaded speed score.");
-  el(panel,"p","Applying clears your prototype choice and trial notes. Export first to keep the current study.");
+  el(panel,"p","Review any decision and notes that will be cleared before applying.");
   const message=el(panel,"p",null,"wb-error");
   message.setAttribute("role","status");
   button(panel,"Apply and compare",()=>{
@@ -1014,8 +1123,7 @@ function projectPanels() {
         ...Object.fromEntries(limits.map(([k,input])=>[k,input.valueAsNumber]))};
       else delete next.project.robustness;
       Object.assign(next.project,{weight:weight.valueAsNumber,profiles,axes});
-      load(next);
-      jumpTo($("compare"));
+      propose(next,()=>jumpTo($("compare")));
     } catch(err) { message.textContent=err.message; }
   });
   button(panel,"Undo edits",()=>{ projectPanels(); jumpTo(grid); });
@@ -1035,28 +1143,153 @@ function projectPanels() {
       jumpTo(cards.children[pos%6]);
     });
   } else link(list,"Set stress bounds in Design","#design");
-  const reasons = new Map();
-  for (const row of rows) for (const gap of row.failed) reasons.set(gap,(reasons.get(gap)??0)+1);
-  if (reasons.size) {
+  const rejected=rows.filter(row=>row.failed.length);
+  if (rejected.length) {
     const log=el(list,"details",null,"wb-help");
-    el(log,"summary","Rejection counts · cases can fail more than once");
-    for (const [reason,n] of reasons) el(log,"p",n+" × "+reason);
+    el(log,"summary","Rejection counts · "+rejected.length+" distinct rejected cases");
+    el(log,"p","A case can miss several requirements. Counts overlap.");
+    const descending="Descending entry required.";
+    const reasons=new Map();
+    if (s.mechanism==="shooter") reasons.set(descending,new Set());
+    for (const row of rejected) for (const failure of row.failed) {
+      const key=failure.includes("descending entry")?descending:failure;
+      if (!reasons.has(key)) reasons.set(key,new Set());
+      reasons.get(key).add(row);
+    }
+    for (const [reason,group] of reasons) {
+      el(log,"p",group.size+" × "+reason);
+      if (reason===descending && group.size) {
+        const angles=[...new Set([...group].map(row=>row.inputs.angle_deg+"°"))];
+        const diagnostic=el(log,"details");
+        el(diagnostic,"summary","Inspect launch angles · "+angles.join(", "));
+        for (const message of new Set([...group].flatMap(row=>row.failed.filter(g=>g.includes("descending entry")))))
+          el(diagnostic,"p",message);
+      }
+    }
   }
+  const inputName=k=>({free_rpm:"Free speed (rpm)",stall_nm:"Stall torque (N·m)"}[k]??choiceName(k));
+  const caseName=row=>"Case "+(row.index+1);
+  const saved=(p.shortlist??[]).map(model=>rows.find(row=>same(model,row.inputs)));
+  const comparison=el(list,"div",null,"case-compare");
+  const actions=el(list,"div",null,"wb-row");
+  const first=rejected[0];
+  let back, current=chosen??rows[0];
+  const visit=row=>{
+    const pos=rows.indexOf(row);
+    show(Math.floor(pos/6)*6);
+    current=row;
+    jumpTo(cards.children[pos%6]);
+  };
+  const reject=row=>{
+    back=row;
+    visit(first);
+  };
+  if (first) button(actions,"First rejection",()=>reject(current));
+  if (chosen) button(actions,"Review "+caseName(chosen),()=>visit(chosen));
+  link(actions,"Compare with pins","#references");
+  const refresh=()=>{
+    comparison.replaceChildren();
+    if (!saved.length) {
+      el(comparison,"p","Shortlist up to three cases. Choose Compare motors to vary only motor count. Remove cases to make room.");
+      return;
+    }
+    const box=el(comparison,"div",null,"sheet trade-box");
+    el(box,"strong","Private shortlist · "+titleText);
+    const table=el(el(box,"div",null,"scroll"),"table");
+    const head=el(el(table,"thead"),"tr");
+    el(head,"th","Inputs");
+    for (const row of saved) {
+      const th=el(head,"th");
+      button(th,caseName(row),()=>visit(row));
+      if (row===chosen) el(th,"small","Selected");
+    }
+    const body=el(table,"tbody");
+    const line=(name,read)=>{
+      const tr=el(body,"tr");
+      el(tr,"th",name).scope="row";
+      for (const row of saved) el(tr,"td",read(row));
+    };
+    line("Screen",row=>row.status);
+    line("Motors",row=>row.motors);
+    for (const k of Object.keys(saved[0].inputs)) if (k!=="motors" && saved.some(r=>r.inputs[k]!==saved[0].inputs[k]))
+      line(inputName(k),row=>fmt(row.inputs[k]));
+    line("Estimate",row=>row.value===null?"unknown":fmt(row.value));
+    line("Margin",row=>signed(row.margin));
+    if (report.robustness) line("Min. sampled",row=>signed(row.stress?.minimum??null));
+    const base=saved[0];
+    for (const row of saved.slice(1)) {
+      const time=["recovery_s","lift_s","acquisition_s"].includes(metric);
+      const delta=row.margin===null || base.margin===null ? "unknown margin change" :
+        time ? signed((row.margin-base.margin)*1000)+" ms "+titleText.split(" (")[0].toLowerCase()+" margin" :
+          signed(row.margin-base.margin)+" margin";
+      el(box,"p",caseName(row)+" vs "+caseName(base)+" · "+signed(row.motors-base.motors)+(Math.abs(row.motors-base.motors)===1?" motor":" motors")+" · "+delta);
+    }
+    for (const row of saved) if (row.failed.length) el(box,"small",caseName(row)+" · "+row.failed.join(" "),"outside");
+    const common=Object.keys(base.inputs).filter(k=>k!=="motors" && saved.every(r=>r.inputs[k]===base.inputs[k]));
+    if (common.length) el(box,"small","Fixed · "+common.map(k=>inputName(k)+" "+fmt(base.inputs[k])).join(" · "));
+    el(box,"p","Historical pins · "+(state.pins.map(id=>pinLabel(id)).join(", ")||"None")+" · evidence only");
+    link(box,"Check sources and unknowns","#references");
+    const controls=el(box,"div",null,"wb-row");
+    for (const row of saved) button(controls,"Remove "+caseName(row),()=>toggle(row));
+  };
+  const toggle=row=>{
+    if (saved.includes(row)) saved.splice(saved.indexOf(row),1);
+    else if (saved.length<3) saved.push(row);
+    saveCases();
+  };
+  const buttons=[];
+  function saveCases() {
+    if (saved.length) p.shortlist=saved.map(r=>r.inputs);
+    else delete p.shortlist;
+    refresh();
+    for (const update of buttons) update();
+    jumpTo(comparison);
+  }
+  refresh();
   const cards=el(list,"div",null,"trade-list");
   const page=el(list,"div",null,"wb-row");
   const show=(offset=0)=>{
+    buttons.length=0;
+    current=rows[offset];
     cards.replaceChildren();
     page.replaceChildren();
     for (const row of rows.slice(offset,offset+6)) {
       const i=row.inputs;
       const card=el(cards,"article",null,"sheet trade-box");
+      card.dataset.case=row.index+1;
+      card.onfocusin=()=>current=row;
+      el(card,"div",caseName(row),"case-label");
+      if (row===first && back) {
+        button(card,"Return to "+caseName(back),()=>visit(back));
+      }
+      for (const gap of [...row.failed,...row.unknown]) el(card,"small",gap,"outside");
       el(card,"strong",(row===chosen?"Selected · ":"")+i.motors+" × "+i.free_rpm+" rpm / "+i.stall_nm+" N·m · "+i.reduction+"∶1");
       el(card,"div",row.status+(row.frontier?" · Pareto":"")+(row.score===undefined?"":" · "+fmt(row.score)+"/100"),row.failed.length?"outside":"within");
       el(card,"p",titleText+" · "+(row.value===null?"unknown":fmt(row.value)+" · margin "+fmt(row.margin)));
       for (const k of Object.keys(p.axes)) if (k!=="reduction") el(card,"small",words(k)+" · "+fmt(i[k]));
-      for (const gap of [...row.failed,...row.unknown]) el(card,"small",gap,"outside");
       if (row.index===report.robustness?.largestReserve) el(card,"strong","Largest sampled reserve");
       stressRecord(card,row,report);
+      const tools=el(card,"div",null,"wb-row");
+      const mark=button(tools,"",()=>toggle(row));
+      const counterpart=rows.filter(other=>other!==row && Object.entries(i).every(([k,v])=>k==="motors" || v===other.inputs[k]))
+        .sort((a,b)=>Math.abs(a.motors-row.motors)-Math.abs(b.motors-row.motors) || a.motors-b.motors)[0];
+      const pair=counterpart && button(tools,"Compare motors",()=>{
+        if (!saved.includes(row)) saved.push(row);
+        if (!saved.includes(counterpart)) saved.push(counterpart);
+        saveCases();
+      });
+      const update=()=>{
+        mark.textContent=saved.includes(row)?"Unlist":"Shortlist";
+        mark.setAttribute("aria-label",mark.textContent+" "+caseName(row));
+        mark.disabled=saved.length===3 && !saved.includes(row);
+        if (pair) {
+          pair.disabled=new Set([...saved,row,counterpart]).size>3;
+          pair.title=pair.disabled?"Remove a case from the shortlist first":"Compare with "+caseName(counterpart);
+        }
+      };
+      buttons.push(update);
+      update();
+      if (first && row!==first) button(tools,"Check rejection",()=>reject(row));
       const detail=el(card,"details");
       el(detail,"summary","Case "+(row.index+1)+" · inspect"+(row.score===undefined?"":" or select"));
       for (const [k,v] of Object.entries(row.outputs)) if (k!==metric) el(detail,"small",(outputs[k]??k)+" · "+fmt(v));
@@ -1072,19 +1305,20 @@ function projectPanels() {
         next.project.choice={reason:why.value.trim()};
         next.scenario.model=i;
         next.caseIndex=0;
-        load(next);
-        jumpTo($("test"));
+        if (p.shortlist) next.project.shortlist=p.shortlist;
+        propose(next,()=>jumpTo($("test")));
       });
     }
     if (offset) button(page,"Previous",()=>show(offset-6));
     el(page,"span",(offset+1)+"–"+Math.min(rows.length,offset+6)+" of "+rows.length);
     if (offset+6<rows.length) button(page,"Next",()=>show(offset+6));
-    if (eligible && eligible<rows.length) button(page,"First rejection",()=>show(Math.floor(eligible/6)*6));
+
     link(page,"Compare with pins","#references");
     if (page.dataset.started) jumpTo(cards);
     page.dataset.started="yes";
   };
   show();
+  current=chosen??rows[0];
   const summary=chosen?"Case "+(chosen.index+1)+" · "+chosen.status+" · "+requirement+" · predicted "+fmt(chosen.value):"No prototype selected. Inspect an eligible case in Compare.";
   el(test,"strong",summary);
   el(test,"p",testText+" Check "+requirement+" at the requested load. Record repeated measurements, instrumentation and failure conditions.");
@@ -1104,10 +1338,10 @@ function projectPanels() {
     el(record,"p","Trade-off · "+p.choice.reason);
     precedents(record,chosen,lead);
     for (const gap of chosen.unknown) el(record,"p",gap);
-    button(record,"Clear choice",()=>load(withoutChoice()));
+    button(record,"Clear choice",()=>propose(withoutChoice()));
   } else link(record,"Review cases","#compare");
   el(record,"p","Motor pairs are assumed. Check the exact catalog revision, voltage and current limits.");
-  el(record,"p","Pins · "+(state.pins.join(", ")||"None. Check sources in Research."));
+  el(record,"p","Pins · "+(state.pins.map(id=>pinLabel(id)).join(", ")||"None. Check sources in Research."));
   el(record,"p","Plan · "+(p.plan||testText));
   el(record,"p","Trial notes · "+(p.evidence||"No extra notes."));
   el(record,"p",calculate({...s,model:rows[0].inputs}).limitations.join(" "));
@@ -1238,13 +1472,6 @@ async function start() {
       notify("Loaded "+file.name+". Recomputed from inputs.");
     } catch (err) { notify("Import failed. "+err.message); }
   };
-  function saveStudy(primaryOnly) {
-    const refs = state.pins.map(id=>({id,sources:db.rows.find(r=>r.id===id).sources.filter(u=>u.startsWith("https://"))})).filter(r=>r.sources.length);
-    if (!state.scenario.before) notify("Set Before year for Agent FRC. This file searches all seasons.");
-    const filters = {...state.filters};
-    if (primaryOnly) delete filters.extra;
-    download({...state,filters,refs,results:calculate(state.scenario)},primaryOnly ? "workbench-primary" : "workbench");
-  }
   $("export").onclick = ()=>saveStudy(false);
   $("single-axis").onclick = ()=>saveStudy(true);
   $("request").onclick = ()=>download(state.scenario,"design-fit");
