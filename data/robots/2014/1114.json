@@ -3,7 +3,7 @@
   "season": 2014,
   "team": "1114",
   "team_name": "Simbotics",
-  "robot_name": null,
+  "robot_name": "Simbot Evolution",
   "variant": null,
   "sources": {
     "s1": {
@@ -40,6 +40,18 @@
       "title": "GTR East 2014 SF1 1 (2014-03-10)",
       "publisher": "W.A.F.F.L.E.S. Community Robotics",
       "url": "https://www.youtube.com/watch?v=dt9m_MfuzIE&t=66s",
+      "read": "2026-12-30"
+    },
+    "board": {
+      "title": "Simbot Evolution robot board, Drive through Control",
+      "url": "https://assets.simbotics.org/files/robot-boards/2014-evolution.pdf",
+      "publisher": "Team 1114",
+      "read": "2026-12-30"
+    },
+    "archiveCode": {
+      "title": "2014 Simbot Evolution code release, simbot2014bt",
+      "url": "https://www.chiefdelphi.com/uploads/default/original/3X/d/9/d9ea085850163964a0dcaaa35c61074e45079e38.zip",
+      "publisher": "Team 1114 via Chief Delphi",
       "read": "2026-12-30"
     }
   },
@@ -137,6 +149,399 @@
           }
         ]
       }
+    },
+    {
+      "name": "Drivebase",
+      "type": "two-speed chain drive",
+      "does": [
+        "drive"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Four CIM motors drive six traction wheels through a shifting transmission. The team added deployable omni wheels to escape side pins.",
+          "basis": "team",
+          "src": [
+            "board"
+          ]
+        },
+        {
+          "text": "Nominal VEXpro traction wheel diameter",
+          "basis": "team",
+          "value": 4,
+          "unit": "in",
+          "src": [
+            "board"
+          ]
+        },
+        {
+          "text": "Approximate low gear top speed in the design",
+          "basis": "team",
+          "value": 5.7,
+          "unit": "ft/s",
+          "src": [
+            "board"
+          ]
+        },
+        {
+          "text": "Approximate high gear top speed in the design",
+          "basis": "team",
+          "value": 13,
+          "unit": "ft/s",
+          "src": [
+            "board"
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "facts": [
+            0
+          ],
+          "reason": "Team design specifications. No loaded test conditions or observed speed traces accompany these values."
+        },
+        "metrics": [
+          {
+            "id": "wheel-diameter",
+            "fact": 1
+          },
+          {
+            "id": "drive-gear-spec",
+            "fact": 2
+          },
+          {
+            "id": "drive-gear-spec",
+            "fact": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "Claw positioning",
+      "type": "geared pivot",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "A BAG motor drives two reduction stages. A potentiometer feeds the angle controller, which limits power according to claw position.",
+          "basis": "team",
+          "src": [
+            "board"
+          ]
+        },
+        {
+          "text": "VersaPlanetary reduction before the external gears",
+          "basis": "team",
+          "value": 50,
+          "unit": ":1",
+          "src": [
+            "board"
+          ]
+        },
+        {
+          "text": "Additional reduction at the sheet metal gear",
+          "basis": "team",
+          "value": 7,
+          "unit": ":1",
+          "src": [
+            "board"
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "facts": [
+            0
+          ],
+          "reason": "Team design specifications. No loaded test conditions or observed speed traces accompany these values."
+        },
+        "metrics": [
+          {
+            "id": "gear-ratio",
+            "fact": 1
+          },
+          {
+            "id": "gear-ratio",
+            "fact": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "Intake roller",
+      "type": "urethane-coated PVC",
+      "does": [
+        "acquire"
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The shooter gearbox also drives the intake through a belt with a stated 30 to 18 reduction. A nylon hex shaft turns the coated tube.",
+          "basis": "team",
+          "src": [
+            "board"
+          ]
+        },
+        {
+          "text": "PVC diameter before coating",
+          "basis": "team",
+          "value": 2,
+          "unit": "in",
+          "src": [
+            "board"
+          ]
+        },
+        {
+          "text": "Theoretical unloaded intake surface speed",
+          "basis": "team",
+          "value": 25,
+          "unit": "ft/s",
+          "src": [
+            "board"
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "facts": [
+            0
+          ],
+          "reason": "Team design specifications. No loaded test conditions or observed speed traces accompany these values."
+        },
+        "metrics": [
+          {
+            "id": "roller-free-speed",
+            "fact": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "Ball launcher",
+      "type": "pneumatic feed and paired wheels",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Each pair of wheels has two RS-550 motors. The controller switches motor power to regulate speed. Two cylinders push the ball into the wheels and elastic tubing returns them.",
+          "basis": "team",
+          "src": [
+            "board"
+          ]
+        },
+        {
+          "text": "Reduction in each shooter gearbox",
+          "basis": "team",
+          "value": 4,
+          "unit": ":1",
+          "src": [
+            "board"
+          ]
+        },
+        {
+          "text": "Nominal wheel diameter before the extra urethane layer",
+          "basis": "team",
+          "value": 4,
+          "unit": "in",
+          "src": [
+            "board"
+          ]
+        },
+        {
+          "text": "Thickness of the added urethane strip",
+          "basis": "team",
+          "value": 0.1875,
+          "unit": "in",
+          "src": [
+            "board"
+          ]
+        },
+        {
+          "text": "Theoretical unloaded shooter surface speed. Ball exit velocity is unknown",
+          "basis": "team",
+          "value": 88,
+          "unit": "ft/s",
+          "src": [
+            "board"
+          ]
+        },
+        {
+          "text": "Bore of each feed cylinder",
+          "basis": "team",
+          "value": 0.75,
+          "unit": "in",
+          "src": [
+            "board"
+          ]
+        },
+        {
+          "text": "Stroke of each feed cylinder",
+          "basis": "team",
+          "value": 8,
+          "unit": "in",
+          "src": [
+            "board"
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "facts": [
+            0
+          ],
+          "reason": "Team design specifications. No loaded test conditions or observed speed traces accompany these values."
+        },
+        "metrics": [
+          {
+            "id": "gear-ratio",
+            "fact": 1
+          },
+          {
+            "id": "roller-free-speed",
+            "fact": 4
+          }
+        ]
+      }
+    },
+    {
+      "name": "Shooter presets",
+      "type": "independent speed loops",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "In simbot2014bt/src/org/simbotics/simbot2014bt/, io/DriverInput.java lines 75–93 and 109–132 map the left bumper to speed control and the yellow button to both truss inputs. In teleop/TeleopShooter.java lines 30–36, 62–75, 91–98, 112–171 and 215–241, truss pass has priority. The far shot reads dashboard values. The two rollers have separate control loops.",
+          "basis": "team",
+          "src": [
+            "archiveCode"
+          ]
+        },
+        {
+          "text": "io/SensorInput.java lines 65–66, 106–107 and 230–238 use 63 ticks per revolution and divide each speed by 1.2. utilities/RotationalSpeedCalculator.java lines 40–67 convert tick changes and elapsed milliseconds to rpm. The top pulley ratio can change with hardware.",
+          "basis": "team",
+          "src": [
+            "archiveCode"
+          ]
+        },
+        {
+          "text": "Far shot upper roller default",
+          "basis": "team",
+          "src": [
+            "archiveCode"
+          ],
+          "value": 2600,
+          "unit": "rpm"
+        },
+        {
+          "text": "Far shot lower roller default",
+          "basis": "team",
+          "src": [
+            "archiveCode"
+          ],
+          "value": 1800,
+          "unit": "rpm"
+        },
+        {
+          "text": "Truss pass target shared by both rollers",
+          "basis": "team",
+          "src": [
+            "archiveCode"
+          ],
+          "value": 3200,
+          "unit": "rpm"
+        },
+        {
+          "text": "Corner upper roller target",
+          "basis": "team",
+          "src": [
+            "archiveCode"
+          ],
+          "value": 300,
+          "unit": "rpm"
+        },
+        {
+          "text": "Corner lower roller target",
+          "basis": "team",
+          "src": [
+            "archiveCode"
+          ],
+          "value": 3300,
+          "unit": "rpm"
+        },
+        {
+          "text": "Preset named 2056, shared target for both rollers",
+          "basis": "team",
+          "src": [
+            "archiveCode"
+          ],
+          "value": 2000,
+          "unit": "rpm"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "facts": [
+            0,
+            1
+          ],
+          "reason": "Archived teleop requests. Dashboard changes, match deployment and achieved speeds are unknown."
+        },
+        "metrics": [
+          {
+            "id": "roller-rpm-command",
+            "fact": 2
+          },
+          {
+            "id": "roller-rpm-command",
+            "fact": 3
+          },
+          {
+            "id": "roller-rpm-command",
+            "fact": 4
+          },
+          {
+            "id": "roller-rpm-command",
+            "fact": 5
+          },
+          {
+            "id": "roller-rpm-command",
+            "fact": 6
+          },
+          {
+            "id": "roller-rpm-command",
+            "fact": 7
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -162,14 +567,32 @@
         "hero": true
       }
     ],
-    "documents": [],
-    "code": []
+    "documents": [
+      {
+        "what": "2014 Simbot Evolution robot board",
+        "url": "https://assets.simbotics.org/files/robot-boards/2014-evolution.pdf",
+        "format": "PDF",
+        "state": "opened",
+        "src": "board"
+      }
+    ],
+    "code": [
+      {
+        "what": "2014 Java source. SHA-256 2e00638375e6bd2e97039e74753612783ef95735b77d1b4465c47fb27aad34a2",
+        "url": "https://www.chiefdelphi.com/uploads/default/original/3X/d/9/d9ea085850163964a0dcaaa35c61074e45079e38.zip",
+        "format": "ZIP",
+        "state": "opened",
+        "src": "archiveCode"
+      }
+    ]
   },
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
     "Historical FRC community CAD index",
-    "Match footage linked by The Blue Alliance, reviewed frame by frame around the action"
+    "Match footage linked by The Blue Alliance, reviewed frame by frame around the action",
+    "Team 1114 robot board, including design speeds and feedback control",
+    "Simbot Evolution Java release linked from https://www.simbotics.org/robots/2014-evolution/"
   ],
   "results": {
     "division": "Newton",

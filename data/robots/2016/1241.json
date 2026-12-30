@@ -47,6 +47,18 @@
       "publisher": "Chris Choi",
       "url": "https://www.youtube.com/watch?v=DUNAMLOl0ms&t=111s",
       "read": "2026-12-30"
+    },
+    "release": {
+      "title": "Black Mamba competition CAD and prototype release, post 1",
+      "url": "https://www.chiefdelphi.com/t/1241-theory6-2016-cad-and-prototype-resources-release/152643",
+      "publisher": "Team 1241 on Chief Delphi",
+      "read": "2026-12-30"
+    },
+    "aim": {
+      "title": "Black Mamba shot selection, post 15",
+      "url": "https://www.chiefdelphi.com/t/1241-theory6-2016-cad-and-prototype-resources-release/152643/15",
+      "publisher": "Jash_J on Chief Delphi",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -194,6 +206,47 @@
           "reason": "One continuous match view supports the visible motion. Playback timing may differ from elapsed time and cannot establish repeatability."
         }
       }
+    },
+    {
+      "name": "Turret aiming",
+      "type": "fixed elevation and variable speed",
+      "does": [
+        "position",
+        "deliver"
+      ],
+      "pieces": [
+        "boulder"
+      ],
+      "serves": [
+        "high-goal"
+      ],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The team varied shooter speed for range and turned the turret to correct direction. It prioritized shots close to the batter, then the corner against two walls, then the more distant outer works. Its accuracy criterion was a design goal. No trial count accompanies it.",
+          "basis": "team",
+          "src": [
+            "aim"
+          ]
+        },
+        {
+          "text": "The release distinguishes the championship assembly from the earlier integrated prototype. Prototype footage alone cannot establish the competition shooter’s performance.",
+          "basis": "team",
+          "src": [
+            "release"
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "facts": [
+            0,
+            1
+          ],
+          "reason": "A design account identifies the aiming strategy. Neither the accuracy target nor prototype demonstrations establish a measured hit rate."
+        }
+      }
     }
   ],
   "decisions": [],
@@ -234,7 +287,8 @@
     "The Blue Alliance team and event results",
     "Team-season imagery",
     "Historical FRC community CAD index",
-    "Match footage linked by The Blue Alliance, reviewed frame by frame around the action"
+    "Match footage linked by The Blue Alliance, reviewed frame by frame around the action",
+    "Team 1241 CAD and prototype release. The original championship Dropbox link returned an HTML error page instead of STEP data."
   ],
   "results": {
     "division": "Newton",
