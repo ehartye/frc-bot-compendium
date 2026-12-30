@@ -35,6 +35,12 @@
       "url": "https://cad.onshape.com/documents/bfc3684bee0eb2ed60e77230/w/e54454c20a5b7855d009c827/e/a0d341b1be2ca022fa92efab",
       "publisher": "cad.onshape.com",
       "read": "2026-12-30"
+    },
+    "match": {
+      "title": "GTR East 2014 SF1 1 (2014-03-10)",
+      "publisher": "W.A.F.F.L.E.S. Community Robotics",
+      "url": "https://www.youtube.com/watch?v=dt9m_MfuzIE&t=66s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -85,6 +91,52 @@
           "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
+    },
+    {
+      "name": "Ball reception",
+      "type": "open guides and upright backstop",
+      "does": [
+        "acquire",
+        "retain"
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "1:06–1:12. A human player throws the red ball into 1114’s open guides. It settles against the upright frame as the guides rise. The robot turns and launches the ball.",
+          "basis": "observer",
+          "src": [
+            "match"
+          ]
+        },
+        {
+          "text": "One assisted catch in playback, from first apparent contact with the upper guide at 67.53 s to seating between the guides at 67.69 s. Allow about 0.1 s for the frame spacing and contact ambiguity",
+          "basis": "observer",
+          "src": [
+            "match"
+          ],
+          "value": 0.16,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "One continuous match view supports the visible motion. Playback timing may differ from elapsed time and cannot establish repeatability."
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 1
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -116,7 +168,8 @@
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Match footage linked by The Blue Alliance, reviewed frame by frame around the action"
   ],
   "results": {
     "division": "Newton",
