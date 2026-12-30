@@ -417,3 +417,24 @@ html:has(.bench) { scroll-padding-top:calc(var(--tool-height, 5rem) + .5rem); }
   color:var(--ink); background:var(--night); font:500 .91rem/1.45 var(--body);
   box-shadow:0 .3rem 1rem #0005;
 }
+
+.personal :is(#examples,#learn,.sample-only,#demo-robot,a[href="#queries"]) {display:none}
+#project-title {max-width:30ch; overflow-wrap:anywhere}
+#controls .target-source {display:block; color:var(--sheet-soft); margin:-.45rem 0 .75rem}
+#controls .target-source:empty {display:none}
+.personal #define .wb-search {flex-direction:column}
+.choice-editor > label {display:block; max-width:14rem; margin-bottom:.75rem}
+#library {width:min(34rem,95vw)}
+#library .wb-row {justify-content:space-between}
+#library select {width:100%; font:inherit; padding:.55rem; border:1px solid #aaa4d0; border-radius:.4rem; margin:.25rem 0}
+#library p {font-size:.9rem; line-height:1.4}
+#library button {min-height:2.6rem; padding:.45rem .8rem; overflow-wrap:anywhere}
+#library button:first-child {background:var(--night); color:var(--gold)}
+#library #project-list .wb-row {display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.15rem .65rem; border-bottom:1px solid var(--sheet-line); padding:.55rem 0}
+#project-list button:first-child {text-align:left}
+#library #project-list button:last-child {grid-column:2; grid-row:1/3; background:transparent; color:var(--sheet-link); border:1px solid var(--sheet-line)}
+#project-list small {grid-column:1; text-transform:capitalize}
+#library h2,#library h3 {margin:.45rem 0}
+#library .wb-tools {display:flex; flex-wrap:wrap}
+#library .wb-error:empty {display:none}
+#library #keep-layout {display:inline-block; width:auto; margin:0 .3rem .8rem 0}

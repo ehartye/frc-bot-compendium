@@ -45,7 +45,7 @@ export function describe(input,text) {
     tip.setAttribute("role","tooltip");
     tip.hidden=true;
     tip.textContent=text;
-    document.body.append(tip);
+    (input.closest("dialog")??document.body).append(tip);
     tips.set(text,tip);
   }
   input.dataset.tip=tip.id;

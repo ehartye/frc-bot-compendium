@@ -2,6 +2,17 @@
 
 Start with the [browser walkthrough](../README.md#engineering-workbench). The public site and local build run the same static modules. No calculation server, account or installation is needed to use the published page. The workbench downloads one public catalog. Following a source link leaves the workbench.
 
+## Projects and files
+
+Choose **Projects → Create project** after naming a project and choosing its mechanism. The workbench supplies editable starting values, including illustrative motor profiles. Review these assumptions before trusting a calculation. To keep an existing setup under a new name, type the name and select **Save current as**. The mechanism selector applies only to creation.
+
+- **Save project** updates the named copy in browser storage. Save after applying changes and before reloading. Open **Projects** and select a saved name to resume. Saving refuses to overwrite a different copy saved by another tab. Use another name to keep both.
+- **Projects → Download project** saves a private `workbench-project/v1` JSON file with the project name, applied study, current robot layout and saved decision revisions. Apply Design edits, record notebook runs and save revisions first. Unsubmitted form drafts are excluded. **Load file** accepts backups up to 12 MiB. Save the loaded project to add it to this browser.
+- Browser storage belongs to this origin and browser profile. Anyone sharing that profile can open saved projects. Clearing site data removes them. If storage is unavailable, download a file before leaving. Deleting a named save leaves downloaded files alone.
+- **Projects → Browse samples** returns to the sample picker, lesson and example searches. Personal projects hide these controls. **Export study** still creates a standalone mechanism study. **Load file** also accepts studies, requests, reports, robots and engineering records up to 4 MiB each. To combine mechanisms, check **Keep this robot layout** before loading a mechanism study.
+- **Define** holds engineering requirements. **Research** starts each numeric task search at its Define value. Edit a target to explore a different value without changing the design. Clear it to follow Define again. A blank ± uses 10% of the absolute target or 0.01, whichever is larger. **Use task values and auto tolerances** resets the search ranges. Metric searches use their own measurements. **Design** holds the motor cap and hardware choices. Its combination preview updates before **Apply and compare**.
+- A full study stores search-only overrides in `filters.targets`. Existing studies without overrides follow Define. Tolerances remain in `scenario.tolerances`. Pinned comparisons use the engineering task. With overrides or combined CAD axes, **Projects → Export for Agent FRC** preserves the engineering task and drops search-only overrides and secondary CAD axes. The full study retains them.
+
 ## Explore and compare
 
 Hover over a field, tab to it or tap it for a short explanation. Press Escape to dismiss the tip. For example, turret **Acquisition time** includes the delay before motion and the time to turn. A 0.1 s delay and a 0.4 s turn take 0.5 s. Check settling time separately.
@@ -106,13 +117,13 @@ The X × Y × Z line summarizes the selected geometry when all three axes are kn
 
 Pin a compatible drive or intake. **Try** converts a single modeled drive wheel or contact roller diameter from millimeters to radius in meters by dividing by 2,000. Generic cylindrical features, bores and axis spans never supply a radius. Check the indicated shaft against the design before trying the value.
 
-For combined axes, **Export study** and **Copy link** retain every tolerance. Agent FRC 0.203.0 can import one CAD axis per study. Set **Before year** and use **Export for Agent FRC** to save a separate `workbench-primary.json` with the primary axis, pins, scenario and model. The optional axis filters remain in your browser and full study.
+For combined axes, **Export study** and **Copy link** retain every tolerance. Agent FRC 0.203.0 can import one CAD axis per study. Set **Before year** and use **Projects → Export for Agent FRC** to save a separate `workbench-primary.json` with the primary axis, pins, scenario and model. The optional axis filters remain in your browser and full study.
 
 ## Exchange private JSON
 
-Use **Import** for a [design-fit/v1 request](../README.md#request-fields-for-design-fitv1), its report, a conceptual or preliminary Agent FRC report, or a saved `workbench/v1` file. The browser validates request fields, combinations and public pin IDs. It computes results from inputs and resolves sources from the local catalog. Imported links and calculations have no authority. Use files under 4 MiB. An incomplete or invalid edit leaves the last valid values active. Check the warning before exporting.
+Use **Projects → Load file** for a [design-fit/v1 request](../README.md#request-fields-for-design-fitv1), its report, a conceptual or preliminary Agent FRC report, or a saved `workbench/v1` file. The browser validates request fields, combinations and public pin IDs. It computes results from inputs and resolves sources from the local catalog. Imported links and calculations have no authority. Use files under 4 MiB. An incomplete or invalid edit leaves the last valid values active. Check the warning before exporting.
 
-**Save fit JSON** writes only the request. In PowerShell, run `Get-Content -Raw design-fit.json | python -B tools/discovery.py fit --json` from the compendium root with the correct file path. **Export study** adds pins, public reference URLs, browser filters, the selected sweep index when changed, optional candidate identity and advisory calculations. **Copy link** uses the URL fragment for inputs, case, filters and pin IDs. Candidate identity, report bodies and citations are omitted. Anyone with the link can read the inputs. Browser history and clipboard managers can retain them.
+**Projects → Save fit JSON** writes only the request. In PowerShell, run `Get-Content -Raw design-fit.json | python -B tools/discovery.py fit --json` from the compendium root with the correct file path. **Export study** adds pins, public reference URLs, browser filters, the selected sweep index when changed, optional candidate identity and advisory calculations. **Copy link** uses the URL fragment for inputs, case, filters and pin IDs. Candidate identity, report bodies and citations are omitted. Anyone with the link can read the inputs. Browser history and clipboard managers can retain them.
 
 ### Agent FRC handoff
 

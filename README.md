@@ -34,11 +34,19 @@ Visit [the local workbench](http://127.0.0.1:8765/workbench/). All calculations 
 
 **Research a design question.** Start with a measurable requirement such as recovery within 0.33 seconds. [Find evidence, compare hardware and plan a test](docs/workbench.md#design-inputs). Keep a private **Export study** file for [Agent FRC review](docs/workbench.md#guided-hardware-search).
 
-In **Define**, choose a mechanism under **Try a sample project** to start with a filled-in task and hardware. Switching or resetting samples replaces the project. If you’ve made changes, the workbench asks before replacing them and offers to export a copy once edits are valid and applied.
+**Start your own project.** Open **Projects**, name your project, choose a mechanism and select **Create project**. Check the editable starting values against your game. Your own workspace hides the sample switcher, guided experiment and example searches. To build on an example, enter a name and choose **Save current as**. Return through **Projects → Browse samples**.
 
-In **Help**, try a search within your current project. **Intake calibration** opens historical model checks. **Arm response** and **Elevator base** open matching evidence. These searches change the target measurements and tolerances while keeping your design, pins and other filters. Restrictive filters can hide example robots.
+| Workspace | What to enter | Example |
+| --- | --- | --- |
+| **Define** | Task, piece and performance requirements | Shoot from 4 m and recover within 0.33 s |
+| **Research** | Historical search targets, ± tolerances and evidence filters | Look for shots around 3.5 ± 0.5 m while keeping the 4 m requirement |
+| **Design** | Motor cap, available motors, gearing, geometry, ranking weight and stress bounds | Try one or two motors, then **Apply and compare** |
 
-**Define** sets a task and performance limits. **Research** finds precedents. **Design** varies hardware. **Compare** ranks eligible options and shows pins. **Test** records the prototype plan and evidence. **Decide** preserves the trade-off and open risks. Move freely between them.
+Task similarity follows the numeric values in Define until you edit a target in Research. Clear that target to follow Define again. Leave ± blank for the automatic tolerance. **Compare** checks pinned examples against your actual requirements. **Test** records measurements, **Decide** captures trade-offs and **Robot** combines mechanisms.
+
+**Save project** writes the applied study, robot layout and saved revisions to this browser on this site. Save after editing. Localhost, LAN and GitHub Pages have separate libraries. Clearing browser data removes local copies. Use **Projects → Download project** for a portable backup, then **Projects → Load file** to reopen it. See [project files and search behavior](docs/workbench.md#projects-and-files).
+
+In sample mode, **Help** offers example searches. **Intake calibration** opens historical model checks. **Arm response** and **Elevator base** open matching evidence. These searches keep your design and pins.
 
 **[Keep an engineering record](docs/workbench.md#engineering-record).** In Decide, save the concept, assumptions, student lesson and next test. Export private JSON for [Agent FRC review](https://github.com/ehartye/agent-frc/blob/main/docs/design-fit.md#engineering-record) or Markdown to read together. Reopen the record to append preliminary findings. A separately reviewed suggestion stays local.
 
@@ -57,7 +65,7 @@ In **Design**, expand **Adjust a model** to use the original model controls. Ope
 3. **Check historical fit.** Open **Find evidence**. The initial request finds 2022 team 27 with five of seven fields known. Pin it. Compare the 241.3 mm cargo with the proposed 152.4 mm sphere. Try a wider diameter tolerance or change shape, material and other [task fields](#request-fields-for-design-fitv1). A matching season property alone cannot establish mechanism performance.
 4. **Find measured trials.** Under **Compare by** choose **Time to 95% position change** (`position-95-time`). Enter 0.30 s and ±0.03 s. Check 2025 team 111’s arm. The 0.299 s trial fits, while 0.583 s falls outside. Narrow the margin. Explore any of the [performance metrics and units](#search-dimensions-and-units), or combine launch range, speed and angle or lift travel and extension time.
 5. **Try a design.** Choose Drive, select wheel diameter and enter 0.0963676 m ±0. Pin the 2025 team 254 drivebase. In **Compare**, use **Try** for its effective radius and reduction. Inspect the revised free speed. Encoder calibration and unloaded speed both need verification under load.
-6. **Save the study.** **Export study** keeps your model, filters, case and pins. **Save fit JSON** produces a CLI request. **Import** accepts either file and Agent FRC reports. **Copy link** exposes assumptions in the URL. Use private files for team work. See the [round-trip guide](docs/workbench.md) and [model equations](docs/fit/README.md).
+6. **Save the study.** **Export study** keeps your model, filters, case and pins. **Projects → Save fit JSON** produces a CLI request. **Projects → Load file** accepts either file and Agent FRC reports. With custom search targets or multiple CAD axes, use **Projects → Export for Agent FRC** for a compatible copy. **Copy link** exposes assumptions in the URL. Use private files for team work. See the [round-trip guide](docs/workbench.md) and [model equations](docs/fit/README.md).
 7. **[Assemble the robot](docs/workbench.md#whole-robot).** Open Robot and load the example. Drive and shooter overlap at 158 A against a 140 A budget. Choose **Use later start** to see the cost of reducing peak draw to 133 A. Inspect mass, center of gravity, box clearances and same-robot archive leads. Capture your own plotted cases and **Export robot** for private conceptual and preliminary review.
 
 ## Historical model checks

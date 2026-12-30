@@ -186,5 +186,14 @@ export function journal(db,current,assembly,{el,button,select,download,load}) {
     }
     preview();
   }
-  return {refresh,open};
+  function resume(doc) {
+    reports=doc?inspect(doc,checks):undefined;
+    record=doc;
+    resetFields();
+    candidate.value=doc?.revisions.at(-1).study.study.candidate??"";
+    stage.value=doc?.revisions.at(-1).study.study.stage??"conceptual";
+    include.checked=!!doc?.revisions.at(-1).robot;
+    refresh();
+  }
+  return {refresh,open,resume,validate:doc=>inspect(doc,checks),snapshot:()=>structuredClone(record)};
 }
