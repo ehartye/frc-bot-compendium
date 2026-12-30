@@ -32,6 +32,10 @@ Use **Define** to choose a fresh mechanism or **Start here** to run a saved exam
 
 **Define** sets a task and performance limits. **Research** finds precedents. **Design** varies hardware. **Compare** ranks eligible options and shows pins. **Test** records the prototype plan and evidence. **Decide** preserves the trade-off and open risks. Move freely between them.
 
+**[Keep an engineering record](docs/workbench.md#engineering-record).** In Decide, save the concept, assumptions, student lesson and next test. Export private JSON for [Agent FRC review](https://github.com/ehartye/agent-frc/blob/main/docs/design-fit.md#engineering-record) or Markdown to read together. Reopen the record to append preliminary findings. A separately reviewed suggestion stays local.
+
+**Designing for a ring?** In Define, choose **Shape → Torus · ring / Note**. Check mass, clear any old sphere diameter and enter the outer and inner diameters. These fields help find examples. Flight uses a point model.
+
 **[Validate a prototype](docs/workbench.md#prototype-notebook).** Choose an eligible case, then use Test to record independent runs by hand or from CSV and WPILOG files. Compare the measured result with both the design limit and the stress range. Check a proposed offset on fresh runs in Decide. Export the study to keep your private observations for conceptual review and preliminary sizing.
 
 **[Try a guided hardware search](docs/workbench.md#guided-hardware-search).** The shooter sends a 0.3 kg piece 4 m with a 2 m rise. Require descending entry, at most two motors and recovery within 0.33 s. The example screens 52 of 192 configurations. Inspect rejections and select an eligible case with a reason. Export a private study for [Agent FRC conceptual and preliminary review](https://github.com/ehartye/agent-frc/blob/main/docs/design-fit.md#guided-hardware-search). The motor profiles are synthetic.

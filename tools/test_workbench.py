@@ -16,6 +16,40 @@ class Workbench(unittest.TestCase):
     def setUpClass(cls):
         cls.db = workbench.catalog(build_site.EXAMPLES, build_site.SS)
 
+    def test_private_record_shape_scope_and_consent(self):
+        self.browser("""
+            import {inspect,appendRecord,markdown,prompts} from "./site/workbench/engineering.mjs";
+            import {draft} from "./site/workbench/journal.mjs";
+            import {validate} from "./site/workbench/state.mjs";
+            import {calculate} from "./site/physics.mjs";
+            const checks={study:s=>restore(s,db),request:s=>validate(s,db)};
+            const scenario=structuredClone(db.presets.shooter);
+            const before=calculate(scenario);
+            scenario.task.shape="torus";
+            const study={schema:"workbench/v1",scenario,study:{candidate:"PRIVATE",stage:"conceptual"},
+              filters:{},pins:[],refs:[]};
+            assert(ranked(study,db).some(hit=>hit.details.shape?.within));
+            assert.deepEqual(before,calculate(scenario));
+            const notes=Object.fromEntries(Object.keys(prompts).map(k=>[k,"PRIVATE"]));
+            const first=appendRecord(null,study,notes,undefined,checks);
+            study.study.stage="preliminary";
+            const second=appendRecord(first,study,notes,undefined,checks);
+            const doc=JSON.parse(JSON.stringify(second));
+            assert.match(markdown(doc,inspect(doc,checks)),/Ring fit/);
+            doc.revisions[1].study.scenario.task.shape="sphere";
+            assert.throws(()=>inspect(doc,checks),/Keep its candidate/);
+            assert.throws(()=>inspect({...first,approval:true},checks));
+            const input=["Geometry","Compare alternatives"];
+            assert.throws(()=>draft(...input,true,false));
+            assert.throws(()=>draft(...input,false,true));
+            const fields={lesson:"Check projected width",conditions:"Foam rings",source:"https://example.org/test",notes};
+            const result=draft(...input,true,true,fields);
+            assert(!JSON.stringify(result).includes("PRIVATE"));
+            assert.equal(result.status,"unverified");
+            for(const source of ["file:///private","https://user@example.org","https://127.0.0.1","https://a.org/?token=x"])
+              assert.throws(()=>draft(...input,true,true,{...fields,source}));
+        """)
+
     def test_assembly_and_earlier_robot_tags(self):
         self.db["archive"] = list(archetypes.archive_tags(build_site.RS.values(), build_site.SS))
         query = self.browser("""

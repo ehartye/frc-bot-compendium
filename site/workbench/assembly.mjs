@@ -194,5 +194,5 @@ export function assembly(db,current,{el,button,link,select,download,fmt}) {
     }
   }
   render();
-  return {refresh,open};
+  return {refresh,open,snapshot:()=>structuredClone(robot)};
 }
