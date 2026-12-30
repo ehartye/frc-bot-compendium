@@ -1,3 +1,4 @@
+import {journal} from "./journal.mjs";
 import {assembly} from "./assembly.mjs";
 import {notebook} from "./notebook.mjs";
 import {validate} from "./state.mjs";
@@ -20,7 +21,7 @@ const label = key => names[key] ?? words(key).replace(/^./, c=>c.toUpperCase()).
 const basis = {team:"Team report", observer:"Observer report", inference:"Inference", record:"Record"};
 const display = v => Array.isArray(v) ? v.map(display).join(typeof v[0] === "number" ? "–" : " / ") :
   typeof v === "number" ? fmt(v) : v;
-let db, state, robot;
+let db, state, robot, journalPanel;
 function el(parent, tag, value, cls) {
   const node = document.createElement(tag);
   if (value != null) node.textContent = value;
@@ -48,11 +49,11 @@ function notify(message = "") {
   $("notice").textContent = message;
   $("url").hidden = true;
 }
-function download(value, name) {
-  const blob = new Blob([JSON.stringify(value,null,2)+"\n"],{type:"application/json"});
+function download(value, name, extension="json") {
+  const blob = new Blob(extension==="md"?[value]:[JSON.stringify(value,null,2)+"\n"],{type:extension==="md"?"text/markdown":"application/json"});
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = name+".json";
+  a.download = name+"."+extension;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href),1000);
 }
@@ -238,13 +239,52 @@ function controls() {
     render();
   });
 }
+function shapeControl(parent,s) {
+  const tasks=db.rows.flatMap(row=>row.tasks);
+  const shapes=[...new Set(tasks.flatMap(t=>t.fields.shape?.actual??[]))].sort();
+  const relevant=shapes.filter(k=>tasks.some(t=>t.kind===s.mechanism && [t.fields.shape?.actual].flat().includes(k)));
+  const name=k=>k==="torus"?"Torus · ring / Note":k==="annulus"?"Annulus · flat ring":label(k);
+  const choices=[["","Any shape"],...relevant.map(k=>[k,name(k)]),
+    ...shapes.filter(k=>!relevant.includes(k)).map(k=>[k,name(k)+" · other uses"]),["custom","Other · type a shape"]];
+  const selected=s.task.shape??"";
+  const pick=select(parent,"Shape",choices,selected && !shapes.includes(selected)?"custom":selected,v=>{
+    custom.parentElement.hidden=v!=="custom";
+    custom.value=v==="custom"?"":v;
+    if (v==="custom") custom.focus();
+    ring.hidden=!isRing(v);
+    custom.dispatchEvent(new Event("input"));
+  });
+  pick.id="piece-shape";
+  const custom=field(parent,"Custom shape",selected,({scenario},v)=>put(scenario.task,"shape",v),"text");
+  custom.parentElement.hidden=pick.value!=="custom";
+  el(parent,"small",(relevant.length?"Archive shapes for "+s.mechanism+" · "+relevant.map(name).join(", ")+".":"No shape recorded for this family.")+
+    " Shape affects task similarity. Update mass and dimensions separately."+
+    (s.mechanism==="shooter"?" Flight assumes a point with no drag or spin.":""));
+  const isRing=v=>s.mechanism==="shooter" && ["torus","annulus"].includes(v);
+  const ring=el(parent,"div",null,"ring-help");
+  ring.hidden=!isRing(selected);
+  el(ring,"p","Review any old sphere diameter. Enter the ring’s outer and inner diameters below for search. Only Diameter affects the simple opening check. Clear it or replace it with a justified projected width. Test actual fit.");
+  button(ring,"Clear diameter and tolerance",()=>{
+    update(null,copy=>{
+      delete copy.scenario.task.diameter_mm;
+      if (copy.scenario.tolerances) delete copy.scenario.tolerances.diameter_mm;
+    });
+    define();
+  });
+  explain(parent,"About Shape",guidance.shape);
+}
 function taskControls(root,s) {
   el(root,"h3","Task & piece");
   el(root,"p","Blank fields are ignored. Numeric tolerance defaults to 10% or 0.01, whichever is larger.");
   const more = document.createElement("details");
   el(more,"summary","More task fields");
-  for (const key of new Set([...Object.keys(s.task),...db.text,...db.numeric])) {
-    const parent = key in s.task ? root : more;
+  const first=s.mechanism==="shooter"?["shape","diameter_mm","outer_diameter_mm","inner_diameter_mm"]:[];
+  for (const key of new Set([...first,...Object.keys(s.task),...db.text,...db.numeric])) {
+    const parent = key in s.task || first.includes(key) ? root : more;
+    if (key==="shape") {
+      shapeControl(parent,s);
+      continue;
+    }
     const isText = db.text.includes(key);
     const pair = el(parent,"div",null,isText ? "" : "wb-pair");
     const input = field(pair,label(key),s.task[key],({scenario},v)=>{
@@ -794,7 +834,10 @@ function notes(root,key,name,hint) {
   input.maxLength=360;
   input.placeholder=hint;
   input.value=state.project[key] ?? "";
-  input.oninput=()=>put(state.project,key,input.value.trim() || undefined);
+  input.oninput=()=>{
+    put(state.project,key,input.value.trim() || undefined);
+    if (root.closest("#decide")) journalPanel.refresh();
+  };
 }
 
 const signed = x=>x===null?"unknown":(x>0?"+":"")+fmt(x);
@@ -1077,6 +1120,7 @@ function fromURL() {
 function jumpTo(target) {
   if (target.id==="decide" && !$("generator").querySelector("[aria-invalid]")) projectPanels();
   if (target.id==="robot") robot.refresh();
+  if (target.closest("#decide")) journalPanel.refresh();
   const step = target.closest('[data-step]');
   if (step) {
     for (const panel of document.querySelectorAll('[data-step]')) panel.hidden = panel!==step;
@@ -1148,7 +1192,10 @@ async function start() {
     try {
       if (file.size > 4*1024*1024) throw Error("Use a JSON file under 4 MiB.");
       const doc=JSON.parse(await file.text());
-      if (doc?.schema==="whole-robot/v1") {
+      if (doc?.schema==="engineering-record/v1") {
+        journalPanel.open(doc);
+        jumpTo($("decide"));
+      } else if (doc?.schema==="whole-robot/v1") {
         robot.open(doc);
         jumpTo($("robot"));
       } else {
@@ -1185,6 +1232,7 @@ async function start() {
   menu.setAttribute("aria-expanded","false");
   preset("shooter");
   robot=assembly(db,()=>state,{el,button,link,select,download,fmt});
+  journalPanel=journal(db,()=>state,robot,{el,button,select,download,load});
   $("workspace").hidden = false;
   navigation();
   fromURL();

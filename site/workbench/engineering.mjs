@@ -85,8 +85,17 @@ export function inspect(record,validate) {
   });
 }
 
-const fmt=v=>typeof v==="number"?Number(v.toPrecision(5)):v??"unknown";
-const list=o=>Object.entries(o??{}).map(([k,v])=>k+" "+fmt(v)).join(" · ")||"none";
+const fmt=v=>typeof v==="number"?Math.abs(v)<1e-12?0:Number(v.toPrecision(5)):v??"unknown";
+const units=["kg_m2","m_s2","m_s","rad_s","deg_s","per_s","rpm","nm","mm","kg","deg","m","s","j","w","n"];
+function name(key) {
+  const unit=units.find(u=>key.endsWith("_"+u));
+  const label=(unit?key.slice(0,-unit.length-1):key).replaceAll("_"," ");
+  const symbol={kg_m2:"kg·m²",m_s2:"m/s²",m_s:"m/s",rad_s:"rad/s",deg_s:"°/s",per_s:"/s",
+    nm:"N·m",deg:"°",j:"J",w:"W",n:"N"}[unit]??unit;
+  return label+(symbol?" ("+symbol+")":"");
+}
+const list=o=>Object.entries(o??{}).filter(([k])=>k!=="schema")
+  .map(([k,v])=>name(k)+" "+(v && typeof v==="object"?list(v):fmt(v))).join(" · ")||"none";
 // Imported text stays inert in Markdown, including HTML and image syntax.
 const safe=s=>String(s).replace(/[\r\n\u2028\u2029]/g," ").replace(/[\\\x60*_[\]<>!#|&~$]/g,"\\$&");
 export function markdown(record,reports) {
@@ -102,6 +111,8 @@ export function markdown(record,reports) {
     if (sample) {
       add("Modeled inputs",list(sample.inputs));
       add("Estimates",list(sample.outputs));
+      if (s.mechanism==="shooter" && ["torus","annulus"].includes(s.task.shape))
+        add("Ring fit","Check the projected width separately. Only the simple diameter field enters the opening check.");
       add("Limits",[...envelope.limitations,...sample.gaps].join(" "));
     } else add("Estimate gap","No model supplied.");
     if (search) {
@@ -112,7 +123,7 @@ export function markdown(record,reports) {
         add("Case "+(row.index+1),list(row.inputs??envelope.samples[row.index].inputs)+" · "+row.status+" · estimate "+fmt(row.value)+" · margin "+fmt(row.margin)+" · "+[...row.failed,...row.unknown].join(" "));
         if (row.stress) add("Stress",row.stress.status+" · worst margin "+fmt(row.stress.minimum)+" · "+list(row.stress.worst.change)+" · "+row.stress.reasons.join(" "));
       }
-      add("Robustness",search.robustness?list(project.robustness)+" · "+search.robustness.advisory:"Bounds untested.");
+      add("Robustness",search.robustness?"Bounds (%) "+list(project.robustness)+" · "+search.robustness.advisory:"Bounds untested.");
     } else add("Decision gap","No trade study or hardware search.");
     add("Prototype", [project?.plan,project?.risk,project?.evidence].filter(Boolean).join(" · ")||"No plan, risk or trial notes recorded.");
     if (!trials.some(t=>t.matches)) add("Measurement gap","No matching prototype series.");

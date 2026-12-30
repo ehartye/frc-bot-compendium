@@ -10,7 +10,7 @@
     </div>
   </header>
   <details class="wb-help"><summary>How to save, share and import</summary>
-    <p>Export robot in Robot saves the assembly. Export study saves your private mechanism project, test notes, notebook observations and sources, task, assumptions, pins, trade decision and any candidate identity. Set Before year under Research for Agent FRC. Save fit JSON keeps just the task request and model. Import a request, study or design report up to 4 MiB to recalculate locally. Preliminary review also needs the original concept report.</p>
+    <p>Export record in Decide saves private revisions. Import a record to resume its latest study. Export robot in Robot saves the assembly. Export study saves your private mechanism project, test notes, notebook observations and sources, task, assumptions, pins, trade decision and any candidate identity. Set Before year under Research for Agent FRC. Save fit JSON keeps just the task request and model. Import a request, study or design report up to 4 MiB to recalculate locally. Preliminary review also needs the original concept report.</p>
     <p>Copy link includes your inputs, search, pins and trade settings. It leaves out the candidate, project notes, hardware search and decision. Anyone with the link can read the included values. Verify sources before using them. A highlighted error pauses saving until fixed.</p>
   </details>
   <div id="cad-handoff" hidden>
@@ -98,6 +98,14 @@
       <div class="robot-grid"><div id="robot-inputs" class="sheet"></div><div id="robot-report"></div></div>
     </section>
     <section id="decide" data-step hidden>
+      <h2>Engineering record</h2>
+      <p>Capture the reasoning behind a design. <a href="#record">Check the prototype decision ↓</a> before you save.</p>
+      <details class="wb-help"><summary>How do I carry a decision forward?</summary>
+        <p>Set Before year in Research and start at Conceptual. Pin earlier examples in Research. Compare hardware and record trials in Test. Describe what you learned, even if the next step is a retest.</p>
+        <p>Save one revision per review. Keep the same task, evidence scope and candidate as you refine the model in Preliminary. Start a new record if those requirements change. Choose the same name in Robot to attach the exact plotted case.</p>
+        <p>Export record keeps up to 12 private revisions as JSON. Open it from Files to resume. Export Markdown creates a reading copy. Export study, Copy link and suggestion drafts omit reflections. Unsaved edits and new imports can replace work. Export before leaving.</p>
+      </details>
+      <div id="journal"></div>
       <h2>Prototype decision</h2><div id="record"></div>
     </section>
     <section id="compare" data-step hidden><div id="shortlist"></div><div class="wb-kicker">Proposal &amp; references</div><h2>Compare</h2><details class="wb-help"><summary>How do pins affect my model?</summary><p>On a narrow screen choose one pinned robot at a time under Compare with. Remove clears one pin. Try changes a model assumption and Adopt changes the requested task. Both recalculate and clear the prototype choice. Unknown means the archive lacks a comparable value. Verify the cited shaft, material, load and timing before reuse.</p></details><div id="references"></div></section>

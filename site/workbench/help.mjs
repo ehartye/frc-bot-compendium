@@ -24,7 +24,7 @@ export const guidance = {
   mass_kg:"Mass in kg. Use the piece for a shot, payload for a lift or arm, and robot mass for drive or climb. Higher mass increases demand.",
   diameter_mm:"Outside diameter in mm. Compared with roller gap for squeeze and opening width for clearance.",
   approach_m_s:"Speed toward the roller in m/s. A faster approach needs more roller surface speed.",
-  shape:"Piece geometry, such as sphere. Choose the same wording as an archive example to match it.",
+  shape:"Choose a catalog shape or type your own. Other uses marks shapes seen only in other families. Similarity also considers other fields. Use the Game piece filter in Research for a specific piece.",
   orientation:"How the piece faces the mechanism at contact. Try a suggestion from the archive.",
   contact:"Where or how the mechanism touches the piece. Matching shape alone may miss a different pickup method.",
   compliance:"How readily the piece deforms. Compare pieces with similar behaviour under compression.",
