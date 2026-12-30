@@ -32,10 +32,11 @@
       <details class="wb-help" id="start-here" name="route">
         <summary>Help</summary>
         <div class="help-body">
-          <h3>Explore example searches</h3>
-          <p>Open Define to load an example and set your limits. Research finds similar robots. Design sets optional stress bounds, searches hardware and opens the adjustable model. Compare shows trade-offs and pinned evidence. Test compares measurements with predictions. Decide records your choice and risks. Robot combines selected cases into one scoring cycle. Visit any workspace in any order.</p>
-          <p>Search examples replace the archive targets only. Your model, filters and pins stay in place.</p>
+          <h3>Try a search in your current project</h3>
+          <p>These searches change only the measurements you’re looking for and their tolerances. Your design and pins stay in place.</p>
           <div id="queries" role="group" aria-label="Example searches"></div>
+          <h3>Explore the workbench</h3>
+          <p>Start a sample project in Define or edit the task there. Research finds similar robots. Design lets you try hardware and check the model. Compare shows trade-offs and pinned evidence. Test compares measurements with predictions. Decide records your choice and risks. Robot combines selected cases into one scoring cycle.</p>
           <div class="help-topics">
             <div><h3>Check Agent FRC compatibility before exchanging files</h3>
               <p>Before exchanging files, use the latest agent-frc. In the plugin folder run <code>node scripts/design-fit.mjs capabilities</code>. Look for guided-project/v1, concept-revision, shortlist, template and recover. If the command fails, check plugin.json.</p>
@@ -56,9 +57,8 @@
     </nav>
     <section id="define" data-step>
       <div id="examples">
-        <div class="wb-row"><h2>What must the mechanism do?</h2><button id="reset">Reset example</button></div>
-        <p>Choose a mechanism below to load an example with the task and hardware filled in. This replaces your edits and pins. To keep a copy, use <strong>Export study</strong> first.</p>
-        <div id="families" role="group" aria-label="Load example"></div>
+        <div class="wb-row"><h2>Try a sample project</h2><button id="reset">Reset sample</button></div>
+        <div id="families" role="group" aria-label="Choose a sample project"></div>
       </div>
       <div class="wb-search">
         <div id="brief" class="sheet trade-box"></div>
