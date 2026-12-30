@@ -150,9 +150,29 @@ function load(input) {
   notify();
   render();
 }
+let sampleSnapshot;
 function preset(kind) {
   const scenario = structuredClone(db.presets[kind]);
   load({schema:"workbench/v1",scenario,project:exampleProject(scenario)});
+  sampleSnapshot = JSON.stringify(state);
+}
+function chooseSample(kind) {
+  const pending = $("workspace").querySelector('[aria-invalid="true"],[data-pending]');
+  if (!pending && JSON.stringify(state) === sampleSnapshot) return preset(kind);
+  const modal=el(document.querySelector(".bench"),"dialog",null,"sheet trade-box impact");
+  modal.setAttribute("aria-labelledby","sample-title");
+  el(modal,"h2","Load the "+label(kind)+" sample?").id="sample-title";
+  el(modal,"p","This replaces your current project, including your edits and pinned robots.");
+  if (pending) el(modal,"p","To keep your changes, cancel and finish editing before you export.");
+  const actions=el(modal,"div",null,"wb-row");
+  button(actions,"Cancel",()=>modal.close());
+  if (!pending) button(actions,"Export study and load sample",()=>{saveStudy(false); modal.close("load");});
+  button(actions,"Replace project",()=>modal.close("load"));
+  modal.onclose=()=>{
+    modal.remove();
+    if (modal.returnValue==="load") preset(kind);
+  };
+  modal.showModal();
 }
 function render() {
   document.querySelector(".decision-status")?.remove();
@@ -1434,7 +1454,7 @@ async function start() {
   new MutationObserver(guard).observe($("workspace"),{
     attributes:true,attributeFilter:["aria-invalid","data-pending"],childList:true,subtree:true
   });
-  for (const kind in db.presets) button($("families"),kind,()=>preset(kind));
+  for (const kind in db.presets) button($("families"),kind,()=>chooseSample(kind));
   for (const query of exampleQueries) {
     const b = button($("queries"),query.name,()=>{
       $("start-here").open = false;
@@ -1483,7 +1503,7 @@ async function start() {
       $("url").select();
     }
   };
-  $("reset").onclick = ()=>preset(state.scenario.mechanism);
+  $("reset").onclick = ()=>chooseSample(state.scenario.mechanism);
   const bar = document.querySelector(".bar");
   const menu = button(bar,"Menu",()=>menu.setAttribute("aria-expanded",bar.classList.toggle("expanded")));
   menu.className = "wb-menu";

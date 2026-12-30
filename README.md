@@ -34,7 +34,9 @@ Visit [the local workbench](http://127.0.0.1:8765/workbench/). All calculations 
 
 **Research a design question.** Start with a measurable requirement such as recovery within 0.33 seconds. [Find evidence, compare hardware and plan a test](docs/workbench.md#design-inputs). Keep a private **Export study** file for [Agent FRC review](docs/workbench.md#guided-hardware-search).
 
-Use **Define** to choose a fresh mechanism. **Help** groups example searches, file handling and compatibility guidance. **Intake calibration** opens historical model checks. **Arm response** and **Elevator base** open the matching evidence. These searches replace the target and companion bands while keeping the design, pins and filters. Restrictive filters can hide example robots. Export before switching mechanisms or resetting.
+In **Define**, choose a mechanism under **Try a sample project** to start with a filled-in task and hardware. Switching or resetting samples replaces the project. If you’ve made changes, the workbench asks before replacing them and offers to export a copy once edits are valid and applied.
+
+In **Help**, try a search within your current project. **Intake calibration** opens historical model checks. **Arm response** and **Elevator base** open matching evidence. These searches change the target measurements and tolerances while keeping your design, pins and other filters. Restrictive filters can hide example robots.
 
 **Define** sets a task and performance limits. **Research** finds precedents. **Design** varies hardware. **Compare** ranks eligible options and shows pins. **Test** records the prototype plan and evidence. **Decide** preserves the trade-off and open risks. Move freely between them.
 
