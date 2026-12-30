@@ -18,6 +18,8 @@ To search the [historical evidence](docs/historical-evidence.md), open **Researc
 python -B tools/motion.py performance lift-height-command --target 1.54 --margin 0.001 --include-unverified
 ```
 
+For a match example, search **playback shot gap** for **0.125 ± 0.01 s** and open **Other samples** on [Team 5172’s onboard volley](https://www.youtube.com/watch?v=AdzT63PTd1c&t=102s). The four gaps in this five-cell burst range from about 0.13 to 0.56 playback seconds. The narrow search finds one sample. Allow about 0.05 s per gap for frame spacing and blur. Editing speed is unknown. The separate playback climb and deployment filters also use video time. Check the start and end landmarks before comparing clips.
+
 - `data/robots/<year>/<team>.json`: one record per robot. `data/seasons/<year>.json`: the game.
 - `data/roster.json` stores the championship OPR ranking. [Season scoring](tools/roster/season.py) produces the [whole-season additions](data/added.json) and the separate [2020 early top 20](data/shortened.json), including the three curated overlaps.
 - `data/mechanism-types.json` lists design type IDs and their definitions. The site's **By design type** pages show examples across seasons and link to evidence.
@@ -394,6 +396,8 @@ Use the first ID in each row for `motion performance`. Additional `-min` and `-m
 | `trigger-delay` | s | s, ms | Delay from a trigger to the stated response. |
 | `position-95-time` | s | s, ms | Delay from a position command to the first sensor reading crossing 95% of the change from the initial position toward the goal. |
 | `prespin-95-time` | s | s, ms | From the pre-spin goal change to the first paired wheel readings at or above 95% of their respective goals. Not a settled-speed test. |
+| `playback-climb-time` | s | s, ms | Playback seconds from first visible chassis rise to the stated climb landmark in one continuous shot. Check the endpoint, camera motion and editing speed. |
+| `playback-deploy-time` | s | s, ms | Playback seconds from first visible mechanism motion to the stated deployed position in one continuous shot. Check load, camera motion and editing speed. |
 | `playback-shot-gap` | s | s, ms | Playback seconds between successive visible projectiles at a common landmark. Editing or slow motion can change this interval. |
 | `playback-transfer-time` | s | s, ms | Playback seconds from first visible mechanism contact to full capture or release of one piece in a continuous shot. Compare like directions and endpoint landmarks only. |
 

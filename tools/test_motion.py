@@ -153,6 +153,23 @@ class MotionTest(unittest.TestCase):
         self.assertTrue(all(v["approximate"] and "&t=44s" in v["fact"]["sources"][0]
                             for v in samples))
         self.assertNotIn(volley, find("performance shot-rate --target 2.5")["near"])
+        for key, example, target, marker in [
+            ("deploy-time", "2020-188/climber-deployment", .5, "&t=131s"),
+            ("climb-time", "2020-2338/chassis-lift", 1.8, "&t=143s"),
+        ]:
+            playback = "playback-" + key
+            hit = find(f"performance {playback} --target {target} --margin 0")["near"][example]
+            sample, = hit["reported"][playback]
+            self.assertTrue(sample["approximate"])
+            self.assertIn(marker, sample["fact"]["sources"][0])
+            self.assertEqual(hit["evidence"]["grade"], "C")
+            real = find(f"performance {key} --target {target} --margin 0")
+            self.assertFalse(any(example in group for group in real.values()))
+        gaps = find("performance playback-shot-gap --target .125 --margin 0")
+        onboard = gaps["near"]["2020-5172/onboard-volley"]["reported"]["playback-shot-gap"]
+        self.assertEqual([v["value_si_or_deg"] for v in onboard], [.125, .438, .167, .563])
+        self.assertTrue(all(v["approximate"] and "AdzT63PTd1c&t=102s" in v["fact"]["sources"][0]
+                            for v in onboard))
         pickup = find("performance playback-transfer-time --target .7 --margin 0")["near"]
         self.assertEqual(pickup["2018-2590/cube-pickup"]["evidence"]["grade"], "C")
         rpm = find("performance shooter-speed --target 2500 --margin 0")

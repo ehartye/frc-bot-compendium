@@ -24,11 +24,17 @@
       "url": "https://www.teamtitanium.org/robots",
       "read": "2026-12-30"
     },
-    "film18": {
+    "film45": {
       "publisher": "FIRSTRoboticsCompetition",
-      "title": "Greater Kansas City Regional final 3",
-      "url": "https://www.youtube.com/watch?v=w_smgtKPDa4&t=18s",
+      "title": "Greater Kansas City Regional qualification 58",
+      "url": "https://www.youtube.com/watch?v=z5t58N6sx1g&t=45s",
       "read": "2026-12-30"
+    },
+    "identity": {
+      "title": "Greater Kansas City Regional qualification 28",
+      "publisher": "FIRSTRoboticsCompetition",
+      "read": "2026-12-30",
+      "url": "https://www.youtube.com/watch?v=8vDxZHujjQw&t=19s"
     }
   },
   "story": {
@@ -81,32 +87,89 @@
       }
     },
     {
-      "name": "Truss approach",
-      "type": "Turning chassis",
+      "name": "Power port volley",
+      "type": "Stationary match burst",
       "does": [
-        "drive"
+        "deliver"
       ],
-      "pieces": [],
+      "pieces": [
+        "power-cell"
+      ],
       "serves": [],
       "facts": [
         {
-          "text": "At 0:18–0:22 a red robot with a green box frame emerges from behind the far truss leg and turns beside a loose yellow cell. Its green plates match the team photo.",
-          "basis": "inference",
+          "text": "From 0:46.1 to 0:48.9 the lower left view shows five yellow cells rising in succession from the green box frame toward the upper opening.",
+          "basis": "observer",
           "src": [
-            "film18",
+            "film45",
+            "identity",
             "photo"
           ]
+        },
+        {
+          "text": "About 0.666 playback seconds between cells 1 and 2. First sampled centers above the top red rim of the lower opening at 46.267 and 46.933 s. Frame spacing 0.033 s, allow about 0.07 s per gap for sampling and blur. Retiming unknown",
+          "basis": "observer",
+          "src": [
+            "film45"
+          ],
+          "value": 0.666,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.534 playback seconds between cells 2 and 3. First sampled centers above the top red rim of the lower opening at 46.933 and 47.467 s. Frame spacing 0.033 s, allow about 0.07 s per gap for sampling and blur. Retiming unknown",
+          "basis": "observer",
+          "src": [
+            "film45"
+          ],
+          "value": 0.534,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.566 playback seconds between cells 3 and 4. First sampled centers above the top red rim of the lower opening at 47.467 and 48.033 s. Frame spacing 0.033 s, allow about 0.07 s per gap for sampling and blur. Retiming unknown",
+          "basis": "observer",
+          "src": [
+            "film45"
+          ],
+          "value": 0.566,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.634 playback seconds between cells 4 and 5. First sampled centers above the top red rim of the lower opening at 48.033 and 48.667 s. Frame spacing 0.033 s, allow about 0.07 s per gap for sampling and blur. Retiming unknown",
+          "basis": "observer",
+          "src": [
+            "film45"
+          ],
+          "value": 0.634,
+          "unit": "s"
         }
       ],
       "design_types": [],
       "engineering": {
         "evidence": {
-          "grade": "E",
+          "grade": "C",
           "facts": [
             0
           ],
-          "reason": "Team 1986 is listed on red. The frame suggests Sitar, but the bumper number is washed out. Attribution is tentative and no pickup or speed is established."
-        }
+          "reason": "The green side plates and box frame match the team photo. Only 1986 appears on both the red alliance here and blue in qualification 28, where the same frame appears at 0:19 in the lower right view. Bumper digits blur. One burst cannot establish conversion rate or sustained cadence."
+        },
+        "metrics": [
+          {
+            "id": "playback-shot-gap",
+            "fact": 1
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 2
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 3
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 4
+          }
+        ]
       }
     }
   ],
@@ -125,11 +188,18 @@
         "hero": true
       },
       {
-        "what": "Greater Kansas City Regional final 3",
+        "what": "Greater Kansas City Regional qualification 58",
         "format": "video",
-        "url": "https://www.youtube.com/watch?v=w_smgtKPDa4&t=18s",
+        "url": "https://www.youtube.com/watch?v=z5t58N6sx1g&t=45s",
         "state": "opened",
-        "src": "film18"
+        "src": "film45"
+      },
+      {
+        "what": "Greater Kansas City Regional qualification 28",
+        "url": "https://www.youtube.com/watch?v=8vDxZHujjQw&t=19s",
+        "format": "video",
+        "state": "opened",
+        "src": "identity"
       }
     ],
     "documents": [
@@ -147,7 +217,8 @@
     "The Blue Alliance team and event results",
     "Team-season imagery",
     "Historical FRC community CAD index",
-    "Time-indexed playback of Greater Kansas City Regional final 3"
+    "Time-indexed playback of Greater Kansas City Regional qualification 58",
+    "Frame and alliance comparison with Greater Kansas City Regional qualification 28"
   ],
   "results": {
     "division": null,
