@@ -1,7 +1,7 @@
 <link rel="stylesheet" href="../physics.css">
 <link rel="stylesheet" href="workbench.css">
 <div class="bench">
-  <header class="wb-head">
+  <header id="files" class="wb-head">
     <div><div class="wb-kicker">Engineering</div><h1>Workbench</h1></div>
     <div class="wb-tools">
       <button id="open">Import</button><input type="file" accept=".json" id="file" hidden>
@@ -9,6 +9,11 @@
       <button id="share">Copy link</button>
     </div>
   </header>
+  <details class="wb-help"><summary>How to start, save and share</summary>
+    <p>Choose an example, edit the inputs, then compare gearing in Trade study. Check models tests historical estimates. Find evidence searches other robots. Pin up to three and open Compare. Switching examples or resetting replaces edits and pins. Export first to keep a copy.</p>
+    <p>Export study saves your private task, assumptions, pins, trade decision and any candidate identity. Set Before year under Find evidence for Agent FRC. Save fit JSON keeps just the task request and model. Import a request, study or design report up to 4 MiB to recalculate locally. Preliminary review also needs the original concept report.</p>
+    <p>Copy link includes your inputs, search, pins and trade settings. It leaves out the candidate and decision. Anyone with the link can read the included values. Verify sources before using them. A highlighted error pauses saving until fixed.</p>
+  </details>
   <div id="cad-handoff" hidden>
     <p>Export study keeps every axis. Agent FRC 0.203.0 accepts only the primary CAD filter. Set Before year to the design season for handoff.</p>
     <div class="wb-tools"><button id="single-axis"></button></div>
@@ -19,21 +24,40 @@
   <input id="url" aria-label="Shareable link" readonly hidden>
   <div id="workspace" hidden>
     <div id="families" role="group" aria-label="Load example"></div>
-    <div class="wb-nav"><span id="study"></span><a href="#checks">Check models ↓</a><a href="#search">Find evidence ↓</a><a href="#compare" id="jump">Compare (0)</a><button id="reset">Reset example</button></div>
+    <div class="wb-row"><span id="study"></span><button id="reset">Reset example</button></div>
+    <nav class="wb-nav" aria-label="Workbench sections">
+      <span id="active-design"></span>
+      <a href="#physics">Inputs</a><a href="#trade">Trade study</a><a href="#checks">Check models</a><a href="#search">Find evidence</a><a href="#compare" id="jump">Compare (0)</a>
+      <a href="#files">Files ↑</a>
+    </nav>
     <div id="physics"></div>
+    <section id="trade">
+      <div class="wb-kicker">Mechanism synthesis</div>
+      <h2>Trade study</h2>
+      <div id="trade-panel"></div>
+    </section>
     <section id="checks">
       <div class="wb-kicker">Historical performance</div>
       <div class="wb-row"><h2>Check models</h2><button id="example-check">Try intake · 175 ± 5 rad/s</button></div>
       <small class="muted">Try intake replaces the search target and companion bands. Your model, pins and evidence filters stay in place.</small>
+      <details class="wb-help"><summary>Which model am I checking?</summary>
+        <p>These are archive trials, independent of your proposal. Try intake sets a roller speed target of 175 radians per second with 5 on either side. A reading of 178 is inside. Use the smaller or larger tolerance to see how decisions change.</p>
+        <p>Observed comes from a recorded trial. Modeled uses historical assumptions. Corrected applies a multiplier learned from earlier trials. Held-out trials test that multiplier on later readings. Lower mean absolute error means closer predictions on average. A better count inside the band can hide larger errors. Inspect each trial before drawing conclusions.</p>
+      </details>
       <p id="check-scope"></p>
       <div id="check-cases"></div>
     </section>
     <section id="search">
       <div class="wb-kicker">Public archive</div><h2>Find evidence</h2>
+      <details class="wb-help"><summary>Search targets, filters and grades</summary>
+        <p>Task similarity compares your mechanism and piece. Choose a metric to search all families by a measured or reported value instead. The starting target is an archive example. Use ± in the same units, so 5 ± 1 includes 4 through 6. Optional companion targets compare additional properties. Only CAD axes require the same component and pose.</p>
+        <p>Before year excludes that year and later records. Show up to displays 1–20 results. Basis identifies who supplied the fact. Piece and design type narrow the archive. Clear filters restores task search across years and default grades. Pins remain available.</p>
+        <p>A means measured under stated conditions, B repeated success, C observed operation, D documented design and E inference. The default includes A–C. A grade applies to the mechanism. Check each source separately. Near uses the closest sample. Δ is actual minus target. A bound or overlapping interval leaves intermediate values unverified.</p>
+      </details>
       <div class="wb-search"><div class="sheet" id="controls"></div>
       <div><p id="summary" role="status"></p><div id="results"></div></div></div>
     </section>
-    <section id="compare"><div class="wb-kicker">Proposal &amp; references</div><h2>Compare</h2><div id="references"></div></section>
+    <section id="compare"><div class="wb-kicker">Proposal &amp; references</div><h2>Compare</h2><details class="wb-help"><summary>How do pins affect my model?</summary><p>On a narrow screen choose one pinned robot at a time under Compare with. Remove clears one pin. Try changes a model assumption and Adopt changes the requested task. Both recalculate and clear the prototype choice. Unknown means the archive lacks a comparable value. Verify the cited shaft, material, load and timing before reuse.</p></details><div id="references"></div></section>
   </div>
 </div>
 <script type="module" src="app.mjs"></script>
