@@ -89,6 +89,8 @@ class ArtifactTest(unittest.TestCase):
         self.run_import([marker, marker, marker])
         dist = self.root / "dist"
         shutil.copytree(build_site.ROOT / "site", self.root / "site")
+        (self.root / "docs").mkdir()
+        shutil.copy(build_site.ROOT / "docs/pickup-shot.json", self.root / "docs")
         with (patch.object(build_site, "ROOT", self.root), patch.object(build_site, "DIST", dist),
               self.assertRaises(SystemExit) as done):
             build_site.main()

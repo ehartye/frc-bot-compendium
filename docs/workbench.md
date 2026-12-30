@@ -37,6 +37,21 @@ The sticky section links show the active design and any separate archive search 
 
 Agent FRC 0.206.0 adds [review and refinement](https://github.com/ehartye/agent-frc/blob/main/docs/design-fit.md#mechanism-trade-studies). Use the handoff below and inspect `comparison` for fresh results. The adapter recomputes with the configured provider. No provider leaves the choice unverified. A revised preliminary model carries `conceptTrade` as context. Explicitly supply trade settings again for a new grid. Both repositories implement the same versioned policy in `trade.mjs`. Run `node tools/test_trade.mjs` and replay a private browser export through both stages when changing it.
 
+## Robustness and sensitivity
+
+1. Open **Design → Robustness · stress-test hardware**. Enable **Run combined stresses**. Enter percent deviations from nominal, 0–50 per input. Zero holds a factor fixed. Keep at least one active. These are synthetic assumptions. Replace them with measured bounds and record their origin.
+2. Choose **Apply and compare**. This clears the previous selection and trial evidence. Compare the nominal leader with **Show largest reserve**. The nominal score and Pareto labels still describe the original trade. The reserve comparison uses the smallest signed performance margin among samples of each fully screened design. Larger is better.
+3. Expand **Worst case and sensitivity**. A fragile design clears the nominal selection screen and fails at least one sample. Rejections take priority over unknown, conditional and screened cases. Within a status inspect the smallest margin, including unavailable results first. A positive margin can coexist with a clearance failure. Ranges include available values only. Arm travel remains conditional.
+4. Inspect and select a prototype with a reason. In **Test**, reproduce the worst combination and vary the top factor separately. In **Decide**, record your trade, risks and repeated measurements. A sampled screen cannot establish reliability between points.
+
+The worked shooter has 52 nominal passes among 192 designs and 44 clear all 144 conditions per design. Case 102 leads the nominal score with 0.28735 s of recovery margin left under stress. Case 152 retains 0.31156 s. Check the motor cost before choosing.
+
+The grid crosses nominal and adverse losses with both ends and the center of each tolerance. Relative losses multiply. Supply drop reduces both free speed and stall torque. Efficiency loss reduces transmission efficiency. Speed command error reduces free speed. Wear reduces friction on drive, transfer on shooter and available torque elsewhere. Check drive push separately because friction has no effect on unloaded speed. Build tolerance varies intake gap, arm length, turret inertia or effective radius. Piece or carried load varies intake diameter or mass. Turret has no modeled piece. These proxies exclude dynamic battery, controller, thermal and material behavior.
+
+Sensitivity ranks one factor at a time with others nominal. Failure status comes first, then largest absolute margin shift across its endpoints. The listed signed margin is for the adverse endpoint. Zero individual failures can hide a combined failure. Counts are deterministic, never probabilities.
+
+**Export study** keeps `project.robustness` privately. **Copy link** omits the entire hardware search, including stress bounds. **Save fit JSON** keeps the nominal request. [Agent FRC 0.210.0](https://github.com/ehartye/agent-frc/blob/main/docs/design-fit.md#robustness-and-sensitivity) generates `robustness/v1` with `suggest`. Review `search.rows[].stress` after importing. In preliminary design provide the revised project and replacement model together to repeat the screen. A missing provider leaves the search unverified.
+
 ## Historical checks
 
 **Check models** shows paired observations for the selected family. Roller angular speed and drive speed searches select their own family here. Before year, grades, evidence basis, piece and design type constrain the checks. The search result limit applies to ranked cards. A family without an eligible case shows its evidence gap.

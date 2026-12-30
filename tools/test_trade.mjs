@@ -62,3 +62,51 @@ for (const kind of Object.keys(criteria)) {
   }
   console.log(kind,report.eligible,report.rows.length,best.status);
 }
+
+import {exampleBounds} from '../site/workbench/project.mjs';
+for (const kind of Object.keys(criteria)) {
+  const s=JSON.parse(readFileSync('docs/fit/'+kind+'.json'));
+  const p=exampleProject(s);
+  const base=synthesis(s,p,calculate);
+  p.robustness=exampleBounds(kind);
+  const run=()=>synthesis(s,p,calculate);
+  const result=run();
+  assert.deepEqual(result,run());
+  assert.deepEqual(result.rows.map(r=>r.score),base.rows.map(r=>r.score));
+  const n=kind==='turret'?48:144;
+  assert.equal(result.robustness.samplesPerCase,n);
+  for (const {stress,score} of result.rows) {
+    assert.equal(Object.values(stress.counts).reduce((a,b)=>a+b),n);
+    assert.equal(stress.sensitivity.length,kind==='turret'?5:6);
+    if (stress.status==='screened') {
+      assert.equal(stress.counts.screened,n);
+      assert(score!==undefined && stress.minimum>=0);
+    } else assert(stress.reasons.length);
+    if (kind==='arm') assert.notEqual(stress.status,'screened');
+  }
+  const db={presets:{[kind]:s},needs:{[kind]:[]},text:['shape'],numeric:Object.keys(s.task),rows:[]};
+  const study={schema:'workbench/v1',scenario:s,project:p};
+  assert.deepEqual(restore(study,db).project,p);
+  for (const change of [{schema:'robustness/v2'},{voltage:-1},{wear:51},{control:null},{load:'5'},{screened:true}])
+    assert.throws(()=>grids(s,{...p,robustness:{...p.robustness,...change}}));
+  console.log(kind,result.robustness.screened,'screened under stress');
+  if (kind==='drive') {
+    p.profiles=[[6000,3]];
+    p.maxMotors=1;
+    p.axes.reduction=[6];
+    p.axes.radius_m=[.05];
+    p.limit=4.5;
+    s.task.drive_m_s=3;
+    p.robustness={schema:'robustness/v1',voltage:10,control:10,wear:0,tolerance:0,efficiency:0,load:0};
+    const row=run().rows[0];
+    assert.equal(row.stress.status,'fragile');
+    assert.deepEqual(row.stress.worst.change,{voltage:-10,control:-10});
+    assert(row.stress.sensitivity.every(t=>t.margin>0));
+    assert(Math.abs(row.stress.minimum-(row.value*.81-4.5))<1e-10);
+    p.robustness.voltage=p.robustness.control=0;
+    assert.throws(run);
+    p.robustness.efficiency=10;
+    p.axes.efficiency=[1e-9];
+    assert.equal(run().rows[0].stress.status,'unknown');
+  }
+}

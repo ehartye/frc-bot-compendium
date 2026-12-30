@@ -1,4 +1,4 @@
-import {exampleProject,synthesis} from "./project.mjs";
+import {exampleBounds,factors,exampleProject,synthesis} from "./project.mjs";
 import {guidance,outputs,explain} from "./help.mjs";
 import {criteria,compareTrade} from "./trade.mjs";
 import {checks, bandCounts, restore, ranked, compare, matchMetrics, metricMatch, defaultTolerance, hardware, siblings, bands, spans, exampleQueries, exampleFilters} from "./state.mjs";
@@ -794,6 +794,44 @@ function notes(root,key,name,hint) {
   input.oninput=()=>put(state.project,key,input.value.trim() || undefined);
 }
 
+const signed = x=>x===null?"unknown":(x>0?"+":"")+fmt(x);
+
+function stressRecord(host,row,report,expanded=false) {
+  const t=row.stress;
+  if (!t) return;
+  const info=report.robustness;
+  const range=t.ranges[report.metric];
+  const unit=report.label.match(/\((.+)\)$/)?.[1]??"ratio";
+  const marginText=x=>signed(x)+(x===null?"":" "+unit);
+  const summary=el(host,"div",null,"stress");
+  el(summary,"strong","Stress · "+t.status+" · smallest known margin "+marginText(t.minimum),
+    t.status==="screened"?"within":"outside");
+  el(summary,"small",report.label+" · "+(range?range.map(fmt).join(" to "):"unavailable"));
+  const box=el(summary,"details");
+  box.open=expanded;
+  el(box,"summary","Worst case and sensitivity");
+  const names=Object.entries(t.worst.change).map(([key,x])=>info.factors[key].label+" "+signed(x)+"%");
+  el(box,"p","Worst sampled case · "+(names.join(", ")||"nominal")+" · margin "+marginText(t.worst.margin));
+  el(box,"small",Object.entries(t.counts).map(([k,n])=>n+" "+k).join(" · "));
+  for (const reason of t.reasons) el(box,"small",reason,"outside");
+  el(box,"p","Isolate one factor at a time. Start with "+info.factors[t.sensitivity[0].key].label.toLowerCase()+".");
+  const peak=Math.max(...t.sensitivity.map(item=>item.impact))||1;
+  for (const {key,impact,status,percent,margin} of t.sensitivity) {
+    const line=el(box,"div",null,"effect");
+    el(line,"small",info.factors[key].label+" · "+(impact===null?"unknown shift":"shift "+fmt(impact)+" "+unit));
+    if (impact!==null) {
+      const bar=el(line,"meter");
+      bar.max=peak;
+      bar.value=impact;
+      bar.setAttribute("aria-label",info.factors[key].label+" margin shift");
+    }
+    el(line,"small",signed(percent)+"% · "+status+" · margin "+marginText(margin));
+  }
+  const other=el(box,"details");
+  el(other,"summary","Available output ranges");
+  for (const [k,v] of Object.entries(t.ranges)) el(other,"small",(outputs[k]??k)+" · "+v.map(fmt).join(" to "));
+}
+
 function projectPanels() {
   const {scenario:s,project:p} = state;
   const lesson=$("lesson"), grid=$("generator"), list=$("shortlist"), test=$("protocol"), decision=$("record");
@@ -815,7 +853,7 @@ function projectPanels() {
   const {rows,eligible,chosen} = report;
   const requirement = titleText+(dir>0?" ≥ ":" ≤ ")+fmt(p.limit);
   const conditional = rows.filter(r=>r.status==="conditional").length;
-  const count = (eligible-conditional)+"/"+rows.length+" pass"+(conditional?" · "+conditional+" conditional":"");
+  const count = (p.robustness?"nominal ":"")+(eligible-conditional)+"/"+rows.length+" pass"+(conditional?" · "+conditional+" conditional":"");
   $("active-design").append(" · "+requirement+" · ≤ "+p.maxMotors+" motors · "+count+(chosen?" · selected":""));
   sketch(s,report);
   el(lesson,"h3",(chosen?"Your prototype":eligible?"Leading estimate":"First rejected case")+" · "+label(s.mechanism));
@@ -848,6 +886,32 @@ function projectPanels() {
   const profiles=entry("Motor pairs · rpm / N·m",p.profiles.map(a=>a.join("/")).join(", "));
   const weight=entry("Performance weight (%)",p.weight);
   const axes=Object.entries(p.axes).map(([key,values])=>[key,entry(words(key),values.join(", "))]);
+  const bounds=el(panel,"details",null,"bounds");
+  bounds.open=!!p.robustness;
+  el(bounds,"summary","Robustness · stress-test hardware");
+  const enable=el(el(bounds,"label","Run combined stresses"),"input");
+  enable.type="checkbox";
+  enable.checked=!!p.robustness;
+  el(bounds,"p","Enter relative changes from nominal (0–50%). Zero holds a factor fixed. Replace the example bounds with measurements. Applying clears the choice and trial notes.");
+  const defaults=p.robustness??exampleBounds(s.mechanism);
+  const group=el(bounds,"div",null,"trade-inputs");
+  const limits=Object.entries(factors(s.mechanism)).map(([key,f])=>{
+    const input=entry(f.label+(f.both?" ±%":" · loss %"),defaults[key]);
+    group.append(input.parentElement);
+    el(input.parentElement,"small",f.fields.map(words).join(" + "));
+    input.type="number";
+    input.step="any";
+    input.min=0;
+    input.max=50;
+    input.disabled=!enable.checked;
+    return [key,input];
+  });
+  enable.onchange=()=>{
+    for (const [,input] of limits) input.disabled=!enable.checked;
+    enable.setAttribute("aria-invalid","true");
+    message.textContent="Apply or undo edits before using the new bounds.";
+  };
+  explain(bounds,"How do these proxies work?","Supply scales motor speed and torque together. Control reduces free speed. Wear reduces traction on a drive, transfer on a shooter and available torque elsewhere. Losses multiply. Tolerance varies the listed dimension or inertia. A turret has no modeled piece load. No dynamic battery, controller or wear model. Drive traction affects push, not the unloaded speed score.");
   const tips=el(panel,"details");
   el(tips,"summary","Units and assumptions");
   for (const [key] of axes) el(tips,"p",words(key)+" · "+guidance[key]);
@@ -858,6 +922,9 @@ function projectPanels() {
     try {
       const next=structuredClone(state);
       clearProjectChoice(next);
+      if (enable.checked) next.project.robustness={schema:"robustness/v1",
+        ...Object.fromEntries(limits.map(([k,input])=>[k,input.valueAsNumber]))};
+      else delete next.project.robustness;
       Object.assign(next.project,{weight:parse(weight.value),profiles:profiles.value.split(",").map(x=>x.split("/").map(parse)),
         axes:Object.fromEntries(axes.map(([k,input])=>[k,input.value.split(",").map(parse)]))});
       load(next);
@@ -869,6 +936,18 @@ function projectPanels() {
   el(list,"h2","Hardware · "+count);
   el(list,"p",requirement+" · "+rows.filter(r=>r.frontier).length+" Pareto options · "+(eligible?"Select a prototype, then compare it with pins below.":"Check rejection reasons. Revisit the task or try other hardware."));
   explain(list,"How are these ranked?","Positive margin means room to spare. Score scales margin and motor savings from worst to best within eligible cases. A tied criterion earns full credit. Performance earns up to "+p.weight+" points and fewer motors the rest. Pareto means no other case improves either without a loss. Conditional rows have open checks. Historical grades never affect the score.");
+  if (report.robustness) {
+    const {samplesPerCase,screened,largestReserve,advisory}=report.robustness;
+    el(list,"h3",screened+" of "+rows.length+" clear all "+samplesPerCase+" sampled conditions");
+    el(list,"p",(eligible?"Nominal leader · case "+(rows[0].index+1)+" is "+rows[0].stress.status+". ":"")+
+      (largestReserve===null?"No fully screened alternative. Revisit hardware or open checks.":"Largest reserve · case "+(largestReserve+1)+" among fully screened alternatives."));
+    explain(list,"What can I conclude?",advisory+" The grid combines nominal and every active endpoint. Worst prioritizes rejection, unknowns, then conditional cases and smallest margin. Ranges omit unavailable values. Fragile means an eligible design fails under stress. Bars show the largest absolute one-factor margin shift, with failures first. Check the adverse endpoint beside each bar. Scores and Pareto labels remain nominal.");
+    if (largestReserve!==null) button(list,"Show largest reserve",()=>{
+      const pos=rows.findIndex(r=>r.index===largestReserve);
+      show(Math.floor(pos/6)*6);
+      jumpTo(cards.children[pos%6]);
+    });
+  } else link(list,"Set stress bounds in Design","#design");
   const reasons = new Map();
   for (const row of rows) for (const gap of row.failed) reasons.set(gap,(reasons.get(gap)??0)+1);
   if (reasons.size) {
@@ -889,6 +968,8 @@ function projectPanels() {
       el(card,"p",titleText+" · "+(row.value===null?"unknown":fmt(row.value)+" · margin "+fmt(row.margin)));
       for (const k of Object.keys(p.axes)) if (k!=="reduction") el(card,"small",words(k)+" · "+fmt(i[k]));
       for (const gap of [...row.failed,...row.unknown]) el(card,"small",gap,"outside");
+      if (row.index===report.robustness?.largestReserve) el(card,"strong","Largest sampled reserve");
+      stressRecord(card,row,report);
       const detail=el(card,"details");
       el(detail,"summary","Case "+(row.index+1)+" · inspect"+(row.score===undefined?"":" or select"));
       for (const [k,v] of Object.entries(row.outputs)) if (k!==metric) el(detail,"small",(outputs[k]??k)+" · "+fmt(v));
@@ -920,6 +1001,10 @@ function projectPanels() {
   const summary=chosen?"Case "+(chosen.index+1)+" · "+chosen.status+" · "+requirement+" · predicted "+fmt(chosen.value):"No prototype selected. Inspect an eligible case in Compare.";
   el(test,"strong",summary);
   el(test,"p",testText+" Check "+requirement+" at the requested load. Record repeated measurements, instrumentation and failure conditions.");
+  if (chosen?.stress) {
+    el(test,"p","Reproduce the worst sampled combination, then isolate each factor. Compare repeated measurements with "+requirement+".");
+    stressRecord(test,chosen,report,true);
+  }
   notes(test,"plan","Prototype plan","Fixture, load, repetitions and stop conditions");
   notes(test,"evidence","Trial evidence","Results and source, or what remains unmeasured");
   link(test,"Review decision →","#decide");
@@ -927,6 +1012,7 @@ function projectPanels() {
   el(record,"strong",summary);
   if (chosen) {
     el(record,"p",Object.entries(chosen.inputs).map(([k,v])=>words(k)+" "+fmt(v)).join(" · "));
+    stressRecord(record,chosen,report,true);
     el(record,"p","Trade-off · "+p.choice.reason);
     precedents(record,chosen,lead);
     for (const gap of chosen.unknown) el(record,"p",gap);
@@ -986,6 +1072,8 @@ function jumpTo(target) {
     }
     if (target.closest('#manual')) $('manual').open=true;
   }
+  // Selection can wrap the sticky summary before ResizeObserver runs.
+  document.documentElement.style.setProperty("--tool-height",document.querySelector(".wb-nav").offsetHeight+"px");
   target.tabIndex = -1;
   target.focus({preventScroll:true});
   target.scrollIntoView({behavior:"instant"});
