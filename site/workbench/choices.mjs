@@ -31,14 +31,14 @@ export function checkChoices(key,values) {
 
 export function parseSheet(key,text) {
   const lines=text.trim().split(/\r?\n/);
-  const cells=line=>line.split(/\s*[,\t;]\s*| +/).map(number);
+  const cells=line=>line.split(/ *[,\t;] *| +/).map(number);
   return key==="profiles"
     ? text.includes("/") ? text.trim().split(/[,;\n]+/).map(v=>v.split("/").map(number)) : lines.map(cells)
     : lines.flatMap(cells);
 }
 
 // Keep the draft in the controls. Only checked, validated numbers reach the study.
-export function choices(panel,axes,maxMotors,{el,button}) {
+export function choices(panel,axes,maxMotors,{el,button},pending) {
   const guided=maxMotors!==undefined, limit=guided?256:64;
   const layout=el(panel,"div",null,"choice-layout");
   const meter=el(layout,"aside",null,"case-meter");
@@ -55,15 +55,22 @@ export function choices(panel,axes,maxMotors,{el,button}) {
     "Each motor type counts once. We try one motor through your cap for every type. Set the cap in Define.":
     "Try every checked gear ratio with every checked motor count. Choose 2–64 combinations."));
   const breakdown=el(why,"div");
+  // A sticky phone preview expands in the normal flow to leave the controls accessible.
+  why.ontoggle=()=>{
+    if (why.open) meter.scrollIntoView({block:"nearest",behavior:"instant"});
+  };
   const editor=el(layout,"div",null,"choice-editor");
   const fields=[];
-  const pending=()=>{
-    panel.dataset.pending="";
-    panel.dispatchEvent(new Event("draft"));
-  };
+  editor.addEventListener("focusin",event=>{
+    if (getComputedStyle(meter).position==="sticky" &&
+        event.target.getBoundingClientRect().top<meter.getBoundingClientRect().bottom &&
+        editor.getBoundingClientRect().left===meter.getBoundingClientRect().left)
+      event.target.scrollIntoView({block:"center",behavior:"instant"});
+  });
+
   function refresh() {
     const factors=guided?[maxMotors]:[];
-    const names=guided?[maxMotors+" motor counts"]:[];
+    const names=guided?["Motor counts ("+maxMotors+")"]:[];
     let first;
     const data={};
     for (const {key,list,error,counter,paste} of fields) {
@@ -74,17 +81,17 @@ export function choices(panel,axes,maxMotors,{el,button}) {
       });
       data[key]=values;
       factors.push(values.length);
-      names.push(values.length+" "+choiceName(key).split(" (")[0].toLowerCase());
+      names.push(choiceName(key).split(" (")[0]+" ("+values.length+")");
       counter.textContent=values.length+" selected";
       error.textContent=checkChoices(key,values);
       list.toggleAttribute("data-error",!!error.textContent);
       if (paste.value.trim()) first??=paste;
-      if (error.textContent) first??=list.querySelector("input");
+      if (error.textContent) first??=list.querySelector("input:checked") ?? list.querySelector("input") ?? list.parentElement.querySelector("button");
     }
     const size=factors.reduce((a,b)=>a*b,1);
     const range=size>limit?"Over by "+(size-limit)+". Uncheck a choice to reduce the total.":
       !guided && size===1?"Select at least two combinations.":"";
-    total.textContent=size+" / "+limit+" combinations";
+    total.textContent="Preview · "+size+" / "+limit+" combinations";
     equation.textContent=factors.join(" × ")+" = "+size;
     breakdown.textContent=names.join(" × ");
     warning.textContent=first ? (first.tagName==="TEXTAREA"?"Use the pasted values or clear them.":"Check the highlighted choices.") : range;
@@ -178,7 +185,7 @@ export function choices(panel,axes,maxMotors,{el,button}) {
       changed();
       list.firstChild.firstChild.focus();
     });
-    button(advanced,"Clear paste",()=>{paste.value="";paste.oninput();paste.focus()});
+    button(advanced,"Clear paste",()=>{paste.value="";paste.oninput();paste.focus();});
     fields.push({key,list,error,counter,paste});
   }
   refresh();
@@ -187,6 +194,7 @@ export function choices(panel,axes,maxMotors,{el,button}) {
     if (!first) return data;
     if (first.closest("details")) first.closest("details").open=true;
     first.focus();
+    first.scrollIntoView({block:"center",behavior:"instant"});
     return null;
   };
 }

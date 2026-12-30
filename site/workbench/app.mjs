@@ -661,6 +661,19 @@ function withoutChoice() {
   return next;
 }
 
+function settingError(inputs,message) {
+  let first;
+  for (const input of inputs) {
+    input.removeAttribute("aria-invalid");
+    if (!input.disabled && (!input.value || !input.validity.valid)) {
+      input.setAttribute("aria-invalid","true");
+      first??=input;
+    }
+  }
+  if (first) message.textContent=first.min==="0" ? "Enter a percentage from 0 to "+first.max+"." : "Enter a positive performance limit.";
+  return first;
+}
+
 function tradePanel() {
   const host = $("trade-panel");
   host.replaceChildren();
@@ -675,11 +688,12 @@ function tradePanel() {
   const readTrade=choices(panel,{
     reduction:trade?[].concat(s.model.reduction):[...new Set([Number(fmt(ratio/2)),ratio,Number(fmt(ratio*2))])],
     motors:trade?[].concat(s.model.motors):[...new Set([Math.max(1,Math.floor(base.motors/2)),base.motors,base.motors+1])]
-  },undefined,{el,button});
-  panel.addEventListener("draft",()=>{
+  },undefined,{el,button},pending);
+  function pending(){
+    panel.dataset.pending="";
     output.hidden=true;
     message.textContent="Generate alternatives or undo edits to keep the current study.";
-  });
+  }
   const grid = el(panel,"div",null,"trade-inputs");
   function entry(name,value,type="text") {
     const label = el(grid,"label",name);
@@ -687,19 +701,25 @@ function tradePanel() {
     input.type = type;
     input.value = value;
     input.oninput = ()=>{
-      input.setAttribute("aria-invalid","true");
-      output.hidden = true;
-      message.textContent = "Generate again to apply edits or undo to keep the current study.";
+      pending();
+      validateSettings();
     };
     return input;
   }
   const limit = entry(title+(dir>0 ? " ≥" : " ≤"),trade?.limit ?? (s.mechanism==="climber" ? s.task.climb_s : s.mechanism==="drive" ? s.task.drive_m_s : null) ?? defaultLimit,"number");
   const weight = entry("Performance weight (%)",trade?.weight ?? 60,"number");
   limit.step = weight.step = "any";
+  limit.min=Number.MIN_VALUE;
+  limit.max=1e9;
+  weight.min=0;
+  weight.max=100;
+  const validateSettings=()=>settingError([limit,weight],message);
   const actions = el(panel,"div",null,"wb-row");
   button(actions,"Generate alternatives",()=>{
     const data=readTrade();
     if (!data) return;
+    const invalid=validateSettings();
+    if (invalid) { invalid.focus(); return; }
     try {
       const model = {...base,...data};
       const trade = {schema:"trade-study/v1",limit:limit.valueAsNumber,weight:weight.valueAsNumber};
@@ -913,7 +933,7 @@ function projectPanels() {
   const requirement = titleText+(dir>0?" ≥ ":" ≤ ")+fmt(p.limit);
   const conditional = rows.filter(r=>r.status==="conditional").length;
   const count = (p.robustness?"nominal ":"")+(eligible-conditional)+"/"+rows.length+" pass"+(conditional?" · "+conditional+" conditional":"");
-  $("active-design").append(" · "+requirement+" · ≤ "+p.maxMotors+" motors · "+count+(chosen?" · selected":""));
+  $("active-design").append(" · "+requirement+" · ≤ "+p.maxMotors+" motors · Applied "+count+(chosen?" · selected":""));
   sketch(s,report);
   el(lesson,"h3",(chosen?"Your prototype":eligible?"Leading estimate":"First rejected case")+" · "+label(s.mechanism));
   el(lesson,"p",{
@@ -928,24 +948,28 @@ function projectPanels() {
   el(lesson,"p","Motor profiles are assumptions. Research similar tasks, change the hardware in Design and inspect the ranking in Compare. Test and Decide keep your private notes.");
   link(lesson,"Find precedents →","#research");
   const panel = el(grid,"div",null,"sheet trade-box");
-  el(panel,"h3","Design inputs");
-  el(panel,"p","Check the values to try together. Edit a number or add your own. Only checked choices go into the study.");
-  const readDesign=choices(panel,{profiles:p.profiles,...p.axes},p.maxMotors,{el,button});
-  panel.addEventListener("draft",()=>{
+  el(panel,"p","Check the values to try together. Edit or add numbers, then apply to compare. Unchecked choices drop out when you apply.");
+  const readDesign=choices(panel,{profiles:p.profiles,...p.axes},p.maxMotors,{el,button},pending);
+  function pending(){
+    panel.dataset.pending="";
     message.textContent="Apply or undo edits. Other workspaces still show the saved search.";
-  });
+  }
   const form = el(panel,"div",null,"trade-inputs");
   function entry(name,value) {
     const wrap = el(form,"label",name);
     const input = el(wrap,"input");
     input.value=value;
     input.oninput=()=>{
-      input.setAttribute("aria-invalid","true");
-      message.textContent="Apply or undo edits. Other workspaces still show the saved search.";
+      pending();
+      validateSettings();
     };
     return input;
   }
   const weight=entry("Performance weight (%)",p.weight);
+  weight.type="number";
+  weight.step="any";
+  weight.min=0;
+  weight.max=100;
   el(weight.parentElement,"small","Give performance 0–100 points. The rest reward fewer motors.");
   const bounds=el(panel,"details",null,"bounds");
   bounds.open=!!p.robustness;
@@ -967,19 +991,21 @@ function projectPanels() {
     input.disabled=!enable.checked;
     return [key,input];
   });
+  const validateSettings=()=>settingError([weight,...limits.map(([,input])=>input)],message);
   enable.onchange=()=>{
     for (const [,input] of limits) input.disabled=!enable.checked;
-    enable.setAttribute("aria-invalid","true");
-    message.textContent="Apply or undo edits before using the new bounds.";
+    pending();
+    validateSettings();
   };
   explain(bounds,"How do these proxies work?","Supply scales motor speed and torque together. Control reduces free speed. Wear reduces traction on a drive, transfer on a shooter and available torque elsewhere. Losses multiply. Tolerance varies the listed dimension or inertia. A turret has no modeled piece load. No dynamic battery, controller or wear model. Drive traction affects push, not the unloaded speed score.");
   el(panel,"p","Applying clears your prototype choice and trial notes. Export first to keep the current study.");
   const message=el(panel,"p",null,"wb-error");
   message.setAttribute("role","status");
-  const parse=v=>v.trim()?Number(v):NaN;
   button(panel,"Apply and compare",()=>{
     const data=readDesign();
     if (!data) return;
+    const invalid=validateSettings();
+    if (invalid) { invalid.focus(); return; }
     const {profiles,...axes}=data;
     try {
       const next=structuredClone(state);
@@ -987,7 +1013,7 @@ function projectPanels() {
       if (enable.checked) next.project.robustness={schema:"robustness/v1",
         ...Object.fromEntries(limits.map(([k,input])=>[k,input.valueAsNumber]))};
       else delete next.project.robustness;
-      Object.assign(next.project,{weight:parse(weight.value),profiles,axes});
+      Object.assign(next.project,{weight:weight.valueAsNumber,profiles,axes});
       load(next);
       jumpTo($("compare"));
     } catch(err) { message.textContent=err.message; }

@@ -278,6 +278,7 @@ html:has(.bench) { scroll-padding-top:calc(var(--tool-height, 5rem) + .5rem); }
 .case-tiles i { aspect-ratio:1; border-radius:2px; background:var(--line-deep); }
 .case-tiles [data-on] { background:var(--gold); }
 .case-meter strong { font:800 1.02rem var(--body); }
+.case-meter[data-error] strong { color:var(--gold); }
 .case-product { font:500 .79rem/1.5 var(--mono); margin-top:.3rem; }
 .case-warning:not(:empty) { font-weight:700; color:var(--gold); margin-top:.35rem; }
 .bench .case-meter summary { color:var(--gold); margin:0; }

@@ -28,6 +28,10 @@ python -m http.server 8765 --bind 127.0.0.1 --directory dist
 
 Visit [the local workbench](http://127.0.0.1:8765/workbench/). All calculations and searches run in the browser. The local build needs HTTP for modules and JSON. Only serve `dist/`. Keep private studies outside it.
 
+**Learn how it works.** Try the Shooter example. In **Compare**, check why 40° shots fail. In **Design**, uncheck 40° and watch the preview drop from 192 combinations to 128. Choose **Apply and compare**. Why do the same 52 still pass?
+
+**Research a design question.** Start with a measurable requirement such as recovery within 0.33 seconds. [Find evidence, compare hardware and plan a test](docs/workbench.md#design-inputs). Keep a private **Export study** file for [Agent FRC review](docs/workbench.md#guided-hardware-search).
+
 Use **Define** to choose a fresh mechanism or **Start here** to run a saved example search. **Intake calibration** opens historical model checks. **Arm response** and **Elevator base** open the matching evidence. These searches replace the target and companion bands while keeping the design, pins and filters. Restrictive filters can hide example robots. Export before switching mechanisms or resetting.
 
 **Define** sets a task and performance limits. **Research** finds precedents. **Design** varies hardware. **Compare** ranks eligible options and shows pins. **Test** records the prototype plan and evidence. **Decide** preserves the trade-off and open risks. Move freely between them.
