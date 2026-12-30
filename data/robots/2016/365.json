@@ -1,0 +1,103 @@
+{
+  "id": "2016-365",
+  "season": 2016,
+  "team": "365",
+  "team_name": "Miracle Workerz",
+  "robot_name": "CAMOELOT",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 365 in 2016",
+      "url": "https://www.thebluealliance.com/team/365/2016",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Galileo Division 2016",
+      "url": "https://www.thebluealliance.com/event/2016gal",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Photograph linked from The Blue Alliance",
+      "title": "Team 365 in 2016, green arm raised above blue bumpers",
+      "url": "https://i.imgur.com/SMFPUy6l.jpg",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "44-17-1 in official play. Seeded 3 in Galileo. Ranked 14 by pooled championship division OPR (67.02).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Raised arm",
+      "does": [
+        "position"
+      ],
+      "type": "belt along an inclined support",
+      "facts": [
+        {
+          "text": "Two green members rise diagonally across the chassis. A wide green belt wraps around the upper shaft between pale side plates.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single image supports the visible layout. Motion and performance remain unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 365 in 2016, green arm raised above blue bumpers",
+        "url": "https://i.imgur.com/SMFPUy6l.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://i.imgur.com/SMFPUy6l.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Galileo",
+    "division_opr": 67.02,
+    "opr_rank": 14,
+    "record": "44-17-1",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

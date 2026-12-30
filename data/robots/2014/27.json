@@ -1,0 +1,119 @@
+{
+  "id": "2014-27",
+  "season": 2014,
+  "team": "27",
+  "team_name": "Team RUSH",
+  "robot_name": null,
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 27 in 2014",
+      "url": "https://www.thebluealliance.com/team/27/2014",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Archimedes Division 2014",
+      "url": "https://www.thebluealliance.com/event/2014arc",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "stingray27 on Chief Delphi",
+      "title": "Team 27 in 2014, yellow arms reaching over a blue ball",
+      "url": "https://www.chiefdelphi.com/t/pic-team-rush-27-2014-robot/168120",
+      "read": "2026-12-30"
+    },
+    "still": {
+      "publisher": "Video linked from The Blue Alliance",
+      "title": "Team 27 in 2014, illuminated uprights and red bumpers in the foreground at the Indiana Robotics Invitational",
+      "url": "https://www.youtube.com/watch?v=myTeOhAZmkE",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "65-20-0 in official play. Seeded 3 in Archimedes. Ranked 5 by pooled championship division OPR (118.29).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Ball intake",
+      "does": [
+        "acquire",
+        "retain"
+      ],
+      "type": "extended arm with a roller head",
+      "facts": [
+        {
+          "text": "A long yellow arm holds rollers against the top of a blue ball outside the bumper. A second ball sits directly over the chassis.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single image supports the visible layout. Motion and performance remain unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 27 in 2014, illuminated uprights and red bumpers in the foreground at the Indiana Robotics Invitational",
+        "url": "https://www.youtube.com/watch?v=myTeOhAZmkE",
+        "format": "image",
+        "state": "opened",
+        "src": "still",
+        "kind": "robot-photo",
+        "img": "https://i.ytimg.com/vi/myTeOhAZmkE/hq1.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Archimedes",
+    "division_opr": 118.29,
+    "opr_rank": 5,
+    "record": "65-20-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

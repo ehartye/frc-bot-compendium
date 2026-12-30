@@ -1,0 +1,133 @@
+{
+  "id": "2015-1114",
+  "season": 2015,
+  "team": "1114",
+  "team_name": "Simbotics",
+  "robot_name": "Simbot SideSwipe",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 1114 in 2015",
+      "url": "https://www.thebluealliance.com/team/1114/2015",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Curie Division 2015",
+      "url": "https://www.thebluealliance.com/event/2015cur",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Photograph linked from The Blue Alliance",
+      "title": "Team 1114 in 2015, red frame with central mast extended",
+      "url": "https://i.imgur.com/wPl82gNl.jpg",
+      "read": "2026-12-30"
+    },
+    "cad1": {
+      "title": "Team 1114 2015 CAD listing: Comp Robot",
+      "url": "https://cad.onshape.com/documents/f8c96bc37b598eec98404ca7/w/a1daea649c8f6d8488f7418c/e/6fd96669340361803481b6cb",
+      "publisher": "cad.onshape.com",
+      "read": "2026-12-30"
+    },
+    "cad2": {
+      "title": "Team 1114 2015 CAD listing: Comp Robot",
+      "url": "https://grabcad.com/library/simbotics-frc-1114-2015-competition-robot-simbot-sideswipe-1",
+      "publisher": "grabcad.com",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "Season qualification average of 180.73. Seeded 2 in Curie. Ranked 7 by pooled championship division OPR (109.88). Played on Einstein.",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Central mast",
+      "does": [
+        "structure"
+      ],
+      "type": "cross-braced upright",
+      "facts": [
+        {
+          "text": "A narrow red mast rises between two shorter side assemblies. Diagonal braces form an X between the vertical rails.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single image supports the visible layout. Motion and performance remain unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [
+      {
+        "what": "Comp Robot",
+        "url": "https://cad.onshape.com/documents/f8c96bc37b598eec98404ca7/w/a1daea649c8f6d8488f7418c/e/6fd96669340361803481b6cb",
+        "format": "Onshape",
+        "state": "listed",
+        "src": "cad1"
+      },
+      {
+        "what": "Comp Robot",
+        "url": "https://grabcad.com/library/simbotics-frc-1114-2015-competition-robot-simbot-sideswipe-1",
+        "format": "STEP/IGES",
+        "state": "listed",
+        "src": "cad2"
+      }
+    ],
+    "graphics": [
+      {
+        "what": "Team 1114 in 2015, red frame with central mast extended",
+        "url": "https://i.imgur.com/wPl82gNl.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://i.imgur.com/wPl82gNl.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Curie",
+    "division_opr": 109.88,
+    "opr_rank": 7,
+    "record": "180.73",
+    "einstein": {
+      "division": "Curie",
+      "role": "1st pick"
+    },
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

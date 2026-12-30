@@ -1,0 +1,115 @@
+{
+  "id": "2014-1625",
+  "season": 2014,
+  "team": "1625",
+  "team_name": "Winnovation",
+  "robot_name": null,
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 1625 in 2014",
+      "url": "https://www.thebluealliance.com/team/1625/2014",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Archimedes Division 2014",
+      "url": "https://www.thebluealliance.com/event/2014arc",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Vanderlavanski on Chief Delphi",
+      "title": "Team 1625 in 2014, red ball cradled between upright guides",
+      "url": "https://www.chiefdelphi.com/t/pic-frc-team-1625-2014-robot/172096",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "40-10-1 in official play. Seeded 23 in Archimedes. Ranked 14 by pooled championship division OPR (99.68). Played on Einstein.",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Ball cradle",
+      "does": [
+        "retain"
+      ],
+      "type": "corner posts and rollers",
+      "facts": [
+        {
+          "text": "The red ball rests between four posts. A transverse shaft with green wheels meets the lower side of the ball.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single image supports the visible layout. Motion and performance remain unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 1625 in 2014, red ball cradled between upright guides",
+        "url": "https://www.chiefdelphi.com/t/pic-frc-team-1625-2014-robot/172096",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://www.chiefdelphi.com/uploads/default/optimized/3X/a/e/ae0fd46b3ebbb12c4a6b5b725a84c5a46ea96ef8_2_768x1024.jpeg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Archimedes",
+    "division_opr": 99.68,
+    "opr_rank": 14,
+    "record": "40-10-1",
+    "einstein": {
+      "division": "Archimedes",
+      "role": "1st pick"
+    },
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

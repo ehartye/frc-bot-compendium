@@ -1,0 +1,106 @@
+{
+  "id": "2015-2481",
+  "season": 2015,
+  "team": "2481",
+  "team_name": "Roboteers",
+  "robot_name": "Ms. Stac-man",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 2481 in 2015",
+      "url": "https://www.thebluealliance.com/team/2481/2015",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Tesla Division 2015",
+      "url": "https://www.thebluealliance.com/event/2015tes",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "barn34 on Chief Delphi",
+      "title": "Team 2481 in 2015, tall frame beside stacks topped with recycling containers",
+      "url": "https://www.chiefdelphi.com/t/pic-1-second-away-from-236-points/142904",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "Season qualification average of 146.22. Seeded 1 in Tesla. Ranked 9 by pooled championship division OPR (108.92).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Stacking frame",
+      "does": [
+        "retain"
+      ],
+      "type": "side guides surrounding a stack",
+      "facts": [
+        {
+          "text": "Slim uprights run along either side of a stack of gray totes. A green recycling container sits just above the number plate.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "tote",
+        "container"
+      ],
+      "serves": [],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single image supports the visible layout. Motion and performance remain unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 2481 in 2015, tall frame beside stacks topped with recycling containers",
+        "url": "https://www.chiefdelphi.com/t/pic-1-second-away-from-236-points/142904",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://www.chiefdelphi.com/uploads/default/original/3X/9/d/9d936e50e43de82c49a1132e9f865113ece443c6.jpeg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Tesla",
+    "division_opr": 108.92,
+    "opr_rank": 9,
+    "record": "146.22",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

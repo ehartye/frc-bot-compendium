@@ -1,0 +1,107 @@
+{
+  "id": "2015-2836",
+  "season": 2015,
+  "team": "2836",
+  "team_name": "Team Beta",
+  "robot_name": null,
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 2836 in 2015",
+      "url": "https://www.thebluealliance.com/team/2836/2015",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Galileo Division 2015",
+      "url": "https://www.thebluealliance.com/event/2015gal",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Connor_McBride on Chief Delphi",
+      "title": "Team 2836 partially obscured behind Team 3467 at BattleCry in 2015, beside the stack on the right",
+      "url": "https://www.chiefdelphi.com/t/pic-3467s-and-2836s-10-stacks/144465",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "Season qualification average of 125.02. Seeded 1 in Galileo. Ranked 15 by pooled championship division OPR (94.22).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Tote handling",
+      "does": [
+        "position"
+      ],
+      "type": "shared stacking task",
+      "facts": [
+        {
+          "text": "The BattleCry semifinal caption credits 2836 and 3467 together for the left stack. It gives no breakdown of who lifted which totes or how.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "tote"
+      ],
+      "serves": [
+        "stack"
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "The caption identifies a shared task. The individual mechanism remains unresolved."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 2836 partially obscured behind Team 3467 at BattleCry in 2015, beside the stack on the right",
+        "url": "https://www.chiefdelphi.com/t/pic-3467s-and-2836s-10-stacks/144465",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://www.chiefdelphi.com/uploads/default/optimized/3X/e/8/e851844f32ac48df1b050acf58c371e508304c5c_2_1024x1024.jpeg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Galileo",
+    "division_opr": 94.22,
+    "opr_rank": 15,
+    "record": "125.02",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

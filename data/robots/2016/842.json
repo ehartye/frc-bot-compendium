@@ -1,0 +1,103 @@
+{
+  "id": "2016-842",
+  "season": 2016,
+  "team": "842",
+  "team_name": "Falcon Robotics",
+  "robot_name": "Lorenzo's Dream",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 842 in 2016",
+      "url": "https://www.thebluealliance.com/team/842/2016",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Carver Division 2016",
+      "url": "https://www.thebluealliance.com/event/2016carv",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Photograph linked from The Blue Alliance",
+      "title": "Team 842 in 2016, angled upper frame with yellow wheels beneath blue bumpers",
+      "url": "https://i.imgur.com/LM8urUgl.jpg",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "30-16-0 in official play. Seeded 5 in Carver. Ranked 19 by pooled championship division OPR (62.71).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Drivetrain",
+      "does": [
+        "drive"
+      ],
+      "type": "inline wheels",
+      "facts": [
+        {
+          "text": "Three yellow wheels run in line underneath the visible side of the blue bumper.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single image supports the visible layout. Motion and performance remain unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 842 in 2016, angled upper frame with yellow wheels beneath blue bumpers",
+        "url": "https://i.imgur.com/LM8urUgl.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://i.imgur.com/LM8urUgl.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Carver",
+    "division_opr": 62.71,
+    "opr_rank": 19,
+    "record": "30-16-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

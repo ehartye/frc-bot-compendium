@@ -1,0 +1,112 @@
+{
+  "id": "2016-5172",
+  "season": 2016,
+  "team": "5172",
+  "team_name": "Gators",
+  "robot_name": null,
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 5172 in 2016",
+      "url": "https://www.thebluealliance.com/team/5172/2016",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Newton Division 2016",
+      "url": "https://www.thebluealliance.com/event/2016new",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Photograph linked from The Blue Alliance",
+      "title": "Team 5172 in 2016, curved guides and paired orange hooks",
+      "url": "https://i.imgur.com/UT9F3del.jpg",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "35-8-1 in official play. Seeded 10 in Newton. Ranked 3 by pooled championship division OPR (73.85).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Hooks",
+      "does": [
+        "endgame"
+      ],
+      "type": "paired bent hooks on an upright",
+      "facts": [
+        {
+          "text": "Two orange hooks project from the top of the upright opposite the curved ball guides. They appear shaped to catch a rung. Actual engagement is not shown.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [
+        "scale"
+      ],
+      "design_types": [
+        {
+          "id": "hook-engagement",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single image supports the visible layout. Motion and performance remain unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 5172 in 2016, curved guides and paired orange hooks",
+        "url": "https://i.imgur.com/UT9F3del.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://i.imgur.com/UT9F3del.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Newton",
+    "division_opr": 73.85,
+    "opr_rank": 3,
+    "record": "35-8-1",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

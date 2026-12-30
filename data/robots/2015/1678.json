@@ -1,0 +1,106 @@
+{
+  "id": "2015-1678",
+  "season": 2015,
+  "team": "1678",
+  "team_name": "Citrus Circuits",
+  "robot_name": "Lemon Drop",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 1678 in 2015",
+      "url": "https://www.thebluealliance.com/team/1678/2015",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Newton Division 2015",
+      "url": "https://www.thebluealliance.com/event/2015new",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Team 1678",
+      "title": "Team 1678 in 2015, Lemon Drop with tall rails near a stack of totes",
+      "url": "https://www.citruscircuits.org/our-robots",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "Season qualification average of 153.95. Seeded 2 in Newton. Ranked 8 by pooled championship division OPR (109.55). Won on Einstein.",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Upright frame",
+      "does": [
+        "structure"
+      ],
+      "type": "tall rails around a narrow central panel",
+      "facts": [
+        {
+          "text": "A pair of light vertical rails runs from the base to the upper crossbar. The space between them remains open above the short center panel.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single image supports the visible layout. Motion and performance remain unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 1678 in 2015, Lemon Drop with tall rails near a stack of totes",
+        "url": "https://www.citruscircuits.org/our-robots",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://static.wixstatic.com/media/146bfa_c3cabec7d6e44b20aeff16112844fbc3~mv2.jpg/v1/fill/w_319,h_210,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/lmeon%20drop.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Newton",
+    "division_opr": 109.55,
+    "opr_rank": 8,
+    "record": "153.95",
+    "einstein": {
+      "division": "Newton",
+      "role": "1st pick"
+    },
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

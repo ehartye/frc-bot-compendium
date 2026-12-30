@@ -1,0 +1,142 @@
+{
+  "id": "2016-148",
+  "season": 2016,
+  "team": "148",
+  "team_name": "Robowranglers",
+  "robot_name": "Renegade",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 148 in 2016",
+      "url": "https://www.thebluealliance.com/team/148/2016",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Hopper Division 2016",
+      "url": "https://www.thebluealliance.com/event/2016hop",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Photograph linked from The Blue Alliance",
+      "title": "Team 148 in 2016, Renegade with a raised hook and red bumpers",
+      "url": "https://i.imgur.com/sRvsRJIl.jpg",
+      "read": "2026-12-30"
+    },
+    "cad1": {
+      "title": "Team 148 2016 CAD listing: Comp Robot",
+      "url": "https://cad.onshape.com/documents/1ba84aaf5bd203db82a99421/w/132df52786509aa3d61648d5",
+      "publisher": "cad.onshape.com",
+      "read": "2026-12-30"
+    },
+    "cad2": {
+      "title": "Team 148 2016 CAD listing: Comp Robot",
+      "url": "https://www.robowranglers148.com/uploads/1/0/5/4/10542658/frc148renegade_-_2016.zip",
+      "publisher": "www.robowranglers148.com",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "59-11-0 in official play. Seeded 1 in Hopper. Ranked 1 by pooled championship division OPR (79.46). Played on Einstein.",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Hook assembly",
+      "does": [
+        "endgame"
+      ],
+      "type": "paired hooks on a raised linkage",
+      "facts": [
+        {
+          "text": "Two curved hooks share a crossbar at the end of an open linkage. Their shape suggests rung engagement for scaling. The image shows no load test.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [
+        "scale"
+      ],
+      "design_types": [
+        {
+          "id": "hook-engagement",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single image supports the visible layout. Motion and performance remain unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [
+      {
+        "what": "Comp Robot",
+        "url": "https://cad.onshape.com/documents/1ba84aaf5bd203db82a99421/w/132df52786509aa3d61648d5",
+        "format": "Onshape",
+        "state": "listed",
+        "src": "cad1"
+      },
+      {
+        "what": "Comp Robot",
+        "url": "https://www.robowranglers148.com/uploads/1/0/5/4/10542658/frc148renegade_-_2016.zip",
+        "format": "STEP",
+        "state": "listed",
+        "src": "cad2"
+      }
+    ],
+    "graphics": [
+      {
+        "what": "Team 148 in 2016, Renegade with a raised hook and red bumpers",
+        "url": "https://i.imgur.com/sRvsRJIl.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://i.imgur.com/sRvsRJIl.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Hopper",
+    "division_opr": 79.46,
+    "opr_rank": 1,
+    "record": "59-11-0",
+    "einstein": {
+      "division": "Hopper",
+      "role": "captain"
+    },
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "id": "2015-987",
+  "season": 2015,
+  "team": "987",
+  "team_name": "HIGHROLLERS",
+  "robot_name": "High Stakes",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 987 in 2015",
+      "url": "https://www.thebluealliance.com/team/987/2015",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Hopper Division 2015",
+      "url": "https://www.thebluealliance.com/event/2015hop",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Photograph linked from The Blue Alliance",
+      "title": "Team 987 in 2015, yellow tote and stack topped by a recycling container",
+      "url": "https://i.imgur.com/PWKYuJTl.jpg",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "Season qualification average of 143.91. Seeded 1 in Hopper. Ranked 3 by pooled championship division OPR (119.33). Reached the Einstein finals.",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Stack support",
+      "does": [
+        "retain"
+      ],
+      "type": "vertical guides beside a tote stack",
+      "facts": [
+        {
+          "text": "A column of gray totes sits between the vertical members with a green container on top. The stack leaves the open side accessible.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "tote",
+        "container"
+      ],
+      "serves": [],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single image supports the visible layout. Motion and performance remain unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 987 in 2015, yellow tote and stack topped by a recycling container",
+        "url": "https://i.imgur.com/PWKYuJTl.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://i.imgur.com/PWKYuJTl.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Hopper",
+    "division_opr": 119.33,
+    "opr_rank": 3,
+    "record": "143.91",
+    "einstein": {
+      "division": "Hopper",
+      "role": "captain"
+    },
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

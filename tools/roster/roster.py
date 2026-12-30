@@ -69,17 +69,10 @@ for y in YEARS:
     pool, check = [], {}
     for d in opr.divisions(y):
         key = f"{y}{d}"
-        page = opr.fetch(key)
-        m = re.search(r"const coprs = JSON\.parse\('(.*?)'\)", page, re.S)
-        data = json.loads(m.group(1).encode().decode("unicode_escape") if "\\u" in m.group(1) else m.group(1))
-        names = {}
-        for tm in re.finditer(r'href="/team/(\d+)/%d"[^>]*>(.*?)</a>' % y, page, re.S):
-            pass
-        for team, val in data["OPR"]:
+        page = opr.fetch(key, DATA)
+        ratings = opr.ratings(page)
+        for team, val in ratings:
             pool.append((float(val), team, key))
-        # names: team list entries carry number and name text
-        for tm in re.finditer(r'<a href="/team/(\d+)/%d">\s*\1\s*<' % y, page):
-            names.setdefault(tm.group(1), None)
         # quals
         rows, teams = [], set()
         for block in re.finditer(r'<tr class="visible-lg">(.*?)</tr>', page, re.S):
@@ -99,7 +92,7 @@ for y in YEARS:
                     teams.update(red + blue)
         mine = solve(rows, sorted(teams)) if rows else None
         if mine:
-            diff = [abs(mine[t] - v) for t, v in ((t, float(v)) for t, v in data["OPR"]) if t in mine]
+            diff = [abs(mine[t] - float(v)) for t, v in ratings if t in mine]
             check[key] = (len(rows), len(teams), round(max(diff), 2))
         else:
             check[key] = (len(rows), len(teams), None)

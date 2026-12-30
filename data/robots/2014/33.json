@@ -1,0 +1,113 @@
+{
+  "id": "2014-33",
+  "season": 2014,
+  "team": "33",
+  "team_name": "Killer Bees",
+  "robot_name": null,
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 33 in 2014",
+      "url": "https://www.thebluealliance.com/team/33/2014",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Archimedes Division 2014",
+      "url": "https://www.thebluealliance.com/event/2014arc",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Jim_Zondag on Chief Delphi",
+      "title": "Team 33 in 2014, roller bank and tall yellow frame",
+      "url": "https://www.chiefdelphi.com/t/pic-killer-bees-buzz19/137262",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "72-16-0 in official play. Seeded 8 in Archimedes. Ranked 2 by pooled championship division OPR (121.90).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Roller assembly",
+      "does": [
+        "acquire",
+        "retain"
+      ],
+      "type": "horizontal roller above a curved tray",
+      "facts": [
+        {
+          "text": "A bank of small wheels spans the opening above the yellow tray. The spacing suggests a ball path between the wheels and tray.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single image supports the visible layout. Motion and performance remain unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 33 in 2014, roller bank and tall yellow frame",
+        "url": "https://www.chiefdelphi.com/t/pic-killer-bees-buzz19/137262",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://www.chiefdelphi.com/uploads/default/optimized/3X/f/f/ffde3a7597f2a9558517b20d168eb706d79d02c9_2_678x1024.jpeg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Archimedes",
+    "division_opr": 121.9,
+    "opr_rank": 2,
+    "record": "72-16-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

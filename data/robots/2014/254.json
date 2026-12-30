@@ -1,0 +1,241 @@
+{
+  "id": "2014-254",
+  "season": 2014,
+  "team": "254",
+  "team_name": "The Cheesy Poofs",
+  "robot_name": "Barrage",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 254 in 2014",
+      "url": "https://www.thebluealliance.com/team/254/2014",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Curie Division 2014",
+      "url": "https://www.thebluealliance.com/event/2014cur",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Team 254",
+      "title": "Team 254 in 2014, blue frame and pivoting launcher assembly",
+      "url": "https://www.team254.com/frc/2014/",
+      "read": "2026-12-30"
+    },
+    "team": {
+      "title": "Team 254’s 2014 robot specifications",
+      "url": "https://www.team254.com/frc/2014/",
+      "publisher": "Team 254",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "70-7-0 in official play. Seeded 1 in Curie. Ranked 1 by pooled championship division OPR (132.22). Won on Einstein.",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "auto": [
+      {
+        "text": "Barrage ran a three-ball autonomous routine.",
+        "basis": "team",
+        "src": [
+          "team"
+        ]
+      }
+    ],
+    "cycle": [
+      {
+        "text": "The hood opened quickly to catch passes. The shooter could change range and shoot from the close and white zones.",
+        "basis": "team",
+        "src": [
+          "team"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Drivetrain",
+      "does": [
+        "drive"
+      ],
+      "type": "six-wheel drive with two-speed gearboxes",
+      "facts": [
+        {
+          "text": "Six motors drove six wheels through two-speed gearboxes.",
+          "basis": "team",
+          "src": [
+            "team"
+          ]
+        },
+        {
+          "text": "Low gear nominal speed from Team 254’s specifications. Load and test method unknown",
+          "basis": "team",
+          "src": [
+            "team"
+          ],
+          "value": 8,
+          "unit": "ft/s"
+        },
+        {
+          "text": "High gear nominal speed from Team 254’s specifications. Load and test method unknown",
+          "basis": "team",
+          "src": [
+            "team"
+          ],
+          "value": 18,
+          "unit": "ft/s"
+        }
+      ],
+      "pieces": [],
+      "serves": [
+        "mobility"
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "facts": [
+            0
+          ],
+          "reason": "Team 254 describes the design in its season specifications. The page provides no measured performance trace."
+        },
+        "metrics": [
+          {
+            "id": "drive-gear-spec",
+            "fact": 1
+          },
+          {
+            "id": "drive-gear-spec",
+            "fact": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "Ball intakes",
+      "does": [
+        "acquire",
+        "retain"
+      ],
+      "type": "dual intake",
+      "facts": [
+        {
+          "text": "Two intakes let Barrage control up to three balls.",
+          "basis": "team",
+          "src": [
+            "team"
+          ]
+        }
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "facts": [
+            0
+          ],
+          "reason": "Team 254 describes the design in its season specifications. The page provides no measured performance trace."
+        }
+      }
+    },
+    {
+      "name": "Shooter",
+      "does": [
+        "deliver",
+        "retain"
+      ],
+      "type": "dual-angle flywheel",
+      "facts": [
+        {
+          "text": "The flywheel launcher offered two angles and adjustable range. Its hood could open for a catch.",
+          "basis": "team",
+          "src": [
+            "team"
+          ]
+        }
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [
+        "high-goal",
+        "catch"
+      ],
+      "design_types": [
+        {
+          "id": "flywheel-launcher",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "facts": [
+            0
+          ],
+          "reason": "Team 254 describes the design in its season specifications. The page provides no measured performance trace."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 254 in 2014, blue frame and pivoting launcher assembly",
+        "url": "https://www.team254.com/frc/2014/",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://media.team254.com/2026/10/77366ba8-frc-2014-1200.webp",
+        "hero": true
+      }
+    ],
+    "documents": [
+      {
+        "what": "Team 254’s 2014 robot specifications",
+        "url": "https://www.team254.com/frc/2014/",
+        "format": "web page",
+        "state": "opened",
+        "src": "team"
+      }
+    ],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index",
+    "Team 254’s 2014 robot specifications"
+  ],
+  "results": {
+    "division": "Curie",
+    "division_opr": 132.22,
+    "opr_rank": 1,
+    "record": "70-7-0",
+    "einstein": {
+      "division": "Curie",
+      "role": "captain"
+    },
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

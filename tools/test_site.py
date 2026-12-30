@@ -8,12 +8,42 @@ import unittest
 
 import build_site
 import discovery
+from roster import opr
 
 
 class PublicSearch(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.index = build_site.search_index()
+
+    def test_legacy_division_tables_stop_before_other_ratings(self):
+        table = ('<abbr title="Offensive Power Ratings">OPRs</abbr><table>'
+                 '<td><a href="/team/254/2014">254</a></td>\n<td>132.22</td>'
+                 '<td><a href="/team/33/2014">33</a></td> <td>-0.10</td></table>'
+                 '<table><td><a href="/team/33/2014">33</a></td><td>45.12</td></table>')
+        self.assertEqual(opr.ratings(table), [("254", "132.22"), ("33", "-0.10")])
+        self.assertEqual(opr.ratings("""const coprs = JSON.parse('{"OPR":[["254",168.46]]}')"""),
+                         [["254", 168.46]])
+        with self.assertRaises(ValueError):
+            opr.ratings("<table></table>")
+
+    def test_st_louis_archive_rosters_images_and_search(self):
+        rosters = json.loads((build_site.ROOT / "data/roster.json").read_text(encoding="utf-8"))
+        for year, divisions in [(2014, 4), (2015, 8), (2016, 8)]:
+            self.assertEqual(len(opr.divisions(year)), divisions)
+            self.assertIn("<svg", build_site.art(year))
+            selected = build_site.ranked(year)
+            self.assertEqual(len(selected), 20)
+            self.assertEqual({row["team"] for row in self.index["rows"] if row["season"] == year},
+                             {robot["team"] for robot in selected})
+            for robot, row in zip(selected, rosters[str(year)][:20], strict=True):
+                result = robot["results"]
+                self.assertEqual((robot["team"], result["division_opr"], result["opr_rank"]),
+                                 (row["team"], row["opr"], row["rank"]))
+                self.assertIn(row["event"][4:], opr.divisions(year))
+                self.assertTrue(build_site.hero(robot)["img"].startswith("https://"))
+                if year == 2015:
+                    self.assertRegex(result["record"], r"^\d+\.\d{2}$")
 
     def test_local_preview_uses_the_whole_robot_proposal(self):
         query = json.loads((build_site.ROOT / "docs/pickup-shot.json").read_text(encoding="utf-8"))

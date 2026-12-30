@@ -1,0 +1,115 @@
+{
+  "id": "2014-2590",
+  "season": 2014,
+  "team": "2590",
+  "team_name": "Nemesis",
+  "robot_name": null,
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 2590 in 2014",
+      "url": "https://www.thebluealliance.com/team/2590/2014",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Archimedes Division 2014",
+      "url": "https://www.thebluealliance.com/event/2014arc",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Chief Delphi via the Internet Archive",
+      "title": "Team 2590 in 2014, Bellerophon cradling a red ball",
+      "url": "https://web.archive.org/web/0im_/https://www.chiefdelphi.com/media/img/57b/57ba6ab5b762ccdb4ecbaa6c45c1289c_m.jpg",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "59-17-0 in official play. Seeded 7 in Archimedes. Ranked 11 by pooled championship division OPR (103.37). Played on Einstein.",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Ball gripper",
+      "does": [
+        "retain"
+      ],
+      "type": "opposed roller banks on curved arms",
+      "facts": [
+        {
+          "text": "Two curved arms hold small rollers against the top and bottom of the red ball. The assembly carries it ahead of the bumper.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single image supports the visible layout. Motion and performance remain unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 2590 in 2014, Bellerophon cradling a red ball",
+        "url": "https://web.archive.org/web/0im_/https://www.chiefdelphi.com/media/img/57b/57ba6ab5b762ccdb4ecbaa6c45c1289c_m.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://web.archive.org/web/0im_/https://www.chiefdelphi.com/media/img/57b/57ba6ab5b762ccdb4ecbaa6c45c1289c_m.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Archimedes",
+    "division_opr": 103.37,
+    "opr_rank": 11,
+    "record": "59-17-0",
+    "einstein": {
+      "division": "Archimedes",
+      "role": "captain"
+    },
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

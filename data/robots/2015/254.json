@@ -1,0 +1,247 @@
+{
+  "id": "2015-254",
+  "season": 2015,
+  "team": "254",
+  "team_name": "The Cheesy Poofs",
+  "robot_name": "Deadlift",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 254 in 2015",
+      "url": "https://www.thebluealliance.com/team/254/2015",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Carson Division 2015",
+      "url": "https://www.thebluealliance.com/event/2015cars",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Team 254",
+      "title": "Team 254 in 2015, Deadlift with blue towers and an open front",
+      "url": "https://www.team254.com/frc/2015/",
+      "read": "2026-12-30"
+    },
+    "team": {
+      "title": "Team 254’s 2015 robot specifications",
+      "url": "https://www.team254.com/frc/2015/",
+      "publisher": "Team 254",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "Season qualification average of 178.61. Seeded 1 in Carson. Ranked 1 by pooled championship division OPR (129.34).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "auto": [
+      {
+        "text": "Deadlift scored three totes and a recycling container in autonomous.",
+        "basis": "team",
+        "src": [
+          "team"
+        ]
+      }
+    ],
+    "cycle": [
+      {
+        "text": "The team reports stacking six totes in eight seconds with a six-foot ramp tethered to the robot at the human player station.",
+        "basis": "team",
+        "src": [
+          "team"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Drivetrain",
+      "does": [
+        "drive"
+      ],
+      "type": "single-speed West Coast drive",
+      "facts": [
+        {
+          "text": "Four mini-CIMs drove six wheels via single-speed gearboxes and chains inside the frame tubes.",
+          "basis": "team",
+          "src": [
+            "team"
+          ]
+        },
+        {
+          "text": "Single gear nominal speed from Team 254’s specifications. Load and test method unknown",
+          "basis": "team",
+          "src": [
+            "team"
+          ],
+          "value": 12,
+          "unit": "ft/s"
+        }
+      ],
+      "pieces": [],
+      "serves": [
+        "robot-set"
+      ],
+      "design_types": [
+        {
+          "id": "differential-drive",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "chain-drive",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "facts": [
+            0
+          ],
+          "reason": "Team 254 describes the design in its season specifications. The page provides no measured performance trace."
+        },
+        "metrics": [
+          {
+            "id": "drive-gear-spec",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Tote intake",
+      "does": [
+        "acquire"
+      ],
+      "type": "rubber wheels on paired arms",
+      "facts": [
+        {
+          "text": "Two arms with rubber wheels could pull in landfill totes even when the totes sat perpendicular to Deadlift.",
+          "basis": "team",
+          "src": [
+            "team"
+          ]
+        }
+      ],
+      "pieces": [
+        "tote"
+      ],
+      "serves": [
+        "stack"
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "facts": [
+            0
+          ],
+          "reason": "Team 254 describes the design in its season specifications. The page provides no measured performance trace."
+        }
+      }
+    },
+    {
+      "name": "Stacking elevator",
+      "does": [
+        "position",
+        "retain"
+      ],
+      "type": "independent twin carriages",
+      "facts": [
+        {
+          "text": "Two carriages moved independently on the elevator. Pneumatic friction brakes secured the stack in transit. Deadlift could handle bins upright or on their sides.",
+          "basis": "team",
+          "src": [
+            "team"
+          ]
+        }
+      ],
+      "pieces": [
+        "tote",
+        "container"
+      ],
+      "serves": [
+        "stack",
+        "cap"
+      ],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "facts": [
+            0
+          ],
+          "reason": "Team 254 describes the design in its season specifications. The page provides no measured performance trace."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 254 in 2015, Deadlift with blue towers and an open front",
+        "url": "https://www.team254.com/frc/2015/",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://media.team254.com/2015/03/8cf8078d-Deadlift_medium.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [
+      {
+        "what": "Team 254’s 2015 robot specifications",
+        "url": "https://www.team254.com/frc/2015/",
+        "format": "web page",
+        "state": "opened",
+        "src": "team"
+      }
+    ],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index",
+    "Team 254’s 2015 robot specifications"
+  ],
+  "results": {
+    "division": "Carson",
+    "division_opr": 129.34,
+    "opr_rank": 1,
+    "record": "178.61",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

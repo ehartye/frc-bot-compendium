@@ -1,0 +1,120 @@
+{
+  "id": "2016-1678",
+  "season": 2016,
+  "team": "1678",
+  "team_name": "Citrus Circuits",
+  "robot_name": "Adrian",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 1678 in 2016",
+      "url": "https://www.thebluealliance.com/team/1678/2016",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Hopper Division 2016",
+      "url": "https://www.thebluealliance.com/event/2016hop",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Photograph linked from The Blue Alliance",
+      "title": "Team 1678 in 2016, elevated upper frame and blue bumpers",
+      "url": "https://i.imgur.com/JICzLpel.jpg",
+      "read": "2026-12-30"
+    },
+    "cad1": {
+      "title": "Team 1678 2016 CAD listing: Comp Robot",
+      "url": "https://grabcad.com/library/adrian-frc-team-1678-2016-1",
+      "publisher": "grabcad.com",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "59-4-2 in official play. Seeded 3 in Hopper. Ranked 8 by pooled championship division OPR (70.48). Played on Einstein.",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Drivetrain",
+      "does": [
+        "drive"
+      ],
+      "type": "multiwheel chassis",
+      "facts": [
+        {
+          "text": "The exposed side shows a row of closely spaced wheels inside the bumper line. The wheels share a common plane.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single image supports the visible layout. Motion and performance remain unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [
+      {
+        "what": "Comp Robot",
+        "url": "https://grabcad.com/library/adrian-frc-team-1678-2016-1",
+        "format": "STEP",
+        "state": "listed",
+        "src": "cad1"
+      }
+    ],
+    "graphics": [
+      {
+        "what": "Team 1678 in 2016, elevated upper frame and blue bumpers",
+        "url": "https://i.imgur.com/JICzLpel.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://i.imgur.com/JICzLpel.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Hopper",
+    "division_opr": 70.48,
+    "opr_rank": 8,
+    "record": "59-4-2",
+    "einstein": {
+      "division": "Hopper",
+      "role": "1st pick"
+    },
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "id": "2015-876",
+  "season": 2015,
+  "team": "876",
+  "team_name": "Thunder Robotics",
+  "robot_name": "Dave",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 876 in 2015",
+      "url": "https://www.thebluealliance.com/team/876/2015",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Galileo Division 2015",
+      "url": "https://www.thebluealliance.com/event/2015gal",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "thor876 on Chief Delphi",
+      "title": "Team 876 in 2015, container suspended beside a vertical mast",
+      "url": "https://www.chiefdelphi.com/t/pic-876-robot-2015/178603",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "Season qualification average of 110.39. Seeded 6 in Galileo. Ranked 18 by pooled championship division OPR (91.72).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Container lift",
+      "does": [
+        "position",
+        "retain"
+      ],
+      "type": "rim support on a mast",
+      "facts": [
+        {
+          "text": "A horizontal member reaches from the vertical mast to just beneath the container rim. The base of the green bin hangs clear of the floor.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "container"
+      ],
+      "serves": [],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single image supports the visible layout. Motion and performance remain unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 876 in 2015, container suspended beside a vertical mast",
+        "url": "https://www.chiefdelphi.com/t/pic-876-robot-2015/178603",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://www.chiefdelphi.com/uploads/default/optimized/3X/e/7/e79e6cc4e9c933443df18bd4587590d7e13de9d6_2_1024x678.jpeg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Galileo",
+    "division_opr": 91.72,
+    "opr_rank": 18,
+    "record": "110.39",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

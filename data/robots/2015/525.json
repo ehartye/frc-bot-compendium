@@ -1,0 +1,130 @@
+{
+  "id": "2015-525",
+  "season": 2015,
+  "team": "525",
+  "team_name": "Swartdogs",
+  "robot_name": "Schumacher",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 525 in 2015",
+      "url": "https://www.thebluealliance.com/team/525/2015",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Galileo Division 2015",
+      "url": "https://www.thebluealliance.com/event/2015gal",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Video linked from The Blue Alliance",
+      "title": "Team 525 in 2015, upright frame and projecting rails at the Minnesota 10000 Lakes Regional",
+      "url": "https://www.youtube.com/watch?v=U8i6-s6sk50",
+      "read": "2026-12-30"
+    },
+    "cad1": {
+      "title": "Team 525 2015 CAD listing: Comp Robot",
+      "url": "https://grabcad.com/library/2015-525-swartdogs-1",
+      "publisher": "grabcad.com",
+      "read": "2026-12-30"
+    },
+    "cad2": {
+      "title": "Team 525 2015 CAD listing: Comp Robot",
+      "url": "https://cad.onshape.com/documents/b87919be9292bc7daf507cf8/w/d9217cc7a3c1b4bf967a2b14/e/4ad3681bf10a32731cedbf30",
+      "publisher": "cad.onshape.com",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "Season qualification average of 131.11. Seeded 3 in Galileo. Ranked 10 by pooled championship division OPR (103.73).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Stacking frame",
+      "does": [
+        "structure"
+      ],
+      "type": "open cage with projecting rails",
+      "facts": [
+        {
+          "text": "An open rectangular cage sits above the wheels. Two pairs of horizontal rails project beyond the vertical supports at different heights.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single image supports the visible layout. Motion and performance remain unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [
+      {
+        "what": "Comp Robot",
+        "url": "https://grabcad.com/library/2015-525-swartdogs-1",
+        "format": "STEP",
+        "state": "listed",
+        "src": "cad1"
+      },
+      {
+        "what": "Comp Robot",
+        "url": "https://cad.onshape.com/documents/b87919be9292bc7daf507cf8/w/d9217cc7a3c1b4bf967a2b14/e/4ad3681bf10a32731cedbf30",
+        "format": "STEP/IGES",
+        "state": "listed",
+        "src": "cad2"
+      }
+    ],
+    "graphics": [
+      {
+        "what": "Team 525 in 2015, upright frame and projecting rails at the Minnesota 10000 Lakes Regional",
+        "url": "https://www.youtube.com/watch?v=U8i6-s6sk50",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://i.ytimg.com/vi/U8i6-s6sk50/hqdefault.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Galileo",
+    "division_opr": 103.73,
+    "opr_rank": 10,
+    "record": "131.11",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

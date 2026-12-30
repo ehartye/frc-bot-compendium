@@ -1,0 +1,112 @@
+{
+  "id": "2016-558",
+  "season": 2016,
+  "team": "558",
+  "team_name": "Elm City Robo Squad",
+  "robot_name": "Brick",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 558 in 2016",
+      "url": "https://www.thebluealliance.com/team/558/2016",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Galileo Division 2016",
+      "url": "https://www.thebluealliance.com/event/2016gal",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Photograph linked from The Blue Alliance",
+      "title": "Team 558 in 2016, yellow side rails and exposed rollers",
+      "url": "https://i.imgur.com/1wzoBzKl.jpg",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "46-22-0 in official play. Seeded 8 in Galileo. Ranked 18 by pooled championship division OPR (63.38).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Boulder path",
+      "does": [
+        "transfer"
+      ],
+      "type": "sloping plate between roller banks",
+      "facts": [
+        {
+          "text": "A broad inclined sheet runs between the low roller at the bumper and the raised bank of wheels. It appears to guide a boulder up the chassis.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "boulder"
+      ],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "passive-guide",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single image supports the visible layout. Motion and performance remain unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 558 in 2016, yellow side rails and exposed rollers",
+        "url": "https://i.imgur.com/1wzoBzKl.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://i.imgur.com/1wzoBzKl.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Galileo",
+    "division_opr": 63.38,
+    "opr_rank": 18,
+    "record": "46-22-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

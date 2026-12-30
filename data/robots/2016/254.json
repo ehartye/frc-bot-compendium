@@ -1,0 +1,215 @@
+{
+  "id": "2016-254",
+  "season": 2016,
+  "team": "254",
+  "team_name": "The Cheesy Poofs",
+  "robot_name": "Dropshot",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 254 in 2016",
+      "url": "https://www.thebluealliance.com/team/254/2016",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Newton Division 2016",
+      "url": "https://www.thebluealliance.com/event/2016new",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Photograph linked from The Blue Alliance",
+      "title": "Team 254 in 2016, tall blue frame extended above the chassis",
+      "url": "https://i.imgur.com/IEQhPKFl.jpg",
+      "read": "2026-12-30"
+    },
+    "team": {
+      "title": "Team 254’s 2016 robot specifications",
+      "url": "https://www.team254.com/frc/2016/",
+      "publisher": "Team 254",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "43-5-0 in official play. Seeded 2 in Newton. Ranked 7 by pooled championship division OPR (70.56).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "cycle": [
+      {
+        "text": "Dropshot picked boulders off the carpet and tracked the goal as its shooter spun up. The turret could turn independently of the drivebase.",
+        "basis": "team",
+        "src": [
+          "team"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Drivetrain",
+      "does": [
+        "drive"
+      ],
+      "type": "eight pneumatic wheels",
+      "facts": [
+        {
+          "text": "Eight pneumatic wheels carried Dropshot over defenses.",
+          "basis": "team",
+          "src": [
+            "team"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [
+        "cross"
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "facts": [
+            0
+          ],
+          "reason": "Team 254 describes the design in its season specifications. The page provides no measured performance trace."
+        }
+      }
+    },
+    {
+      "name": "Shooter",
+      "does": [
+        "deliver"
+      ],
+      "type": "flywheel with adjustable hood",
+      "facts": [
+        {
+          "text": "Team 254 paired a flywheel with an adjustable hood to shoot from different field positions.",
+          "basis": "team",
+          "src": [
+            "team"
+          ]
+        }
+      ],
+      "pieces": [
+        "boulder"
+      ],
+      "serves": [
+        "high-goal"
+      ],
+      "design_types": [
+        {
+          "id": "flywheel-launcher",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "adjustable-hood",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "facts": [
+            0
+          ],
+          "reason": "Team 254 describes the design in its season specifications. The page provides no measured performance trace."
+        }
+      }
+    },
+    {
+      "name": "Turret",
+      "does": [
+        "position",
+        "sense"
+      ],
+      "type": "stowable rotating mount",
+      "facts": [
+        {
+          "text": "The turret aimed independently of the chassis and stowed to clear the low bar. Vision tracked the goal during flywheel spin-up.",
+          "basis": "team",
+          "src": [
+            "team"
+          ]
+        }
+      ],
+      "pieces": [
+        "boulder"
+      ],
+      "serves": [
+        "high-goal",
+        "cross"
+      ],
+      "design_types": [
+        {
+          "id": "rotary-turret",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "facts": [
+            0
+          ],
+          "reason": "Team 254 describes the design in its season specifications. The page provides no measured performance trace."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 254 in 2016, tall blue frame extended above the chassis",
+        "url": "https://i.imgur.com/IEQhPKFl.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://i.imgur.com/IEQhPKFl.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [
+      {
+        "what": "Team 254’s 2016 robot specifications",
+        "url": "https://www.team254.com/frc/2016/",
+        "format": "web page",
+        "state": "opened",
+        "src": "team"
+      }
+    ],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index",
+    "Team 254’s 2016 robot specifications"
+  ],
+  "results": {
+    "division": "Newton",
+    "division_opr": 70.56,
+    "opr_rank": 7,
+    "record": "43-5-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}
