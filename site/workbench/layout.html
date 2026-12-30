@@ -18,12 +18,22 @@
     <div class="wb-tools"><button id="single-axis"></button></div>
   </div>
   <p id="notice" role="status">Loading public evidence…</p>
-  <p id="validation" role="alert" hidden>Fix the highlighted input or reset the example before saving. Calculations and results show the last valid values.</p>
+  <p id="validation" role="alert" hidden>Apply or undo pending edits and fix highlighted inputs before saving. Calculations and results show the last valid values.</p>
   <noscript>Enable JavaScript to calculate and search. You can also browse the robot pages by season.</noscript>
   <input id="url" aria-label="Shareable link" readonly hidden>
   <div id="workspace" hidden>
+    <div class="routes">
+      <details class="wb-help"><summary>Learn how it works</summary>
+        <p>Export any work first. Load Shooter in <a href="#define">Define</a>. In <a href="#compare">Compare</a>, open Rejection counts. The 40° shots are still rising at the target. What if you leave them out?</p>
+        <p>In <a href="#design">Design</a>, uncheck 40° under Launch angle. Can you explain why 192 combinations become 128? Apply and compare. Did the number of passing designs change?</p>
+      </details>
+      <details class="wb-help"><summary>Research a design question</summary>
+        <p>How quickly must your mechanism work? <a href="#define">Define the task</a> and set a limit. <a href="#research">Find similar robots</a>, check each source and pin up to three examples.</p>
+        <p><a href="#design">Try available hardware</a> at the same load. Compare a passing case with a rejection. Choose a prototype with a reason and plan a measured test. Export study privately for Agent FRC review.</p>
+      </details>
+    </div>
     <details class="wb-help" id="start-here">
-      <summary>Start here · How to use the workbench and example searches</summary>
+      <summary>Start here · Explore example searches</summary>
       <p>Open Define to load a worked project and set your limits. Research finds similar robots. Design sets optional stress bounds, searches hardware and opens the adjustable model. Compare shows trade-offs and pinned evidence. Test compares measurements with predictions. Decide records your choice and risks. Robot combines selected cases into one scoring cycle. Visit any workspace in any order.</p>
       <p>Search examples replace the archive targets only. Your model, filters and pins stay in place.</p>
       <div id="queries" role="group" aria-label="Example searches"></div>
@@ -46,7 +56,7 @@
       </div>
     </section>
     <section id="design" data-step hidden>
-      <h2>Which hardware fits?</h2>
+      <h2>Design inputs</h2>
       <div id="generator"></div>
       <details id="manual"><summary>Adjust a model or run a gearing trade study</summary>
     <div id="physics"></div>

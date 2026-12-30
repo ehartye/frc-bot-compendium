@@ -4,6 +4,19 @@ import {guidance,outputs} from '../site/workbench/help.mjs';
 import {restore} from '../site/workbench/state.mjs';
 import {calculate} from '../site/physics.mjs';
 import {compareTrade,criteria} from '../site/workbench/trade.mjs';
+import {checkChoices,choiceName,parseSheet} from '../site/workbench/choices.mjs';
+
+for (const text of ['6000/3, 5000/4','6000\t3\r\n5000\t4','6000,3\n5000,4'])
+  assert.deepEqual(parseSheet('profiles',text),[[6000,3],[5000,4]]);
+for (const text of ['40, 55, 65','40\t55\t65','40\n55\n65'])
+  assert.deepEqual(parseSheet('angle_deg',text),[40,55,65]);
+for (const [key,text] of [['profiles','6000/3,5000/'],['profiles','5000/3,5000/3'],
+  ['profiles','1/1,2/1,3/1,4/1,5/1'],['angle_deg','90'],['load_nm','1,,2'],
+  ['motors','1.5'],['reduction','1,1.0'],['transfer','1.2'],['efficiency','0']])
+  assert(checkChoices(key,parseSheet(key,text)),text);
+assert(checkChoices('motors',[]));
+for (const key of ['gap_mm','latency_s','load_nm']) assert.equal(checkChoices(key,[0]),'');
+
 for (const [kind,[,,direction,limit]] of Object.entries(criteria)) {
   const s = JSON.parse(readFileSync('docs/fit/'+kind+'.json'));
   const inputs = calculate(s).samples.at(-1).inputs;
@@ -42,6 +55,10 @@ import {exampleProject,synthesis,grids} from '../site/workbench/project.mjs';
 for (const kind of Object.keys(criteria)) {
   const scenario = JSON.parse(readFileSync('docs/fit/'+kind+'.json'));
   const project = exampleProject(scenario);
+  for (const [key,values] of Object.entries(project.axes)) {
+    assert.notEqual(choiceName(key),key);
+    assert.equal(checkChoices(key,values),'');
+  }
   const report = synthesis(scenario,project,calculate);
   const best = report.rows[0];
   assert(report.eligible>0,kind);
@@ -55,6 +72,13 @@ for (const kind of Object.keys(criteria)) {
   assert.throws(()=>synthesis(scenario,choice,calculate));
   assert.equal(synthesis({...scenario,model:best.inputs},choice,calculate).chosen.index,best.index);
   if (kind==='shooter') {
+    const angles=angle_deg=>synthesis(scenario,{...project,axes:{...project.axes,angle_deg}},calculate);
+    assert.equal(report.rows.length,192);
+    assert.equal(report.eligible,52);
+    assert.equal(angles([55,65]).rows.length,128);
+    assert.equal(angles([55,65]).eligible,52);
+    assert.equal(angles([40,50,55,65]).rows.length,256);
+    assert.throws(()=>angles([40,50,55,65,75]),/320 combinations/);
     assert(report.rows.some(r=>r.outputs.entry_down_deg<0 && r.status==='rejected'));
     assert(report.rows.every(r=>r.score===undefined || r.outputs.entry_down_deg>0 && r.outputs.recovery_s<=.33));
     assert.equal(synthesis(scenario,{...project,limit:1e-8},calculate).eligible,0);

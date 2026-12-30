@@ -267,3 +267,59 @@ html:has(.bench) { scroll-padding-top:calc(var(--tool-height, 5rem) + .5rem); }
 #brief .ring-help button {white-space:normal}
 #journal :is(textarea,input:not([type=checkbox])) {color:var(--sheet-ink);background:#f7f6ff;border:1px solid #aaa4d0;border-radius:.4rem}
 #journal :is(textarea,input)::placeholder {color:#5c5970;opacity:1}
+
+/* Each filled square represents a distinct experiment in the draft. */
+.routes { display:flex; flex-wrap:wrap; gap:.15rem 1.6rem; }
+.routes .wb-help { margin:.25rem 0; font-size:1rem; }
+.routes details[open] { flex-basis:100%; }
+.choice-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(15rem,26%); align-items:start; gap:1.4rem; margin-top:1rem; }
+.case-meter { grid-column:2; grid-row:1; position:sticky; top:calc(var(--tool-height) + .6rem); border-radius:.6rem; padding:1rem; background:var(--night); color:var(--sheet); font-size:.9rem; }
+.case-tiles { display:grid; grid-template-columns:repeat(16,1fr); gap:3px; margin-bottom:.8rem; }
+.case-tiles i { aspect-ratio:1; border-radius:2px; background:var(--line-deep); }
+.case-tiles [data-on] { background:var(--gold); }
+.case-meter strong { font:800 1.02rem var(--body); }
+.case-meter[data-error] strong { color:var(--gold); }
+.case-product { font:500 .79rem/1.5 var(--mono); margin-top:.3rem; }
+.case-warning:not(:empty) { font-weight:700; color:var(--gold); margin-top:.35rem; }
+.bench .case-meter summary { color:var(--gold); margin:0; }
+.case-meter .wb-help { margin:.4rem 0 0; font-size:.86rem; }
+.choice-editor,.choice-tools,.choice-paste { min-width:0; }
+.choice-field { border:0; padding:0 0 .9rem; margin:0; min-width:0; }
+.choice-field legend { display:block; width:100%; font-weight:800; font-size:1.06rem; border-top:1px solid var(--sheet-line); padding:.65rem 0 .25rem; }
+.choice-field legend span { float:right; color:var(--sheet-soft); font:500 .78rem/2 var(--mono); }
+.choice-list,.choice-tools,.choice-row { display:flex; align-items:center; gap:.45rem; flex-wrap:wrap; }
+.choice-list { margin:.3rem 0; }
+.choice-row { border:1px solid var(--sheet-line); border-radius:.45rem; padding:.22rem; gap:.2rem; flex-wrap:nowrap; min-width:0; max-width:100%; }
+.choice-row:has(:checked) { background:var(--ink-light,#f7f6ff); border-color:var(--line); }
+.choice-row input[type=checkbox] { width:1.22rem; height:1.22rem; margin:0 .32rem; accent-color:var(--sheet-link); flex:none; }
+.choice-row input[type=text] { width:6.4rem; max-width:100%; padding:.3rem; margin:0; font:500 .95rem var(--mono); background:var(--sheet); min-width:0; }
+.choice-row input:disabled { opacity:.6; }
+.motor-list .choice-row { flex:1 1 19rem; }
+.motor-list label { flex:1; min-width:0; }
+.motor-list input[type=text] { width:100%; }
+:is(#generator,#trade-panel) .choice-field button { padding:.3rem .6rem; margin:0; min-height:2.1rem; font-size:.87rem; }
+:is(#generator,#trade-panel) .choice-row button { color:var(--sheet-link); background:transparent; font-size:1.35rem; line-height:1; min-width:2.1rem; padding:0; }
+.choice-list[data-error] .choice-row:has(:checked) { border-color:#9b0b2c; }
+.choice-tools { gap:.3rem 1rem; font-size:.86rem; }
+.choice-tools .wb-help,.bench .choice-tools summary { font-size:inherit; margin:.2rem 0; }
+.choice-tools details[open] { flex-basis:100%; }
+.choice-paste textarea { display:block; width:100%; min-height:4rem; font:500 .95rem var(--mono); margin:.35rem 0; }
+@media(max-width:54rem) {
+  .choice-layout { grid-template-columns:minmax(0,1fr); gap:.5rem; }
+  .case-meter { grid-column:1; display:grid; grid-template-columns:3.7rem minmax(0,1fr); gap:.1rem .65rem; top:var(--tool-height); padding:.6rem; z-index:1; }
+  .case-meter:has([open]) { position:static; }
+  .case-meter strong { font-size:.9rem; }
+  .case-product { font-size:.72rem; }
+  .case-meter .wb-help,.case-warning { grid-column:1/-1; margin:0; }
+  .case-tiles { gap:1px; margin:0; align-self:center; }
+  .choice-editor :is(input,button,summary,textarea) { scroll-margin-top:10rem; }
+  .choice-row input[type=text] { font-size:1rem; }
+}
+@media(max-width:32rem) {
+  :is(#generator,#trade-panel) .trade-box { padding:.7rem; }
+  .choice-row { flex:auto; }
+  .choice-row input[type=text] { flex:1; }
+  .motor-list label { font-size:.76rem; line-height:1.25; }
+  .choice-field legend span { float:none; display:block; }
+}
+@media(max-height:39rem) { .case-meter { position:static; } }
