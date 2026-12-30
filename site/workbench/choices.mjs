@@ -107,7 +107,6 @@ export function choices(panel,axes,maxMotors,{el,button},pending) {
     const field=el(editor,"fieldset",null,"choice-field");
     const legend=el(field,"legend",name);
     const counter=el(legend,"span");
-    const help=motor?"Example motors are synthetic. Use speed and torque at the same voltage. "+guidance.free_rpm+" "+guidance.stall_nm:guidance[key];
     if (motor) el(field,"small","Each row is one motor. Replace synthetic examples with ratings at the same voltage.");
     const list=el(field,"div",null,"choice-list"+(motor?" motor-list":""));
     const error=el(field,"div",null,"wb-error");
@@ -165,7 +164,6 @@ export function choices(panel,axes,maxMotors,{el,button},pending) {
       input.focus();
     });
     add.setAttribute("aria-label","Add "+(motor?"motor":name));
-    explain(tools,"What is this?",help);
     const advanced=el(tools,"details",null,"choice-paste");
     el(advanced,"summary","Paste from spreadsheet");
     const paste=el(el(advanced,"label",motor?"One motor per row. Paste rpm and N·m in two columns or use 6000/3, 5000/4.":"Paste a row, column or comma-separated list."),"textarea");

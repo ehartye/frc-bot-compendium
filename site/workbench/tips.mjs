@@ -11,7 +11,7 @@ export const goals = {
 };
 
 export const fields = {
-  "Motor cap":"Try every motor count from one through this number. A cap of 3 tries one, two and three identical motors.",
+  "Motor cap":"Enter 1–8. A cap of 3 tries one, two and three identical motors. Keep the total at 256 combinations or fewer by adjusting choices in Design.",
   "Performance weight (%)":"Split 100 ranking points between performance and using fewer motors. At 60%, performance gets 60 points and fewer motors get 40.",
   "Compare by":"Rank robots by how similar their task was, or look for a particular measurement within your tolerance.",
   "Before year":"Only include robots from earlier seasons. Enter 2025 to search through 2024.",
