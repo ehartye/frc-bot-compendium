@@ -81,13 +81,6 @@
           "src": [
             "photo"
           ]
-        },
-        {
-          "text": "Demo at 2:04–2:06 shows 118 driving through a cluster of loose fuel balls. Balls pass over the low roller and accumulate behind the front opening.",
-          "basis": "observer",
-          "src": [
-            "video2"
-          ]
         }
       ],
       "pieces": [
@@ -104,11 +97,11 @@
       ],
       "engineering": {
         "evidence": {
-          "grade": "C",
+          "grade": "E",
           "facts": [
-            1
+            0
           ],
-          "reason": "Demo footage shows this action in one sequence. It cannot establish repeatability or a success rate."
+          "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
     },
@@ -135,6 +128,37 @@
           ]
         }
       ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Demo footage shows this action in one sequence. It cannot establish repeatability or a success rate."
+        }
+      }
+    },
+    {
+      "name": "Fuel collection",
+      "type": "low roller",
+      "does": [
+        "acquire",
+        "transfer"
+      ],
+      "facts": [
+        {
+          "text": "Demo at 2:04–2:06 shows 118 driving through a cluster of loose fuel balls. Balls pass over the low roller and accumulate behind the front opening.",
+          "basis": "observer",
+          "src": [
+            "video2"
+          ]
+        }
+      ],
+      "pieces": [
+        "fuel"
+      ],
+      "serves": [],
+      "design_types": [],
       "engineering": {
         "evidence": {
           "grade": "C",

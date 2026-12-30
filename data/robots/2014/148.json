@@ -62,7 +62,38 @@
           "src": [
             "photo"
           ]
-        },
+        }
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
+        }
+      }
+    },
+    {
+      "name": "Floor pickup",
+      "type": "roller pickup and backstop",
+      "does": [
+        "acquire",
+        "retain"
+      ],
+      "facts": [
         {
           "text": "Demo at 1:12–1:15 shows 148 approaching a stationary red ball, lifting it between the projecting arms and catching it against the upright backstop.",
           "basis": "observer",
@@ -84,26 +115,19 @@
         "ball"
       ],
       "serves": [],
-      "design_types": [
-        {
-          "id": "roller-contact",
-          "facts": [
-            0
-          ]
-        }
-      ],
+      "design_types": [],
       "engineering": {
         "evidence": {
           "grade": "C",
           "facts": [
-            1
+            0
           ],
           "reason": "Demo footage shows this action in one sequence. It cannot establish repeatability or a success rate."
         },
         "metrics": [
           {
             "id": "playback-transfer-time",
-            "fact": 2
+            "fact": 1
           }
         ]
       }

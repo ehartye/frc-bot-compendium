@@ -62,7 +62,30 @@
           "src": [
             "photo"
           ]
-        },
+        }
+      ],
+      "pieces": [
+        "hatch-panel"
+      ],
+      "serves": [],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
+        }
+      }
+    },
+    {
+      "name": "Hatch placement",
+      "type": "projecting tool",
+      "does": [
+        "deliver"
+      ],
+      "facts": [
         {
           "text": "Demo at 1:00–1:03 shows the sequence labeled New Auto placing a yellow panel against the practice cargo ship and withdrawing the tool while the panel stays in place.",
           "basis": "observer",
@@ -74,13 +97,15 @@
       "pieces": [
         "hatch-panel"
       ],
-      "serves": [],
+      "serves": [
+        "hatch"
+      ],
       "design_types": [],
       "engineering": {
         "evidence": {
           "grade": "C",
           "facts": [
-            1
+            0
           ],
           "reason": "Demo footage shows this action in one sequence. It cannot establish repeatability or a success rate."
         }

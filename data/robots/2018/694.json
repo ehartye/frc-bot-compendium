@@ -65,6 +65,12 @@
       "url": "https://github.com/StuyPulse/Wildcard/blob/73f967e9cb00dba253db0c66d73feee5478407db/src/org/usfirst/frc/team694/robot/subsystems/Lift.java#L157",
       "publisher": "Team 694 • StuyPulse",
       "read": "2026-12-30"
+    },
+    "film39": {
+      "publisher": "Team 694 video linked by The Blue Alliance",
+      "title": "StuyPulse 2018 Wildcard reveal",
+      "url": "https://www.youtube.com/watch?v=hVL89F4Zv-A&t=39s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -243,6 +249,36 @@
           ]
         }
       }
+    },
+    {
+      "name": "Cube transport",
+      "type": "Low cube carry",
+      "does": [
+        "retain"
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "At 0:39.4–0:40.6 the blue and red 694 chassis backs away from a group of cubes and turns with one cube held low in front.",
+          "basis": "observer",
+          "src": [
+            "film39"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The clip shows retention through a turn. The initial pickup is partially obscured."
+        }
+      }
     }
   ],
   "decisions": [],
@@ -266,6 +302,13 @@
         "kind": "robot-photo",
         "img": "https://www.chiefdelphi.com/uploads/default/optimized/3X/9/1/91c15e8f25a0f23cff53073d2dd849997083755e_2_1024x682.jpeg",
         "hero": true
+      },
+      {
+        "what": "StuyPulse 2018 Wildcard reveal",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=hVL89F4Zv-A&t=39s",
+        "state": "opened",
+        "src": "film39"
       }
     ],
     "documents": [],
@@ -297,7 +340,8 @@
     "The Blue Alliance team and event results",
     "Team-season imagery",
     "Historical FRC community CAD index",
-    "Team source code at StuyPulse/Wildcard 73f967e9"
+    "Team source code at StuyPulse/Wildcard 73f967e9",
+    "Time-indexed playback of StuyPulse 2018 Wildcard reveal"
   ],
   "results": {
     "division": "Archimedes",

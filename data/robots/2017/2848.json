@@ -68,7 +68,30 @@
           "src": [
             "photo"
           ]
-        },
+        }
+      ],
+      "pieces": [
+        "gear"
+      ],
+      "serves": [],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
+        }
+      }
+    },
+    {
+      "name": "Hand-loaded gear retention",
+      "type": "front pocket",
+      "does": [
+        "retain"
+      ],
+      "facts": [
         {
           "text": "Houston pit demonstration at 2:54–3:00 shows a team member manually seating a gear in the front pocket and releasing it. The pocket holds it without hand support. This does not demonstrate powered pickup.",
           "basis": "observer",
@@ -80,13 +103,15 @@
       "pieces": [
         "gear"
       ],
-      "serves": [],
+      "serves": [
+        "rotor"
+      ],
       "design_types": [],
       "engineering": {
         "evidence": {
           "grade": "C",
           "facts": [
-            1
+            0
           ],
           "reason": "Houston pit demonstration footage shows this action in one sequence. It cannot establish repeatability or a success rate."
         }

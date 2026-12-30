@@ -53,6 +53,12 @@
       "url": "https://github.com/suPURDUEper/2020-Code/blob/93e83e43c3c5113f4fd220660b97d21e97b6b5e3/2020_Columbus_Code/src/main/cpp/Robot.cpp#L996",
       "publisher": "Team 7457 • suPURDUEper Robotics",
       "read": "2026-12-30"
+    },
+    "film51": {
+      "publisher": "Team 7457 video linked by The Blue Alliance",
+      "title": "suPURDUEper Robotics 2020 Dark Side reveal",
+      "url": "https://www.youtube.com/watch?v=7d_nuHwmD1o&t=51s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -199,6 +205,43 @@
           }
         ]
       }
+    },
+    {
+      "name": "Approach and pickup",
+      "type": "Front roller bank",
+      "does": [
+        "acquire"
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "At 0:51.1–0:53.2 the robot approaches a line of yellow cells. A cell rises from the floor behind the lower row of green rollers as another enters.",
+          "basis": "observer",
+          "src": [
+            "film51"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The demonstration shows pickup. Overlapping cells obscure full capture, and the Columbus code revision is unconfirmed."
+        }
+      }
     }
   ],
   "decisions": [],
@@ -214,6 +257,13 @@
         "kind": "robot-photo",
         "img": "https://i.imgur.com/XZa74ZVl.jpg",
         "hero": true
+      },
+      {
+        "what": "suPURDUEper Robotics 2020 Dark Side reveal",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=7d_nuHwmD1o&t=51s",
+        "state": "opened",
+        "src": "film51"
       }
     ],
     "documents": [],
@@ -231,7 +281,8 @@
     "The Blue Alliance team and event results",
     "Team-season imagery",
     "Historical FRC community CAD index",
-    "Team source code at suPURDUEper/2020-Code 93e83e43"
+    "Team source code at suPURDUEper/2020-Code 93e83e43",
+    "Time-indexed playback of suPURDUEper Robotics 2020 Dark Side reveal"
   ],
   "results": {
     "division": null,

@@ -143,6 +143,12 @@
       "url": "https://github.com/Team1323/2018PowerUp/blob/c307d5d03382d7632a9f83e9bb7c9a5ee3119d1c/src/com/team1323/frc2018/subsystems/Intake.java#L138",
       "publisher": "Team 1323 • MadTown Robotics",
       "read": "2026-12-30"
+    },
+    "film43": {
+      "publisher": "FIRST Robotics Competition",
+      "title": "Sacramento Regional qualification 10",
+      "url": "https://www.youtube.com/watch?v=AcsAgGRGqhI&t=43s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -414,6 +420,34 @@
           }
         ]
       }
+    },
+    {
+      "name": "Switch approach",
+      "type": "Chassis translation and rotation",
+      "does": [
+        "drive"
+      ],
+      "pieces": [],
+      "serves": [],
+      "facts": [
+        {
+          "text": "At 0:43.35–0:47.55 the red 1323 bumper moves from the near boundary toward the red switch while the chassis turns to face the cube row.",
+          "basis": "observer",
+          "src": [
+            "film43"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The match shows a change of heading during the approach. Neither module angles nor ground speed can be read from this view."
+        }
+      }
     }
   ],
   "decisions": [],
@@ -429,6 +463,13 @@
         "kind": "robot-photo",
         "img": "https://i.imgur.com/30Q00Rgl.jpg",
         "hero": true
+      },
+      {
+        "what": "Sacramento Regional qualification 10",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=AcsAgGRGqhI&t=43s",
+        "state": "opened",
+        "src": "film43"
       }
     ],
     "documents": [],
@@ -460,7 +501,8 @@
     "The Blue Alliance team and event results",
     "Team-season imagery",
     "Historical FRC community CAD index",
-    "Team source code at Team1323/2018PowerUp c307d5d0"
+    "Team source code at Team1323/2018PowerUp c307d5d0",
+    "Time-indexed playback of Sacramento Regional qualification 10"
   ],
   "results": {
     "division": "Roebling",

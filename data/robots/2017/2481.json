@@ -68,13 +68,6 @@
           "src": [
             "photo"
           ]
-        },
-        {
-          "text": "Demo at 0:28–0:31 shows 2481 advancing with a gear between its front guides and leaving it on the projecting peg as it reverses.",
-          "basis": "observer",
-          "src": [
-            "video1"
-          ]
         }
       ],
       "pieces": [
@@ -91,11 +84,11 @@
       ],
       "engineering": {
         "evidence": {
-          "grade": "C",
+          "grade": "E",
           "facts": [
-            1
+            0
           ],
-          "reason": "Demo footage shows this action in one sequence. It cannot establish repeatability or a success rate."
+          "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
     },
@@ -168,6 +161,39 @@
             "fact": 3
           }
         ]
+      }
+    },
+    {
+      "name": "Gear placement",
+      "type": "front peg delivery",
+      "does": [
+        "retain",
+        "deliver"
+      ],
+      "facts": [
+        {
+          "text": "Demo at 0:28–0:31 shows 2481 advancing with a gear between its front guides and leaving it on the projecting peg as it reverses.",
+          "basis": "observer",
+          "src": [
+            "video1"
+          ]
+        }
+      ],
+      "pieces": [
+        "gear"
+      ],
+      "serves": [
+        "rotor"
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Demo footage shows this action in one sequence. It cannot establish repeatability or a success rate."
+        }
       }
     }
   ],

@@ -29,6 +29,12 @@
       "title": "Team 2590 in 2018. A cube sits at the top of an extended elevator with a narrow pair of uprights.",
       "url": "https://i.imgur.com/Rudfil0l.jpg",
       "read": "2026-12-30"
+    },
+    "film31": {
+      "publisher": "Team 2590 video linked by The Blue Alliance",
+      "title": "Nemesis 2590 – 2018 Robot Fury",
+      "url": "https://www.youtube.com/watch?v=IxdsVWQnUkk&t=31s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -79,6 +85,65 @@
           "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
+    },
+    {
+      "name": "Cube pickup",
+      "type": "Opposed roller jaws",
+      "does": [
+        "acquire",
+        "retain"
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "At 0:31.7–0:32.9 the outer rollers meet a cube near the wall, spread around it and draw it between the inner guides. The robot then lifts the cube.",
+          "basis": "observer",
+          "src": [
+            "film31"
+          ]
+        },
+        {
+          "text": "About 0.7 playback seconds from first clear roller contact at 31.7 s to the cube seated against the rear stop between both guides at 32.4 s. Sampled every 0.1 s, allow 0.2 s for landmark ambiguity. Retiming unknown",
+          "basis": "observer",
+          "src": [
+            "film31"
+          ],
+          "value": 0.7,
+          "unit": "s"
+        }
+      ],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        },
+        {
+          "id": "jaw-gripper",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The overhead reveal view shows one pickup of an angled cube. No repeatability claim."
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 1
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -94,6 +159,13 @@
         "kind": "robot-photo",
         "img": "https://i.imgur.com/Rudfil0l.jpg",
         "hero": true
+      },
+      {
+        "what": "Nemesis 2590 – 2018 Robot Fury",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=IxdsVWQnUkk&t=31s",
+        "state": "opened",
+        "src": "film31"
       }
     ],
     "documents": [],
@@ -102,7 +174,8 @@
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Time-indexed playback of Nemesis 2590 – 2018 Robot Fury"
   ],
   "results": {
     "division": "Tesla",

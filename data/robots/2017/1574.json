@@ -62,7 +62,31 @@
           "src": [
             "photo"
           ]
-        },
+        }
+      ],
+      "pieces": [
+        "gear"
+      ],
+      "serves": [],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
+        }
+      }
+    },
+    {
+      "name": "Gear placement",
+      "type": "upright peg delivery",
+      "does": [
+        "retain",
+        "deliver"
+      ],
+      "facts": [
         {
           "text": "ISR District 1 final 2 match at 2:12–2:20 shows a gear upright over the red 1574 bumper. The robot turns toward the airship, then backs out with the gear left at the lift.",
           "basis": "observer",
@@ -74,13 +98,15 @@
       "pieces": [
         "gear"
       ],
-      "serves": [],
+      "serves": [
+        "rotor"
+      ],
       "design_types": [],
       "engineering": {
         "evidence": {
           "grade": "C",
           "facts": [
-            1
+            0
           ],
           "reason": "ISR District 1 final 2 match footage shows this action in one sequence. It cannot establish repeatability or a success rate."
         }

@@ -113,6 +113,18 @@
       "url": "https://github.com/flamingchickens1540/ares-luna-2020/blob/cea675c4785545b33f28849c7f2b7f19e1c8cf7c/src/main/java/org/team1540/robot2020/commands/shooter/Shooter.java#L83",
       "publisher": "Team 1540 • Flaming Chickens",
       "read": "2026-12-30"
+    },
+    "film43": {
+      "publisher": "Team 1540 video linked by The Blue Alliance",
+      "title": "Luna reveal, hook lift",
+      "url": "https://www.youtube.com/watch?v=iNo_8aDyXyc&t=43s",
+      "read": "2026-12-30"
+    },
+    "film40": {
+      "publisher": "Team 1540 video linked by The Blue Alliance",
+      "title": "Luna reveal, firing",
+      "url": "https://www.youtube.com/watch?v=iNo_8aDyXyc&t=40s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -689,6 +701,64 @@
           }
         ]
       }
+    },
+    {
+      "name": "Climb demonstration",
+      "type": "Bar lift",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [],
+      "facts": [
+        {
+          "text": "At 0:43.15–0:43.90 the red 1540 bumper rises as the robot hangs from the practice bar. At 0:44.20 a second view shows the wheels clear of the carpet.",
+          "basis": "observer",
+          "src": [
+            "film43"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The robot visibly lifts. The cut and uncertain starting landmark prevent independent timing of the team’s sub-second claim."
+        }
+      }
+    },
+    {
+      "name": "Cell firing demonstration",
+      "type": "Stationary shooter",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "At 0:40.5–0:41.1 yellow cells move left from the top of the stationary robot, then the camera pans to follow them.",
+          "basis": "observer",
+          "src": [
+            "film40"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The demonstration shows firing. Motion blur obscures separation and the video does not identify the active RPM target."
+        }
+      }
     }
   ],
   "decisions": [],
@@ -704,6 +774,20 @@
         "kind": "robot-photo",
         "img": "https://i.imgur.com/utACUfNl.jpg",
         "hero": true
+      },
+      {
+        "what": "Luna reveal, hook lift",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=iNo_8aDyXyc&t=43s",
+        "state": "opened",
+        "src": "film43"
+      },
+      {
+        "what": "Luna reveal, firing",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=iNo_8aDyXyc&t=40s",
+        "state": "opened",
+        "src": "film40"
       }
     ],
     "documents": [
@@ -785,7 +869,9 @@
     "The Blue Alliance team and event results",
     "Team-season imagery",
     "Historical FRC community CAD index",
-    "Team source code at flamingchickens1540/ares-luna-2020 cea675c4"
+    "Team source code at flamingchickens1540/ares-luna-2020 cea675c4",
+    "Time-indexed playback of Luna reveal, hook lift",
+    "Time-indexed playback of Luna reveal, firing"
   ],
   "results": {
     "division": null,

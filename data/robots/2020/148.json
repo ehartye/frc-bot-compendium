@@ -23,6 +23,12 @@
       "title": "Team 148 in 2020. Several yellow balls sit in a sloped row immediately above the red 148 bumper.",
       "url": "https://www.youtube.com/watch?v=5k1Ca1UKQUM",
       "read": "2026-12-30"
+    },
+    "film31": {
+      "publisher": "Match broadcast linked by The Blue Alliance",
+      "title": "Plano District qualification 6",
+      "url": "https://www.youtube.com/watch?v=5k1Ca1UKQUM&t=31s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -73,6 +79,36 @@
           "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
+    },
+    {
+      "name": "Cell retention",
+      "type": "Low internal cell path",
+      "does": [
+        "retain"
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "At 0:31.5–0:32.1 a yellow cell remains visible inside the lower black frame just above the red 148 bumper as the chassis moves left.",
+          "basis": "observer",
+          "src": [
+            "film31"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The side view shows one carried cell. It does not resolve capacity or indexing speed."
+        }
+      }
     }
   ],
   "decisions": [],
@@ -88,6 +124,13 @@
         "kind": "robot-photo",
         "img": "https://i.ytimg.com/vi/5k1Ca1UKQUM/hqdefault.jpg",
         "hero": true
+      },
+      {
+        "what": "Plano District qualification 6",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=5k1Ca1UKQUM&t=31s",
+        "state": "opened",
+        "src": "film31"
       }
     ],
     "documents": [],
@@ -96,7 +139,8 @@
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Time-indexed playback of Plano District qualification 6"
   ],
   "results": {
     "division": null,

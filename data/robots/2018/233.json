@@ -29,6 +29,12 @@
       "title": "Team 233 in 2018. The open chassis has a tall central mast with a narrow pink crosspiece on the carriage.",
       "url": "https://i.imgur.com/lfBaKFcl.jpg",
       "read": "2026-12-30"
+    },
+    "film44": {
+      "publisher": "Match broadcast linked by The Blue Alliance",
+      "title": "Orlando Regional qualification 5",
+      "url": "https://www.youtube.com/watch?v=eVA3gAf2WTU&t=44s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -79,6 +85,37 @@
           "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
+    },
+    {
+      "name": "Raised cube carry",
+      "type": "Purple mast and carriage",
+      "does": [
+        "position",
+        "retain"
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "At 0:44–0:51.5 red 233 shifts beside the scale while the purple mast holds a cube above the bumper.",
+          "basis": "observer",
+          "src": [
+            "film44"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The camera shows the elevated carry. A successful placement is unclear."
+        }
+      }
     }
   ],
   "decisions": [],
@@ -94,6 +131,13 @@
         "kind": "robot-photo",
         "img": "https://i.imgur.com/lfBaKFcl.jpg",
         "hero": true
+      },
+      {
+        "what": "Orlando Regional qualification 5",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=eVA3gAf2WTU&t=44s",
+        "state": "opened",
+        "src": "film44"
       }
     ],
     "documents": [],
@@ -102,7 +146,8 @@
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Time-indexed playback of Orlando Regional qualification 5"
   ],
   "results": {
     "division": null,

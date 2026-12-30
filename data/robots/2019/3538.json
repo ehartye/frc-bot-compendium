@@ -80,13 +80,6 @@
           "src": [
             "photo"
           ]
-        },
-        {
-          "text": "Mid-season match recap at 0:57–1:00 shows 3538 carrying orange cargo toward the cargo ship and raising the loaded cradle toward the opening. A passing robot obscures release.",
-          "basis": "observer",
-          "src": [
-            "video1"
-          ]
         }
       ],
       "pieces": [
@@ -96,11 +89,11 @@
       "design_types": [],
       "engineering": {
         "evidence": {
-          "grade": "C",
+          "grade": "E",
           "facts": [
-            1
+            0
           ],
-          "reason": "Mid-season match recap footage shows this action in one sequence. It cannot establish repeatability or a success rate."
+          "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
     },
@@ -154,6 +147,39 @@
             "fact": 1
           }
         ]
+      }
+    },
+    {
+      "name": "Cargo lift",
+      "type": "vertical carriage",
+      "does": [
+        "position",
+        "retain"
+      ],
+      "facts": [
+        {
+          "text": "Mid-season match recap at 0:57–1:00 shows 3538 carrying orange cargo toward the cargo ship and raising the loaded cradle toward the opening. A passing robot obscures release.",
+          "basis": "observer",
+          "src": [
+            "video1"
+          ]
+        }
+      ],
+      "pieces": [
+        "cargo"
+      ],
+      "serves": [
+        "cargo-score"
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Mid-season match recap footage shows this action in one sequence. It cannot establish repeatability or a success rate."
+        }
       }
     }
   ],

@@ -68,7 +68,31 @@
           "src": [
             "photo"
           ]
-        },
+        }
+      ],
+      "pieces": [
+        "tote"
+      ],
+      "serves": [],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
+        }
+      }
+    },
+    {
+      "name": "Tote stacking",
+      "type": "vertical mast",
+      "does": [
+        "position",
+        "deliver"
+      ],
+      "facts": [
         {
           "text": "Demo at 2:25–2:29 shows the mast carrying a gray tote above a black tote and lowering the gray tote onto it.",
           "basis": "observer",
@@ -80,13 +104,15 @@
       "pieces": [
         "tote"
       ],
-      "serves": [],
+      "serves": [
+        "stack"
+      ],
       "design_types": [],
       "engineering": {
         "evidence": {
           "grade": "C",
           "facts": [
-            1
+            0
           ],
           "reason": "Demo footage shows this action in one sequence. It cannot establish repeatability or a success rate."
         }

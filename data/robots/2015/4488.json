@@ -74,13 +74,6 @@
           "src": [
             "photo"
           ]
-        },
-        {
-          "text": "Demo at 0:41–0:47 shows the open red jaws approaching a green container, closing around its sides and raising it clear of the floor.",
-          "basis": "observer",
-          "src": [
-            "video1"
-          ]
         }
       ],
       "pieces": [
@@ -90,11 +83,11 @@
       "design_types": [],
       "engineering": {
         "evidence": {
-          "grade": "C",
+          "grade": "E",
           "facts": [
-            1
+            0
           ],
-          "reason": "Demo footage shows this action in one sequence. It cannot establish repeatability or a success rate."
+          "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
     },
@@ -159,6 +152,39 @@
             "fact": 2
           }
         ]
+      }
+    },
+    {
+      "name": "Container pickup",
+      "type": "closing jaws",
+      "does": [
+        "acquire",
+        "position"
+      ],
+      "facts": [
+        {
+          "text": "Demo at 0:41–0:47 shows the open red jaws approaching a green container, closing around its sides and raising it clear of the floor.",
+          "basis": "observer",
+          "src": [
+            "video1"
+          ]
+        }
+      ],
+      "pieces": [
+        "container"
+      ],
+      "serves": [
+        "cap"
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Demo footage shows this action in one sequence. It cannot establish repeatability or a success rate."
+        }
       }
     }
   ],

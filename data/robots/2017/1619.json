@@ -62,13 +62,6 @@
           "src": [
             "photo"
           ]
-        },
-        {
-          "text": "Build season test at 2:25–2:29 shows the blue-bumpered robot approaching a practice peg and backing away with the yellow gear left on the peg.",
-          "basis": "observer",
-          "src": [
-            "video1"
-          ]
         }
       ],
       "pieces": [
@@ -85,9 +78,41 @@
       ],
       "engineering": {
         "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
+        }
+      }
+    },
+    {
+      "name": "Gear placement",
+      "type": "peg delivery",
+      "does": [
+        "deliver"
+      ],
+      "facts": [
+        {
+          "text": "Build season test at 2:25–2:29 shows the blue-bumpered robot approaching a practice peg and backing away with the yellow gear left on the peg.",
+          "basis": "observer",
+          "src": [
+            "video1"
+          ]
+        }
+      ],
+      "pieces": [
+        "gear"
+      ],
+      "serves": [
+        "rotor"
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
           "grade": "C",
           "facts": [
-            1
+            0
           ],
           "reason": "Build season test footage shows this action in one sequence. It cannot establish repeatability or a success rate."
         }

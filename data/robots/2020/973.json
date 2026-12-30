@@ -29,6 +29,12 @@
       "url": "https://www.greybots.com/the-robots.html",
       "publisher": "Team 973",
       "read": "2026-12-30"
+    },
+    "film44": {
+      "publisher": "Match broadcast linked by The Blue Alliance",
+      "title": "Los Angeles North Regional qualification 2",
+      "url": "https://www.youtube.com/watch?v=j8CxBZMqqmA&t=44s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -88,6 +94,34 @@
           "reason": "Two images show the channel and adjacent belts. The direction and rate of ball travel remain unverified."
         }
       }
+    },
+    {
+      "name": "Control panel approach",
+      "type": "Turning chassis",
+      "does": [
+        "drive"
+      ],
+      "pieces": [],
+      "serves": [],
+      "facts": [
+        {
+          "text": "At 0:44.5–0:49.5 blue 973 turns beside the truss leg and moves left along the blue line toward the control panel.",
+          "basis": "observer",
+          "src": [
+            "film44"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The bumper identifies the chassis before the turn. Perspective prevents a reliable speed estimate."
+        }
+      }
     }
   ],
   "decisions": [],
@@ -103,6 +137,13 @@
         "kind": "robot-photo",
         "img": "https://i.ytimg.com/vi/7I22A0wgnWs/maxresdefault.jpg",
         "hero": true
+      },
+      {
+        "what": "Los Angeles North Regional qualification 2",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=j8CxBZMqqmA&t=44s",
+        "state": "opened",
+        "src": "film44"
       }
     ],
     "documents": [
@@ -119,7 +160,8 @@
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Time-indexed playback of Los Angeles North Regional qualification 2"
   ],
   "results": {
     "division": null,

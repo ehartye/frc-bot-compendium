@@ -68,13 +68,6 @@
           "src": [
             "photo"
           ]
-        },
-        {
-          "text": "A pneumatic collector retracts with the ball gripped. Four mecanum wheels center it. The collector uses a BAG motor and planetary gearbox, with reed switches to track the cylinder positions.",
-          "basis": "team",
-          "src": [
-            "build3"
-          ]
         }
       ],
       "pieces": [
@@ -91,28 +84,12 @@
       ],
       "engineering": {
         "evidence": {
-          "grade": "D",
+          "grade": "E",
           "facts": [
-            1
+            0
           ],
-          "reason": "Team build description. The capture width and pickup speed are unmeasured."
-        },
-        "patterns": [
-          {
-            "id": "roller-intake",
-            "facts": [
-              1
-            ]
-          }
-        ],
-        "problems": [
-          {
-            "id": "center-piece",
-            "facts": [
-              1
-            ]
-          }
-        ]
+          "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
+        }
       }
     },
     {
@@ -254,6 +231,53 @@
           ],
           "reason": "Team account of the mechanism and interlocks. No timed shot sequence supplied."
         }
+      }
+    },
+    {
+      "name": "Centering collector",
+      "type": "pneumatic roller pickup",
+      "does": [
+        "acquire",
+        "position"
+      ],
+      "facts": [
+        {
+          "text": "A pneumatic collector retracts with the ball gripped. Four mecanum wheels center it. The collector uses a BAG motor and planetary gearbox, with reed switches to track the cylinder positions.",
+          "basis": "team",
+          "src": [
+            "build3"
+          ]
+        }
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "facts": [
+            0
+          ],
+          "reason": "Team build description. The capture width and pickup speed are unmeasured."
+        },
+        "patterns": [
+          {
+            "id": "roller-intake",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "center-piece",
+            "facts": [
+              0
+            ]
+          }
+        ]
       }
     }
   ],

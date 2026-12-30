@@ -29,6 +29,12 @@
       "title": "Team 269 in 2018. A low pair of green contact wheels sits in the opening between the red bumpers below a vertical elevator.",
       "url": "https://i.imgur.com/iOhsmFjl.jpg",
       "read": "2026-12-30"
+    },
+    "film20": {
+      "publisher": "Match broadcast linked by The Blue Alliance",
+      "title": "Wisconsin Regional qualification 9",
+      "url": "https://www.youtube.com/watch?v=rlMM6knd5A0&t=20s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -79,6 +85,37 @@
           "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
+    },
+    {
+      "name": "Cube lowering",
+      "type": "Wheel pair on moving tool",
+      "does": [
+        "position",
+        "retain"
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "At 0:20–0:21.6 blue 269 carries a cube above the bumper between green wheels and lowers it to the carpet while turning.",
+          "basis": "observer",
+          "src": [
+            "film20"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The view does not resolve wheel rotation or whether release was intentional."
+        }
+      }
     }
   ],
   "decisions": [],
@@ -94,6 +131,13 @@
         "kind": "robot-photo",
         "img": "https://i.imgur.com/iOhsmFjl.jpg",
         "hero": true
+      },
+      {
+        "what": "Wisconsin Regional qualification 9",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=rlMM6knd5A0&t=20s",
+        "state": "opened",
+        "src": "film20"
       }
     ],
     "documents": [],
@@ -102,7 +146,8 @@
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Time-indexed playback of Wisconsin Regional qualification 9"
   ],
   "results": {
     "division": null,

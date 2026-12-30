@@ -68,7 +68,38 @@
           "src": [
             "photo"
           ]
-        },
+        }
+      ],
+      "pieces": [
+        "gear"
+      ],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "belt-conveyor",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
+        }
+      }
+    },
+    {
+      "name": "Gear collector controls",
+      "type": "opposed motor commands",
+      "does": [
+        "acquire",
+        "deliver"
+      ],
+      "facts": [
         {
           "text": "The two collector motors get opposite signs. Ground collection lowers the lift and feed collection raises it. Both use the same intake magnitude despite a comment suggesting slower feed pickup.",
           "basis": "team",
@@ -101,31 +132,26 @@
       "pieces": [
         "gear"
       ],
-      "serves": [],
-      "design_types": [
-        {
-          "id": "belt-conveyor",
-          "facts": [
-            0
-          ]
-        }
+      "serves": [
+        "rotor"
       ],
+      "design_types": [],
       "engineering": {
         "evidence": {
           "grade": "D",
           "facts": [
-            1
+            0
           ],
           "reason": "Team code documents the control design. Match deployment and achieved performance remain unverified."
         },
         "metrics": [
           {
             "id": "roller-duty-command",
-            "fact": 2
+            "fact": 1
           },
           {
             "id": "roller-duty-command",
-            "fact": 3
+            "fact": 2
           }
         ]
       }
