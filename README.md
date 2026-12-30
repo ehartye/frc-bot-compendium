@@ -34,6 +34,8 @@ Use **Define** to choose a fresh mechanism or **Start here** to run a saved exam
 
 **[Try a guided hardware search](docs/workbench.md#guided-hardware-search).** The shooter sends a 0.3 kg piece 4 m with a 2 m rise. Require descending entry, at most two motors and recovery within 0.33 s. The example screens 52 of 192 configurations. Inspect rejections and select an eligible case with a reason. Export a private study for [Agent FRC conceptual and preliminary review](https://github.com/ehartye/agent-frc/blob/main/docs/design-fit.md#guided-hardware-search). The motor profiles are synthetic.
 
+**[Stress-test that design](docs/workbench.md#robustness-and-sensitivity).** In Design, expand **Robustness**, enable **Run combined stresses** and choose **Apply and compare**. With the example bounds, 44 of 192 configurations clear all 144 sampled conditions. Inspect the largest remaining margin and the leading sensitivity before planning a prototype. [Agent FRC 0.210.0](https://github.com/ehartye/agent-frc/blob/main/docs/design-fit.md#robustness-and-sensitivity) repeats the screen at conceptual and preliminary design.
+
 In **Design**, expand **Adjust a model** to use the original model controls. Open **?** beside an input for units and effects. Each section has help for interpreting results and recovering from errors.
 
 1. **Model a shot.** In Shooter, compare the 45° and 55° cases at 4 m range and 2 m rise. At 45° the shot reaches the apex at the target. Inspect descending entry, wheel recovery and the warning for each case. Change inputs with sliders, arrow keys or numbers. Choosing another family starts a fresh example.
