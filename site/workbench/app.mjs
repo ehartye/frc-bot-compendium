@@ -216,13 +216,10 @@ function physics() {
 }
 
 function inputHelp() {
-  if ($("physics").querySelector(".lab-control .wb-help")) return;
+  if ($("physics").querySelector(".lab-control input[data-tip]")) return;
   describe($("physics").querySelector("select"),"Choose one combination of model inputs to inspect its predicted motion and performance.");
   for (const label of $("physics").querySelectorAll("label[for]")) {
     const key = label.htmlFor.slice(4);
-    const details = explain(label.parentElement,"?",guidance[key]);
-    details.querySelector("summary").setAttribute("aria-label","Help for "+label.textContent);
-    details.lastChild.id = "guide-"+key;
     $(label.htmlFor).setAttribute("aria-describedby","lab-error");
     for (const input of label.parentElement.querySelectorAll("input")) describe(input,guidance[key]);
   }
@@ -404,11 +401,10 @@ function shapeControl(parent,s) {
     });
     define();
   });
-  explain(parent,"About Shape",guidance.shape);
 }
 function taskControls(root,s) {
   el(root,"h3","Task & piece");
-  el(root,"p","Blank fields are ignored. Numeric tolerance defaults to 10% or 0.01, whichever is larger.");
+  explain(root,"How do tolerances work?","Enter a target and use ± to tell Research how close a past robot needs to be. For example, 100 mm ± 5 mm covers 95–105 mm. Auto uses 10% of the target or 0.01, whichever is larger. Blank targets are ignored. Changing a tolerance does not change the limits in your physics model.");
   const more = document.createElement("details");
   el(more,"summary","More task fields");
   const first=s.mechanism==="shooter"?["shape","diameter_mm","outer_diameter_mm","inner_diameter_mm"]:[];
@@ -425,7 +421,6 @@ function taskControls(root,s) {
       if (v === undefined && scenario.tolerances) delete scenario.tolerances[key];
     },isText ? "text" : "number");
     describe(input,guidance[key]);
-    explain(parent,"About "+label(key),guidance[key]+(isText ? "" : " Set ± to the largest acceptable difference for archive search. It does not relax model limits."));
     if (isText) {
       const values = db.rows.flatMap(r=>r.tasks.flatMap(t=>t.fields[key]?.actual ?? []));
       const list = el(pair,"datalist");
@@ -948,7 +943,6 @@ function define() {
       });
       if (key==="limit") describe(input,goals[s.mechanism]);
     }
-    explain(root,"What does the cap include?","The search tries every count from one to the cap with identical motors. Use 1–8 and keep the full grid at or below 256. Edit hardware lists in Design first for larger caps.");
   } else button(root,"Start hardware search",()=>propose({...state,trade:undefined,project:exampleProject(s)}));
   taskControls(root,s);
 }

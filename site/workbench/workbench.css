@@ -156,11 +156,6 @@ html:has(.bench) { scroll-padding-top:calc(var(--tool-height, 5rem) + .5rem); }
 .wb-help summary { cursor:pointer; font-weight:700; color:var(--gold); }
 .sheet .wb-help summary,.lab-panel .wb-help summary { color:var(--sheet-link); }
 .wb-help p { max-width:75ch; margin:.4rem 0; }
-.lab-control:has(.wb-help) { grid-template-columns:minmax(6rem,1fr) minmax(2rem,1fr) 5rem 1.8rem; }
-.lab-control .wb-help { display:contents; }
-.lab-control .wb-help summary { list-style:none; text-align:center; padding:.16rem; border:1px solid var(--sheet-line); border-radius:50%; }
-.lab-control .wb-help p { grid-column:1/-1; padding:.4rem .65rem; background:#f7f6ff; margin:.2rem 0; }
-.lab-control .wb-help[open] summary { background:var(--sheet-link); color:white; }
 .lab-title .wb-help { width:100%; margin:0; }
 #controls .wb-help summary { font-size:.8rem; margin:.2rem 0 .6rem; }
 .bench :focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
@@ -169,13 +164,11 @@ html:has(.bench) { scroll-padding-top:calc(var(--tool-height, 5rem) + .5rem); }
 @media(max-width:58rem) {
   .wb-nav { gap:0; padding:.15rem; }
   .wb-nav a { min-height:2rem; font-size:.8rem; padding:.12rem; }
-  .lab-control:has(.wb-help) { grid-template-columns:minmax(4rem,1.25fr) minmax(2rem,1fr) 4.3rem 1.7rem; gap:.22rem; }
 }
 @media(max-height:26rem) {
   .wb-nav { position:static; }
   html:has(.bench) { scroll-padding-top:.5rem; }
 }
-.lab-control .wb-help::details-content { grid-column:1/-1; }
 .trade-output h3 { margin-top:1rem; scroll-margin-top:1rem; }
 .pin-picker { display:none; }
 @media(max-width:51rem) {
