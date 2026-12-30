@@ -4,7 +4,7 @@ Start with the [browser walkthrough](../README.md#engineering-workbench). The pu
 
 ## Explore and compare
 
-**Define** loads example projects. **Help** groups archive searches, file instructions and Agent FRC compatibility. The project summary above the section menu shows the last applied results, pins and scope warnings. Only the menu stays in view as you scroll.
+**Define** loads sample projects. **Help** groups archive searches, file instructions and Agent FRC compatibility. The project summary above the section menu shows the mechanism, limits, pins and scope warnings. **Compare** shows how many hardware combinations meet the modeled limits. Only the menu stays in view as you scroll.
 
 **Arm response** looks for a 95% move time of 0.30 ± 0.03 s. **Elevator base** compares three spans of one component in the same CAD pose (355.6 × 990.6 × 50.8 mm, ±1 mm per axis). Both open **Find evidence**. Try pinning a result, switching searches and checking **Compare**. A search preserves the model and filters, so a cutoff or grade can hide an example.
 
