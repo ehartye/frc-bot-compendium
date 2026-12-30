@@ -1,3 +1,4 @@
+import {synthesis} from "./project.mjs";
 import {validateTrade,compareTrade} from "./trade.mjs";
 import {calculate} from "../physics.mjs";
 // Browser boundary for public catalog lookups and private, untrusted input.
@@ -79,7 +80,7 @@ export function restore(input, db) {
   check(record(input),"Choose a JSON object.");
   let scenario, study, filters = {}, pins = [];
   if (input.schema === "workbench/v1") {
-    keys(input, ["schema","scenario","filters","pins","study","results","refs","caseIndex","trade"], "study");
+    keys(input, ["schema","scenario","filters","pins","study","results","refs","caseIndex","trade","project"], "study");
     ({scenario,study,filters = {},pins = []} = input);
   } else if (input.request) {
     scenario = input.request;
@@ -122,7 +123,12 @@ export function restore(input, db) {
     validateTrade(scenario.model,trade);
     compareTrade(scenario,trade,calculate(scenario).samples);
   }
-  return {schema:"workbench/v1",...(trade && {trade}),scenario,filters,pins,...(study ? {study} : {}),
+  const project = input.project;
+  if (project !== undefined) {
+    check(!trade,"Choose one search at a time.");
+    synthesis(scenario,project,calculate);
+  }
+  return {schema:"workbench/v1",...(project && {project}),...(trade && {trade}),scenario,filters,pins,...(study ? {study} : {}),
     ...(caseIndex === undefined ? {} : {caseIndex})};
 }
 

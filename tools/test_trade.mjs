@@ -37,3 +37,28 @@ for (const [kind,[,,direction,limit]] of Object.entries(criteria)) {
   if (kind==='arm') assert(result.rows.some(r=>r.status==='conditional'));
 }
 
+
+import {exampleProject,synthesis,grids} from '../site/workbench/project.mjs';
+for (const kind of Object.keys(criteria)) {
+  const scenario = JSON.parse(readFileSync('docs/fit/'+kind+'.json'));
+  const project = exampleProject(scenario);
+  const report = synthesis(scenario,project,calculate);
+  const best = report.rows[0];
+  assert(report.eligible>0,kind);
+  assert(report.rows.length<=256);
+  assert(report.rows.every(r=>r.inputs.motors<=project.maxMotors &&
+    project.profiles.some(([rpm,nm])=>r.inputs.free_rpm===rpm && r.inputs.stall_nm===nm)));
+  assert(report.rows.every(r=>r.score===undefined || r.margin>=0 && !r.failed.length));
+  assert.throws(()=>grids(scenario,{...project,profiles:[[10,2],[10,2]]}));
+  assert.throws(()=>grids(scenario,{...project,axes:{...project.axes,reduction:Array.from({length:256},(_,i)=>i+1)}}));
+  const choice = {...project,choice:{reason:'Test the strongest margin'}};
+  assert.throws(()=>synthesis(scenario,choice,calculate));
+  assert.equal(synthesis({...scenario,model:best.inputs},choice,calculate).chosen.index,best.index);
+  if (kind==='shooter') {
+    assert(report.rows.some(r=>r.outputs.entry_down_deg<0 && r.status==='rejected'));
+    assert(report.rows.every(r=>r.score===undefined || r.outputs.entry_down_deg>0 && r.outputs.recovery_s<=.33));
+    assert.equal(synthesis(scenario,{...project,limit:1e-8},calculate).eligible,0);
+    assert.equal(synthesis({...scenario,task:{...scenario.task,opening_mm:100}},project,calculate).eligible,0);
+  }
+  console.log(kind,report.eligible,report.rows.length,best.status);
+}
