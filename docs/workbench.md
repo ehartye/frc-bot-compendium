@@ -28,6 +28,16 @@ Two motor types × two motor counts × two gear ratios × one gear efficiency ×
 - Four shooter angles give 256 cases. A fifth gives 320. Uncheck one to return to the limit. Fix any highlighted group or use **Undo edits** to restore the applied inputs. Apply or undo before changing other settings or exporting. Applying drops unchecked choices and clears any prototype selection and trial notes. Export the original study before editing to keep it.
 - Compare one rejection with an eligible case. Explain your choice and plan a test with a numeric threshold. Export the study privately with a four-digit **Before year** for Agent FRC. It repeats the search with the configured provider. Keep its conceptual report for preliminary review.
 
+## Review a decision
+
+Open **Compare**. Shortlist up to three proposed cases. Their input differences, screen, estimates, margins and motor counts appear together above the cards. Review historical pins separately as evidence. **First rejection** opens the failed case. **Check rejection** starts from a specific card. Use **Return** to go back. **Compare motors** adds the nearest other motor count with all other inputs fixed. Remove a case first if the list is full.
+
+For a synthetic Shooter exercise set Before year to 2026 and keep the 4 m range, 2 m rise and 0.3 kg mass. Assume 12 V. Add ratio 2 after 1 and 3, uncheck 40° and uncheck transfer 0.85. Apply to get 44 passes in 96 cases. Compare motors for Case 50. The second motor in Case 74 gains 11.547 ms of recovery margin using unrounded estimates. Decide whether that is worth the space. Specify a loaded trial and a reason to reconsider.
+
+Changing the cutoff, grades, task or hardware can clear the choice, rationale, plan, trial notes, risks and shortlist. Review the impact before applying. **Cancel** returns to the applied study. **Export then apply** downloads that study before changing it. Import the file to recover it. Recorded observations keep their original conditions. Pins excluded by grade or cutoff are context only. The shortlist travels privately by full inputs. Copy link omits it and any conceptual revision.
+
+Before browser-first or agent-first exchange, run `node scripts/design-fit.mjs capabilities` in the trusted plugin. Use [Agent FRC 0.216.0 or later](https://github.com/ehartye/agent-frc/blob/main/docs/design-fit.md#decision-handoff) with guided-project/v1, concept-revision, shortlist, template and recover. Check plugin.json if unavailable. Version 0.205.0 lacks guided exchange and 0.215.0 lacks revision binding. Keep the exact conceptual report, generate `template selected.json`, revise both scalar and grid, and import the tuned preliminary study with selected.json. A different scope requires a fresh concept. For legacy files verify both decisions manually before `recover tuned.json selected.json`.
+
 ## Guided hardware search
 
 1. **Define** the requested task and numeric limit. Search tolerances only affect archive similarity. The diagram shows the leading case or the student’s choice, with separate axis scales for flight and a schematic speed ratio for other mechanisms. Load another family to try a different worked problem.

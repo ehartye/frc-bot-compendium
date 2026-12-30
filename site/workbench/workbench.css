@@ -323,3 +323,23 @@ html:has(.bench) { scroll-padding-top:calc(var(--tool-height, 5rem) + .5rem); }
   .choice-field legend span { float:none; display:block; }
 }
 @media(max-height:39rem) { .case-meter { position:static; } }
+
+.bench dialog.impact { position:fixed; inset:0; width:min(31rem,93vw); max-height:90dvh; margin:auto; overflow:auto; overflow-wrap:anywhere; border:0; }
+.bench dialog.impact h2 { margin-top:.4rem; }
+.impact::backdrop { background:#070322b8; }
+.bench dialog.impact .wb-row { margin-top:1rem; }
+#shortlist article,.case-compare { scroll-margin-top:.5rem; }
+
+.case-label { font:700 .8rem var(--mono); text-transform:uppercase; color:var(--sheet-link); margin-bottom:.4rem; }
+.case-compare { margin-block:.85rem; }
+.case-compare table { margin:.55rem 0; table-layout:fixed; width:100%; }
+.case-compare :is(td,th) { padding:.45rem; overflow-wrap:anywhere; text-align:left; }
+.case-compare th { text-transform:none; }
+.case-compare .wb-row, #shortlist article .wb-row { gap:.4rem; margin-top:.7rem; }
+#shortlist article:focus,.case-compare:focus { outline:3px solid var(--gold); outline-offset:3px; }
+@media (max-width:520px) {
+  .case-compare :is(td,th) { font-size:.78rem; padding:.35rem .1rem; letter-spacing:0; }
+  .bench .case-compare .sheet { padding:.65rem; }
+  .bench .case-compare th button { padding:.45rem .18rem; font-size:.8rem; }
+}
+.case-compare tbody th { border-bottom:1px solid var(--sheet-line); }

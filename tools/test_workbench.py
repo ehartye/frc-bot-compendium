@@ -16,6 +16,28 @@ class Workbench(unittest.TestCase):
     def setUpClass(cls):
         cls.db = workbench.catalog(build_site.EXAMPLES, build_site.SS)
 
+    def test_shortlist_tracks_hardware_across_grid_changes(self):
+        self.browser("""
+            import {exampleProject,synthesis} from "./site/workbench/project.mjs";
+            import {calculate} from "./site/workbench/envelope.mjs";
+            const scenario=db.presets.shooter, project=exampleProject(scenario);
+            Object.assign(project.axes,{reduction:[1,3,2],angle_deg:[55,65],transfer:[.7]});
+            const report=synthesis(scenario,project,calculate);
+            assert.equal(report.eligible,44);
+            const pair=[49,73].map(index=>report.rows.find(r=>r.index===index));
+            assert.deepEqual({...pair[0].inputs,motors:2},pair[1].inputs);
+            assert.equal(((pair[1].margin-pair[0].margin)*1000).toFixed(3),"11.547");
+            const doc={schema:"workbench/v1",scenario,project};
+            project.shortlist=pair.map(r=>r.inputs);
+            project.profiles.reverse();
+            assert.deepEqual(restore(doc,db).project.shortlist,project.shortlist);
+            project.shortlist.push(pair[0].inputs);
+            assert.throws(()=>restore(doc,db),/Shortlist/);
+            project.shortlist.pop();
+            project.maxMotors=1;
+            assert.throws(()=>restore(doc,db),/Shortlist/);
+        """)
+
     def test_private_record_shape_scope_and_consent(self):
         self.browser("""
             import {inspect,appendRecord,markdown,prompts} from "./site/workbench/engineering.mjs";

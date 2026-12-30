@@ -9,6 +9,10 @@
       <button id="share">Copy link</button>
     </div>
   </header>
+  <details class="wb-help"><summary>Check Agent FRC compatibility before exchanging files</summary>
+    <p>In the plugin folder run <code>node scripts/design-fit.mjs capabilities</code>. Use 0.216.0 or later with guided-project/v1, concept-revision, shortlist, template and recover. If the command fails, check plugin.json. Version 0.205.0 lacks guided studies. Version 0.215.0 supports guided search without revision binding. Use an updated trusted adapter before exchange.</p>
+    <p>Keep the exact conceptual report used for preliminary design. For an older unbound file, verify the original selection and notes manually before running <code>recover STUDY.json CONCEPT_REPORT.json</code>.</p>
+  </details>
   <details class="wb-help"><summary>How to save, share and import</summary>
     <p>Export record in Decide saves private revisions. Import a record to resume its latest study. Export robot in Robot saves the assembly. Export study saves your private mechanism project, test notes, notebook observations and sources, task, assumptions, pins, trade decision and any candidate identity. Set Before year under Research for Agent FRC. Save fit JSON keeps just the task request and model. Import a request, study or design report up to 4 MiB to recalculate locally. Preliminary review also needs the original concept report.</p>
     <p>Copy link includes your inputs, search, pins and trade settings. It leaves out the candidate, project notes, hardware search and decision. Anyone with the link can read the included values. Verify sources before using them. A highlighted error pauses saving until fixed.</p>
@@ -24,7 +28,7 @@
   <div id="workspace" hidden>
     <div class="routes">
       <details class="wb-help"><summary>Learn how it works</summary>
-        <p>Export any work first. Load Shooter in <a href="#define">Define</a>. In <a href="#compare">Compare</a>, open Rejection counts. The 40° shots are still rising at the target. What if you leave them out?</p>
+        <p>Export any work first. Load Shooter in <a href="#define">Define</a>. In <a href="#compare">Compare</a>, open Rejection counts. Predict which angles let the piece enter from above. What if you leave out 40°?</p>
         <p>In <a href="#design">Design</a>, uncheck 40° under Launch angle. Can you explain why 192 combinations become 128? Apply and compare. Did the number of passing designs change?</p>
       </details>
       <details class="wb-help"><summary>Research a design question</summary>
