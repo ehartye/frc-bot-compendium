@@ -56,6 +56,22 @@ export function siblings(metric) {
   const groups = [["cad-x","cad-y","cad-z"],["shot-distance","launch-angle","launch-speed"],["lift-travel","extension-time"]];
   return groups.find(g=>g.includes(metric))?.filter(m=>m!==metric) ?? [];
 }
+export const exampleQueries = [
+  {name:"Intake calibration", detail:"Did the model predict roller speed?", section:"checks",
+    band:{metric:"roller-angular-speed",target:175,margin:5}},
+  {name:"Arm response", detail:"Which arms reached 95% of a move?", section:"search",
+    band:{metric:"position-95-time",target:0.30,margin:0.03}},
+  {name:"Elevator base", detail:"Which CAD parts match all three spans?", section:"search",
+    band:{metric:"cad-x",target:355.6,margin:1,extra:{
+      "cad-y":{target:990.6,margin:1},"cad-z":{target:50.8,margin:1}}}}
+];
+
+export function exampleFilters(filters,example) {
+  const next = {...filters};
+  delete next.extra;
+  return Object.assign(next,structuredClone(example.band));
+}
+
 function validBand({target,margin}) {
   return [target,margin].every(v=>Number.isFinite(v) && v >= 0 && v <= 1e9);
 }

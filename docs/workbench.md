@@ -4,6 +4,8 @@ Start with the [browser walkthrough](../README.md#engineering-workbench). The pu
 
 ## Explore and compare
 
+**Start here** groups the example models and archive searches. **Arm response** looks for a 95% move time of 0.30 ± 0.03 s. **Elevator base** compares three spans of one component in the same CAD pose (355.6 × 990.6 × 50.8 mm, ±1 mm per axis). Both open **Find evidence**. Try pinning a result, switching searches and checking **Compare**. A search preserves the model and filters, so a cutoff or grade can hide an example.
+
 Each family button loads the corresponding [example request](fit/). Export before switching or resetting. The default cutoff of 2026 excludes 2026 itself. Clear the cutoff to include every season. Choose evidence grades explicitly to include D or E. The grade describes the mechanism's documented operation. Each number still needs its own source and interpretation.
 
 - **Task similarity** compares one handled piece at a time. Enter categories such as shape and material, dimensions in mm, mass in kg and motion targets. Open **More task fields** for fields outside the preset. Categories match exactly ignoring case. Require a shared category or one numeric value inside tolerance. A missing field scores zero. Ranges earn half credit. See [ranking and evidence caveats](fit/README.md). Evidence basis requires at least one comparable field from that basis.
@@ -30,7 +32,7 @@ Agent FRC 0.206.0 adds [review and refinement](https://github.com/ehartye/agent-
 
 **Check models** shows paired observations for the selected family. Roller angular speed and drive speed searches select their own family here. Before year, grades, evidence basis, piece and design type constrain the checks. The search result limit applies to ranked cards. A family without an eligible case shows its evidence gap.
 
-**Try intake** sets the roller angular speed band to 175 ± 5 rad/s and clears companion bands. It preserves the model, pins and other filters. Use **Try ±2.5** to halve the margin or **Edit target** to enter a new band. The matching search card links back to the historical check. Open **Trial values and model inputs** to see which observations crossed the threshold. Saved studies retain the search inputs and recompute counts on load.
+Under **Start here**, **Intake calibration** opens **Check models** and sets the roller angular speed band to 175 ± 5 rad/s and clears companion bands. It preserves the model, pins and other filters. Use **Try ±2.5** to halve the margin or **Edit target** to enter a new band. The matching search card links back to the historical check. Open **Trial values and model inputs** to see which observations crossed the threshold. Saved studies retain the search inputs and recompute counts on load.
 
 A fit uses earlier windows only. The bars compare later observations with raw and corrected predictions, or show uncorrected checks where no fit was possible. Search and model error answer different questions. See [the paired trials, rejection criteria and replay commands](calibration.md).
 

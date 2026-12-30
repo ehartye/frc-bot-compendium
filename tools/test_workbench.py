@@ -15,6 +15,24 @@ class Workbench(unittest.TestCase):
     def setUpClass(cls):
         cls.db = workbench.catalog(build_site.EXAMPLES, build_site.SS)
 
+    def test_example_queries(self):
+        self.browser("""
+            import {exampleQueries, exampleFilters} from "./site/workbench/state.mjs";
+            const ids = ["2024-6328/intake", "2025-111/arm", "2025-1778/elevator"];
+            assert.equal(exampleQueries.length, ids.length);
+            for (const [i, query] of exampleQueries.entries()) {
+                const filters = exampleFilters({},query);
+                const s = restore({schema:"workbench/v1",scenario:db.presets.shooter,filters},db);
+                assert(ranked(s,db).some(r=>r.row.id===ids[i] && r.status==="Near"));
+            }
+            const cad = exampleFilters({basis:"team"}, exampleQueries[2]);
+            cad.extra["cad-y"].target = 1;
+            assert.equal(exampleQueries[2].band.extra["cad-y"].target,990.6);
+            const intake = exampleFilters(cad, exampleQueries[0]);
+            assert.equal(intake.basis,"team");
+            assert.equal(intake.extra,undefined);
+        """)
+
     def test_public_fields_and_units(self):
         self.assertFalse(build_site.PRIVATE.search(json.dumps(self.db)))
         self.assertEqual(set(self.db["metrics"]), set().union(*motion.FIELDS.values()))
