@@ -168,6 +168,29 @@ class Workbench(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         return json.loads(result.stdout or "null")
 
+    def test_field_help_covers_catalog_and_preserves_error_descriptions(self):
+        self.browser("""
+            import {guidance} from "./site/workbench/help.mjs";
+            import {describe,goals} from "./site/workbench/tips.mjs";
+            for (const key of [...db.text,...db.numeric]) assert.ok(guidance[key],key);
+            for (const [kind,preset] of Object.entries(db.presets)) {
+              assert.ok(goals[kind],kind);
+              for (const key of Object.keys(preset.model)) assert.ok(guidance[key],key);
+            }
+            assert.match(goals.turret,/start delay.*time to turn/);
+            const nodes=[];
+            globalThis.document={createElement:()=>({setAttribute(){}}),body:{append:n=>nodes.push(n)}};
+            const input=()=>({dataset:{},refs:"error",
+              getAttribute(){return this.refs},setAttribute(k,v){this.refs=v}});
+            const a=input(), b=input();
+            describe(a,goals.turret);
+            describe(a,goals.turret);
+            describe(b,goals.turret);
+            assert.equal(nodes.length,1);
+            assert.equal(a.refs,"error "+nodes[0].id);
+            assert.equal(a.refs,b.refs);
+        """)
+
     def test_calibration_bands_and_filters(self):
         data = self.browser("""
             import {checks, bandCounts} from "./site/workbench/state.mjs";

@@ -1,5 +1,6 @@
 import {valid} from "./scalar.mjs";
 import {guidance,explain} from "./help.mjs";
+import {describe as addTip} from "./tips.mjs";
 
 const labels = {
   profiles:"Motor types", motors:"Motor counts", reduction:"Gear ratio (motor turns per output turn)",
@@ -116,6 +117,7 @@ export function choices(panel,axes,maxMotors,{el,button},pending) {
       const row=el(list,"div",null,"choice-row");
       const check=el(row,"input");
       check.type="checkbox";
+      addTip(check,"Include this "+(motor?"motor type":"value")+" in the hardware search. Unchecked choices are dropped when you apply.");
       check.checked=true;
       const inputs=(motor?value:[value]).map((n,i)=>{
         const label=motor?el(row,"label",pair[i]):row;
@@ -124,6 +126,7 @@ export function choices(panel,axes,maxMotors,{el,button},pending) {
         input.inputMode=key==="motors"?"numeric":"decimal";
         input.value=n;
         input.setAttribute("aria-describedby",error.id);
+        addTip(input,motor?(i?guidance.stall_nm:guidance.free_rpm):guidance[key]);
         return input;
       });
       const remove=button(row,"×",()=>{
@@ -167,6 +170,7 @@ export function choices(panel,axes,maxMotors,{el,button},pending) {
     el(advanced,"summary","Paste from spreadsheet");
     const paste=el(el(advanced,"label",motor?"One motor per row. Paste rpm and N·m in two columns or use 6000/3, 5000/4.":"Paste a row, column or comma-separated list."),"textarea");
     paste.maxLength=12000;
+    addTip(paste,motor?"Paste one motor per line with free speed in rpm first and stall torque in N·m second. Replace choices updates this motor list.":"Paste values for "+name+". Replace choices swaps this list for the pasted values.");
     const problem=el(advanced,"div",null,"wb-error");
     problem.setAttribute("role","status");
     paste.oninput=()=>{

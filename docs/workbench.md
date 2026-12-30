@@ -4,6 +4,8 @@ Start with the [browser walkthrough](../README.md#engineering-workbench). The pu
 
 ## Explore and compare
 
+Hover over a field, tab to it or tap it for a short explanation. Press Escape to dismiss the tip. For example, turret **Acquisition time** includes the delay before motion and the time to turn. A 0.1 s delay and a 0.4 s turn take 0.5 s. Check settling time separately.
+
 **Define** loads sample projects. **Help** groups archive searches, file instructions and Agent FRC compatibility. The project summary above the section menu shows the mechanism, limits, pins and scope warnings. **Compare** shows how many hardware combinations meet the modeled limits. Only the menu stays in view as you scroll.
 
 **Arm response** looks for a 95% move time of 0.30 ± 0.03 s. **Elevator base** compares three spans of one component in the same CAD pose (355.6 × 990.6 × 50.8 mm, ±1 mm per axis). Both open **Find evidence**. Try pinning a result, switching searches and checking **Compare**. A search preserves the model and filters, so a cutoff or grade can hide an example.

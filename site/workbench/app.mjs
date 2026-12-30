@@ -7,6 +7,7 @@ import {notebook} from "./notebook.mjs";
 import {validate} from "./state.mjs";
 import {exampleBounds,factors,exampleProject,synthesis,descending,rejectionGroups} from "./project.mjs";
 import {guidance,outputs,explain} from "./help.mjs";
+import {describe,fields,goals,installTips,tolerance} from "./tips.mjs";
 import {criteria,compareTrade} from "./trade.mjs";
 import {checks, bandCounts, restore, ranked, compare, matchMetrics, metricMatch, defaultTolerance, hardware, siblings, bands, spans, exampleQueries, exampleFilters} from "./state.mjs";
 import {calculate, mountPhysics} from "../physics.mjs";
@@ -216,13 +217,14 @@ function physics() {
 
 function inputHelp() {
   if ($("physics").querySelector(".lab-control .wb-help")) return;
+  describe($("physics").querySelector("select"),"Choose one combination of model inputs to inspect its predicted motion and performance.");
   for (const label of $("physics").querySelectorAll("label[for]")) {
     const key = label.htmlFor.slice(4);
     const details = explain(label.parentElement,"?",guidance[key]);
     details.querySelector("summary").setAttribute("aria-label","Help for "+label.textContent);
     details.lastChild.id = "guide-"+key;
-    $(label.htmlFor).setAttribute("aria-describedby","guide-"+key+" lab-error");
-    label.parentElement.querySelector('[type="range"]').setAttribute("aria-describedby","guide-"+key);
+    $(label.htmlFor).setAttribute("aria-describedby","lab-error");
+    for (const input of label.parentElement.querySelectorAll("input")) describe(input,guidance[key]);
   }
   if (!$("physics").querySelector(".lab-title .wb-help")) explain($("physics").querySelector(".lab-title"),"How do cases work?",
     "Each case combines one value per input. Gaps flag a failed or unverified requirement. See the notes below the chart. A dot marks a sweep. Editing a marked value changes every case using it. Type a precise value or drag the slider. Required inputs are positive except for permitted zero values and signed rise. The plots are predictions. Inspect gaps before choosing a prototype.");
@@ -232,6 +234,7 @@ function inputHelp() {
 function select(parent,title,options,value,action) {
   const wrap = el(parent,"label",title);
   const input = el(wrap,"select");
+  describe(input,fields[title]);
   for (const [k,v] of options) input.add(new Option(v,k));
   input.value = value ?? "";
   input.onchange = () => action(input.value);
@@ -240,6 +243,7 @@ function select(parent,title,options,value,action) {
 function field(parent,title,value,action,type="number") {
   const wrap = el(parent,"label",title);
   const input = el(wrap,"input");
+  describe(input,title.startsWith("±") ? tolerance : fields[title]);
   input.type = type;
   if (type === "number") input.step = "any";
   input.value = value ?? "";
@@ -314,7 +318,8 @@ function controls() {
   if (metric) {
     const unit = db.metrics[metric].unit;
     const pair = el(root,"div",null,"wb-pair");
-    field(pair,"Target ("+unit+")",f.target,(copy,v)=>copy.filters.target=v);
+    describe(field(pair,"Target ("+unit+")",f.target,(copy,v)=>copy.filters.target=v),
+      "The "+metricName(metric)+" you want to find in past robots. "+db.metrics[metric].note);
     field(pair,"± ("+unit+")",f.margin,(copy,v)=>copy.filters.margin=v);
     for (const key of siblings(metric)) {
       const row = el(root,"div",null,"wb-pair");
@@ -327,6 +332,7 @@ function controls() {
       const margin = field(row,"± ("+unit+")",f.extra?.[key]?.margin ?? 0,({filters},v)=>{
         if (filters.extra?.[key]) filters.extra[key].margin = v;
       });
+      describe(target,"Also compare "+metricName(key)+". Leave blank to skip this measurement. "+db.metrics[key].note);
       margin.disabled = !target.value;
       target.addEventListener("input",()=>{ margin.disabled = !target.value; });
     }
@@ -341,6 +347,7 @@ function controls() {
     const wrap = el(grades,"label");
     const check = el(wrap,"input");
     check.type = "checkbox";
+    describe(check,"Include grade "+g+" mechanisms with "+({A:"measured performance under stated conditions",B:"repeated success",C:"demonstrated operation",D:"design documentation",E:"inferred evidence"})[g]+". Keep at least one grade checked.");
     check.checked = (s.grades ?? ["A","B","C"]).includes(g);
     wrap.append(g);
     check.onchange = () => {
@@ -417,6 +424,7 @@ function taskControls(root,s) {
       put(scenario.task,key,v);
       if (v === undefined && scenario.tolerances) delete scenario.tolerances[key];
     },isText ? "text" : "number");
+    describe(input,guidance[key]);
     explain(parent,"About "+label(key),guidance[key]+(isText ? "" : " Set ± to the largest acceptable difference for archive search. It does not relax model limits."));
     if (isText) {
       const values = db.rows.flatMap(r=>r.tasks.flatMap(t=>t.fields[key]?.actual ?? []));
@@ -834,6 +842,8 @@ function tradePanel() {
   }
   const limit = entry(title+(dir>0 ? " ≥" : " ≤"),trade?.limit ?? (s.mechanism==="climber" ? s.task.climb_s : s.mechanism==="drive" ? s.task.drive_m_s : null) ?? defaultLimit,"number");
   const weight = entry("Performance weight (%)",trade?.weight ?? 60,"number");
+  describe(limit,goals[s.mechanism]);
+  describe(weight,fields["Performance weight (%)"]);
   limit.step = weight.step = "any";
   limit.min=Number.MIN_VALUE;
   limit.max=1e9;
@@ -904,6 +914,7 @@ function tradePanel() {
     const warning = el(details,"small",null,"outside");
     warning.id = "why-"+row.index;
     reason.setAttribute("aria-describedby",warning.id);
+    describe(reason,"Explain why this gear ratio and motor count are worth trying and what you give up.");
     reason.oninput = ()=>{ warning.textContent = ""; };
     button(details,"Select for prototype",()=>{
       if (!reason.value.trim()) { warning.textContent = "Record the trade-off first."; reason.focus(); return; }
@@ -931,10 +942,11 @@ function define() {
     const [,title,dir] = criteria[s.mechanism];
     const pair = el(root,"div",null,"wb-pair");
     for (const [key,name] of [["limit",title+(dir>0?" ≥":" ≤")],["maxMotors","Motor cap"]]) {
-      field(pair,name,p[key],(copy,v)=>{
+      const input=field(pair,name,p[key],(copy,v)=>{
         if (copy.project[key]!==v) clearProjectChoice(copy);
         copy.project[key]=v;
       });
+      if (key==="limit") describe(input,goals[s.mechanism]);
     }
     explain(root,"What does the cap include?","The search tries every count from one to the cap with identical motors. Use 1–8 and keep the full grid at or below 256. Edit hardware lists in Design first for larger caps.");
   } else button(root,"Start hardware search",()=>propose({...state,trade:undefined,project:exampleProject(s)}));
@@ -986,6 +998,7 @@ function notes(root,key,name,hint) {
   const input = el(el(root,"label",name),"input");
   input.maxLength=360;
   input.placeholder=hint;
+  describe(input,hint);
   input.value=state.project[key] ?? "";
   input.oninput=()=>{
     put(state.project,key,input.value.trim() || undefined);
@@ -1101,6 +1114,7 @@ function projectPanels() {
     return input;
   }
   const weight=entry("Performance weight (%)",p.weight);
+  describe(weight,fields["Performance weight (%)"]);
   weight.type="number";
   weight.step="any";
   weight.min=0;
@@ -1112,11 +1126,21 @@ function projectPanels() {
   const enable=el(el(bounds,"label","Run combined stresses"),"input");
   enable.type="checkbox";
   enable.checked=!!p.robustness;
+  describe(enable,"Try several changes together to see which hardware still meets your limits when conditions get worse.");
   el(bounds,"p","Enter relative changes from nominal (0–50%). Zero holds a factor fixed. Replace the example bounds with measurements. Review the impact before applying. Recorded runs stay in history.");
   const defaults=p.robustness??exampleBounds(s.mechanism);
   const group=el(bounds,"div",null,"trade-inputs");
   const limits=Object.entries(factors(s.mechanism)).map(([key,f])=>{
     const input=entry(f.label+(f.both?" ±%":" · loss %"),defaults[key]);
+    const change={
+      voltage:"Reduce both motor speed and torque to approximate a lower supply voltage.",
+      efficiency:"Reduce the fraction of torque that reaches the mechanism.",
+      load:s.mechanism==="intake"?"Try larger and smaller pieces against the same roller gap.":"Try heavier and lighter loads.",
+      tolerance:"Vary "+choiceName(f.fields[0])+" above and below its design value.",
+      wear:s.mechanism==="drive"?"Reduce tire grip to estimate lost pushing force.":s.mechanism==="shooter"?"Reduce the speed transferred to the piece.":"Reduce motor torque to approximate wear.",
+      control:"Reduce motor speed to model a command below full power."
+    };
+    describe(input,change[key]+" Enter a percentage from 0 to 50. Zero keeps the original value.");
     group.append(input.parentElement);
     el(input.parentElement,"small",f.fields.map(words).join(" + "));
     input.type="number";
@@ -1314,6 +1338,7 @@ function projectPanels() {
       precedents(detail,row,lead);
       if (row.score===undefined) continue;
       const why=el(el(detail,"label","Why this hardware? What do you give up?"),"input");
+      describe(why,"Record why you want to prototype this combination and one trade-off compared with another option.");
       why.maxLength=360;
       if (row===chosen) why.value=p.choice.reason;
       button(detail,"Select for prototype",()=>{
@@ -1439,6 +1464,8 @@ function navigation() {
 }
 
 async function start() {
+  installTips(document.querySelector(".bench"));
+  describe($("url"),"Copy this link to share the inputs, filters and pins. Anyone with the link can read those values.");
   const response = await fetch("../data/workbench.json");
   if (!response.ok) throw Error("No evidence file.");
   db = await response.json();

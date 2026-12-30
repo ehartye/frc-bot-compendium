@@ -1,3 +1,4 @@
+import {describe} from "./tips.mjs";
 import {exampleProject,synthesis,rejectionGroups,descending} from "./project.mjs";
 import {calculate} from "./envelope.mjs";
 import {shotHeight,rad} from "./scalar.mjs";
@@ -109,6 +110,7 @@ export function investigation(host,scenario,{el,button,link}) {
       const label=el(parent,"label");
       const input=el(label,"input");
       input.type="checkbox";
+      describe(input,"Include this launch angle in the experiment to see how it changes the available hardware combinations.");
       input.checked=selected.includes(a);
       input.onchange=change;
       label.append(a+"°");
@@ -171,6 +173,7 @@ export function investigation(host,scenario,{el,button,link}) {
     const plot=el(right,"div");
     const label=el(right,"label","Distance from launch (m)");
     const slider=el(label,"input");
+    describe(slider,"Move along the shot path to compare the two heights at the same horizontal distance from release.");
     slider.type="range";
     slider.max=task.distance_m;
     slider.step=.05;

@@ -1,3 +1,4 @@
+import {describe} from "./tips.mjs";
 import {appendRecord,inspect,markdown,prompts,same} from "./engineering.mjs";
 import {restore,validate,ranked} from "./state.mjs";
 
@@ -31,6 +32,7 @@ export function journal(db,current,assembly,{el,button,select,download,load}) {
   let record,reports;
   const fields=el(host,"div",null,"trial-fields");
   const candidate=el(el(fields,"label","Candidate name"),"input");
+  describe(candidate,"Name the design you’re tracking so you can recognize it across revisions.");
   candidate.maxLength=128;
   candidate.placeholder="Name this design";
   const stage=select(fields,"Design stage",[["conceptual","Conceptual"],["preliminary","Preliminary"]],"conceptual",()=>{});
@@ -39,6 +41,7 @@ export function journal(db,current,assembly,{el,button,select,download,load}) {
     const input=el(el(notes,"label",prompt),"textarea");
     input.maxLength=360;
     input.placeholder=hints[i];
+    describe(input,hints[i]);
     input.rows=3;
     return [key,input];
   });
@@ -47,6 +50,11 @@ export function journal(db,current,assembly,{el,button,select,download,load}) {
     const field=el(label,"input");
     field.type="checkbox";
     label.append(" "+title);
+    describe(field,({
+      "Include the current Robot estimates":"Save a snapshot of the current whole-robot estimates with this revision.",
+      "I reviewed this exact draft.":"Check after reading the preview and removing any private details.",
+      "I have permission and consent to prepare this draft for sharing.":"Confirm you may share this material. Downloading the suggestion saves a file locally."
+    })[title]);
     return field;
   };
   const include=toggle(host,"Include the current Robot estimates");
@@ -149,6 +157,11 @@ export function journal(db,current,assembly,{el,button,select,download,load}) {
     const entries=el(box,"div",null,"reflection");
     const inputs=["Public lesson","Conditions for reuse","Public HTTPS citation"].map(title=>{
       const input=el(el(entries,"label",title),"textarea");
+      describe(input,({
+        "Public lesson":"Summarize what another team can learn without including private team notes.",
+        "Conditions for reuse":"Explain when this lesson applies and what could change the outcome.",
+        "Public HTTPS citation":"Link to a public source another team can verify. Leave out private links and tracking parameters."
+      })[title]);
       input.maxLength=360;
       input.rows=3;
       input.oninput=preview;
