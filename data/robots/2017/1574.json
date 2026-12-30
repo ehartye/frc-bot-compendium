@@ -93,6 +93,15 @@
           "src": [
             "video1"
           ]
+        },
+        {
+          "text": "Airship withdrawal in playback, from the red bumper moving away near 137.6 s to a gap about one fuel ball wide between bumper and gear near 138.0 s. Allow 0.1 s for the oblique view",
+          "basis": "observer",
+          "src": [
+            "video1"
+          ],
+          "value": 0.4,
+          "unit": "s"
         }
       ],
       "pieces": [
@@ -109,7 +118,13 @@
             0
           ],
           "reason": "ISR District 1 final 2 match footage shows this action in one sequence. It cannot establish repeatability or a success rate."
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-clearance-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

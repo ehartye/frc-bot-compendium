@@ -92,6 +92,15 @@
           "src": [
             "video1"
           ]
+        },
+        {
+          "text": "Hatch placement in playback, from the chassis starting back near 62.1 s to a visible gap about one panel radius between tool and panel near 62.45 s. Allow 0.1 s for perspective and camera motion",
+          "basis": "observer",
+          "src": [
+            "video1"
+          ],
+          "value": 0.35,
+          "unit": "s"
         }
       ],
       "pieces": [
@@ -108,7 +117,13 @@
             0
           ],
           "reason": "Demo footage shows this action in one sequence. It cannot establish repeatability or a success rate."
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-clearance-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],
