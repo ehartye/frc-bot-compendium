@@ -29,6 +29,12 @@
       "title": "Plano District qualification 6",
       "url": "https://www.youtube.com/watch?v=5k1Ca1UKQUM&t=31s",
       "read": "2026-12-30"
+    },
+    "film5": {
+      "publisher": "FIRST Texas",
+      "title": "Plano District qualification 6, opening shots",
+      "url": "https://www.youtube.com/watch?v=dbu0L11fYvc&t=5s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -109,6 +115,64 @@
           "reason": "The side view shows one carried cell. It does not resolve capacity or indexing speed."
         }
       }
+    },
+    {
+      "name": "Opening volley",
+      "type": "Upper port launcher",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "Between 0:06.5 and 0:07.1 red 148 fires three cells in quick succession behind its tan alliance partner.",
+          "basis": "observer",
+          "src": [
+            "film5"
+          ]
+        },
+        {
+          "text": "About 0.16 s of playback. Consecutive yellow cells first visible clear of the black launcher at 0:06.57 and 0:06.73. Allow ±0.07 s for two frames at 30 fps.",
+          "basis": "observer",
+          "src": [
+            "film5"
+          ],
+          "value": 0.16,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.17 s of playback between the next pair at the same landmark, 0:06.73 to 0:06.90. Allow ±0.07 s for two frames at 30 fps.",
+          "basis": "observer",
+          "src": [
+            "film5"
+          ],
+          "value": 0.17,
+          "unit": "s"
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The main camera resolves the departures from 148. The separate earlier volley by the partner is excluded."
+        },
+        "metrics": [
+          {
+            "id": "playback-shot-gap",
+            "fact": 1
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 2
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -131,6 +195,13 @@
         "url": "https://www.youtube.com/watch?v=5k1Ca1UKQUM&t=31s",
         "state": "opened",
         "src": "film31"
+      },
+      {
+        "what": "Plano District qualification 6, opening shots",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=dbu0L11fYvc&t=5s",
+        "state": "opened",
+        "src": "film5"
       }
     ],
     "documents": [],
@@ -140,7 +211,8 @@
     "The Blue Alliance team and event results",
     "Team-season imagery",
     "Historical FRC community CAD index",
-    "Time-indexed playback of Plano District qualification 6"
+    "Time-indexed playback of Plano District qualification 6",
+    "Time-indexed playback of Plano District qualification 6, opening shots"
   ],
   "results": {
     "division": null,

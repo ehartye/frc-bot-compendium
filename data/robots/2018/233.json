@@ -104,6 +104,15 @@
           "src": [
             "film44"
           ]
+        },
+        {
+          "text": "About 1.8 s of playback. Loaded descent, from near the middle of the purple mast at 1:05.9 to the low stop just above bumper level at 1:07.7. Allow ±0.2 s for the camera pan and simultaneous forward motion.",
+          "basis": "observer",
+          "src": [
+            "film44"
+          ],
+          "value": 1.8,
+          "unit": "s"
         }
       ],
       "design_types": [],
@@ -114,7 +123,13 @@
             0
           ],
           "reason": "The camera shows the elevated carry. A successful placement is unclear."
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

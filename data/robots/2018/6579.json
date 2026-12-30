@@ -35,6 +35,12 @@
       "title": "South Pacific Regional semifinal 2-1",
       "url": "https://www.youtube.com/watch?v=4lZTUBLJan8&t=31s",
       "read": "2026-12-30"
+    },
+    "film129": {
+      "publisher": "Kee-An Seet (RuberCuber)",
+      "title": "South Pacific Regional semifinal 2-2, switch withdrawal",
+      "url": "https://www.youtube.com/watch?v=b59bem4UDpk&t=129s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -115,6 +121,49 @@
           "reason": "This short traverse shows retention. The next placement is unclear."
         }
       }
+    },
+    {
+      "name": "Switch withdrawal",
+      "type": "Post-delivery chassis movement",
+      "does": [
+        "drive"
+      ],
+      "pieces": [],
+      "serves": [],
+      "facts": [
+        {
+          "text": "Blue 6579 backs away from the lit switch after the cube falls in. Its white bumper number is visible at 2:10.4.",
+          "basis": "observer",
+          "src": [
+            "film129"
+          ]
+        },
+        {
+          "text": "About 0.5 s of playback. Withdrawal from the blue switch begins near 2:10.8. By 2:11.3 the right end of the bumper has receded left by about its own visible length. Allow ±0.15 s for the passing frame and perspective. This is a projected landmark, not a physical speed.",
+          "basis": "observer",
+          "src": [
+            "film129"
+          ],
+          "value": 0.5,
+          "unit": "s"
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Another robot briefly crosses the line of sight. The camera holds its angle through the retreat. Compare only this clearance maneuver."
+        },
+        "metrics": [
+          {
+            "id": "playback-clearance-time",
+            "fact": 1
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -137,6 +186,13 @@
         "url": "https://www.youtube.com/watch?v=4lZTUBLJan8&t=31s",
         "state": "opened",
         "src": "film31"
+      },
+      {
+        "what": "South Pacific Regional semifinal 2-2, switch withdrawal",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=b59bem4UDpk&t=129s",
+        "state": "opened",
+        "src": "film129"
       }
     ],
     "documents": [],
@@ -146,7 +202,8 @@
     "The Blue Alliance team and event results",
     "Team-season imagery",
     "Historical FRC community CAD index",
-    "Time-indexed playback of South Pacific Regional semifinal 2-1"
+    "Time-indexed playback of South Pacific Regional semifinal 2-1",
+    "Time-indexed playback of South Pacific Regional semifinal 2-2, switch withdrawal"
   ],
   "results": {
     "division": null,

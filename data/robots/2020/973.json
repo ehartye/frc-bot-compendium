@@ -35,6 +35,12 @@
       "title": "Los Angeles North Regional qualification 2",
       "url": "https://www.youtube.com/watch?v=j8CxBZMqqmA&t=44s",
       "read": "2026-12-30"
+    },
+    "film17": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Los Angeles North qualification 16, truss volley",
+      "url": "https://www.youtube.com/watch?v=0lg1ZTnZJN4&t=17s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -122,6 +128,64 @@
           "reason": "The bumper identifies the chassis before the turn. Perspective prevents a reliable speed estimate."
         }
       }
+    },
+    {
+      "name": "Truss volley",
+      "type": "Upper port launcher",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "At 0:18–0:19.5 blue 973 fires from the truss leg while 207 is closer to the goal.",
+          "basis": "observer",
+          "src": [
+            "film17"
+          ]
+        },
+        {
+          "text": "About 0.2 s of playback. Two consecutive cells first visible just beyond the top of the upright launcher at 0:18.47 and 0:18.67. Allow ±0.07 s for blur at 30 fps.",
+          "basis": "observer",
+          "src": [
+            "film17"
+          ],
+          "value": 0.2,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.66 s of playback between the next pair at the same landmark, 0:18.67 to 0:19.33. Allow ±0.07 s for two frames at 30 fps.",
+          "basis": "observer",
+          "src": [
+            "film17"
+          ],
+          "value": 0.66,
+          "unit": "s"
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The main view shows cells clearing the tall frame in succession. The pause between shots varies."
+        },
+        "metrics": [
+          {
+            "id": "playback-shot-gap",
+            "fact": 1
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 2
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -144,6 +208,13 @@
         "url": "https://www.youtube.com/watch?v=j8CxBZMqqmA&t=44s",
         "state": "opened",
         "src": "film44"
+      },
+      {
+        "what": "Los Angeles North qualification 16, truss volley",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=0lg1ZTnZJN4&t=17s",
+        "state": "opened",
+        "src": "film17"
       }
     ],
     "documents": [
@@ -161,7 +232,8 @@
     "The Blue Alliance team and event results",
     "Team-season imagery",
     "Historical FRC community CAD index",
-    "Time-indexed playback of Los Angeles North Regional qualification 2"
+    "Time-indexed playback of Los Angeles North Regional qualification 2",
+    "Time-indexed playback of Los Angeles North qualification 16, truss volley"
   ],
   "results": {
     "division": null,

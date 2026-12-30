@@ -29,6 +29,12 @@
       "title": "Los Angeles Regional final 2",
       "url": "https://www.youtube.com/watch?v=_JDCgmgc2DY&t=18s",
       "read": "2026-12-30"
+    },
+    "film12": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Los Angeles Regional qualification 6, opening shots",
+      "url": "https://www.youtube.com/watch?v=cCdt7ZVFjEI&t=12s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -110,6 +116,64 @@
           "reason": "The green light and short red bumper number identify the robot through the turn. The truss hides part of the intake, preventing an exact count or pickup time."
         }
       }
+    },
+    {
+      "name": "Opening volley",
+      "type": "Angled launcher",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "Blue 987 stops near the white line and fires toward the right. Three cells clear the sloped launcher between 0:14 and 0:15.",
+          "basis": "observer",
+          "src": [
+            "film12"
+          ]
+        },
+        {
+          "text": "About 0.2 s of playback. Cells first visible past the white angled exit at 0:14.07 and 0:14.27. Allow ±0.07 s for blur at 30 fps.",
+          "basis": "observer",
+          "src": [
+            "film12"
+          ],
+          "value": 0.2,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.46 s of playback between the next pair at the same landmark, 0:14.27 to 0:14.73. Allow ±0.07 s for two frames at 30 fps.",
+          "basis": "observer",
+          "src": [
+            "film12"
+          ],
+          "value": 0.46,
+          "unit": "s"
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The stationary camera resolves successive departures. Goal credit and sustained rate are unknown."
+        },
+        "metrics": [
+          {
+            "id": "playback-shot-gap",
+            "fact": 1
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 2
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -132,6 +196,13 @@
         "url": "https://www.youtube.com/watch?v=_JDCgmgc2DY&t=18s",
         "state": "opened",
         "src": "film18"
+      },
+      {
+        "what": "Los Angeles Regional qualification 6, opening shots",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=cCdt7ZVFjEI&t=12s",
+        "state": "opened",
+        "src": "film12"
       }
     ],
     "documents": [],
@@ -141,7 +212,8 @@
     "The Blue Alliance team and event results",
     "Team-season imagery",
     "Historical FRC community CAD index",
-    "Time-indexed playback of Los Angeles Regional final 2"
+    "Time-indexed playback of Los Angeles Regional final 2",
+    "Time-indexed playback of Los Angeles Regional qualification 6, opening shots"
   ],
   "results": {
     "division": null,
