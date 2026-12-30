@@ -71,10 +71,26 @@ export function synthesis(s,p,calculate) {
   return result;
 }
 
+export const descending = 'Descending entry required.';
+
+// One case can fail several checks. The trajectory diagnostic and its
+// requirement name describe the same failed check.
+export function rejectionGroups(mechanism,rows) {
+  const rejected=rows.filter(row=>row.failed.length);
+  const reasons=new Map();
+  if (mechanism==='shooter') reasons.set(descending,new Set());
+  for (const row of rejected) for (const failure of row.failed) {
+    const key=failure.includes('descending entry')?descending:failure;
+    if (!reasons.has(key)) reasons.set(key,new Set());
+    reasons.get(key).add(row);
+  }
+  return {rejected,reasons};
+}
+
 function checked(s,{outputs:o,inputs,gaps}) {
   const issues = [...gaps];
   if (s.mechanism==='shooter') {
-    if (!(o.entry_down_deg>1e-8)) issues.push('Descending entry required.');
+    if (!(o.entry_down_deg>1e-8)) issues.push(descending);
     if (s.task.opening_mm && !(o.clearance_mm>0)) issues.push('Verify diameter and opening clearance.');
     if (s.task.cycle_s && !(o.recovery_s<=s.task.cycle_s)) issues.push('Recovery exceeds shot gap.');
   }

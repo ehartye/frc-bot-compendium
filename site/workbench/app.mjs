@@ -4,7 +4,7 @@ import {journal} from "./journal.mjs";
 import {assembly} from "./assembly.mjs";
 import {notebook} from "./notebook.mjs";
 import {validate} from "./state.mjs";
-import {exampleBounds,factors,exampleProject,synthesis} from "./project.mjs";
+import {exampleBounds,factors,exampleProject,synthesis,descending,rejectionGroups} from "./project.mjs";
 import {guidance,outputs,explain} from "./help.mjs";
 import {criteria,compareTrade} from "./trade.mjs";
 import {checks, bandCounts, restore, ranked, compare, matchMetrics, metricMatch, defaultTolerance, hardware, siblings, bands, spans, exampleQueries, exampleFilters} from "./state.mjs";
@@ -1143,19 +1143,11 @@ function projectPanels() {
       jumpTo(cards.children[pos%6]);
     });
   } else link(list,"Set stress bounds in Design","#design");
-  const rejected=rows.filter(row=>row.failed.length);
+  const {rejected,reasons}=rejectionGroups(s.mechanism,rows);
   if (rejected.length) {
     const log=el(list,"details",null,"wb-help");
     el(log,"summary","Rejection counts · "+rejected.length+" distinct rejected cases");
     el(log,"p","A case can miss several requirements. Counts overlap.");
-    const descending="Descending entry required.";
-    const reasons=new Map();
-    if (s.mechanism==="shooter") reasons.set(descending,new Set());
-    for (const row of rejected) for (const failure of row.failed) {
-      const key=failure.includes("descending entry")?descending:failure;
-      if (!reasons.has(key)) reasons.set(key,new Set());
-      reasons.get(key).add(row);
-    }
     for (const [reason,group] of reasons) {
       el(log,"p",group.size+" × "+reason);
       if (reason===descending && group.size) {

@@ -2,6 +2,12 @@ const G = 9.80665;
 
 export const rad = Math.PI/180;
 
+// Height above release along the ideal shot that reaches the target.
+export function shotHeight({distance_m:d,rise_m:h},angle,x) {
+  const slope=Math.tan(angle*rad);
+  return slope*x-(slope*d-h)*(x/d)**2;
+}
+
 function liftTime(distance, speed, acceleration) {
   const tau = speed / acceleration;
   let lo = 0, hi = distance/speed + tau;
