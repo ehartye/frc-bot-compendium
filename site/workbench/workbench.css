@@ -414,7 +414,7 @@ html:has(.bench) { scroll-padding-top:calc(var(--tool-height, 5rem) + .5rem); }
   position:fixed; z-index:1000; pointer-events:none;
   width:max-content; max-width:min(32ch,calc(100vw - 1.5rem));
   padding:.65rem .8rem; border:1px solid var(--gold); border-radius:.55rem;
-  color:var(--ink); background:var(--night); font:500 .91rem/1.45 var(--body);
+  color:var(--sheet); background:var(--night); font:500 .91rem/1.45 var(--body);
   box-shadow:0 .3rem 1rem #0005;
 }
 

@@ -115,6 +115,7 @@ export function projectBrowser(db,{current,load,robot,journal,jumpTo,download,no
     if (!$("project-list").querySelector("button")) name.focus();
   }
   for (const k of Object.keys(db.presets)) kind.add(new Option(label(k),k));
+  name.dataset.tipTrigger="hover";
   describe(name,"Choose a unique name for a new project or a copy of your current work.");
   describe(kind,"Choose the mechanism for a new project. Saving a copy keeps the current mechanism.");
   describe($("keep-layout"),"Keep the current robot so you can add the mechanism from a study file. Full project backups always load their own layout.");
