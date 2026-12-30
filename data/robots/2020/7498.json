@@ -1,0 +1,118 @@
+{
+  "id": "2020-7498",
+  "season": 2020,
+  "team": "7498",
+  "team_name": "Wingus & Dingus",
+  "robot_name": null,
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 7498 in 2020",
+      "url": "https://www.thebluealliance.com/team/7498/2020",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "scores": {
+      "title": "2020 official event results",
+      "url": "https://www.thebluealliance.com/events/2020",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Video linked from The Blue Alliance",
+      "title": "Team 7498 in 2020. The lower right view shows a sloping channel above the blue 7498 bumper and yellow balls at the low end.",
+      "url": "https://www.youtube.com/watch?v=mgp5dWydunw",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "17-0-0 in official play.",
+        "basis": "record",
+        "src": [
+          "s1"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Cell storage",
+      "type": "sloping channel",
+      "does": [
+        "retain"
+      ],
+      "facts": [
+        {
+          "text": "The lower right view shows a sloping channel above the blue 7498 bumper and yellow balls at the low end.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "passive-guide",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 7498 in 2020. The lower right view shows a sloping channel above the blue 7498 bumper and yellow balls at the low end.",
+        "url": "https://www.youtube.com/watch?v=mgp5dWydunw",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://i.ytimg.com/vi/mgp5dWydunw/maxresdefault.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team and event results",
+    "Team-season imagery",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": null,
+    "division_opr": null,
+    "opr_rank": null,
+    "record": "17-0-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "scores"
+    ],
+    "shortened": {
+      "rank": 4,
+      "count": 11
+    },
+    "selection": "Shortened-season rating #4 from 11 qualification matches before the shutdown.",
+    "note": "The estimate uses alliance scores from a short sample. Partners and schedules can move it substantially."
+  }
+}

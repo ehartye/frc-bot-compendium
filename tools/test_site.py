@@ -8,7 +8,8 @@ import unittest
 
 import build_site
 import discovery
-from roster import opr
+from roster import opr, season
+import compendium
 
 
 class PublicSearch(unittest.TestCase):
@@ -32,10 +33,10 @@ class PublicSearch(unittest.TestCase):
         for year, divisions in [(2014, 4), (2015, 8), (2016, 8)]:
             self.assertEqual(len(opr.divisions(year)), divisions)
             self.assertIn("<svg", build_site.art(year))
-            selected = build_site.ranked(year)
+            selected, extras = build_site.split(year)
             self.assertEqual(len(selected), 20)
             self.assertEqual({row["team"] for row in self.index["rows"] if row["season"] == year},
-                             {robot["team"] for robot in selected})
+                             {robot["team"] for robot in selected + extras})
             for robot, row in zip(selected, rosters[str(year)][:20], strict=True):
                 result = robot["results"]
                 self.assertEqual((robot["team"], result["division_opr"], result["opr_rank"]),
@@ -44,6 +45,38 @@ class PublicSearch(unittest.TestCase):
                 self.assertTrue(build_site.hero(robot)["img"].startswith("https://"))
                 if year == 2015:
                     self.assertRegex(result["record"], r"^\d+\.\d{2}$")
+
+    def test_historical_supplements_keep_primary_rosters_and_evidence(self):
+        rosters = compendium.load(build_site.ROOT / "data/roster.json")
+        indexed = {r["id"].split("/")[0] for r in self.index["rows"]}
+        for year, count in enumerate([10, 5, 6, 8, 19, 8, 17], 2014):
+            primary, extra = build_site.split(year)
+            self.assertEqual(len(extra), count)
+            if year == 2020:
+                self.assertEqual({r["team"] for r in primary}, {"1678", "1690", "1912", "2337", "2910", "3255", "4414", "4488"})
+                self.assertEqual([r["team"] for r in extra],
+                                 [t for t in compendium.SHORTENED if t not in {"1690", "2910", "1678"}])
+                for r in extra:
+                    self.assertIsNone(r["results"]["opr_rank"])
+                    self.assertGreaterEqual(r["results"]["shortened"]["count"], 8)
+            else:
+                self.assertEqual([r["team"] for r in primary], [r["team"] for r in rosters[str(year)][:20]])
+                self.assertEqual([r["team"] for r in extra], [t for y, t in compendium.ADDED if year == y])
+            for r in extra:
+                self.assertEqual(build_site.list_name(r), "shortened" if year == 2020 else "added")
+                self.assertIn(r["id"], indexed)
+                photo = build_site.hero(r)
+                self.assertTrue(photo["img"].startswith("https://"))
+                self.assertIn(photo["src"], r["sources"])
+                self.assertTrue(any(m["facts"] and m["engineering"]["evidence"]["facts"] for m in r["functions"]))
+        self.assertFalse(build_site.split(2021)[1])
+
+    def test_historical_qualification_inputs(self):
+        self.assertEqual(season.YEARS, opr.YEARS)
+        self.assertTrue({"Darwin", "Tesla", "Carson"} <= {season.NAMES[k] for k in season.divisions(2018)})
+        self.assertEqual([len(season.divisions(y)) for y in range(2014, 2020)], [4, 8, 8, 12, 12, 12])
+        rows = [[key, [], score, [], 0] for key, score in [("qm10", 0), ("f1m1", 1), ("qm2", 2), ("qm3", -1)]]
+        self.assertEqual([m[0] for m in season.quals({"rows": rows})], ["qm2", "qm10"])
 
     def test_local_preview_uses_the_whole_robot_proposal(self):
         query = json.loads((build_site.ROOT / "docs/pickup-shot.json").read_text(encoding="utf-8"))

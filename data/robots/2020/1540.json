@@ -1,0 +1,118 @@
+{
+  "id": "2020-1540",
+  "season": 2020,
+  "team": "1540",
+  "team_name": "Flaming Chickens",
+  "robot_name": null,
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 1540 in 2020",
+      "url": "https://www.thebluealliance.com/team/1540/2020",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "scores": {
+      "title": "2020 official event results",
+      "url": "https://www.thebluealliance.com/events/2020",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Team media linked from The Blue Alliance",
+      "title": "Team 1540 in 2020. A low horizontal roller sits below an inclined red channel beneath a curved upper guide.",
+      "url": "https://i.imgur.com/utACUfNl.jpg",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "14-3-0 in official play.",
+        "basis": "record",
+        "src": [
+          "s1"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Cell intake",
+      "type": "roller below channel",
+      "does": [
+        "acquire"
+      ],
+      "facts": [
+        {
+          "text": "A low horizontal roller sits below an inclined red channel beneath a curved upper guide.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 1540 in 2020. A low horizontal roller sits below an inclined red channel beneath a curved upper guide.",
+        "url": "https://i.imgur.com/utACUfNl.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://i.imgur.com/utACUfNl.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team and event results",
+    "Team-season imagery",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": null,
+    "division_opr": null,
+    "opr_rank": null,
+    "record": "14-3-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "scores"
+    ],
+    "shortened": {
+      "rank": 11,
+      "count": 12
+    },
+    "selection": "Shortened-season rating #11 from 12 qualification matches before the shutdown.",
+    "note": "The estimate uses alliance scores from a short sample. Partners and schedules can move it substantially."
+  }
+}

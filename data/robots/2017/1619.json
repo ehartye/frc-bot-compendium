@@ -1,0 +1,124 @@
+{
+  "id": "2017-1619",
+  "season": 2017,
+  "team": "1619",
+  "team_name": "Up-A-Creek Robotics",
+  "robot_name": null,
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 1619 in 2017",
+      "url": "https://www.thebluealliance.com/team/1619/2017",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "scores": {
+      "title": "2017 official event results",
+      "url": "https://www.thebluealliance.com/events/2017",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "archive": {
+      "title": "2017 match scores",
+      "url": "https://github.com/the-blue-alliance/the-blue-alliance-data/tree/5bafb8049cafae97876d595a980a2d8830f5573e/events/2017",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Team media linked from The Blue Alliance",
+      "title": "Team 1619 in 2017. A yellow gear sits on an inclined plate ahead of a clear ball hopper.",
+      "url": "https://i.imgur.com/G62ubiWl.jpg",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "33-12-0 in official play.",
+        "basis": "record",
+        "src": [
+          "s1"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Gear shelf",
+      "type": "inclined plate",
+      "does": [
+        "retain"
+      ],
+      "facts": [
+        {
+          "text": "A yellow gear sits on an inclined plate ahead of a clear ball hopper.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "gear"
+      ],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "passive-guide",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 1619 in 2017. A yellow gear sits on an inclined plate ahead of a clear ball hopper.",
+        "url": "https://i.imgur.com/G62ubiWl.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://i.imgur.com/G62ubiWl.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team and event results",
+    "Team-season imagery",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Hopper",
+    "division_opr": 129.49,
+    "opr_rank": 61,
+    "record": "33-12-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "scores",
+      "archive"
+    ],
+    "added": {
+      "why": "blended",
+      "rank": 12
+    },
+    "note": "Season scoring estimate #15. Blending the pre-championship estimate with Hopper OPR put this robot in the top 20. The estimates use alliance scores and can miss strong defense."
+  }
+}

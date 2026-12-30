@@ -1,0 +1,124 @@
+{
+  "id": "2018-2590",
+  "season": 2018,
+  "team": "2590",
+  "team_name": "Nemesis",
+  "robot_name": "Fury",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 2590 in 2018",
+      "url": "https://www.thebluealliance.com/team/2590/2018",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "scores": {
+      "title": "2018 official event results",
+      "url": "https://www.thebluealliance.com/events/2018",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "archive": {
+      "title": "2018 match scores",
+      "url": "https://github.com/the-blue-alliance/the-blue-alliance-data/tree/5bafb8049cafae97876d595a980a2d8830f5573e/events/2018",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Team media linked from The Blue Alliance",
+      "title": "Team 2590 in 2018. A cube sits at the top of an extended elevator with a narrow pair of uprights.",
+      "url": "https://i.imgur.com/Rudfil0l.jpg",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "80-12-0 in official play.",
+        "basis": "record",
+        "src": [
+          "s1"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Cube lift",
+      "type": "narrow paired uprights",
+      "does": [
+        "position"
+      ],
+      "facts": [
+        {
+          "text": "A cube sits at the top of an extended elevator with a narrow pair of uprights.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 2590 in 2018. A cube sits at the top of an extended elevator with a narrow pair of uprights.",
+        "url": "https://i.imgur.com/Rudfil0l.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://i.imgur.com/Rudfil0l.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team and event results",
+    "Team-season imagery",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Tesla",
+    "division_opr": 141.18,
+    "opr_rank": 181,
+    "record": "80-12-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "scores",
+      "archive"
+    ],
+    "added": {
+      "why": "blended",
+      "rank": 19
+    },
+    "note": "Season scoring estimate #34. Blending the pre-championship estimate with Tesla OPR put this robot in the top 20. The estimates use alliance scores and can miss strong defense."
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "id": "2014-1507",
+  "season": 2014,
+  "team": "1507",
+  "team_name": "Warlocks",
+  "robot_name": null,
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 1507 in 2014",
+      "url": "https://www.thebluealliance.com/team/1507/2014",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "scores": {
+      "title": "2014 official event results",
+      "url": "https://www.thebluealliance.com/events/2014",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "archive": {
+      "title": "2014 match scores",
+      "url": "https://github.com/the-blue-alliance/the-blue-alliance-data/tree/5bafb8049cafae97876d595a980a2d8830f5573e/events/2014",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "tdbroun on Chief Delphi",
+      "title": "Team 1507 in 2014. The red ball rests between curved blue supports with yellow guide rods.",
+      "url": "https://www.chiefdelphi.com/t/pic-2014-team-1507-robot/178880",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "33-13-0 in official play.",
+        "basis": "record",
+        "src": [
+          "s1"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Ball guide",
+      "type": "curved cradle with side rods",
+      "does": [
+        "retain"
+      ],
+      "facts": [
+        {
+          "text": "The red ball rests between curved blue supports with yellow guide rods.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "passive-guide",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 1507 in 2014. The red ball rests between curved blue supports with yellow guide rods.",
+        "url": "https://www.chiefdelphi.com/t/pic-2014-team-1507-robot/178880",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://www.chiefdelphi.com/uploads/default/original/3X/3/5/354807dd14a7e6ac74227945830a7ce5de97729f.jpeg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team and event results",
+    "Team-season imagery",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Newton",
+    "division_opr": 88.61,
+    "opr_rank": 27,
+    "record": "33-13-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "scores",
+      "archive"
+    ],
+    "added": {
+      "why": "blended",
+      "rank": 16
+    },
+    "note": "Season scoring estimate #22. Blending the pre-championship estimate with Newton OPR put this robot in the top 20. The estimates use alliance scores and can miss strong defense."
+  }
+}

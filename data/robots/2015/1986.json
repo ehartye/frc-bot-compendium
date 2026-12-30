@@ -1,0 +1,131 @@
+{
+  "id": "2015-1986",
+  "season": 2015,
+  "team": "1986",
+  "team_name": "Team Titanium",
+  "robot_name": "STAX",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 1986 in 2015",
+      "url": "https://www.thebluealliance.com/team/1986/2015",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "scores": {
+      "title": "2015 official event results",
+      "url": "https://www.thebluealliance.com/events/2015",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "archive": {
+      "title": "2015 match scores",
+      "url": "https://github.com/the-blue-alliance/the-blue-alliance-data/tree/5bafb8049cafae97876d595a980a2d8830f5573e/events/2015",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "jspatz1 on Chief Delphi",
+      "title": "Team 1986 in 2015. Two horizontal bars cross the face of a tote stack beside a green mast.",
+      "url": "https://www.chiefdelphi.com/t/pic-1986-3-tote-autonomous/183373",
+      "read": "2026-12-30"
+    },
+    "history": {
+      "title": "Team Titanium robots",
+      "url": "https://www.teamtitanium.org/robots",
+      "publisher": "Team 1986",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "Season qualification average of 120.95.",
+        "basis": "record",
+        "src": [
+          "s1"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Tote supports",
+      "type": "crossbars beside a mast",
+      "does": [
+        "retain"
+      ],
+      "facts": [
+        {
+          "text": "Two horizontal bars cross the face of a tote stack beside a green mast.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "tote"
+      ],
+      "serves": [],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 1986 in 2015. Two horizontal bars cross the face of a tote stack beside a green mast.",
+        "url": "https://www.chiefdelphi.com/t/pic-1986-3-tote-autonomous/183373",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://www.chiefdelphi.com/uploads/default/optimized/3X/9/3/93a32826607cb11eab9db2ba59d42498e71b8396_2_1024x958.jpeg",
+        "hero": true
+      }
+    ],
+    "documents": [
+      {
+        "what": "Team Titanium robots",
+        "url": "https://www.teamtitanium.org/robots",
+        "format": "web page",
+        "state": "opened",
+        "src": "history"
+      }
+    ],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team and event results",
+    "Team-season imagery",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Carver",
+    "division_opr": 85.26,
+    "opr_rank": 27,
+    "record": "120.95",
+    "einstein": null,
+    "src": [
+      "s1",
+      "scores",
+      "archive"
+    ],
+    "added": {
+      "why": "blended",
+      "rank": 19
+    },
+    "note": "Season scoring estimate #20. Blending the pre-championship estimate with Carver OPR put this robot in the top 20. The estimates use alliance scores and can miss strong defense."
+  }
+}

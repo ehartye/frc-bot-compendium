@@ -6,10 +6,14 @@ Site: https://ehartye.github.io/frc-bot-compendium/
 
 FRC robot design examples from 2014 through 2026. Browse [Aerial Assist](https://ehartye.github.io/frc-bot-compendium/2014/), [Recycle Rush](https://ehartye.github.io/frc-bot-compendium/2015/) and [Stronghold](https://ehartye.github.io/frc-bot-compendium/2016/) for early examples of ball launchers, tote stackers and drivetrains built to cross defenses.
 
-Ranked seasons include the top 20 by pooled championship division OPR. The 2020 and 2021 pages feature selected robots from played events and At Home respectively. The compendium records how each robot worked, what it cost, and where its team published CAD, pictures, binders and code.
+The archive covers **336 robots from 161 teams**. Each ranked season starts with the top 20 by pooled championship division OPR. [Also strong all season](https://ehartye.github.io/frc-bot-compendium/2018/#also) adds 56 robots from 2014–2019 and 26 from 2022–2026. Of the 56 earlier additions, 50 reached the blended top 20 and six reached the season top 20 without playing a championship division qualification. [Selection method](https://ehartye.github.io/frc-bot-compendium/about/#added)
+
+[2020](https://ehartye.github.io/frc-bot-compendium/2020/) keeps eight curated examples. Three also made the early top 20, so [Shortened-season standouts](https://ehartye.github.io/frc-bot-compendium/2020/#also) shows the other 17. Play stopped after 52 events. A single event could supply the eight qualifying matches, making the estimates sensitive to partners and schedules. [2021](https://ehartye.github.io/frc-bot-compendium/2021/) keeps nine At Home examples.
+
+To compare layouts, open the [workbench](https://ehartye.github.io/frc-bot-compendium/workbench/), select a mechanism and go to **Research → Task similarity → Evidence filters**. Include grade E and open **Layout references**. Use the linked pictures to inspect the hardware. A still can show where a roller sits. It cannot establish pickup time or success rate. The workbench keeps these unscored references separate from ranked matches.
 
 - `data/robots/<year>/<team>.json`: one record per robot. `data/seasons/<year>.json`: the game.
-- `data/roster.json`: the championship OPR ranking (`tools/roster/roster.py`). `data/added.json`: the robots it misses (`tools/roster/season.py`).
+- `data/roster.json` stores the championship OPR ranking. [Season scoring](tools/roster/season.py) produces the [whole-season additions](data/added.json) and the separate [2020 early top 20](data/shortened.json), including the three curated overlaps.
 - `data/mechanism-types.json` lists design type IDs and their definitions. The site's **By design type** pages show examples across seasons and link to evidence.
 - `docs/robot-model.md`: what a record holds and the evidence rules.
 - `python tools/compendium.py find --function deliver --text "shoot on the move"`: search the examples (functions: drive, acquire, retain, transfer, position, deliver, endgame, sense, structure). It matches words, so use the terms teams use.

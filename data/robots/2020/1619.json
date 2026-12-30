@@ -1,0 +1,118 @@
+{
+  "id": "2020-1619",
+  "season": 2020,
+  "team": "1619",
+  "team_name": "Up-A-Creek Robotics",
+  "robot_name": null,
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 1619 in 2020",
+      "url": "https://www.thebluealliance.com/team/1619/2020",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "scores": {
+      "title": "2020 official event results",
+      "url": "https://www.thebluealliance.com/events/2020",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Video linked from The Blue Alliance",
+      "title": "Team 1619 in 2020. Yellow balls sit behind a wide low roller in the opening between blue bumpers.",
+      "url": "https://www.youtube.com/watch?v=9TeZc5jDEdE",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "14-1-0 in official play.",
+        "basis": "record",
+        "src": [
+          "s1"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Cell intake",
+      "type": "wide bumper roller",
+      "does": [
+        "acquire"
+      ],
+      "facts": [
+        {
+          "text": "Yellow balls sit behind a wide low roller in the opening between blue bumpers.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 1619 in 2020. Yellow balls sit behind a wide low roller in the opening between blue bumpers.",
+        "url": "https://www.youtube.com/watch?v=9TeZc5jDEdE",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://i.ytimg.com/vi/9TeZc5jDEdE/hqdefault.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team and event results",
+    "Team-season imagery",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": null,
+    "division_opr": null,
+    "opr_rank": null,
+    "record": "14-1-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "scores"
+    ],
+    "shortened": {
+      "rank": 7,
+      "count": 9
+    },
+    "selection": "Shortened-season rating #7 from 9 qualification matches before the shutdown.",
+    "note": "The estimate uses alliance scores from a short sample. Partners and schedules can move it substantially."
+  }
+}

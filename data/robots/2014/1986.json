@@ -1,0 +1,138 @@
+{
+  "id": "2014-1986",
+  "season": 2014,
+  "team": "1986",
+  "team_name": "Team Titanium",
+  "robot_name": "Tusk",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 1986 in 2014",
+      "url": "https://www.thebluealliance.com/team/1986/2014",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "scores": {
+      "title": "2014 official event results",
+      "url": "https://www.thebluealliance.com/events/2014",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "archive": {
+      "title": "2014 match scores",
+      "url": "https://github.com/the-blue-alliance/the-blue-alliance-data/tree/5bafb8049cafae97876d595a980a2d8830f5573e/events/2014",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "jspatz1 on Chief Delphi",
+      "title": "Team 1986 in 2014. White lower arms and a short upper roller bracket the red ball.",
+      "url": "https://www.chiefdelphi.com/t/pic-1986-team-titanium-2014-robot-photo-for-tba/179342",
+      "read": "2026-12-30"
+    },
+    "history": {
+      "title": "Team Titanium robots",
+      "url": "https://www.teamtitanium.org/robots",
+      "publisher": "Team 1986",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "42-9-0 in official play.",
+        "basis": "record",
+        "src": [
+          "s1"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Ball holder",
+      "type": "arms below a roller",
+      "does": [
+        "retain"
+      ],
+      "facts": [
+        {
+          "text": "White lower arms and a short upper roller bracket the red ball.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 1986 in 2014. White lower arms and a short upper roller bracket the red ball.",
+        "url": "https://www.chiefdelphi.com/t/pic-1986-team-titanium-2014-robot-photo-for-tba/179342",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://www.chiefdelphi.com/uploads/default/original/3X/b/f/bf0ff7842c84d716e335a1813d92cf638b5f928e.jpeg",
+        "hero": true
+      }
+    ],
+    "documents": [
+      {
+        "what": "Team Titanium robots",
+        "url": "https://www.teamtitanium.org/robots",
+        "format": "web page",
+        "state": "opened",
+        "src": "history"
+      }
+    ],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team and event results",
+    "Team-season imagery",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Newton",
+    "division_opr": 80.51,
+    "opr_rank": 50,
+    "record": "42-9-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "scores",
+      "archive"
+    ],
+    "added": {
+      "why": "blended",
+      "rank": 12
+    },
+    "note": "Season scoring estimate #18. Blending the pre-championship estimate with Newton OPR put this robot in the top 20. The estimates use alliance scores and can miss strong defense."
+  }
+}

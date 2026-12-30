@@ -1,0 +1,119 @@
+{
+  "id": "2020-4201",
+  "season": 2020,
+  "team": "4201",
+  "team_name": "The Vitruvian Bots",
+  "robot_name": "Jango",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 4201 in 2020",
+      "url": "https://www.thebluealliance.com/team/4201/2020",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "scores": {
+      "title": "2020 official event results",
+      "url": "https://www.thebluealliance.com/events/2020",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Team media linked from The Blue Alliance",
+      "title": "Team 4201 in 2020. A small camera and a curved hood share the top of the tall green frame.",
+      "url": "https://i.imgur.com/v1CP57Tl.jpg",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "17-0-0 in official play.",
+        "basis": "record",
+        "src": [
+          "s1"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Shooter mount",
+      "type": "circular plate below camera and hood",
+      "does": [
+        "position",
+        "sense"
+      ],
+      "facts": [
+        {
+          "text": "A small camera and a curved hood share the top of the tall green frame. A large circular plate under the hood suggests a rotating mount. Its range is unknown.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "rotary-turret",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 4201 in 2020. A small camera and a curved hood share the top of the tall green frame.",
+        "url": "https://i.imgur.com/v1CP57Tl.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://i.imgur.com/v1CP57Tl.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team and event results",
+    "Team-season imagery",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": null,
+    "division_opr": null,
+    "opr_rank": null,
+    "record": "17-0-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "scores"
+    ],
+    "shortened": {
+      "rank": 15,
+      "count": 11
+    },
+    "selection": "Shortened-season rating #15 from 11 qualification matches before the shutdown.",
+    "note": "The estimate uses alliance scores from a short sample. Partners and schedules can move it substantially."
+  }
+}

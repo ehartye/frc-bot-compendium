@@ -213,6 +213,47 @@ class Workbench(unittest.TestCase):
             assert.equal(a.refs,b.refs);
         """)
 
+    def test_hover_only_hint_suppresses_focus_and_touch(self):
+        self.browser("""
+            import {describe,installTips} from "./site/workbench/tips.mjs";
+            const listeners={};
+            const root={addEventListener(k,fn){listeners[k]=fn;},append(t){this.tip=t;}};
+            globalThis.window=globalThis.document={...root,documentElement:{clientWidth:500},
+              createElement:()=>({setAttribute(){},style:{},offsetWidth:200,offsetHeight:80}),
+              getElementById:()=>root.tip};
+            globalThis.innerHeight=500;
+            const name={dataset:{tipTrigger:"hover"},isConnected:true,closest:s=>s==="dialog"?root:name,
+              getBoundingClientRect:()=>({top:150,left:20}),getClientRects:()=>[{}],
+              getAttribute(){},setAttribute(k,v){this[k]=v;}};
+            const mouse={target:name,pointerType:"mouse"};
+            const tick=()=>new Promise(resolve=>setTimeout(resolve,5));
+            describe(name,"Choose a project name.");
+            assert.equal(name["aria-describedby"],root.tip.id);
+            installTips(root);
+            document.activeElement=name;
+            listeners.focusin(mouse);
+            listeners.pointerup({...mouse,pointerType:"touch"});
+            listeners.pointerover(mouse);
+            await new Promise(resolve=>setTimeout(resolve,390));
+            assert(root.tip.hidden);
+            listeners.pointermove(mouse);
+            await new Promise(resolve=>setTimeout(resolve,390));
+            assert(!root.tip.hidden);
+            assert.equal(root.tip.style.top,"64px");
+            listeners.pointerout(mouse);
+            assert(root.tip.hidden);
+            delete name.dataset.tipTrigger;
+            listeners.focusin(mouse);
+            await tick();
+            assert(!root.tip.hidden);
+            let prevented=0;
+            const escape=()=>listeners.keydown({key:"Escape",preventDefault(){prevented++;}});
+            escape();
+            assert(root.tip.hidden);
+            escape();
+            assert.equal(prevented,1);
+        """)
+
     def test_calibration_bands_and_filters(self):
         data = self.browser("""
             import {checks, bandCounts} from "./site/workbench/state.mjs";
@@ -235,6 +276,29 @@ class Workbench(unittest.TestCase):
             self.assertEqual(audit["inside"], expected)
         self.assertEqual(data[0], {"observed": 2, "modeled": 1, "corrected": 2})
         self.assertEqual(data[1]["observed"], 0)
+
+    def test_historical_layouts_require_opt_in_and_keep_unknowns_unscored(self):
+        ids = self.browser("""
+            import {layouts} from "./site/workbench/state.mjs";
+            const teams = new Set();
+            for (const preset of Object.values(db.presets)) {
+                const s = restore(preset,db);
+                delete s.scenario.grades;
+                assert.deepEqual(layouts(s,db),[]);
+                s.scenario.grades = ["E"];
+                for (const row of layouts(s,db)) {
+                    assert(row.layout && row.sources.length && row.grade==="E");
+                    teams.add(row.id.split("/")[0]);
+                }
+                assert(!ranked(s,db).some(hit=>hit.option.layoutOnly));
+                s.filters.basis = "team";
+                assert.deepEqual(layouts(s,db),[]);
+            }
+            console.log(JSON.stringify([...teams]));
+        """)
+        added = {r["id"] for year in range(2014, 2021) for r in build_site.split(year)[1]}
+        self.assertEqual(len(added), 73)
+        self.assertFalse(added - set(ids), added - set(ids))
 
     def test_all_presets_match_design_fit(self):
         results = self.browser("""

@@ -1,0 +1,126 @@
+{
+  "id": "2020-1986",
+  "season": 2020,
+  "team": "1986",
+  "team_name": "Team Titanium",
+  "robot_name": "Sitar",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 1986 in 2020",
+      "url": "https://www.thebluealliance.com/team/1986/2020",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "scores": {
+      "title": "2020 official event results",
+      "url": "https://www.thebluealliance.com/events/2020",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Team 1986",
+      "title": "Team 1986 in 2020. A row of narrow belts wraps over the top shaft between green side plates above the red bumper.",
+      "url": "https://www.teamtitanium.org/robots",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "15-4-0 in official play.",
+        "basis": "record",
+        "src": [
+          "s1"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Cell conveyor",
+      "type": "parallel belts",
+      "does": [
+        "transfer"
+      ],
+      "facts": [
+        {
+          "text": "A row of narrow belts wraps over the top shaft between green side plates above the red bumper.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "belt-conveyor",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 1986 in 2020. A row of narrow belts wraps over the top shaft between green side plates above the red bumper.",
+        "url": "https://www.teamtitanium.org/robots",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://static.wixstatic.com/media/cc2bd5_0261be5ae0c048008a6603aeba69f33d~mv2.webp",
+        "hero": true
+      }
+    ],
+    "documents": [
+      {
+        "what": "Team Titanium robots",
+        "url": "https://www.teamtitanium.org/robots",
+        "format": "web page",
+        "state": "opened",
+        "src": "photo"
+      }
+    ],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team and event results",
+    "Team-season imagery",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": null,
+    "division_opr": null,
+    "opr_rank": null,
+    "record": "15-4-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "scores"
+    ],
+    "shortened": {
+      "rank": 12,
+      "count": 12
+    },
+    "selection": "Shortened-season rating #12 from 12 qualification matches before the shutdown.",
+    "note": "The estimate uses alliance scores from a short sample. Partners and schedules can move it substantially. Team Titanium calls its 2020 robot Sitar. The Blue Alliance lists Mantis, the name the team gives its 2018 robot."
+  }
+}

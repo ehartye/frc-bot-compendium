@@ -63,6 +63,7 @@ export function installTips(root) {
   function field(node) {
     return node.closest("[data-tip]") ?? node.closest("label")?.control;
   }
+  const hoverOnly=input=>input?.dataset.tipTrigger==="hover";
   function show(input,delay=0) {
     if (!input?.dataset.tip || (input===active && !tip.hidden)) return;
     hide();
@@ -80,19 +81,33 @@ export function installTips(root) {
     },delay);
   }
   root.addEventListener("pointerover",e=>{
-    if (e.pointerType==="mouse") show(field(e.target),350);
+    const input=field(e.target);
+    if (e.pointerType==="mouse" && !hoverOnly(input)) show(input,350);
+  });
+  // A dialog can open under a stationary pointer. Require actual mouse movement.
+  root.addEventListener("pointermove",e=>{
+    if (e.pointerType!=="mouse") return;
+    const input=field(e.target);
+    if (hoverOnly(input) && input!==active) show(input,350);
   });
   root.addEventListener("pointerout",e=>{
     if (e.pointerType==="mouse" && active && field(e.target)===active &&
-        (!e.relatedTarget?.closest || field(e.relatedTarget)!==active) && document.activeElement!==active) hide();
+        (!e.relatedTarget?.closest || field(e.relatedTarget)!==active) && (hoverOnly(active) || document.activeElement!==active)) hide();
   });
-  root.addEventListener("focusin",e=>show(e.target));
+  root.addEventListener("focusin",e=>{
+    if (!hoverOnly(e.target)) show(e.target);
+  });
   root.addEventListener("pointerup",e=>{
-    if (e.pointerType!=="mouse" && e.target===document.activeElement) show(e.target);
+    if (e.pointerType!=="mouse" && e.target===document.activeElement && !hoverOnly(e.target)) show(e.target);
   });
   root.addEventListener("focusout",hide);
   root.addEventListener("input",hide);
-  document.addEventListener("keydown",e=>{if (e.key==="Escape") hide();});
+  root.addEventListener("close",hide,true);
+  document.addEventListener("keydown",e=>{
+    if (e.key!=="Escape") return;
+    if (tip && !tip.hidden && active.closest("dialog")) e.preventDefault();
+    hide();
+  });
   document.addEventListener("pointerdown",e=>{
     if (field(e.target)!==active) hide();
   });

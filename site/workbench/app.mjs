@@ -5,7 +5,7 @@ import {choices,choiceName} from "./choices.mjs";
 import {journal} from "./journal.mjs";
 import {assembly} from "./assembly.mjs";
 import {notebook} from "./notebook.mjs";
-import {validate,searchTask} from "./state.mjs";
+import {validate,searchTask,layouts} from "./state.mjs";
 import {exampleBounds,factors,exampleProject,synthesis,descending,rejectionGroups} from "./project.mjs";
 import {guidance,outputs,explain} from "./help.mjs";
 import {describe,fields,goals,installTips,tolerance} from "./tips.mjs";
@@ -646,8 +646,21 @@ function results() {
   const task=searchTask(s,f);
   const matches = ranked(state,db);
   const shown = matches.slice(0,s.limit ?? 5);
+  const references = layouts(state,db);
   $("summary").textContent = matches.length ? "Showing "+shown.length+" of "+matches.length+" references · "+pins.length+" pinned" :
+    references.length ? "No ranked matches. Layout references are available below." :
     "No matching evidence. Try all seasons, remove a filter or widen the tolerance.";
+  if (references.length) {
+    const box = el(root,"details",null,"sheet");
+    el(box,"summary","Grade E · Layout references ("+references.length+")");
+    el(box,"p","Grouped by mechanism, without similarity scores. Check the linked sources before using a layout."+
+      (s.mechanism==="intake" ? " Guides and storage show piece handling. Pickup may be unverified." : ""));
+    for (const row of references) {
+      const item = el(box,"article",null,"wb-card");
+      title(item,row);
+      cite(el(item,"p",row.layout),row.sources);
+    }
+  }
   if (matches.length) {
     el(root,"p",f.metric?.startsWith("cad-") ?
       "Geometry leads only. Axis targets use one component and pose per reference. Inspect the frame and scale before checking physical fit." :

@@ -1,0 +1,118 @@
+{
+  "id": "2020-987",
+  "season": 2020,
+  "team": "987",
+  "team_name": "HIGHROLLERS",
+  "robot_name": "Big Shot",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 987 in 2020",
+      "url": "https://www.thebluealliance.com/team/987/2020",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "scores": {
+      "title": "2020 official event results",
+      "url": "https://www.thebluealliance.com/events/2020",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Team media linked from The Blue Alliance",
+      "title": "Team 987 in 2020. Three wheels line the near side of the bare chassis below a raised pair of black rollers.",
+      "url": "https://i.imgur.com/zYLZIgsl.jpg",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "16-0-0 in official play.",
+        "basis": "record",
+        "src": [
+          "s1"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Cell transfer",
+      "type": "raised roller pair",
+      "does": [
+        "transfer"
+      ],
+      "facts": [
+        {
+          "text": "Three wheels line the near side of the bare chassis below a raised pair of black rollers.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 987 in 2020. Three wheels line the near side of the bare chassis below a raised pair of black rollers.",
+        "url": "https://i.imgur.com/zYLZIgsl.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://i.imgur.com/zYLZIgsl.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team and event results",
+    "Team-season imagery",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": null,
+    "division_opr": null,
+    "opr_rank": null,
+    "record": "16-0-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "scores"
+    ],
+    "shortened": {
+      "rank": 5,
+      "count": 10
+    },
+    "selection": "Shortened-season rating #5 from 10 qualification matches before the shutdown.",
+    "note": "The estimate uses alliance scores from a short sample. Partners and schedules can move it substantially."
+  }
+}
