@@ -1,3 +1,4 @@
+import {describe,fields as help} from "./tips.mjs";
 import {families,integrate,proposal} from "./robot.mjs";
 import {validate} from "./state.mjs";
 import {calculate} from "../physics.mjs";
@@ -47,6 +48,22 @@ export function assembly(db,current,{el,button,link,select,download,fmt}) {
   const signed=n=>(n>0?"+":"")+fmt(n);
   function field(host,obj,key) {
     const input=el(el(host,"label",labels[key]),key==="basis"?"textarea":"input");
+    const shared=obj===robot.limits;
+    const dimension={length:"front to back",width:"side to side",height:"bottom to top"}[key];
+    describe(input,dimension ? (shared?"Maximum space available for the robot":"Space taken up by this mechanism")+", "+dimension+" in millimeters." : {
+      candidate:"Name this whole-robot layout so you can compare it with another proposal.",
+      before:help["Before year"],
+      basis:"Record the sources and assumptions behind the mass, current, timing and size estimates.",
+      kg:shared?"Maximum combined mass of the robot parts in this study.":"Mass of this mechanism including its motors, mounting and hardware.",
+      amps:shared?"Maximum total current during the cycle, including idle draw.":"Estimated current drawn while this mechanism runs. Simultaneous draws add together.",
+      idle_A:"Current used throughout the cycle, even when no mechanism is active.",
+      cycle_s:"Time available to finish all actions in one scoring cycle.",
+      start_s:"Seconds from the start of the cycle until this mechanism turns on.",
+      duration_s:"How long this mechanism runs. Overlapping actions add to peak current.",
+      x:"Center of the mechanism along the robot’s length, measured from the middle in millimeters.",
+      y:"Center of the mechanism across the robot’s width, measured from the middle in millimeters.",
+      z:"Height of the mechanism’s center above the floor in millimeters."
+    }[key]);
     const numeric=!["candidate","basis"].includes(key);
     if (numeric) { input.type="number"; input.step="any"; }
     else input.maxLength=128;

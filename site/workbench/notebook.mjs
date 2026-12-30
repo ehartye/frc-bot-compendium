@@ -1,3 +1,4 @@
+import {describe} from "./tips.mjs";
 import {analyze,scopeFor} from './trials.mjs';
 import {csv,wpilog,reduceRun} from './recording.mjs';
 import {criteria} from './trade.mjs';
@@ -77,6 +78,13 @@ export function notebook(state,test,decision,{el,button,select,save,validate}) {
   const method=pick('Reduce samples',[['mean','Mean'],['delta','Last minus first'],['min','Minimum'],['max','Maximum']]);
   const rawUnit=field('Input unit',unit);
   const factor=field('Multiply by to get '+unit,'1','number');
+  describe(conditions,"Describe the setup for this group of runs. Changing the conditions starts another series.");
+  describe(id,"Give this run its own name, such as lift-03, so you can trace it back to one test.");
+  describe(source,"Record where to find the original reading, such as a log filename or a timestamp in a video.");
+  describe(file,"Choose a local recording to read a numeric signal instead of typing a single measurement.");
+  describe(manual,"Enter the observed result from this run in the input unit. Use a measurement from the prototype.");
+  describe(rawUnit,"Enter the unit used in your notes or log, such as ms for milliseconds.");
+  describe(factor,"Multiply your reading by this number to convert it to "+unit+". Use 1 for matching units or 0.001 for milliseconds to seconds.");
   const role=pick('Use run for',[['fit','Fit offset'],['holdout','Independent check']]);
   if (reports[current]?.calibration.holdout) role.value='holdout';
   const status=el(host,'p');
