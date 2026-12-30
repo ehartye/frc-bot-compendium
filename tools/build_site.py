@@ -202,7 +202,7 @@ def filters():
 </div></details>"""
 
 
-def local_preview():
+def local_preview(base=""):
     # Proposal checks span the full pre-cutoff archive, independent of the
     # game-piece query used for family ranking. Show only public robot links.
     request = json.loads((ROOT / "docs" / "pickup-shot.json").read_text(encoding="utf-8"))
@@ -214,7 +214,7 @@ def local_preview():
         for item in check["supporting_robots"][:3]:
             robot = RS[item["id"]]
             year, team = robot["season"], robot["team"]
-            references.append(f'<a href="{year}/{team}/">{year} · {team}</a>')
+            references.append(f'<a href="{base}{year}/{team}/">{year} · {team}</a>')
     links = " ".join(references)
     return f"""<button type="button" id="local" popovertarget="local-tools" hidden>
 <span aria-hidden="true">&gt;_</span> More features with local install</button>
@@ -516,7 +516,7 @@ def main():
     home()
     bench = DIST / "workbench"
     page("workbench/index.html", "Engineering workbench - FRC bot compendium",
-         (bench / "layout.html").read_text(encoding="utf-8"), 1,
+         (bench / "layout.html").read_text(encoding="utf-8").replace("<!-- local-preview -->", local_preview("../")), 1,
          desc="Model seven FRC mechanisms and compare your targets with historical evidence.")
     (bench / "layout.html").unlink()
     for y, s in SS.items():

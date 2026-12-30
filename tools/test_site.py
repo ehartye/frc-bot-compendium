@@ -21,12 +21,16 @@ class PublicSearch(unittest.TestCase):
         check = result["proposal_checks"][0]
         self.assertEqual(check["co_packaging_status"], "supported_single_robot")
         html = build_site.local_preview()
+        nested = build_site.local_preview("../")
+        layout = (build_site.ROOT / "site/workbench/layout.html").read_text(encoding="utf-8")
+        self.assertEqual(layout.count("<!-- local-preview -->"), 1)
         self.assertIn('id="local" popovertarget="local-tools" hidden', html)
         self.assertIn('id="local-tools" popover aria-labelledby="local-heading"', html)
         self.assertIn('More features with local install', html)
         self.assertIn(f'{check["single_robot_mechanism_matches"]} list both mechanisms', html)
         for item in check["supporting_robots"][:3]:
             self.assertIn('href="' + item["id"].replace("-", "/") + '/"', html)
+            self.assertIn('href="../' + item["id"].replace("-", "/") + '/"', nested)
         self.assertIn("#run-the-local-compendium", html)
 
     def test_projection_retains_all_ids_and_facets_without_study_payloads(self):

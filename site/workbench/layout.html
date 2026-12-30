@@ -2,7 +2,10 @@
 <link rel="stylesheet" href="workbench.css">
 <div class="bench">
   <header id="files" class="wb-head">
-    <div><div class="wb-kicker">Engineering</div><h1>Workbench</h1></div>
+    <div class="wb-title">
+      <div><div class="wb-kicker">Engineering</div><h1>Workbench</h1></div>
+      <!-- local-preview -->
+    </div>
     <div class="wb-tools">
       <button id="open">Import</button><input type="file" accept=".json" id="file" hidden>
       <button id="export">Export study</button><button id="request">Save fit JSON</button>
@@ -30,7 +33,7 @@
         <summary>Help</summary>
         <div class="help-body">
           <h3>Explore example searches</h3>
-          <p>Open Define to load a worked project and set your limits. Research finds similar robots. Design sets optional stress bounds, searches hardware and opens the adjustable model. Compare shows trade-offs and pinned evidence. Test compares measurements with predictions. Decide records your choice and risks. Robot combines selected cases into one scoring cycle. Visit any workspace in any order.</p>
+          <p>Open Define to load an example and set your limits. Research finds similar robots. Design sets optional stress bounds, searches hardware and opens the adjustable model. Compare shows trade-offs and pinned evidence. Test compares measurements with predictions. Decide records your choice and risks. Robot combines selected cases into one scoring cycle. Visit any workspace in any order.</p>
           <p>Search examples replace the archive targets only. Your model, filters and pins stay in place.</p>
           <div id="queries" role="group" aria-label="Example searches"></div>
           <div class="help-topics">
@@ -54,8 +57,8 @@
     <section id="define" data-step>
       <div id="examples">
         <div class="wb-row"><h2>What must the mechanism do?</h2><button id="reset">Reset example</button></div>
+        <p>Choose a mechanism below to load an example with the task and hardware filled in. This replaces your edits and pins. To keep a copy, use <strong>Export study</strong> first.</p>
         <div id="families" role="group" aria-label="Load example"></div>
-        <p>Pick a worked project to start fresh. Export first to keep your edits and pins.</p>
       </div>
       <div class="wb-search">
         <div id="brief" class="sheet trade-box"></div>
