@@ -29,7 +29,7 @@ for (const lane of document.querySelectorAll(".lane")) {
   show();
 }
 
-// Only the public homepage advertises the local installation.
+// Only the public Pages site advertises the local installation.
 const local = document.getElementById("local");
 if (local && location.hostname === "ehartye.github.io") {
   const panel = document.getElementById("local-tools");

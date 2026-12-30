@@ -196,6 +196,7 @@ html:has(.bench) { scroll-padding-top:calc(var(--tool-height, 5rem) + .5rem); }
 .bench [hidden] { display:none !important; }
 .bench h1 { font:850 clamp(2rem,5vw,3.5rem)/1 var(--num); letter-spacing:.01em; text-transform:uppercase; }
 .wb-head { margin-bottom:.5rem; }
+.wb-title { display:flex; align-items:center; flex-wrap:wrap; gap:.45rem 1rem; }
 .bench #workspace > [data-step] { padding-top:.9rem; }
 [data-step]:focus { outline:none; }
 #examples { margin-top:.4rem; border:none; }

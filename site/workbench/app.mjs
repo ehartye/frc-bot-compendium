@@ -1045,9 +1045,10 @@ function projectPanels() {
   const {rows,eligible,chosen} = report;
   const requirement = titleText+(dir>0?" ≥ ":" ≤ ")+fmt(p.limit);
   const conditional = rows.filter(r=>r.status==="conditional").length;
-  const count = (p.robustness?"nominal ":"")+(eligible-conditional)+"/"+rows.length+" pass"+(conditional?" · "+conditional+" conditional":"");
+  const count = (eligible-conditional)+" of "+rows.length+" designs meet the modeled limits"+
+    (p.robustness?" before stress checks":"")+(conditional?" · "+conditional+" more need extra checks":"");
   el(projectSummary,"span",requirement+" · ≤ "+p.maxMotors+" motors");
-  el(projectSummary,"strong","Applied "+count+(chosen?" · selected":""),"wb-result");
+  el(projectSummary,"strong",count+(chosen?" · Prototype selected":""),"wb-result");
   sketch(s,report);
   el(lesson,"h3",(chosen?"Your prototype":eligible?"Leading estimate":"First rejected case")+" · "+label(s.mechanism));
   el(lesson,"p",{
@@ -1066,7 +1067,7 @@ function projectPanels() {
   const readDesign=choices(panel,{profiles:p.profiles,...p.axes},p.maxMotors,{el,button},pending);
   function pending(){
     panel.dataset.pending="";
-    message.textContent="Apply or undo edits. Other workspaces still show the saved search.";
+    message.textContent="The design count and results still use your previous inputs. Apply or undo your edits.";
   }
   const form = el(panel,"div",null,"trade-inputs");
   function entry(name,value) {
