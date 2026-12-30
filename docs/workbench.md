@@ -4,7 +4,9 @@ Start with the [browser walkthrough](../README.md#engineering-workbench). The pu
 
 ## Explore and compare
 
-**Define** loads example projects. **Start here** groups instructions and archive searches. **Arm response** looks for a 95% move time of 0.30 ± 0.03 s. **Elevator base** compares three spans of one component in the same CAD pose (355.6 × 990.6 × 50.8 mm, ±1 mm per axis). Both open **Find evidence**. Try pinning a result, switching searches and checking **Compare**. A search preserves the model and filters, so a cutoff or grade can hide an example.
+**Define** loads example projects. **Help** groups archive searches, file instructions and Agent FRC compatibility. The project summary above the section menu shows the last applied results, pins and scope warnings. Only the menu stays in view as you scroll.
+
+**Arm response** looks for a 95% move time of 0.30 ± 0.03 s. **Elevator base** compares three spans of one component in the same CAD pose (355.6 × 990.6 × 50.8 mm, ±1 mm per axis). Both open **Find evidence**. Try pinning a result, switching searches and checking **Compare**. A search preserves the model and filters, so a cutoff or grade can hide an example.
 
 Each family button loads the corresponding [example request](fit/). Export before switching or resetting. The default cutoff of 2026 excludes 2026 itself. Clear the cutoff to include every season. Choose evidence grades explicitly to include D or E. The grade describes the mechanism's documented operation. Each number still needs its own source and interpretation.
 
@@ -14,13 +16,23 @@ Each family button loads the corresponding [example request](fit/). Export befor
 - **Compare** keeps up to three pins while filters change. Compare targets, selected-case calculations and cited readings with units and signed differences. Use **Adopt** to set a task target from a single known value. On drive and intake examples, **Try** applies a compatible wheel or roller diameter divided by two, or a motor-to-output ratio. A sweep edit changes all cases that share that input. Multiple candidate readings, isolated bounds and other shaft types are excluded from this action. Verify whether an effective calibration diameter represents the physical part.
 - **Prototype** the limiting case. Check repeatability, current limits, voltage, load, timing and required clearance. First-order predictions do not prove safety, performance, legality or suitability for competition.
 
+## Learn how it works
+
+Open **Learn how it works** (**Learn** on a phone). You can work through the Shooter example without loading a new family or changing your private study.
+
+1. **Predict** how removing 40° might affect the number of passing designs. A 0.3 kg piece must travel 4 m across and 2 m up into a top opening.
+2. **Experiment** by unchecking 40°. Check the live product and run the experiment.
+3. **Observe** the passing and rejected cases. Expand a failed check to compare the wheel's energy in joules or speed in radians per second against the requirement. A case can fail several checks.
+4. **Explain** what happens at the opening. Trace each angle and use the distance slider to inspect the last metre. Try an explanation and use the feedback to revise it.
+5. **Explore** a different mix. Try to keep the number of cases fixed while changing the pass count. **Open Design** and **Open Compare** start a fresh Shooter example in a new tab with just the angles you chose. Your original tab keeps its study, pins and pending edits. **Start over** restarts only the lesson.
+
+### Check your explanation after the experiment
+
+Each of three angles gets the same 64 hardware setups. Removing 40° cuts the search from 192 to 128. All 52 passes remain. Distinct rejects fall from 140 to 76. At 40° the piece is still rising at the target. That accounts for all 64 descending-entry failures. At 55° and 65° it arrives falling. Drag, spin, opening clearance and repeatability still need a loaded trial.
+
 ## Design inputs
 
-**Learn how it works** starts with Shooter. In Compare, open **Rejection counts**. A 40° shot is still rising at the target. Return to Design. Each yellow square stands for one combination the workbench will try. The header shows the last applied result.
-
-Two motor types × two motor counts × two gear ratios × one gear efficiency × two radii × three launch angles × two inertias × two speed transfers gives 192 combinations. Uncheck 40° and predict the result. With only 55° and 65° selected, the preview shows 128. Choose **Apply and compare**. All 52 original passes remain. This rules out some designs under the example assumptions. A real shooter still needs a loaded trial.
-
-**Research a design question** starts with a limit in Define and a search in Research. Pin relevant examples and check the original source, year, units and test conditions. In Design, substitute dimensions and motors you can obtain. Try only one change at first.
+**Research a design question** (**Research guide** on a phone) starts with a limit in Define and a search in Research. Pin relevant examples and check the original source, year, units and test conditions. In Design, substitute dimensions and motors you can obtain. Try only one change at first. Each yellow square represents one combination. **Apply and compare** runs the new search.
 
 - Check a value to include it. Edit the number, use **+ Add** or remove it with **×**. **What is this?** explains units and effects. Open **How does this add up?** to trace the product. Keep at least one distinct value checked in each group.
 - Enter each motor’s free speed and stall torque together at one voltage. Two types and a motor cap of two yield four possibilities, one or two of each type. The search keeps motors of the same type together.
@@ -80,7 +92,7 @@ Sensitivity ranks one factor at a time with others nominal. Failure status comes
 
 **Check models** shows paired observations for the selected family. Roller angular speed and drive speed searches select their own family here. Before year, grades, evidence basis, piece and design type constrain the checks. The search result limit applies to ranked cards. A family without an eligible case shows its evidence gap.
 
-Under **Start here**, **Intake calibration** opens **Check models** and sets the roller angular speed band to 175 ± 5 rad/s and clears companion bands. It preserves the model, pins and other filters. Use **Try ±2.5** to halve the margin or **Edit target** to enter a new band. The matching search card links back to the historical check. Open **Trial values and model inputs** to see which observations crossed the threshold. Saved studies retain the search inputs and recompute counts on load.
+Under **Help**, **Intake calibration** opens **Check models** and sets the roller angular speed band to 175 ± 5 rad/s and clears companion bands. It preserves the model, pins and other filters. Use **Try ±2.5** to halve the margin or **Edit target** to enter a new band. The matching search card links back to the historical check. Open **Trial values and model inputs** to see which observations crossed the threshold. Saved studies retain the search inputs and recompute counts on load.
 
 A fit uses earlier windows only. The bars compare later observations with raw and corrected predictions, or show uncorrected checks where no fit was possible. Search and model error answer different questions. See [the paired trials, rejection criteria and replay commands](calibration.md).
 

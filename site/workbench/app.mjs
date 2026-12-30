@@ -1,4 +1,5 @@
 import {same} from "./engineering.mjs";
+import {investigation,lessonRequest} from "./learn.mjs";
 import {choices,choiceName} from "./choices.mjs";
 import {journal} from "./journal.mjs";
 import {assembly} from "./assembly.mjs";
@@ -155,9 +156,8 @@ function preset(kind) {
 }
 function render() {
   document.querySelector(".decision-status")?.remove();
-  const {scenario:s,study} = state;
+  const s = state.scenario;
   for (const b of $("families").children) b.setAttribute("aria-pressed",b.textContent === s.mechanism);
-  $("study").textContent = study ? study.candidate+" · "+study.stage : "Current design · "+label(s.mechanism);
   controls();
   define();
   physics();
@@ -1017,9 +1017,13 @@ function projectPanels() {
   for (const host of [lesson,grid,list,test,decision,$("drawing")]) host.replaceChildren();
   const [metric,titleText,dir] = criteria[s.mechanism];
   const f = state.filters;
-  $("active-design").textContent = (state.study ? state.study.candidate+" · " : "")+label(s.mechanism)+(f.metric ? " · Search "+fmt(f.target)+" ± "+fmt(f.margin)+" "+db.metrics[f.metric].unit : "");
-  $("active-design").append(" · "+state.pins.length+" pinned");
-  for (const id of state.pins) if (pinLabel(id)!==id) $("active-design").append(" · "+pinLabel(id));
+  const projectSummary=$("active-design");
+  projectSummary.replaceChildren();
+  if (state.study) el(projectSummary,"div",state.study.candidate+" · "+state.study.stage,"wb-candidate");
+  el(projectSummary,"strong",label(s.mechanism));
+  if (f.metric) el(projectSummary,"span","Search "+fmt(f.target)+" ± "+fmt(f.margin)+" "+db.metrics[f.metric].unit);
+  el(projectSummary,"span",state.pins.length+" pinned");
+  for (const id of state.pins) if (pinLabel(id)!==id) el(projectSummary,"span",pinLabel(id),"wb-excluded");
   const testText=db.tests[s.mechanism];
   function lab(record) {
     notebook(state,test,record,{el,button,select,validate:s=>validate({schema:"design-fit/v1",...s},db),
@@ -1042,7 +1046,8 @@ function projectPanels() {
   const requirement = titleText+(dir>0?" ≥ ":" ≤ ")+fmt(p.limit);
   const conditional = rows.filter(r=>r.status==="conditional").length;
   const count = (p.robustness?"nominal ":"")+(eligible-conditional)+"/"+rows.length+" pass"+(conditional?" · "+conditional+" conditional":"");
-  $("active-design").append(" · "+requirement+" · ≤ "+p.maxMotors+" motors · Applied "+count+(chosen?" · selected":""));
+  el(projectSummary,"span",requirement+" · ≤ "+p.maxMotors+" motors");
+  el(projectSummary,"strong","Applied "+count+(chosen?" · selected":""),"wb-result");
   sketch(s,report);
   el(lesson,"h3",(chosen?"Your prototype":eligible?"Leading estimate":"First rejected case")+" · "+label(s.mechanism));
   el(lesson,"p",{
@@ -1389,7 +1394,7 @@ function jumpTo(target) {
     }
     if (target.closest('#manual')) $('manual').open=true;
   }
-  // Selection can wrap the sticky summary before ResizeObserver runs.
+  // Account for the sticky menu even before ResizeObserver runs.
   document.documentElement.style.setProperty("--tool-height",document.querySelector(".wb-nav").offsetHeight+"px");
   target.tabIndex = -1;
   target.focus({preventScroll:true});
@@ -1487,7 +1492,13 @@ async function start() {
   journalPanel=journal(db,()=>state,robot,{el,button,select,download,load});
   $("workspace").hidden = false;
   navigation();
-  fromURL();
+  investigation($("investigation"),db.presets.shooter,{el,button,link});
+  const lesson=lessonRequest(location.search,db.presets.shooter);
+  if (!location.hash && lesson) {
+    load(lesson.study);
+    jumpTo($(lesson.section));
+    $("active-design").scrollIntoView({behavior:"instant"});
+  } else fromURL();
   addEventListener("hashchange",fromURL);
 }
 start().catch(err=>notify("Workbench unavailable. Serve the built site over HTTP and reload. "+err.message));
