@@ -90,7 +90,7 @@ export function assembly(db,current,{el,button,link,select,download,fmt}) {
     const {scenario,caseIndex}=current();
     const replace=robot?.parts.some(p=>p.request.mechanism===scenario.mechanism);
     capture.textContent=(replace?"Replace ":"Capture ")+scenario.mechanism+" · case "+((caseIndex??0)+1);
-    capture.disabled=!scenario.model || !!document.querySelector('[data-step]:not(#robot) [aria-invalid="true"]');
+    capture.disabled=!scenario.model || !!document.querySelector('[data-step]:not(#robot) :is([aria-invalid="true"],[data-pending])');
     $("capture-info").textContent=capture.disabled?"Fix the mechanism inputs or choose a model.":
       replace?"Review retained loads, box and timing after replacement.":"New rows use example estimates.";
   }

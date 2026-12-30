@@ -1,3 +1,4 @@
+import {choices,choiceName} from "./choices.mjs";
 import {journal} from "./journal.mjs";
 import {assembly} from "./assembly.mjs";
 import {notebook} from "./notebook.mjs";
@@ -669,8 +670,16 @@ function tradePanel() {
   const base = (env.samples[state.caseIndex] ?? env.samples.at(-1)).inputs;
   const [metric,title,dir,defaultLimit] = criteria[s.mechanism];
   const panel = el(host,"div",null,"sheet trade-box");
-  el(panel,"p","Export first. Generate replaces any hardware search, notes and the model sweep. It holds the displayed case’s geometry, motor type and load fixed. Edit these example lists to match available hardware.");
-  explain(panel,"How to build a comparison","Enter comma-separated positive ratios and whole motor counts. For example 2, 4, 6 with 1, 2 produces six options. Use 2–64 combinations. The limit is a required minimum (≥) or maximum (≤). Give performance 0–100 points and leave the balance for fewer motors. Generate clears any decision. Undo discards pending list edits.");
+  el(panel,"p","Export first. Generating replaces the hardware search, notes and model sweep. Geometry, motor type and load stay fixed.");
+  const ratio = base.reduction;
+  const readTrade=choices(panel,{
+    reduction:trade?[].concat(s.model.reduction):[...new Set([Number(fmt(ratio/2)),ratio,Number(fmt(ratio*2))])],
+    motors:trade?[].concat(s.model.motors):[...new Set([Math.max(1,Math.floor(base.motors/2)),base.motors,base.motors+1])]
+  },undefined,{el,button});
+  panel.addEventListener("draft",()=>{
+    output.hidden=true;
+    message.textContent="Generate alternatives or undo edits to keep the current study.";
+  });
   const grid = el(panel,"div",null,"trade-inputs");
   function entry(name,value,type="text") {
     const label = el(grid,"label",name);
@@ -684,19 +693,15 @@ function tradePanel() {
     };
     return input;
   }
-  const ratio = base.reduction;
-  const ratios = entry("Reductions · input / output",trade ? s.model.reduction :
-    [...new Set([Number(fmt(ratio/2)),ratio,Number(fmt(ratio*2))])].join(", "));
-  const motors = entry("Motor counts",trade ? s.model.motors :
-    [...new Set([Math.max(1,Math.floor(base.motors/2)),base.motors,base.motors+1])].join(", "));
   const limit = entry(title+(dir>0 ? " ≥" : " ≤"),trade?.limit ?? (s.mechanism==="climber" ? s.task.climb_s : s.mechanism==="drive" ? s.task.drive_m_s : null) ?? defaultLimit,"number");
   const weight = entry("Performance weight (%)",trade?.weight ?? 60,"number");
   limit.step = weight.step = "any";
   const actions = el(panel,"div",null,"wb-row");
-  const parse = input=>input.value.split(",").map(v=>Number(v.trim()));
   button(actions,"Generate alternatives",()=>{
+    const data=readTrade();
+    if (!data) return;
     try {
-      const model = {...base,motors:parse(motors),reduction:parse(ratios)};
+      const model = {...base,...data};
       const trade = {schema:"trade-study/v1",limit:limit.valueAsNumber,weight:weight.valueAsNumber};
       load({...state,project:undefined,scenario:{...s,model},trade,caseIndex:0});
       jumpTo($("trade-panel").querySelector("h3"));
@@ -706,7 +711,7 @@ function tradePanel() {
       message.focus();
     }
   });
-  button(actions,"Undo edits",tradePanel);
+  button(actions,"Undo edits",()=>{ tradePanel(); jumpTo(host); });
   const message = el(panel,"p",null,"wb-error");
   message.setAttribute("role","status");
   const output = el(host,"div");
@@ -923,9 +928,12 @@ function projectPanels() {
   el(lesson,"p","Motor profiles are assumptions. Research similar tasks, change the hardware in Design and inspect the ranking in Compare. Test and Decide keep your private notes.");
   link(lesson,"Find precedents →","#research");
   const panel = el(grid,"div",null,"sheet trade-box");
-  el(panel,"p",rows.length+" combinations · "+eligible+" eligible · "+requirement);
-  el(panel,"strong","Example motor pairs are synthetic. Verify speed and stall torque together at the same voltage.");
-  explain(panel,"How do I set the search?","Use comma-separated lists. Each synthetic motor pairs unloaded rpm with stall torque in N·m. Replace both with measured or catalog values at the same voltage. Change cap and performance threshold in Define. Transfer, friction and load are assumptions. Compare uncertain conditions separately before deciding.");
+  el(panel,"h3","Design inputs");
+  el(panel,"p","Check the values to try together. Edit a number or add your own. Only checked choices go into the study.");
+  const readDesign=choices(panel,{profiles:p.profiles,...p.axes},p.maxMotors,{el,button});
+  panel.addEventListener("draft",()=>{
+    message.textContent="Apply or undo edits. Other workspaces still show the saved search.";
+  });
   const form = el(panel,"div",null,"trade-inputs");
   function entry(name,value) {
     const wrap = el(form,"label",name);
@@ -937,9 +945,8 @@ function projectPanels() {
     };
     return input;
   }
-  const profiles=entry("Motor pairs · rpm / N·m",p.profiles.map(a=>a.join("/")).join(", "));
   const weight=entry("Performance weight (%)",p.weight);
-  const axes=Object.entries(p.axes).map(([key,values])=>[key,entry(words(key),values.join(", "))]);
+  el(weight.parentElement,"small","Give performance 0–100 points. The rest reward fewer motors.");
   const bounds=el(panel,"details",null,"bounds");
   bounds.open=!!p.robustness;
   el(bounds,"summary","Robustness · stress-test hardware");
@@ -966,26 +973,26 @@ function projectPanels() {
     message.textContent="Apply or undo edits before using the new bounds.";
   };
   explain(bounds,"How do these proxies work?","Supply scales motor speed and torque together. Control reduces free speed. Wear reduces traction on a drive, transfer on a shooter and available torque elsewhere. Losses multiply. Tolerance varies the listed dimension or inertia. A turret has no modeled piece load. No dynamic battery, controller or wear model. Drive traction affects push, not the unloaded speed score.");
-  const tips=el(panel,"details");
-  el(tips,"summary","Units and assumptions");
-  for (const [key] of axes) el(tips,"p",words(key)+" · "+guidance[key]);
+  el(panel,"p","Applying clears your prototype choice and trial notes. Export first to keep the current study.");
   const message=el(panel,"p",null,"wb-error");
   message.setAttribute("role","status");
   const parse=v=>v.trim()?Number(v):NaN;
   button(panel,"Apply and compare",()=>{
+    const data=readDesign();
+    if (!data) return;
+    const {profiles,...axes}=data;
     try {
       const next=structuredClone(state);
       clearProjectChoice(next);
       if (enable.checked) next.project.robustness={schema:"robustness/v1",
         ...Object.fromEntries(limits.map(([k,input])=>[k,input.valueAsNumber]))};
       else delete next.project.robustness;
-      Object.assign(next.project,{weight:parse(weight.value),profiles:profiles.value.split(",").map(x=>x.split("/").map(parse)),
-        axes:Object.fromEntries(axes.map(([k,input])=>[k,input.value.split(",").map(parse)]))});
+      Object.assign(next.project,{weight:parse(weight.value),profiles,axes});
       load(next);
       jumpTo($("compare"));
     } catch(err) { message.textContent=err.message; }
   });
-  button(panel,"Undo edits",projectPanels);
+  button(panel,"Undo edits",()=>{ projectPanels(); jumpTo(grid); });
   const lead = ranked({scenario:s,filters:{}},db).slice(0,s.limit ?? 5);
   el(list,"h2","Hardware · "+count);
   el(list,"p",requirement+" · "+rows.filter(r=>r.frontier).length+" Pareto options · "+(eligible?"Select a prototype, then compare it with pins below.":"Check rejection reasons. Revisit the task or try other hardware."));
@@ -1118,7 +1125,7 @@ function fromURL() {
   } catch (err) { notify("Could not restore link. "+err.message); }
 }
 function jumpTo(target) {
-  if (target.id==="decide" && !$("generator").querySelector("[aria-invalid]")) projectPanels();
+  if (target.id==="decide" && !$("generator").querySelector("[aria-invalid],[data-pending]")) projectPanels();
   if (target.id==="robot") robot.refresh();
   if (target.closest("#decide")) journalPanel.refresh();
   const step = target.closest('[data-step]');
@@ -1160,14 +1167,14 @@ async function start() {
   // Invalid inputs keep the last valid chart visible. Do not let users
   // save or share it as though it represented the unfinished edit.
   const guard = () => {
-    const invalid = !!$("workspace").querySelector('[aria-invalid="true"]');
+    const invalid = !!$("workspace").querySelector('[aria-invalid="true"],[data-pending]');
     for (const id of ["share","export","request","single-axis"]) $(id).disabled = invalid;
     for (const b of $("queries").children) b.disabled = invalid;
     $("validation").hidden = !invalid;
     if (invalid) $("url").hidden = true;
   };
   new MutationObserver(guard).observe($("workspace"),{
-    attributes:true,attributeFilter:["aria-invalid"],childList:true,subtree:true
+    attributes:true,attributeFilter:["aria-invalid","data-pending"],childList:true,subtree:true
   });
   for (const kind in db.presets) button($("families"),kind,()=>preset(kind));
   for (const query of exampleQueries) {
