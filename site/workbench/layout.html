@@ -10,7 +10,7 @@
     </div>
   </header>
   <details class="wb-help"><summary>How to save, share and import</summary>
-    <p>Export study saves your private project, test notes, notebook observations and sources, task, assumptions, pins, trade decision and any candidate identity. Set Before year under Research for Agent FRC. Save fit JSON keeps just the task request and model. Import a request, study or design report up to 4 MiB to recalculate locally. Preliminary review also needs the original concept report.</p>
+    <p>Export robot in Robot saves the assembly. Export study saves your private mechanism project, test notes, notebook observations and sources, task, assumptions, pins, trade decision and any candidate identity. Set Before year under Research for Agent FRC. Save fit JSON keeps just the task request and model. Import a request, study or design report up to 4 MiB to recalculate locally. Preliminary review also needs the original concept report.</p>
     <p>Copy link includes your inputs, search, pins and trade settings. It leaves out the candidate, project notes, hardware search and decision. Anyone with the link can read the included values. Verify sources before using them. A highlighted error pauses saving until fixed.</p>
   </details>
   <div id="cad-handoff" hidden>
@@ -24,14 +24,14 @@
   <div id="workspace" hidden>
     <details class="wb-help" id="start-here">
       <summary>Start here · How to use the workbench and example searches</summary>
-      <p>Open Define to load a worked project and set your limits. Research finds similar robots. Design sets optional stress bounds, searches hardware and opens the adjustable model. Compare shows trade-offs and pinned evidence. Test compares measurements with predictions. Decide records your choice and risks. Visit any workspace in any order.</p>
+      <p>Open Define to load a worked project and set your limits. Research finds similar robots. Design sets optional stress bounds, searches hardware and opens the adjustable model. Compare shows trade-offs and pinned evidence. Test compares measurements with predictions. Decide records your choice and risks. Robot combines selected cases into one scoring cycle. Visit any workspace in any order.</p>
       <p>Search examples replace the archive targets only. Your model, filters and pins stay in place.</p>
       <div id="queries" role="group" aria-label="Example searches"></div>
     </details>
     <nav class="wb-nav" aria-label="Workbench sections">
       <span id="active-design"></span>
       <a href="#define" aria-current="location">Define</a><a href="#research">Research</a><a href="#design">Design</a>
-      <a href="#compare" id="jump">Compare</a><a href="#test">Test</a><a href="#decide">Decide</a>
+      <a href="#compare" id="jump">Compare</a><a href="#test">Test</a><a href="#decide">Decide</a><a href="#robot">Robot</a>
     </nav>
     <section id="define" data-step>
       <div class="wb-row"><span id="study"></span><button id="reset">Reset example</button></div>
@@ -84,6 +84,18 @@
       <div class="wb-search"><div class="sheet" id="controls"></div>
       <div><p id="summary" role="status"></p><div id="results"></div></div></div>
     </section>
+    </section>
+    <section id="robot" data-step hidden>
+      <div class="wb-row"><h2>Whole robot</h2><button id="save-robot">Export robot</button><button id="demo-robot">Load robot example</button><a href="#robot-report">Results ↓</a></div>
+      <p>Export before loading another robot. Import a mechanism study above or choose a case in Design. Capture it here. Repeat for each family. Export robot saves the assembly separately. Import a robot file to resume.</p>
+      <div class="wb-row"><button id="capture"></button><span id="capture-info"></span></div>
+      <p id="robot-error" role="alert"></p>
+      <details class="wb-help"><summary>What should I measure?</summary>
+        <p>Start with the example. Move shooter start to 3 s and check simultaneous current. Count all mass once, including frame and battery in drive. Each box center doubles as its mass center. Measure X forward, Y left and Z up in mm from the floor under the envelope center. Static overlaps ignore holes and motion.</p>
+        <p>Log battery-side amps above a constant idle load. Enter one interval per family. Include travel, handoffs and reset in your scoring cycle. An operation ending when another starts shares no time with it. Recovery, lift or acquisition time checks only that part of an interval. Other durations need trials.</p>
+        <p>All new geometry, loads, timing and design tags are examples. Replace them and record your basis. Each snapshot freezes the plotted task and model. Recapture after editing and review retained estimates. Keep the separate study for decisions and trials. Copy link excludes the robot.</p>
+      </details>
+      <div class="robot-grid"><div id="robot-inputs" class="sheet"></div><div id="robot-report"></div></div>
     </section>
     <section id="decide" data-step hidden>
       <h2>Prototype decision</h2><div id="record"></div>

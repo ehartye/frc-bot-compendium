@@ -1,3 +1,4 @@
+import {sample} from "./scalar.mjs";
 /** One scoring cycle. Only inputs cross the file boundary. All distances in mm. */
 export const families = {
   drive:["swerve-drive","differential-drive","mecanum-drive"],
@@ -67,12 +68,20 @@ export function integrate(robot,validate) {
     envelope_mm:Math.min(...bounds.flatMap(b=>b.margins_mm))};
   const gaps=[];
   if (!seen.has("drive")) gaps.push("Drive absent. Include chassis and other loads before interpreting totals.");
+  const cases=parts.map(({request:{mechanism,task,model},duration_s})=>{
+    const {outputs,gaps:issues}=sample(mechanism,task,model);
+    const timing=["recovery_s","acquisition_s","lift_s"].find(k=>k in outputs);
+    const margin_s=timing ? round(duration_s-outputs[timing]) : null;
+    for (const issue of issues) gaps.push(mechanism+" · "+issue);
+    if (margin_s<0) gaps.push(mechanism+" · window too short for "+timing);
+    return {mechanism,timing,modeled_s:outputs[timing],margin_s};
+  });
   const drive=parts.find(p=>p.request.mechanism==="drive");
   if (drive && round(kg-drive.request.task.mass_kg)!==0)
     gaps.push("Drive model uses "+drive.request.task.mass_kg+" kg. Recheck at assembled mass.");
   if (parts.length<2) gaps.push("Add another family to check coexistence.");
-  return {kg:round(kg),cg_mm,cycle_s,peak_A,margins,bounds,pairs,windows,gaps,
-    conflict:Object.values(margins).some(x=>x<0)||pairs.some(p=>p.gap_mm<=0),
+  return {kg:round(kg),cg_mm,cycle_s,peak_A,margins,bounds,pairs,windows,gaps,cases,
+    conflict:cases.some(c=>c.margin_s<0)||Object.values(margins).some(x=>x<0)||pairs.some(p=>p.gap_mm<=0),
     advisory:"Estimate only. Check omitted mass, wiring, loaded current, sag, swept clearance, sequencing and repeated cycles on hardware."};
 }
 

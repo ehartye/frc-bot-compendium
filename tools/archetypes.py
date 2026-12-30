@@ -202,6 +202,14 @@ def _robot_record(robot, season, req, grades):
     }
 
 
+def archive_tags(robots, seasons):
+    """Public projection for type-only proposals, independent of piece and grade filters."""
+    for robot in robots:
+        row = _robot_record(robot, seasons[robot["season"]], {"piece": {"shape": "unspecified"}}, set("ABC"))
+        yield dict(id=row["id"], season=row["season"], tags=sorted(row["all_types"] | row["all_functions"]),
+                   family=row["label"], sources=row["sources"][:2])
+
+
 def _flags(entries):
     extra = {f: True for f in ("spec_only", "cad_component_only") if any(e.get(f) for e in entries)}
     if srcs := sorted({e["source_metric"] for e in entries if e.get("source_metric")}):
