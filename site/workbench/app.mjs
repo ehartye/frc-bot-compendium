@@ -1,3 +1,5 @@
+import {guidance,outputs,explain} from "./help.mjs";
+import {criteria,compareTrade} from "./trade.mjs";
 import {checks, bandCounts, restore, ranked, compare, matchMetrics, metricMatch, defaultTolerance, hardware, siblings, bands, spans} from "./state.mjs";
 import {calculate, mountPhysics} from "../physics.mjs";
 
@@ -69,6 +71,7 @@ function render() {
   results();
 }
 function physics() {
+  tradePanel();
   $("physics").replaceChildren();
   const s = state.scenario;
   if (!s.model) {
@@ -77,17 +80,36 @@ function physics() {
       const example = structuredClone(db.presets[s.mechanism]);
       const task = {...s.task};
       for (const field of db.needs[s.mechanism]) task[field] ??= example.task[field];
-      load({...state,scenario:{...s,task,model:example.model}});
+      load({...withoutChoice(),scenario:{...s,task,model:example.model}});
     });
     return;
   }
   mountPhysics($("physics"),structuredClone(s),(next,index) => {
+    if (state.trade && JSON.stringify(next)!==JSON.stringify(state.scenario)) delete state.trade.choice;
     state.caseIndex = index;
+    inputHelp();
     // Preserve independently edited search fields across slider changes.
     state.scenario = {...state.scenario,model:next.model,task:{...state.scenario.task,...next.task}};
     controls();
+    tradePanel();
     results();
   },state.caseIndex);
+  inputHelp();
+}
+
+function inputHelp() {
+  if ($("physics").querySelector(".lab-control .wb-help")) return;
+  for (const label of $("physics").querySelectorAll("label[for]")) {
+    const key = label.htmlFor.slice(4);
+    const details = explain(label.parentElement,"?",guidance[key]);
+    details.querySelector("summary").setAttribute("aria-label","Help for "+label.textContent);
+    details.lastChild.id = "guide-"+key;
+    $(label.htmlFor).setAttribute("aria-describedby","guide-"+key+" lab-error");
+    label.parentElement.querySelector('[type="range"]').setAttribute("aria-describedby","guide-"+key);
+  }
+  if (!$("physics").querySelector(".lab-title .wb-help")) explain($("physics").querySelector(".lab-title"),"How do cases work?",
+    "Each case combines one value per input. Gaps flag a failed or unverified requirement. See the notes below the chart. A dot marks a sweep. Editing a marked value changes every case using it. Type a precise value or drag the slider. Required inputs are positive except for permitted zero values and signed rise. The plots are predictions. Inspect gaps before choosing a prototype.");
+
 }
 
 function select(parent,title,options,value,action) {
@@ -114,6 +136,7 @@ function update(input,action) {
   try {
     const copy = structuredClone(state);
     action(copy);
+    if (copy.trade && JSON.stringify(copy.scenario)!==JSON.stringify(state.scenario)) delete copy.trade.choice;
     state = restore(copy,db);
     input?.removeAttribute("aria-invalid");
     checkErrors();
@@ -198,6 +221,7 @@ function controls() {
   if (!metric) taskControls(root,s);
   button(root,"Clear filters",()=>{
     state.filters = {};
+    if (state.trade) delete state.trade.choice;
     delete state.scenario.before;
     delete state.scenario.grades;
     render();
@@ -216,6 +240,7 @@ function taskControls(root,s) {
       put(scenario.task,key,v);
       if (v === undefined && scenario.tolerances) delete scenario.tolerances[key];
     },isText ? "text" : "number");
+    explain(parent,"About "+label(key),guidance[key]+(isText ? "" : " Set ± to the largest acceptable difference for archive search. It does not relax model limits."));
     if (isText) {
       const values = db.rows.flatMap(r=>r.tasks.flatMap(t=>t.fields[key]?.actual ?? []));
       const list = el(pair,"datalist");
@@ -292,8 +317,15 @@ function historicalChecks() {
   const {scenario:s,filters:f} = state;
   const root = $("check-cases");
   root.replaceChildren();
-  $("check-scope").textContent = label(kind)+" · Grades "+grades.join(", ")+
+  $("active-design").textContent = label(s.mechanism)+(f.metric ? " · Search "+fmt(f.target)+" ± "+fmt(f.margin)+" "+db.metrics[f.metric].unit : "");
+  $("check-scope").textContent = "Design · "+s.mechanism+" / Archive check · "+label(kind)+" · Grades "+grades.join(", ")+
     (s.before ? " · Before "+s.before : " · All seasons")+" · "+gap;
+  if (kind!==s.mechanism) button(root,"Return to "+s.mechanism+" task search",()=>{
+    for (const k of ["metric","target","margin","extra"]) delete f[k];
+    controls();
+    results();
+    jumpTo($("checks"));
+  });
   if (!cases.length) {
     el(root,"p",db.calibration[kind].cases.length ? "No checks match your evidence filters." :
       "No paired model and observation yet. "+db.tests[kind],"muted");
@@ -402,6 +434,7 @@ function results() {
       togglePin(row);
       document.getElementById("pin-"+row.id)?.focus({preventScroll:true});
     });
+    evidence(card,row);
     pin.id = "pin-"+row.id;
     pin.disabled = pins.length === 3 && !pinned;
     if (f.metric) {
@@ -410,7 +443,11 @@ function results() {
         const unit = db.metrics[trial.band.metric].unit;
         el(card,"p",metricName(trial.band.metric)+" · "+trial.status+
           (trial.rows.length ? " · gap "+fmt(trial.gap)+" "+unit : ""));
-        for (const o of trial.rows) observation(card,o,unit,trial.band,trial.band.metric===f.metric ? row : null);
+        const ordered = trial.nearest ? [trial.nearest,...trial.rows.filter(o=>o!==trial.nearest)] : trial.rows;
+        const more = ordered.length>1 && trial.nearest ? el(card,"details") : null;
+        if (more) el(more,"summary","Other samples ("+(ordered.length-1)+")");
+        for (const [i,o] of ordered.entries()) observation(i && more ? more : card,o,unit,trial.band,trial.band.metric===f.metric ? row : null);
+        if (more) card.append(more);
       }
     } else {
       const keys = Object.keys(s.task);
@@ -426,7 +463,7 @@ function results() {
     }
     if (audited.some(c=>c.id===row.id && c.motion_metric===f.metric))
       link(card,"Check all trials against this band ↑","#check-"+row.id.replace("/","-"));
-    evidence(card,row);
+
   }
   if (pins.length) link(root,"Compare pinned references ↓","#compare");
   comparison();
@@ -451,7 +488,7 @@ function compareHardware(body,rows,s,sample) {
       if ([axis].flat().includes(value)) el(td,"small","Already in model");
       else button(td,"Try "+fmt(value)+(key==="radius_m" ? " m" : "∶1"),()=>{
         const replacement = Array.isArray(axis) ? axis.map(v=>v===sample.inputs[key] ? value : v) : value;
-        load({...state,scenario:{...s,model:{...s.model,[key]:replacement}}});
+        load({...withoutChoice(),scenario:{...s,model:{...s.model,[key]:replacement}}});
         $("lab-"+key).focus();
       });
     }
@@ -474,6 +511,13 @@ function comparison() {
   });
   el(root,"p","Pins stay visible outside filters. Adopt changes a task target. Try replaces a model input wherever the selected value is used. Check shaft, calibration and load before reuse.");
   const wrap = el(root,"div",null,"sheet scroll");
+  if (rows.length>1) {
+    const picker = el(root,"div",null,"pin-picker");
+    const pick = select(picker,"Compare with",rows.map((row,i)=>[i,row.season+" · "+row.team+" · "+row.name]),0,
+      value=>wrap.dataset.pin=value);
+    wrap.dataset.pin = pick.value;
+    root.insertBefore(picker,wrap);
+  } else wrap.dataset.pin = "0";
   wrap.tabIndex = 0;
   wrap.setAttribute("role","region");
   wrap.setAttribute("aria-label","Proposal and reference values");
@@ -524,7 +568,7 @@ function comparison() {
       detail(td,d);
       if (d && !Array.isArray(d.actual) && d.actual !== target) {
         button(td,"Adopt "+display(d.actual),()=>{
-          load({...state,scenario:{...s,task:{...s.task,[key]:d.actual}}});
+          load({...withoutChoice(),scenario:{...s,task:{...s.task,[key]:d.actual}}});
           $("compare").scrollIntoView();
         });
       }
@@ -559,11 +603,121 @@ function comparison() {
   link(root,"Back to model ↑","#physics");
 }
 
+function withoutChoice() {
+  const next = structuredClone(state);
+  if (next.trade) delete next.trade.choice;
+  return next;
+}
+
+function tradePanel() {
+  const host = $("trade-panel");
+  host.replaceChildren();
+  const {scenario:s,trade} = state;
+  const env = calculate(s);
+  if (!env) return el(host,"p","Add a model above to generate alternatives.");
+  const base = (env.samples[state.caseIndex] ?? env.samples.at(-1)).inputs;
+  const [metric,title,dir,defaultLimit] = criteria[s.mechanism];
+  const panel = el(host,"div",null,"sheet trade-box");
+  el(panel,"p","Generate replaces the model sweep. It holds the displayed case’s geometry, motor type and load fixed. Edit these example lists to match available hardware.");
+  explain(panel,"How to build a comparison","Enter comma-separated positive ratios and whole motor counts. For example 2, 4, 6 with 1, 2 produces six options. Use 2–64 combinations. The limit is a required minimum (≥) or maximum (≤). Give performance 0–100 points and leave the balance for fewer motors. Generate clears any decision. Undo discards pending list edits.");
+  const grid = el(panel,"div",null,"trade-inputs");
+  function entry(name,value,type="text") {
+    const label = el(grid,"label",name);
+    const input = el(label,"input");
+    input.type = type;
+    input.value = value;
+    input.oninput = ()=>{
+      input.setAttribute("aria-invalid","true");
+      output.hidden = true;
+      message.textContent = "Generate again to apply edits or undo to keep the current study.";
+    };
+    return input;
+  }
+  const ratio = base.reduction;
+  const ratios = entry("Reductions · input / output",trade ? s.model.reduction :
+    [...new Set([Number(fmt(ratio/2)),ratio,Number(fmt(ratio*2))])].join(", "));
+  const motors = entry("Motor counts",trade ? s.model.motors :
+    [...new Set([Math.max(1,Math.floor(base.motors/2)),base.motors,base.motors+1])].join(", "));
+  const limit = entry(title+(dir>0 ? " ≥" : " ≤"),trade?.limit ?? (s.mechanism==="climber" ? s.task.climb_s : s.mechanism==="drive" ? s.task.drive_m_s : null) ?? defaultLimit,"number");
+  const weight = entry("Performance weight (%)",trade?.weight ?? 60,"number");
+  limit.step = weight.step = "any";
+  const actions = el(panel,"div",null,"wb-row");
+  const parse = input=>input.value.split(",").map(v=>Number(v.trim()));
+  button(actions,"Generate alternatives",()=>{
+    try {
+      const model = {...base,motors:parse(motors),reduction:parse(ratios)};
+      const trade = {schema:"trade-study/v1",limit:limit.valueAsNumber,weight:weight.valueAsNumber};
+      load({...state,scenario:{...s,model},trade,caseIndex:0});
+      jumpTo($("trade-panel").querySelector("h3"));
+    } catch (err) {
+      message.textContent = err.message;
+      message.tabIndex = -1;
+      message.focus();
+    }
+  });
+  button(actions,"Undo edits",tradePanel);
+  const message = el(panel,"p",null,"wb-error");
+  message.setAttribute("role","status");
+  const output = el(host,"div");
+  output.className = "trade-output";
+  if (!trade) return;
+  const {rows,eligible,chosen} = compareTrade(s,trade,env.samples);
+  el(output,"h3",eligible+" of "+rows.length+" clear the modeled limits · "+rows.filter(r=>r.frontier).length+" Pareto");
+  el(output,"p",eligible ? "Pareto means no other passing option improves performance or reduces motor count without a sacrifice. Conditional rows need extra checks." :
+    "No eligible configuration. Check the reasons below and revisit hardware or requirements.");
+  const info = el(output,"details");
+  el(info,"summary","How margins and scores work");
+  el(info,"p","Positive margin means room to spare. Each passing metric scales from worst (0) to best (1), with ties across the whole group worth 1. Score = "+trade.weight+" × performance + "+fmt(100-trade.weight)+" × fewer motors. Motor count is only a proxy for complexity. Scores depend on the candidate set. No automatic winner.");
+  el(info,"p",env.limitations.join(" ")+" Historical matches and calibration do not change these calculations.");
+  const decision = el(output,"div",null,"trade-decision");
+  el(decision,"strong",chosen ? "Selected · "+chosen.motors+" motors at "+chosen.reduction+"∶1 · "+trade.choice.reason : "No configuration selected");
+  el(decision,"p","Prototype · "+db.tests[s.mechanism]+" Check "+title+" "+(dir>0?"≥ ":"≤ ")+trade.limit+" under the modeled conditions.");
+  if (chosen) button(decision,"Clear decision",()=>load(withoutChoice()));
+  const list = el(output,"div",null,"trade-list");
+  for (const row of rows) {
+    const card = el(list,"article",null,"sheet trade-box");
+    const pass = row.score !== undefined;
+    el(card,"strong",row.motors+" motor"+(row.motors===1?"":"s")+" · "+row.reduction+"∶1");
+    el(card,"div",(row===chosen ? "Selected · " : "")+(row.frontier?"Pareto · ":"")+row.status+(pass?" · "+fmt(row.score)+"/100":""),pass?"within":"outside");
+    el(card,"p",title+" · "+(row.value===null?"unknown":fmt(row.value)+" · margin "+(row.margin>0?"+":"")+fmt(row.margin)));
+    for (const gap of [...row.failed,...row.unknown]) el(card,"small",gap);
+    if (row.failed.length) el(card,"small",{
+      shooter:"Check the launch angle and clearance. Try a lower reduction if wheel speed falls short.",
+      intake:"Check the gap and approach speed. Try changing the gear ratio under load.",
+      arm:"Check the horizontal load and try a larger reduction for more torque.",
+      elevator:"Check the full stroke and compare lifting torque with the required hold.",
+      climber:"Check load and lift time. Compare more motors and different reductions.",
+      drive:"Try a lower reduction for speed. Recheck available push.",
+      turret:"Check sweep and latency before changing gearing."
+    }[s.mechanism]);
+    const details = el(card,"details");
+    el(details,"summary","Case "+(row.index+1)+" · inspect"+(pass?" or select":""));
+    if (pass) el(details,"p","Performance "+fmt(row.performance)+" · fewer motors "+fmt(row.economy));
+    const values = env.samples[row.index].outputs;
+    for (const [key,value] of Object.entries(values)) if (key!==metric) el(details,"small",(outputs[key] ?? key)+" · "+fmt(value));
+    if (!pass) continue;
+    el(details,"small","Record what you gain and give up. Selecting moves the plotted case to this option. Export study to keep the decision.");
+    const reason = el(el(details,"label","Why this option?"),"input");
+    reason.maxLength = 240;
+    reason.value = row===chosen ? trade.choice.reason : "";
+    const warning = el(details,"small",null,"outside");
+    warning.id = "why-"+row.index;
+    reason.setAttribute("aria-describedby",warning.id);
+    reason.oninput = ()=>{ warning.textContent = ""; };
+    button(details,"Select for prototype",()=>{
+      if (!reason.value.trim()) { warning.textContent = "Record the trade-off first."; reason.focus(); return; }
+      const choice = {motors:row.motors,reduction:row.reduction,reason:reason.value.trim()};
+      load({...state,trade:{...trade,choice},caseIndex:row.index});
+      jumpTo(document.querySelector(".trade-decision"));
+    });
+  }
+}
+
 function shareURL() {
-  const {schema,scenario,filters,pins,caseIndex} = state;
+  const {schema,scenario,filters,pins,caseIndex,trade} = state;
   const url = new URL(location.href);
   url.search = "";
-  url.hash = "study="+encodeURIComponent(JSON.stringify({schema,scenario,filters,pins,caseIndex}));
+  url.hash = "study="+encodeURIComponent(JSON.stringify({schema,scenario,filters,pins,caseIndex,trade:trade && {...trade,choice:undefined}}));
   return url.href;
 }
 function fromURL() {
@@ -574,6 +728,39 @@ function fromURL() {
     notify("Scenario restored. Calculations use this version of the workbench.");
   } catch (err) { notify("Could not restore link. "+err.message); }
 }
+function jumpTo(target) {
+  target.tabIndex = -1;
+  target.focus({preventScroll:true});
+  target.scrollIntoView({behavior:"instant"});
+}
+
+function navigation() {
+  const nav = document.querySelector(".wb-nav");
+  const sections = [...nav.querySelectorAll("a")].map(a=>[a,$(a.hash.slice(1))]);
+  const track = ()=>{
+    const line = nav.getBoundingClientRect().height + 70;
+    let active = sections[0][0];
+    for (const [a,node] of sections.slice(0,-1)) if (node.getBoundingClientRect().top<=line) active = a;
+    if (innerHeight+scrollY>=document.documentElement.scrollHeight-2) active = $("jump");
+    for (const [a] of sections) {
+      if (a===active) a.setAttribute("aria-current","location");
+      else a.removeAttribute("aria-current");
+    }
+  };
+  document.querySelector(".bench").addEventListener("click",event=>{
+    const a = event.target.closest('a[href^="#"]');
+    if (!a || !$(a.hash.slice(1))) return;
+    event.preventDefault();
+    jumpTo($(a.hash.slice(1)));
+  });
+  new ResizeObserver(()=>{
+    document.documentElement.style.setProperty("--tool-height",nav.offsetHeight+"px");
+    track();
+  }).observe(nav);
+  addEventListener("scroll",track,{passive:true});
+  track();
+}
+
 async function start() {
   const response = await fetch("../data/workbench.json");
   if (!response.ok) throw Error("No evidence file.");
@@ -619,7 +806,7 @@ async function start() {
   $("request").onclick = ()=>download(state.scenario,"design-fit");
   $("share").onclick = async ()=>{
     const url = shareURL();
-    notify("Link contains task, model, filters and pins. Share only public assumptions.");
+    notify("Link contains task, model, filters, trade limits and pins. Candidate and decision omitted. Share only public assumptions.");
     try { await navigator.clipboard.writeText(url); $("notice").prepend("Copied. "); }
     catch {
       $("url").hidden = false;
@@ -634,6 +821,7 @@ async function start() {
   menu.setAttribute("aria-expanded","false");
   preset("shooter");
   $("workspace").hidden = false;
+  navigation();
   fromURL();
   addEventListener("hashchange",fromURL);
 }

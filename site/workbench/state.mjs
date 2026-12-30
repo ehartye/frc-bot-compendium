@@ -1,3 +1,5 @@
+import {validateTrade,compareTrade} from "./trade.mjs";
+import {calculate} from "../physics.mjs";
 // Browser boundary for public catalog lookups and private, untrusted input.
 const record = obj => !!obj && typeof obj === "object" && !Array.isArray(obj);
 function check(condition, message) { if (!condition) throw Error(message); }
@@ -61,7 +63,7 @@ export function restore(input, db) {
   check(record(input),"Choose a JSON object.");
   let scenario, study, filters = {}, pins = [];
   if (input.schema === "workbench/v1") {
-    keys(input, ["schema","scenario","filters","pins","study","results","refs","caseIndex"], "study");
+    keys(input, ["schema","scenario","filters","pins","study","results","refs","caseIndex","trade"], "study");
     ({scenario,study,filters = {},pins = []} = input);
   } else if (input.request) {
     scenario = input.request;
@@ -99,7 +101,12 @@ export function restore(input, db) {
     const size = scenario.model && Object.values(scenario.model).reduce((n,v)=>n*(Array.isArray(v)?v.length:1),1);
     check(Number.isInteger(caseIndex) && caseIndex >= 0 && caseIndex < size, "Unknown sweep case.");
   }
-  return {schema:"workbench/v1",scenario,filters,pins,...(study ? {study} : {}),
+  const trade = input.request ? input.trade : input.schema === "workbench/v1" ? input.trade : undefined;
+  if (trade !== undefined) {
+    validateTrade(scenario.model,trade);
+    compareTrade(scenario,trade,calculate(scenario).samples);
+  }
+  return {schema:"workbench/v1",...(trade && {trade}),scenario,filters,pins,...(study ? {study} : {}),
     ...(caseIndex === undefined ? {} : {caseIndex})};
 }
 

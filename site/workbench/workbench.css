@@ -100,3 +100,61 @@
 }
 
 #checks > small { color:var(--ink-soft); margin-top:.6rem; }
+.trade-box { padding:1rem; min-width:0; }
+.trade-box p, .trade-decision p { margin:.5rem 0; }
+.trade-inputs, .trade-list { display:grid; gap:.8rem; margin:1rem 0; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); }
+.trade-list { grid-template-columns:repeat(auto-fill,minmax(min(100%,18rem),1fr)); align-items:start; }
+.trade-box label { display:block; font-size:.88rem; font-weight:700; }
+.trade-box input { display:block; width:100%; border:1px solid #aaa4d0; border-radius:.4rem; padding:.5rem; margin:.25rem 0; font:500 .94rem var(--body); color:var(--sheet-ink); background:#f7f6ff; }
+.trade-box input[aria-invalid] { outline:2px solid #96330b; }
+.trade-box small { margin:.2rem 0; }
+.trade-decision { margin:1rem 0; padding:.6rem 1rem; border-left:3px solid var(--gold); background:var(--night); }
+#trade-panel summary { cursor:pointer; }
+html:has(.bench) { scroll-padding-top:calc(var(--tool-height, 5rem) + .5rem); }
+#workspace > .wb-row { margin:.5rem 0; }
+#reset { padding:.3rem .55rem; font:.9rem var(--body); background:var(--night); border:1px solid var(--line); color:var(--ink); border-radius:.35rem; cursor:pointer; }
+.wb-nav { position:sticky; top:0; z-index:5; background:var(--night); border-block:1px solid var(--line); padding:.25rem .4rem; margin:.5rem 0; gap:.2rem .6rem; }
+.wb-nav a { display:grid; align-items:center; min-height:2.4rem; padding:.3rem; color:var(--ink); font-weight:700; text-decoration:none; border-bottom:3px solid transparent; }
+.wb-nav a:hover,.wb-nav [aria-current] { border-color:var(--gold); color:var(--gold); }
+#active-design { font:500 .8rem var(--mono); color:var(--gold); margin-right:auto; text-transform:uppercase; }
+.wb-help { font:500 .91rem/1.45 var(--body); margin:.3rem 0 .7rem; }
+.wb-help summary { cursor:pointer; font-weight:700; color:var(--gold); }
+.sheet .wb-help summary,.lab-panel .wb-help summary { color:var(--sheet-link); }
+.wb-help p { max-width:75ch; margin:.4rem 0; }
+.lab-control:has(.wb-help) { grid-template-columns:minmax(6rem,1fr) minmax(2rem,1fr) 5rem 1.8rem; }
+.lab-control .wb-help { display:contents; }
+.lab-control .wb-help summary { list-style:none; text-align:center; padding:.16rem; border:1px solid var(--sheet-line); border-radius:50%; }
+.lab-control .wb-help p { grid-column:1/-1; padding:.4rem .65rem; background:#f7f6ff; margin:.2rem 0; }
+.lab-control .wb-help[open] summary { background:var(--sheet-link); color:white; }
+.lab-title .wb-help { width:100%; margin:0; }
+#controls .wb-help summary { font-size:.8rem; margin:.2rem 0 .6rem; }
+.bench :focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
+.bench :is(.lab-panel,.sheet) :focus-visible { outline-color:var(--blue); }
+.bench :is(#trade,#search,#checks,#compare,#physics,#files):focus { outline:none; }
+@media(max-width:58rem) {
+  .wb-nav { display:grid; grid-template-columns:repeat(3,1fr); gap:0; text-align:center; padding:.15rem; }
+  .wb-nav a { min-height:2rem; font-size:.8rem; padding:.12rem; }
+  #active-design { grid-column:1/-1; margin:auto; font-size:.72rem; }
+  .lab-control:has(.wb-help) { grid-template-columns:minmax(4rem,1.25fr) minmax(2rem,1fr) 4.3rem 1.7rem; gap:.22rem; }
+}
+@media(max-height:26rem) {
+  .wb-nav { position:static; }
+  html:has(.bench) { scroll-padding-top:.5rem; }
+}
+#active-design { text-transform:none; }
+.lab-control .wb-help::details-content { grid-column:1/-1; }
+.trade-output h3 { margin-top:1rem; scroll-margin-top:1rem; }
+.pin-picker { display:none; }
+@media(max-width:51rem) {
+  .pin-picker { display:block; margin-bottom:.6rem; }
+  .pin-picker select { display:block; max-width:100%; font:inherit; }
+  #references .scroll table:has(thead th:nth-child(2)) { min-width:0; width:100%; }
+  #references .scroll th:first-child { width:39%; }
+  #references .scroll :is(td,th) { padding:.35rem; font-size:.87rem; white-space:normal; }
+  #references .scroll .wb-row div { min-width:0; }
+  #references .scroll[data-pin="0"] tr > :nth-child(n+3),
+  #references .scroll[data-pin="1"] tr > :nth-child(2),
+  #references .scroll[data-pin="1"] tr > :nth-child(4),
+  #references .scroll[data-pin="2"] tr > :nth-child(2),
+  #references .scroll[data-pin="2"] tr > :nth-child(3) { display:none; }
+}

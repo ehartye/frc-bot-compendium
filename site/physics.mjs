@@ -1,3 +1,4 @@
+import {outputs} from "./workbench/help.mjs";
 // Keep equations and domain notes aligned with tools/envelopes.py.
 const COMMON = "free_rpm stall_nm motors reduction efficiency";
 const FIELDS = {
@@ -298,7 +299,7 @@ function draw(host,kind,t,{inputs:p,outputs:o,gaps}) {
   el('p',status,'Prototype test · '+TESTS[kind]);
   const details = el('details',host);
   el('summary',details,'All calculated values');
-  for (const [k,v] of Object.entries(o)) el('div',details,k+' = '+fmt(v));
+  for (const [k,v] of Object.entries(o)) el('div',details,(outputs[k] ?? k)+' = '+fmt(v));
 }
 
 export function mountPhysics(container, scenario, onChange, caseIndex) {
@@ -318,6 +319,7 @@ export function mountPhysics(container, scenario, onChange, caseIndex) {
   picker.setAttribute('aria-label','Sweep case');
   const error = el('p',panel,null,'lab-error');
   error.setAttribute('role','alert');
+  error.id = 'lab-error';
   const fields = el('div',panel);
   let result = calculate(state), index = result.samples.length-1;
   if (Number.isInteger(caseIndex) && result.samples[caseIndex]) index = caseIndex;
@@ -333,7 +335,7 @@ export function mountPhysics(container, scenario, onChange, caseIndex) {
     picker.replaceChildren();
     for (const [i,row] of result.samples.entries()) {
       const settings = axes.map(k=>describe(k,row.inputs[k]));
-      const option = el('option',picker,['Case '+(i+1)+' / '+result.samples.length,...settings].join(' · ')+(row.gaps.length?' · gaps':''));
+      const option = el('option',picker,['Case '+(i+1)+' / '+result.samples.length+(row.gaps.length?' · gaps':''),...settings].join(' · '));
       option.selected = i === index;
     }
     picker.disabled = result.samples.length === 1;
@@ -371,7 +373,10 @@ export function mountPhysics(container, scenario, onChange, caseIndex) {
       number.value = value;
       function update(v) {
         if (!valid(k,v) || axis?.some((n,i)=>i!==pos && n===v)) {
-          error.textContent = 'Check '+label+'. Use a distinct value in range. Showing last valid case.';
+          const range = k==='angle_deg' ? 'above 0 and below 90' : k==='motors' ? 'a whole number from 1 to 10⁹' :
+            ['efficiency','transfer'].includes(k) ? 'above 0 through 1' : k==='rise_m' ? 'from −10⁹ to 10⁹' :
+            valid(k,0) ? 'from 0 to 10⁹' : 'from 10⁻⁹ to 10⁹';
+          error.textContent = label+' needs a value '+range+(axis ? ', distinct from other cases' : '')+'. Showing last valid case.';
           number.setAttribute('aria-invalid','true');
           return;
         }
