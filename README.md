@@ -93,7 +93,9 @@ The static site loads `data/search.json` on demand and fetches the selected seas
 
 ## Run the local compendium
 
-The [online workbench](https://ehartye.github.io/frc-bot-compendium/workbench/) already models mechanisms, ranks hardware and compares evidence. To try the [homepage whole-robot search](https://ehartye.github.io/frc-bot-compendium/#local) on your computer, [download the repository](https://github.com/ehartye/frc-bot-compendium/archive/refs/heads/main.zip), unzip it and open a terminal in the folder containing `tools`. With Python 3.14 or newer, run this command in a POSIX shell or Command Prompt. No database build or additional packages are needed.
+The [online workbench](https://ehartye.github.io/frc-bot-compendium/workbench/) already models mechanisms, ranks hardware and compares evidence. On the [public homepage](https://ehartye.github.io/frc-bot-compendium/#local), **More features with local install** lists command-line tools and links to a sample. Local and LAN copies omit this prompt.
+
+To try the whole-robot search on your computer, [download the repository](https://github.com/ehartye/frc-bot-compendium/archive/refs/heads/main.zip), unzip it and open a terminal in the folder containing `tools`. With Python 3.14 or newer, run this command in a POSIX shell or Command Prompt. No database build or additional packages are needed.
 
 ```sh
 python -B -X utf8 tools/discovery.py archetypes --json < docs/pickup-shot.json

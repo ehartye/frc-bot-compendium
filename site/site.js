@@ -29,4 +29,22 @@ for (const lane of document.querySelectorAll(".lane")) {
   show();
 }
 
+// Only the public homepage advertises the local installation.
+const local = document.getElementById("local");
+if (local && location.hostname === "ehartye.github.io") {
+  const panel = document.getElementById("local-tools");
+  if (panel?.showPopover) {
+    panel.hidden = false;
+    local.hidden = false;
+    const openSample = () => {
+      if (location.hash === "#local") {
+        local.focus();
+        panel.showPopover();
+      }
+    };
+    openSample();
+    addEventListener("hashchange", openSample);
+  }
+}
+
 if (document.querySelector(".finder")) import("./finder.js");
