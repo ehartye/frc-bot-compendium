@@ -35,6 +35,48 @@
       "url": "https://grabcad.com/library/frc-2767-2018-cad-1/details?folder_id=5538075",
       "publisher": "grabcad.com",
       "read": "2026-12-30"
+    },
+    "resources": {
+      "title": "Swerve resources for 2017–18",
+      "url": "https://www.strykeforce.org/resources/",
+      "publisher": "Team 2767 • Stryke Force",
+      "read": "2026-12-30"
+    },
+    "codeDriveSubsystem29": {
+      "title": "strykeforce/powerup · DriveSubsystem.java L29",
+      "url": "https://github.com/strykeforce/powerup/blob/eb7b36e7e1f3becdf31e8b650e64be3ed148b0ff/src/main/java/frc/team2767/subsystem/DriveSubsystem.java#L29",
+      "publisher": "Team 2767 • Stryke Force",
+      "read": "2026-12-30"
+    },
+    "codeDriveSubsystem103": {
+      "title": "strykeforce/powerup · DriveSubsystem.java L103",
+      "url": "https://github.com/strykeforce/powerup/blob/eb7b36e7e1f3becdf31e8b650e64be3ed148b0ff/src/main/java/frc/team2767/subsystem/DriveSubsystem.java#L103",
+      "publisher": "Team 2767 • Stryke Force",
+      "read": "2026-12-30"
+    },
+    "codeDriveSubsystem140": {
+      "title": "strykeforce/powerup · DriveSubsystem.java L140",
+      "url": "https://github.com/strykeforce/powerup/blob/eb7b36e7e1f3becdf31e8b650e64be3ed148b0ff/src/main/java/frc/team2767/subsystem/DriveSubsystem.java#L140",
+      "publisher": "Team 2767 • Stryke Force",
+      "read": "2026-12-30"
+    },
+    "codeIntakeSubsystem69": {
+      "title": "strykeforce/powerup · IntakeSubsystem.java L69",
+      "url": "https://github.com/strykeforce/powerup/blob/eb7b36e7e1f3becdf31e8b650e64be3ed148b0ff/src/main/java/frc/team2767/subsystem/IntakeSubsystem.java#L69",
+      "publisher": "Team 2767 • Stryke Force",
+      "read": "2026-12-30"
+    },
+    "codeIntakeSubsystem121": {
+      "title": "strykeforce/powerup · IntakeSubsystem.java L121",
+      "url": "https://github.com/strykeforce/powerup/blob/eb7b36e7e1f3becdf31e8b650e64be3ed148b0ff/src/main/java/frc/team2767/subsystem/IntakeSubsystem.java#L121",
+      "publisher": "Team 2767 • Stryke Force",
+      "read": "2026-12-30"
+    },
+    "codeIntakeSubsystem163": {
+      "title": "strykeforce/powerup · IntakeSubsystem.java L163",
+      "url": "https://github.com/strykeforce/powerup/blob/eb7b36e7e1f3becdf31e8b650e64be3ed148b0ff/src/main/java/frc/team2767/subsystem/IntakeSubsystem.java#L163",
+      "publisher": "Team 2767 • Stryke Force",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -85,6 +127,76 @@
           "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
+    },
+    {
+      "name": "Drive",
+      "type": "Swerve modules",
+      "does": [
+        "drive"
+      ],
+      "facts": [
+        {
+          "text": "Four modules receive separate azimuth and drive commands. The code can restore the nominal zero for each wheel. The CAD link identifies a design family without establishing the installed dimensions.",
+          "src": [
+            "codeDriveSubsystem29",
+            "codeDriveSubsystem103",
+            "codeDriveSubsystem140",
+            "resources"
+          ],
+          "basis": "team"
+        }
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "swerve-drive",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The team references period swerve CAD and the robot code identifies four wheel modules.",
+          "facts": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Intake control",
+      "type": "Velocity-controlled cube intake",
+      "does": [
+        "acquire"
+      ],
+      "facts": [
+        {
+          "text": "The intake gives the two motors opposite signed velocities and sets the clamp servos separately. Configuration names distinguish scale and switch speeds without specifying roller rpm.",
+          "src": [
+            "codeIntakeSubsystem69",
+            "codeIntakeSubsystem121",
+            "codeIntakeSubsystem163"
+          ],
+          "basis": "team"
+        }
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The controller chooses among separate scale and switch ejection settings.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [],
@@ -110,13 +222,37 @@
         "hero": true
       }
     ],
-    "documents": [],
-    "code": []
+    "documents": [
+      {
+        "what": "Swerve resources for 2017–18",
+        "url": "https://www.strykeforce.org/resources/",
+        "format": "web page",
+        "state": "opened",
+        "src": "resources"
+      }
+    ],
+    "code": [
+      {
+        "what": "strykeforce/powerup · DriveSubsystem.java L29",
+        "url": "https://github.com/strykeforce/powerup/blob/eb7b36e7e1f3becdf31e8b650e64be3ed148b0ff/src/main/java/frc/team2767/subsystem/DriveSubsystem.java#L29",
+        "format": "GitHub",
+        "state": "opened",
+        "src": "codeDriveSubsystem29"
+      },
+      {
+        "what": "strykeforce/powerup · IntakeSubsystem.java L69",
+        "url": "https://github.com/strykeforce/powerup/blob/eb7b36e7e1f3becdf31e8b650e64be3ed148b0ff/src/main/java/frc/team2767/subsystem/IntakeSubsystem.java#L69",
+        "format": "GitHub",
+        "state": "opened",
+        "src": "codeIntakeSubsystem69"
+      }
+    ]
   },
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Team source code at strykeforce/powerup eb7b36e7"
   ],
   "results": {
     "division": "Daly",

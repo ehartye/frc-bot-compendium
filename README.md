@@ -12,6 +12,12 @@ The archive covers **336 robots from 161 teams**. Each ranked season starts with
 
 To compare layouts, open the [workbench](https://ehartye.github.io/frc-bot-compendium/workbench/), select a mechanism and go to **Research → Task similarity → Evidence filters**. Include grade E and open **Layout references**. Use the linked pictures to inspect the hardware. A still can show where a roller sits. It cannot establish pickup time or success rate. The workbench keeps these unscored references separate from ranked matches.
 
+To search the [historical evidence](docs/historical-evidence.md), open **Research**, include grade D and choose **lift height command** under **Compare by**. Enter **1.54 ± 0.001 m**. Team 1323’s 2018 balanced-scale preset is 5.05 ft (1.53924 m) above its elevator encoder starting position. Tighten the tolerance to 0.0001 m and the preset falls outside the band. The code documents a requested position. It leaves actual stroke and time to reach the target unverified.
+
+```sh
+python -B tools/motion.py performance lift-height-command --target 1.54 --margin 0.001 --include-unverified
+```
+
 - `data/robots/<year>/<team>.json`: one record per robot. `data/seasons/<year>.json`: the game.
 - `data/roster.json` stores the championship OPR ranking. [Season scoring](tools/roster/season.py) produces the [whole-season additions](data/added.json) and the separate [2020 early top 20](data/shortened.json), including the three curated overlaps.
 - `data/mechanism-types.json` lists design type IDs and their definitions. The site's **By design type** pages show examples across seasons and link to evidence.
@@ -355,6 +361,7 @@ Use the first ID in each row for `motion performance`. Additional `-min` and `-m
 | `cad-gap` | mm | mm | Projected gap between modeled envelopes in the stated pose. Check covers and compression. |
 | `roller-diameter` | m | m, ft, in, cm, mm | Diameter of a contact roller. |
 | `roller-reduction` | motor rev/roller rev | motor rev/roller rev | Motor revolutions per contact roller revolution. |
+| `lift-height-command` | m | m, ft, in, cm, mm | Requested lift position relative to the specified zero. Check the encoder and stage before comparing presets. |
 | `roller-duty-command` | % | % | Magnitude of a roller motor percent output request. |
 | `roller-voltage-command` | V | V | Magnitude of a roller motor voltage request. |
 | `roller-motor-rpm-command` | rpm | rpm | Motor shaft speed request for a roller drive. |

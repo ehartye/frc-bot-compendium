@@ -146,6 +146,15 @@ class MotionTest(unittest.TestCase):
         pair = playback["near"]["2021-5813/two-position-shooter"]
         self.assertEqual(len(pair["reported"]["playback-shot-gap"]), 2)
         self.assertNotIn("2021-5813/two-position-shooter", find("performance shot-rate --target 2")["near"])
+        volley = "2020-4910/power-cell-volley"
+        burst = find("performance playback-shot-gap --target .38 --margin .02")["near"][volley]
+        samples = burst["reported"]["playback-shot-gap"]
+        self.assertEqual([v["value_si_or_deg"] for v in samples], [.367, .4])
+        self.assertTrue(all(v["approximate"] and "&t=44s" in v["fact"]["sources"][0]
+                            for v in samples))
+        self.assertNotIn(volley, find("performance shot-rate --target 2.5")["near"])
+        pickup = find("performance playback-transfer-time --target .7 --margin 0")["near"]
+        self.assertEqual(pickup["2018-2590/cube-pickup"]["evidence"]["grade"], "C")
         rpm = find("performance shooter-speed --target 2500 --margin 0")
         self.assertEqual(rpm["partial"]["2022-1678/shooter"]["comparison"]["shooter-speed"]["interval"],
                          [2050, 3150])

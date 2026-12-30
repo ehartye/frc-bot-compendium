@@ -35,6 +35,24 @@
       "url": "https://www.chiefdelphi.com/t/pic-1678-robot-cruises-across-field-at-svr/173992",
       "publisher": "cavalier on Chief Delphi",
       "read": "2026-12-30"
+    },
+    "code1": {
+      "title": "2014 Two-sided intake in IntakeSystem.h",
+      "url": "https://github.com/frc1678/robot-2014/blob/e0c3a14fd350755cb7b1143ac31adf5d8d8c0de1/IntakeSystem.h#L39-L219",
+      "publisher": "Team 1678",
+      "read": "2026-12-30"
+    },
+    "video1": {
+      "title": "1678's 3 Ball Hot Goal Right Left (2014-03-30)",
+      "publisher": "Michael Corsetto",
+      "url": "https://www.youtube.com/watch?v=F66odMTrepU&t=2s",
+      "read": "2026-12-30"
+    },
+    "tension": {
+      "title": "Beca launcher adjustment, reply 14",
+      "publisher": "quantcyg on Chief Delphi",
+      "url": "https://www.chiefdelphi.com/t/pic-1678s-2014-robot-beca/136561/14",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -100,6 +118,40 @@
           "src": [
             "photo"
           ]
+        },
+        {
+          "text": "After the proximity input trips, each pickup routine keeps loading until its own adjustable delay expires. It then retracts the deployed intake and halves the roller command.",
+          "basis": "team",
+          "src": [
+            "code1"
+          ]
+        },
+        {
+          "text": "Front and rear loading command magnitude",
+          "basis": "team",
+          "src": [
+            "code1"
+          ],
+          "value": 100,
+          "unit": "%"
+        },
+        {
+          "text": "Slower pickup command after the delay",
+          "basis": "team",
+          "src": [
+            "code1"
+          ],
+          "value": 50,
+          "unit": "%"
+        },
+        {
+          "text": "Front roller magnitude in the autonomous slow routine",
+          "basis": "team",
+          "src": [
+            "code1"
+          ],
+          "value": 25,
+          "unit": "%"
         }
       ],
       "pieces": [
@@ -118,10 +170,24 @@
         "evidence": {
           "grade": "D",
           "facts": [
-            0
+            1
           ],
-          "reason": "The published description identifies the design. Its performance was not independently measured."
-        }
+          "reason": "Team code documents the control design. Match deployment and achieved performance remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "roller-duty-command",
+            "fact": 2
+          },
+          {
+            "id": "roller-duty-command",
+            "fact": 3
+          },
+          {
+            "id": "roller-duty-command",
+            "fact": 4
+          }
+        ]
       }
     },
     {
@@ -150,6 +216,69 @@
           ],
           "reason": "The published description identifies the design. Its performance was not independently measured."
         }
+      }
+    },
+    {
+      "name": "Ball launcher",
+      "type": "sequential ball launch",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [
+        "high-goal"
+      ],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Demo at 0:02–0:07 shows a blue ball leaving while a red ball remains outside the frame of the robot. The red ball then moves into the launch position and leaves on a second arc.",
+          "basis": "observer",
+          "src": [
+            "video1"
+          ]
+        },
+        {
+          "text": "One interval, first visible clearance above the roller line at 2.50 and 6.03 s, about one 0.033 s frame uncertainty at each end. Approximate playback seconds only. Retiming is possible",
+          "basis": "observer",
+          "src": [
+            "video1"
+          ],
+          "value": 3.53,
+          "unit": "s"
+        },
+        {
+          "text": "The team varied the tubing wraps for tension, adjusted a strap for throw and used fingers for fine tuning.",
+          "basis": "team",
+          "src": [
+            "tension"
+          ]
+        },
+        {
+          "text": "Approximate force recalled at the top of the fully cocked catapult, with no repeatability data",
+          "basis": "team",
+          "src": [
+            "tension"
+          ],
+          "value": 100,
+          "unit": "lbf"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Demo footage shows this action in one sequence. It cannot establish repeatability or a success rate."
+        },
+        "metrics": [
+          {
+            "id": "playback-shot-gap",
+            "fact": 1
+          }
+        ]
       }
     }
   ],
@@ -184,12 +313,22 @@
         "src": "discussion"
       }
     ],
-    "code": []
+    "code": [
+      {
+        "what": "2014 Two-sided intake in IntakeSystem.h",
+        "url": "https://github.com/frc1678/robot-2014/blob/e0c3a14fd350755cb7b1143ac31adf5d8d8c0de1/IntakeSystem.h#L39-L219",
+        "state": "opened",
+        "src": "code1",
+        "format": "GitHub"
+      }
+    ]
   },
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Team code at an immutable GitHub revision",
+    "Time-indexed review of team-season footage linked by The Blue Alliance"
   ],
   "results": {
     "division": "Newton",

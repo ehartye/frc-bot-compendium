@@ -35,6 +35,42 @@
       "url": "https://grabcad.com/library/stuypulse-frc-694-2018-cad-wildcard-1",
       "publisher": "grabcad.com",
       "read": "2026-12-30"
+    },
+    "codeRobotMap114": {
+      "title": "StuyPulse/Wildcard · RobotMap.java L114",
+      "url": "https://github.com/StuyPulse/Wildcard/blob/73f967e9cb00dba253db0c66d73feee5478407db/src/org/usfirst/frc/team694/robot/RobotMap.java#L114",
+      "publisher": "Team 694 • StuyPulse",
+      "read": "2026-12-30"
+    },
+    "codeQuisitor17": {
+      "title": "StuyPulse/Wildcard · Quisitor.java L17",
+      "url": "https://github.com/StuyPulse/Wildcard/blob/73f967e9cb00dba253db0c66d73feee5478407db/src/org/usfirst/frc/team694/robot/subsystems/Quisitor.java#L17",
+      "publisher": "Team 694 • StuyPulse",
+      "read": "2026-12-30"
+    },
+    "codeQuisitor59": {
+      "title": "StuyPulse/Wildcard · Quisitor.java L59",
+      "url": "https://github.com/StuyPulse/Wildcard/blob/73f967e9cb00dba253db0c66d73feee5478407db/src/org/usfirst/frc/team694/robot/subsystems/Quisitor.java#L59",
+      "publisher": "Team 694 • StuyPulse",
+      "read": "2026-12-30"
+    },
+    "codeRobotMap63": {
+      "title": "StuyPulse/Wildcard · RobotMap.java L63",
+      "url": "https://github.com/StuyPulse/Wildcard/blob/73f967e9cb00dba253db0c66d73feee5478407db/src/org/usfirst/frc/team694/robot/RobotMap.java#L63",
+      "publisher": "Team 694 • StuyPulse",
+      "read": "2026-12-30"
+    },
+    "codeLift157": {
+      "title": "StuyPulse/Wildcard · Lift.java L157",
+      "url": "https://github.com/StuyPulse/Wildcard/blob/73f967e9cb00dba253db0c66d73feee5478407db/src/org/usfirst/frc/team694/robot/subsystems/Lift.java#L157",
+      "publisher": "Team 694 • StuyPulse",
+      "read": "2026-12-30"
+    },
+    "film39": {
+      "publisher": "Team 694 video linked by The Blue Alliance",
+      "title": "StuyPulse 2018 Wildcard reveal",
+      "url": "https://www.youtube.com/watch?v=hVL89F4Zv-A&t=39s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -78,6 +114,171 @@
           "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
+    },
+    {
+      "name": "Drive",
+      "type": "Left and right drive sides",
+      "does": [
+        "drive"
+      ],
+      "facts": [
+        {
+          "text": "Drive wheel diameter in the inches-per-revolution calculation",
+          "src": [
+            "codeRobotMap114"
+          ],
+          "basis": "team",
+          "value": 6,
+          "unit": "in"
+        }
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "differential-drive",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The encoder conversion uses a six-inch drive wheel constant and a separate empirical correction.",
+          "facts": [
+            0
+          ]
+        },
+        "metrics": [
+          {
+            "id": "wheel-diameter",
+            "fact": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "Intake controls",
+      "type": "Motorized intake",
+      "does": [
+        "acquire"
+      ],
+      "facts": [
+        {
+          "text": "A Victor SPX drives intake and release, with a separate pneumatic grabber and infrared cube sensor.",
+          "src": [
+            "codeQuisitor17",
+            "codeQuisitor59"
+          ],
+          "basis": "team"
+        },
+        {
+          "text": "Acquire uses +1, reverse uses −1 on the intake motor",
+          "src": [
+            "codeQuisitor17",
+            "codeQuisitor59"
+          ],
+          "basis": "inference",
+          "value": 100,
+          "unit": "%"
+        }
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "Team control code documents the request. Loaded performance is unknown.",
+          "facts": [
+            0
+          ]
+        },
+        "metrics": [
+          {
+            "id": "roller-duty-command",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Lift control",
+      "type": "Encoder-controlled carriage",
+      "does": [
+        "position"
+      ],
+      "facts": [
+        {
+          "text": "The ramp calculation uses 92.25 for total carriage movement. The constant lacks explicit units, so no stroke is indexed.",
+          "src": [
+            "codeRobotMap63",
+            "codeLift157"
+          ],
+          "basis": "team"
+        }
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The controller uses a carriage movement constant to reduce speed near the end of travel.",
+          "facts": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Cube transport",
+      "type": "Low cube carry",
+      "does": [
+        "retain"
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "At 0:39.4–0:40.6 the blue and red 694 chassis backs away from a group of cubes and turns with one cube held low in front.",
+          "basis": "observer",
+          "src": [
+            "film39"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The clip shows retention through a turn. The initial pickup is partially obscured."
+        }
+      }
     }
   ],
   "decisions": [],
@@ -101,15 +302,46 @@
         "kind": "robot-photo",
         "img": "https://www.chiefdelphi.com/uploads/default/optimized/3X/9/1/91c15e8f25a0f23cff53073d2dd849997083755e_2_1024x682.jpeg",
         "hero": true
+      },
+      {
+        "what": "StuyPulse 2018 Wildcard reveal",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=hVL89F4Zv-A&t=39s",
+        "state": "opened",
+        "src": "film39"
       }
     ],
     "documents": [],
-    "code": []
+    "code": [
+      {
+        "what": "StuyPulse/Wildcard · RobotMap.java L114",
+        "url": "https://github.com/StuyPulse/Wildcard/blob/73f967e9cb00dba253db0c66d73feee5478407db/src/org/usfirst/frc/team694/robot/RobotMap.java#L114",
+        "format": "GitHub",
+        "state": "opened",
+        "src": "codeRobotMap114"
+      },
+      {
+        "what": "StuyPulse/Wildcard · Quisitor.java L17",
+        "url": "https://github.com/StuyPulse/Wildcard/blob/73f967e9cb00dba253db0c66d73feee5478407db/src/org/usfirst/frc/team694/robot/subsystems/Quisitor.java#L17",
+        "format": "GitHub",
+        "state": "opened",
+        "src": "codeQuisitor17"
+      },
+      {
+        "what": "StuyPulse/Wildcard · Lift.java L157",
+        "url": "https://github.com/StuyPulse/Wildcard/blob/73f967e9cb00dba253db0c66d73feee5478407db/src/org/usfirst/frc/team694/robot/subsystems/Lift.java#L157",
+        "format": "GitHub",
+        "state": "opened",
+        "src": "codeLift157"
+      }
+    ]
   },
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Team source code at StuyPulse/Wildcard 73f967e9",
+    "Time-indexed playback of StuyPulse 2018 Wildcard reveal"
   ],
   "results": {
     "division": "Archimedes",

@@ -29,6 +29,12 @@
       "title": "Team 987 in 2016. At upper right, the red 987 chassis has a narrow arm projecting beyond the bumper toward a boulder.",
       "url": "https://www.youtube.com/watch?v=bXHOmQ7QL1Q",
       "read": "2026-12-30"
+    },
+    "video1": {
+      "title": "SF2M2 FIRST Championship Einstein Field (2016-05-02)",
+      "publisher": "FIRSTRoboticsCompetition",
+      "url": "https://www.youtube.com/watch?v=Pwt9qeWAJSc&t=128s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -72,6 +78,36 @@
           "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
+    },
+    {
+      "name": "Drivebase",
+      "type": "low drive chassis",
+      "does": [
+        "drive"
+      ],
+      "pieces": [],
+      "serves": [
+        "cross"
+      ],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Einstein semifinal 2 match 2 at 2:08–2:11 shows the low red 987 robot turning away from a blue defender near the tower and driving back along the field wall.",
+          "basis": "observer",
+          "src": [
+            "video1"
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Einstein semifinal 2 match 2 footage shows this action in one sequence. It cannot establish repeatability or a success rate."
+        }
+      }
     }
   ],
   "decisions": [],
@@ -95,7 +131,8 @@
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Time-indexed review of team-season footage linked by The Blue Alliance"
   ],
   "results": {
     "division": "Galileo",

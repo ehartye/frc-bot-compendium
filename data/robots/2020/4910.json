@@ -23,6 +23,12 @@
       "title": "Team 4910 in 2020. A row of green wheels spans a shaft between triangular side plates above the bumper.",
       "url": "https://www.youtube.com/watch?v=T_v4KuAsP8I",
       "read": "2026-12-30"
+    },
+    "film44": {
+      "publisher": "Team 4910 video linked by The Blue Alliance",
+      "title": "2020 ECR INFINITE RECHARGE Robot Reveal",
+      "url": "https://www.youtube.com/watch?v=T_v4KuAsP8I&t=44s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -73,6 +79,64 @@
           "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
+    },
+    {
+      "name": "Power cell volley",
+      "type": "Stationary launcher demonstration",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "At 0:44.4–0:45.6 three yellow cells cross the dark double doors from right to left as 4910 fires toward the upper opening.",
+          "basis": "observer",
+          "src": [
+            "film44"
+          ]
+        },
+        {
+          "text": "About 0.367 playback seconds between cells 1 and 2. First sampled centers past the left doorjamb at 44.600 and 44.967 s. Sample spacing 0.033 s, allow roughly 0.07 s for sampling and blur. Editing speed unknown",
+          "basis": "observer",
+          "src": [
+            "film44"
+          ],
+          "value": 0.367,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.400 playback seconds between cells 2 and 3. First sampled centers past the left doorjamb at 44.967 and 45.367 s. Sample spacing 0.033 s, allow roughly 0.07 s for sampling and blur. Editing speed unknown",
+          "basis": "observer",
+          "src": [
+            "film44"
+          ],
+          "value": 0.4,
+          "unit": "s"
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "One continuous camera view shows a burst. Playback timing cannot establish sustained firing rate or accuracy."
+        },
+        "metrics": [
+          {
+            "id": "playback-shot-gap",
+            "fact": 1
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 2
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -88,6 +152,13 @@
         "kind": "robot-photo",
         "img": "https://i.ytimg.com/vi/T_v4KuAsP8I/hqdefault.jpg",
         "hero": true
+      },
+      {
+        "what": "2020 ECR INFINITE RECHARGE Robot Reveal",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=T_v4KuAsP8I&t=44s",
+        "state": "opened",
+        "src": "film44"
       }
     ],
     "documents": [],
@@ -96,7 +167,8 @@
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Time-indexed playback of 2020 ECR INFINITE RECHARGE Robot Reveal"
   ],
   "results": {
     "division": null,

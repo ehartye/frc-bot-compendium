@@ -35,6 +35,12 @@
       "url": "https://ccisdrobonauts.org/?p=robots",
       "publisher": "ccisdrobonauts.org",
       "read": "2026-12-30"
+    },
+    "film51": {
+      "publisher": "Team 118 video linked by The Blue Alliance",
+      "title": "Team 118 Robonauts 2018",
+      "url": "https://www.youtube.com/watch?v=0fRt6sdKN7Y&t=51s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -85,6 +91,34 @@
           "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
+    },
+    {
+      "name": "Partner lift demonstration",
+      "type": "Two-robot lift",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [],
+      "facts": [
+        {
+          "text": "From 0:51 to 0:56.1 a white-bumpered robot approaches the red 118 at the bar. Both chassis rise together and clear the platform.",
+          "basis": "observer",
+          "src": [
+            "film51"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The practice demonstration shows a paired lift. The load split and latch details are unclear."
+        }
+      }
     }
   ],
   "decisions": [],
@@ -108,6 +142,13 @@
         "kind": "robot-photo",
         "img": "https://i.imgur.com/gqXk6rDl.jpg",
         "hero": true
+      },
+      {
+        "what": "Team 118 Robonauts 2018",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=0fRt6sdKN7Y&t=51s",
+        "state": "opened",
+        "src": "film51"
       }
     ],
     "documents": [],
@@ -116,7 +157,8 @@
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Time-indexed playback of Team 118 Robonauts 2018"
   ],
   "results": {
     "division": "Newton",

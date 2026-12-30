@@ -29,6 +29,18 @@
       "title": "Team 2481 in 2017. A gear stands vertically between the front guides with yellow balls behind it.",
       "url": "https://www.chiefdelphi.com/t/pic-2481-tba-2017/158187",
       "read": "2026-12-30"
+    },
+    "code1": {
+      "title": "2017 Drivebase in RobotParameters.h",
+      "url": "https://github.com/frc2481/frc-2017/blob/8e37880f7c25d1a56e2c7d30e8b8a5b3a0ea3aad/r2017/src/RobotParameters.h#L20-L44",
+      "publisher": "Team 2481",
+      "read": "2026-12-30"
+    },
+    "video1": {
+      "title": "FRC Team 2481 Roboteers 2017 Reveal Video FIRST STEAMWORKS (2017-02-26)",
+      "publisher": "Roboteers Team 2481",
+      "url": "https://www.youtube.com/watch?v=-mxbvsfb8xk&t=28s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -79,6 +91,110 @@
           "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
+    },
+    {
+      "name": "Drivebase",
+      "type": "two gear feedforward model",
+      "does": [
+        "drive"
+      ],
+      "pieces": [],
+      "serves": [
+        "auto-mobility"
+      ],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The feedforward calculation uses different speed assumptions for low and high gear. The active encoder ratio is labeled for practice.",
+          "basis": "team",
+          "src": [
+            "code1"
+          ]
+        },
+        {
+          "text": "Effective drive wheel diameter in the control model",
+          "basis": "team",
+          "src": [
+            "code1"
+          ],
+          "value": 3.25,
+          "unit": "in"
+        },
+        {
+          "text": "Low gear feedforward assumption",
+          "basis": "team",
+          "src": [
+            "code1"
+          ],
+          "value": 6.38,
+          "unit": "ft/s"
+        },
+        {
+          "text": "High gear feedforward assumption",
+          "basis": "team",
+          "src": [
+            "code1"
+          ],
+          "value": 13.8,
+          "unit": "ft/s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "facts": [
+            0
+          ],
+          "reason": "Team code documents the control design. Match deployment and achieved performance remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "wheel-diameter",
+            "fact": 1
+          },
+          {
+            "id": "drive-gear-spec",
+            "fact": 2
+          },
+          {
+            "id": "drive-gear-spec",
+            "fact": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "Gear placement",
+      "type": "front peg delivery",
+      "does": [
+        "retain",
+        "deliver"
+      ],
+      "facts": [
+        {
+          "text": "Demo at 0:28–0:31 shows 2481 advancing with a gear between its front guides and leaving it on the projecting peg as it reverses.",
+          "basis": "observer",
+          "src": [
+            "video1"
+          ]
+        }
+      ],
+      "pieces": [
+        "gear"
+      ],
+      "serves": [
+        "rotor"
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Demo footage shows this action in one sequence. It cannot establish repeatability or a success rate."
+        }
+      }
     }
   ],
   "decisions": [],
@@ -97,12 +213,22 @@
       }
     ],
     "documents": [],
-    "code": []
+    "code": [
+      {
+        "what": "2017 Drivebase in RobotParameters.h",
+        "url": "https://github.com/frc2481/frc-2017/blob/8e37880f7c25d1a56e2c7d30e8b8a5b3a0ea3aad/r2017/src/RobotParameters.h#L20-L44",
+        "state": "opened",
+        "src": "code1",
+        "format": "GitHub"
+      }
+    ]
   },
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Team code at an immutable GitHub revision",
+    "Time-indexed review of team-season footage linked by The Blue Alliance"
   ],
   "results": {
     "division": "Curie",

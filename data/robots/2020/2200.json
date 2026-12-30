@@ -23,6 +23,36 @@
       "title": "Team 2200 in 2020. Yellow balls sit in a shallow channel below the elevated black assembly and behind the projecting rollers.",
       "url": "https://i.imgur.com/X189t0Zl.jpg",
       "read": "2026-12-30"
+    },
+    "codeShooter45": {
+      "title": "BCR2200/2020 · Shooter.java L45",
+      "url": "https://github.com/BCR2200/2020/blob/f093fb2e3a371e8928499f09c42e2d1947ba5bb4/src/main/java/frc/robot/Shooter.java#L45",
+      "publisher": "Team 2200 • BCR Blackout",
+      "read": "2026-12-30"
+    },
+    "codeShooter94": {
+      "title": "BCR2200/2020 · Shooter.java L94",
+      "url": "https://github.com/BCR2200/2020/blob/f093fb2e3a371e8928499f09c42e2d1947ba5bb4/src/main/java/frc/robot/Shooter.java#L94",
+      "publisher": "Team 2200 • BCR Blackout",
+      "read": "2026-12-30"
+    },
+    "codeShooter204": {
+      "title": "BCR2200/2020 · Shooter.java L204",
+      "url": "https://github.com/BCR2200/2020/blob/f093fb2e3a371e8928499f09c42e2d1947ba5bb4/src/main/java/frc/robot/Shooter.java#L204",
+      "publisher": "Team 2200 • BCR Blackout",
+      "read": "2026-12-30"
+    },
+    "codeMotor80": {
+      "title": "BCR2200/2020 · Motor.java L80",
+      "url": "https://github.com/BCR2200/2020/blob/f093fb2e3a371e8928499f09c42e2d1947ba5bb4/src/main/java/frc/robot/Motor.java#L80",
+      "publisher": "Team 2200 • BCR Blackout",
+      "read": "2026-12-30"
+    },
+    "codeShooter46": {
+      "title": "BCR2200/2020 · Shooter.java L46",
+      "url": "https://github.com/BCR2200/2020/blob/f093fb2e3a371e8928499f09c42e2d1947ba5bb4/src/main/java/frc/robot/Shooter.java#L46",
+      "publisher": "Team 2200 • BCR Blackout",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -66,6 +96,70 @@
           "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
+    },
+    {
+      "name": "Shooter",
+      "type": "Flywheel launcher",
+      "does": [
+        "deliver"
+      ],
+      "facts": [
+        {
+          "text": "Top shooter motor RPM target. The controller uses 8192 counts per commanded revolution. Physical wheel gearing remains unverified",
+          "src": [
+            "codeShooter45",
+            "codeShooter94",
+            "codeShooter204",
+            "codeMotor80"
+          ],
+          "basis": "team",
+          "value": 2250,
+          "unit": "rpm"
+        },
+        {
+          "text": "Bottom shooter motor RPM target. The controller uses 8192 counts per commanded revolution. Physical wheel gearing remains unverified",
+          "src": [
+            "codeShooter46",
+            "codeShooter94",
+            "codeShooter204",
+            "codeMotor80"
+          ],
+          "basis": "team",
+          "value": 4500,
+          "unit": "rpm"
+        }
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "flywheel-launcher",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The March controller specifies independent upper and lower wheel motor targets under aim, ready or override control.",
+          "facts": [
+            0
+          ]
+        },
+        "metrics": [
+          {
+            "id": "roller-motor-rpm-command",
+            "fact": 0
+          },
+          {
+            "id": "roller-motor-rpm-command",
+            "fact": 1
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -84,12 +178,28 @@
       }
     ],
     "documents": [],
-    "code": []
+    "code": [
+      {
+        "what": "BCR2200/2020 · Shooter.java L45",
+        "url": "https://github.com/BCR2200/2020/blob/f093fb2e3a371e8928499f09c42e2d1947ba5bb4/src/main/java/frc/robot/Shooter.java#L45",
+        "format": "GitHub",
+        "state": "opened",
+        "src": "codeShooter45"
+      },
+      {
+        "what": "BCR2200/2020 · Motor.java L80",
+        "url": "https://github.com/BCR2200/2020/blob/f093fb2e3a371e8928499f09c42e2d1947ba5bb4/src/main/java/frc/robot/Motor.java#L80",
+        "format": "GitHub",
+        "state": "opened",
+        "src": "codeMotor80"
+      }
+    ]
   },
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Team source code at BCR2200/2020 f093fb2e"
   ],
   "results": {
     "division": null,

@@ -23,6 +23,36 @@
       "title": "Team 4201 in 2020. A small camera and a curved hood share the top of the tall green frame.",
       "url": "https://i.imgur.com/v1CP57Tl.jpg",
       "read": "2026-12-30"
+    },
+    "codeDriveTrain34": {
+      "title": "4201VitruvianBots/InfiniteRecharge2020 · DriveTrain.java L34",
+      "url": "https://github.com/4201VitruvianBots/InfiniteRecharge2020/blob/e0109424d63b1b1d1a0eeb8f86fa61f9fb417fae/src/main/java/frc/robot/subsystems/DriveTrain.java#L34",
+      "publisher": "Team 4201 • The Vitruvian Bots",
+      "read": "2026-12-30"
+    },
+    "codeDriveTrain134": {
+      "title": "4201VitruvianBots/InfiniteRecharge2020 · DriveTrain.java L134",
+      "url": "https://github.com/4201VitruvianBots/InfiniteRecharge2020/blob/e0109424d63b1b1d1a0eeb8f86fa61f9fb417fae/src/main/java/frc/robot/subsystems/DriveTrain.java#L134",
+      "publisher": "Team 4201 • The Vitruvian Bots",
+      "read": "2026-12-30"
+    },
+    "codeDriveTrain35": {
+      "title": "4201VitruvianBots/InfiniteRecharge2020 · DriveTrain.java L35",
+      "url": "https://github.com/4201VitruvianBots/InfiniteRecharge2020/blob/e0109424d63b1b1d1a0eeb8f86fa61f9fb417fae/src/main/java/frc/robot/subsystems/DriveTrain.java#L35",
+      "publisher": "Team 4201 • The Vitruvian Bots",
+      "read": "2026-12-30"
+    },
+    "codeAutoControlledIntake71": {
+      "title": "4201VitruvianBots/InfiniteRecharge2020 · AutoControlledIntake.java L71",
+      "url": "https://github.com/4201VitruvianBots/InfiniteRecharge2020/blob/e0109424d63b1b1d1a0eeb8f86fa61f9fb417fae/src/main/java/frc/robot/commands/intake/AutoControlledIntake.java#L71",
+      "publisher": "Team 4201 • The Vitruvian Bots",
+      "read": "2026-12-30"
+    },
+    "codeIntake68": {
+      "title": "4201VitruvianBots/InfiniteRecharge2020 · Intake.java L68",
+      "url": "https://github.com/4201VitruvianBots/InfiniteRecharge2020/blob/e0109424d63b1b1d1a0eeb8f86fa61f9fb417fae/src/main/java/frc/robot/subsystems/Intake.java#L68",
+      "publisher": "Team 4201 • The Vitruvian Bots",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -74,6 +104,132 @@
           "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
+    },
+    {
+      "name": "Drive",
+      "type": "Left and right drive sides",
+      "does": [
+        "drive"
+      ],
+      "facts": [
+        {
+          "text": "The odometry model passes this wheel diameter to feetToMeters",
+          "src": [
+            "codeDriveTrain34",
+            "codeDriveTrain134"
+          ],
+          "basis": "team",
+          "value": 0.5,
+          "unit": "ft"
+        },
+        {
+          "text": "Low gear reduction from the reciprocal wheel-per-motor rotation factor",
+          "src": [
+            "codeDriveTrain34",
+            "codeDriveTrain134"
+          ],
+          "basis": "inference",
+          "value": 14.14,
+          "unit": "motor rev/output rev"
+        },
+        {
+          "text": "High gear reduction from the reciprocal wheel-per-motor rotation factor",
+          "src": [
+            "codeDriveTrain35",
+            "codeDriveTrain134"
+          ],
+          "basis": "inference",
+          "value": 7.49,
+          "unit": "motor rev/output rev"
+        }
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "differential-drive",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The drivetrain converts motor sensor counts into wheel travel with separate high and low gear factors.",
+          "facts": [
+            0
+          ]
+        },
+        "metrics": [
+          {
+            "id": "wheel-diameter",
+            "fact": 0
+          },
+          {
+            "id": "output-reduction",
+            "fact": 1
+          },
+          {
+            "id": "output-reduction",
+            "fact": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "Intake controls",
+      "type": "Motorized intake",
+      "does": [
+        "acquire"
+      ],
+      "facts": [
+        {
+          "text": "The autonomous intake uses percent output in the one and four ball states, then stops in the five ball state.",
+          "src": [
+            "codeAutoControlledIntake71",
+            "codeIntake68"
+          ],
+          "basis": "team"
+        },
+        {
+          "text": "Pickup requests +0.9 at the intake motor. The RPM setter is commented out",
+          "src": [
+            "codeAutoControlledIntake71",
+            "codeIntake68"
+          ],
+          "basis": "inference",
+          "value": 90,
+          "unit": "%"
+        }
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "Team control code documents the request. Loaded performance is unknown.",
+          "facts": [
+            0
+          ]
+        },
+        "metrics": [
+          {
+            "id": "roller-duty-command",
+            "fact": 1
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -92,12 +248,35 @@
       }
     ],
     "documents": [],
-    "code": []
+    "code": [
+      {
+        "what": "4201VitruvianBots/InfiniteRecharge2020 · DriveTrain.java L34",
+        "url": "https://github.com/4201VitruvianBots/InfiniteRecharge2020/blob/e0109424d63b1b1d1a0eeb8f86fa61f9fb417fae/src/main/java/frc/robot/subsystems/DriveTrain.java#L34",
+        "format": "GitHub",
+        "state": "opened",
+        "src": "codeDriveTrain34"
+      },
+      {
+        "what": "4201VitruvianBots/InfiniteRecharge2020 · AutoControlledIntake.java L71",
+        "url": "https://github.com/4201VitruvianBots/InfiniteRecharge2020/blob/e0109424d63b1b1d1a0eeb8f86fa61f9fb417fae/src/main/java/frc/robot/commands/intake/AutoControlledIntake.java#L71",
+        "format": "GitHub",
+        "state": "opened",
+        "src": "codeAutoControlledIntake71"
+      },
+      {
+        "what": "4201VitruvianBots/InfiniteRecharge2020 · Intake.java L68",
+        "url": "https://github.com/4201VitruvianBots/InfiniteRecharge2020/blob/e0109424d63b1b1d1a0eeb8f86fa61f9fb417fae/src/main/java/frc/robot/subsystems/Intake.java#L68",
+        "format": "GitHub",
+        "state": "opened",
+        "src": "codeIntake68"
+      }
+    ]
   },
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Team source code at 4201VitruvianBots/InfiniteRecharge2020 e0109424"
   ],
   "results": {
     "division": null,

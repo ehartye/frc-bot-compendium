@@ -29,6 +29,18 @@
       "title": "Team 1772 in 2018. The blue 1772 chassis below the scale has a tall rectangular mast with a crossbar near its base.",
       "url": "https://www.youtube.com/watch?v=0LZf8-Qpk6Q",
       "read": "2026-12-30"
+    },
+    "codeElevator36": {
+      "title": "Team1772/frc-2018 · Elevator.java L36",
+      "url": "https://github.com/Team1772/frc-2018/blob/d720db9bdec819f1f1674726d6f24a509a337c67/src/org/team1772/robot/subsystems/Elevator.java#L36",
+      "publisher": "Team 1772 • The Brazilian Trail Blazers",
+      "read": "2026-12-30"
+    },
+    "codeIntakeBox19": {
+      "title": "Team1772/frc-2018 · IntakeBox.java L19",
+      "url": "https://github.com/Team1772/frc-2018/blob/d720db9bdec819f1f1674726d6f24a509a337c67/src/org/team1772/robot/subsystems/IntakeBox.java#L19",
+      "publisher": "Team 1772 • The Brazilian Trail Blazers",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -79,6 +91,73 @@
           "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
+    },
+    {
+      "name": "Elevator control",
+      "type": "Paired elevator motors",
+      "does": [
+        "position"
+      ],
+      "facts": [
+        {
+          "text": "The controller sends the same output to both elevator motors. The input is a variable, so speed remains unknown.",
+          "src": [
+            "codeElevator36"
+          ],
+          "basis": "team"
+        }
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "Elevator source identifies paired percent outputs without a verified motion profile.",
+          "facts": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Intake control",
+      "type": "Paired cube intake motors",
+      "does": [
+        "acquire"
+      ],
+      "facts": [
+        {
+          "text": "Both intake motors use the dashboard speed variable and reverse its sign to eject. The dashboard value is unknown.",
+          "src": [
+            "codeIntakeBox19"
+          ],
+          "basis": "team"
+        }
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "Dashboard configuration determines the intake demand.",
+          "facts": [
+            0
+          ]
+        }
+      }
     }
   ],
   "decisions": [],
@@ -97,12 +176,28 @@
       }
     ],
     "documents": [],
-    "code": []
+    "code": [
+      {
+        "what": "Team1772/frc-2018 · Elevator.java L36",
+        "url": "https://github.com/Team1772/frc-2018/blob/d720db9bdec819f1f1674726d6f24a509a337c67/src/org/team1772/robot/subsystems/Elevator.java#L36",
+        "format": "GitHub",
+        "state": "opened",
+        "src": "codeElevator36"
+      },
+      {
+        "what": "Team1772/frc-2018 · IntakeBox.java L19",
+        "url": "https://github.com/Team1772/frc-2018/blob/d720db9bdec819f1f1674726d6f24a509a337c67/src/org/team1772/robot/subsystems/IntakeBox.java#L19",
+        "format": "GitHub",
+        "state": "opened",
+        "src": "codeIntakeBox19"
+      }
+    ]
   },
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Team source code at Team1772/frc-2018 d720db9b"
   ],
   "results": {
     "division": null,

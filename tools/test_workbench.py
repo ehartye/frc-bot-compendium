@@ -300,6 +300,36 @@ class Workbench(unittest.TestCase):
         self.assertEqual(len(added), 73)
         self.assertFalse(added - set(ids), added - set(ids))
 
+    def test_historical_lift_presets_are_commands_only(self):
+        target = "2018-1323/elevator-control"
+        key = "lift-height-command"
+        example = next(e for e in build_site.EXAMPLES if e["id"] == target)
+        self.assertNotIn("lift-travel", motion.measurements(example, "lift"))
+        for margin, group in [("0.001", "near"), ("0.0001", "outside")]:
+            args = motion.parser().parse_args(["performance", key, "--target", "1.54",
+                                               "--margin", margin, "--include-unverified"])
+            hits = motion.search([example], args, motion.requirements(args)[0])
+            nearest = hits[group][0]["comparison"][key]["nearest"]
+            self.assertAlmostEqual(nearest["value_si_or_deg"], 5.05 * .3048)
+            self.assertEqual(nearest["fact"]["unit"], "ft")
+            self.assertTrue(all("/blob/" in url and "#L" in url for url in nearest["fact"]["sources"]))
+        self.browser("""
+            const s = restore(db.presets.elevator,db);
+            const hit = () => ranked(s,db).find(h=>h.row.id==="2018-1323/elevator-control");
+            s.filters = {metric:"lift-height-command",target:1.54,margin:.001};
+            delete s.scenario.grades;
+            assert(!hit());
+            s.scenario.grades = ["D"];
+            assert.equal(hit().status,"Near");
+            assert.equal(hit().nearest.fact.value,5.05);
+            s.filters.margin = .0001;
+            assert.equal(hit().status,"Outside");
+            s.filters.metric = "lift-travel";
+            assert(!hit());
+            s.filters = {metric:"linear-speed-limit",target:17*.3048,margin:0};
+            assert.equal(ranked(s,db).find(h=>h.row.id==="2018-3310/drive").status,"Endpoint near");
+        """)
+
     def test_all_presets_match_design_fit(self):
         results = self.browser("""
             console.log(JSON.stringify(Object.values(db.presets).map(s =>

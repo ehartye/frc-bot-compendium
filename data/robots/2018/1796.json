@@ -29,6 +29,12 @@
       "title": "Team 1796 in 2018. A black gripper holds a yellow cube above the switch wall beside the green elevator.",
       "url": "https://www.youtube.com/watch?v=qQmVJ0OLDFw",
       "read": "2026-12-30"
+    },
+    "film44": {
+      "publisher": "Match broadcast linked by The Blue Alliance",
+      "title": "Hudson Valley Regional qualification 2",
+      "url": "https://www.youtube.com/watch?v=9rER1JJaBig&t=44s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -79,6 +85,36 @@
           "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
+    },
+    {
+      "name": "Switch release",
+      "type": "Tilting cube tool",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "At 0:44–0:46.6 red 1796 holds a cube high on its green mast. The tool tips at 0:45.4, the cube drops into the switch by 0:45.8 and the tool withdraws empty.",
+          "basis": "observer",
+          "src": [
+            "film44"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The sequence shows one delivery. It cannot establish scoring credit or cycle rate."
+        }
+      }
     }
   ],
   "decisions": [],
@@ -94,6 +130,13 @@
         "kind": "robot-photo",
         "img": "https://i.ytimg.com/vi/qQmVJ0OLDFw/hqdefault.jpg",
         "hero": true
+      },
+      {
+        "what": "Hudson Valley Regional qualification 2",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=9rER1JJaBig&t=44s",
+        "state": "opened",
+        "src": "film44"
       }
     ],
     "documents": [],
@@ -102,7 +145,8 @@
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Time-indexed playback of Hudson Valley Regional qualification 2"
   ],
   "results": {
     "division": "Daly",

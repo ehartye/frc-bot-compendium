@@ -3,7 +3,7 @@
   "season": 2014,
   "team": "1619",
   "team_name": "Up-A-Creek Robotics",
-  "robot_name": null,
+  "robot_name": "Compositron",
   "variant": null,
   "sources": {
     "s1": {
@@ -28,6 +28,18 @@
       "publisher": "mott on Chief Delphi",
       "title": "Team 1619 in 2014. A large black disc sits between side plates below a short row of green wheels.",
       "url": "https://www.chiefdelphi.com/t/pic-team-1619-presents-compositron/135965",
+      "read": "2026-12-30"
+    },
+    "build3": {
+      "title": "Compositron design notes, post 3",
+      "url": "https://www.chiefdelphi.com/t/pic-team-1619-presents-compositron/135965/3",
+      "publisher": "mott, Team 1619 on Chief Delphi",
+      "read": "2026-12-30"
+    },
+    "build6": {
+      "title": "Compositron design notes, post 6",
+      "url": "https://www.chiefdelphi.com/t/pic-team-1619-presents-compositron/135965/6",
+      "publisher": "mott, Team 1619 on Chief Delphi",
       "read": "2026-12-30"
     }
   },
@@ -79,6 +91,194 @@
           "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
+    },
+    {
+      "name": "Drivebase",
+      "type": "drop-center tank treads",
+      "does": [
+        "drive"
+      ],
+      "pieces": [],
+      "serves": [
+        "mobility"
+      ],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Four CIM motors drive a two-speed, four-axle tread system. The team selected the gearing for acceleration over about 20 feet.",
+          "basis": "team",
+          "src": [
+            "build3",
+            "build6"
+          ]
+        },
+        {
+          "text": "The tread also transmits drive power. Losing it disables that side. The team reports a belt failure in Utah quarterfinal 1, match 1.",
+          "basis": "team",
+          "src": [
+            "build6"
+          ]
+        },
+        {
+          "text": "High gear ratio",
+          "basis": "team",
+          "src": [
+            "build6"
+          ],
+          "value": 7.1,
+          "unit": ":1"
+        },
+        {
+          "text": "Low gear ratio",
+          "basis": "team",
+          "src": [
+            "build3"
+          ],
+          "value": 15.3,
+          "unit": ":1"
+        },
+        {
+          "text": "Approximate high gear floor speed reported by the team, load unspecified",
+          "basis": "team",
+          "src": [
+            "build6"
+          ],
+          "value": 12,
+          "unit": "ft/s"
+        },
+        {
+          "text": "Approximate robot weight, battery and bumper inclusion unspecified",
+          "basis": "team",
+          "src": [
+            "build3"
+          ],
+          "value": 110,
+          "unit": "lb"
+        },
+        {
+          "text": "Approximate wheelbase",
+          "basis": "team",
+          "src": [
+            "build3"
+          ],
+          "value": 22,
+          "unit": "in"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "facts": [
+            0,
+            1
+          ],
+          "reason": "Team design and failure report. The floor speed has no documented test method."
+        },
+        "metrics": [
+          {
+            "id": "gear-ratio",
+            "fact": 2
+          },
+          {
+            "id": "gear-ratio",
+            "fact": 3
+          },
+          {
+            "id": "drive-gear-spec",
+            "fact": 4
+          },
+          {
+            "id": "robot-weight",
+            "fact": 5
+          }
+        ]
+      }
+    },
+    {
+      "name": "Ball launcher",
+      "type": "fiberglass spring catapult",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [
+        "high-goal"
+      ],
+      "design_types": [
+        {
+          "id": "catapult",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "text": "A 775 motor draws back the fiberglass flat springs. A limit switch senses the reset position and an optical sensor checks for a ball before firing.",
+          "basis": "team",
+          "src": [
+            "build3"
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "facts": [
+            0
+          ],
+          "reason": "Team account of the mechanism and interlocks. No timed shot sequence supplied."
+        }
+      }
+    },
+    {
+      "name": "Centering collector",
+      "type": "pneumatic roller pickup",
+      "does": [
+        "acquire",
+        "position"
+      ],
+      "facts": [
+        {
+          "text": "A pneumatic collector retracts with the ball gripped. Four mecanum wheels center it. The collector uses a BAG motor and planetary gearbox, with reed switches to track the cylinder positions.",
+          "basis": "team",
+          "src": [
+            "build3"
+          ]
+        }
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "facts": [
+            0
+          ],
+          "reason": "Team build description. The capture width and pickup speed are unmeasured."
+        },
+        "patterns": [
+          {
+            "id": "roller-intake",
+            "facts": [
+              0
+            ]
+          }
+        ],
+        "problems": [
+          {
+            "id": "center-piece",
+            "facts": [
+              0
+            ]
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -102,7 +302,8 @@
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Team build description and follow-up on the Utah tread failure"
   ],
   "results": {
     "division": null,

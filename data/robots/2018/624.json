@@ -29,6 +29,12 @@
       "title": "Team 624 in 2018. Two green rows of small wheels project through the blue bumper gap below a tall mast.",
       "url": "https://i.imgur.com/30nK9OMl.jpg",
       "read": "2026-12-30"
+    },
+    "film22": {
+      "publisher": "Team 624 video linked by The Blue Alliance",
+      "title": "CRyptonite 2018 PaCRat",
+      "url": "https://www.youtube.com/watch?v=SCsFNxDFm5s&t=22s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -79,6 +85,37 @@
           "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
+    },
+    {
+      "name": "Raised cube approach",
+      "type": "Elevated cube carrier",
+      "does": [
+        "position",
+        "retain"
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "At 0:22.15–0:23.35 the robot moves a raised cube toward the near edge of a wooden scale plate already holding a cube.",
+          "basis": "observer",
+          "src": [
+            "film22"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The tool carries a cube at scale height. A camera cut prevents timing the full placement."
+        }
+      }
     }
   ],
   "decisions": [],
@@ -94,6 +131,13 @@
         "kind": "robot-photo",
         "img": "https://i.imgur.com/30nK9OMl.jpg",
         "hero": true
+      },
+      {
+        "what": "CRyptonite 2018 PaCRat",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=SCsFNxDFm5s&t=22s",
+        "state": "opened",
+        "src": "film22"
       }
     ],
     "documents": [],
@@ -102,7 +146,8 @@
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Time-indexed playback of CRyptonite 2018 PaCRat"
   ],
   "results": {
     "division": "Newton",

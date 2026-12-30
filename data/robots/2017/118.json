@@ -41,6 +41,18 @@
       "url": "https://ccisdrobonauts.org/?p=robots",
       "publisher": "ccisdrobonauts.org",
       "read": "2026-12-30"
+    },
+    "video1": {
+      "title": "Team 118 Robonauts 2017 (2017-02-23)",
+      "publisher": "Justin Ridley",
+      "url": "https://www.youtube.com/watch?v=x6CtdZ91qzI&t=36s",
+      "read": "2026-12-30"
+    },
+    "video2": {
+      "title": "Team 118 Robonauts 2017 (2017-02-23)",
+      "publisher": "Justin Ridley",
+      "url": "https://www.youtube.com/watch?v=x6CtdZ91qzI&t=124s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -92,6 +104,70 @@
           "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
+    },
+    {
+      "name": "Gear pickup",
+      "type": "front roller and upright pocket",
+      "does": [
+        "acquire",
+        "retain"
+      ],
+      "pieces": [
+        "gear"
+      ],
+      "serves": [
+        "rotor"
+      ],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Demo at 0:36–0:38 shows a flat gear rotating upright over the low white roller between the split bumpers.",
+          "basis": "observer",
+          "src": [
+            "video1"
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Demo footage shows this action in one sequence. It cannot establish repeatability or a success rate."
+        }
+      }
+    },
+    {
+      "name": "Fuel collection",
+      "type": "low roller",
+      "does": [
+        "acquire",
+        "transfer"
+      ],
+      "facts": [
+        {
+          "text": "Demo at 2:04–2:06 shows 118 driving through a cluster of loose fuel balls. Balls pass over the low roller and accumulate behind the front opening.",
+          "basis": "observer",
+          "src": [
+            "video2"
+          ]
+        }
+      ],
+      "pieces": [
+        "fuel"
+      ],
+      "serves": [],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Demo footage shows this action in one sequence. It cannot establish repeatability or a success rate."
+        }
+      }
     }
   ],
   "decisions": [],
@@ -130,7 +206,8 @@
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Time-indexed review of team-season footage linked by The Blue Alliance"
   ],
   "results": {
     "division": "Newton",
