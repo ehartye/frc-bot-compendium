@@ -28,6 +28,8 @@ python -m http.server 8765 --bind 127.0.0.1 --directory dist
 
 Visit [the local workbench](http://127.0.0.1:8765/workbench/). All calculations and searches run in the browser. The local build needs HTTP for modules and JSON. Only serve `dist/`. Keep private studies outside it.
 
+Open **Start here** to choose a fresh mechanism or run a saved example search. **Intake calibration** opens historical model checks. **Arm response** and **Elevator base** open the matching evidence. These searches replace the target and companion bands while keeping the design, pins and filters. Restrictive filters can hide example robots. Export before switching mechanisms or resetting.
+
 Use the persistent section links to move between inputs, trade studies, model checks, evidence and pinned comparisons. Open **?** beside an input for units and effects. Each section has help for interpreting results and recovering from errors.
 
 1. **Model a shot.** In Shooter, compare the 45° and 55° cases at 4 m range and 2 m rise. At 45° the shot reaches the apex at the target. Inspect descending entry, wheel recovery and the warning for each case. Change inputs with sliders, arrow keys or numbers. Choosing another family starts a fresh example.
@@ -39,7 +41,7 @@ Use the persistent section links to move between inputs, trade studies, model ch
 
 ## Historical model checks
 
-In the [workbench](https://ehartye.github.io/frc-bot-compendium/workbench/), open **Check models** and choose **Try intake · 175 ± 5 rad/s**. Two of three later readings from team 6328 fall inside the band. The raw estimate places one inside and the fitted estimate places two inside. Narrow the margin to 1 rad/s and inspect each decision. Even though the fit gets the original band decisions right, its average speed error increased.
+In the [workbench](https://ehartye.github.io/frc-bot-compendium/workbench/), open **Start here** and choose **Intake calibration** (175 ± 5 rad/s). Two of three later readings from team 6328 fall inside the band. The raw estimate places one inside and the fitted estimate places two inside. Narrow the margin to 1 rad/s and inspect each decision. Even though the fit gets the original band decisions right, its average speed error increased.
 
 ```sh
 python -B tools/calibration.py --before 2026 --grades ABC

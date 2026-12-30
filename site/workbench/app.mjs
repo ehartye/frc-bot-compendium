@@ -1,6 +1,6 @@
 import {guidance,outputs,explain} from "./help.mjs";
 import {criteria,compareTrade} from "./trade.mjs";
-import {checks, bandCounts, restore, ranked, compare, matchMetrics, metricMatch, defaultTolerance, hardware, siblings, bands, spans} from "./state.mjs";
+import {checks, bandCounts, restore, ranked, compare, matchMetrics, metricMatch, defaultTolerance, hardware, siblings, bands, spans, exampleQueries, exampleFilters} from "./state.mjs";
 import {calculate, mountPhysics} from "../physics.mjs";
 
 const $ = id => document.getElementById(id);
@@ -65,7 +65,7 @@ function preset(kind) {
 function render() {
   const {scenario:s,study} = state;
   for (const b of $("families").children) b.setAttribute("aria-pressed",b.textContent === s.mechanism);
-  $("study").textContent = study ? study.candidate+" · "+study.stage : "Choose a mechanism to load a fresh example.";
+  $("study").textContent = study ? study.candidate+" · "+study.stage : "Current design · "+label(s.mechanism);
   controls();
   physics();
   results();
@@ -751,6 +751,7 @@ function navigation() {
     const a = event.target.closest('a[href^="#"]');
     if (!a || !$(a.hash.slice(1))) return;
     event.preventDefault();
+    if (a.hash==="#examples") $("examples").open = true;
     jumpTo($(a.hash.slice(1)));
   });
   new ResizeObserver(()=>{
@@ -769,7 +770,8 @@ async function start() {
   // save or share it as though it represented the unfinished edit.
   const guard = () => {
     const invalid = !!$("workspace").querySelector('[aria-invalid="true"]');
-    for (const id of ["share","export","request","single-axis","example-check"]) $(id).disabled = invalid;
+    for (const id of ["share","export","request","single-axis"]) $(id).disabled = invalid;
+    for (const b of $("queries").children) b.disabled = invalid;
     $("validation").hidden = !invalid;
     if (invalid) $("url").hidden = true;
   };
@@ -777,12 +779,19 @@ async function start() {
     attributes:true,attributeFilter:["aria-invalid"],childList:true,subtree:true
   });
   for (const kind in db.presets) button($("families"),kind,()=>preset(kind));
-  $("example-check").onclick = ()=>{
-    const filters = {...state.filters,metric:"roller-angular-speed",target:175,margin:5};
-    delete filters.extra;
-    load({...state,filters});
-    $("checks").scrollIntoView();
-  };
+  for (const query of exampleQueries) {
+    const b = button($("queries"),query.name,()=>{
+      state.filters = exampleFilters(state.filters,query);
+      notify();
+      controls();
+      results();
+      jumpTo($(query.section));
+    });
+    const {metric,target,margin,extra} = query.band;
+    const values = [target,...Object.values(extra ?? {}).map(axis=>axis.target)];
+    el(b,"span",values.join(" × ")+" ± "+margin+" "+db.metrics[metric].unit);
+    el(b,"small",query.detail);
+  }
   $("open").onclick = ()=>$("file").click();
   $("file").onchange = async event=>{
     const file = event.target.files[0];

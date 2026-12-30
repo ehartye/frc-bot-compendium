@@ -9,8 +9,8 @@
       <button id="share">Copy link</button>
     </div>
   </header>
-  <details class="wb-help"><summary>How to start, save and share</summary>
-    <p>Choose an example, edit the inputs, then compare gearing in Trade study. Check models tests historical estimates. Find evidence searches other robots. Pin up to three and open Compare. Switching examples or resetting replaces edits and pins. Export first to keep a copy.</p>
+  <p class="wb-intro">Start with the loaded design. Change an <strong>input</strong> and watch the chart, then compare motors and gearing in <strong>Trade study</strong>. Use <strong>Find evidence</strong> to see what teams built. Pin up to three robots to <strong>Compare</strong>.</p>
+  <details class="wb-help"><summary>How to save, share and import</summary>
     <p>Export study saves your private task, assumptions, pins, trade decision and any candidate identity. Set Before year under Find evidence for Agent FRC. Save fit JSON keeps just the task request and model. Import a request, study or design report up to 4 MiB to recalculate locally. Preliminary review also needs the original concept report.</p>
     <p>Copy link includes your inputs, search, pins and trade settings. It leaves out the candidate and decision. Anyone with the link can read the included values. Verify sources before using them. A highlighted error pauses saving until fixed.</p>
   </details>
@@ -23,12 +23,18 @@
   <noscript>Enable JavaScript to calculate and search. You can also browse the robot pages by season.</noscript>
   <input id="url" aria-label="Shareable link" readonly hidden>
   <div id="workspace" hidden>
-    <div id="families" role="group" aria-label="Load example"></div>
+    <details open id="examples">
+      <summary>Start here · Example models and searches</summary>
+      <p><strong>Start a fresh model</strong> · Switching or resetting clears your edits and pins. Export first to keep a copy.</p>
+      <div id="families" role="group" aria-label="Load example"></div>
+      <p><strong>Search historical robots</strong> · Replace only the search targets. Your design, pins and filters stay in place.</p>
+      <div id="queries" role="group" aria-label="Example searches"></div>
+    </details>
     <div class="wb-row"><span id="study"></span><button id="reset">Reset example</button></div>
     <nav class="wb-nav" aria-label="Workbench sections">
       <span id="active-design"></span>
       <a href="#physics">Inputs</a><a href="#trade">Trade study</a><a href="#checks">Check models</a><a href="#search">Find evidence</a><a href="#compare" id="jump">Compare (0)</a>
-      <a href="#files">Files ↑</a>
+      <a href="#files">Start / files ↑</a>
     </nav>
     <div id="physics"></div>
     <section id="trade">
@@ -38,10 +44,10 @@
     </section>
     <section id="checks">
       <div class="wb-kicker">Historical performance</div>
-      <div class="wb-row"><h2>Check models</h2><button id="example-check">Try intake · 175 ± 5 rad/s</button></div>
-      <small class="muted">Try intake replaces the search target and companion bands. Your model, pins and evidence filters stay in place.</small>
+      <h2>Check models</h2>
+      <small class="muted">Compare historical predictions with recorded trials. This checks a past robot, not your design. <a href="#examples">Browse example searches ↑</a></small>
       <details class="wb-help"><summary>Which model am I checking?</summary>
-        <p>These are archive trials, independent of your proposal. Try intake sets a roller speed target of 175 radians per second with 5 on either side. A reading of 178 is inside. Use the smaller or larger tolerance to see how decisions change.</p>
+        <p>The intake calibration example uses 175 ± 5 radians per second. A reading of 178 is inside. Halve the tolerance and it falls outside. Watch how the trial counts change.</p>
         <p>Observed comes from a recorded trial. Modeled uses historical assumptions. Corrected applies a multiplier learned from earlier trials. Held-out trials test that multiplier on later readings. Lower mean absolute error means closer predictions on average. A better count inside the band can hide larger errors. Inspect each trial before drawing conclusions.</p>
       </details>
       <p id="check-scope"></p>

@@ -5,6 +5,15 @@
 .wb-head { justify-content: space-between; gap: 1.25rem; margin-bottom: 1.35rem; }
 .wb-tools button, .wb-nav button, #families button, .bench section button { font: 700 .94rem var(--body); border-radius: .48rem; padding: .55rem .85rem; cursor: pointer; border: 1px solid var(--line); color: var(--ink); background: var(--night); }
 #families { padding: .3rem; background: var(--night); border-radius: .7rem; gap: .2rem; }
+.wb-intro { max-width:85ch; margin:0 0 .5rem; }
+#examples { margin:.8rem 0; border-block:1px solid var(--line); padding:.65rem 0; }
+#examples summary { cursor:pointer; font-weight:700; color:var(--gold); }
+#examples p { margin:.7rem 0 .35rem; font-size:.91rem; color:var(--ink-soft); }
+#examples strong { color:var(--ink); }
+#queries { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap:.5rem; }
+#queries button { background:var(--night); color:var(--ink); border:1px solid var(--line); border-radius:.55rem; padding:.7rem; font:700 1rem var(--body); text-align:left; cursor:pointer; }
+#queries span { display:block; color:var(--gold); font:500 .88rem var(--mono); margin:.25rem 0; }
+#queries small { font-weight:500; color:var(--ink-soft); }
 #families button { flex: 1; font-size: 1rem; text-transform: capitalize; border-color: transparent; }
 #families [aria-pressed=true], #share { background: var(--gold); color: var(--night); }
 .bench button:hover { filter: brightness(1.22); text-decoration: underline; }
