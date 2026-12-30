@@ -51,7 +51,8 @@ for (const [kind,[,,direction,limit]] of Object.entries(criteria)) {
 }
 
 
-import {exampleProject,synthesis,grids} from '../site/workbench/project.mjs';
+import {exampleProject,synthesis,grids,descending,rejectionGroups} from '../site/workbench/project.mjs';
+import {shotHeight} from '../site/workbench/scalar.mjs';
 for (const kind of Object.keys(criteria)) {
   const scenario = JSON.parse(readFileSync('docs/fit/'+kind+'.json'));
   const project = exampleProject(scenario);
@@ -77,6 +78,19 @@ for (const kind of Object.keys(criteria)) {
     assert.equal(report.eligible,52);
     assert.equal(angles([55,65]).rows.length,128);
     assert.equal(angles([55,65]).eligible,52);
+    for (const [sample,total,down,energy,speed] of [[report,140,64,72,68],[angles([55,65]),76,0,48,40]]) {
+      const {rejected,reasons}=rejectionGroups(kind,sample.rows);
+      assert.equal(rejected.length,total);
+      assert.equal(reasons.get(descending).size,down);
+      assert.equal([...reasons].find(([key])=>key.startsWith('Flywheel'))[1].size,energy);
+      assert.equal([...reasons].find(([key])=>key.startsWith('Required speed'))[1].size,speed);
+      for (const row of sample.rows) {
+        const angle=row.inputs.angle_deg, {distance_m:d,rise_m:h}=scenario.task;
+        assert.equal(reasons.get(descending).has(row),angle===40);
+        assert.equal(shotHeight(scenario.task,angle,d),h);
+        assert.equal(shotHeight(scenario.task,angle,d-.01)>h,row.outputs.entry_down_deg>0);
+      }
+    }
     assert.equal(angles([40,50,55,65]).rows.length,256);
     assert.throws(()=>angles([40,50,55,65,75]),/320 combinations/);
     assert(report.rows.some(r=>r.outputs.entry_down_deg<0 && r.status==='rejected'));

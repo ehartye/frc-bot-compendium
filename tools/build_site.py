@@ -216,26 +216,19 @@ def local_preview():
             year, team = robot["season"], robot["team"]
             references.append(f'<a href="{year}/{team}/">{year} · {team}</a>')
     links = " ".join(references)
-    return f"""<aside id="local" aria-labelledby="local-heading">
-<div class="local-drawing">
-<svg viewBox="0 0 280 134" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M12 121h239M55 96h154v14H55zM62 95l68-73h45l33 73M130 22l-3 73M178 96l-6-73"/>
-  <path d="M55 91H28l54-19 35-39q18-24 39-7" stroke-width="7"/>
-  <g fill="var(--night)"><circle cx="40" cy="77" r="14"/><circle cx="143" cy="36" r="24"/>
-  <circle cx="81" cy="107" r="14"/><circle cx="186" cy="107" r="14"/></g>
-  <path d="M134 24l18 24m3-21-24 18M33 77h14m-7-7v14"/>
-  <path d="M17 105Q103 108 128 78T265 11" stroke="var(--gold)" stroke-dasharray="4 7"/>
-  <g fill="var(--gold)" stroke="var(--night)"><circle cx="18" cy="105" r="14"/><circle cx="124" cy="82" r="14"/><circle cx="219" cy="28" r="14"/></g>
-</svg>
-<span>Roller intake + flywheel launcher</span>
-</div>
-<div class="local-copy"><span>Local compendium · Sample search</span>
-<h2 id="local-heading">Who built both?</h2>
-<p>Of {report["corpus"]["robots_considered"]} robot records before {request["before"]}, <strong>{count} list both mechanisms</strong>. Explore a few here, then try your own combination locally. Check fit and performance separately.</p>
-<div class="local-examples">{links}</div></div>
-<div class="local-setup"><h3>Run it on your computer</h3>
-<p>Check whole robots with Python 3.14+. Add optional semantic search or connect Agent FRC for private design reviews.</p>
-<a href="https://github.com/ehartye/frc-bot-compendium#run-the-local-compendium">Get the files and run this search →</a></div>
+    return f"""<button type="button" id="local" popovertarget="local-tools" hidden>
+<span aria-hidden="true">&gt;_</span> More features with local install</button>
+<aside id="local-tools" popover aria-labelledby="local-heading" hidden>
+<button type="button" popovertarget="local-tools" popovertargetaction="hide" autofocus>Close</button>
+<h2 id="local-heading">Local tools</h2>
+<ul>
+<li>Run custom whole-robot searches by game piece and mechanism combination.</li>
+<li>Search an offline SQLite index or add semantic search.</li>
+<li>Measure STEP and GLB files with optional CAD packages.</li>
+</ul>
+<a class="local-readme" href="https://github.com/ehartye/frc-bot-compendium#run-the-local-compendium">Setup instructions in the README →</a>
+<p>Try the roller intake and flywheel launcher example with Python 3.14+. Of {report["corpus"]["robots_considered"]} robots before {request["before"]}, {count} list both mechanisms. Check fit and performance separately.</p>
+<div class="local-examples">{links}</div>
 </aside>"""
 
 
@@ -254,8 +247,10 @@ def home():
                     if type_id in available)
     span = f"{min(SS)} to {max(SS)}"
     body = f"""<div class="lead"><h1>Pick a bumper</h1><p>Explore FRC robots from {span}. See what teams built, what they gave up, and where they published CAD, pictures, binders, and code. <a href="types/">Browse by design type</a> to find similar designs across seasons.</p></div>
+<div class="home-tools">
 <a class="bench-link" href="workbench/">Open the engineering workbench → <span>Model a mechanism, rank hardware and compare team evidence in your browser.</span></a>
 {local_preview()}
+</div>
 <h2 id="find">Find a design example</h2>
 <p>Pin up to three mechanisms across seasons to compare their evidence and tradeoffs.</p>
 <form class="finder"><input name="q" type="search" placeholder="align without stopping" aria-label="What are you trying to do?"><select name="fn" aria-label="Job"><option value="">Any job</option>{opts}</select><select name="kind" aria-label="Design type"><option value="">Any design type</option>{kinds}</select><select name="season" aria-label="Season"><option value="">Any season</option>{ys}</select>

@@ -28,13 +28,13 @@ python -m http.server 8765 --bind 127.0.0.1 --directory dist
 
 Visit [the local workbench](http://127.0.0.1:8765/workbench/). All calculations and searches run in the browser. The local build needs HTTP for modules and JSON. Only serve `dist/`. Keep private studies outside it.
 
-**Learn how it works.** Try the Shooter example. In **Compare**, check why 40° shots fail. In **Design**, uncheck 40° and watch the preview drop from 192 combinations to 128. Choose **Apply and compare**. Why do the same 52 still pass?
+**[Learn how it works](docs/workbench.md#learn-how-it-works).** Predict what happens if you leave out a launch angle. Run the Shooter experiment, inspect a failed check and slide the piece along its flight path. Try another mix and open it in **Design** or **Compare** in a new tab. Your study and pending edits stay in the original tab.
 
 **[Review a decision](docs/workbench.md#review-a-decision).** Shortlist three cases in Compare. Use **Compare motors** to vary just the count. Inspect the first rejection and return directly. Before changing a decision, cancel or save the original study and apply the edit. Check `node scripts/design-fit.mjs capabilities` from Agent FRC 0.216.0 before exchanging private studies.
 
 **Research a design question.** Start with a measurable requirement such as recovery within 0.33 seconds. [Find evidence, compare hardware and plan a test](docs/workbench.md#design-inputs). Keep a private **Export study** file for [Agent FRC review](docs/workbench.md#guided-hardware-search).
 
-Use **Define** to choose a fresh mechanism or **Start here** to run a saved example search. **Intake calibration** opens historical model checks. **Arm response** and **Elevator base** open the matching evidence. These searches replace the target and companion bands while keeping the design, pins and filters. Restrictive filters can hide example robots. Export before switching mechanisms or resetting.
+Use **Define** to choose a fresh mechanism. **Help** groups example searches, file handling and compatibility guidance. **Intake calibration** opens historical model checks. **Arm response** and **Elevator base** open the matching evidence. These searches replace the target and companion bands while keeping the design, pins and filters. Restrictive filters can hide example robots. Export before switching mechanisms or resetting.
 
 **Define** sets a task and performance limits. **Research** finds precedents. **Design** varies hardware. **Compare** ranks eligible options and shows pins. **Test** records the prototype plan and evidence. **Decide** preserves the trade-off and open risks. Move freely between them.
 
@@ -60,7 +60,7 @@ In **Design**, expand **Adjust a model** to use the original model controls. Ope
 
 ## Historical model checks
 
-In the [workbench](https://ehartye.github.io/frc-bot-compendium/workbench/), open **Start here** and choose **Intake calibration** (175 ± 5 rad/s). Two of three later readings from team 6328 fall inside the band. The raw estimate places one inside and the fitted estimate places two inside. Narrow the margin to 1 rad/s and inspect each decision. Even though the fit gets the original band decisions right, its average speed error increased.
+In the [workbench](https://ehartye.github.io/frc-bot-compendium/workbench/), open **Help** and choose **Intake calibration** (175 ± 5 rad/s). Two of three later readings from team 6328 fall inside the band. The raw estimate places one inside and the fitted estimate places two inside. Narrow the margin to 1 rad/s and inspect each decision. Even though the fit gets the original band decisions right, its average speed error increased.
 
 ```sh
 python -B tools/calibration.py --before 2026 --grades ABC
@@ -93,7 +93,9 @@ The static site loads `data/search.json` on demand and fetches the selected seas
 
 ## Run the local compendium
 
-The [online workbench](https://ehartye.github.io/frc-bot-compendium/workbench/) already models mechanisms, ranks hardware and compares evidence. To try the [homepage whole-robot search](https://ehartye.github.io/frc-bot-compendium/#local) on your computer, [download the repository](https://github.com/ehartye/frc-bot-compendium/archive/refs/heads/main.zip), unzip it and open a terminal in the folder containing `tools`. With Python 3.14 or newer, run this command in a POSIX shell or Command Prompt. No database build or additional packages are needed.
+The [online workbench](https://ehartye.github.io/frc-bot-compendium/workbench/) already models mechanisms, ranks hardware and compares evidence. On the [public homepage](https://ehartye.github.io/frc-bot-compendium/#local), **More features with local install** lists command-line tools and links to a sample. Local and LAN copies omit this prompt.
+
+To try the whole-robot search on your computer, [download the repository](https://github.com/ehartye/frc-bot-compendium/archive/refs/heads/main.zip), unzip it and open a terminal in the folder containing `tools`. With Python 3.14 or newer, run this command in a POSIX shell or Command Prompt. No database build or additional packages are needed.
 
 ```sh
 python -B -X utf8 tools/discovery.py archetypes --json < docs/pickup-shot.json

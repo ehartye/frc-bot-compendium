@@ -1,4 +1,4 @@
-import {valid,rad} from "./workbench/scalar.mjs";
+import {valid,rad,shotHeight} from "./workbench/scalar.mjs";
 import {outputs} from "./workbench/help.mjs";
 // Keep equations and domain notes aligned with tools/envelopes.py.
 import {COMMON,NEEDS,FIELDS,calculate} from "./workbench/envelope.mjs";
@@ -83,8 +83,8 @@ function draw(host,kind,t,{inputs:p,outputs:o,gaps}) {
     metric('Entry ↓',o.entry_down_deg,'°');
     metric('Recovery',o.recovery_s,'s');
     if (o.flight_s) {
-      const d=t.distance_m, slope=Math.tan(p.angle_deg*rad);
-      const path=x=>slope*x-(slope*d-t.rise_m)*(x/d)**2;
+      const d=t.distance_m;
+      const path=x=>shotHeight(t,p.angle_deg,x);
       plot(host,'Flight to target','Range (m)','Rise (m)',d,[['Path',path],['Target height',()=>t.rise_m]],0,o.max_height_to_target_m);
       const minimum = Math.max(0,Math.atan(2*t.rise_m/d)/rad);
       note('Descending entry requires launch above '+fmt(minimum)+'°. Speed margin '+fmt(o.speed_margin_m_s)+' m/s. '+

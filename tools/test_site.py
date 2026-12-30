@@ -21,6 +21,9 @@ class PublicSearch(unittest.TestCase):
         check = result["proposal_checks"][0]
         self.assertEqual(check["co_packaging_status"], "supported_single_robot")
         html = build_site.local_preview()
+        self.assertIn('id="local" popovertarget="local-tools" hidden', html)
+        self.assertIn('id="local-tools" popover aria-labelledby="local-heading"', html)
+        self.assertIn('More features with local install', html)
         self.assertIn(f'{check["single_robot_mechanism_matches"]} list both mechanisms', html)
         for item in check["supporting_robots"][:3]:
             self.assertIn('href="' + item["id"].replace("-", "/") + '/"', html)

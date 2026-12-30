@@ -16,6 +16,31 @@ class Workbench(unittest.TestCase):
     def setUpClass(cls):
         cls.db = workbench.catalog(build_site.EXAMPLES, build_site.SS)
 
+    def test_lesson_opens_only_public_shooter_combinations(self):
+        self.browser("""
+            import {lessonRequest} from "./site/workbench/learn.mjs";
+            import {synthesis} from "./site/workbench/project.mjs";
+            import {calculate} from "./site/workbench/envelope.mjs";
+            const original=structuredClone(db.presets.shooter);
+            const open=query=>lessonRequest(query,db.presets.shooter);
+            for (const section of ["design","compare"]) {
+              for (const [angles,eligible] of [["55,65",52],["40",0],["40,65",26]]) {
+                const request=open("?open="+section+"&angles="+angles+"&candidate=PRIVATE&pins=1");
+                assert.equal(request.section,section);
+                const {scenario,project,pins,study}=restore(request.study,db);
+                assert.deepEqual(pins,[]);
+                assert.equal(study,undefined);
+                assert.deepEqual(project.axes.angle_deg,angles.split(",").map(Number));
+                assert.equal(synthesis(scenario,project,calculate).eligible,eligible);
+                scenario.task.rise_m=9;
+              }
+            }
+            assert.deepEqual(db.presets.shooter,original);
+            for (const angles of ["","40,40","40,50","-1","55,65,","99","<script>"])
+              assert.equal(open("?open=design&angles="+angles),undefined);
+            assert.equal(open("?open=decide&angles=40"),undefined);
+        """)
+
     def test_shortlist_tracks_hardware_across_grid_changes(self):
         self.browser("""
             import {exampleProject,synthesis} from "./site/workbench/project.mjs";
