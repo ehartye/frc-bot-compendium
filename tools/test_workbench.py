@@ -168,6 +168,28 @@ class Workbench(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         return json.loads(result.stdout or "null")
 
+    def test_search_targets_follow_requirements_without_changing_the_model(self):
+        self.browser("""
+            import {searchTask} from "./site/workbench/state.mjs";
+            import {calculate} from "./site/workbench/envelope.mjs";
+            const scenario=structuredClone(db.presets.shooter);
+            const original=structuredClone(scenario);
+            const doc={schema:"workbench/v1",scenario,filters:{targets:{distance_m:3}}};
+            const recovered=restore(JSON.parse(JSON.stringify(doc)),db);
+            assert.equal(searchTask(scenario,{}).distance_m,scenario.task.distance_m);
+            assert.equal(searchTask(scenario,recovered.filters).distance_m,3);
+            const effective={...scenario,task:{...scenario.task,distance_m:3}};
+            const scores=state=>ranked(state,db).map(h=>[h.row.id,h.score]);
+            assert.deepEqual(scores(recovered),scores({scenario:effective,filters:{}}));
+            assert.deepEqual(scenario,original);
+            assert.deepEqual(calculate(recovered.scenario),calculate(original));
+            scenario.task.distance_m=5;
+            assert.equal(searchTask(scenario,recovered.filters).distance_m,3);
+            assert.equal(searchTask(scenario,{}).distance_m,5);
+            for (const targets of [{shape:2},{distance_m:-1},{distance_m:"3"},{bogus:1},null])
+              assert.throws(()=>restore({...doc,filters:{targets}},db));
+        """)
+
     def test_field_help_covers_catalog_and_preserves_error_descriptions(self):
         self.browser("""
             import {guidance} from "./site/workbench/help.mjs";
@@ -180,7 +202,7 @@ class Workbench(unittest.TestCase):
             assert.match(goals.turret,/start delay.*time to turn/);
             const nodes=[];
             globalThis.document={createElement:()=>({setAttribute(){}}),body:{append:n=>nodes.push(n)}};
-            const input=()=>({dataset:{},refs:"error",
+            const input=()=>({dataset:{},refs:"error",closest(){return null},
               getAttribute(){return this.refs},setAttribute(k,v){this.refs=v}});
             const a=input(), b=input();
             describe(a,goals.turret);

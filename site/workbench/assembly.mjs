@@ -133,7 +133,7 @@ export function assembly(db,current,{el,button,link,select,download,fmt}) {
     save.disabled=true;
     $("robot-error").textContent="";
     if (!robot) {
-      inputs.textContent="Start with a plotted mechanism or load the three-part example.";
+      inputs.textContent="Capture the plotted mechanism to start a robot layout.";
       return;
     }
     let r;
@@ -211,5 +211,5 @@ export function assembly(db,current,{el,button,link,select,download,fmt}) {
     }
   }
   render();
-  return {refresh,open,snapshot:()=>structuredClone(robot)};
+  return {refresh,open,validate:screen,reset(){robot=undefined;render();},snapshot:()=>structuredClone(robot)};
 }

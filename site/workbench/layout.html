@@ -3,19 +3,38 @@
 <div class="bench">
   <header id="files" class="wb-head">
     <div class="wb-title">
-      <div><div class="wb-kicker">Engineering</div><h1>Workbench</h1></div>
+      <div><div class="wb-kicker" id="project-title">Engineering</div><h1>Workbench</h1></div>
       <!-- local-preview -->
     </div>
     <div class="wb-tools">
-      <button id="open">Import</button><input type="file" accept=".json" id="file" hidden>
-      <button id="export">Export study</button><button id="request">Save fit JSON</button>
+      <button id="projects" aria-haspopup="dialog">Projects</button><button id="save-project">Save project</button>
+      <button id="export">Export study</button>
       <button id="share">Copy link</button>
     </div>
   </header>
+  <dialog id="library" class="sheet trade-box impact" aria-labelledby="library-title">
+    <div class="wb-row"><h2 id="library-title">Projects</h2><button id="close-library">Close</button></div>
+    <form id="new-project">
+      <label>Project name<input id="project-name" required maxlength="80" placeholder="e.g. Practice field launcher"></label>
+      <label>Mechanism<select id="project-kind"></select></label>
+      <p>Start with editable task and hardware values. Check them against your own requirements.</p>
+      <div class="wb-tools"><button>Create project</button><button id="save-copy" type="button">Save current as</button></div>
+    </form>
+    <p id="project-error" role="alert" class="wb-error"></p>
+    <h3>Saved in this browser</h3>
+    <div id="project-list"></div>
+    <p>Use Save project after editing. Clearing site data removes local saves. Download a backup to move between devices or sites.</p>
+    <label hidden><input type="checkbox" id="keep-layout"> Keep this robot layout when loading a mechanism study</label>
+    <div class="wb-tools">
+      <button id="open">Load file</button><input type="file" accept=".json" id="file" hidden>
+      <button id="backup">Download project</button><button id="request">Save fit JSON</button>
+      <button id="samples">Browse samples</button>
+    </div>
   <div id="cad-handoff" hidden>
-    <p>Export study keeps every axis. Agent FRC 0.210.0 accepts only the primary CAD filter. Set Before year to the design season for handoff.</p>
-    <div class="wb-tools"><button id="single-axis"></button></div>
+    <p id="handoff-note"></p>
+    <div class="wb-tools"><button id="single-axis">Export for Agent FRC</button></div>
   </div>
+  </dialog>
   <p id="notice" role="status">Loading public evidence…</p>
   <p id="validation" role="alert" hidden>Apply or undo pending edits and fix highlighted inputs before saving. Calculations and results show the last valid values.</p>
   <noscript>Enable JavaScript to calculate and search. You can also browse the robot pages by season.</noscript>
@@ -32,18 +51,18 @@
       <details class="wb-help" id="start-here" name="route">
         <summary>Help</summary>
         <div class="help-body">
-          <h3>Try a search in your current project</h3>
+          <div class="sample-only"><h3>Try a search in your current project</h3>
           <p>These searches change only the measurements you’re looking for and their tolerances. Your design and pins stay in place.</p>
-          <div id="queries" role="group" aria-label="Example searches"></div>
+          <div id="queries" role="group" aria-label="Example searches"></div></div>
           <h3>Explore the workbench</h3>
-          <p>Start a sample project in Define or edit the task there. Research finds similar robots. Design lets you try hardware and check the model. Compare shows trade-offs and pinned evidence. Test compares measurements with predictions. Decide records your choice and risks. Robot combines selected cases into one scoring cycle.</p>
+          <p>Use Projects to create a study or load a file. Set requirements in Define. Research finds similar robots. Design sets hardware limits. Compare shows trade-offs and pinned evidence. Test compares measurements with predictions. Decide records your choice and risks. Robot combines selected cases into one scoring cycle.</p>
           <div class="help-topics">
             <div><h3>Check Agent FRC compatibility before exchanging files</h3>
               <p>Before exchanging files, use the latest agent-frc. In the plugin folder run <code>node scripts/design-fit.mjs capabilities</code>. Look for guided-project/v1, concept-revision, shortlist, template and recover. If the command fails, check plugin.json.</p>
               <p>Keep the exact conceptual report used for preliminary design. For an older unbound file, verify the original selection and notes manually before running <code>recover STUDY.json CONCEPT_REPORT.json</code>.</p>
             </div>
             <div><h3>How to save, share and import</h3>
-              <p>Export record in Decide saves private revisions. Import a record to resume its latest study. Export robot in Robot saves the assembly. Export study saves your private mechanism project, test notes, notebook observations and sources, task, assumptions, pins, trade decision and any candidate identity. Set Before year under Research for Agent FRC. Save fit JSON keeps just the task request and model. Import a request, study or design report up to 4 MiB to recalculate locally. Preliminary review also needs the original concept report.</p>
+              <p>Export record in Decide saves private revisions. Import a record to resume its latest study. Export robot in Robot saves the assembly. Export study saves your private mechanism project, test notes, notebook observations and sources, task, assumptions, pins, trade decision and any candidate identity. Set Before year under Research for Agent FRC. Save fit JSON keeps just the task request and model. Use Projects → Load file to open a request, study or design report up to 4 MiB to recalculate locally. Preliminary review also needs the original concept report.</p>
               <p>Copy link includes your inputs, search, pins and trade settings. It leaves out the candidate, project notes, hardware search and decision. Anyone with the link can read the included values. Verify sources before using them. A highlighted error pauses saving until fixed.</p>
             </div>
           </div>
@@ -66,7 +85,7 @@
       </div>
     </section>
     <section id="design" data-step hidden>
-      <h2>Design inputs</h2>
+      <h2>Hardware &amp; design constraints</h2>
       <div id="generator"></div>
       <details id="manual"><summary>Adjust a model or run a gearing trade study</summary>
     <div id="physics"></div>
@@ -97,7 +116,7 @@
       <section id="search">
       <div class="wb-kicker">Public archive</div><h2>Find evidence</h2>
       <details class="wb-help"><summary>Search targets, filters and grades</summary>
-        <p>Task similarity compares your mechanism and piece. Choose a metric to search all families by a measured or reported value instead. The starting target is an archive example. Use ± in the same units, so 5 ± 1 includes 4 through 6. Optional companion targets compare additional properties. Only CAD axes require the same component and pose.</p>
+        <p>Task similarity starts with your requirements from Define. Change a search target here to explore alternatives. Choose a metric to search all families by a measured or reported value instead. Metric searches start from an archive example. Use ± in the same units, so 5 ± 1 includes 4 through 6. Optional companion targets compare additional properties. Only CAD axes require the same component and pose.</p>
         <p>Before year excludes that year and later records. Show up to displays 1–20 results. Basis identifies who supplied the fact. Piece and design type narrow the archive. Clear filters restores task search across years and default grades. Pins remain available.</p>
         <p>A means measured under stated conditions, B repeated success, C observed operation, D documented design and E inference. The default includes A–C. A grade applies to the mechanism. Check each source separately. Near uses the closest sample. Δ is actual minus target. A bound or overlapping interval leaves intermediate values unverified.</p>
       </details>
@@ -107,11 +126,11 @@
     </section>
     <section id="robot" data-step hidden>
       <div class="wb-row"><h2>Whole robot</h2><button id="save-robot">Export robot</button><button id="demo-robot">Load robot example</button><a href="#robot-report">Results ↓</a></div>
-      <p>Export before loading another robot. Import a mechanism study above or choose a case in Design. Capture it here. Repeat for each family. Export robot saves the assembly separately. Import a robot file to resume.</p>
+      <p>Choose a case in Design and capture it here. To add another mechanism, open its study with Projects → Load file and keep the robot layout. Export robot saves the assembly separately.</p>
       <div class="wb-row"><button id="capture"></button><span id="capture-info"></span></div>
       <p id="robot-error" role="alert"></p>
       <details class="wb-help"><summary>What should I measure?</summary>
-        <p>Start with the example. Move shooter start to 3 s and check simultaneous current. Count all mass once, including frame and battery in drive. Each box center doubles as its mass center. Measure X forward, Y left and Z up in mm from the floor under the envelope center. Static overlaps ignore holes and motion.</p>
+        <p>Count all mass once, including frame and battery in drive. Each box center doubles as its mass center. Measure X forward, Y left and Z up in mm from the floor under the envelope center. Static overlaps ignore holes and motion.</p>
         <p>Log battery-side amps above a constant idle load. Enter one interval per family. Include travel, handoffs and reset in your scoring cycle. An operation ending when another starts shares no time with it. Recovery, lift or acquisition time checks only that part of an interval. Other durations need trials.</p>
         <p>All new geometry, loads, timing and design tags are examples. Replace them and record your basis. Each snapshot freezes the plotted task and model. Recapture after editing and review retained estimates. Keep the separate study for decisions and trials. Copy link excludes the robot.</p>
       </details>

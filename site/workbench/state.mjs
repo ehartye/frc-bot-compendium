@@ -100,7 +100,11 @@ export function restore(input, db) {
   }
   check(Array.isArray(pins) && pins.length <= 3 && new Set(pins).size === pins.length &&
     pins.every(id => db.rows.some(r => r.id === id)), "Choose up to three distinct references in this archive.");
-  keys(filters,["metric","target","margin","basis","piece","type","extra"],"filters");
+  keys(filters,["metric","target","margin","basis","piece","type","extra","targets"],"filters");
+  if ("targets" in filters) {
+    keys(filters.targets,db.numeric.filter(k=>k in scenario.task),"search targets");
+    for (const [key,value] of Object.entries(filters.targets)) number(key,value);
+  }
   if ("metric" in filters || "target" in filters || "margin" in filters) {
     check(typeof filters.metric === "string" && Object.hasOwn(db.metrics,filters.metric) && validBand(filters),
       "Choose a metric, nonnegative target and absolute tolerance.");
@@ -254,7 +258,13 @@ export function matchMetrics(row,f) {
   }).sort(compareMetrics)[0];
 }
 
+// Store only overrides. Linked targets follow later edits to the engineering task.
+export function searchTask(s,f) {
+  return {...s.task,...f.targets};
+}
+
 export function ranked({scenario:s,filters:f}, db) {
+  const task=searchTask(s,f);
   const results = [];
   for (const row of db.rows) {
     if (row.season >= (s.before ?? 10000) || !(s.grades ?? ["A","B","C"]).includes(row.grade) ||
@@ -266,7 +276,7 @@ export function ranked({scenario:s,filters:f}, db) {
       let best;
       for (const option of row.tasks) {
         if (option.kind !== s.mechanism || f.piece && f.piece !== option.piece) continue;
-        const match = compare(s.task,s.tolerances,option.fields);
+        const match = compare(task,s.tolerances,option.fields);
         if (f.basis && !Object.values(match.details).some(d => d.basis.includes(f.basis))) continue;
         if (match.hits && (!best || match.score > best.score)) best = {row,option,...match};
       }

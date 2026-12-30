@@ -1,6 +1,6 @@
 import {valid} from "./scalar.mjs";
 import {guidance,explain} from "./help.mjs";
-import {describe as addTip} from "./tips.mjs";
+import {describe as addTip,fields as tips} from "./tips.mjs";
 
 const labels = {
   profiles:"Motor types", motors:"Motor counts", reduction:"Gear ratio (motor turns per output turn)",
@@ -53,7 +53,7 @@ export function choices(panel,axes,maxMotors,{el,button},pending) {
   const warning=el(meter,"div",null,"case-warning");
   warning.setAttribute("role","status");
   const why=explain(meter,"How does this add up?","One square represents one combination. Multiply the checked counts below. "+(guided?
-    "Each motor type counts once. We try one motor through your cap for every type. Set the cap in Define.":
+    "Each motor type counts once. We try one motor through your cap for every type.":
     "Try every checked gear ratio with every checked motor count. Choose 2–64 combinations."));
   const breakdown=el(why,"div");
   // A sticky phone preview expands in the normal flow to leave the controls accessible.
@@ -61,6 +61,12 @@ export function choices(panel,axes,maxMotors,{el,button},pending) {
     if (why.open) meter.scrollIntoView({block:"nearest",behavior:"instant"});
   };
   const editor=el(layout,"div",null,"choice-editor");
+  let cap;
+  if (guided) {
+    cap=el(el(editor,"label","Motor cap"),"input");
+    Object.assign(cap,{type:"number",min:1,max:8,step:1,value:maxMotors,oninput:changed});
+    addTip(cap,tips["Motor cap"]);
+  }
   const fields=[];
   editor.addEventListener("focusin",event=>{
     if (getComputedStyle(meter).position==="sticky" &&
@@ -70,10 +76,17 @@ export function choices(panel,axes,maxMotors,{el,button},pending) {
   });
 
   function refresh() {
+    if (cap) {
+      maxMotors=cap.valueAsNumber;
+      if (!Number.isInteger(maxMotors) || maxMotors<1 || maxMotors>8) {
+        cap.setAttribute("aria-invalid","true");
+        maxMotors=0;
+      } else cap.removeAttribute("aria-invalid");
+    }
     const factors=guided?[maxMotors]:[];
     const names=guided?["Motor counts ("+maxMotors+")"]:[];
-    let first;
-    const data={};
+    let first=guided && !maxMotors ? cap : undefined;
+    const data=guided?{maxMotors}:{};
     for (const {key,list,error,counter,paste} of fields) {
       const rows=Array.from(list.children).filter(row=>row.firstChild.checked);
       const values=rows.map(row=>{
@@ -95,7 +108,7 @@ export function choices(panel,axes,maxMotors,{el,button},pending) {
     total.textContent="Preview · "+size+" / "+limit+" combinations";
     equation.textContent=factors.join(" × ")+" = "+size;
     breakdown.textContent=names.join(" × ");
-    warning.textContent=first ? (first.tagName==="TEXTAREA"?"Use the pasted values or clear them.":"Check the highlighted choices.") : range;
+    warning.textContent=first ? (first===cap?"Enter a whole motor count from 1 to 8.":first.tagName==="TEXTAREA"?"Use the pasted values or clear them.":"Check the highlighted choices.") : range;
     meter.toggleAttribute("data-error",!!warning.textContent);
     let i=0;
     for (const tile of tiles.children) tile.toggleAttribute("data-on",i++<size);
