@@ -29,6 +29,12 @@
       "title": "Team 2851 in 2019. A yellow hatch panel stands on a short bracket ahead of the upright carriage.",
       "url": "https://i.imgur.com/QZwk5dcl.jpg",
       "read": "2026-12-30"
+    },
+    "match": {
+      "title": "2019mimar sf2m2 (2020-02-29)",
+      "publisher": "Noah Husby",
+      "url": "https://www.youtube.com/watch?v=dAryFXEFkOY&t=16s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -72,6 +78,45 @@
           "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
+    },
+    {
+      "name": "Hatch transport",
+      "type": "forward panel carrier",
+      "does": [
+        "retain"
+      ],
+      "pieces": [
+        "hatch-panel"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "0:16–0:23. Red 2851 carries a vertical yellow panel off the raised platform. The chassis rocks as it drops and turns. The panel stays on the projecting carrier through the turn toward the cargo ship.",
+          "basis": "observer",
+          "src": [
+            "match"
+          ]
+        },
+        {
+          "text": "One loaded descent in playback, from the first visible forward pitch around 18.4 s to the chassis leveling after the drop near 19.1 s. Allow about 0.2 s for perspective during the turn",
+          "basis": "observer",
+          "src": [
+            "match"
+          ],
+          "value": 0.7,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "One continuous match view supports the visible motion. Playback timing may differ from elapsed time and cannot establish repeatability."
+        }
+      }
     }
   ],
   "decisions": [],
@@ -95,7 +140,8 @@
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Match footage linked by The Blue Alliance, reviewed frame by frame around the action"
   ],
   "results": {
     "division": "Curie",

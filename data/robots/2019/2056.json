@@ -29,6 +29,12 @@
       "title": "Team 2056 in 2019. A horizontal carriage presents the yellow hatch panel vertically just outside the red bumper.",
       "url": "https://i.imgur.com/eOiAIcsl.jpg",
       "read": "2026-12-30"
+    },
+    "match": {
+      "title": "Finals Match 01 Mac 2019 Celt X (2019-04-08)",
+      "publisher": "Celt-X Robotics",
+      "url": "https://www.youtube.com/watch?v=OR9Ob-dAuHs&t=141s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -72,6 +78,51 @@
           "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
+    },
+    {
+      "name": "Platform lift",
+      "type": "retracting legs",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [
+        "hab-3"
+      ],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "2:21–2:29. Red 2056 raises its chassis beside the central platform on a pair of visible legs. It advances over the edge, draws the legs up and rolls farther onto the platform.",
+          "basis": "observer",
+          "src": [
+            "match"
+          ]
+        },
+        {
+          "text": "One platform ascent in playback. First bumper rise around 142.5 s to both visible legs disappearing above the platform edge at 145.7 s. Allow 0.2 s for motion blur. Excludes the final drive forward",
+          "basis": "observer",
+          "src": [
+            "match"
+          ],
+          "value": 3.2,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "One continuous match view supports the visible motion. Playback timing may differ from elapsed time and cannot establish repeatability."
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 1
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -95,7 +146,8 @@
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Match footage linked by The Blue Alliance, reviewed frame by frame around the action"
   ],
   "results": {
     "division": "Curie",

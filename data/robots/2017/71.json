@@ -29,6 +29,12 @@
       "title": "Team 71 in 2017. Below the team, the clear hopper holds yellow balls and a separate upright gear sits in the side opening.",
       "url": "https://www.teamhammond71.org/2017",
       "read": "2026-12-30"
+    },
+    "match": {
+      "title": "2017 INFIRST Indiana State Championship - Semifinal Tiebreaker 2 (2017-04-08)",
+      "publisher": "FIRSTINRobotics",
+      "url": "https://www.youtube.com/watch?v=49ZA6ZZ67lE&t=130s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -73,6 +79,51 @@
           "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
+    },
+    {
+      "name": "Rope climb",
+      "type": "tilting chassis",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [
+        "takeoff"
+      ],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "2:10–2:25. Blue 71 turns beside the right edge of the airship. Its near bumper lifts first. The underside rotates into view and the robot hangs above the carpet as the touchpad lights.",
+          "basis": "observer",
+          "src": [
+            "match"
+          ]
+        },
+        {
+          "text": "One climb in playback, from the near bumper rising against the white field support around 134.6 s to the first bright pad light near 142.2 s. Allow 0.3 s for perspective and the start of tilt. Approach and rope acquisition excluded",
+          "basis": "observer",
+          "src": [
+            "match"
+          ],
+          "value": 7.6,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "One continuous match view supports the visible motion. Playback timing may differ from elapsed time and cannot establish repeatability."
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 1
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -96,7 +147,8 @@
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Match footage linked by The Blue Alliance, reviewed frame by frame around the action"
   ],
   "results": {
     "division": "Curie",

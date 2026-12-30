@@ -41,6 +41,24 @@
       "url": "https://www.chiefdelphi.com/t/pic-team-1241-2016-frc-robot-black-mamba/149878",
       "publisher": "EddyG on Chief Delphi",
       "read": "2026-12-30"
+    },
+    "match": {
+      "title": "2016 FRC Waterloo regional Finals 3 (2016-04-03)",
+      "publisher": "Chris Choi",
+      "url": "https://www.youtube.com/watch?v=DUNAMLOl0ms&t=111s",
+      "read": "2026-12-30"
+    },
+    "release": {
+      "title": "Black Mamba competition CAD and prototype release, post 1",
+      "url": "https://www.chiefdelphi.com/t/1241-theory6-2016-cad-and-prototype-resources-release/152643",
+      "publisher": "Team 1241 on Chief Delphi",
+      "read": "2026-12-30"
+    },
+    "aim": {
+      "title": "Black Mamba shot selection, post 15",
+      "url": "https://www.chiefdelphi.com/t/1241-theory6-2016-cad-and-prototype-resources-release/152643/15",
+      "publisher": "Jash_J on Chief Delphi",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -149,6 +167,86 @@
           }
         ]
       }
+    },
+    {
+      "name": "Ramp crossing",
+      "type": "tilting drivebase",
+      "does": [
+        "drive"
+      ],
+      "pieces": [],
+      "serves": [
+        "cross"
+      ],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "1:51–1:57. Blue 1241 turns away from the red tower and climbs the sloping defense. The chassis pitches up, rocks over the crest and emerges on the other side. The upright post hides part of the descent.",
+          "basis": "observer",
+          "src": [
+            "match"
+          ]
+        },
+        {
+          "text": "One crossing in playback from first chassis pitch at about 113.9 s to the numbered bumper visible beyond the post at 116.0 s. Allow about 0.3 s for camera angle and occlusion. Wheel contact times are unresolved",
+          "basis": "observer",
+          "src": [
+            "match"
+          ],
+          "value": 2.1,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "One continuous match view supports the visible motion. Playback timing may differ from elapsed time and cannot establish repeatability."
+        }
+      }
+    },
+    {
+      "name": "Turret aiming",
+      "type": "fixed elevation and variable speed",
+      "does": [
+        "position",
+        "deliver"
+      ],
+      "pieces": [
+        "boulder"
+      ],
+      "serves": [
+        "high-goal"
+      ],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The team varied shooter speed for range and turned the turret to correct direction. It prioritized shots close to the batter, then the corner against two walls, then the more distant outer works. Its accuracy criterion was a design goal. No trial count accompanies it.",
+          "basis": "team",
+          "src": [
+            "aim"
+          ]
+        },
+        {
+          "text": "The release distinguishes the championship assembly from the earlier integrated prototype. Prototype footage alone cannot establish the competition shooter’s performance.",
+          "basis": "team",
+          "src": [
+            "release"
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "facts": [
+            0,
+            1
+          ],
+          "reason": "A design account identifies the aiming strategy. Neither the accuracy target nor prototype demonstrations establish a measured hit rate."
+        }
+      }
     }
   ],
   "decisions": [],
@@ -188,7 +286,9 @@
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Match footage linked by The Blue Alliance, reviewed frame by frame around the action",
+    "Team 1241 CAD and prototype release. The original championship Dropbox link returned an HTML error page instead of STEP data."
   ],
   "results": {
     "division": "Newton",

@@ -23,6 +23,12 @@
       "title": "Team 987 in 2020. Three wheels line the near side of the bare chassis below a raised pair of black rollers.",
       "url": "https://i.imgur.com/zYLZIgsl.jpg",
       "read": "2026-12-30"
+    },
+    "film18": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Los Angeles Regional final 2",
+      "url": "https://www.youtube.com/watch?v=_JDCgmgc2DY&t=18s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -73,6 +79,37 @@
           "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
+    },
+    {
+      "name": "Truss pickup",
+      "type": "Floor collector",
+      "does": [
+        "acquire",
+        "retain"
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "At 0:18.0–0:19.8 red 987 reaches into the row at the near truss foot. A yellow cell appears inside the dark frame as the chassis reverses and turns.",
+          "basis": "observer",
+          "src": [
+            "film18"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The green light and short red bumper number identify the robot through the turn. The truss hides part of the intake, preventing an exact count or pickup time."
+        }
+      }
     }
   ],
   "decisions": [],
@@ -88,6 +125,13 @@
         "kind": "robot-photo",
         "img": "https://i.imgur.com/zYLZIgsl.jpg",
         "hero": true
+      },
+      {
+        "what": "Los Angeles Regional final 2",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=_JDCgmgc2DY&t=18s",
+        "state": "opened",
+        "src": "film18"
       }
     ],
     "documents": [],
@@ -96,7 +140,8 @@
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Time-indexed playback of Los Angeles Regional final 2"
   ],
   "results": {
     "division": null,

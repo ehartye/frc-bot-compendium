@@ -23,6 +23,12 @@
       "title": "Team 2338 in 2020. A wide dark roller spans the gap between two sloped side plates at the front.",
       "url": "https://i.imgur.com/3UWMHL1l.jpg",
       "read": "2026-12-30"
+    },
+    "film143": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Midwest Regional qualification 33",
+      "url": "https://www.youtube.com/watch?v=9efD0fkTYuw&t=143s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -73,6 +79,49 @@
           "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
+    },
+    {
+      "name": "Chassis lift",
+      "type": "Overhead bar suspension",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [],
+      "facts": [
+        {
+          "text": "From 2:23.5 to 2:25.8 the blue 2338 bumper rises beside 3410. A gap opens beneath the chassis and the robot swings under the bar. It remains suspended at 2:30.",
+          "basis": "observer",
+          "src": [
+            "film143"
+          ]
+        },
+        {
+          "text": "About 1.8 playback seconds from first clear rise near 143.9 s to the blue bumper leveling off near 145.7 s relative to 3410. Sampled every 0.15 s, allow 0.3 s for chassis rotation and landmark choice. Retiming unknown",
+          "basis": "observer",
+          "src": [
+            "film143"
+          ],
+          "value": 1.8,
+          "unit": "s"
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The side view shows a lift. Alignment and attachment precede the visible rise, so the interval excludes part of the climb."
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 1
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -88,6 +137,13 @@
         "kind": "robot-photo",
         "img": "https://i.imgur.com/3UWMHL1l.jpg",
         "hero": true
+      },
+      {
+        "what": "Midwest Regional qualification 33",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=9efD0fkTYuw&t=143s",
+        "state": "opened",
+        "src": "film143"
       }
     ],
     "documents": [],
@@ -96,7 +152,8 @@
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Time-indexed playback of Midwest Regional qualification 33"
   ],
   "results": {
     "division": null,

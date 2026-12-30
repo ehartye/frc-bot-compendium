@@ -29,6 +29,12 @@
       "title": "Team 1519 in 2015. Three totes sit at separate heights along one face of a tall elevator.",
       "url": "https://www.chiefdelphi.com/t/pic-1519-mechanical-mayhems-2015-robot/144405",
       "read": "2026-12-30"
+    },
+    "match": {
+      "title": "F1 2015 Granite State District (2015-03-03)",
+      "publisher": "New England FIRST",
+      "url": "https://www.youtube.com/watch?v=2BmC6r368qI&t=109s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -79,6 +85,47 @@
           "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
+    },
+    {
+      "name": "Stack placement",
+      "type": "vertical carriage",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "tote"
+      ],
+      "serves": [
+        "stack"
+      ],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "1:49–1:54. 1519 edges the gray totes onto the white platform, then backs clear. The stack remains upright with the green container on top.",
+          "basis": "observer",
+          "src": [
+            "match"
+          ]
+        },
+        {
+          "text": "One withdrawal in playback, from the chassis starting to back away around 111.3 s to a gap about one tote width at 112.0 s. Allow about 0.2 s for perspective. The release instant is hidden",
+          "basis": "observer",
+          "src": [
+            "match"
+          ],
+          "value": 0.7,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "One continuous match view supports the visible motion. Playback timing may differ from elapsed time and cannot establish repeatability."
+        }
+      }
     }
   ],
   "decisions": [],
@@ -102,7 +149,8 @@
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Match footage linked by The Blue Alliance, reviewed frame by frame around the action"
   ],
   "results": {
     "division": "Carson",

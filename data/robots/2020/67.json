@@ -23,6 +23,12 @@
       "title": "Team 67 in 2020. A horizontal roller extends past the bumper on a low frame in front of a curved belt path.",
       "url": "https://i.imgur.com/PCintwMl.jpg",
       "read": "2026-12-30"
+    },
+    "film24": {
+      "publisher": "DuckyNatalie",
+      "title": "Milford district final 2, Team 67 close view",
+      "url": "https://www.youtube.com/watch?v=5VIWjm0QJjU&t=24s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -73,6 +79,37 @@
           "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
+    },
+    {
+      "name": "Cell staging",
+      "type": "Internal ball path",
+      "does": [
+        "transfer",
+        "retain"
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "From 0:24.6 to 0:26.2 red 67 turns beside the clear field wall. Two yellow cells come into view side by side high inside the black frame above the bumper.",
+          "basis": "observer",
+          "src": [
+            "film24"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The close view shows cells moving into the upper frame. The wall rail obscures the lower path and two visible cells do not establish capacity."
+        }
+      }
     }
   ],
   "decisions": [],
@@ -88,6 +125,13 @@
         "kind": "robot-photo",
         "img": "https://i.imgur.com/PCintwMl.jpg",
         "hero": true
+      },
+      {
+        "what": "Milford district final 2, Team 67 close view",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=5VIWjm0QJjU&t=24s",
+        "state": "opened",
+        "src": "film24"
       }
     ],
     "documents": [],
@@ -96,7 +140,8 @@
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Time-indexed playback of Milford district final 2, Team 67 close view"
   ],
   "results": {
     "division": null,

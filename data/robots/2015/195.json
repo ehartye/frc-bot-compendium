@@ -29,6 +29,12 @@
       "title": "Team 195 in 2015. The vertical rails flank a tall tote stack capped by a recycling container.",
       "url": "https://www.chiefdelphi.com/t/pic-frc195-2015-robot-for-tba/178259",
       "read": "2026-12-30"
+    },
+    "match": {
+      "title": "Q2 2015 Hartford District (2015-04-07)",
+      "publisher": "New England FIRST",
+      "url": "https://www.youtube.com/watch?v=FHPh67B-seI&t=99s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -79,6 +85,47 @@
           "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
+    },
+    {
+      "name": "Bottom loading",
+      "type": "vertical stacker",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "tote"
+      ],
+      "serves": [
+        "stack"
+      ],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "1:39–1:45. At the loading chute, 195 lowers a stack capped by a green container onto the incoming gray tote. It raises the taller stack to open space below again.",
+          "basis": "observer",
+          "src": [
+            "match"
+          ]
+        },
+        {
+          "text": "One upward stroke in playback, from the stack starting to rise near 102.3 s to its next high position around 104.0 s. Allow 0.3 s for the partly obscured lower edge",
+          "basis": "observer",
+          "src": [
+            "match"
+          ],
+          "value": 1.7,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "One continuous match view supports the visible motion. Playback timing may differ from elapsed time and cannot establish repeatability."
+        }
+      }
     }
   ],
   "decisions": [],
@@ -102,7 +149,8 @@
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Match footage linked by The Blue Alliance, reviewed frame by frame around the action"
   ],
   "results": {
     "division": "Newton",

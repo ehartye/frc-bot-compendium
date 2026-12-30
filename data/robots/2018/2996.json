@@ -29,6 +29,12 @@
       "title": "Team 2996 in 2018. A pair of low arms with green wheels extends through the red bumper gap below a yellow elevator.",
       "url": "https://www.youtube.com/watch?v=s83m4jgzF3c",
       "read": "2026-12-30"
+    },
+    "film57": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Utah Regional semifinal 4",
+      "url": "https://www.youtube.com/watch?v=FRUPcBUuui4&t=57s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -79,6 +85,37 @@
           "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
+    },
+    {
+      "name": "Switch delivery",
+      "type": "Low cube carry and release",
+      "does": [
+        "retain",
+        "deliver"
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "At 0:57.8 red 2996 backs from the cube stack. It turns with a cube held low, raises it at the red switch and releases it over the wall by 1:03.4.",
+          "basis": "observer",
+          "src": [
+            "film57"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The yellow uprights and red bumper remain in view through the turn. Several cubes move together at the stack, obscuring first contact."
+        }
+      }
     }
   ],
   "decisions": [],
@@ -94,6 +131,13 @@
         "kind": "robot-photo",
         "img": "https://i.ytimg.com/vi/s83m4jgzF3c/hqdefault.jpg",
         "hero": true
+      },
+      {
+        "what": "Utah Regional semifinal 4",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=FRUPcBUuui4&t=57s",
+        "state": "opened",
+        "src": "film57"
       }
     ],
     "documents": [],
@@ -102,7 +146,8 @@
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Time-indexed playback of Utah Regional semifinal 4"
   ],
   "results": {
     "division": null,

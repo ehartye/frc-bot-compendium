@@ -1,6 +1,54 @@
 # Engineering evidence for the 73 historical additions
 
-The December 2026 review found new evidence for **52 of 73** robot seasons. With all grades enabled, **28 robots now have 148 values in performance search**, up from one robot with two values. Fourteen values pass the default A–C grade filter. All fourteen are video playback intervals. To compare a design setting or isolated component, include D or E and read the source beside the value.
+The follow-up found a visible action for **all 21 previously unchanged robots**. Eleven now have values in performance search, up from one. Across the 73 historical additions, performance search now has **183 values on 38 robots** with all grades enabled. The default A–C filter returns **33 playback intervals**. Each measures a particular sequence in the recording. No sustained rate or reliability estimate follows from these samples.
+
+## Follow-up on the 21 robots
+
+The 35 additional search values comprise 19 playback intervals, 11 speed or duty requests from code and five design values from a team board. The comparison starts at `7dbc34e`. All 21 earlier photo layouts and their IDs remain intact. The 31 new functions comprise 21 grade C video observations and ten grade D design or control descriptions.
+
+| Measure | Earlier 21 | Revised 21 | Earlier 73 | Revised 73 |
+| --- | ---: | ---: | ---: | ---: |
+| Functions | 22 | 53 | 171 | 202 |
+| Robots with numeric facts | 1 | 14 | 30 | 43 |
+| Numeric facts | 2 | 49 | 163 | 210 |
+| Metric references | 2 | 40 | 155 | 193 |
+| Robots in performance search | 1 | 11 | 28 | 38 |
+| Performance values, all grades | 2 | 37 | 148 | 183 |
+| Performance values, default grades | 0 | 19 | 14 | 33 |
+
+### What the archives added
+
+- **2014 Team 1114.** The [Simbot Evolution board](https://assets.simbotics.org/files/robot-boards/2014-evolution.pdf) lists approximate low and high gear speeds of 5.7 and 13 ft/s. The 25 and 88 ft/s figures describe theoretical intake and shooter surface speeds. Ball exit velocity is unknown. In the [Java release](https://www.simbotics.org/robots/2014-evolution/), the corner shot requests 300 rpm above and 3,300 rpm below. Both truss inputs in code map to the yellow button, so the earlier pass branch takes priority. The [record](../data/robots/2014/1114.json) includes the ZIP hash, paths, lines and sensor scaling.
+- **2016 Team 1241.** The [team’s shot selection account](https://www.chiefdelphi.com/t/1241-theory6-2016-cad-and-prototype-resources-release/152643/15) explains why it varied wheel speed at fixed elevation and used the turret for direction. The 95% accuracy threshold was a design goal. The [release](https://www.chiefdelphi.com/t/1241-theory6-2016-cad-and-prototype-resources-release/152643) distinguishes the championship CAD from the early prototype demos. The championship link returned an HTML error. The [1114 archive](https://www.chiefdelphi.com/t/team-1114-simbot-cad-archive/137466) also warns of omitted details. This pass adds no CAD measurements.
+- **2020 Team 1619.** The [2020 competition project](https://github.com/Team1619/2021_Public/tree/932203da878e55ba02d6f8573888931a3b625eb6/2020-frc-compbot) appears in a December 2021 release. Its five commands include 90% floor intake and −20% eject. Neither the archive nor the practice volley establishes the settings used in competition.
+
+### Match and demonstration review
+
+Team links open the recording at the reviewed window. The [robot records](../data/robots/) give the landmarks and evidence grades. The four durations for 1519, 195, 1241 and 2851 stay in the records because their endpoints differ from the indexed transfer, deployment and climb definitions. In particular, the 2478 climb ends at a tilt and the 2056 climb ends with the supports retracted. Comparing those times as completed ascents would be misleading.
+
+| Season | Team and footage | Observation and limits in playback seconds |
+| --- | --- | --- |
+| 2014 | [1114](https://www.youtube.com/watch?v=dt9m_MfuzIE&t=66s) | A thrown ball seats between the guides in 0.16 ± 0.10 s. This was a human feed. |
+| 2015 | [1519](https://www.youtube.com/watch?v=2BmC6r368qI&t=109s) | After placing a capped stack, 1519 backs away by one tote width in about 0.7 ± 0.2 s. The release is hidden. |
+| 2015 | [195](https://www.youtube.com/watch?v=FHPh67B-seI&t=99s) | The stacker adds a tote underneath the stack and raises it in about 1.7 ± 0.3 s. |
+| 2016 | [1241](https://www.youtube.com/watch?v=DUNAMLOl0ms&t=111s) | The ramp crossing takes 2.1 ± 0.3 s from first pitch to bumper reappearance. A post masks the descent. |
+| 2016 | [33](https://www.youtube.com/watch?v=wY9x5u1yBww&t=145s) | The belt array pivots up in 0.4 ± 0.1 s with no visible boulder. |
+| 2017 | [71](https://www.youtube.com/watch?v=49ZA6ZZ67lE&t=130s) | The chassis tilts and climbs the rope. First bumper rise to pad light takes 7.6 ± 0.3 s. |
+| 2018 | [1986](https://www.youtube.com/watch?v=y2GBzVQm2UI&t=148s) | The frame hangs from the scale and the bumper rises clear as 6047 moves underneath. |
+| 2018 | [3005](https://www.youtube.com/watch?v=7UUUa1553lI&t=86s) | A cube clears the scale lip, tips forward and separates as the carriage drops. |
+| 2018 | [2996](https://www.youtube.com/watch?v=FRUPcBUuui4&t=57s) | The robot turns with a low cube, raises it and releases it over the switch wall. |
+| 2019 | [2056](https://www.youtube.com/watch?v=OR9Ob-dAuHs&t=141s) | First rise to leg retraction takes 3.2 ± 0.2 s. The final roll forward follows. |
+| 2019 | [2478](https://www.youtube.com/watch?v=-0MzJH5vdgc&t=141s) | The outer bumper rises to a sustained tilt in 1.6 ± 0.3 s. The legs stay down. This is a partial climb. |
+| 2019 | [2851](https://www.youtube.com/watch?v=dAryFXEFkOY&t=16s) | A vertical hatch stays on the carrier through the platform drop. First pitch to leveling takes 0.7 ± 0.2 s. |
+| 2020 | [2338](https://www.youtube.com/watch?v=9efD0fkTYuw&t=143s) | The chassis rises and swings. First rise to bumper leveling takes 1.8 ± 0.3 s. |
+| 2020 | [7498](https://www.youtube.com/watch?v=mgp5dWydunw&t=112s) | A loose cell moves inside the frame at the loading bay as the robot backs away. |
+| 2020 | [987](https://www.youtube.com/watch?v=_JDCgmgc2DY&t=18s) | A cell appears inside the frame while the robot reverses away from the truss. |
+| 2020 | [67](https://www.youtube.com/watch?v=5VIWjm0QJjU&t=24s) | Two cells ride side by side above the bumper through a turn. |
+| 2020 | [1619](https://www.youtube.com/watch?v=9TeZc5jDEdE&t=109s) | Five practice shots pass the banner edge with gaps of 0.467, 0.367, 0.434 and 0.417 s. Allow 0.07 s per gap. |
+| 2020 | [1986](https://www.youtube.com/watch?v=z5t58N6sx1g&t=45s) | Five shots clear the lower opening’s rim with gaps of 0.666, 0.534, 0.566 and 0.634 s. Allow 0.07 s per gap. [A second match](https://www.youtube.com/watch?v=8vDxZHujjQw&t=19s) and the two alliance rosters identify the green robot despite blurred digits. |
+| 2020 | [5172](https://www.youtube.com/watch?v=AdzT63PTd1c&t=102s) | Five cells cross the onboard camera’s ceiling light landmark with gaps of 0.125, 0.438, 0.167 and 0.563 s. Allow 0.05 s per gap. |
+| 2020 | [188](https://www.youtube.com/watch?v=w9_ZcL4QioM&t=131s) | The two climber members rise to a steady incline in 0.5 ± 0.2 s. |
+| 2020 | [176](https://www.youtube.com/watch?v=TMAY0d6kNLc&t=151s) | The chassis shifts while suspended from the tilted bar. The start of the lift is outside the window. |
 
 ## Try a tolerance search
 
@@ -17,9 +65,9 @@ python tools/motion.py performance playback-shot-gap --target .14 --margin .01 -
 - [2014 Team 118](../data/robots/2014/118.json) modeled an 88.9 mm Colson wheel. The outside diameter comes from a cylindrical face in the STEP file. The effective diameter used for wheel odometry can differ from the unloaded solid.
 - [2017 Team 3309](../data/robots/2017/3309.json) has seven gaps from one burst. A narrow search can locate a particular gap even when sampling uncertainty exceeds the requested tolerance.
 
-## Coverage and counting
+## Initial review of the 73 additions
 
-The baseline is the original 73 additions at `a0ec305`. The same team and season count once across all source types. Each function gets one evidence grade. Original photo layouts retain their IDs and grade E so saved pins still resolve. Separate entries describe actions seen in footage or documented in code. A numeric fact is a function fact with a value and unit. A metric reference links a fact to a named engineering metric. Performance values are the individual observations returned by `motion.measurements` in performance mode, including commands, limits, CAD and separate presets. The count excludes search hits based only on game piece dimensions.
+The tables in this section preserve the first review from `a0ec305` to `7dbc34e`. That pass updated 52 of the 73 additions. The same team and season count once across all source types. Each function gets one evidence grade. Original photo layouts retain their IDs and grade E so saved pins still resolve. Separate entries describe actions seen in footage or documented in code. A numeric fact is a function fact with a value and unit. A metric reference links a fact to a named engineering metric. Performance values are the individual observations returned by `motion.measurements` in performance mode, including commands, limits, CAD and separate presets. The count excludes search hits based only on game piece dimensions.
 
 | Across the 73 records | Before | After |
 | --- | ---: | ---: |
@@ -65,11 +113,11 @@ The seven references outside the performance count cover two gearbox ratios, two
 
 Timestamps preserve frame locations for replay. The uncertainty allowances cover sampling or landmark choice. Editing and playback speed can add unknown error. Neither a short burst nor one transfer establishes sustained throughput or a success rate.
 
-## Where the evidence ran out
+## Limits of the initial review
 
 The screen used team-season pages, linked GitHub accounts, team archives and discussions, available model files and video leads. Some repositories contained only images, scripts or incomplete code. Some match views could not isolate a robot. [2014 Team 1507](../data/robots/2014/1507.json) retains grade E because its distinctive guide colors are visible but the bumper number is unresolved.
 
-These 21 records kept their previous evidence. A missing value means the screen did not establish a defensible new claim.
+These 21 records kept their previous evidence in the first pass. The follow-up above revisits each one. A missing value means the screen did not establish a defensible new claim.
 
 | Season | Unchanged teams | Limits encountered |
 | --- | --- | --- |

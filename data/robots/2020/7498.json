@@ -23,6 +23,12 @@
       "title": "Team 7498 in 2020. The lower right view shows a sloping channel above the blue 7498 bumper and yellow balls at the low end.",
       "url": "https://www.youtube.com/watch?v=mgp5dWydunw",
       "read": "2026-12-30"
+    },
+    "film112": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Canadian Pacific Regional qualification 73",
+      "url": "https://www.youtube.com/watch?v=mgp5dWydunw&t=112s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -73,6 +79,37 @@
           "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
+    },
+    {
+      "name": "Loading bay pickup",
+      "type": "Low front collector",
+      "does": [
+        "acquire",
+        "retain"
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "At 1:52.5 blue 7498 approaches loose cells below the loading bay in the lower right view. A yellow cell moves inside the frame as the robot backs away and turns by 1:57.3.",
+          "basis": "observer",
+          "src": [
+            "film112"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The bumper is readable before the turn. Overlapping cells at the inlet obscure the exact contact and seating times."
+        }
+      }
     }
   ],
   "decisions": [],
@@ -88,6 +125,13 @@
         "kind": "robot-photo",
         "img": "https://i.ytimg.com/vi/mgp5dWydunw/maxresdefault.jpg",
         "hero": true
+      },
+      {
+        "what": "Canadian Pacific Regional qualification 73",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=mgp5dWydunw&t=112s",
+        "state": "opened",
+        "src": "film112"
       }
     ],
     "documents": [],
@@ -96,7 +140,8 @@
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Time-indexed playback of Canadian Pacific Regional qualification 73"
   ],
   "results": {
     "division": null,

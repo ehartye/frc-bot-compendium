@@ -29,6 +29,12 @@
       "title": "Team 3005 in 2018. Dark contact wheels grip the side of a cube partway up the vertical rails.",
       "url": "https://i.imgur.com/EmhnM8El.jpg",
       "read": "2026-12-30"
+    },
+    "film86": {
+      "publisher": "frc5026 Archives",
+      "title": "Dallas Regional final 2",
+      "url": "https://www.youtube.com/watch?v=7UUUa1553lI&t=86s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -79,6 +85,44 @@
           "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
+    },
+    {
+      "name": "Scale placement",
+      "type": "Guided cube elevator",
+      "does": [
+        "position",
+        "deliver"
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "From 1:26.8 to 1:28.8 blue 3005 raises a cube between the rails until it clears the lip of the crowded scale plate. The cube tips forward and separates as the carriage drops by 1:32.",
+          "basis": "observer",
+          "src": [
+            "film86"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The rear view shows the numbered bumper and the release. The chassis advances during the lift, so image displacement cannot establish carriage speed."
+        }
+      }
     }
   ],
   "decisions": [],
@@ -94,6 +138,13 @@
         "kind": "robot-photo",
         "img": "https://i.imgur.com/EmhnM8El.jpg",
         "hero": true
+      },
+      {
+        "what": "Dallas Regional final 2",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=7UUUa1553lI&t=86s",
+        "state": "opened",
+        "src": "film86"
       }
     ],
     "documents": [],
@@ -102,7 +153,8 @@
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Time-indexed playback of Dallas Regional final 2"
   ],
   "results": {
     "division": "Galileo",
