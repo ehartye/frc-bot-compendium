@@ -337,6 +337,7 @@ Use the first ID in each row for `motion performance`. Additional `-min` and `-m
 | `cable-free-speed` | m/s | m/s, ft/s, in/s | Ideal cable, chain or belt speed at a drum or sprocket. Rigging can change carriage travel. |
 | `angle-travel` | deg | deg, degrees | Angular travel. Check whether the figure covers the full arc or one direction. |
 | `turret-speed` | deg/s | deg/s | Reported turret angular speed. Distinguish unloaded free speed from tracking performance. |
+| `drive-ramp-command` | s | s, ms | Configured duration for a drivetrain output ramp. Compare like controller modes and output spans. |
 | `output-rpm-command` | rpm | rpm | Speed request at the named output. Check controller scaling and shaft reference. |
 | `linear-speed-command` | m/s | m/s, ft/s, in/s | Requested linear speed magnitude. |
 | `angular-speed-command` | deg/s | deg/s, rad/s | Requested angular speed magnitude. |
@@ -398,6 +399,11 @@ Use the first ID in each row for `motion performance`. Additional `-min` and `-m
 | `prespin-95-time` | s | s, ms | From the pre-spin goal change to the first paired wheel readings at or above 95% of their respective goals. Not a settled-speed test. |
 | `playback-climb-time` | s | s, ms | Playback seconds from first visible chassis rise to the stated climb landmark in one continuous shot. Check the endpoint, camera motion and editing speed. |
 | `playback-deploy-time` | s | s, ms | Playback seconds from first visible mechanism motion to the stated deployed position in one continuous shot. Check load, camera motion and editing speed. |
+| `playback-lift-time` | s | s, ms | Playback seconds from first visible loaded lift motion to the next stop or placement in one shot. Match payload, direction and stroke endpoints. |
+| `playback-release-time` | s | s, ms | Playback seconds from first visible piece motion relative to its holder to visible separation in one shot. Excludes approach, tool positioning and flight. |
+| `playback-descent-time` | s | s, ms | Playback seconds from first visible forward pitch off a platform to chassis leveling in one shot. Match platform height and landmarks. |
+| `playback-crossing-time` | s | s, ms | Playback seconds from first visible chassis pitch on an obstacle through return to level beyond it in one shot. Match obstacle and direction. |
+| `playback-clearance-time` | s | s, ms | Playback seconds from first visible chassis withdrawal at a scoring interface to stated separation in one shot. Match separation landmarks. |
 | `playback-shot-gap` | s | s, ms | Playback seconds between successive visible projectiles at a common landmark. Editing or slow motion can change this interval. |
 | `playback-transfer-time` | s | s, ms | Playback seconds from first visible mechanism contact to full capture or release of one piece in a continuous shot. Compare like directions and endpoint landmarks only. |
 
