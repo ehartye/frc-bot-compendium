@@ -103,6 +103,15 @@
           "src": [
             "film44"
           ]
+        },
+        {
+          "text": "About 0.25 s of playback. Switch ejection in one shot, from the first outward slide along the tipped tool at 0:45.25 to a visible gap at 0:45.50. Allow ±0.07 s for frame choice and edge blur. The earlier tip is excluded.",
+          "basis": "observer",
+          "src": [
+            "film44"
+          ],
+          "value": 0.25,
+          "unit": "s"
         }
       ],
       "design_types": [],
@@ -113,7 +122,13 @@
             0
           ],
           "reason": "The sequence shows one delivery. It cannot establish scoring credit or cycle rate."
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

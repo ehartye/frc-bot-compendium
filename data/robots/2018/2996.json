@@ -104,6 +104,15 @@
           "src": [
             "film57"
           ]
+        },
+        {
+          "text": "About 0.8 s of playback. Switch approach, from first visible rise of the low cube near 1:01.6 to the pause at wall height near 1:02.4. Allow ±0.2 s for the oblique view and simultaneous chassis travel. Excludes the subsequent ejection.",
+          "basis": "observer",
+          "src": [
+            "film57"
+          ],
+          "value": 0.8,
+          "unit": "s"
         }
       ],
       "design_types": [],
@@ -114,7 +123,13 @@
             0
           ],
           "reason": "The yellow uprights and red bumper remain in view through the turn. Several cubes move together at the stack, obscuring first contact."
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

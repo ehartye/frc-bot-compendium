@@ -104,6 +104,15 @@
           "src": [
             "film22"
           ]
+        },
+        {
+          "text": "About 0.21 s of playback. In the second angle the cube starts to slide relative to the green wheels at 0:25.57 and clears them at 0:25.78. Allow ±0.08 s for the 24 fps sampling and blurred edges. This times ejection only.",
+          "basis": "observer",
+          "src": [
+            "film22"
+          ],
+          "value": 0.21,
+          "unit": "s"
         }
       ],
       "design_types": [],
@@ -114,7 +123,13 @@
             0
           ],
           "reason": "The tool carries a cube at scale height. A camera cut prevents timing the full placement."
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

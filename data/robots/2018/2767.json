@@ -77,6 +77,18 @@
       "url": "https://github.com/strykeforce/powerup/blob/eb7b36e7e1f3becdf31e8b650e64be3ed148b0ff/src/main/java/frc/team2767/subsystem/IntakeSubsystem.java#L163",
       "publisher": "Team 2767 • Stryke Force",
       "read": "2026-12-30"
+    },
+    "pathLeft": {
+      "title": "strykeforce/powerup · C_SW_L_C1D.toml L12",
+      "url": "https://github.com/strykeforce/powerup/blob/eb7b36e7e1f3becdf31e8b650e64be3ed148b0ff/src/main/resources/META-INF/powerup/paths/C_SW_L_C1D.toml#L12",
+      "publisher": "Team 2767 • Stryke Force",
+      "read": "2026-12-30"
+    },
+    "pathRight": {
+      "title": "strykeforce/powerup · C_SW_R_C1D.toml L12",
+      "url": "https://github.com/strykeforce/powerup/blob/eb7b36e7e1f3becdf31e8b650e64be3ed148b0ff/src/main/resources/META-INF/powerup/paths/C_SW_R_C1D.toml#L12",
+      "publisher": "Team 2767 • Stryke Force",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -144,6 +156,24 @@
             "resources"
           ],
           "basis": "team"
+        },
+        {
+          "text": "Center-left switch route, configured velocity ceiling in the path resource. Match use and achieved chassis speed are unknown.",
+          "basis": "team",
+          "value": 3.5,
+          "unit": "m/s",
+          "src": [
+            "pathLeft"
+          ]
+        },
+        {
+          "text": "Center-right switch route, configured velocity ceiling in the path resource. Match use and achieved chassis speed are unknown.",
+          "basis": "team",
+          "value": 3.0,
+          "unit": "m/s",
+          "src": [
+            "pathRight"
+          ]
         }
       ],
       "pieces": [],
@@ -163,7 +193,17 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "linear-speed-limit",
+            "fact": 1
+          },
+          {
+            "id": "linear-speed-limit",
+            "fact": 2
+          }
+        ]
       }
     },
     {
@@ -245,6 +285,20 @@
         "format": "GitHub",
         "state": "opened",
         "src": "codeIntakeSubsystem69"
+      },
+      {
+        "what": "strykeforce/powerup · C_SW_L_C1D.toml L12",
+        "url": "https://github.com/strykeforce/powerup/blob/eb7b36e7e1f3becdf31e8b650e64be3ed148b0ff/src/main/resources/META-INF/powerup/paths/C_SW_L_C1D.toml#L12",
+        "format": "GitHub",
+        "state": "opened",
+        "src": "pathLeft"
+      },
+      {
+        "what": "strykeforce/powerup · C_SW_R_C1D.toml L12",
+        "url": "https://github.com/strykeforce/powerup/blob/eb7b36e7e1f3becdf31e8b650e64be3ed148b0ff/src/main/resources/META-INF/powerup/paths/C_SW_R_C1D.toml#L12",
+        "format": "GitHub",
+        "state": "opened",
+        "src": "pathRight"
       }
     ]
   },
