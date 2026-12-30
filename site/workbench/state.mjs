@@ -1,3 +1,4 @@
+import {analyze} from "./trials.mjs";
 import {synthesis} from "./project.mjs";
 import {validateTrade,compareTrade} from "./trade.mjs";
 import {calculate} from "../physics.mjs";
@@ -80,7 +81,7 @@ export function restore(input, db) {
   check(record(input),"Choose a JSON object.");
   let scenario, study, filters = {}, pins = [];
   if (input.schema === "workbench/v1") {
-    keys(input, ["schema","scenario","filters","pins","study","results","refs","caseIndex","trade","project"], "study");
+    keys(input, ["schema","scenario","filters","pins","study","results","refs","caseIndex","trade","project","notebook"], "study");
     ({scenario,study,filters = {},pins = []} = input);
   } else if (input.request) {
     scenario = input.request;
@@ -128,7 +129,9 @@ export function restore(input, db) {
     check(!trade,"Choose one search at a time.");
     synthesis(scenario,project,calculate);
   }
-  return {schema:"workbench/v1",...(project && {project}),...(trade && {trade}),scenario,filters,pins,...(study ? {study} : {}),
+  const {notebook}=input;
+  if (notebook!==undefined) analyze(notebook,s=>validate({schema:"design-fit/v1",...s},db));
+  return {schema:"workbench/v1",...(notebook && {notebook}),...(project && {project}),...(trade && {trade}),scenario,filters,pins,...(study ? {study} : {}),
     ...(caseIndex === undefined ? {} : {caseIndex})};
 }
 

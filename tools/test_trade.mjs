@@ -110,3 +110,55 @@ for (const kind of Object.keys(criteria)) {
     assert.equal(run().rows[0].stress.status,'unknown');
   }
 }
+
+import {analyze,scopeFor} from '../site/workbench/trials.mjs';
+import {csv,wpilog,reduceRun} from '../site/workbench/recording.mjs';
+
+for (const kind of Object.keys(criteria)) {
+  const s=JSON.parse(readFileSync('docs/fit/'+kind+'.json'));
+  const p={...exampleProject(s),robustness:exampleBounds(kind)};
+  const best=synthesis(s,p,calculate).rows[0];
+  const scope=scopeFor({...s,model:best.inputs},p);
+  const runs=[1,3,2].map((raw,i)=>({id:String(i),instrument:'encoder',source:'synthetic',
+    channel:'speed',rawUnit:scope.unit,raw,samples:10,method:'mean',role:i===2?'holdout':'fit',factor:1}));
+  const notebook={schema:'prototype/v1',series:[{scope,conditions:'dry',runs}]};
+  const db={presets:{[kind]:s},needs:{[kind]:[]},text:['shape'],numeric:Object.keys(s.task),rows:[]};
+  const load=()=>restore({schema:'workbench/v1',scenario:s,notebook},db);
+  const [summary]=analyze(load().notebook,()=>{});
+  assert.equal(summary.prediction,best.value);
+  assert.deepEqual(summary.range,best.stress.ranges[scope.metric]);
+  assert(Math.abs(summary.calibration.correctedMAE)<1e-12);
+  assert.equal(summary.spread,1);
+  assert.equal(summary.measurements.length,3);
+  assert.equal(summary.misses,runs.filter(r=>criteria[kind][2]*(r.raw-p.limit)<0).length);
+  const first=runs[0];
+  for (const change of [{id:'1'},{raw:null},{raw:-1},{factor:0},{samples:1},{role:'holdout'},
+      {source:' '},{method:'median'},{ready:true}]) {
+    runs[0]={...first,...change};
+    assert.throws(load);
+  }
+  runs[0]=first;
+  scope.unit='bogus';
+  assert.throws(load);
+}
+const columns=csv('time,speed,missing\n0,20,\n1,24,10');
+assert.deepEqual(reduceRun(columns.get('speed'),'mean'),{raw:22,method:'mean',samples:2});
+assert(!columns.has('missing'));
+assert.throws(()=>csv('v,v\n1,2'));
+assert.throws(()=>csv('v,t\n1'));
+
+// Synthetic WPILOG with a clock inversion, a finished entry and reused ID.
+const little=n=>[n,0,0,0];
+const text=value=>[...little(value.length),...Buffer.from(value)];
+const record=(id,time,body)=>[0,id,body.length,time,...body];
+const start=type=>record(0,0,[0,...little(1),...text('motor'),...text(type),...text('')]);
+const binary=Uint8Array.from([...Buffer.from('WPILOG'),0,1,...little(0),...start('double'),
+  ...record(1,3,new Uint8Array(new Float64Array([9]).buffer)),
+  ...record(1,1,new Uint8Array(new Float64Array([5]).buffer)),
+  ...record(0,4,[1,...little(1)]),...start('int64'),...record(1,5,[...little(2),...little(0)])]);
+const log=wpilog(binary.buffer);
+assert.deepEqual(reduceRun(log.get('#1 motor'),'delta'),{raw:4,method:'delta',samples:2});
+assert.deepEqual(log.get('#2 motor'),[2]);
+assert.throws(()=>wpilog(binary.slice(0,-1).buffer));
+binary[7]=2;
+assert.throws(()=>wpilog(binary.buffer));
