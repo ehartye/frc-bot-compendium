@@ -23,6 +23,12 @@
       "title": "Team 1619 in 2020. Yellow balls sit behind a wide low roller in the opening between blue bumpers.",
       "url": "https://www.youtube.com/watch?v=9TeZc5jDEdE",
       "read": "2026-12-30"
+    },
+    "film109": {
+      "publisher": "Up-A-Creek Robotics",
+      "title": "Team 1619 2020 reveal",
+      "url": "https://www.youtube.com/watch?v=9TeZc5jDEdE&t=109s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -73,6 +79,90 @@
           "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
+    },
+    {
+      "name": "Practice volley",
+      "type": "Five-cell launcher demonstration",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "From 1:49.1 to 1:51.2 the stationary red robot fires five yellow cells toward the plywood practice target. They cross the right edge of the plywood in succession.",
+          "basis": "observer",
+          "src": [
+            "film109"
+          ]
+        },
+        {
+          "text": "About 0.467 playback seconds between cells 1 and 2. First sampled centers above the bottom edge of the blue Idaho Regional banner at 109.209 and 109.676 s. Frame spacing 0.033 s, allow about 0.07 s per gap for sampling and blur. Retiming unknown",
+          "basis": "observer",
+          "src": [
+            "film109"
+          ],
+          "value": 0.467,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.367 playback seconds between cells 2 and 3. First sampled centers above the bottom edge of the blue Idaho Regional banner at 109.676 and 110.043 s. Frame spacing 0.033 s, allow about 0.07 s per gap for sampling and blur. Retiming unknown",
+          "basis": "observer",
+          "src": [
+            "film109"
+          ],
+          "value": 0.367,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.434 playback seconds between cells 3 and 4. First sampled centers above the bottom edge of the blue Idaho Regional banner at 110.043 and 110.477 s. Frame spacing 0.033 s, allow about 0.07 s per gap for sampling and blur. Retiming unknown",
+          "basis": "observer",
+          "src": [
+            "film109"
+          ],
+          "value": 0.434,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.417 playback seconds between cells 4 and 5. First sampled centers above the bottom edge of the blue Idaho Regional banner at 110.477 and 110.894 s. Frame spacing 0.033 s, allow about 0.07 s per gap for sampling and blur. Retiming unknown",
+          "basis": "observer",
+          "src": [
+            "film109"
+          ],
+          "value": 0.417,
+          "unit": "s"
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "One continuous practice shot shows a burst. The camera cannot establish match cadence, accuracy or repeatability."
+        },
+        "metrics": [
+          {
+            "id": "playback-shot-gap",
+            "fact": 1
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 2
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 3
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 4
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -88,6 +178,13 @@
         "kind": "robot-photo",
         "img": "https://i.ytimg.com/vi/9TeZc5jDEdE/hqdefault.jpg",
         "hero": true
+      },
+      {
+        "what": "Team 1619 2020 reveal",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=9TeZc5jDEdE&t=109s",
+        "state": "opened",
+        "src": "film109"
       }
     ],
     "documents": [],
@@ -96,7 +193,8 @@
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Time-indexed playback of Team 1619 2020 reveal"
   ],
   "results": {
     "division": null,

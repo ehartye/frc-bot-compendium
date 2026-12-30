@@ -23,6 +23,12 @@
       "title": "Team 1986 in 2020. A row of narrow belts wraps over the top shaft between green side plates above the red bumper.",
       "url": "https://www.teamtitanium.org/robots",
       "read": "2026-12-30"
+    },
+    "film18": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Greater Kansas City Regional final 3",
+      "url": "https://www.youtube.com/watch?v=w_smgtKPDa4&t=18s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -73,6 +79,35 @@
           "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
+    },
+    {
+      "name": "Truss approach",
+      "type": "Turning chassis",
+      "does": [
+        "drive"
+      ],
+      "pieces": [],
+      "serves": [],
+      "facts": [
+        {
+          "text": "At 0:18–0:22 a red robot with a green box frame emerges from behind the far truss leg and turns beside a loose yellow cell. Its green plates match the team photo.",
+          "basis": "inference",
+          "src": [
+            "film18",
+            "photo"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "Team 1986 is listed on red. The frame suggests Sitar, but the bumper number is washed out. Attribution is tentative and no pickup or speed is established."
+        }
+      }
     }
   ],
   "decisions": [],
@@ -88,6 +123,13 @@
         "kind": "robot-photo",
         "img": "https://static.wixstatic.com/media/cc2bd5_0261be5ae0c048008a6603aeba69f33d~mv2.webp",
         "hero": true
+      },
+      {
+        "what": "Greater Kansas City Regional final 3",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=w_smgtKPDa4&t=18s",
+        "state": "opened",
+        "src": "film18"
       }
     ],
     "documents": [
@@ -104,7 +146,8 @@
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Time-indexed playback of Greater Kansas City Regional final 3"
   ],
   "results": {
     "division": null,

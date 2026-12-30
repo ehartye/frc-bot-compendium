@@ -23,6 +23,12 @@
       "title": "Team 5172 in 2020. In the lower right view, two raised rails flank a dark central assembly behind the red 5172 bumper.",
       "url": "https://www.youtube.com/watch?v=2HN1gZsrhWY",
       "read": "2026-12-30"
+    },
+    "film102": {
+      "publisher": "FRC Team 5172 Gators",
+      "title": "Team 5172 onboard, Great Northern Regional final 2",
+      "url": "https://www.youtube.com/watch?v=AdzT63PTd1c&t=102s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -64,6 +70,90 @@
           "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
+    },
+    {
+      "name": "Onboard volley",
+      "type": "Five-cell match burst",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "From 1:42.1 to 1:43.6 five yellow cells pass close to the camera in two quick pairs and a final single. They travel right toward the power port.",
+          "basis": "observer",
+          "src": [
+            "film102"
+          ]
+        },
+        {
+          "text": "About 0.125 playback seconds between cells 1 and 2. First sampled centers right of the bright ceiling light above the arena screen at 102.227 and 102.352 s. Frame spacing 0.021 s, allow about 0.05 s per gap for sampling and blur. Retiming unknown",
+          "basis": "observer",
+          "src": [
+            "film102"
+          ],
+          "value": 0.125,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.438 playback seconds between cells 2 and 3. First sampled centers right of the bright ceiling light above the arena screen at 102.352 and 102.790 s. Frame spacing 0.021 s, allow about 0.05 s per gap for sampling and blur. Retiming unknown",
+          "basis": "observer",
+          "src": [
+            "film102"
+          ],
+          "value": 0.438,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.167 playback seconds between cells 3 and 4. First sampled centers right of the bright ceiling light above the arena screen at 102.790 and 102.957 s. Frame spacing 0.021 s, allow about 0.05 s per gap for sampling and blur. Retiming unknown",
+          "basis": "observer",
+          "src": [
+            "film102"
+          ],
+          "value": 0.167,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.563 playback seconds between cells 4 and 5. First sampled centers right of the bright ceiling light above the arena screen at 102.957 and 103.520 s. Frame spacing 0.021 s, allow about 0.05 s per gap for sampling and blur. Retiming unknown",
+          "basis": "observer",
+          "src": [
+            "film102"
+          ],
+          "value": 0.563,
+          "unit": "s"
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Team 5172 identifies this as its onboard view. One burst shows uneven spacing between launches. The clip cannot establish accuracy or sustained rate."
+        },
+        "metrics": [
+          {
+            "id": "playback-shot-gap",
+            "fact": 1
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 2
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 3
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 4
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -79,6 +169,13 @@
         "kind": "robot-photo",
         "img": "https://i.ytimg.com/vi/2HN1gZsrhWY/maxresdefault.jpg",
         "hero": true
+      },
+      {
+        "what": "Team 5172 onboard, Great Northern Regional final 2",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=AdzT63PTd1c&t=102s",
+        "state": "opened",
+        "src": "film102"
       }
     ],
     "documents": [],
@@ -87,7 +184,8 @@
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Time-indexed playback of Team 5172 onboard, Great Northern Regional final 2"
   ],
   "results": {
     "division": null,

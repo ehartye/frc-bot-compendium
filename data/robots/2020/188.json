@@ -23,6 +23,12 @@
       "title": "Team 188 in 2020. The trussed chassis hangs at an angle under a raised silver arm at the field bar.",
       "url": "https://i.imgur.com/3WWYKwzl.jpg",
       "read": "2026-12-30"
+    },
+    "film131": {
+      "publisher": "WFN",
+      "title": "Durham College district final 2",
+      "url": "https://www.youtube.com/watch?v=w9_ZcL4QioM&t=131s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -64,6 +70,34 @@
           "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
+    },
+    {
+      "name": "Climber deployment",
+      "type": "Pivoting twin rails",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [],
+      "facts": [
+        {
+          "text": "From 2:11.6 to 2:12.8 the two silver members above the red 188 bumper swing up together from a nearly horizontal position toward the overhead bar.",
+          "basis": "observer",
+          "src": [
+            "film131"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The numbered chassis stays in view during deployment. The rails obscure the attachment point and this movement alone cannot confirm a completed climb."
+        }
+      }
     }
   ],
   "decisions": [],
@@ -79,6 +113,13 @@
         "kind": "robot-photo",
         "img": "https://i.imgur.com/3WWYKwzl.jpg",
         "hero": true
+      },
+      {
+        "what": "Durham College district final 2",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=w9_ZcL4QioM&t=131s",
+        "state": "opened",
+        "src": "film131"
       }
     ],
     "documents": [],
@@ -87,7 +128,8 @@
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Time-indexed playback of Durham College district final 2"
   ],
   "results": {
     "division": null,

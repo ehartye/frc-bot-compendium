@@ -35,6 +35,12 @@
       "url": "https://www.teamtitanium.org/robots",
       "publisher": "Team 1986",
       "read": "2026-12-30"
+    },
+    "film148": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Great Northern Regional qualification 87",
+      "url": "https://www.youtube.com/watch?v=y2GBzVQm2UI&t=148s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -85,6 +91,34 @@
           "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
+    },
+    {
+      "name": "Scale suspension",
+      "type": "Chassis lift at the scale",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [],
+      "facts": [
+        {
+          "text": "From 2:28.0 to 2:30.5 the red 1986 bumper rises above the red platform as the green frame hangs from the scale. The chassis stays aloft as 6047 moves underneath by 2:33.",
+          "basis": "observer",
+          "src": [
+            "film148"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The view starts with the mechanism extended. It shows the lift but misses the initial engagement and does not establish a partner lift."
+        }
+      }
     }
   ],
   "decisions": [],
@@ -100,6 +134,13 @@
         "kind": "robot-photo",
         "img": "https://i.imgur.com/QbLGwTvl.jpg",
         "hero": true
+      },
+      {
+        "what": "Great Northern Regional qualification 87",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=y2GBzVQm2UI&t=148s",
+        "state": "opened",
+        "src": "film148"
       }
     ],
     "documents": [
@@ -116,7 +157,8 @@
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Time-indexed playback of Great Northern Regional qualification 87"
   ],
   "results": {
     "division": "Galileo",
