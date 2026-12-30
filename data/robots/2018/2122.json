@@ -29,6 +29,60 @@
       "title": "Team 2122 in 2018. The tilted cube sits between opposed jaws in front of two vertical rails.",
       "url": "https://i.imgur.com/0DngT64l.jpg",
       "read": "2026-12-30"
+    },
+    "codeCommands21": {
+      "title": "Team2122/LeviTator · Commands.yaml L21",
+      "url": "https://github.com/Team2122/LeviTator/blob/5555e876f76e171209bc57c46b6d80725e3bb673/config/Commands.yaml#L21",
+      "publisher": "Team 2122 • Team Tators",
+      "read": "2026-12-30"
+    },
+    "codePickerPick69": {
+      "title": "Team2122/LeviTator · PickerPick.java L69",
+      "url": "https://github.com/Team2122/LeviTator/blob/5555e876f76e171209bc57c46b6d80725e3bb673/rio/src/main/java/org/teamtators/levitator/commands/PickerPick.java#L69",
+      "publisher": "Team 2122 • Team Tators",
+      "read": "2026-12-30"
+    },
+    "codePicker40": {
+      "title": "Team2122/LeviTator · Picker.java L40",
+      "url": "https://github.com/Team2122/LeviTator/blob/5555e876f76e171209bc57c46b6d80725e3bb673/rio/src/main/java/org/teamtators/levitator/subsystems/Picker.java#L40",
+      "publisher": "Team 2122 • Team Tators",
+      "read": "2026-12-30"
+    },
+    "codeCommands23": {
+      "title": "Team2122/LeviTator · Commands.yaml L23",
+      "url": "https://github.com/Team2122/LeviTator/blob/5555e876f76e171209bc57c46b6d80725e3bb673/config/Commands.yaml#L23",
+      "publisher": "Team 2122 • Team Tators",
+      "read": "2026-12-30"
+    },
+    "codePickerPick81": {
+      "title": "Team2122/LeviTator · PickerPick.java L81",
+      "url": "https://github.com/Team2122/LeviTator/blob/5555e876f76e171209bc57c46b6d80725e3bb673/rio/src/main/java/org/teamtators/levitator/commands/PickerPick.java#L81",
+      "publisher": "Team 2122 • Team Tators",
+      "read": "2026-12-30"
+    },
+    "codeCommands22": {
+      "title": "Team2122/LeviTator · Commands.yaml L22",
+      "url": "https://github.com/Team2122/LeviTator/blob/5555e876f76e171209bc57c46b6d80725e3bb673/config/Commands.yaml#L22",
+      "publisher": "Team 2122 • Team Tators",
+      "read": "2026-12-30"
+    },
+    "codePickerPick66": {
+      "title": "Team2122/LeviTator · PickerPick.java L66",
+      "url": "https://github.com/Team2122/LeviTator/blob/5555e876f76e171209bc57c46b6d80725e3bb673/rio/src/main/java/org/teamtators/levitator/commands/PickerPick.java#L66",
+      "publisher": "Team 2122 • Team Tators",
+      "read": "2026-12-30"
+    },
+    "codeCommands47": {
+      "title": "Team2122/LeviTator · Commands.yaml L47",
+      "url": "https://github.com/Team2122/LeviTator/blob/5555e876f76e171209bc57c46b6d80725e3bb673/config/Commands.yaml#L47",
+      "publisher": "Team 2122 • Team Tators",
+      "read": "2026-12-30"
+    },
+    "codePickerRelease26": {
+      "title": "Team2122/LeviTator · PickerRelease.java L26",
+      "url": "https://github.com/Team2122/LeviTator/blob/5555e876f76e171209bc57c46b6d80725e3bb673/rio/src/main/java/org/teamtators/levitator/commands/PickerRelease.java#L26",
+      "publisher": "Team 2122 • Team Tators",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -79,6 +133,107 @@
           "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
+    },
+    {
+      "name": "Intake controls",
+      "type": "Motorized intake",
+      "does": [
+        "acquire"
+      ],
+      "facts": [
+        {
+          "text": "The picker uses independent roller commands, then locks the arms when pickup finishes normally.",
+          "src": [
+            "codeCommands21",
+            "codePickerPick69",
+            "codePicker40"
+          ],
+          "basis": "team"
+        },
+        {
+          "text": "Pickup, +0.8 on both sides",
+          "src": [
+            "codeCommands21",
+            "codePickerPick69",
+            "codePicker40"
+          ],
+          "basis": "inference",
+          "value": 80,
+          "unit": "%"
+        },
+        {
+          "text": "Hold, +0.15 on both sides",
+          "src": [
+            "codeCommands23",
+            "codePickerPick81",
+            "codePicker40"
+          ],
+          "basis": "inference",
+          "value": 15,
+          "unit": "%"
+        },
+        {
+          "text": "Unjam, +1.0 opposite −0.8 with alternating sides",
+          "src": [
+            "codeCommands22",
+            "codePickerPick66",
+            "codePicker40"
+          ],
+          "basis": "inference",
+          "value": 100,
+          "unit": "%"
+        },
+        {
+          "text": "Release, −0.7 on both sides",
+          "src": [
+            "codeCommands47",
+            "codePickerRelease26",
+            "codePicker40"
+          ],
+          "basis": "inference",
+          "value": 70,
+          "unit": "%"
+        }
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "Team control code documents the request. Loaded performance is unknown.",
+          "facts": [
+            0
+          ]
+        },
+        "metrics": [
+          {
+            "id": "roller-duty-command",
+            "fact": 1
+          },
+          {
+            "id": "roller-duty-command",
+            "fact": 2
+          },
+          {
+            "id": "roller-duty-command",
+            "fact": 3
+          },
+          {
+            "id": "roller-duty-command",
+            "fact": 4
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -97,12 +252,42 @@
       }
     ],
     "documents": [],
-    "code": []
+    "code": [
+      {
+        "what": "Team2122/LeviTator · Commands.yaml L21",
+        "url": "https://github.com/Team2122/LeviTator/blob/5555e876f76e171209bc57c46b6d80725e3bb673/config/Commands.yaml#L21",
+        "format": "GitHub",
+        "state": "opened",
+        "src": "codeCommands21"
+      },
+      {
+        "what": "Team2122/LeviTator · PickerPick.java L69",
+        "url": "https://github.com/Team2122/LeviTator/blob/5555e876f76e171209bc57c46b6d80725e3bb673/rio/src/main/java/org/teamtators/levitator/commands/PickerPick.java#L69",
+        "format": "GitHub",
+        "state": "opened",
+        "src": "codePickerPick69"
+      },
+      {
+        "what": "Team2122/LeviTator · Picker.java L40",
+        "url": "https://github.com/Team2122/LeviTator/blob/5555e876f76e171209bc57c46b6d80725e3bb673/rio/src/main/java/org/teamtators/levitator/subsystems/Picker.java#L40",
+        "format": "GitHub",
+        "state": "opened",
+        "src": "codePicker40"
+      },
+      {
+        "what": "Team2122/LeviTator · PickerRelease.java L26",
+        "url": "https://github.com/Team2122/LeviTator/blob/5555e876f76e171209bc57c46b6d80725e3bb673/rio/src/main/java/org/teamtators/levitator/commands/PickerRelease.java#L26",
+        "format": "GitHub",
+        "state": "opened",
+        "src": "codePickerRelease26"
+      }
+    ]
   },
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Team source code at Team2122/LeviTator 5555e876"
   ],
   "results": {
     "division": "Turing",

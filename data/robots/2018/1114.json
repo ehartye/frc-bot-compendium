@@ -29,6 +29,36 @@
       "title": "Team 1114 in 2018. A cube sits in a low gripper at the foot of a tall silver elevator.",
       "url": "https://i.imgur.com/tLyD2Vbl.jpg",
       "read": "2026-12-30"
+    },
+    "codeIntake248": {
+      "title": "Simbotics/2018-Simbot-Smokescreen · Intake.java L248",
+      "url": "https://github.com/Simbotics/2018-Simbot-Smokescreen/blob/390982295236fd88e82bed8f14d956a89f97987f/src/org/simbotics/frc2018/subsystems/Intake.java#L248",
+      "publisher": "Team 1114 • Simbotics",
+      "read": "2026-12-30"
+    },
+    "codeRobotOutput325": {
+      "title": "Simbotics/2018-Simbot-Smokescreen · RobotOutput.java L325",
+      "url": "https://github.com/Simbotics/2018-Simbot-Smokescreen/blob/390982295236fd88e82bed8f14d956a89f97987f/src/org/simbotics/frc2018/io/RobotOutput.java#L325",
+      "publisher": "Team 1114 • Simbotics",
+      "read": "2026-12-30"
+    },
+    "codeIntake249": {
+      "title": "Simbotics/2018-Simbot-Smokescreen · Intake.java L249",
+      "url": "https://github.com/Simbotics/2018-Simbot-Smokescreen/blob/390982295236fd88e82bed8f14d956a89f97987f/src/org/simbotics/frc2018/subsystems/Intake.java#L249",
+      "publisher": "Team 1114 • Simbotics",
+      "read": "2026-12-30"
+    },
+    "codeIntake315": {
+      "title": "Simbotics/2018-Simbot-Smokescreen · Intake.java L315",
+      "url": "https://github.com/Simbotics/2018-Simbot-Smokescreen/blob/390982295236fd88e82bed8f14d956a89f97987f/src/org/simbotics/frc2018/subsystems/Intake.java#L315",
+      "publisher": "Team 1114 • Simbotics",
+      "read": "2026-12-30"
+    },
+    "codeIntake404": {
+      "title": "Simbotics/2018-Simbot-Smokescreen · Intake.java L404",
+      "url": "https://github.com/Simbotics/2018-Simbot-Smokescreen/blob/390982295236fd88e82bed8f14d956a89f97987f/src/org/simbotics/frc2018/subsystems/Intake.java#L404",
+      "publisher": "Team 1114 • Simbotics",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -79,6 +109,102 @@
           "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
+    },
+    {
+      "name": "Intake controls",
+      "type": "Motorized intake",
+      "does": [
+        "acquire"
+      ],
+      "facts": [
+        {
+          "text": "The controller reacts to a jam by reversing one side while driving the other forward.",
+          "src": [
+            "codeIntake248",
+            "codeRobotOutput325"
+          ],
+          "basis": "team"
+        },
+        {
+          "text": "Left jam, left side −0.65 in percent-output mode",
+          "src": [
+            "codeIntake248",
+            "codeRobotOutput325"
+          ],
+          "basis": "inference",
+          "value": 65,
+          "unit": "%"
+        },
+        {
+          "text": "Left jam, right side +1.0 in percent-output mode",
+          "src": [
+            "codeIntake249",
+            "codeRobotOutput325"
+          ],
+          "basis": "inference",
+          "value": 100,
+          "unit": "%"
+        },
+        {
+          "text": "Cube drop, both sides −0.5 in percent-output mode",
+          "src": [
+            "codeIntake315",
+            "codeRobotOutput325"
+          ],
+          "basis": "inference",
+          "value": 50,
+          "unit": "%"
+        },
+        {
+          "text": "Left bump correction, left side +0.2 in percent-output mode",
+          "src": [
+            "codeIntake404",
+            "codeRobotOutput325"
+          ],
+          "basis": "inference",
+          "value": 20,
+          "unit": "%"
+        }
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "Team control code documents the request. Loaded performance is unknown.",
+          "facts": [
+            0
+          ]
+        },
+        "metrics": [
+          {
+            "id": "roller-duty-command",
+            "fact": 1
+          },
+          {
+            "id": "roller-duty-command",
+            "fact": 2
+          },
+          {
+            "id": "roller-duty-command",
+            "fact": 3
+          },
+          {
+            "id": "roller-duty-command",
+            "fact": 4
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -97,12 +223,28 @@
       }
     ],
     "documents": [],
-    "code": []
+    "code": [
+      {
+        "what": "Simbotics/2018-Simbot-Smokescreen · Intake.java L248",
+        "url": "https://github.com/Simbotics/2018-Simbot-Smokescreen/blob/390982295236fd88e82bed8f14d956a89f97987f/src/org/simbotics/frc2018/subsystems/Intake.java#L248",
+        "format": "GitHub",
+        "state": "opened",
+        "src": "codeIntake248"
+      },
+      {
+        "what": "Simbotics/2018-Simbot-Smokescreen · RobotOutput.java L325",
+        "url": "https://github.com/Simbotics/2018-Simbot-Smokescreen/blob/390982295236fd88e82bed8f14d956a89f97987f/src/org/simbotics/frc2018/io/RobotOutput.java#L325",
+        "format": "GitHub",
+        "state": "opened",
+        "src": "codeRobotOutput325"
+      }
+    ]
   },
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Team source code at Simbotics/2018-Simbot-Smokescreen 39098229"
   ],
   "results": {
     "division": "Archimedes",

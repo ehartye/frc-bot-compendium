@@ -19,6 +19,7 @@ LIMITS = {
 COMMANDS = {
     "output-rpm-command": ("rpm", {"rpm": 1}),
     "linear-speed-command": LIMITS["linear-speed-limit"],
+    "lift-height-command": ("m", LENGTH),
     "angular-speed-command": LIMITS["angular-speed-limit"],
     "roller-duty-command": ("%", {"%": 1}),
     "roller-voltage-command": ("V", {"V": 1}),
@@ -117,6 +118,7 @@ def requirements(args):
                " CAD inference only. Check the revision, units, frame and pose. Mesh bounds may omit hardware."
                for key in compendium.CAD_UNITS},
             **dict.fromkeys(COMMANDS, "Command magnitude only. Check sign, mode, shaft and overrides. Duty or voltage cannot establish speed."),
+            "lift-height-command": "Requested lift position only. Match the encoder zero and stage before comparing. Stroke and achieved height remain unknown.",
             **dict.fromkeys(ESTIMATES, "Ideal unloaded estimate only. Verify motor version, voltage and gearing. Measure speed under load."),
             **dict.fromkeys(LIMITS, "Software limit. Verify the selected mode and actual speed under load."),
             "output-reduction": "Motor revolutions per output turn. Check shaft and gear selection.",

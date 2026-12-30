@@ -23,6 +23,36 @@
       "title": "Team 7457 in 2020. A green roller on angled side plates sits ahead of a tall open frame.",
       "url": "https://i.imgur.com/XZa74ZVl.jpg",
       "read": "2026-12-30"
+    },
+    "codeRobot56": {
+      "title": "suPURDUEper/2020-Code · Robot.cpp L56",
+      "url": "https://github.com/suPURDUEper/2020-Code/blob/93e83e43c3c5113f4fd220660b97d21e97b6b5e3/2020_Columbus_Code/src/main/cpp/Robot.cpp#L56",
+      "publisher": "Team 7457 • suPURDUEper Robotics",
+      "read": "2026-12-30"
+    },
+    "codeRobot510": {
+      "title": "suPURDUEper/2020-Code · Robot.cpp L510",
+      "url": "https://github.com/suPURDUEper/2020-Code/blob/93e83e43c3c5113f4fd220660b97d21e97b6b5e3/2020_Columbus_Code/src/main/cpp/Robot.cpp#L510",
+      "publisher": "Team 7457 • suPURDUEper Robotics",
+      "read": "2026-12-30"
+    },
+    "codeRobot689": {
+      "title": "suPURDUEper/2020-Code · Robot.cpp L689",
+      "url": "https://github.com/suPURDUEper/2020-Code/blob/93e83e43c3c5113f4fd220660b97d21e97b6b5e3/2020_Columbus_Code/src/main/cpp/Robot.cpp#L689",
+      "publisher": "Team 7457 • suPURDUEper Robotics",
+      "read": "2026-12-30"
+    },
+    "codeRobot959": {
+      "title": "suPURDUEper/2020-Code · Robot.cpp L959",
+      "url": "https://github.com/suPURDUEper/2020-Code/blob/93e83e43c3c5113f4fd220660b97d21e97b6b5e3/2020_Columbus_Code/src/main/cpp/Robot.cpp#L959",
+      "publisher": "Team 7457 • suPURDUEper Robotics",
+      "read": "2026-12-30"
+    },
+    "codeRobot996": {
+      "title": "suPURDUEper/2020-Code · Robot.cpp L996",
+      "url": "https://github.com/suPURDUEper/2020-Code/blob/93e83e43c3c5113f4fd220660b97d21e97b6b5e3/2020_Columbus_Code/src/main/cpp/Robot.cpp#L996",
+      "publisher": "Team 7457 • suPURDUEper Robotics",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -73,6 +103,102 @@
           "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
+    },
+    {
+      "name": "Intake controls",
+      "type": "Motorized intake",
+      "does": [
+        "acquire"
+      ],
+      "facts": [
+        {
+          "text": "The Columbus branch of the March project uses different requests in autonomous and trigger control.",
+          "src": [
+            "codeRobot56",
+            "codeRobot510"
+          ],
+          "basis": "team"
+        },
+        {
+          "text": "Autonomous, phases 8 through 11, intake motor request",
+          "src": [
+            "codeRobot56",
+            "codeRobot510"
+          ],
+          "basis": "inference",
+          "value": 100,
+          "unit": "%"
+        },
+        {
+          "text": "Another autonomous sequence, phases 1 through 6, intake motor request",
+          "src": [
+            "codeRobot56",
+            "codeRobot689"
+          ],
+          "basis": "inference",
+          "value": 80,
+          "unit": "%"
+        },
+        {
+          "text": "First left trigger, intake motor request",
+          "src": [
+            "codeRobot56",
+            "codeRobot959"
+          ],
+          "basis": "inference",
+          "value": 60,
+          "unit": "%"
+        },
+        {
+          "text": "Purge, reverse direction with the second left trigger, intake motor request",
+          "src": [
+            "codeRobot56",
+            "codeRobot996"
+          ],
+          "basis": "inference",
+          "value": 50,
+          "unit": "%"
+        }
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "Team control code documents the request. Loaded performance is unknown.",
+          "facts": [
+            0
+          ]
+        },
+        "metrics": [
+          {
+            "id": "roller-duty-command",
+            "fact": 1
+          },
+          {
+            "id": "roller-duty-command",
+            "fact": 2
+          },
+          {
+            "id": "roller-duty-command",
+            "fact": 3
+          },
+          {
+            "id": "roller-duty-command",
+            "fact": 4
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -91,12 +217,21 @@
       }
     ],
     "documents": [],
-    "code": []
+    "code": [
+      {
+        "what": "suPURDUEper/2020-Code · Robot.cpp L56",
+        "url": "https://github.com/suPURDUEper/2020-Code/blob/93e83e43c3c5113f4fd220660b97d21e97b6b5e3/2020_Columbus_Code/src/main/cpp/Robot.cpp#L56",
+        "format": "GitHub",
+        "state": "opened",
+        "src": "codeRobot56"
+      }
+    ]
   },
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Team source code at suPURDUEper/2020-Code 93e83e43"
   ],
   "results": {
     "division": null,

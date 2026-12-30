@@ -29,6 +29,36 @@
       "title": "Team 2791 in 2018. A narrow black mast supports a cube well above the chassis between green gripping wheels.",
       "url": "https://www.chiefdelphi.com/t/pic-shaker-robotics-frc-2791-presents-atlas/163824",
       "read": "2026-12-30"
+    },
+    "codeConstants59": {
+      "title": "Team2791/Robot_2018 · Constants.java L59",
+      "url": "https://github.com/Team2791/Robot_2018/blob/38b8c89d7017502849ced052bcf88a4198ba0a13/src/org/usfirst/frc/team2791/robot/Constants.java#L59",
+      "publisher": "Team 2791 • Shaker Robotics",
+      "read": "2026-12-30"
+    },
+    "codeShakerDrivetrain74": {
+      "title": "Team2791/Robot_2018 · ShakerDrivetrain.java L74",
+      "url": "https://github.com/Team2791/Robot_2018/blob/38b8c89d7017502849ced052bcf88a4198ba0a13/src/org/usfirst/frc/team2791/robot/subsystems/ShakerDrivetrain.java#L74",
+      "publisher": "Team 2791 • Shaker Robotics",
+      "read": "2026-12-30"
+    },
+    "codeConstants76": {
+      "title": "Team2791/Robot_2018 · Constants.java L76",
+      "url": "https://github.com/Team2791/Robot_2018/blob/38b8c89d7017502849ced052bcf88a4198ba0a13/src/org/usfirst/frc/team2791/robot/Constants.java#L76",
+      "publisher": "Team 2791 • Shaker Robotics",
+      "read": "2026-12-30"
+    },
+    "codeIntakeCube27": {
+      "title": "Team2791/Robot_2018 · IntakeCube.java L27",
+      "url": "https://github.com/Team2791/Robot_2018/blob/38b8c89d7017502849ced052bcf88a4198ba0a13/src/org/usfirst/frc/team2791/robot/commands/manipulator/IntakeCube.java#L27",
+      "publisher": "Team 2791 • Shaker Robotics",
+      "read": "2026-12-30"
+    },
+    "codeManipulator84": {
+      "title": "Team2791/Robot_2018 · Manipulator.java L84",
+      "url": "https://github.com/Team2791/Robot_2018/blob/38b8c89d7017502849ced052bcf88a4198ba0a13/src/org/usfirst/frc/team2791/robot/subsystems/Manipulator.java#L84",
+      "publisher": "Team 2791 • Shaker Robotics",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -118,6 +148,114 @@
           "reason": "The published description identifies the design. Its performance was not independently measured."
         }
       }
+    },
+    {
+      "name": "Drive",
+      "type": "Left and right drive sides",
+      "does": [
+        "drive"
+      ],
+      "facts": [
+        {
+          "text": "The encoder model adjusts wheel size for the tire and carpet.",
+          "src": [
+            "codeConstants59",
+            "codeShakerDrivetrain74"
+          ],
+          "basis": "team"
+        },
+        {
+          "text": "Effective diameter for odometry. Six inches multiplied by 0.95833333, rounded to two decimals",
+          "src": [
+            "codeConstants59",
+            "codeShakerDrivetrain74"
+          ],
+          "basis": "inference",
+          "value": 5.75,
+          "unit": "in"
+        }
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "differential-drive",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "Team control code documents the request. Loaded performance is unknown.",
+          "facts": [
+            0
+          ]
+        },
+        "metrics": [
+          {
+            "id": "wheel-diameter",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Intake controls",
+      "type": "Motorized intake",
+      "does": [
+        "acquire"
+      ],
+      "facts": [
+        {
+          "text": "The manipulator uses independent motor outputs and can stop one side during pickup.",
+          "src": [
+            "codeConstants76",
+            "codeIntakeCube27",
+            "codeManipulator84"
+          ],
+          "basis": "team"
+        },
+        {
+          "text": "Both gripper motors request −1 during intake. The team flags reversed practice wiring",
+          "src": [
+            "codeConstants76",
+            "codeIntakeCube27",
+            "codeManipulator84"
+          ],
+          "basis": "inference",
+          "value": 100,
+          "unit": "%"
+        }
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "Team control code documents the request. Loaded performance is unknown.",
+          "facts": [
+            0
+          ]
+        },
+        "metrics": [
+          {
+            "id": "roller-duty-command",
+            "fact": 1
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -144,12 +282,42 @@
         "src": "photo"
       }
     ],
-    "code": []
+    "code": [
+      {
+        "what": "Team2791/Robot_2018 · Constants.java L59",
+        "url": "https://github.com/Team2791/Robot_2018/blob/38b8c89d7017502849ced052bcf88a4198ba0a13/src/org/usfirst/frc/team2791/robot/Constants.java#L59",
+        "format": "GitHub",
+        "state": "opened",
+        "src": "codeConstants59"
+      },
+      {
+        "what": "Team2791/Robot_2018 · ShakerDrivetrain.java L74",
+        "url": "https://github.com/Team2791/Robot_2018/blob/38b8c89d7017502849ced052bcf88a4198ba0a13/src/org/usfirst/frc/team2791/robot/subsystems/ShakerDrivetrain.java#L74",
+        "format": "GitHub",
+        "state": "opened",
+        "src": "codeShakerDrivetrain74"
+      },
+      {
+        "what": "Team2791/Robot_2018 · IntakeCube.java L27",
+        "url": "https://github.com/Team2791/Robot_2018/blob/38b8c89d7017502849ced052bcf88a4198ba0a13/src/org/usfirst/frc/team2791/robot/commands/manipulator/IntakeCube.java#L27",
+        "format": "GitHub",
+        "state": "opened",
+        "src": "codeIntakeCube27"
+      },
+      {
+        "what": "Team2791/Robot_2018 · Manipulator.java L84",
+        "url": "https://github.com/Team2791/Robot_2018/blob/38b8c89d7017502849ced052bcf88a4198ba0a13/src/org/usfirst/frc/team2791/robot/subsystems/Manipulator.java#L84",
+        "format": "GitHub",
+        "state": "opened",
+        "src": "codeManipulator84"
+      }
+    ]
   },
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Team source code at Team2791/Robot_2018 38b8c89d"
   ],
   "results": {
     "division": "Darwin",

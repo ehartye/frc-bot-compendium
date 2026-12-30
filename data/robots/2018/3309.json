@@ -29,6 +29,42 @@
       "title": "Team 3309 in 2018. A belt runs diagonally beside a folded linkage between the upright frame and the low rear pivot.",
       "url": "https://i.imgur.com/sypSOrIl.jpg",
       "read": "2026-12-30"
+    },
+    "codeConstants112": {
+      "title": "Team3309/FRC2018 · Constants.java L112",
+      "url": "https://github.com/Team3309/FRC2018/blob/b5860b0d47ca53d3fa708ea8d2a92a76a57c1dc2/src/org/usfirst/frc/team3309/robot/Constants.java#L112",
+      "publisher": "Team 3309 • Friarbots",
+      "read": "2026-12-30"
+    },
+    "codeDrive85": {
+      "title": "Team3309/FRC2018 · Drive.java L85",
+      "url": "https://github.com/Team3309/FRC2018/blob/b5860b0d47ca53d3fa708ea8d2a92a76a57c1dc2/src/org/usfirst/frc/team3309/subsystems/Drive.java#L85",
+      "publisher": "Team 3309 • Friarbots",
+      "read": "2026-12-30"
+    },
+    "codeConstants108": {
+      "title": "Team3309/FRC2018 · Constants.java L108",
+      "url": "https://github.com/Team3309/FRC2018/blob/b5860b0d47ca53d3fa708ea8d2a92a76a57c1dc2/src/org/usfirst/frc/team3309/robot/Constants.java#L108",
+      "publisher": "Team 3309 • Friarbots",
+      "read": "2026-12-30"
+    },
+    "codeRollers19": {
+      "title": "Team3309/FRC2018 · Rollers.java L19",
+      "url": "https://github.com/Team3309/FRC2018/blob/b5860b0d47ca53d3fa708ea8d2a92a76a57c1dc2/src/org/usfirst/frc/team3309/subsystems/Rollers.java#L19",
+      "publisher": "Team 3309 • Friarbots",
+      "read": "2026-12-30"
+    },
+    "codeRollers33": {
+      "title": "Team3309/FRC2018 · Rollers.java L33",
+      "url": "https://github.com/Team3309/FRC2018/blob/b5860b0d47ca53d3fa708ea8d2a92a76a57c1dc2/src/org/usfirst/frc/team3309/subsystems/Rollers.java#L33",
+      "publisher": "Team 3309 • Friarbots",
+      "read": "2026-12-30"
+    },
+    "codeRollers46": {
+      "title": "Team3309/FRC2018 · Rollers.java L46",
+      "url": "https://github.com/Team3309/FRC2018/blob/b5860b0d47ca53d3fa708ea8d2a92a76a57c1dc2/src/org/usfirst/frc/team3309/subsystems/Rollers.java#L46",
+      "publisher": "Team 3309 • Friarbots",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -79,6 +115,108 @@
           "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
+    },
+    {
+      "name": "Drive",
+      "type": "Left and right drive sides",
+      "does": [
+        "drive"
+      ],
+      "facts": [
+        {
+          "text": "Wheel diameter used for distance conversion",
+          "src": [
+            "codeConstants112",
+            "codeDrive85"
+          ],
+          "basis": "team",
+          "value": 6,
+          "unit": "in"
+        }
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "differential-drive",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "The drive subsystem uses a wheel diameter to translate encoder counts into inches.",
+          "facts": [
+            0
+          ]
+        },
+        "metrics": [
+          {
+            "id": "wheel-diameter",
+            "fact": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "Intake controls",
+      "type": "Motorized intake",
+      "does": [
+        "acquire"
+      ],
+      "facts": [
+        {
+          "text": "The autonomous roller command explicitly drives left and right motors with opposite signs.",
+          "src": [
+            "codeConstants108",
+            "codeRollers19",
+            "codeRollers33",
+            "codeRollers46"
+          ],
+          "basis": "team"
+        },
+        {
+          "text": "Enabled autonomous intake, default left +1 and right −1",
+          "src": [
+            "codeConstants108",
+            "codeRollers19",
+            "codeRollers33",
+            "codeRollers46"
+          ],
+          "basis": "inference",
+          "value": 100,
+          "unit": "%"
+        }
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "reason": "Team control code documents the request. Loaded performance is unknown.",
+          "facts": [
+            0
+          ]
+        },
+        "metrics": [
+          {
+            "id": "roller-duty-command",
+            "fact": 1
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -97,12 +235,35 @@
       }
     ],
     "documents": [],
-    "code": []
+    "code": [
+      {
+        "what": "Team3309/FRC2018 · Constants.java L112",
+        "url": "https://github.com/Team3309/FRC2018/blob/b5860b0d47ca53d3fa708ea8d2a92a76a57c1dc2/src/org/usfirst/frc/team3309/robot/Constants.java#L112",
+        "format": "GitHub",
+        "state": "opened",
+        "src": "codeConstants112"
+      },
+      {
+        "what": "Team3309/FRC2018 · Drive.java L85",
+        "url": "https://github.com/Team3309/FRC2018/blob/b5860b0d47ca53d3fa708ea8d2a92a76a57c1dc2/src/org/usfirst/frc/team3309/subsystems/Drive.java#L85",
+        "format": "GitHub",
+        "state": "opened",
+        "src": "codeDrive85"
+      },
+      {
+        "what": "Team3309/FRC2018 · Rollers.java L19",
+        "url": "https://github.com/Team3309/FRC2018/blob/b5860b0d47ca53d3fa708ea8d2a92a76a57c1dc2/src/org/usfirst/frc/team3309/subsystems/Rollers.java#L19",
+        "format": "GitHub",
+        "state": "opened",
+        "src": "codeRollers19"
+      }
+    ]
   },
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Team source code at Team3309/FRC2018 b5860b0d"
   ],
   "results": {
     "division": "Newton",
