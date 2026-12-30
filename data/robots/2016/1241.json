@@ -41,6 +41,12 @@
       "url": "https://www.chiefdelphi.com/t/pic-team-1241-2016-frc-robot-black-mamba/149878",
       "publisher": "EddyG on Chief Delphi",
       "read": "2026-12-30"
+    },
+    "match": {
+      "title": "2016 FRC Waterloo regional Finals 3 (2016-04-03)",
+      "publisher": "Chris Choi",
+      "url": "https://www.youtube.com/watch?v=DUNAMLOl0ms&t=111s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -149,6 +155,45 @@
           }
         ]
       }
+    },
+    {
+      "name": "Ramp crossing",
+      "type": "tilting drivebase",
+      "does": [
+        "drive"
+      ],
+      "pieces": [],
+      "serves": [
+        "cross"
+      ],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "1:51–1:57. Blue 1241 turns away from the red tower and climbs the sloping defense. The chassis pitches up, rocks over the crest and emerges on the other side. The upright post hides part of the descent.",
+          "basis": "observer",
+          "src": [
+            "match"
+          ]
+        },
+        {
+          "text": "One crossing in playback from first chassis pitch at about 113.9 s to the numbered bumper visible beyond the post at 116.0 s. Allow about 0.3 s for camera angle and occlusion. Wheel contact times are unresolved",
+          "basis": "observer",
+          "src": [
+            "match"
+          ],
+          "value": 2.1,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "One continuous match view supports the visible motion. Playback timing may differ from elapsed time and cannot establish repeatability."
+        }
+      }
     }
   ],
   "decisions": [],
@@ -188,7 +233,8 @@
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Match footage linked by The Blue Alliance, reviewed frame by frame around the action"
   ],
   "results": {
     "division": "Newton",

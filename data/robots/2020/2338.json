@@ -95,6 +95,15 @@
           "src": [
             "film143"
           ]
+        },
+        {
+          "text": "About 1.8 playback seconds from first clear rise near 143.9 s to the blue bumper leveling off near 145.7 s relative to 3410. Sampled every 0.15 s, allow 0.3 s for chassis rotation and landmark choice. Retiming unknown",
+          "basis": "observer",
+          "src": [
+            "film143"
+          ],
+          "value": 1.8,
+          "unit": "s"
         }
       ],
       "design_types": [],
@@ -105,7 +114,13 @@
             0
           ],
           "reason": "The side view shows a lift. Alignment and attachment precede the visible rise, so the interval excludes part of the climb."
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

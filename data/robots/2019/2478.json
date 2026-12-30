@@ -29,6 +29,12 @@
       "title": "Team 2478 in 2019. In the upper left view, two tall rails rise above the center opening of the blue 2478 bumper.",
       "url": "https://www.youtube.com/watch?v=TNlimhLQi-s",
       "read": "2026-12-30"
+    },
+    "match": {
+      "title": "Final 3 - 2019 Arizona West Regional (2019-04-06)",
+      "publisher": "FIRSTRoboticsCompetition",
+      "url": "https://www.youtube.com/watch?v=-0MzJH5vdgc&t=141s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -77,6 +83,51 @@
           "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
+    },
+    {
+      "name": "Platform lift",
+      "type": "paired supports",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [
+        "hab-3"
+      ],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "2:21–2:31. In the lower right view, red 2478 turns toward the tall step. Two legs extend below the chassis and raise the outer bumper. The robot remains propped at an angle as 2403 comes alongside. This view does not show a completed ascent.",
+          "basis": "observer",
+          "src": [
+            "match"
+          ]
+        },
+        {
+          "text": "One partial ascent in playback. The outer bumper rises near 145.2 s and reaches a sustained tilted position around 146.8 s. Allow 0.3 s because 2403 partly blocks the view. This interval ends with the legs still down",
+          "basis": "observer",
+          "src": [
+            "match"
+          ],
+          "value": 1.6,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "One continuous match view supports the visible motion. Playback timing may differ from elapsed time and cannot establish repeatability."
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 1
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -100,7 +151,8 @@
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Match footage linked by The Blue Alliance, reviewed frame by frame around the action"
   ],
   "results": {
     "division": "Galileo",

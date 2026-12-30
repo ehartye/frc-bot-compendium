@@ -29,6 +29,12 @@
       "title": "Team 33 in 2016. A wide belt array projects past the red bumper with a raised curved panel behind it.",
       "url": "https://i.imgur.com/W4oiZlIl.jpg",
       "read": "2026-12-30"
+    },
+    "match": {
+      "title": "2016 HOT Waterford District Championship Final 1of 2 (2016-04-03)",
+      "publisher": "FRC HOTTeam 67",
+      "url": "https://www.youtube.com/watch?v=wY9x5u1yBww&t=145s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -79,6 +85,51 @@
           "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
+    },
+    {
+      "name": "Belt frame deployment",
+      "type": "pivoting belt array",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "boulder"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "2:25–2:29. The red 33 bumper approaches the batter. The projecting end of the belt assembly swings up from near horizontal and stays raised as the chassis advances. No boulder is visible in the belts.",
+          "basis": "observer",
+          "src": [
+            "match"
+          ]
+        },
+        {
+          "text": "One unloaded-looking deployment in playback, from the first visible upward pivot at about 146.25 s to a steady raised angle near 146.65 s. Allow 0.1 s for motion blur and chassis pitch",
+          "basis": "observer",
+          "src": [
+            "match"
+          ],
+          "value": 0.4,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "One continuous match view supports the visible motion. Playback timing may differ from elapsed time and cannot establish repeatability."
+        },
+        "metrics": [
+          {
+            "id": "playback-deploy-time",
+            "fact": 1
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -102,7 +153,8 @@
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Match footage linked by The Blue Alliance, reviewed frame by frame around the action"
   ],
   "results": {
     "division": "Tesla",

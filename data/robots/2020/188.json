@@ -86,6 +86,15 @@
           "src": [
             "film131"
           ]
+        },
+        {
+          "text": "About 0.5 playback seconds from first upward movement around 132.1 s to a steady incline near 132.6 s. Sampled every 0.1 s, allow 0.2 s for camera movement and endpoint choice. Retiming unknown",
+          "basis": "observer",
+          "src": [
+            "film131"
+          ],
+          "value": 0.5,
+          "unit": "s"
         }
       ],
       "design_types": [],
@@ -96,7 +105,13 @@
             0
           ],
           "reason": "The numbered chassis stays in view during deployment. The rails obscure the attachment point and this movement alone cannot confirm a completed climb."
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-deploy-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],
