@@ -1,0 +1,112 @@
+{
+  "id": "2016-179",
+  "season": 2016,
+  "team": "179",
+  "team_name": "Children of the Swamp",
+  "robot_name": "SWAMPTHING",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 179 in 2016",
+      "url": "https://www.thebluealliance.com/team/179/2016",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Newton Division 2016",
+      "url": "https://www.thebluealliance.com/event/2016new",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Video linked from The Blue Alliance",
+      "title": "Team 179 in 2016, video still of green arms and rollers above a blue bumper",
+      "url": "https://www.youtube.com/watch?v=cvHnjYLO-HI",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "50-15-0 in official play. Seeded 5 in Newton. Ranked 5 by pooled championship division OPR (70.72).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Front roller assembly",
+      "does": [
+        "acquire"
+      ],
+      "type": "full-width rollers on side plates",
+      "facts": [
+        {
+          "text": "Two green side plates hold horizontal rollers out beyond the blue bumpers. A second shaft with red wheels sits closer to the chassis.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "boulder"
+      ],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single image supports the visible layout. Motion and performance remain unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 179 in 2016, video still of green arms and rollers above a blue bumper",
+        "url": "https://www.youtube.com/watch?v=cvHnjYLO-HI",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://i.ytimg.com/vi/cvHnjYLO-HI/hqdefault.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Newton",
+    "division_opr": 70.72,
+    "opr_rank": 5,
+    "record": "50-15-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

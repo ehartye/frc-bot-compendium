@@ -1,0 +1,126 @@
+{
+  "id": "2014-836",
+  "season": 2014,
+  "team": "836",
+  "team_name": "The RoboBees",
+  "robot_name": null,
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 836 in 2014",
+      "url": "https://www.thebluealliance.com/team/836/2014",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Galileo Division 2014",
+      "url": "https://www.thebluealliance.com/event/2014gal",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "SteveGPage on Chief Delphi",
+      "title": "Team 836 in 2014, blue ball inside the front opening",
+      "url": "https://www.chiefdelphi.com/t/pic-team-836-2014/136747",
+      "read": "2026-12-30"
+    },
+    "cad1": {
+      "title": "Team 836 2014 CAD listing: Comp Robot",
+      "url": "https://grabcad.com/library/2014-836-the-robobees-1",
+      "publisher": "grabcad.com",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "38-11-1 in official play. Seeded 7 in Galileo. Ranked 7 by pooled championship division OPR (110.64).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Ball cradle",
+      "does": [
+        "retain"
+      ],
+      "type": "uprights with a top roller and side restraint",
+      "facts": [
+        {
+          "text": "The blue ball fills the space between the uprights. A short roller meets its top while a diagonal restraint runs along the side.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single image supports the visible layout. Motion and performance remain unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [
+      {
+        "what": "Comp Robot",
+        "url": "https://grabcad.com/library/2014-836-the-robobees-1",
+        "format": "STEP",
+        "state": "listed",
+        "src": "cad1"
+      }
+    ],
+    "graphics": [
+      {
+        "what": "Team 836 in 2014, blue ball inside the front opening",
+        "url": "https://www.chiefdelphi.com/t/pic-team-836-2014/136747",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://www.chiefdelphi.com/uploads/default/optimized/3X/8/d/8d1cdde700e25dc62e4f1e60be128a1f8c3639ed_2_1024x709.jpeg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Galileo",
+    "division_opr": 110.64,
+    "opr_rank": 7,
+    "record": "38-11-1",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

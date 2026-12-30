@@ -1,0 +1,110 @@
+{
+  "id": "2016-868",
+  "season": 2016,
+  "team": "868",
+  "team_name": "TechHOUNDS",
+  "robot_name": "Hammerhead",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 868 in 2016",
+      "url": "https://www.thebluealliance.com/team/868/2016",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Carson Division 2016",
+      "url": "https://www.thebluealliance.com/event/2016cars",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Photograph linked from The Blue Alliance",
+      "title": "Team 868 in 2016, Hammerhead with yellow wheels and raised frame",
+      "url": "https://i.imgur.com/LeADCe6l.jpg",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "53-27-1 in official play. Seeded 42 in Carson. Ranked 17 by pooled championship division OPR (64.40).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Drivetrain",
+      "does": [
+        "drive"
+      ],
+      "type": "chain-linked wheels",
+      "facts": [
+        {
+          "text": "A chain runs along a row of sprockets at the centers of four yellow wheels on the exposed side.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "chain-drive",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single image supports the visible layout. Motion and performance remain unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 868 in 2016, Hammerhead with yellow wheels and raised frame",
+        "url": "https://i.imgur.com/LeADCe6l.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://i.imgur.com/LeADCe6l.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Carson",
+    "division_opr": 64.4,
+    "opr_rank": 17,
+    "record": "53-27-1",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

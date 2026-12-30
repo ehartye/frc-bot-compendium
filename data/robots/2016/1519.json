@@ -1,0 +1,106 @@
+{
+  "id": "2016-1519",
+  "season": 2016,
+  "team": "1519",
+  "team_name": "Mechanical Mayhem",
+  "robot_name": "Lady Launch-a-lot",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 1519 in 2016",
+      "url": "https://www.thebluealliance.com/team/1519/2016",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Newton Division 2016",
+      "url": "https://www.thebluealliance.com/event/2016new",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Photograph linked from The Blue Alliance",
+      "title": "Team 1519 in 2016, raised mechanism holding a boulder",
+      "url": "https://i.imgur.com/QbToqqXl.jpg",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "57-8-0 in official play. Seeded 3 in Newton. Ranked 12 by pooled championship division OPR (67.95).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Boulder cradle",
+      "does": [
+        "retain",
+        "position"
+      ],
+      "type": "elevated ball support",
+      "facts": [
+        {
+          "text": "A raised arm supports a gray boulder well above the chassis. A row of green rollers borders the ball on one side.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "boulder"
+      ],
+      "serves": [],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single image supports the visible layout. Motion and performance remain unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 1519 in 2016, raised mechanism holding a boulder",
+        "url": "https://i.imgur.com/QbToqqXl.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://i.imgur.com/QbToqqXl.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Newton",
+    "division_opr": 67.95,
+    "opr_rank": 12,
+    "record": "57-8-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

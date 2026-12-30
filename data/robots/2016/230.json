@@ -1,0 +1,112 @@
+{
+  "id": "2016-230",
+  "season": 2016,
+  "team": "230",
+  "team_name": "Gaelhawks",
+  "robot_name": "Talon",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 230 in 2016",
+      "url": "https://www.thebluealliance.com/team/230/2016",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Carver Division 2016",
+      "url": "https://www.thebluealliance.com/event/2016carv",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Photograph linked from The Blue Alliance",
+      "title": "Team 230 in 2016, raised boulder cradle on the field",
+      "url": "https://i.imgur.com/6dEQ7xol.jpg",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "55-30-1 in official play. Seeded 3 in Carver. Ranked 2 by pooled championship division OPR (74.84).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Boulder cradle",
+      "does": [
+        "retain"
+      ],
+      "type": "side plates around a tilted pocket",
+      "facts": [
+        {
+          "text": "The boulder sits in an inclined pocket above the red bumper. Curved side plates flank the ball and appear to constrain sideways movement.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "boulder"
+      ],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "passive-guide",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single image supports the visible layout. Motion and performance remain unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 230 in 2016, raised boulder cradle on the field",
+        "url": "https://i.imgur.com/6dEQ7xol.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://i.imgur.com/6dEQ7xol.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Carver",
+    "division_opr": 74.84,
+    "opr_rank": 2,
+    "record": "55-30-1",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

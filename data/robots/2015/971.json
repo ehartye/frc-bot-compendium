@@ -1,0 +1,126 @@
+{
+  "id": "2015-971",
+  "season": 2015,
+  "team": "971",
+  "team_name": "Spartan Robotics",
+  "robot_name": null,
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 971 in 2015",
+      "url": "https://www.thebluealliance.com/team/971/2015",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Carver Division 2015",
+      "url": "https://www.thebluealliance.com/event/2015carv",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Photograph linked from The Blue Alliance",
+      "title": "Team 971 in 2015, twin towers and lower side arms",
+      "url": "https://i.imgur.com/Gkwme2Al.jpg",
+      "read": "2026-12-30"
+    },
+    "cad1": {
+      "title": "Team 971 2015 CAD listing: Comp Robot",
+      "url": "https://cad.onshape.com/documents/843632cd1e2f78943a381840/w/be41fd78f6b910cbb45a3ec8/e/d231563d7aff80f4270eac84",
+      "publisher": "cad.onshape.com",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "Season qualification average of 162.56. Seeded 1 in Carver. Ranked 6 by pooled championship division OPR (111.34).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Tote guides",
+      "does": [
+        "acquire"
+      ],
+      "type": "opposing wheel banks",
+      "facts": [
+        {
+          "text": "Two short arms with rows of wheels angle outward from the central bay. Their orientation suggests they funnel totes toward the center.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "tote"
+      ],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single image supports the visible layout. Motion and performance remain unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [
+      {
+        "what": "Comp Robot",
+        "url": "https://cad.onshape.com/documents/843632cd1e2f78943a381840/w/be41fd78f6b910cbb45a3ec8/e/d231563d7aff80f4270eac84",
+        "format": "Onshape",
+        "state": "listed",
+        "src": "cad1"
+      }
+    ],
+    "graphics": [
+      {
+        "what": "Team 971 in 2015, twin towers and lower side arms",
+        "url": "https://i.imgur.com/Gkwme2Al.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://i.imgur.com/Gkwme2Al.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Carver",
+    "division_opr": 111.34,
+    "opr_rank": 6,
+    "record": "162.56",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

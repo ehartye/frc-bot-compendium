@@ -1,0 +1,112 @@
+{
+  "id": "2014-2056",
+  "season": 2014,
+  "team": "2056",
+  "team_name": "OP Robotics",
+  "robot_name": null,
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 2056 in 2014",
+      "url": "https://www.thebluealliance.com/team/2056/2014",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Archimedes Division 2014",
+      "url": "https://www.thebluealliance.com/event/2014arc",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Holtzman on Chief Delphi",
+      "title": "Team 2056 in 2014, multiple balls secured above blue bumpers",
+      "url": "https://www.chiefdelphi.com/t/pic-4-ball-auto/137755",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "41-9-0 in official play. Seeded 5 in Archimedes. Ranked 4 by pooled championship division OPR (119.04).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Ball storage",
+      "does": [
+        "retain"
+      ],
+      "type": "extended tray with cord guides",
+      "facts": [
+        {
+          "text": "Several balls occupy the open frame above the blue bumper. Thin cords rise from the corners of the projecting tray around the balls.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "passive-guide",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single image supports the visible layout. Motion and performance remain unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 2056 in 2014, multiple balls secured above blue bumpers",
+        "url": "https://www.chiefdelphi.com/t/pic-4-ball-auto/137755",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://www.chiefdelphi.com/uploads/default/optimized/3X/0/d/0db8043dbcfac46685b3209463716f116dcada84_2_1024x768.jpeg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Archimedes",
+    "division_opr": 119.04,
+    "opr_rank": 4,
+    "record": "41-9-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

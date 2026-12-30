@@ -4,7 +4,9 @@ Site: https://ehartye.github.io/frc-bot-compendium/
 
 [Engineering workbench](#engineering-workbench) · [Run locally](#run-the-local-compendium) · [CAD geometry](#cad-geometry) · [Whole-robot archetypes](#whole-robot-archetypes) · [Search dimensions and units](#search-dimensions-and-units) · [Performance by function](#performance-by-function) · [Lift and launch requirements](#lift-and-launch-requirements)
 
-FRC robot design examples from 2017 through 2026. Ranked seasons include the top 20 by pooled championship division OPR. The 2020 and 2021 pages feature selected robots from played events and At Home respectively. The compendium records how each robot worked, what it cost, and where its team published CAD, pictures, binders and code.
+FRC robot design examples from 2014 through 2026. Browse [Aerial Assist](https://ehartye.github.io/frc-bot-compendium/2014/), [Recycle Rush](https://ehartye.github.io/frc-bot-compendium/2015/) and [Stronghold](https://ehartye.github.io/frc-bot-compendium/2016/) for early examples of ball launchers, tote stackers and drivetrains built to cross defenses.
+
+Ranked seasons include the top 20 by pooled championship division OPR. The 2020 and 2021 pages feature selected robots from played events and At Home respectively. The compendium records how each robot worked, what it cost, and where its team published CAD, pictures, binders and code.
 
 - `data/robots/<year>/<team>.json`: one record per robot. `data/seasons/<year>.json`: the game.
 - `data/roster.json`: the championship OPR ranking (`tools/roster/roster.py`). `data/added.json`: the robots it misses (`tools/roster/season.py`).

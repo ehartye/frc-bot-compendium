@@ -1,0 +1,103 @@
+{
+  "id": "2016-1024",
+  "season": 2016,
+  "team": "1024",
+  "team_name": "Kil-A-Bytes",
+  "robot_name": null,
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 1024 in 2016",
+      "url": "https://www.thebluealliance.com/team/1024/2016",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Carson Division 2016",
+      "url": "https://www.thebluealliance.com/event/2016cars",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Photograph linked from The Blue Alliance",
+      "title": "Team 1024 in 2016, blue bumper and raised yellow arms",
+      "url": "https://i.imgur.com/QXAJsxnl.jpg",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "69-21-2 in official play. Seeded 7 in Carson. Ranked 13 by pooled championship division OPR (67.95).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Raised frame",
+      "does": [
+        "structure"
+      ],
+      "type": "paired braced arms",
+      "facts": [
+        {
+          "text": "Two yellow members rise from brackets just inside the bumper. A crosspiece ties their upper ends together above the roller bank.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single image supports the visible layout. Motion and performance remain unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 1024 in 2016, blue bumper and raised yellow arms",
+        "url": "https://i.imgur.com/QXAJsxnl.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://i.imgur.com/QXAJsxnl.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Carson",
+    "division_opr": 67.95,
+    "opr_rank": 13,
+    "record": "69-21-2",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

@@ -143,7 +143,7 @@ class CatalogTest(unittest.TestCase):
             self.assertRegex(fact["text"].lower(), "compression" if key in fit.COMPRESSION
                              else "upright|tipped|standing")
         q = dict(schema=fit.SCHEMA, mechanism="shooter", task={"mass_kg": .21, "opening_mm": 1060})
-        self.assertFalse(fit.report(q | {"before": 2017})["matches"])
+        self.assertFalse(fit.report(q | {"before": 2014})["matches"])
         hit = fit.report(q)["matches"][0]
         self.assertEqual(hit["comparisons"]["mass_kg"]["actual"], [.203, .227])
         self.assertIn("5.4", hit["observations"]["opening_mm"])

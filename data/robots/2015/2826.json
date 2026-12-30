@@ -1,0 +1,108 @@
+{
+  "id": "2015-2826",
+  "season": 2015,
+  "team": "2826",
+  "team_name": "Wave Robotics",
+  "robot_name": "Depthcharge",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 2826 in 2015",
+      "url": "https://www.thebluealliance.com/team/2826/2015",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Hopper Division 2015",
+      "url": "https://www.thebluealliance.com/event/2015hop",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Video linked from The Blue Alliance",
+      "title": "Team 2826 in 2015, practice video still with three containers above yellow totes",
+      "url": "https://www.youtube.com/watch?v=GK2XC0OLkSQ",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "Season qualification average of 159.87. Seeded 2 in Hopper. Ranked 17 by pooled championship division OPR (92.70). Reached the Einstein finals.",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Container rack",
+      "does": [
+        "retain"
+      ],
+      "type": "wide horizontal carrier",
+      "facts": [
+        {
+          "text": "The practice image shows three horizontal bins spanning the width above a yellow tote stack. The outer bins project to either side of the base.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "container"
+      ],
+      "serves": [],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single image supports the visible layout. Motion and performance remain unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 2826 in 2015, practice video still with three containers above yellow totes",
+        "url": "https://www.youtube.com/watch?v=GK2XC0OLkSQ",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://i.ytimg.com/vi/GK2XC0OLkSQ/hqdefault.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Hopper",
+    "division_opr": 92.7,
+    "opr_rank": 17,
+    "record": "159.87",
+    "einstein": {
+      "division": "Hopper",
+      "role": "1st pick"
+    },
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

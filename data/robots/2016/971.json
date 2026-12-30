@@ -1,0 +1,112 @@
+{
+  "id": "2016-971",
+  "season": 2016,
+  "team": "971",
+  "team_name": "Spartan Robotics",
+  "robot_name": null,
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 971 in 2016",
+      "url": "https://www.thebluealliance.com/team/971/2016",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Hopper Division 2016",
+      "url": "https://www.thebluealliance.com/event/2016hop",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Photograph linked from The Blue Alliance",
+      "title": "Team 971 in 2016, raised tower and front roller bank",
+      "url": "https://i.imgur.com/zYtPwlyl.jpg",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "37-7-0 in official play. Seeded 4 in Hopper. Ranked 4 by pooled championship division OPR (70.77).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Intake",
+      "does": [
+        "acquire"
+      ],
+      "type": "wide roller bank on angled arms",
+      "facts": [
+        {
+          "text": "Two inclined arms carry a row of closely spaced wheels directly above the gap in the red bumper. This appears to be the pickup end.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "boulder"
+      ],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single image supports the visible layout. Motion and performance remain unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 971 in 2016, raised tower and front roller bank",
+        "url": "https://i.imgur.com/zYtPwlyl.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://i.imgur.com/zYtPwlyl.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Hopper",
+    "division_opr": 70.77,
+    "opr_rank": 4,
+    "record": "37-7-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

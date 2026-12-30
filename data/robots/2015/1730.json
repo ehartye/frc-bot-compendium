@@ -1,0 +1,105 @@
+{
+  "id": "2015-1730",
+  "season": 2015,
+  "team": "1730",
+  "team_name": "Team Driven",
+  "robot_name": "Tricerabot",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 1730 in 2015",
+      "url": "https://www.thebluealliance.com/team/1730/2015",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Carson Division 2015",
+      "url": "https://www.thebluealliance.com/event/2015cars",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Video linked from The Blue Alliance",
+      "title": "Team 1730 in 2015, video still of a tall frame holding a gray tote",
+      "url": "https://www.youtube.com/watch?v=I9ceoJls16s",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "Season qualification average of 168.92. Seeded 4 in Carson. Ranked 12 by pooled championship division OPR (97.26).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Tote support",
+      "does": [
+        "retain"
+      ],
+      "type": "stack inside vertical guides",
+      "facts": [
+        {
+          "text": "Two gray totes sit one above the other between upright rails. A horizontal frame member spans the near side at the tote rims.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "tote"
+      ],
+      "serves": [],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single image supports the visible layout. Motion and performance remain unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 1730 in 2015, video still of a tall frame holding a gray tote",
+        "url": "https://www.youtube.com/watch?v=I9ceoJls16s",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://i.ytimg.com/vi/I9ceoJls16s/hq2.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Carson",
+    "division_opr": 97.26,
+    "opr_rank": 12,
+    "record": "168.92",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

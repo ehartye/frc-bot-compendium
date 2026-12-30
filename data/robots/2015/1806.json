@@ -1,0 +1,103 @@
+{
+  "id": "2015-1806",
+  "season": 2015,
+  "team": "1806",
+  "team_name": "S.W.A.T.",
+  "robot_name": "Deep Freeze",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 1806 in 2015",
+      "url": "https://www.thebluealliance.com/team/1806/2015",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Tesla Division 2015",
+      "url": "https://www.thebluealliance.com/event/2015tes",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Video linked from The Blue Alliance",
+      "title": "Team 1806 in 2015, video still of black uprights and projecting beams",
+      "url": "https://www.youtube.com/watch?v=DjOweQ4eNRU",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "Season qualification average of 144.11. Seeded 8 in Tesla. Ranked 16 by pooled championship division OPR (93.99).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Upper frame",
+      "does": [
+        "structure"
+      ],
+      "type": "braced uprights with projecting rails",
+      "facts": [
+        {
+          "text": "Black vertical members rise beside an exposed control panel. Horizontal beams project into the open bay and diagonal members brace the upper structure.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single image supports the visible layout. Motion and performance remain unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 1806 in 2015, video still of black uprights and projecting beams",
+        "url": "https://www.youtube.com/watch?v=DjOweQ4eNRU",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://i.ytimg.com/vi/DjOweQ4eNRU/hq3.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Tesla",
+    "division_opr": 93.99,
+    "opr_rank": 16,
+    "record": "144.11",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

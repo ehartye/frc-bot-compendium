@@ -1,0 +1,105 @@
+{
+  "id": "2016-67",
+  "season": 2016,
+  "team": "67",
+  "team_name": "The HOT Team",
+  "robot_name": "HOTBOT",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 67 in 2016",
+      "url": "https://www.thebluealliance.com/team/67/2016",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Newton Division 2016",
+      "url": "https://www.thebluealliance.com/event/2016new",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Legator91 on Chief Delphi",
+      "title": "Team 67 in 2016, blue bumpers lifted off the ground at the tower",
+      "url": "https://www.chiefdelphi.com/t/pic-2016-hotbot-hang/150581",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "62-10-0 in official play. Seeded 4 in Newton. Ranked 15 by pooled championship division OPR (66.26).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Tower climber",
+      "does": [
+        "endgame"
+      ],
+      "type": "vertical support with an overhead crosspiece",
+      "facts": [
+        {
+          "text": "The robot hangs at the tower with all wheels above the field. A tall black support runs from the chassis to a crosspiece at the rung.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [
+        "scale"
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single image supports the visible layout. Motion and performance remain unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 67 in 2016, blue bumpers lifted off the ground at the tower",
+        "url": "https://www.chiefdelphi.com/t/pic-2016-hotbot-hang/150581",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://www.chiefdelphi.com/uploads/default/optimized/3X/a/0/a09fcd2725c4eedfe8c4af5835d498ed3b6cea6d_2_1024x768.jpeg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Newton",
+    "division_opr": 66.26,
+    "opr_rank": 15,
+    "record": "62-10-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

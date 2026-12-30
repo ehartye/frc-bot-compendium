@@ -1,0 +1,103 @@
+{
+  "id": "2014-3539",
+  "season": 2014,
+  "team": "3539",
+  "team_name": "Byting Bulldogs",
+  "robot_name": null,
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 3539 in 2014",
+      "url": "https://www.thebluealliance.com/team/3539/2014",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Newton Division 2014",
+      "url": "https://www.thebluealliance.com/event/2014new",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Team 3539",
+      "title": "Team 3539 in 2014, blue bumper beneath the goal with a ball in flight",
+      "url": "https://bytingbulldogs.com/2014-aerial-assist",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "44-19-0 in official play. Seeded 14 in Newton. Ranked 20 by pooled championship division OPR (92.96).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "High frame",
+      "does": [
+        "structure"
+      ],
+      "type": "tall square upper structure",
+      "facts": [
+        {
+          "text": "A narrow upright frame reaches well above the blue bumper beside the low goal. A horizontal rail spans its upper end.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single image supports the visible layout. Motion and performance remain unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 3539 in 2014, blue bumper beneath the goal with a ball in flight",
+        "url": "https://bytingbulldogs.com/2014-aerial-assist",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://images.squarespace-cdn.com/content/v1/569a8e185827c35cee1bef3e/1471130303211-E8FNCHXWF6V5S9OIGLG6/2014robot01.PNG",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Newton",
+    "division_opr": 92.96,
+    "opr_rank": 20,
+    "record": "44-19-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

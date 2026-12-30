@@ -1,0 +1,105 @@
+{
+  "id": "2015-2122",
+  "season": 2015,
+  "team": "2122",
+  "team_name": "Team Tators",
+  "robot_name": null,
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 2122 in 2015",
+      "url": "https://www.thebluealliance.com/team/2122/2015",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Tesla Division 2015",
+      "url": "https://www.thebluealliance.com/event/2015tes",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Video linked from The Blue Alliance",
+      "title": "Team 2122 in 2015, match still showing a raised stack beside the field wall",
+      "url": "https://www.youtube.com/watch?v=5iwdqrxpKoc",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "Season qualification average of 155.24. Seeded 6 in Tesla. Ranked 13 by pooled championship division OPR (96.62).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Tote carrier",
+      "does": [
+        "retain"
+      ],
+      "type": "low base under a vertical stack",
+      "facts": [
+        {
+          "text": "The still shows a stack of gray totes above the narrow base beside the field wall. It does not resolve the gripping method.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "tote"
+      ],
+      "serves": [],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single image supports the visible layout. Motion and performance remain unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 2122 in 2015, match still showing a raised stack beside the field wall",
+        "url": "https://www.youtube.com/watch?v=5iwdqrxpKoc",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://i.ytimg.com/vi/5iwdqrxpKoc/hq3.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Tesla",
+    "division_opr": 96.62,
+    "opr_rank": 13,
+    "record": "155.24",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

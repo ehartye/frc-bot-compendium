@@ -1,0 +1,112 @@
+{
+  "id": "2014-2485",
+  "season": 2014,
+  "team": "2485",
+  "team_name": "Overclocked",
+  "robot_name": null,
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 2485 in 2014",
+      "url": "https://www.thebluealliance.com/team/2485/2014",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Archimedes Division 2014",
+      "url": "https://www.thebluealliance.com/event/2014arc",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "mkausas on Chief Delphi",
+      "title": "Team 2485 in 2014, striped rollers flanking a blue ball",
+      "url": "https://www.chiefdelphi.com/t/pic-sdr-pic-for-the-blue-alliance/135794",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "40-10-0 in official play. Seeded 17 in Archimedes. Ranked 15 by pooled championship division OPR (96.25).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Ball cradle",
+      "does": [
+        "retain"
+      ],
+      "type": "roller shafts on opposing sides",
+      "facts": [
+        {
+          "text": "The blue ball sits low in the chassis between striped rollers. The shafts span the machine on either side of the ball.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single image supports the visible layout. Motion and performance remain unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 2485 in 2014, striped rollers flanking a blue ball",
+        "url": "https://www.chiefdelphi.com/t/pic-sdr-pic-for-the-blue-alliance/135794",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://www.chiefdelphi.com/uploads/default/original/3X/1/2/1270252d6edcd11f88e331218099b06ce6420a62.jpeg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Archimedes",
+    "division_opr": 96.25,
+    "opr_rank": 15,
+    "record": "40-10-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

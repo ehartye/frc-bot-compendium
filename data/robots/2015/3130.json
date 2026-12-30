@@ -1,0 +1,106 @@
+{
+  "id": "2015-3130",
+  "season": 2015,
+  "team": "3130",
+  "team_name": "The ERRORs",
+  "robot_name": "AutonoMoose",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 3130 in 2015",
+      "url": "https://www.thebluealliance.com/team/3130/2015",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Newton Division 2015",
+      "url": "https://www.thebluealliance.com/event/2015new",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Photograph linked from The Blue Alliance",
+      "title": "Team 3130 in 2015, six totes stacked under a green container",
+      "url": "https://i.imgur.com/eXSFC4Fl.jpg",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "Season qualification average of 140.03. Seeded 4 in Newton. Ranked 14 by pooled championship division OPR (95.50).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Stacking frame",
+      "does": [
+        "position"
+      ],
+      "type": "tall side mast",
+      "facts": [
+        {
+          "text": "A mast reaches from the wheeled base to the level of the green bin atop six gray totes. A horizontal member runs alongside the bin.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "tote",
+        "container"
+      ],
+      "serves": [],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single image supports the visible layout. Motion and performance remain unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 3130 in 2015, six totes stacked under a green container",
+        "url": "https://i.imgur.com/eXSFC4Fl.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://i.imgur.com/eXSFC4Fl.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Newton",
+    "division_opr": 95.5,
+    "opr_rank": 14,
+    "record": "140.03",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "id": "2015-118",
+  "season": 2015,
+  "team": "118",
+  "team_name": "Robonauts",
+  "robot_name": "Endeavour",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 118 in 2015",
+      "url": "https://www.thebluealliance.com/team/118/2015",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Newton Division 2015",
+      "url": "https://www.thebluealliance.com/event/2015new",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Photograph linked from The Blue Alliance",
+      "title": "Team 118 in 2015, gold upright rails and white tubing",
+      "url": "https://i.imgur.com/fmafPM6l.jpg",
+      "read": "2026-12-30"
+    },
+    "cad1": {
+      "title": "Team 118 2015 CAD listing: Comp Robot",
+      "url": "https://cad.onshape.com/documents/1d2bf5af7dd26f60bca40091/w/3a969980d2f151330c3216e8",
+      "publisher": "cad.onshape.com",
+      "read": "2026-12-30"
+    },
+    "cad2": {
+      "title": "Team 118 2015 CAD listing: Comp Robot",
+      "url": "https://ccisdrobonauts.org/?p=robots",
+      "publisher": "ccisdrobonauts.org",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "Season qualification average of 153.79. Seeded 1 in Newton. Ranked 4 by pooled championship division OPR (117.20). Won on Einstein.",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Vertical frame",
+      "does": [
+        "structure"
+      ],
+      "type": "paired towers around an open bay",
+      "facts": [
+        {
+          "text": "Two gold uprights flank an open bay. Horizontal tubes bridge the uprights above the low frame and white tubing loops around the side.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single image supports the visible layout. Motion and performance remain unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [
+      {
+        "what": "Comp Robot",
+        "url": "https://cad.onshape.com/documents/1d2bf5af7dd26f60bca40091/w/3a969980d2f151330c3216e8",
+        "format": "Onshape",
+        "state": "listed",
+        "src": "cad1"
+      },
+      {
+        "what": "Comp Robot",
+        "url": "https://ccisdrobonauts.org/?p=robots",
+        "format": "STEP",
+        "state": "listed",
+        "src": "cad2"
+      }
+    ],
+    "graphics": [
+      {
+        "what": "Team 118 in 2015, gold upright rails and white tubing",
+        "url": "https://i.imgur.com/fmafPM6l.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://i.imgur.com/fmafPM6l.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Newton",
+    "division_opr": 117.2,
+    "opr_rank": 4,
+    "record": "153.79",
+    "einstein": {
+      "division": "Newton",
+      "role": "captain"
+    },
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

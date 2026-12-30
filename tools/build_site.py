@@ -34,6 +34,9 @@ KINDS = {"cad": "CAD", "documents": "Binders, notebooks and documents", "code": 
 ALSO = "Also strong all season"
 WHY = "The championship ranking misses these robots; a rating of the whole season puts them among the best."
 ART = {  # each season's game piece, drawn
+    2014: '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="35" cy="39" r="32" fill="#3784df"/><path d="M9 21q30 9 37 48M42 8Q19 29 18 65" stroke="#1d519e" stroke-width="3" fill="none"/><circle cx="59" cy="58" r="36" fill="#ed424b"/><path d="M25 47q37 2 53 41M60 23Q32 53 46 91" stroke="#ac2536" stroke-width="3" fill="none"/><path d="M62 31q12 1 19 12" fill="none" stroke="#ff9290" stroke-width="5" stroke-linecap="round"/></svg>',
+    2015: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M52 25 76 6" stroke="#88d94a" stroke-width="9" stroke-linecap="round"/><path fill="#268756" d="M27 24h46l-6 39H33z"/><rect x="23" y="19" width="54" height="10" rx="3" fill="#45bd76"/><path d="M41 36h18l-2 15H43z" fill="#d9f3d4"/><path fill="#e6b921" d="M12 63h76l-6 30H18z"/><rect x="8" y="58" width="84" height="10" rx="3" fill="#ffde45"/><path d="M30 68v20m40-20v20" stroke="#b18812" stroke-width="5"/></svg>',
+    2016: '<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#94a6bd" d="M9 13h14v12h12V13h14v12h12V13h14v25l-6 6 5 44H10l5-44-6-6z"/><path d="M15 44h54M20 84h52" stroke="#627790" stroke-width="7"/><path d="M28 88V66a12 12 0 0 1 24 0v22" fill="#354961"/><circle cx="73" cy="71" r="23" fill="#d0d4d7" stroke="#697888" stroke-width="3"/><path d="M60 66q3-8 12-9" stroke="#fafafa" stroke-width="5" stroke-linecap="round" fill="none"/></svg>',
     2017: '<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#f2a62b"><circle cx="44" cy="44" r="32" stroke-width="12" pathLength="100" stroke-dasharray="6 4"/><circle cx="44" cy="44" r="22" stroke-width="14"/></g><circle cx="77" cy="77" r="17" fill="#cce344"/></svg>',
     2018: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 24 36 9h54L64 24z" fill="#ffe683"/><path d="M64 24 90 9v56L64 82z" fill="#db8e14"/><path d="M10 24h54v58H10z" fill="#f4d03a"/><path d="M32 35h10v8h8v8h6v8H44v12H30V59H18v-8h6v-8h8z" fill="#221a63"/></svg>',
     2019: '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="40" cy="40" r="33" fill="#f0691c"/><path d="M17 37q2-15 18-20" fill="none" stroke="#ffac62" stroke-width="5" stroke-linecap="round"/><circle cx="64" cy="64" r="23" fill="none" stroke="#f4d03a" stroke-width="16"/></svg>',
@@ -120,8 +123,9 @@ def has(rec):
     for k, t in (("documents", "documents"), ("code", "code")):
         if a.get(k):
             tags.append(f'<span class="tag">{t}</span>')
-    if pictures(rec):
-        tags.append(f'<span class="tag">{len(pictures(rec))} pictures</span>')
+    count = len(pictures(rec))
+    if count:
+        tags.append(f'<span class="tag">{count} {"picture" if count == 1 else "pictures"}</span>')
     return "".join(tags)
 
 
@@ -296,8 +300,8 @@ def season_page(y, s):
         selection = "".join(f'<li><a href="{r["team"]}/">{E(label(r))}</a> · {E(r["results"]["selection"])}</li>' for r in top)
         results = f'<h2>Selection</h2><ul class="selection-list">{selection}</ul>'
     else:
-        results = f"""<h2>Results</h2><div class="sheet scroll"><table><tr><th>Rank</th><th>Team</th><th>Division</th><th>OPR</th><th>Record</th></tr>{res}</table></div><p class="muted" style="margin-top:1rem">Rank is by OPR in the championship division qualification matches. OPR credits points partners scored, so close ranks mean little. <a href="../about/">How the 20 were chosen</a>.</p>"""
-        method = ""
+        results = f"""<h2>Results</h2><div class="sheet scroll"><table><tr><th>Rank</th><th>Team</th><th>Division</th><th>OPR</th><th>{E(s.get("record_label", "Record"))}</th></tr>{res}</table></div><p class="muted" style="margin-top:1rem">Rank is by OPR in the championship division qualification matches. OPR credits points partners scored, so close ranks mean little. <a href="../about/">How the 20 were chosen</a>.</p>"""
+        method = f'<p>{E(s["ranking_note"])}</p>' if s.get("ranking_note") else ""
     body = f"""<div class="season-head">{art(y)}<h1><span>{y}</span>{E(s["name"].title())}</h1></div>
 <h2>The game</h2><p>Pieces: {pieces}. Scoring is restated from the <a href="{E(s["manual"]["url"])}">official manual</a>.</p>
 <div class="sheet scroll"><table><tr><th>Objective</th><th>Auto</th><th>Later</th><th></th></tr>{rows}</table></div>
@@ -319,7 +323,7 @@ def robot_page(r):
         pic = f'<figure><div class="pic">{art(y)}</div></figure>'
         credit = '<p class="credit">No picture of this robot is cleared to show. Try the video and photo pages below.</p>'
     ein = f'{res["einstein"]["role"].capitalize()}, {res["einstein"]["division"]} alliance' if res.get("einstein") else "No"
-    facts = [("Season record", res["record"]), ("Division", f'{res["division"]}, OPR {res["division_opr"]:.2f}' if res["division"] else "Did not play at the championship"), ("On Einstein", ein)]
+    facts = [(s.get("record_label", "Season record"), res["record"]), ("Division", f'{res["division"]}, OPR {res["division_opr"]:.2f}' if res["division"] else "Did not play at the championship"), ("On Einstein", ein)]
     if res.get("selection"):
         facts = [("Selection", res["selection"]), ("Season record", res["record"])]
     elif res.get("added"):
@@ -469,7 +473,7 @@ def about():
     n_added = sum(bool(r["results"].get("added")) for r in RS.values())
     body = """<div class="season-head" style="grid-template-columns:1fr"><h1>About</h1></div>
 <p>The compendium helps people, and programs that help them, find how other teams solved a step of robot design: what they built, why, what it cost, and where to study it.</p>
-<h2>How the 20 were chosen</h2><p>For 2017–2019 and 2022–2026, we pooled championship division OPR tables from The Blue Alliance and kept the 20 highest. We recomputed OPR from the divisions’ qualification scores and matched to two decimals in all 74 divisions. OPR credits partners' points to a robot, and teams that missed the championship cannot appear. The cut is close: the 20th and 21st robots differ by 0.03 in 2022, 0.01 in 2024 and 0.04 in 2026.</p>
+<h2>How the 20 were chosen</h2><p>For 2014–2019 and 2022–2026, we pooled championship division OPR tables from The Blue Alliance and kept the 20 highest. We recomputed OPR from the divisions’ qualification scores and matched to two decimals in all 94 divisions. OPR credits partners' points to a robot, and teams that missed the championship cannot appear. The cut is close: the 20th and 21st robots differ by 0.03 in 2022, 0.01 in 2024 and 0.04 in 2026.</p>
 <h2>2020 and 2021</h2><p><a href="../2020/">2020</a> includes examples from official events that took place before the championship was canceled. <a href="../2021/">2021</a> includes examples from INFINITE RECHARGE at Home. Both pages explain why each robot was selected.</p>
 <h2 id="added">The added robots</h2><p>Each robot plays about ten championship qualification matches, so luck with partners moves the cut. For 2022–2026, we also rated every robot over its whole season (968 events) and averaged that with championship OPR, weighing each by how uncertain it is. Robots in the top 20 of that blended rating that the OPR list misses are added after the 20, and so are robots in the season's top 20 that did not play in a championship division. That adds {n_added} robots. The 20 keep their places.</p><p>The blended rating is good enough to add a robot, not to rank one. On 658 championship playoff matches that neither rating had used, it picked the winner 64.1% of the time and OPR 62.5%. A gap that size could be chance (95% range -1.4 to +4.9 points). Both ratings see scoring only, so a strong defender can be missed. The code is <code>tools/roster/season.py</code>.</p>
 <h2>How to read a page</h2><p>A statement with only a source number is the team's own claim, not a measurement. Others are tagged. <span class="tag observer">observer says</span> is someone else. <span class="tag record">on record</span> comes from results or rules. <span class="tag inference">our reading</span> is our inference, with its sources.</p><p>Coverage depends on what teams published and what is still accessible. Some older pages have only an event photograph or a short reveal, while others have binders and detailed design discussions.</p><p>Parts of the story with no source are listed once under "What isn't public", with where we looked. Not found does not mean it does not exist.</p>

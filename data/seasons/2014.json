@@ -1,0 +1,65 @@
+{
+  "year": 2014,
+  "name": "AERIAL ASSIST",
+  "manual": {
+    "url": "https://firstfrc.blob.core.windows.net/frcarchive/2014/2014-game-manual.pdf",
+    "publisher": "FIRST",
+    "read": "2026-12-30",
+    "note": "Section 2.2.9 and Table 3-2."
+  },
+  "pieces": [
+    {
+      "id": "ball",
+      "shape": "exercise ball",
+      "size": "about 2 ft diameter",
+      "compliance": "inflatable with a nylon cover",
+      "physical": {
+        "shape": "sphere",
+        "dimensions_mm": {
+          "diameter": 609.6
+        },
+        "material": "nylon cover"
+      }
+    }
+  ],
+  "phases": [
+    "auto",
+    "teleop"
+  ],
+  "objectives": [
+    {
+      "id": "mobility",
+      "label": "Move the entire robot into its alliance zone",
+      "auto_points": 5
+    },
+    {
+      "id": "high-goal",
+      "label": "Score in the high goal",
+      "auto_points": 15,
+      "teleop_points": 10,
+      "note": "A hot goal adds 5 in auto."
+    },
+    {
+      "id": "low-goal",
+      "label": "Score in the low goal",
+      "auto_points": 6,
+      "teleop_points": 1,
+      "note": "A hot goal adds 5 in auto."
+    },
+    {
+      "id": "truss",
+      "label": "Send the ball over the truss",
+      "teleop_points": 10
+    },
+    {
+      "id": "catch",
+      "label": "Catch a teammate’s truss shot",
+      "teleop_points": 10
+    },
+    {
+      "id": "assist",
+      "label": "Pass the ball across zones",
+      "note": "On a scored cycle, two assists add 10 and three add 30. Each requires a different robot and zone."
+    }
+  ]
+}

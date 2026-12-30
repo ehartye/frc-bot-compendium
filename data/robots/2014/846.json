@@ -1,0 +1,126 @@
+{
+  "id": "2014-846",
+  "season": 2014,
+  "team": "846",
+  "team_name": "The Funky Monkeys",
+  "robot_name": null,
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 846 in 2014",
+      "url": "https://www.thebluealliance.com/team/846/2014",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Newton Division 2014",
+      "url": "https://www.thebluealliance.com/event/2014new",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Video linked from The Blue Alliance",
+      "title": "Team 846 in 2014, practice still with a large blue ball in the frame",
+      "url": "https://www.youtube.com/watch?v=92IbHU0Z76I",
+      "read": "2026-12-30"
+    },
+    "cad1": {
+      "title": "Team 846 2014 CAD listing: Comp Robot",
+      "url": "https://grabcad.com/library/2014-846-the-funky-monkeys-1",
+      "publisher": "grabcad.com",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "32-13-0 in official play. Seeded 7 in Newton. Ranked 13 by pooled championship division OPR (100.13).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Ball cradle",
+      "does": [
+        "retain"
+      ],
+      "type": "open pocket with raised sides",
+      "facts": [
+        {
+          "text": "The ball rests in a pocket between the upright yellow sides. The rear wall extends well above the center of the ball.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "passive-guide",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single image supports the visible layout. Motion and performance remain unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [
+      {
+        "what": "Comp Robot",
+        "url": "https://grabcad.com/library/2014-846-the-funky-monkeys-1",
+        "format": "STEP",
+        "state": "listed",
+        "src": "cad1"
+      }
+    ],
+    "graphics": [
+      {
+        "what": "Team 846 in 2014, practice still with a large blue ball in the frame",
+        "url": "https://www.youtube.com/watch?v=92IbHU0Z76I",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://i.ytimg.com/vi/92IbHU0Z76I/hqdefault.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Newton",
+    "division_opr": 100.13,
+    "opr_rank": 13,
+    "record": "32-13-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

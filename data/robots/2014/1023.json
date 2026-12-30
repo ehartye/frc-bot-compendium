@@ -1,0 +1,112 @@
+{
+  "id": "2014-1023",
+  "season": 2014,
+  "team": "1023",
+  "team_name": "Bedford Express",
+  "robot_name": null,
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 1023 in 2014",
+      "url": "https://www.thebluealliance.com/team/1023/2014",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Galileo Division 2014",
+      "url": "https://www.thebluealliance.com/event/2014gal",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Video linked from The Blue Alliance",
+      "title": "Team 1023 in 2014, red ball between two red panels at the Bedford district event",
+      "url": "https://www.youtube.com/watch?v=n70W4m4GcGI",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "57-23-0 in official play. Seeded 9 in Galileo. Ranked 16 by pooled championship division OPR (95.95).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Ball cradle",
+      "does": [
+        "retain"
+      ],
+      "type": "opposed side panels",
+      "facts": [
+        {
+          "text": "The red ball sits between two tall side panels with a transverse member against its near side. The panels appear to limit lateral movement.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "passive-guide",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single image supports the visible layout. Motion and performance remain unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 1023 in 2014, red ball between two red panels at the Bedford district event",
+        "url": "https://www.youtube.com/watch?v=n70W4m4GcGI",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://i.ytimg.com/vi/n70W4m4GcGI/hqdefault.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Galileo",
+    "division_opr": 95.95,
+    "opr_rank": 16,
+    "record": "57-23-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

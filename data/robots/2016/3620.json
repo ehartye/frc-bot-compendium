@@ -1,0 +1,103 @@
+{
+  "id": "2016-3620",
+  "season": 2016,
+  "team": "3620",
+  "team_name": "Average Joes",
+  "robot_name": "Joe Bot",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 3620 in 2016",
+      "url": "https://www.thebluealliance.com/team/3620/2016",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Newton Division 2016",
+      "url": "https://www.thebluealliance.com/event/2016new",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Richard_Wallace on Chief Delphi",
+      "title": "Team 3620 in 2016, red bumpers against the tower with a boulder in flight",
+      "url": "https://www.chiefdelphi.com/t/pic-average-batter-shot/150437",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "49-17-1 in official play. Seeded 9 in Newton. Ranked 9 by pooled championship division OPR (70.40).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Low chassis",
+      "does": [
+        "structure"
+      ],
+      "type": "perimeter bumper and recessed upper assembly",
+      "facts": [
+        {
+          "text": "The red bumper wraps around a low frame. Only a small assembly rises above the chassis as the robot sits on the tower batter.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single image supports the visible layout. Motion and performance remain unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 3620 in 2016, red bumpers against the tower with a boulder in flight",
+        "url": "https://www.chiefdelphi.com/t/pic-average-batter-shot/150437",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://www.chiefdelphi.com/uploads/default/optimized/3X/a/e/ae36febe17f6dc9534b54c3b79927de51ae9e1fe_2_682x1024.jpeg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Newton",
+    "division_opr": 70.4,
+    "opr_rank": 9,
+    "record": "49-17-1",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

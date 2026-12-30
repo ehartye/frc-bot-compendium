@@ -1,0 +1,112 @@
+{
+  "id": "2016-133",
+  "season": 2016,
+  "team": "133",
+  "team_name": "B.E.R.T.",
+  "robot_name": "Frank 'n Stein",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 133 in 2016",
+      "url": "https://www.thebluealliance.com/team/133/2016",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Carver Division 2016",
+      "url": "https://www.thebluealliance.com/event/2016carv",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Photograph linked from The Blue Alliance",
+      "title": "Team 133 in 2016, red and blue machines side by side with boulders",
+      "url": "https://i.imgur.com/buu58bZl.jpg",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "58-11-0 in official play. Seeded 1 in Carver. Ranked 16 by pooled championship division OPR (64.90).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Boulder intake",
+      "does": [
+        "acquire"
+      ],
+      "type": "stacked rollers in a bumper opening",
+      "facts": [
+        {
+          "text": "Both machines have two rows of white rollers across the bumper cutout. The gap between the rows suggests a path for the boulder.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "boulder"
+      ],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single image supports the visible layout. Motion and performance remain unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 133 in 2016, red and blue machines side by side with boulders",
+        "url": "https://i.imgur.com/buu58bZl.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://i.imgur.com/buu58bZl.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Carver",
+    "division_opr": 64.9,
+    "opr_rank": 16,
+    "record": "58-11-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

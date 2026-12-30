@@ -1,0 +1,118 @@
+{
+  "id": "2014-68",
+  "season": 2014,
+  "team": "68",
+  "team_name": "Truck Town Thunder",
+  "robot_name": null,
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 68 in 2014",
+      "url": "https://www.thebluealliance.com/team/68/2014",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Curie Division 2014",
+      "url": "https://www.thebluealliance.com/event/2014cur",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Team 68",
+      "title": "Team 68 in 2014, orange side panels around a red ball in the pit",
+      "url": "https://www.trucktownthunder.com/first/2014-aerial-assist/",
+      "read": "2026-12-30"
+    },
+    "still": {
+      "publisher": "Video linked from The Blue Alliance",
+      "title": "Team 68 in 2014, orange frame and red bumpers beside the ball at upper left in Bedford",
+      "url": "https://www.youtube.com/watch?v=SBRsgihbcEw",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "45-30-0 in official play. Seeded 26 in Curie. Ranked 19 by pooled championship division OPR (93.27).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Ball cradle",
+      "does": [
+        "retain"
+      ],
+      "type": "tall side panels",
+      "facts": [
+        {
+          "text": "A red ball rests low between broad orange panels. The panels extend above the ball on both sides of the opening.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "passive-guide",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single image supports the visible layout. Motion and performance remain unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 68 in 2014, orange frame and red bumpers beside the ball at upper left in Bedford",
+        "url": "https://www.youtube.com/watch?v=SBRsgihbcEw",
+        "format": "image",
+        "state": "opened",
+        "src": "still",
+        "kind": "robot-photo",
+        "img": "https://i.ytimg.com/vi/SBRsgihbcEw/hq3.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Curie",
+    "division_opr": 93.27,
+    "opr_rank": 19,
+    "record": "45-30-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

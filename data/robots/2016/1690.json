@@ -1,0 +1,143 @@
+{
+  "id": "2016-1690",
+  "season": 2016,
+  "team": "1690",
+  "team_name": "Orbit",
+  "robot_name": "Skyzer",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 1690 in 2016",
+      "url": "https://www.thebluealliance.com/team/1690/2016",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Tesla Division 2016",
+      "url": "https://www.thebluealliance.com/event/2016tes",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Photograph linked from The Blue Alliance",
+      "title": "Team 1690 in 2016, illuminated roller assembly viewed from the front",
+      "url": "https://i.imgur.com/VTMSxXXl.jpg",
+      "read": "2026-12-30"
+    },
+    "cad1": {
+      "title": "Team 1690 2016 CAD listing: Comp Robot",
+      "url": "https://grabcad.com/library/2016-1690-orbit-1",
+      "publisher": "grabcad.com",
+      "read": "2026-12-30"
+    },
+    "cad2": {
+      "title": "Team 1690 2016 CAD listing: Offseason Robot",
+      "url": "https://grabcad.com/library/design-practice-stronghold-robot-1",
+      "publisher": "grabcad.com",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "32-9-0 in official play. Seeded 4 in Tesla. Ranked 10 by pooled championship division OPR (69.80). Reached the Einstein finals.",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Boulder rollers",
+      "does": [
+        "retain",
+        "acquire"
+      ],
+      "type": "spaced wheels around a central opening",
+      "facts": [
+        {
+          "text": "Dark wheels above and below frame the boulder in the center of the bumper gap. The ball sits between the two wheel banks.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "boulder"
+      ],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single image supports the visible layout. Motion and performance remain unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [
+      {
+        "what": "Comp Robot",
+        "url": "https://grabcad.com/library/2016-1690-orbit-1",
+        "format": "STEP",
+        "state": "listed",
+        "src": "cad1"
+      },
+      {
+        "what": "Offseason Robot",
+        "url": "https://grabcad.com/library/design-practice-stronghold-robot-1",
+        "format": "STEP",
+        "state": "listed",
+        "src": "cad2"
+      }
+    ],
+    "graphics": [
+      {
+        "what": "Team 1690 in 2016, illuminated roller assembly viewed from the front",
+        "url": "https://i.imgur.com/VTMSxXXl.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://i.imgur.com/VTMSxXXl.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Tesla",
+    "division_opr": 69.8,
+    "opr_rank": 10,
+    "record": "32-9-0",
+    "einstein": {
+      "division": "Tesla",
+      "role": "1st pick"
+    },
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

@@ -113,7 +113,7 @@ class Workbench(unittest.TestCase):
             const report=history(doc,db.archive);
             assert(report.matches.length>0);
             assert(report.matches.every(m=>m.season<doc.before && m.sources.length));
-            assert.equal(history({...doc,before:2017},db.archive).matches.length,0);
+            assert.equal(history({...doc,before:2014},db.archive).matches.length,0);
             const tags=proposal(doc).proposals[0].mechanisms;
             const split=tags.map(t=>({season:2000,tags:[t]}));
             assert.deepEqual(history(doc,split),{matches:[],missing:[]});
@@ -324,7 +324,7 @@ class Workbench(unittest.TestCase):
             assert.equal(ranked(s,db)[0].status,"Near");
             s.filters.target = 1.01;
             assert.equal(ranked(s,db).find(h=>h.row.team==="27").status,"Outside");
-            s.scenario.before = 2017;
+            s.scenario.before = 2014;
             assert.equal(ranked(s,db).length,0);
         """)
 

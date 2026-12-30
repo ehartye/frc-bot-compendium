@@ -7,20 +7,33 @@ import time
 import urllib.request
 from pathlib import Path
 
-OUT = Path(sys.argv[1])
-OUT.mkdir(parents=True, exist_ok=True)
 HOUSTON = ["carv", "gal", "hop", "new", "roe", "tur"]
 DUAL_CHAMPIONSHIPS = HOUSTON + ["arc", "cars", "cur", "dal", "dar", "tes"]
-DIVS = {2017: DUAL_CHAMPIONSHIPS, 2018: DUAL_CHAMPIONSHIPS, 2019: DUAL_CHAMPIONSHIPS, 2022: HOUSTON}
-YEARS = [2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
+ST_LOUIS = ["arc", "cars", "carv", "cur", "gal", "hop", "new", "tes"]
+DIVS = {2014: ["arc", "cur", "gal", "new"], 2015: ST_LOUIS, 2016: ST_LOUIS,
+        2017: DUAL_CHAMPIONSHIPS, 2018: DUAL_CHAMPIONSHIPS, 2019: DUAL_CHAMPIONSHIPS, 2022: HOUSTON}
+YEARS = [2014, 2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
 
 
 def divisions(year):
     return DIVS.get(year, ["arc", "cur", "dal", "gal", "hop", "joh", "mil", "new"])
 
 
-def fetch(key):
-    f = OUT / f"{key}.html"
+def ratings(page):
+    """TBA embeds component ratings on modern pages and a plain OPR table on older ones."""
+    m = re.search(r"const coprs = JSON\.parse\('(.*?)'\)", page, re.S)
+    if m:
+        return json.loads(m[1].encode().decode("unicode_escape") if "\\u" in m[1] else m[1])["OPR"]
+    table = page.partition('title="Offensive Power Ratings">OPRs</abbr>')[2].partition("</table>")[0]
+    rows = re.findall(r'/team/(\d+)/\d+">\d+</a></td>\s*<td>(-?[\d.]+)</td>', table)
+    if not rows:
+        raise ValueError("No OPR table found")
+    return rows
+
+
+def fetch(key, cache):
+    cache.mkdir(parents=True, exist_ok=True)
+    f = cache / f"{key}.html"
     if not f.exists() or f.stat().st_size < 200000:
         req = urllib.request.Request(
             f"https://www.thebluealliance.com/event/{key}",
@@ -37,7 +50,7 @@ def strip(s):
 
 
 if __name__ == "__main__":
-    sample = fetch("2026dal")
+    sample = fetch("2026dal", Path(sys.argv[1]))
     i = sample.find("coprSelector")
     j = sample.find("<table", i)
     print("around OPR:", re.sub(r"\s+", " ", sample[i:i + 300]))

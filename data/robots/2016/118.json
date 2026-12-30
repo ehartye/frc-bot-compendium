@@ -1,0 +1,139 @@
+{
+  "id": "2016-118",
+  "season": 2016,
+  "team": "118",
+  "team_name": "Robonauts",
+  "robot_name": "Arsenal",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 118 in 2016",
+      "url": "https://www.thebluealliance.com/team/118/2016",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Newton Division 2016",
+      "url": "https://www.thebluealliance.com/event/2016new",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Photograph linked from The Blue Alliance",
+      "title": "Team 118 in 2016, exposed controls and front rollers above the red bumper",
+      "url": "https://i.imgur.com/YbhxiEPl.jpg",
+      "read": "2026-12-30"
+    },
+    "cad1": {
+      "title": "Team 118 2016 CAD listing: Comp Robot",
+      "url": "https://cad.onshape.com/documents/b969a305aa1918034f59073f/w/fb8e3c5fad35ba48caea2079",
+      "publisher": "cad.onshape.com",
+      "read": "2026-12-30"
+    },
+    "cad2": {
+      "title": "Team 118 2016 CAD listing: Comp Robot",
+      "url": "https://ccisdrobonauts.org/?p=robots",
+      "publisher": "ccisdrobonauts.org",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "49-10-0 in official play. Seeded 11 in Newton. Ranked 20 by pooled championship division OPR (62.64).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Front roller",
+      "does": [
+        "acquire"
+      ],
+      "type": "segmented roller shaft",
+      "facts": [
+        {
+          "text": "Small wheels share a shaft ahead of the bumper opening. Their position suggests a floor intake, though the image cannot show rotation.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "boulder"
+      ],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single image supports the visible layout. Motion and performance remain unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [
+      {
+        "what": "Comp Robot",
+        "url": "https://cad.onshape.com/documents/b969a305aa1918034f59073f/w/fb8e3c5fad35ba48caea2079",
+        "format": "Onshape",
+        "state": "listed",
+        "src": "cad1"
+      },
+      {
+        "what": "Comp Robot",
+        "url": "https://ccisdrobonauts.org/?p=robots",
+        "format": "STEP",
+        "state": "listed",
+        "src": "cad2"
+      }
+    ],
+    "graphics": [
+      {
+        "what": "Team 118 in 2016, exposed controls and front rollers above the red bumper",
+        "url": "https://i.imgur.com/YbhxiEPl.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://i.imgur.com/YbhxiEPl.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Newton",
+    "division_opr": 62.64,
+    "opr_rank": 20,
+    "record": "49-10-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

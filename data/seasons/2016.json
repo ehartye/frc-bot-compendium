@@ -1,0 +1,75 @@
+{
+  "year": 2016,
+  "name": "FIRST STRONGHOLD",
+  "manual": {
+    "url": "https://firstfrc.blob.core.windows.net/frc2016manuals/GameManual/FRC-2016-game-manual.pdf",
+    "publisher": "FIRST",
+    "read": "2026-12-30",
+    "note": "Section 2.3 and Tables 1-1, 1-2 and 3-1."
+  },
+  "pieces": [
+    {
+      "id": "boulder",
+      "shape": "ball",
+      "size": "10 in diameter",
+      "compliance": "coated foam",
+      "physical": {
+        "shape": "sphere",
+        "dimensions_mm": {
+          "diameter": 254
+        },
+        "material": "foam"
+      }
+    }
+  ],
+  "phases": [
+    "auto",
+    "teleop",
+    "endgame"
+  ],
+  "objectives": [
+    {
+      "id": "reach",
+      "label": "Reach a defense",
+      "auto_points": 2
+    },
+    {
+      "id": "cross",
+      "label": "Cross an undamaged defense",
+      "auto_points": 10,
+      "teleop_points": 5
+    },
+    {
+      "id": "low-goal",
+      "label": "Score a boulder in the low tower goal",
+      "auto_points": 5,
+      "teleop_points": 2
+    },
+    {
+      "id": "high-goal",
+      "label": "Score a boulder in the high tower goal",
+      "auto_points": 10,
+      "teleop_points": 5
+    },
+    {
+      "id": "breach",
+      "label": "Damage four defenses",
+      "note": "One qualification ranking point or 20 playoff points."
+    },
+    {
+      "id": "challenge",
+      "label": "Challenge the tower",
+      "teleop_points": 5
+    },
+    {
+      "id": "scale",
+      "label": "Scale the tower",
+      "teleop_points": 15
+    },
+    {
+      "id": "capture",
+      "label": "Capture the weakened tower",
+      "note": "One qualification ranking point or 25 playoff points."
+    }
+  ]
+}

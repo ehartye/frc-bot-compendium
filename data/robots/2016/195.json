@@ -1,0 +1,106 @@
+{
+  "id": "2016-195",
+  "season": 2016,
+  "team": "195",
+  "team_name": "CyberKnights",
+  "robot_name": "Knight Fury",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 195 in 2016",
+      "url": "https://www.thebluealliance.com/team/195/2016",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Galileo Division 2016",
+      "url": "https://www.thebluealliance.com/event/2016gal",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Photograph linked from The Blue Alliance",
+      "title": "Team 195 in 2016, triangular linkage and blue bumpers",
+      "url": "https://i.imgur.com/vX81BQpl.jpg",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "64-11-0 in official play. Seeded 1 in Galileo. Ranked 6 by pooled championship division OPR (70.66). Played on Einstein.",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Raised linkage",
+      "does": [
+        "position"
+      ],
+      "type": "paired members with transverse shafts",
+      "facts": [
+        {
+          "text": "Two diagonal members meet the upper cross shaft. Purple side plates hold that shaft parallel to the lower one.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single image supports the visible layout. Motion and performance remain unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 195 in 2016, triangular linkage and blue bumpers",
+        "url": "https://i.imgur.com/vX81BQpl.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://i.imgur.com/vX81BQpl.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Galileo",
+    "division_opr": 70.66,
+    "opr_rank": 6,
+    "record": "64-11-0",
+    "einstein": {
+      "division": "Galileo",
+      "role": "captain"
+    },
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

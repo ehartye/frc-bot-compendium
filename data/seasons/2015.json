@@ -1,0 +1,92 @@
+{
+  "year": 2015,
+  "name": "RECYCLE RUSH",
+  "manual": {
+    "url": "https://firstfrc.blob.core.windows.net/frcarchive/2015/2015-game-manual.pdf",
+    "publisher": "FIRST",
+    "read": "2026-12-30",
+    "note": "Sections 2.3 and 5.3.3–4, Tables 3-1, 3-2 and 5-1."
+  },
+  "pieces": [
+    {
+      "id": "tote",
+      "shape": "lidded box",
+      "size": "26.9 × 16.9 × 12.1 in",
+      "compliance": "rigid plastic",
+      "physical": {
+        "shape": "box",
+        "dimensions_mm": {
+          "length": 683.26,
+          "width": 429.26,
+          "height": 307.34
+        },
+        "material": "plastic"
+      },
+      "mass_kg": 3.538,
+      "mass_reference": "2015 manual section 2.3.1, approximately 7.8 lb converted to kg"
+    },
+    {
+      "id": "container",
+      "shape": "recycling bin",
+      "size": "21.9 in diameter, 28.8 in tall with lid",
+      "compliance": "plastic with a tied lid"
+    },
+    {
+      "id": "litter",
+      "shape": "pool noodle",
+      "size": "55–59 in long, 2.6 in nominal outer diameter",
+      "compliance": "flexible with variable stiffness"
+    }
+  ],
+  "phases": [
+    "auto",
+    "teleop"
+  ],
+  "objectives": [
+    {
+      "id": "robot-set",
+      "label": "Complete a robot set in the auto zone",
+      "auto_points": 4
+    },
+    {
+      "id": "tote-set",
+      "label": "Complete a yellow tote set in the auto zone",
+      "auto_points": 6
+    },
+    {
+      "id": "container-set",
+      "label": "Complete a recycling container set in the auto zone",
+      "auto_points": 8
+    },
+    {
+      "id": "stacked-set",
+      "label": "Stack the yellow tote set in the auto zone",
+      "auto_points": 20
+    },
+    {
+      "id": "stack",
+      "label": "Score gray totes on a platform",
+      "teleop_points": 2,
+      "note": "Per tote."
+    },
+    {
+      "id": "cap",
+      "label": "Place a recycling container on a stack",
+      "teleop_points": 4,
+      "note": "Per level."
+    },
+    {
+      "id": "litter",
+      "label": "Score litter in or on a scored container",
+      "teleop_points": 6,
+      "note": "Per container. Each litter in the landfill earns 1. Each unprocessed litter on the opposite side earns 4."
+    },
+    {
+      "id": "coopertition",
+      "label": "Combine yellow totes on the step",
+      "note": "In qualifying, both alliances earn 20 for a set or 40 for a stack."
+    }
+  ],
+  "record_label": "Season qual. average",
+  "ranking_note": "FIRST seeded teams by Qualification Average in 2015. Here we rank robots by championship division OPR, using the same method as the other ranked years. The last column shows The Blue Alliance’s season average qualification score."
+}

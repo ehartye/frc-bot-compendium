@@ -1,0 +1,103 @@
+{
+  "id": "2014-399",
+  "season": 2014,
+  "team": "399",
+  "team_name": "Eagle Robotics",
+  "robot_name": null,
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 399 in 2014",
+      "url": "https://www.thebluealliance.com/team/399/2014",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Archimedes Division 2014",
+      "url": "https://www.thebluealliance.com/event/2014arc",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Video linked from The Blue Alliance",
+      "title": "Team 399 in 2014, video still with a raised frame and illuminated uprights",
+      "url": "https://www.youtube.com/watch?v=fA5TjMZtfR0",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "51-14-1 in official play. Seeded 1 in Archimedes. Ranked 12 by pooled championship division OPR (101.82).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Arm assembly",
+      "does": [
+        "position"
+      ],
+      "type": "paired supports beyond the bumper",
+      "facts": [
+        {
+          "text": "Two long members project beyond one end of the chassis. Their diagonal supports rise from brackets just inside the blue bumper.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single image supports the visible layout. Motion and performance remain unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 399 in 2014, video still with a raised frame and illuminated uprights",
+        "url": "https://www.youtube.com/watch?v=fA5TjMZtfR0",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://i.ytimg.com/vi/fA5TjMZtfR0/hqdefault.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Archimedes",
+    "division_opr": 101.82,
+    "opr_rank": 12,
+    "record": "51-14-1",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

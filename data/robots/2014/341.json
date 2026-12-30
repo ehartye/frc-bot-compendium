@@ -1,0 +1,112 @@
+{
+  "id": "2014-341",
+  "season": 2014,
+  "team": "341",
+  "team_name": "Miss Daisy",
+  "robot_name": null,
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 341 in 2014",
+      "url": "https://www.thebluealliance.com/team/341/2014",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Newton Division 2014",
+      "url": "https://www.thebluealliance.com/event/2014new",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Team 341",
+      "title": "Team 341 in 2014, red ball between extended arms on the field",
+      "url": "https://www.team341.com/history/2014-aerial-assist/",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "55-34-0 in official play. Seeded 33 in Newton. Ranked 18 by pooled championship division OPR (94.02).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Ball cradle",
+      "does": [
+        "retain"
+      ],
+      "type": "flared side guides and an angled roller bank",
+      "facts": [
+        {
+          "text": "Curved translucent panels flank the ball. The angled roller bank on the open end reaches away from the ball beyond the bumper.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "passive-guide",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single image supports the visible layout. Motion and performance remain unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 341 in 2014, red ball between extended arms on the field",
+        "url": "https://www.team341.com/history/2014-aerial-assist/",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://www.team341.com/wp-content/uploads/2015/01/14953872833_f2159fbef8_b-800x534.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Newton",
+    "division_opr": 94.02,
+    "opr_rank": 18,
+    "record": "55-34-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

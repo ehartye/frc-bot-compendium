@@ -1,0 +1,153 @@
+{
+  "id": "2015-148",
+  "season": 2015,
+  "team": "148",
+  "team_name": "Robowranglers",
+  "robot_name": null,
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 148 in 2015",
+      "url": "https://www.thebluealliance.com/team/148/2015",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Curie Division 2015",
+      "url": "https://www.thebluealliance.com/event/2015cur",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Video linked from The Blue Alliance",
+      "title": "Team 148 in 2015, video still with tote handling and chassis details",
+      "url": "https://www.youtube.com/watch?v=LaV0zbKz-Qg",
+      "read": "2026-12-30"
+    },
+    "cad1": {
+      "title": "Team 148 2015 CAD listing: Comp Robot",
+      "url": "https://cad.onshape.com/documents/96d9873b05408d521461b33d/w/036ed6cf56931e6c28c34b61",
+      "publisher": "cad.onshape.com",
+      "read": "2026-12-30"
+    },
+    "cad2": {
+      "title": "Team 148 2015 CAD listing: Comp Robot",
+      "url": "https://cad.onshape.com/documents/05d3cc4c75e31d98027f3910/w/d5a56e336378f24cef897768",
+      "publisher": "cad.onshape.com",
+      "read": "2026-12-30"
+    },
+    "cad3": {
+      "title": "Team 148 2015 CAD listing: Comp Robot",
+      "url": "https://www.robowranglers148.com/uploads/1/0/5/4/10542658/148-2015-step.20161117.zip",
+      "publisher": "www.robowranglers148.com",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "Season qualification average of 148.75. Seeded 1 in Curie. Ranked 5 by pooled championship division OPR (114.82). Played on Einstein.",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Drivetrain transmission",
+      "does": [
+        "structure"
+      ],
+      "type": "chain and sprocket",
+      "facts": [
+        {
+          "text": "A close view in the video thumbnail shows a chain wrapped around a large sprocket beside a chassis rail. The gear ratio is unknown.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "chain-drive",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single image supports the visible layout. Motion and performance remain unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [
+      {
+        "what": "Comp Robot",
+        "url": "https://cad.onshape.com/documents/96d9873b05408d521461b33d/w/036ed6cf56931e6c28c34b61",
+        "format": "Onshape",
+        "state": "listed",
+        "src": "cad1"
+      },
+      {
+        "what": "Comp Robot",
+        "url": "https://cad.onshape.com/documents/05d3cc4c75e31d98027f3910/w/d5a56e336378f24cef897768",
+        "format": "Onshape",
+        "state": "listed",
+        "src": "cad2"
+      },
+      {
+        "what": "Comp Robot",
+        "url": "https://www.robowranglers148.com/uploads/1/0/5/4/10542658/148-2015-step.20161117.zip",
+        "format": "STEP",
+        "state": "listed",
+        "src": "cad3"
+      }
+    ],
+    "graphics": [
+      {
+        "what": "Team 148 in 2015, video still with tote handling and chassis details",
+        "url": "https://www.youtube.com/watch?v=LaV0zbKz-Qg",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://i.ytimg.com/vi/LaV0zbKz-Qg/hq1.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Curie",
+    "division_opr": 114.82,
+    "opr_rank": 5,
+    "record": "148.75",
+    "einstein": {
+      "division": "Curie",
+      "role": "captain"
+    },
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "id": "2015-2959",
+  "season": 2015,
+  "team": "2959",
+  "team_name": "Robotarians",
+  "robot_name": null,
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 2959 in 2015",
+      "url": "https://www.thebluealliance.com/team/2959/2015",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Tesla Division 2015",
+      "url": "https://www.thebluealliance.com/event/2015tes",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Video linked from The Blue Alliance",
+      "title": "Team 2959 in 2015, gray totes raised at Windsor Essex during quarterfinal 8",
+      "url": "https://www.youtube.com/watch?v=F_N8SnPPY3I",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "Season qualification average of 103.60. Seeded 7 in Tesla. Ranked 20 by pooled championship division OPR (90.43).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Stack carrier",
+      "does": [
+        "retain"
+      ],
+      "type": "vertical rails beside gray totes",
+      "facts": [
+        {
+          "text": "Four gray totes sit alongside the tall rails behind the number sign. The lower support appears to hold the stack clear of the base.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "tote"
+      ],
+      "serves": [],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single image supports the visible layout. Motion and performance remain unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 2959 in 2015, gray totes raised at Windsor Essex during quarterfinal 8",
+        "url": "https://www.youtube.com/watch?v=F_N8SnPPY3I",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://i.ytimg.com/vi/F_N8SnPPY3I/hqdefault.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Tesla",
+    "division_opr": 90.43,
+    "opr_rank": 20,
+    "record": "103.60",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}

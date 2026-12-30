@@ -1,0 +1,105 @@
+{
+  "id": "2015-548",
+  "season": 2015,
+  "team": "548",
+  "team_name": "Robostangs",
+  "robot_name": null,
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 548 in 2015",
+      "url": "https://www.thebluealliance.com/team/548/2015",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "s2": {
+      "title": "Hopper Division 2015",
+      "url": "https://www.thebluealliance.com/event/2015hop",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Bennett548 on Chief Delphi",
+      "title": "Team 548 in 2015, extended arms reaching toward recycling containers",
+      "url": "https://www.chiefdelphi.com/t/pic-frc548-the-robostangs-2015-tba/144336",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "Season qualification average of 134.05. Seeded 3 in Hopper. Ranked 19 by pooled championship division OPR (90.82).",
+        "basis": "record",
+        "src": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Container reach",
+      "does": [
+        "acquire"
+      ],
+      "type": "long horizontal members from a tilted mast",
+      "facts": [
+        {
+          "text": "Long members extend from the inclined tower across the step toward the containers. The still does not establish how a container attaches.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "container"
+      ],
+      "serves": [],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single image supports the visible layout. Motion and performance remain unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 548 in 2015, extended arms reaching toward recycling containers",
+        "url": "https://www.chiefdelphi.com/t/pic-frc548-the-robostangs-2015-tba/144336",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://www.chiefdelphi.com/uploads/default/optimized/3X/6/0/60a9fd471d4bef57a891550f890e9b54c009964d_2_1024x682.jpeg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team-season and championship division pages",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Hopper",
+    "division_opr": 90.82,
+    "opr_rank": 19,
+    "record": "134.05",
+    "einstein": null,
+    "src": [
+      "s1",
+      "s2"
+    ]
+  }
+}
