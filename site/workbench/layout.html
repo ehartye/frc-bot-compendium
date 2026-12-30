@@ -9,10 +9,9 @@
       <button id="share">Copy link</button>
     </div>
   </header>
-  <p class="wb-intro">Start with the loaded design. Change an <strong>input</strong> and watch the chart, then compare motors and gearing in <strong>Trade study</strong>. Use <strong>Find evidence</strong> to see what teams built. Pin up to three robots to <strong>Compare</strong>.</p>
   <details class="wb-help"><summary>How to save, share and import</summary>
-    <p>Export study saves your private task, assumptions, pins, trade decision and any candidate identity. Set Before year under Find evidence for Agent FRC. Save fit JSON keeps just the task request and model. Import a request, study or design report up to 4 MiB to recalculate locally. Preliminary review also needs the original concept report.</p>
-    <p>Copy link includes your inputs, search, pins and trade settings. It leaves out the candidate and decision. Anyone with the link can read the included values. Verify sources before using them. A highlighted error pauses saving until fixed.</p>
+    <p>Export study saves your private project, test notes, task, assumptions, pins, trade decision and any candidate identity. Set Before year under Research for Agent FRC. Save fit JSON keeps just the task request and model. Import a request, study or design report up to 4 MiB to recalculate locally. Preliminary review also needs the original concept report.</p>
+    <p>Copy link includes your inputs, search, pins and trade settings. It leaves out the candidate, project notes, hardware search and decision. Anyone with the link can read the included values. Verify sources before using them. A highlighted error pauses saving until fixed.</p>
   </details>
   <div id="cad-handoff" hidden>
     <p>Export study keeps every axis. Agent FRC 0.203.0 accepts only the primary CAD filter. Set Before year to the design season for handoff.</p>
@@ -23,29 +22,42 @@
   <noscript>Enable JavaScript to calculate and search. You can also browse the robot pages by season.</noscript>
   <input id="url" aria-label="Shareable link" readonly hidden>
   <div id="workspace" hidden>
-    <details open id="examples">
-      <summary>Start here · Example models and searches</summary>
-      <p><strong>Start a fresh model</strong> · Switching or resetting clears your edits and pins. Export first to keep a copy.</p>
-      <div id="families" role="group" aria-label="Load example"></div>
-      <p><strong>Search historical robots</strong> · Replace only the search targets. Your design, pins and filters stay in place.</p>
-      <div id="queries" role="group" aria-label="Example searches"></div>
-    </details>
-    <div class="wb-row"><span id="study"></span><button id="reset">Reset example</button></div>
     <nav class="wb-nav" aria-label="Workbench sections">
       <span id="active-design"></span>
-      <a href="#physics">Inputs</a><a href="#trade">Trade study</a><a href="#checks">Check models</a><a href="#search">Find evidence</a><a href="#compare" id="jump">Compare (0)</a>
-      <a href="#files">Start / files ↑</a>
+      <a href="#define" aria-current="location">Define</a><a href="#research">Research</a><a href="#design">Design</a>
+      <a href="#compare" id="jump">Compare (0)</a><a href="#test">Test</a><a href="#decide">Decide</a>
     </nav>
+    <section id="define" data-step>
+      <div class="wb-row"><span id="study"></span><button id="reset">Reset example</button></div>
+      <div id="examples">
+        <h2>What must the mechanism do?</h2>
+        <div id="families" role="group" aria-label="Load example"></div>
+        <p>Pick a worked project to start fresh. Export first to keep your edits and pins.</p>
+      </div>
+      <div class="wb-search">
+        <div id="brief" class="sheet trade-box"></div>
+        <div><div id="drawing"></div><div id="lesson"></div></div>
+      </div>
+    </section>
+    <section id="design" data-step hidden>
+      <h2>Which hardware fits?</h2>
+      <div id="generator"></div>
+      <details id="manual"><summary>Adjust a model or run a gearing trade study</summary>
     <div id="physics"></div>
     <section id="trade">
       <div class="wb-kicker">Mechanism synthesis</div>
       <h2>Trade study</h2>
       <div id="trade-panel"></div>
     </section>
-    <section id="checks">
+      </details>
+    </section>
+    <section id="test" data-step hidden>
+      <h2>How will you test it?</h2>
+      <div id="protocol" class="sheet trade-box"></div>
+      <section id="checks">
       <div class="wb-kicker">Historical performance</div>
       <h2>Check models</h2>
-      <small class="muted">Compare historical predictions with recorded trials. This checks a past robot, not your design. <a href="#examples">Browse example searches ↑</a></small>
+      <small class="muted">Compare historical predictions with recorded trials. This checks a past robot, not your design. <a href="#queries">Browse example searches ↑</a></small>
       <details class="wb-help"><summary>Which model am I checking?</summary>
         <p>The intake calibration example uses 175 ± 5 radians per second. A reading of 178 is inside. Halve the tolerance and it falls outside. Watch how the trial counts change.</p>
         <p>Observed comes from a recorded trial. Modeled uses historical assumptions. Corrected applies a multiplier learned from earlier trials. Held-out trials test that multiplier on later readings. Lower mean absolute error means closer predictions on average. A better count inside the band can hide larger errors. Inspect each trial before drawing conclusions.</p>
@@ -53,7 +65,10 @@
       <p id="check-scope"></p>
       <div id="check-cases"></div>
     </section>
-    <section id="search">
+    </section>
+    <section id="research" data-step hidden>
+      <div id="queries" role="group" aria-label="Example searches"></div>
+      <section id="search">
       <div class="wb-kicker">Public archive</div><h2>Find evidence</h2>
       <details class="wb-help"><summary>Search targets, filters and grades</summary>
         <p>Task similarity compares your mechanism and piece. Choose a metric to search all families by a measured or reported value instead. The starting target is an archive example. Use ± in the same units, so 5 ± 1 includes 4 through 6. Optional companion targets compare additional properties. Only CAD axes require the same component and pose.</p>
@@ -63,7 +78,11 @@
       <div class="wb-search"><div class="sheet" id="controls"></div>
       <div><p id="summary" role="status"></p><div id="results"></div></div></div>
     </section>
-    <section id="compare"><div class="wb-kicker">Proposal &amp; references</div><h2>Compare</h2><details class="wb-help"><summary>How do pins affect my model?</summary><p>On a narrow screen choose one pinned robot at a time under Compare with. Remove clears one pin. Try changes a model assumption and Adopt changes the requested task. Both recalculate and clear the prototype choice. Unknown means the archive lacks a comparable value. Verify the cited shaft, material, load and timing before reuse.</p></details><div id="references"></div></section>
+    </section>
+    <section id="decide" data-step hidden>
+      <h2>Prototype decision</h2><div id="record"></div>
+    </section>
+    <section id="compare" data-step hidden><div id="shortlist"></div><div class="wb-kicker">Proposal &amp; references</div><h2>Compare</h2><details class="wb-help"><summary>How do pins affect my model?</summary><p>On a narrow screen choose one pinned robot at a time under Compare with. Remove clears one pin. Try changes a model assumption and Adopt changes the requested task. Both recalculate and clear the prototype choice. Unknown means the archive lacks a comparable value. Verify the cited shaft, material, load and timing before reuse.</p></details><div id="references"></div></section>
   </div>
 </div>
 <script type="module" src="app.mjs"></script>

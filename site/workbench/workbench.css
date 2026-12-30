@@ -167,3 +167,46 @@ html:has(.bench) { scroll-padding-top:calc(var(--tool-height, 5rem) + .5rem); }
   #references .scroll[data-pin="2"] tr > :nth-child(2),
   #references .scroll[data-pin="2"] tr > :nth-child(3) { display:none; }
 }
+
+/* A drawing board beside the task sheet. */
+.bench [hidden] { display:none !important; }
+.bench h1 { font:850 clamp(2rem,5vw,3.5rem)/1 var(--num); letter-spacing:.01em; text-transform:uppercase; }
+.wb-head { margin-bottom:.5rem; }
+.bench #workspace > [data-step] { padding-top:.9rem; }
+[data-step]:focus { outline:none; }
+#examples { margin-top:.4rem; border:none; }
+#examples h2 { margin-bottom:.65rem; }
+#drawing {
+  border-radius:.65rem; padding:1rem; border:1px solid var(--line);
+  background-color:var(--night);
+  background-image:linear-gradient(to right,var(--line-deep) 1px,transparent 1px),linear-gradient(to bottom,var(--line-deep) 1px,transparent 1px);
+  background-size:1.5rem 1.5rem;
+}
+#drawing:empty { display:none; }
+#drawing svg { width:100%; max-height:15rem; stroke:var(--gold); stroke-width:2; fill:none; }
+#drawing circle { fill:var(--gold); }
+#drawing .gear,#drawing .witness { stroke:var(--ink); fill:none; stroke-dasharray:4 3; }
+#drawing strong,#drawing small { background:var(--night); display:table; font:500 clamp(.74rem,1.5vw,1rem)/1.5 var(--mono); padding-inline:.35rem; color:var(--gold); }
+#drawing small { color:var(--ink-soft); font-size:.78rem; }
+#lesson { padding-top:1rem; max-width:60ch; }
+#brief h3 { margin-block:.4rem; }
+#brief .wb-help { margin:.1rem 0 .5rem; font-size:.82rem; }
+#brief p { font-size:.88rem; }
+#shortlist,#manual,#queries,#checks { margin-block:1.3rem; }
+#manual > summary { font-weight:700; cursor:pointer; margin-bottom:.9rem; color:var(--gold); }
+#generator button { margin:.45rem .45rem .2rem 0; }
+#shortlist .wb-row { margin-bottom:1rem; }
+#shortlist .bumper,#record .bumper { font-size:1.3rem; }
+#shortlist .outside { color:#96330b; }
+#active-design { overflow-wrap:anywhere; }
+.bench .wb-nav { border-radius:.6rem; padding-inline:.7rem; }
+@media(max-width:58rem) {
+  .bench .wb-nav { padding-inline:.1rem; }
+  #active-design { font-size:.68rem; }
+  #define .wb-search { display:flex; flex-direction:column-reverse; }
+  #define .wb-search > * { width:100%; }
+  #drawing { padding:.5rem; }
+  #lesson p { margin:.4rem 0; }
+  #families { grid-template-columns:repeat(auto-fit,minmax(5rem,1fr)); }
+}
+@media(prefers-reduced-motion:reduce) { html:has(.bench) { scroll-behavior:auto; } }
