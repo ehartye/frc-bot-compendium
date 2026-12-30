@@ -1068,7 +1068,7 @@ function projectPanels() {
   const count = (eligible-conditional)+" of "+rows.length+" hardware combinations meet the modeled limits"+
     (p.robustness?" before stress checks":"")+(conditional?" · "+conditional+" more need extra checks":"");
   el(projectSummary,"span",requirement+" · ≤ "+p.maxMotors+" motors");
-  el(projectSummary,"strong",count+(chosen?" · Prototype selected":""),"wb-result");
+  if (chosen) el(projectSummary,"strong","Prototype selected","wb-result");
   sketch(s,report);
   el(lesson,"h3",(chosen?"Your prototype":eligible?"Leading estimate":"First rejected case")+" · "+label(s.mechanism));
   el(lesson,"p",{
