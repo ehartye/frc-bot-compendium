@@ -37,9 +37,15 @@
       "read": "2026-12-30"
     },
     "cad2": {
-      "title": "Team 118 2014 CAD listing: Comp Robot",
+      "title": "2014-118 competition robot STEP assembly",
       "url": "https://www.118robonauts.org/_files/archives/209e0c_190f706e474b4cf191b2a923607ac136.zip?dn=FRC118-Robonauts-2014-Recoil-CAD.zip",
       "publisher": "www.118robonauts.org",
+      "read": "2026-12-30"
+    },
+    "video1": {
+      "title": "Team 118 Robonauts 2014 (2014-02-19)",
+      "publisher": "Justin Ridley",
+      "url": "https://www.youtube.com/watch?v=PtRewwr59d8&t=115s",
       "read": "2026-12-30"
     }
   },
@@ -68,6 +74,13 @@
           "src": [
             "photo"
           ]
+        },
+        {
+          "text": "Demo at 1:55–1:59 shows a descending red ball entering between the tall guides and staying inside as 118 moves away.",
+          "basis": "observer",
+          "src": [
+            "video1"
+          ]
         }
       ],
       "pieces": [
@@ -84,12 +97,501 @@
       ],
       "engineering": {
         "evidence": {
+          "grade": "C",
+          "facts": [
+            1
+          ],
+          "reason": "Demo footage shows this action in one sequence. It cannot establish repeatability or a success rate."
+        }
+      }
+    },
+    {
+      "name": "Drivebase",
+      "type": "Colson wheel and axle",
+      "does": [
+        "drive"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "01_COLSON_WHEEL · X span (STEP #220571)",
+          "basis": "inference",
+          "src": [
+            "cad2"
+          ],
+          "value": 88.9,
+          "unit": "mm",
+          "cad": {
+            "sha256": "606a0281d3dc28f69c2a7ecb63fc75b05b70a10a049374405eb8e46dbd077002",
+            "member": "00_robot_asm_06302014.stp",
+            "frame": "STEP product frame, inch to mm via OCP",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "locator": "PRODUCT #220571 01_COLSON_WHEEL, B-rep #220568",
+            "limit": "One isolated solid. Excludes assembly placement, added coverings and compression in service."
+          }
+        },
+        {
+          "text": "01_COLSON_WHEEL · Y span (STEP #220571)",
+          "basis": "inference",
+          "src": [
+            "cad2"
+          ],
+          "value": 31.75,
+          "unit": "mm",
+          "cad": {
+            "sha256": "606a0281d3dc28f69c2a7ecb63fc75b05b70a10a049374405eb8e46dbd077002",
+            "member": "00_robot_asm_06302014.stp",
+            "frame": "STEP product frame, inch to mm via OCP",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "locator": "PRODUCT #220571 01_COLSON_WHEEL, B-rep #220568",
+            "limit": "One isolated solid. Excludes assembly placement, added coverings and compression in service."
+          }
+        },
+        {
+          "text": "01_COLSON_WHEEL · Z span (STEP #220571)",
+          "basis": "inference",
+          "src": [
+            "cad2"
+          ],
+          "value": 88.9,
+          "unit": "mm",
+          "cad": {
+            "sha256": "606a0281d3dc28f69c2a7ecb63fc75b05b70a10a049374405eb8e46dbd077002",
+            "member": "00_robot_asm_06302014.stp",
+            "frame": "STEP product frame, inch to mm via OCP",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "locator": "PRODUCT #220571 01_COLSON_WHEEL, B-rep #220568",
+            "limit": "One isolated solid. Excludes assembly placement, added coverings and compression in service."
+          }
+        },
+        {
+          "text": "01_COLSON_WHEEL · solid volume (STEP #220571)",
+          "basis": "inference",
+          "src": [
+            "cad2"
+          ],
+          "value": 136.866,
+          "unit": "cm3",
+          "cad": {
+            "sha256": "606a0281d3dc28f69c2a7ecb63fc75b05b70a10a049374405eb8e46dbd077002",
+            "member": "00_robot_asm_06302014.stp",
+            "frame": "STEP product frame, inch to mm via OCP",
+            "method": "OCP closed-solid volume in cubic millimetres divided by 1000",
+            "locator": "PRODUCT #220571 01_COLSON_WHEEL, B-rep #220568",
+            "limit": "One isolated solid. Excludes assembly placement, added coverings and compression in service."
+          }
+        },
+        {
+          "text": "01_COLSON_WHEEL · part outside diameter before extra covering (STEP #220571)",
+          "basis": "inference",
+          "src": [
+            "cad2"
+          ],
+          "value": 88.9,
+          "unit": "mm",
+          "cad": {
+            "sha256": "606a0281d3dc28f69c2a7ecb63fc75b05b70a10a049374405eb8e46dbd077002",
+            "member": "00_robot_asm_06302014.stp",
+            "frame": "STEP product frame, inch to mm via OCP",
+            "method": "Twice cylindrical face radius",
+            "locator": "PRODUCT #220571 01_COLSON_WHEEL, B-rep #220568, face 7",
+            "limit": "One isolated solid. Excludes assembly placement, added coverings and compression in service."
+          }
+        },
+        {
+          "text": "01_COLSON_WHEEL · bore diameter (STEP #220571)",
+          "basis": "inference",
+          "src": [
+            "cad2"
+          ],
+          "value": 23.495,
+          "unit": "mm",
+          "cad": {
+            "sha256": "606a0281d3dc28f69c2a7ecb63fc75b05b70a10a049374405eb8e46dbd077002",
+            "member": "00_robot_asm_06302014.stp",
+            "frame": "STEP product frame, inch to mm via OCP",
+            "method": "Twice cylindrical face radius",
+            "locator": "PRODUCT #220571 01_COLSON_WHEEL, B-rep #220568, face 0",
+            "limit": "One isolated solid. Excludes assembly placement, added coverings and compression in service."
+          }
+        },
+        {
+          "text": "01_CHASSIS_SHAFT_WHEEL · X span (STEP #217349)",
+          "basis": "inference",
+          "src": [
+            "cad2"
+          ],
+          "value": 67.767,
+          "unit": "mm",
+          "cad": {
+            "sha256": "606a0281d3dc28f69c2a7ecb63fc75b05b70a10a049374405eb8e46dbd077002",
+            "member": "00_robot_asm_06302014.stp",
+            "frame": "STEP product frame, inch to mm via OCP",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "locator": "PRODUCT #217349 01_CHASSIS_SHAFT_WHEEL, B-rep #217346",
+            "limit": "One isolated solid. Excludes assembly placement, added coverings and compression in service."
+          }
+        },
+        {
+          "text": "01_CHASSIS_SHAFT_WHEEL · Y span (STEP #217349)",
+          "basis": "inference",
+          "src": [
+            "cad2"
+          ],
+          "value": 14.665,
+          "unit": "mm",
+          "cad": {
+            "sha256": "606a0281d3dc28f69c2a7ecb63fc75b05b70a10a049374405eb8e46dbd077002",
+            "member": "00_robot_asm_06302014.stp",
+            "frame": "STEP product frame, inch to mm via OCP",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "locator": "PRODUCT #217349 01_CHASSIS_SHAFT_WHEEL, B-rep #217346",
+            "limit": "One isolated solid. Excludes assembly placement, added coverings and compression in service."
+          }
+        },
+        {
+          "text": "01_CHASSIS_SHAFT_WHEEL · Z span (STEP #217349)",
+          "basis": "inference",
+          "src": [
+            "cad2"
+          ],
+          "value": 12.7,
+          "unit": "mm",
+          "cad": {
+            "sha256": "606a0281d3dc28f69c2a7ecb63fc75b05b70a10a049374405eb8e46dbd077002",
+            "member": "00_robot_asm_06302014.stp",
+            "frame": "STEP product frame, inch to mm via OCP",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "locator": "PRODUCT #217349 01_CHASSIS_SHAFT_WHEEL, B-rep #217346",
+            "limit": "One isolated solid. Excludes assembly placement, added coverings and compression in service."
+          }
+        },
+        {
+          "text": "01_CHASSIS_SHAFT_WHEEL · solid volume (STEP #217349)",
+          "basis": "inference",
+          "src": [
+            "cad2"
+          ],
+          "value": 9.383,
+          "unit": "cm3",
+          "cad": {
+            "sha256": "606a0281d3dc28f69c2a7ecb63fc75b05b70a10a049374405eb8e46dbd077002",
+            "member": "00_robot_asm_06302014.stp",
+            "frame": "STEP product frame, inch to mm via OCP",
+            "method": "OCP closed-solid volume in cubic millimetres divided by 1000",
+            "locator": "PRODUCT #217349 01_CHASSIS_SHAFT_WHEEL, B-rep #217346",
+            "limit": "One isolated solid. Excludes assembly placement, added coverings and compression in service."
+          }
+        },
+        {
+          "text": "01_CHASSIS_SHAFT_WHEEL · part outside diameter before extra covering (STEP #217349)",
+          "basis": "inference",
+          "src": [
+            "cad2"
+          ],
+          "value": 12.7,
+          "unit": "mm",
+          "cad": {
+            "sha256": "606a0281d3dc28f69c2a7ecb63fc75b05b70a10a049374405eb8e46dbd077002",
+            "member": "00_robot_asm_06302014.stp",
+            "frame": "STEP product frame, inch to mm via OCP",
+            "method": "Twice cylindrical face radius",
+            "locator": "PRODUCT #217349 01_CHASSIS_SHAFT_WHEEL, B-rep #217346, face 1",
+            "limit": "One isolated solid. Excludes assembly placement, added coverings and compression in service."
+          }
+        }
+      ],
+      "engineering": {
+        "evidence": {
           "grade": "E",
           "facts": [
             0
           ],
-          "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
+          "reason": "Geometry inferred from isolated CAD solids. Assembly fit and performance remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "cad-x",
+            "fact": 0
+          },
+          {
+            "id": "cad-y",
+            "fact": 1
+          },
+          {
+            "id": "cad-z",
+            "fact": 2
+          },
+          {
+            "id": "cad-volume",
+            "fact": 3
+          },
+          {
+            "id": "cad-wheel-diameter",
+            "fact": 4
+          },
+          {
+            "id": "cad-bore",
+            "fact": 5
+          },
+          {
+            "id": "cad-x",
+            "fact": 6
+          },
+          {
+            "id": "cad-y",
+            "fact": 7
+          },
+          {
+            "id": "cad-z",
+            "fact": 8
+          },
+          {
+            "id": "cad-volume",
+            "fact": 9
+          },
+          {
+            "id": "cad-diameter",
+            "fact": 10
+          }
+        ]
+      }
+    },
+    {
+      "name": "Ball rollers",
+      "type": "end and top wheels",
+      "does": [
+        "acquire"
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "03_END_ROLLER_WHEEL_A · X span (STEP #3612091)",
+          "basis": "inference",
+          "src": [
+            "cad2"
+          ],
+          "value": 120.65,
+          "unit": "mm",
+          "cad": {
+            "sha256": "606a0281d3dc28f69c2a7ecb63fc75b05b70a10a049374405eb8e46dbd077002",
+            "member": "00_robot_asm_06302014.stp",
+            "frame": "STEP product frame, inch to mm via OCP",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "locator": "PRODUCT #3612091 03_END_ROLLER_WHEEL_A, B-rep #3612088",
+            "limit": "One isolated solid. Excludes assembly placement, added coverings and compression in service."
+          }
+        },
+        {
+          "text": "03_END_ROLLER_WHEEL_A · Y span (STEP #3612091)",
+          "basis": "inference",
+          "src": [
+            "cad2"
+          ],
+          "value": 89.662,
+          "unit": "mm",
+          "cad": {
+            "sha256": "606a0281d3dc28f69c2a7ecb63fc75b05b70a10a049374405eb8e46dbd077002",
+            "member": "00_robot_asm_06302014.stp",
+            "frame": "STEP product frame, inch to mm via OCP",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "locator": "PRODUCT #3612091 03_END_ROLLER_WHEEL_A, B-rep #3612088",
+            "limit": "One isolated solid. Excludes assembly placement, added coverings and compression in service."
+          }
+        },
+        {
+          "text": "03_END_ROLLER_WHEEL_A · Z span (STEP #3612091)",
+          "basis": "inference",
+          "src": [
+            "cad2"
+          ],
+          "value": 120.65,
+          "unit": "mm",
+          "cad": {
+            "sha256": "606a0281d3dc28f69c2a7ecb63fc75b05b70a10a049374405eb8e46dbd077002",
+            "member": "00_robot_asm_06302014.stp",
+            "frame": "STEP product frame, inch to mm via OCP",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "locator": "PRODUCT #3612091 03_END_ROLLER_WHEEL_A, B-rep #3612088",
+            "limit": "One isolated solid. Excludes assembly placement, added coverings and compression in service."
+          }
+        },
+        {
+          "text": "03_END_ROLLER_WHEEL_A · solid volume (STEP #3612091)",
+          "basis": "inference",
+          "src": [
+            "cad2"
+          ],
+          "value": 836.289,
+          "unit": "cm3",
+          "cad": {
+            "sha256": "606a0281d3dc28f69c2a7ecb63fc75b05b70a10a049374405eb8e46dbd077002",
+            "member": "00_robot_asm_06302014.stp",
+            "frame": "STEP product frame, inch to mm via OCP",
+            "method": "OCP closed-solid volume in cubic millimetres divided by 1000",
+            "locator": "PRODUCT #3612091 03_END_ROLLER_WHEEL_A, B-rep #3612088",
+            "limit": "One isolated solid. Excludes assembly placement, added coverings and compression in service."
+          }
+        },
+        {
+          "text": "03_END_ROLLER_WHEEL_A · part outside diameter before extra covering (STEP #3612091)",
+          "basis": "inference",
+          "src": [
+            "cad2"
+          ],
+          "value": 120.65,
+          "unit": "mm",
+          "cad": {
+            "sha256": "606a0281d3dc28f69c2a7ecb63fc75b05b70a10a049374405eb8e46dbd077002",
+            "member": "00_robot_asm_06302014.stp",
+            "frame": "STEP product frame, inch to mm via OCP",
+            "method": "Twice cylindrical face radius",
+            "locator": "PRODUCT #3612091 03_END_ROLLER_WHEEL_A, B-rep #3612088, face 6",
+            "limit": "One isolated solid. Excludes assembly placement, added coverings and compression in service."
+          }
+        },
+        {
+          "text": "03_TOP_WHEEL · X span (STEP #3723402)",
+          "basis": "inference",
+          "src": [
+            "cad2"
+          ],
+          "value": 95.25,
+          "unit": "mm",
+          "cad": {
+            "sha256": "606a0281d3dc28f69c2a7ecb63fc75b05b70a10a049374405eb8e46dbd077002",
+            "member": "00_robot_asm_06302014.stp",
+            "frame": "STEP product frame, inch to mm via OCP",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "locator": "PRODUCT #3723402 03_TOP_WHEEL, B-rep #3723400",
+            "limit": "One isolated solid. Excludes assembly placement, added coverings and compression in service."
+          }
+        },
+        {
+          "text": "03_TOP_WHEEL · Y span (STEP #3723402)",
+          "basis": "inference",
+          "src": [
+            "cad2"
+          ],
+          "value": 77.978,
+          "unit": "mm",
+          "cad": {
+            "sha256": "606a0281d3dc28f69c2a7ecb63fc75b05b70a10a049374405eb8e46dbd077002",
+            "member": "00_robot_asm_06302014.stp",
+            "frame": "STEP product frame, inch to mm via OCP",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "locator": "PRODUCT #3723402 03_TOP_WHEEL, B-rep #3723400",
+            "limit": "One isolated solid. Excludes assembly placement, added coverings and compression in service."
+          }
+        },
+        {
+          "text": "03_TOP_WHEEL · Z span (STEP #3723402)",
+          "basis": "inference",
+          "src": [
+            "cad2"
+          ],
+          "value": 95.25,
+          "unit": "mm",
+          "cad": {
+            "sha256": "606a0281d3dc28f69c2a7ecb63fc75b05b70a10a049374405eb8e46dbd077002",
+            "member": "00_robot_asm_06302014.stp",
+            "frame": "STEP product frame, inch to mm via OCP",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "locator": "PRODUCT #3723402 03_TOP_WHEEL, B-rep #3723400",
+            "limit": "One isolated solid. Excludes assembly placement, added coverings and compression in service."
+          }
+        },
+        {
+          "text": "03_TOP_WHEEL · solid volume (STEP #3723402)",
+          "basis": "inference",
+          "src": [
+            "cad2"
+          ],
+          "value": 379.205,
+          "unit": "cm3",
+          "cad": {
+            "sha256": "606a0281d3dc28f69c2a7ecb63fc75b05b70a10a049374405eb8e46dbd077002",
+            "member": "00_robot_asm_06302014.stp",
+            "frame": "STEP product frame, inch to mm via OCP",
+            "method": "OCP closed-solid volume in cubic millimetres divided by 1000",
+            "locator": "PRODUCT #3723402 03_TOP_WHEEL, B-rep #3723400",
+            "limit": "One isolated solid. Excludes assembly placement, added coverings and compression in service."
+          }
+        },
+        {
+          "text": "03_TOP_WHEEL · part outside diameter before extra covering (STEP #3723402)",
+          "basis": "inference",
+          "src": [
+            "cad2"
+          ],
+          "value": 95.25,
+          "unit": "mm",
+          "cad": {
+            "sha256": "606a0281d3dc28f69c2a7ecb63fc75b05b70a10a049374405eb8e46dbd077002",
+            "member": "00_robot_asm_06302014.stp",
+            "frame": "STEP product frame, inch to mm via OCP",
+            "method": "Twice cylindrical face radius",
+            "locator": "PRODUCT #3723402 03_TOP_WHEEL, B-rep #3723400, face 6",
+            "limit": "One isolated solid. Excludes assembly placement, added coverings and compression in service."
+          }
         }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "Geometry inferred from isolated CAD solids. Assembly fit and performance remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "cad-x",
+            "fact": 0
+          },
+          {
+            "id": "cad-y",
+            "fact": 1
+          },
+          {
+            "id": "cad-z",
+            "fact": 2
+          },
+          {
+            "id": "cad-volume",
+            "fact": 3
+          },
+          {
+            "id": "cad-diameter",
+            "fact": 4
+          },
+          {
+            "id": "cad-x",
+            "fact": 5
+          },
+          {
+            "id": "cad-y",
+            "fact": 6
+          },
+          {
+            "id": "cad-z",
+            "fact": 7
+          },
+          {
+            "id": "cad-volume",
+            "fact": 8
+          },
+          {
+            "id": "cad-diameter",
+            "fact": 9
+          }
+        ]
       }
     }
   ],
@@ -104,10 +606,10 @@
         "src": "cad1"
       },
       {
-        "what": "Comp Robot",
+        "what": "Competition robot STEP assembly with reviewed solids",
         "url": "https://www.118robonauts.org/_files/archives/209e0c_190f706e474b4cf191b2a923607ac136.zip?dn=FRC118-Robonauts-2014-Recoil-CAD.zip",
         "format": "STEP",
-        "state": "listed",
+        "state": "opened",
         "src": "cad2"
       }
     ],
@@ -129,7 +631,8 @@
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Time-indexed review of team-season footage linked by The Blue Alliance"
   ],
   "results": {
     "division": "Curie",

@@ -35,6 +35,36 @@
       "url": "https://www.greybots.com/the-robots.html",
       "publisher": "Team 973",
       "read": "2026-12-30"
+    },
+    "code1": {
+      "title": "2019 Cargo intake in CargoIntake.cpp",
+      "url": "https://github.com/team973/2019-inseason/blob/0a3eb095359950ebae64fa4932e99c4d0ac5210f/src/main/cpp/src/subsystems/CargoIntake.cpp#L148-L180",
+      "publisher": "Team 973",
+      "read": "2026-12-30"
+    },
+    "code2": {
+      "title": "2019 Elevator in Elevator.h",
+      "url": "https://github.com/team973/2019-inseason/blob/0a3eb095359950ebae64fa4932e99c4d0ac5210f/src/main/cpp/src/subsystems/Elevator.h#L44-L71",
+      "publisher": "Team 973",
+      "read": "2026-12-30"
+    },
+    "code3": {
+      "title": "2019 Elevator in Elevator.cpp",
+      "url": "https://github.com/team973/2019-inseason/blob/0a3eb095359950ebae64fa4932e99c4d0ac5210f/src/main/cpp/src/subsystems/Elevator.cpp#L78-L92",
+      "publisher": "Team 973",
+      "read": "2026-12-30"
+    },
+    "code4": {
+      "title": "2019 Elevator in TeleopMode.cpp",
+      "url": "https://github.com/team973/2019-inseason/blob/0a3eb095359950ebae64fa4932e99c4d0ac5210f/src/main/cpp/src/TeleopMode.cpp#L392-L435",
+      "publisher": "Team 973",
+      "read": "2026-12-30"
+    },
+    "video1": {
+      "title": "FRC Team 973 - The Greybots - 2019 Reveal (2019-02-28)",
+      "publisher": "Robert Molloy (Cory)",
+      "url": "https://www.youtube.com/watch?v=tJAYLQFs9b4&t=9s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -78,6 +108,204 @@
           "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
+    },
+    {
+      "name": "Cargo intake",
+      "type": "current-triggered holding",
+      "does": [
+        "acquire",
+        "retain"
+      ],
+      "pieces": [
+        "cargo"
+      ],
+      "serves": [
+        "cargo-score"
+      ],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Running extends the wrist. Filtered current above the threshold switches to holding, blinks the camera light and retracts the wrist. The holding command is lower even though the configured current limit increases.",
+          "basis": "team",
+          "src": [
+            "code1"
+          ]
+        },
+        {
+          "text": "Running and reverse command magnitude",
+          "basis": "team",
+          "src": [
+            "code1"
+          ],
+          "value": 100,
+          "unit": "%"
+        },
+        {
+          "text": "Holding command",
+          "basis": "team",
+          "src": [
+            "code1"
+          ],
+          "value": 70,
+          "unit": "%"
+        },
+        {
+          "text": "Filtered current threshold for switching to hold",
+          "basis": "team",
+          "src": [
+            "code1"
+          ],
+          "value": 25,
+          "unit": "A"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "facts": [
+            0
+          ],
+          "reason": "Team code documents the control design. Match deployment and achieved performance remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "roller-duty-command",
+            "fact": 1
+          },
+          {
+            "id": "roller-duty-command",
+            "fact": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "Elevator",
+      "type": "encoder position presets",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "cargo",
+        "hatch-panel"
+      ],
+      "serves": [
+        "cargo-score",
+        "hatch"
+      ],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The controller converts inch targets to encoder counts. ZeroPosition assigns 0.6 inches at the Hall reference. Both game pieces share the middle rocket target and use different lower targets.",
+          "basis": "team",
+          "src": [
+            "code2",
+            "code3",
+            "code4"
+          ]
+        },
+        {
+          "text": "Low rocket and cargo ship hatch target in the Hall-referenced encoder frame",
+          "basis": "team",
+          "src": [
+            "code2",
+            "code3",
+            "code4"
+          ],
+          "value": 0.5,
+          "unit": "in"
+        },
+        {
+          "text": "Low rocket cargo target in the Hall-referenced encoder frame",
+          "basis": "team",
+          "src": [
+            "code2",
+            "code3",
+            "code4"
+          ],
+          "value": 4,
+          "unit": "in"
+        },
+        {
+          "text": "Cargo ship cargo target in the Hall-referenced encoder frame",
+          "basis": "team",
+          "src": [
+            "code2",
+            "code3",
+            "code4"
+          ],
+          "value": 15,
+          "unit": "in"
+        },
+        {
+          "text": "Middle rocket hatch and cargo target in the Hall-referenced encoder frame",
+          "basis": "team",
+          "src": [
+            "code2",
+            "code3",
+            "code4"
+          ],
+          "value": 26.7,
+          "unit": "in"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "facts": [
+            0
+          ],
+          "reason": "Team code documents the control design. Match deployment and achieved performance remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "lift-height-command",
+            "fact": 1
+          },
+          {
+            "id": "lift-height-command",
+            "fact": 2
+          },
+          {
+            "id": "lift-height-command",
+            "fact": 3
+          },
+          {
+            "id": "lift-height-command",
+            "fact": 4
+          }
+        ]
+      }
+    },
+    {
+      "name": "Platform climb",
+      "type": "extending supports",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [
+        "hab-3"
+      ],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Demo at 0:09–0:16 shows the chassis rising beside the black practice step, advancing on extended supports and settling onto the upper surface.",
+          "basis": "observer",
+          "src": [
+            "video1"
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Demo footage shows this action in one sequence. It cannot establish repeatability or a success rate."
+        }
+      }
     }
   ],
   "decisions": [],
@@ -104,12 +332,43 @@
         "src": "history"
       }
     ],
-    "code": []
+    "code": [
+      {
+        "what": "2019 Cargo intake in CargoIntake.cpp",
+        "url": "https://github.com/team973/2019-inseason/blob/0a3eb095359950ebae64fa4932e99c4d0ac5210f/src/main/cpp/src/subsystems/CargoIntake.cpp#L148-L180",
+        "state": "opened",
+        "src": "code1",
+        "format": "GitHub"
+      },
+      {
+        "what": "2019 Elevator in Elevator.h",
+        "url": "https://github.com/team973/2019-inseason/blob/0a3eb095359950ebae64fa4932e99c4d0ac5210f/src/main/cpp/src/subsystems/Elevator.h#L44-L71",
+        "state": "opened",
+        "src": "code2",
+        "format": "GitHub"
+      },
+      {
+        "what": "2019 Elevator in Elevator.cpp",
+        "url": "https://github.com/team973/2019-inseason/blob/0a3eb095359950ebae64fa4932e99c4d0ac5210f/src/main/cpp/src/subsystems/Elevator.cpp#L78-L92",
+        "state": "opened",
+        "src": "code3",
+        "format": "GitHub"
+      },
+      {
+        "what": "2019 Elevator in TeleopMode.cpp",
+        "url": "https://github.com/team973/2019-inseason/blob/0a3eb095359950ebae64fa4932e99c4d0ac5210f/src/main/cpp/src/TeleopMode.cpp#L392-L435",
+        "state": "opened",
+        "src": "code4",
+        "format": "GitHub"
+      }
+    ]
   },
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Team code at an immutable GitHub revision",
+    "Time-indexed review of team-season footage linked by The Blue Alliance"
   ],
   "results": {
     "division": "Newton",

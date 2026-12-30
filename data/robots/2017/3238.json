@@ -29,6 +29,18 @@
       "title": "Team 3238 in 2017. Two short arms with toothed belts project through the bumper gap below a sheet-metal bin.",
       "url": "https://www.chiefdelphi.com/t/pic-3238-2017-robot/157223",
       "read": "2026-12-30"
+    },
+    "code1": {
+      "title": "2017 Gear intake in Collector.java",
+      "url": "https://github.com/frc3238/2017Robot/blob/c02da96ec89abf6de74666fb2f5463dd031268cd/src/org/usfirst/frc/team3238/robot/Collector.java#L8-L131",
+      "publisher": "Team 3238",
+      "read": "2026-12-30"
+    },
+    "code2": {
+      "title": "2017 Gear intake in Constants.java",
+      "url": "https://github.com/frc3238/2017Robot/blob/c02da96ec89abf6de74666fb2f5463dd031268cd/src/org/usfirst/frc/team3238/robot/Constants.java#L52-L56",
+      "publisher": "Team 3238",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -56,6 +68,34 @@
           "src": [
             "photo"
           ]
+        },
+        {
+          "text": "The two collector motors get opposite signs. Ground collection lowers the lift and feed collection raises it. Both use the same intake magnitude despite a comment suggesting slower feed pickup.",
+          "basis": "team",
+          "src": [
+            "code1",
+            "code2"
+          ]
+        },
+        {
+          "text": "Inward command per motor in ground and feed modes",
+          "basis": "team",
+          "src": [
+            "code1",
+            "code2"
+          ],
+          "value": 40,
+          "unit": "%"
+        },
+        {
+          "text": "Release command per motor",
+          "basis": "team",
+          "src": [
+            "code1",
+            "code2"
+          ],
+          "value": 50,
+          "unit": "%"
         }
       ],
       "pieces": [
@@ -72,12 +112,22 @@
       ],
       "engineering": {
         "evidence": {
-          "grade": "E",
+          "grade": "D",
           "facts": [
-            0
+            1
           ],
-          "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
-        }
+          "reason": "Team code documents the control design. Match deployment and achieved performance remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "roller-duty-command",
+            "fact": 2
+          },
+          {
+            "id": "roller-duty-command",
+            "fact": 3
+          }
+        ]
       }
     }
   ],
@@ -97,12 +147,28 @@
       }
     ],
     "documents": [],
-    "code": []
+    "code": [
+      {
+        "what": "2017 Gear intake in Collector.java",
+        "url": "https://github.com/frc3238/2017Robot/blob/c02da96ec89abf6de74666fb2f5463dd031268cd/src/org/usfirst/frc/team3238/robot/Collector.java#L8-L131",
+        "state": "opened",
+        "src": "code1",
+        "format": "GitHub"
+      },
+      {
+        "what": "2017 Gear intake in Constants.java",
+        "url": "https://github.com/frc3238/2017Robot/blob/c02da96ec89abf6de74666fb2f5463dd031268cd/src/org/usfirst/frc/team3238/robot/Constants.java#L52-L56",
+        "state": "opened",
+        "src": "code2",
+        "format": "GitHub"
+      }
+    ]
   },
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Team code at an immutable GitHub revision"
   ],
   "results": {
     "division": "Carver",

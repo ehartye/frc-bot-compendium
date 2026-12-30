@@ -29,6 +29,42 @@
       "title": "Team 4334 in 2016. A pair of white rollers spans the side plates ahead of the bumper opening.",
       "url": "https://i.imgur.com/FpUYtfzl.jpg",
       "read": "2026-12-30"
+    },
+    "code1": {
+      "title": "2016 Flywheel shooter in FlyConstants.java",
+      "url": "https://github.com/ataarobotics/4334-robot-code2016/blob/e23c2cd7dccffb757a335c36bedb7f1cbf9cb490/robot-code16/src/org/usfirst/frc/team4334/flywheel/FlyConstants.java#L18-L42",
+      "publisher": "Team 4334",
+      "read": "2026-12-30"
+    },
+    "code2": {
+      "title": "2016 Flywheel shooter in FlywheelController.java",
+      "url": "https://github.com/ataarobotics/4334-robot-code2016/blob/e23c2cd7dccffb757a335c36bedb7f1cbf9cb490/robot-code16/src/org/usfirst/frc/team4334/flywheel/FlywheelController.java#L33-L94",
+      "publisher": "Team 4334",
+      "read": "2026-12-30"
+    },
+    "code3": {
+      "title": "2016 Flywheel shooter in JoystickController.java",
+      "url": "https://github.com/ataarobotics/4334-robot-code2016/blob/e23c2cd7dccffb757a335c36bedb7f1cbf9cb490/robot-code16/src/org/usfirst/frc/team4334/control/JoystickController.java#L90-L97",
+      "publisher": "Team 4334",
+      "read": "2026-12-30"
+    },
+    "code4": {
+      "title": "2016 Flywheel shooter in Auto.java",
+      "url": "https://github.com/ataarobotics/4334-robot-code2016/blob/e23c2cd7dccffb757a335c36bedb7f1cbf9cb490/robot-code16/src/org/usfirst/frc/team4334/robot/Auto.java#L110-L120",
+      "publisher": "Team 4334",
+      "read": "2026-12-30"
+    },
+    "code5": {
+      "title": "2016 Boulder feed in Intake.java",
+      "url": "https://github.com/ataarobotics/4334-robot-code2016/blob/e23c2cd7dccffb757a335c36bedb7f1cbf9cb490/robot-code16/src/org/usfirst/frc/team4334/subsystems/Intake.java#L20-L72",
+      "publisher": "Team 4334",
+      "read": "2026-12-30"
+    },
+    "code6": {
+      "title": "2016 Boulder feed in IntakeArmConst.java",
+      "url": "https://github.com/ataarobotics/4334-robot-code2016/blob/e23c2cd7dccffb757a335c36bedb7f1cbf9cb490/robot-code16/src/org/usfirst/frc/team4334/subsystems/IntakeArmConst.java#L9-L13",
+      "publisher": "Team 4334",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -79,6 +115,150 @@
           "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
+    },
+    {
+      "name": "Flywheel shooter",
+      "type": "feedback speed control",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "boulder"
+      ],
+      "serves": [
+        "high-goal"
+      ],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The shooter adds a PID correction to a preset motor output. The driver can select batter or obstacle mode. Dashboard values can override both defaults.",
+          "basis": "team",
+          "src": [
+            "code1",
+            "code2",
+            "code3",
+            "code4"
+          ]
+        },
+        {
+          "text": "Default flywheel target at the batter",
+          "basis": "team",
+          "src": [
+            "code1",
+            "code2",
+            "code3",
+            "code4"
+          ],
+          "value": 7000,
+          "unit": "rpm"
+        },
+        {
+          "text": "Default obstacle shot target, also the autonomous preset",
+          "basis": "team",
+          "src": [
+            "code1",
+            "code2",
+            "code3",
+            "code4"
+          ],
+          "value": 8500,
+          "unit": "rpm"
+        },
+        {
+          "text": "Generic crossing routine flywheel target",
+          "basis": "team",
+          "src": [
+            "code1",
+            "code2",
+            "code3",
+            "code4"
+          ],
+          "value": 5000,
+          "unit": "rpm"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "facts": [
+            0
+          ],
+          "reason": "Team code documents the control design. Match deployment and achieved performance remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "output-rpm-command",
+            "fact": 1
+          },
+          {
+            "id": "output-rpm-command",
+            "fact": 2
+          },
+          {
+            "id": "output-rpm-command",
+            "fact": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "Boulder feed",
+      "type": "ultrasonic ball detection",
+      "does": [
+        "transfer"
+      ],
+      "pieces": [
+        "boulder"
+      ],
+      "serves": [
+        "high-goal"
+      ],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The automatic intake runs both motors with opposite signs. When the range falls below the ready threshold the code stops one motor and reverses the other.",
+          "basis": "team",
+          "src": [
+            "code5",
+            "code6"
+          ]
+        },
+        {
+          "text": "Automatic intake magnitude before the ready signal",
+          "basis": "team",
+          "src": [
+            "code5",
+            "code6"
+          ],
+          "value": 100,
+          "unit": "%"
+        },
+        {
+          "text": "Ultrasonic ready threshold",
+          "basis": "team",
+          "src": [
+            "code5",
+            "code6"
+          ],
+          "value": 10,
+          "unit": "in"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "facts": [
+            0
+          ],
+          "reason": "Team code documents the control design. Match deployment and achieved performance remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "roller-duty-command",
+            "fact": 1
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -97,12 +277,56 @@
       }
     ],
     "documents": [],
-    "code": []
+    "code": [
+      {
+        "what": "2016 Flywheel shooter in FlyConstants.java",
+        "url": "https://github.com/ataarobotics/4334-robot-code2016/blob/e23c2cd7dccffb757a335c36bedb7f1cbf9cb490/robot-code16/src/org/usfirst/frc/team4334/flywheel/FlyConstants.java#L18-L42",
+        "state": "opened",
+        "src": "code1",
+        "format": "GitHub"
+      },
+      {
+        "what": "2016 Flywheel shooter in FlywheelController.java",
+        "url": "https://github.com/ataarobotics/4334-robot-code2016/blob/e23c2cd7dccffb757a335c36bedb7f1cbf9cb490/robot-code16/src/org/usfirst/frc/team4334/flywheel/FlywheelController.java#L33-L94",
+        "state": "opened",
+        "src": "code2",
+        "format": "GitHub"
+      },
+      {
+        "what": "2016 Flywheel shooter in JoystickController.java",
+        "url": "https://github.com/ataarobotics/4334-robot-code2016/blob/e23c2cd7dccffb757a335c36bedb7f1cbf9cb490/robot-code16/src/org/usfirst/frc/team4334/control/JoystickController.java#L90-L97",
+        "state": "opened",
+        "src": "code3",
+        "format": "GitHub"
+      },
+      {
+        "what": "2016 Flywheel shooter in Auto.java",
+        "url": "https://github.com/ataarobotics/4334-robot-code2016/blob/e23c2cd7dccffb757a335c36bedb7f1cbf9cb490/robot-code16/src/org/usfirst/frc/team4334/robot/Auto.java#L110-L120",
+        "state": "opened",
+        "src": "code4",
+        "format": "GitHub"
+      },
+      {
+        "what": "2016 Boulder feed in Intake.java",
+        "url": "https://github.com/ataarobotics/4334-robot-code2016/blob/e23c2cd7dccffb757a335c36bedb7f1cbf9cb490/robot-code16/src/org/usfirst/frc/team4334/subsystems/Intake.java#L20-L72",
+        "state": "opened",
+        "src": "code5",
+        "format": "GitHub"
+      },
+      {
+        "what": "2016 Boulder feed in IntakeArmConst.java",
+        "url": "https://github.com/ataarobotics/4334-robot-code2016/blob/e23c2cd7dccffb757a335c36bedb7f1cbf9cb490/robot-code16/src/org/usfirst/frc/team4334/subsystems/IntakeArmConst.java#L9-L13",
+        "state": "opened",
+        "src": "code6",
+        "format": "GitHub"
+      }
+    ]
   },
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Team code at an immutable GitHub revision"
   ],
   "results": {
     "division": "Hopper",

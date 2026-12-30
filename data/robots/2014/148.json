@@ -29,6 +29,12 @@
       "title": "Team 148 in 2014. Two red rollers project beyond the bumper below a raised black hood.",
       "url": "https://www.youtube.com/watch?v=oRwvQ2D_B-c",
       "read": "2026-12-30"
+    },
+    "video1": {
+      "title": "Robowranglers 2014: Vader (2014-02-18)",
+      "publisher": "Robowranglers",
+      "url": "https://www.youtube.com/watch?v=oRwvQ2D_B-c&t=72s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -56,6 +62,22 @@
           "src": [
             "photo"
           ]
+        },
+        {
+          "text": "Demo at 1:12–1:15 shows 148 approaching a stationary red ball, lifting it between the projecting arms and catching it against the upright backstop.",
+          "basis": "observer",
+          "src": [
+            "video1"
+          ]
+        },
+        {
+          "text": "One pickup, first visible contact around 72.91 s to the ball seated after its upward bounce at 74.17 s. Allow about 0.1 s for perspective and settling. Approximate playback seconds only. Retiming is possible",
+          "basis": "observer",
+          "src": [
+            "video1"
+          ],
+          "value": 1.26,
+          "unit": "s"
         }
       ],
       "pieces": [
@@ -72,12 +94,18 @@
       ],
       "engineering": {
         "evidence": {
-          "grade": "E",
+          "grade": "C",
           "facts": [
-            0
+            1
           ],
-          "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
-        }
+          "reason": "Demo footage shows this action in one sequence. It cannot establish repeatability or a success rate."
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 2
+          }
+        ]
       }
     }
   ],
@@ -102,7 +130,8 @@
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Time-indexed review of team-season footage linked by The Blue Alliance"
   ],
   "results": {
     "division": "Galileo",

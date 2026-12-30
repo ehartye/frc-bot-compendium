@@ -29,6 +29,12 @@
       "title": "Team 1501 in 2016. A gray ball sits in the raised central assembly above two low projecting rails.",
       "url": "https://www.chiefdelphi.com/t/pic-frc-team-1501-t-h-r-u-s-t-presents/150520",
       "read": "2026-12-30"
+    },
+    "video1": {
+      "title": "Team THRUST 1501 2016 STRONGHOLD Robot Promo (2016-03-14)",
+      "publisher": "TeamThrust1501",
+      "url": "https://www.youtube.com/watch?v=ahPHh8D42fc&t=21s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -86,6 +92,22 @@
           "src": [
             "photo"
           ]
+        },
+        {
+          "text": "Demo at 0:21–0:24 shows 1501 entering from the left, turning its numbered bumper toward the camera and stopping.",
+          "basis": "observer",
+          "src": [
+            "video1"
+          ]
+        },
+        {
+          "text": "Robot weight from the opening team post. Battery and bumper inclusion unspecified",
+          "basis": "team",
+          "src": [
+            "photo"
+          ],
+          "value": 115,
+          "unit": "lb"
         }
       ],
       "pieces": [],
@@ -95,12 +117,18 @@
       "design_types": [],
       "engineering": {
         "evidence": {
-          "grade": "D",
+          "grade": "C",
           "facts": [
-            0
+            1
           ],
-          "reason": "The published description identifies the design. Its performance was not independently measured."
-        }
+          "reason": "Demo footage shows this action in one sequence. It cannot establish repeatability or a success rate."
+        },
+        "metrics": [
+          {
+            "id": "robot-weight",
+            "fact": 2
+          }
+        ]
       }
     },
     {
@@ -202,7 +230,8 @@
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Time-indexed review of team-season footage linked by The Blue Alliance"
   ],
   "results": {
     "division": "Archimedes",

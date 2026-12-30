@@ -29,6 +29,12 @@
       "title": "Team 1507 in 2014. The red ball rests between curved blue supports with yellow guide rods.",
       "url": "https://www.chiefdelphi.com/t/pic-2014-team-1507-robot/178880",
       "read": "2026-12-30"
+    },
+    "video1": {
+      "title": "2014 FRC Championship - Newton Division Qualification Match 153 (2014-05-06)",
+      "publisher": "McKinley Robotics",
+      "url": "https://www.youtube.com/watch?v=kMAcTgN3fgU&t=1s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -56,6 +62,15 @@
           "src": [
             "photo"
           ]
+        },
+        {
+          "text": "Newton qualification 153 at 0:01–0:08 shows a red robot carrying a ball on a blue cradle with yellow guides toward the right goal and launching it. The guide colors and geometry match the 1507 photo, but the bumper number is too small to verify.",
+          "basis": "inference",
+          "src": [
+            "video1",
+            "photo",
+            "s1"
+          ]
         }
       ],
       "pieces": [
@@ -74,9 +89,10 @@
         "evidence": {
           "grade": "E",
           "facts": [
-            0
+            0,
+            1
           ],
-          "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
+          "reason": "Shape and alliance support the identification. The wide shot cannot confirm the bumper number."
         }
       }
     }
@@ -102,7 +118,8 @@
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Time-indexed review of team-season footage linked by The Blue Alliance"
   ],
   "results": {
     "division": "Newton",

@@ -31,9 +31,39 @@
       "read": "2026-12-30"
     },
     "cad1": {
-      "title": "Team 148 2019 CAD listing: Comp Robot",
+      "title": "2019-148 competition robot STEP assembly",
       "url": "https://www.robowranglers148.com/uploads/1/0/5/4/10542658/g19-000-000.zip",
       "publisher": "www.robowranglers148.com",
+      "read": "2026-12-30"
+    },
+    "code1": {
+      "title": "2019 Drivebase in Constants.java",
+      "url": "https://github.com/team148/2019/blob/b9d1c8902f951221a3a7f3f3b08f18d253d765dc/2019/src/main/java/frc/robot/Constants.java#L98-L153",
+      "publisher": "Team 148",
+      "read": "2026-12-30"
+    },
+    "code2": {
+      "title": "2019 Drivebase in DriveMotionPlanner.java",
+      "url": "https://github.com/team148/2019/blob/b9d1c8902f951221a3a7f3f3b08f18d253d765dc/2019/src/main/java/frc/planners/DriveMotionPlanner.java#L55-L66",
+      "publisher": "Team 148",
+      "read": "2026-12-30"
+    },
+    "code3": {
+      "title": "2019 Cargo floor intake in Robot.java",
+      "url": "https://github.com/team148/2019/blob/b9d1c8902f951221a3a7f3f3b08f18d253d765dc/2019/src/main/java/frc/robot/Robot.java#L429-L461",
+      "publisher": "Team 148",
+      "read": "2026-12-30"
+    },
+    "code4": {
+      "title": "2019 Cargo floor intake in FloorBallIntake.java",
+      "url": "https://github.com/team148/2019/blob/b9d1c8902f951221a3a7f3f3b08f18d253d765dc/2019/src/main/java/frc/robot/subsystems/FloorBallIntake.java#L67-L70",
+      "publisher": "Team 148",
+      "read": "2026-12-30"
+    },
+    "video1": {
+      "title": "Robowranglers 2019: Overhang (2019-02-22)",
+      "publisher": "Robowranglers",
+      "url": "https://www.youtube.com/watch?v=Xsur2oiqmjk&t=144s",
       "read": "2026-12-30"
     }
   },
@@ -62,6 +92,13 @@
           "src": [
             "photo"
           ]
+        },
+        {
+          "text": "Demo at 2:24–2:27 shows two dark supports extending to lift the chassis alongside the practice platform. The shot cuts before a full climb can be confirmed.",
+          "basis": "observer",
+          "src": [
+            "video1"
+          ]
         }
       ],
       "pieces": [],
@@ -76,12 +113,590 @@
       ],
       "engineering": {
         "evidence": {
+          "grade": "C",
+          "facts": [
+            1
+          ],
+          "reason": "Demo footage shows this action in one sequence. It cannot establish repeatability or a success rate."
+        }
+      }
+    },
+    {
+      "name": "Drivebase",
+      "type": "differential motion planner",
+      "does": [
+        "drive"
+      ],
+      "pieces": [],
+      "serves": [
+        "sandstorm-hab-1"
+      ],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The planner uses a calibrated wheel diameter and track width. The low gear velocity setting is a software limit.",
+          "basis": "team",
+          "src": [
+            "code1",
+            "code2"
+          ]
+        },
+        {
+          "text": "Effective drive wheel diameter in the control model",
+          "basis": "team",
+          "src": [
+            "code1",
+            "code2"
+          ],
+          "value": 3.94,
+          "unit": "in"
+        },
+        {
+          "text": "Track width in the drive model",
+          "basis": "team",
+          "src": [
+            "code1",
+            "code2"
+          ],
+          "value": 18.9,
+          "unit": "in"
+        },
+        {
+          "text": "Low gear velocity limit before conversion to wheel RPM",
+          "basis": "team",
+          "src": [
+            "code1",
+            "code2"
+          ],
+          "value": 6,
+          "unit": "ft/s"
+        },
+        {
+          "text": "4in x 1500 Colson (217-4052) · X span (STEP #1442184)",
+          "basis": "inference",
+          "src": [
+            "cad1"
+          ],
+          "value": 42.891,
+          "unit": "mm",
+          "cad": {
+            "sha256": "abcab52a7a32490d82bea90efe48d5adc89dc9687c893f4a4d16015e7e3fe85e",
+            "member": "G19-000-000.STEP",
+            "frame": "STEP product frame, inch to mm via OCP",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "locator": "PRODUCT #1442184 4in x 1500 Colson (217-4052), B-rep #1391249",
+            "limit": "One isolated solid. Excludes assembly placement, added coverings and compression in service."
+          }
+        },
+        {
+          "text": "4in x 1500 Colson (217-4052) · Y span (STEP #1442184)",
+          "basis": "inference",
+          "src": [
+            "cad1"
+          ],
+          "value": 101.6,
+          "unit": "mm",
+          "cad": {
+            "sha256": "abcab52a7a32490d82bea90efe48d5adc89dc9687c893f4a4d16015e7e3fe85e",
+            "member": "G19-000-000.STEP",
+            "frame": "STEP product frame, inch to mm via OCP",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "locator": "PRODUCT #1442184 4in x 1500 Colson (217-4052), B-rep #1391249",
+            "limit": "One isolated solid. Excludes assembly placement, added coverings and compression in service."
+          }
+        },
+        {
+          "text": "4in x 1500 Colson (217-4052) · Z span (STEP #1442184)",
+          "basis": "inference",
+          "src": [
+            "cad1"
+          ],
+          "value": 101.6,
+          "unit": "mm",
+          "cad": {
+            "sha256": "abcab52a7a32490d82bea90efe48d5adc89dc9687c893f4a4d16015e7e3fe85e",
+            "member": "G19-000-000.STEP",
+            "frame": "STEP product frame, inch to mm via OCP",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "locator": "PRODUCT #1442184 4in x 1500 Colson (217-4052), B-rep #1391249",
+            "limit": "One isolated solid. Excludes assembly placement, added coverings and compression in service."
+          }
+        },
+        {
+          "text": "4in x 1500 Colson (217-4052) · solid volume (STEP #1442184)",
+          "basis": "inference",
+          "src": [
+            "cad1"
+          ],
+          "value": 270.254,
+          "unit": "cm3",
+          "cad": {
+            "sha256": "abcab52a7a32490d82bea90efe48d5adc89dc9687c893f4a4d16015e7e3fe85e",
+            "member": "G19-000-000.STEP",
+            "frame": "STEP product frame, inch to mm via OCP",
+            "method": "OCP closed-solid volume in cubic millimetres divided by 1000",
+            "locator": "PRODUCT #1442184 4in x 1500 Colson (217-4052), B-rep #1391249",
+            "limit": "One isolated solid. Excludes assembly placement, added coverings and compression in service."
+          }
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "facts": [
+            0
+          ],
+          "reason": "Team code documents the control design. Match deployment and achieved performance remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "wheel-diameter",
+            "fact": 1
+          },
+          {
+            "id": "linear-speed-limit",
+            "fact": 3
+          },
+          {
+            "id": "cad-x",
+            "fact": 4
+          },
+          {
+            "id": "cad-y",
+            "fact": 5
+          },
+          {
+            "id": "cad-z",
+            "fact": 6
+          },
+          {
+            "id": "cad-volume",
+            "fact": 7
+          }
+        ]
+      }
+    },
+    {
+      "name": "Cargo floor intake",
+      "type": "coordinated floor and claw rollers",
+      "does": [
+        "acquire",
+        "transfer"
+      ],
+      "pieces": [
+        "cargo"
+      ],
+      "serves": [
+        "cargo-score"
+      ],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The floor intake button requests full reverse motor output at the floor and a smaller reverse command at the claw. The outtake button requests full positive output at both.",
+          "basis": "team",
+          "src": [
+            "code3",
+            "code4"
+          ]
+        },
+        {
+          "text": "Floor motor magnitude during intake or ejection",
+          "basis": "team",
+          "src": [
+            "code3",
+            "code4"
+          ],
+          "value": 100,
+          "unit": "%"
+        },
+        {
+          "text": "Roller claw command magnitude during floor intake",
+          "basis": "team",
+          "src": [
+            "code3",
+            "code4"
+          ],
+          "value": 60,
+          "unit": "%"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "facts": [
+            0
+          ],
+          "reason": "Team code documents the control design. Match deployment and achieved performance remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "roller-duty-command",
+            "fact": 1
+          },
+          {
+            "id": "roller-duty-command",
+            "fact": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "Transmission components",
+      "type": "gear and timing pulleys",
+      "does": [
+        "structure"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "64T-20DP-14.5PA-0500Hex (217-3575) · X span (STEP #440682)",
+          "basis": "inference",
+          "src": [
+            "cad1"
+          ],
+          "value": 83.768,
+          "unit": "mm",
+          "cad": {
+            "sha256": "abcab52a7a32490d82bea90efe48d5adc89dc9687c893f4a4d16015e7e3fe85e",
+            "member": "G19-000-000.STEP",
+            "frame": "STEP product frame, inch to mm via OCP",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "locator": "PRODUCT #440682 64T-20DP-14.5PA-0500Hex (217-3575), B-rep #3267663",
+            "limit": "One isolated solid. Excludes assembly placement, added coverings and compression in service."
+          }
+        },
+        {
+          "text": "64T-20DP-14.5PA-0500Hex (217-3575) · Y span (STEP #440682)",
+          "basis": "inference",
+          "src": [
+            "cad1"
+          ],
+          "value": 83.768,
+          "unit": "mm",
+          "cad": {
+            "sha256": "abcab52a7a32490d82bea90efe48d5adc89dc9687c893f4a4d16015e7e3fe85e",
+            "member": "G19-000-000.STEP",
+            "frame": "STEP product frame, inch to mm via OCP",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "locator": "PRODUCT #440682 64T-20DP-14.5PA-0500Hex (217-3575), B-rep #3267663",
+            "limit": "One isolated solid. Excludes assembly placement, added coverings and compression in service."
+          }
+        },
+        {
+          "text": "64T-20DP-14.5PA-0500Hex (217-3575) · Z span (STEP #440682)",
+          "basis": "inference",
+          "src": [
+            "cad1"
+          ],
+          "value": 12.649,
+          "unit": "mm",
+          "cad": {
+            "sha256": "abcab52a7a32490d82bea90efe48d5adc89dc9687c893f4a4d16015e7e3fe85e",
+            "member": "G19-000-000.STEP",
+            "frame": "STEP product frame, inch to mm via OCP",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "locator": "PRODUCT #440682 64T-20DP-14.5PA-0500Hex (217-3575), B-rep #3267663",
+            "limit": "One isolated solid. Excludes assembly placement, added coverings and compression in service."
+          }
+        },
+        {
+          "text": "64T-20DP-14.5PA-0500Hex (217-3575) · solid volume (STEP #440682)",
+          "basis": "inference",
+          "src": [
+            "cad1"
+          ],
+          "value": 49.773,
+          "unit": "cm3",
+          "cad": {
+            "sha256": "abcab52a7a32490d82bea90efe48d5adc89dc9687c893f4a4d16015e7e3fe85e",
+            "member": "G19-000-000.STEP",
+            "frame": "STEP product frame, inch to mm via OCP",
+            "method": "OCP closed-solid volume in cubic millimetres divided by 1000",
+            "locator": "PRODUCT #440682 64T-20DP-14.5PA-0500Hex (217-3575), B-rep #3267663",
+            "limit": "One isolated solid. Excludes assembly placement, added coverings and compression in service."
+          }
+        },
+        {
+          "text": "18T-5mmHTD-9mm-0500Hex (217-3225) · X span (STEP #965920)",
+          "basis": "inference",
+          "src": [
+            "cad1"
+          ],
+          "value": 32.0,
+          "unit": "mm",
+          "cad": {
+            "sha256": "abcab52a7a32490d82bea90efe48d5adc89dc9687c893f4a4d16015e7e3fe85e",
+            "member": "G19-000-000.STEP",
+            "frame": "STEP product frame, inch to mm via OCP",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "locator": "PRODUCT #965920 18T-5mmHTD-9mm-0500Hex (217-3225), B-rep #862422",
+            "limit": "One isolated solid. Excludes assembly placement, added coverings and compression in service."
+          }
+        },
+        {
+          "text": "18T-5mmHTD-9mm-0500Hex (217-3225) · Y span (STEP #965920)",
+          "basis": "inference",
+          "src": [
+            "cad1"
+          ],
+          "value": 32.0,
+          "unit": "mm",
+          "cad": {
+            "sha256": "abcab52a7a32490d82bea90efe48d5adc89dc9687c893f4a4d16015e7e3fe85e",
+            "member": "G19-000-000.STEP",
+            "frame": "STEP product frame, inch to mm via OCP",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "locator": "PRODUCT #965920 18T-5mmHTD-9mm-0500Hex (217-3225), B-rep #862422",
+            "limit": "One isolated solid. Excludes assembly placement, added coverings and compression in service."
+          }
+        },
+        {
+          "text": "18T-5mmHTD-9mm-0500Hex (217-3225) · Z span (STEP #965920)",
+          "basis": "inference",
+          "src": [
+            "cad1"
+          ],
+          "value": 14.5,
+          "unit": "mm",
+          "cad": {
+            "sha256": "abcab52a7a32490d82bea90efe48d5adc89dc9687c893f4a4d16015e7e3fe85e",
+            "member": "G19-000-000.STEP",
+            "frame": "STEP product frame, inch to mm via OCP",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "locator": "PRODUCT #965920 18T-5mmHTD-9mm-0500Hex (217-3225), B-rep #862422",
+            "limit": "One isolated solid. Excludes assembly placement, added coverings and compression in service."
+          }
+        },
+        {
+          "text": "18T-5mmHTD-9mm-0500Hex (217-3225) · solid volume (STEP #965920)",
+          "basis": "inference",
+          "src": [
+            "cad1"
+          ],
+          "value": 5.827,
+          "unit": "cm3",
+          "cad": {
+            "sha256": "abcab52a7a32490d82bea90efe48d5adc89dc9687c893f4a4d16015e7e3fe85e",
+            "member": "G19-000-000.STEP",
+            "frame": "STEP product frame, inch to mm via OCP",
+            "method": "OCP closed-solid volume in cubic millimetres divided by 1000",
+            "locator": "PRODUCT #965920 18T-5mmHTD-9mm-0500Hex (217-3225), B-rep #862422",
+            "limit": "One isolated solid. Excludes assembly placement, added coverings and compression in service."
+          }
+        },
+        {
+          "text": "24T-3mmGT2-9mm-0500Hex (217-5875) · X span (STEP #1277135)",
+          "basis": "inference",
+          "src": [
+            "cad1"
+          ],
+          "value": 25.4,
+          "unit": "mm",
+          "cad": {
+            "sha256": "abcab52a7a32490d82bea90efe48d5adc89dc9687c893f4a4d16015e7e3fe85e",
+            "member": "G19-000-000.STEP",
+            "frame": "STEP product frame, inch to mm via OCP",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "locator": "PRODUCT #1277135 24T-3mmGT2-9mm-0500Hex (217-5875), B-rep #417753",
+            "limit": "One isolated solid. Excludes assembly placement, added coverings and compression in service."
+          }
+        },
+        {
+          "text": "24T-3mmGT2-9mm-0500Hex (217-5875) · Y span (STEP #1277135)",
+          "basis": "inference",
+          "src": [
+            "cad1"
+          ],
+          "value": 25.4,
+          "unit": "mm",
+          "cad": {
+            "sha256": "abcab52a7a32490d82bea90efe48d5adc89dc9687c893f4a4d16015e7e3fe85e",
+            "member": "G19-000-000.STEP",
+            "frame": "STEP product frame, inch to mm via OCP",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "locator": "PRODUCT #1277135 24T-3mmGT2-9mm-0500Hex (217-5875), B-rep #417753",
+            "limit": "One isolated solid. Excludes assembly placement, added coverings and compression in service."
+          }
+        },
+        {
+          "text": "24T-3mmGT2-9mm-0500Hex (217-5875) · Z span (STEP #1277135)",
+          "basis": "inference",
+          "src": [
+            "cad1"
+          ],
+          "value": 15.875,
+          "unit": "mm",
+          "cad": {
+            "sha256": "abcab52a7a32490d82bea90efe48d5adc89dc9687c893f4a4d16015e7e3fe85e",
+            "member": "G19-000-000.STEP",
+            "frame": "STEP product frame, inch to mm via OCP",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "locator": "PRODUCT #1277135 24T-3mmGT2-9mm-0500Hex (217-5875), B-rep #417753",
+            "limit": "One isolated solid. Excludes assembly placement, added coverings and compression in service."
+          }
+        },
+        {
+          "text": "24T-3mmGT2-9mm-0500Hex (217-5875) · solid volume (STEP #1277135)",
+          "basis": "inference",
+          "src": [
+            "cad1"
+          ],
+          "value": 3.198,
+          "unit": "cm3",
+          "cad": {
+            "sha256": "abcab52a7a32490d82bea90efe48d5adc89dc9687c893f4a4d16015e7e3fe85e",
+            "member": "G19-000-000.STEP",
+            "frame": "STEP product frame, inch to mm via OCP",
+            "method": "OCP closed-solid volume in cubic millimetres divided by 1000",
+            "locator": "PRODUCT #1277135 24T-3mmGT2-9mm-0500Hex (217-5875), B-rep #417753",
+            "limit": "One isolated solid. Excludes assembly placement, added coverings and compression in service."
+          }
+        },
+        {
+          "text": "24T-5mmHTD-9mm-0500Hex (217-3227) · X span (STEP #1441807)",
+          "basis": "inference",
+          "src": [
+            "cad1"
+          ],
+          "value": 42.0,
+          "unit": "mm",
+          "cad": {
+            "sha256": "abcab52a7a32490d82bea90efe48d5adc89dc9687c893f4a4d16015e7e3fe85e",
+            "member": "G19-000-000.STEP",
+            "frame": "STEP product frame, inch to mm via OCP",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "locator": "PRODUCT #1441807 24T-5mmHTD-9mm-0500Hex (217-3227), B-rep #2977295",
+            "limit": "One isolated solid. Excludes assembly placement, added coverings and compression in service."
+          }
+        },
+        {
+          "text": "24T-5mmHTD-9mm-0500Hex (217-3227) · Y span (STEP #1441807)",
+          "basis": "inference",
+          "src": [
+            "cad1"
+          ],
+          "value": 42.0,
+          "unit": "mm",
+          "cad": {
+            "sha256": "abcab52a7a32490d82bea90efe48d5adc89dc9687c893f4a4d16015e7e3fe85e",
+            "member": "G19-000-000.STEP",
+            "frame": "STEP product frame, inch to mm via OCP",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "locator": "PRODUCT #1441807 24T-5mmHTD-9mm-0500Hex (217-3227), B-rep #2977295",
+            "limit": "One isolated solid. Excludes assembly placement, added coverings and compression in service."
+          }
+        },
+        {
+          "text": "24T-5mmHTD-9mm-0500Hex (217-3227) · Z span (STEP #1441807)",
+          "basis": "inference",
+          "src": [
+            "cad1"
+          ],
+          "value": 14.5,
+          "unit": "mm",
+          "cad": {
+            "sha256": "abcab52a7a32490d82bea90efe48d5adc89dc9687c893f4a4d16015e7e3fe85e",
+            "member": "G19-000-000.STEP",
+            "frame": "STEP product frame, inch to mm via OCP",
+            "method": "OCP optimal axis-aligned solid bounds",
+            "locator": "PRODUCT #1441807 24T-5mmHTD-9mm-0500Hex (217-3227), B-rep #2977295",
+            "limit": "One isolated solid. Excludes assembly placement, added coverings and compression in service."
+          }
+        },
+        {
+          "text": "24T-5mmHTD-9mm-0500Hex (217-3227) · solid volume (STEP #1441807)",
+          "basis": "inference",
+          "src": [
+            "cad1"
+          ],
+          "value": 12.68,
+          "unit": "cm3",
+          "cad": {
+            "sha256": "abcab52a7a32490d82bea90efe48d5adc89dc9687c893f4a4d16015e7e3fe85e",
+            "member": "G19-000-000.STEP",
+            "frame": "STEP product frame, inch to mm via OCP",
+            "method": "OCP closed-solid volume in cubic millimetres divided by 1000",
+            "locator": "PRODUCT #1441807 24T-5mmHTD-9mm-0500Hex (217-3227), B-rep #2977295",
+            "limit": "One isolated solid. Excludes assembly placement, added coverings and compression in service."
+          }
+        }
+      ],
+      "engineering": {
+        "evidence": {
           "grade": "E",
           "facts": [
             0
           ],
-          "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
-        }
+          "reason": "Geometry inferred from isolated CAD solids. Assembly fit and performance remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "cad-x",
+            "fact": 0
+          },
+          {
+            "id": "cad-y",
+            "fact": 1
+          },
+          {
+            "id": "cad-z",
+            "fact": 2
+          },
+          {
+            "id": "cad-volume",
+            "fact": 3
+          },
+          {
+            "id": "cad-x",
+            "fact": 4
+          },
+          {
+            "id": "cad-y",
+            "fact": 5
+          },
+          {
+            "id": "cad-z",
+            "fact": 6
+          },
+          {
+            "id": "cad-volume",
+            "fact": 7
+          },
+          {
+            "id": "cad-x",
+            "fact": 8
+          },
+          {
+            "id": "cad-y",
+            "fact": 9
+          },
+          {
+            "id": "cad-z",
+            "fact": 10
+          },
+          {
+            "id": "cad-volume",
+            "fact": 11
+          },
+          {
+            "id": "cad-x",
+            "fact": 12
+          },
+          {
+            "id": "cad-y",
+            "fact": 13
+          },
+          {
+            "id": "cad-z",
+            "fact": 14
+          },
+          {
+            "id": "cad-volume",
+            "fact": 15
+          }
+        ]
       }
     }
   ],
@@ -89,10 +704,10 @@
   "assets": {
     "cad": [
       {
-        "what": "Comp Robot",
+        "what": "Competition robot STEP assembly with reviewed solids",
         "url": "https://www.robowranglers148.com/uploads/1/0/5/4/10542658/g19-000-000.zip",
         "format": "STEP",
-        "state": "listed",
+        "state": "opened",
         "src": "cad1"
       }
     ],
@@ -109,12 +724,43 @@
       }
     ],
     "documents": [],
-    "code": []
+    "code": [
+      {
+        "what": "2019 Drivebase in Constants.java",
+        "url": "https://github.com/team148/2019/blob/b9d1c8902f951221a3a7f3f3b08f18d253d765dc/2019/src/main/java/frc/robot/Constants.java#L98-L153",
+        "state": "opened",
+        "src": "code1",
+        "format": "GitHub"
+      },
+      {
+        "what": "2019 Drivebase in DriveMotionPlanner.java",
+        "url": "https://github.com/team148/2019/blob/b9d1c8902f951221a3a7f3f3b08f18d253d765dc/2019/src/main/java/frc/planners/DriveMotionPlanner.java#L55-L66",
+        "state": "opened",
+        "src": "code2",
+        "format": "GitHub"
+      },
+      {
+        "what": "2019 Cargo floor intake in Robot.java",
+        "url": "https://github.com/team148/2019/blob/b9d1c8902f951221a3a7f3f3b08f18d253d765dc/2019/src/main/java/frc/robot/Robot.java#L429-L461",
+        "state": "opened",
+        "src": "code3",
+        "format": "GitHub"
+      },
+      {
+        "what": "2019 Cargo floor intake in FloorBallIntake.java",
+        "url": "https://github.com/team148/2019/blob/b9d1c8902f951221a3a7f3f3b08f18d253d765dc/2019/src/main/java/frc/robot/subsystems/FloorBallIntake.java#L67-L70",
+        "state": "opened",
+        "src": "code4",
+        "format": "GitHub"
+      }
+    ]
   },
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Team code at an immutable GitHub revision",
+    "Time-indexed review of team-season footage linked by The Blue Alliance"
   ],
   "results": {
     "division": "Roebling",

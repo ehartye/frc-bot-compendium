@@ -29,6 +29,24 @@
       "title": "Team 4488 in 2015. A low horizontal arm extends from the base of a twin-rail tower to the green container.",
       "url": "https://www.chiefdelphi.com/t/pic-4488-shockwave-photo-for-tba/173420",
       "read": "2026-12-30"
+    },
+    "code1": {
+      "title": "2015 Tote chute in Constants.cs",
+      "url": "https://github.com/shockwave4488/FRC2015-C-/blob/f9c79fbf7b6d7dddce71bd09ecdaeebb98c6ef75/IterativeRobot/Iterative-Robot/Iterative-Robot/Constants.cs#L116-L118",
+      "publisher": "Team 4488",
+      "read": "2026-12-30"
+    },
+    "code2": {
+      "title": "2015 Tote chute in ToteChute.cs",
+      "url": "https://github.com/shockwave4488/FRC2015-C-/blob/f9c79fbf7b6d7dddce71bd09ecdaeebb98c6ef75/IterativeRobot/Iterative-Robot/Iterative-Robot/SubSystems/ToteChute.cs#L14-L65",
+      "publisher": "Team 4488",
+      "read": "2026-12-30"
+    },
+    "video1": {
+      "title": "Team 4488 Shockwave - 2015 Reveal (2015-02-18)",
+      "publisher": "FRC Team 4488",
+      "url": "https://www.youtube.com/watch?v=VpZazV3wP1s&t=41s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -56,6 +74,13 @@
           "src": [
             "photo"
           ]
+        },
+        {
+          "text": "Demo at 0:41–0:47 shows the open red jaws approaching a green container, closing around its sides and raising it clear of the floor.",
+          "basis": "observer",
+          "src": [
+            "video1"
+          ]
         }
       ],
       "pieces": [
@@ -65,12 +90,75 @@
       "design_types": [],
       "engineering": {
         "evidence": {
-          "grade": "E",
+          "grade": "C",
+          "facts": [
+            1
+          ],
+          "reason": "Demo footage shows this action in one sequence. It cannot establish repeatability or a success rate."
+        }
+      }
+    },
+    {
+      "name": "Tote chute",
+      "type": "beam-controlled conveyor",
+      "does": [
+        "transfer"
+      ],
+      "pieces": [
+        "tote"
+      ],
+      "serves": [
+        "stack"
+      ],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Two beam inputs select conveyor direction. A separate output flag overrides the positioning command. The chute also drives a ramp and a tote stop with separate double solenoids.",
+          "basis": "team",
+          "src": [
+            "code1",
+            "code2"
+          ]
+        },
+        {
+          "text": "Conveyor motor output override",
+          "basis": "team",
+          "src": [
+            "code1",
+            "code2"
+          ],
+          "value": 50,
+          "unit": "%"
+        },
+        {
+          "text": "Conveyor motor magnitude for inward or outward positioning",
+          "basis": "team",
+          "src": [
+            "code1",
+            "code2"
+          ],
+          "value": 10,
+          "unit": "%"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
           "facts": [
             0
           ],
-          "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
-        }
+          "reason": "Team code documents the control design. Match deployment and achieved performance remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "roller-duty-command",
+            "fact": 1
+          },
+          {
+            "id": "roller-duty-command",
+            "fact": 2
+          }
+        ]
       }
     }
   ],
@@ -90,12 +178,29 @@
       }
     ],
     "documents": [],
-    "code": []
+    "code": [
+      {
+        "what": "2015 Tote chute in Constants.cs",
+        "url": "https://github.com/shockwave4488/FRC2015-C-/blob/f9c79fbf7b6d7dddce71bd09ecdaeebb98c6ef75/IterativeRobot/Iterative-Robot/Iterative-Robot/Constants.cs#L116-L118",
+        "state": "opened",
+        "src": "code1",
+        "format": "GitHub"
+      },
+      {
+        "what": "2015 Tote chute in ToteChute.cs",
+        "url": "https://github.com/shockwave4488/FRC2015-C-/blob/f9c79fbf7b6d7dddce71bd09ecdaeebb98c6ef75/IterativeRobot/Iterative-Robot/Iterative-Robot/SubSystems/ToteChute.cs#L14-L65",
+        "state": "opened",
+        "src": "code2",
+        "format": "GitHub"
+      }
+    ]
   },
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Team code at an immutable GitHub revision",
+    "Time-indexed review of team-season footage linked by The Blue Alliance"
   ],
   "results": {
     "division": "Carson",

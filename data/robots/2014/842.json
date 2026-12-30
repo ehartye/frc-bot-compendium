@@ -29,6 +29,12 @@
       "title": "Team 842 in 2014. Two angled supports cradle a blue ball above bumper height.",
       "url": "https://www.chiefdelphi.com/t/pic-lorenzos-dream-with-two-ball-auto/136064",
       "read": "2026-12-30"
+    },
+    "video1": {
+      "title": "FRC Team 842 2014 Unveil (2014-03-11)",
+      "publisher": "Fredi Lajvardi",
+      "url": "https://www.youtube.com/watch?v=cgk_jnu2tD0&t=113s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -79,6 +85,53 @@
           "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
+    },
+    {
+      "name": "Ball launcher",
+      "type": "two-ball sequence",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [
+        "high-goal"
+      ],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Demo at 1:53–1:58 shows the Auto 1 sequence launching the blue ball, raising the red ball from beside the bumper and launching it next.",
+          "basis": "observer",
+          "src": [
+            "video1"
+          ]
+        },
+        {
+          "text": "One interval, ball centers passing the upper left corner height of the plywood wall at about 114.45 and 117.45 s. Allow 0.07 s per crossing. Approximate playback seconds only. Retiming is possible",
+          "basis": "observer",
+          "src": [
+            "video1"
+          ],
+          "value": 3.0,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Demo footage shows this action in one sequence. It cannot establish repeatability or a success rate."
+        },
+        "metrics": [
+          {
+            "id": "playback-shot-gap",
+            "fact": 1
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -102,7 +155,8 @@
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Time-indexed review of team-season footage linked by The Blue Alliance"
   ],
   "results": {
     "division": "Curie",

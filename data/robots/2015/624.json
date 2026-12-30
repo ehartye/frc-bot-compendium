@@ -29,6 +29,18 @@
       "title": "Team 624 in 2015. A tall frame runs alongside stacked totes with a green container on top.",
       "url": "https://www.chiefdelphi.com/t/pic-team-624-2015-gravity-for-tba/177492",
       "read": "2026-12-30"
+    },
+    "code1": {
+      "title": "2015 Tote rollers in 3_totes_new_intake.txt",
+      "url": "https://github.com/team624/2015robot/blob/e0055fc1393cf6e2384d0fd222bfe033eb8fa516/Auton%20Scripts/3_totes_new_intake.txt#L1-L30",
+      "publisher": "Team 624",
+      "read": "2026-12-30"
+    },
+    "code2": {
+      "title": "2015 Tote rollers in 624 Dashboard Values.ini",
+      "url": "https://github.com/team624/2015robot/blob/e0055fc1393cf6e2384d0fd222bfe033eb8fa516/624%20Dashboard%20Values.ini#L78-L90",
+      "publisher": "Team 624",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -72,6 +84,60 @@
           "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
+    },
+    {
+      "name": "Tote rollers",
+      "type": "closing and aligning rollers",
+      "does": [
+        "acquire",
+        "position"
+      ],
+      "pieces": [
+        "tote"
+      ],
+      "serves": [
+        "stacked-set"
+      ],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The three-tote script closes the rollers, aligns right, then opens them to push the first container. It later waits for the elevator sensor before requesting the two-tote position. The dashboard file lists opposite signs for forward and reverse. Its scale is unspecified.",
+          "basis": "team",
+          "src": [
+            "code1",
+            "code2"
+          ]
+        },
+        {
+          "text": "Manual roller override while aligning right",
+          "basis": "team",
+          "src": [
+            "code1",
+            "code2"
+          ],
+          "value": 0.5,
+          "unit": "script units"
+        },
+        {
+          "text": "Forward speed setting on each roller",
+          "basis": "team",
+          "src": [
+            "code1",
+            "code2"
+          ],
+          "value": 0.7,
+          "unit": "dashboard units"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "facts": [
+            0
+          ],
+          "reason": "Team code documents the control design. Match deployment and achieved performance remain unverified."
+        }
+      }
     }
   ],
   "decisions": [],
@@ -90,12 +156,28 @@
       }
     ],
     "documents": [],
-    "code": []
+    "code": [
+      {
+        "what": "2015 Tote rollers in 3_totes_new_intake.txt",
+        "url": "https://github.com/team624/2015robot/blob/e0055fc1393cf6e2384d0fd222bfe033eb8fa516/Auton%20Scripts/3_totes_new_intake.txt#L1-L30",
+        "state": "opened",
+        "src": "code1",
+        "format": "GitHub"
+      },
+      {
+        "what": "2015 Tote rollers in 624 Dashboard Values.ini",
+        "url": "https://github.com/team624/2015robot/blob/e0055fc1393cf6e2384d0fd222bfe033eb8fa516/624%20Dashboard%20Values.ini#L78-L90",
+        "state": "opened",
+        "src": "code2",
+        "format": "GitHub"
+      }
+    ]
   },
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Team code at an immutable GitHub revision"
   ],
   "results": {
     "division": "Tesla",

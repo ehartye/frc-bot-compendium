@@ -29,6 +29,12 @@
       "title": "Team 359 in 2019. A pair of green wheels projects beyond the bumper on angled arms at the foot of the elevator.",
       "url": "https://www.youtube.com/watch?v=8psE5lBjSU8",
       "read": "2026-12-30"
+    },
+    "video1": {
+      "title": "Team 359 Robot Reveal 2019 (2019-02-24)",
+      "publisher": "Waialua Robotics",
+      "url": "https://www.youtube.com/watch?v=8psE5lBjSU8&t=35s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -79,6 +85,36 @@
           "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
+    },
+    {
+      "name": "Platform climb",
+      "type": "wheeled support legs",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [
+        "hab-3"
+      ],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Demo at 0:35–0:41 shows 359 lifting its chassis on wheeled supports, advancing over the plywood edge and drawing the trailing wheel up toward the chassis.",
+          "basis": "observer",
+          "src": [
+            "video1"
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Demo footage shows this action in one sequence. It cannot establish repeatability or a success rate."
+        }
+      }
     }
   ],
   "decisions": [],
@@ -102,7 +138,8 @@
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Time-indexed review of team-season footage linked by The Blue Alliance"
   ],
   "results": {
     "division": "Roebling",

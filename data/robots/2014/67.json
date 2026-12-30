@@ -35,6 +35,18 @@
       "url": "https://grabcad.com/library/2014-67-heroes-of-tomorrow-hot-1",
       "publisher": "grabcad.com",
       "read": "2026-12-30"
+    },
+    "code1": {
+      "title": "2014 Ball arm in Defines.h",
+      "url": "https://github.com/hot67/2014/blob/0ae7c3352ed6428351a1c9580f4edbebcc1242b7/Defines.h#L28-L96",
+      "publisher": "Team 67",
+      "read": "2026-12-30"
+    },
+    "code2": {
+      "title": "2014 Ball arm in ArmWrapper.cpp",
+      "url": "https://github.com/hot67/2014/blob/0ae7c3352ed6428351a1c9580f4edbebcc1242b7/ArmWrapper.cpp#L69-L120",
+      "publisher": "Team 67",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -85,6 +97,40 @@
           "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
+    },
+    {
+      "name": "Ball arm",
+      "type": "encoder feedback and limit switch",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [
+        "catch",
+        "truss"
+      ],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The competition configuration separates catch, self-catch, truss and floor pickup positions. The arm wrapper accepts PID setpoints and reads the encoder and limit switch. The source does not establish angular units for the presets.",
+          "basis": "team",
+          "src": [
+            "code1",
+            "code2"
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "facts": [
+            0
+          ],
+          "reason": "Team code documents the control design. Match deployment and achieved performance remain unverified."
+        }
+      }
     }
   ],
   "decisions": [],
@@ -111,12 +157,28 @@
       }
     ],
     "documents": [],
-    "code": []
+    "code": [
+      {
+        "what": "2014 Ball arm in Defines.h",
+        "url": "https://github.com/hot67/2014/blob/0ae7c3352ed6428351a1c9580f4edbebcc1242b7/Defines.h#L28-L96",
+        "state": "opened",
+        "src": "code1",
+        "format": "GitHub"
+      },
+      {
+        "what": "2014 Ball arm in ArmWrapper.cpp",
+        "url": "https://github.com/hot67/2014/blob/0ae7c3352ed6428351a1c9580f4edbebcc1242b7/ArmWrapper.cpp#L69-L120",
+        "state": "opened",
+        "src": "code2",
+        "format": "GitHub"
+      }
+    ]
   },
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Team code at an immutable GitHub revision"
   ],
   "results": {
     "division": "Galileo",

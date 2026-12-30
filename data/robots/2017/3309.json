@@ -29,6 +29,24 @@
       "title": "Team 3309 in 2017. A transparent hopper wall slopes toward an exposed bank of wheels above the red bumper.",
       "url": "https://i.imgur.com/T46DnLvl.jpg",
       "read": "2026-12-30"
+    },
+    "code1": {
+      "title": "2017 Fuel intake in FuelIntake.java",
+      "url": "https://github.com/team3309/FRC2017/blob/8b4afb98f4b5c595eacecd684243c7bb057d3f73/src/org/usfirst/frc/team3309/subsystems/FuelIntake.java#L14-L86",
+      "publisher": "Team 3309",
+      "read": "2026-12-30"
+    },
+    "code2": {
+      "title": "2017 Fuel intake in TalonSRXMC.java",
+      "url": "https://github.com/team3309/FRC2017/blob/8b4afb98f4b5c595eacecd684243c7bb057d3f73/src/org/team3309/lib/actuators/TalonSRXMC.java#L5-L20",
+      "publisher": "Team 3309",
+      "read": "2026-12-30"
+    },
+    "video1": {
+      "title": "FRC 2017 Orange County Regional Recap (2017-05-04)",
+      "publisher": "Friarbots",
+      "url": "https://www.youtube.com/watch?v=B0lfGajszXc&t=80s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -80,6 +98,194 @@
           "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
         }
       }
+    },
+    {
+      "name": "Fuel intake",
+      "type": "variable motor output",
+      "does": [
+        "acquire"
+      ],
+      "pieces": [
+        "fuel"
+      ],
+      "serves": [
+        "boiler-high"
+      ],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The driver triggers control opposite directions. The operator X button selects a fixed output when the intake timer exceeds one second.",
+          "basis": "team",
+          "src": [
+            "code1",
+            "code2"
+          ]
+        },
+        {
+          "text": "Fixed teleoperated intake setting",
+          "basis": "team",
+          "src": [
+            "code1",
+            "code2"
+          ],
+          "value": 90,
+          "unit": "%"
+        },
+        {
+          "text": "Command in the manual control method",
+          "basis": "team",
+          "src": [
+            "code1",
+            "code2"
+          ],
+          "value": 25,
+          "unit": "%"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "facts": [
+            0
+          ],
+          "reason": "Team code documents the control design. Match deployment and achieved performance remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "roller-duty-command",
+            "fact": 1
+          },
+          {
+            "id": "roller-duty-command",
+            "fact": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "Fuel launcher",
+      "type": "continuous fuel stream",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "fuel"
+      ],
+      "serves": [
+        "boiler-high"
+      ],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Orange County Regional match at 1:20–1:22 shows a stream of fuel balls leaving the opening beside the green light on 3309. The camera cuts away before individual scoring outcomes can be traced.",
+          "basis": "observer",
+          "src": [
+            "video1"
+          ]
+        },
+        {
+          "text": "Fuel appears above the opening beside the green light at 80.45 and 80.61 s. One of seven consecutive playback gaps, about ±0.07 s allowing a frame at each end. Retiming possible",
+          "basis": "observer",
+          "src": [
+            "video1"
+          ],
+          "value": 0.16,
+          "unit": "s"
+        },
+        {
+          "text": "Fuel appears above the opening beside the green light at 80.61 and 80.81 s. One of seven consecutive playback gaps, about ±0.07 s allowing a frame at each end. Retiming possible",
+          "basis": "observer",
+          "src": [
+            "video1"
+          ],
+          "value": 0.2,
+          "unit": "s"
+        },
+        {
+          "text": "Fuel appears above the opening beside the green light at 80.81 and 80.95 s. One of seven consecutive playback gaps, about ±0.07 s allowing a frame at each end. Retiming possible",
+          "basis": "observer",
+          "src": [
+            "video1"
+          ],
+          "value": 0.14,
+          "unit": "s"
+        },
+        {
+          "text": "Fuel appears above the opening beside the green light at 80.95 and 81.08 s. One of seven consecutive playback gaps, about ±0.07 s allowing a frame at each end. Retiming possible",
+          "basis": "observer",
+          "src": [
+            "video1"
+          ],
+          "value": 0.13,
+          "unit": "s"
+        },
+        {
+          "text": "Fuel appears above the opening beside the green light at 81.08 and 81.22 s. One of seven consecutive playback gaps, about ±0.07 s allowing a frame at each end. Retiming possible",
+          "basis": "observer",
+          "src": [
+            "video1"
+          ],
+          "value": 0.14,
+          "unit": "s"
+        },
+        {
+          "text": "Fuel appears above the opening beside the green light at 81.22 and 81.28 s. One of seven consecutive playback gaps, about ±0.07 s allowing a frame at each end. Retiming possible",
+          "basis": "observer",
+          "src": [
+            "video1"
+          ],
+          "value": 0.06,
+          "unit": "s"
+        },
+        {
+          "text": "Fuel appears above the opening beside the green light at 81.28 and 81.38 s. One of seven consecutive playback gaps, about ±0.07 s allowing a frame at each end. Retiming possible",
+          "basis": "observer",
+          "src": [
+            "video1"
+          ],
+          "value": 0.1,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Orange County Regional match footage shows this action in one sequence. It cannot establish repeatability or a success rate."
+        },
+        "metrics": [
+          {
+            "id": "playback-shot-gap",
+            "fact": 1
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 2
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 3
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 4
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 5
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 6
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 7
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -98,12 +304,29 @@
       }
     ],
     "documents": [],
-    "code": []
+    "code": [
+      {
+        "what": "2017 Fuel intake in FuelIntake.java",
+        "url": "https://github.com/team3309/FRC2017/blob/8b4afb98f4b5c595eacecd684243c7bb057d3f73/src/org/usfirst/frc/team3309/subsystems/FuelIntake.java#L14-L86",
+        "state": "opened",
+        "src": "code1",
+        "format": "GitHub"
+      },
+      {
+        "what": "2017 Fuel intake in TalonSRXMC.java",
+        "url": "https://github.com/team3309/FRC2017/blob/8b4afb98f4b5c595eacecd684243c7bb057d3f73/src/org/team3309/lib/actuators/TalonSRXMC.java#L5-L20",
+        "state": "opened",
+        "src": "code2",
+        "format": "GitHub"
+      }
+    ]
   },
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Team code at an immutable GitHub revision",
+    "Time-indexed review of team-season footage linked by The Blue Alliance"
   ],
   "results": {
     "division": "Hopper",

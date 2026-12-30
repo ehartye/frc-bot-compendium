@@ -29,6 +29,30 @@
       "title": "Team 3538 in 2019. A cargo ball rests in a low cradle beside a teal elevator with a long diagonal brace.",
       "url": "https://i.imgur.com/USz1Qzbl.jpg",
       "read": "2026-12-30"
+    },
+    "code1": {
+      "title": "2019 Cargo manipulator in Robot.cpp",
+      "url": "https://github.com/frc-team3538/FRC2019/blob/1b68d9e947db917a33888376a07843c4aa7b4f3f/src/main/cpp/Robot.cpp#L250-L269",
+      "publisher": "Team 3538",
+      "read": "2026-12-30"
+    },
+    "code2": {
+      "title": "2019 Cargo manipulator in CargoManip.cpp",
+      "url": "https://github.com/frc-team3538/FRC2019/blob/1b68d9e947db917a33888376a07843c4aa7b4f3f/src/main/cpp/subsystem/CargoManip.cpp#L6-L25",
+      "publisher": "Team 3538",
+      "read": "2026-12-30"
+    },
+    "code3": {
+      "title": "2019 Cargo manipulator in CargoManip.hpp",
+      "url": "https://github.com/frc-team3538/FRC2019/blob/1b68d9e947db917a33888376a07843c4aa7b4f3f/src/main/include/subsystem/CargoManip.hpp#L9-L16",
+      "publisher": "Team 3538",
+      "read": "2026-12-30"
+    },
+    "video1": {
+      "title": "RoboJackets 2019: Mid-Season Recap (2019-04-07)",
+      "publisher": "RoboJackets 3538",
+      "url": "https://www.youtube.com/watch?v=-_ff-ZplkaI&t=57s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -56,6 +80,13 @@
           "src": [
             "photo"
           ]
+        },
+        {
+          "text": "Mid-season match recap at 0:57–1:00 shows 3538 carrying orange cargo toward the cargo ship and raising the loaded cradle toward the opening. A passing robot obscures release.",
+          "basis": "observer",
+          "src": [
+            "video1"
+          ]
         }
       ],
       "pieces": [
@@ -65,12 +96,64 @@
       "design_types": [],
       "engineering": {
         "evidence": {
-          "grade": "E",
+          "grade": "C",
+          "facts": [
+            1
+          ],
+          "reason": "Mid-season match recap footage shows this action in one sequence. It cannot establish repeatability or a success rate."
+        }
+      }
+    },
+    {
+      "name": "Cargo manipulator",
+      "type": "paired motor drive",
+      "does": [
+        "acquire",
+        "deliver"
+      ],
+      "pieces": [
+        "cargo"
+      ],
+      "serves": [
+        "cargo-score"
+      ],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The operator trigger difference takes priority. Otherwise the driver triggers or operator bumpers request full intake or ejection. The manipulator defines positive speed as intake.",
+          "basis": "team",
+          "src": [
+            "code1",
+            "code2",
+            "code3"
+          ]
+        },
+        {
+          "text": "Motor output magnitude on either fixed intake or eject command",
+          "basis": "team",
+          "src": [
+            "code1",
+            "code2",
+            "code3"
+          ],
+          "value": 100,
+          "unit": "%"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
           "facts": [
             0
           ],
-          "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
-        }
+          "reason": "Team code documents the control design. Match deployment and achieved performance remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "roller-duty-command",
+            "fact": 1
+          }
+        ]
       }
     }
   ],
@@ -90,12 +173,36 @@
       }
     ],
     "documents": [],
-    "code": []
+    "code": [
+      {
+        "what": "2019 Cargo manipulator in Robot.cpp",
+        "url": "https://github.com/frc-team3538/FRC2019/blob/1b68d9e947db917a33888376a07843c4aa7b4f3f/src/main/cpp/Robot.cpp#L250-L269",
+        "state": "opened",
+        "src": "code1",
+        "format": "GitHub"
+      },
+      {
+        "what": "2019 Cargo manipulator in CargoManip.cpp",
+        "url": "https://github.com/frc-team3538/FRC2019/blob/1b68d9e947db917a33888376a07843c4aa7b4f3f/src/main/cpp/subsystem/CargoManip.cpp#L6-L25",
+        "state": "opened",
+        "src": "code2",
+        "format": "GitHub"
+      },
+      {
+        "what": "2019 Cargo manipulator in CargoManip.hpp",
+        "url": "https://github.com/frc-team3538/FRC2019/blob/1b68d9e947db917a33888376a07843c4aa7b4f3f/src/main/include/subsystem/CargoManip.hpp#L9-L16",
+        "state": "opened",
+        "src": "code3",
+        "format": "GitHub"
+      }
+    ]
   },
   "searched": [
     "The Blue Alliance team and event results",
     "Team-season imagery",
-    "Historical FRC community CAD index"
+    "Historical FRC community CAD index",
+    "Team code at an immutable GitHub revision",
+    "Time-indexed review of team-season footage linked by The Blue Alliance"
   ],
   "results": {
     "division": "Curie",
