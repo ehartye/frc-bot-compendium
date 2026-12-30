@@ -1,0 +1,120 @@
+{
+  "id": "2016-987",
+  "season": 2016,
+  "team": "987",
+  "team_name": "HIGHROLLERS",
+  "robot_name": "Pit Boss III",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 987 in 2016",
+      "url": "https://www.thebluealliance.com/team/987/2016",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "scores": {
+      "title": "2016 official event results",
+      "url": "https://www.thebluealliance.com/events/2016",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "archive": {
+      "title": "2016 match scores",
+      "url": "https://github.com/the-blue-alliance/the-blue-alliance-data/tree/5bafb8049cafae97876d595a980a2d8830f5573e/events/2016",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Video linked from The Blue Alliance",
+      "title": "Team 987 in 2016. At upper right, the red 987 chassis has a narrow arm projecting beyond the bumper toward a boulder.",
+      "url": "https://www.youtube.com/watch?v=bXHOmQ7QL1Q",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "61-9-1 in official play. Played on Einstein.",
+        "basis": "record",
+        "src": [
+          "s1"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Boulder pickup",
+      "type": "projecting arm",
+      "does": [
+        "acquire"
+      ],
+      "facts": [
+        {
+          "text": "At upper right, the red 987 chassis has a narrow arm projecting beyond the bumper toward a boulder.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "boulder"
+      ],
+      "serves": [],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 987 in 2016. At upper right, the red 987 chassis has a narrow arm projecting beyond the bumper toward a boulder.",
+        "url": "https://www.youtube.com/watch?v=bXHOmQ7QL1Q",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://i.ytimg.com/vi/bXHOmQ7QL1Q/maxresdefault.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team and event results",
+    "Team-season imagery",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Galileo",
+    "division_opr": 54.74,
+    "opr_rank": 47,
+    "record": "61-9-1",
+    "einstein": {
+      "division": "Galileo",
+      "role": "1st pick"
+    },
+    "src": [
+      "s1",
+      "scores",
+      "archive"
+    ],
+    "added": {
+      "why": "blended",
+      "rank": 16
+    },
+    "note": "Season scoring estimate #25. Blending the pre-championship estimate with Galileo OPR put this robot in the top 20. The estimates use alliance scores and can miss strong defense."
+  }
+}

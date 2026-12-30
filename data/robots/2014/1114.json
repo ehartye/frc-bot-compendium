@@ -1,0 +1,141 @@
+{
+  "id": "2014-1114",
+  "season": 2014,
+  "team": "1114",
+  "team_name": "Simbotics",
+  "robot_name": null,
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 1114 in 2014",
+      "url": "https://www.thebluealliance.com/team/1114/2014",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "scores": {
+      "title": "2014 official event results",
+      "url": "https://www.thebluealliance.com/events/2014",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "archive": {
+      "title": "2014 match scores",
+      "url": "https://github.com/the-blue-alliance/the-blue-alliance-data/tree/5bafb8049cafae97876d595a980a2d8830f5573e/events/2014",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Team media linked from The Blue Alliance",
+      "title": "Team 1114 in 2014. Opposed red arms end in dark wheels around an open central gap.",
+      "url": "https://i.imgur.com/8YkHAmfl.jpg",
+      "read": "2026-12-30"
+    },
+    "cad1": {
+      "title": "Team 1114 2014 CAD listing: Comp Robot",
+      "url": "https://cad.onshape.com/documents/bfc3684bee0eb2ed60e77230/w/e54454c20a5b7855d009c827/e/a0d341b1be2ca022fa92efab",
+      "publisher": "cad.onshape.com",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "61-11-0 in official play. Reached the Einstein finals.",
+        "basis": "record",
+        "src": [
+          "s1"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Ball handler",
+      "type": "opposed wheel arms",
+      "does": [
+        "acquire"
+      ],
+      "facts": [
+        {
+          "text": "Opposed red arms end in dark wheels around an open central gap.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [
+      {
+        "what": "Comp Robot",
+        "url": "https://cad.onshape.com/documents/bfc3684bee0eb2ed60e77230/w/e54454c20a5b7855d009c827/e/a0d341b1be2ca022fa92efab",
+        "format": "Onshape",
+        "state": "listed",
+        "src": "cad1"
+      }
+    ],
+    "graphics": [
+      {
+        "what": "Team 1114 in 2014. Opposed red arms end in dark wheels around an open central gap.",
+        "url": "https://i.imgur.com/8YkHAmfl.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://i.imgur.com/8YkHAmfl.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team and event results",
+    "Team-season imagery",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Newton",
+    "division_opr": 84.17,
+    "opr_rank": 37,
+    "record": "61-11-0",
+    "einstein": {
+      "division": "Newton",
+      "role": "1st pick"
+    },
+    "src": [
+      "s1",
+      "scores",
+      "archive"
+    ],
+    "added": {
+      "why": "blended",
+      "rank": 17
+    },
+    "note": "Season scoring estimate #21. Blending the pre-championship estimate with Newton OPR put this robot in the top 20. The estimates use alliance scores and can miss strong defense."
+  }
+}

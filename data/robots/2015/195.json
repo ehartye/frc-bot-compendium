@@ -1,0 +1,124 @@
+{
+  "id": "2015-195",
+  "season": 2015,
+  "team": "195",
+  "team_name": "CyberKnights",
+  "robot_name": "O.S.C.A.R.",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 195 in 2015",
+      "url": "https://www.thebluealliance.com/team/195/2015",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "scores": {
+      "title": "2015 official event results",
+      "url": "https://www.thebluealliance.com/events/2015",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "archive": {
+      "title": "2015 match scores",
+      "url": "https://github.com/the-blue-alliance/the-blue-alliance-data/tree/5bafb8049cafae97876d595a980a2d8830f5573e/events/2015",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "bkahl on Chief Delphi",
+      "title": "Team 195 in 2015. The vertical rails flank a tall tote stack capped by a recycling container.",
+      "url": "https://www.chiefdelphi.com/t/pic-frc195-2015-robot-for-tba/178259",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "Season qualification average of 139.23.",
+        "basis": "record",
+        "src": [
+          "s1"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Stack guide",
+      "type": "parallel rails",
+      "does": [
+        "retain"
+      ],
+      "facts": [
+        {
+          "text": "The vertical rails flank a tall tote stack capped by a recycling container.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "tote"
+      ],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "passive-guide",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 195 in 2015. The vertical rails flank a tall tote stack capped by a recycling container.",
+        "url": "https://www.chiefdelphi.com/t/pic-frc195-2015-robot-for-tba/178259",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://www.chiefdelphi.com/uploads/default/original/3X/6/7/67319d598e142df3b889a22949b00ccc249c29d7.jpeg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team and event results",
+    "Team-season imagery",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Newton",
+    "division_opr": 89.42,
+    "opr_rank": 21,
+    "record": "139.23",
+    "einstein": null,
+    "src": [
+      "s1",
+      "scores",
+      "archive"
+    ],
+    "added": {
+      "why": "blended",
+      "rank": 14
+    },
+    "note": "Season scoring estimate #19. Blending the pre-championship estimate with Newton OPR put this robot in the top 20. The estimates use alliance scores and can miss strong defense."
+  }
+}

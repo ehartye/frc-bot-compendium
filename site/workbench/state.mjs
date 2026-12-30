@@ -144,7 +144,7 @@ export function restore(input, db) {
 // Restrict reuse to like shafts. Generic output gearing on an intake
 // may drive deployment. A multi-roller observation may refer to either shaft.
 export function hardware(row,kind,key,selected) {
-  const compatible = row.tasks.some(t=>t.kind===kind);
+  const compatible = row.tasks.some(t=>!t.layoutOnly && t.kind===kind);
   const metric = {
     drive:{radius_m:"wheel-diameter",reduction:"output-reduction"},
     intake:{radius_m:"roller-diameter",reduction:"roller-reduction"}
@@ -263,6 +263,14 @@ export function searchTask(s,f) {
   return {...s.task,...f.targets};
 }
 
+// Photos can show useful packaging even when no measured fields overlap.
+export function layouts({scenario:s,filters:f},db) {
+  if (f.metric || !s.grades?.includes("E") || f.basis && f.basis!=="inference") return [];
+  return db.rows.filter(row=>row.grade==="E" && row.layout && row.season < (s.before ?? 10000) &&
+    (!f.type || row.types.includes(f.type)) &&
+    row.tasks.some(t=>t.kind===s.mechanism && (!f.piece || t.piece===f.piece)));
+}
+
 export function ranked({scenario:s,filters:f}, db) {
   const task=searchTask(s,f);
   const results = [];
@@ -275,7 +283,7 @@ export function ranked({scenario:s,filters:f}, db) {
     } else {
       let best;
       for (const option of row.tasks) {
-        if (option.kind !== s.mechanism || f.piece && f.piece !== option.piece) continue;
+        if (option.layoutOnly || option.kind !== s.mechanism || f.piece && f.piece !== option.piece) continue;
         const match = compare(task,s.tolerances,option.fields);
         if (f.basis && !Object.values(match.details).some(d => d.basis.includes(f.basis))) continue;
         if (match.hits && (!best || match.score > best.score)) best = {row,option,...match};

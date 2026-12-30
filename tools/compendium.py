@@ -28,6 +28,7 @@ def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+SHORTENED = {x["team"]: {"rank": x["rank"], "count": x["count"]} for x in load(ROOT / "data/shortened.json")}
 MECHANISM_TYPES = load(ROOT / "data/mechanism-types.json")
 ENGINEERING = load(ROOT / "data/engineering.json")
 CAD_UNITS = {key: {"cad-volume": "cm3", "cad-teeth": "count"}.get(key, "mm")
@@ -256,6 +257,9 @@ def check_robot(path, rec, all_seasons):
         say("results incomplete")
     else:
         a, rank = ADDED.get((rec["season"], rec["team"])), res["opr_rank"]
+        if "shortened" in res and (rec["season"] != 2020 or rec["team"] not in SHORTENED
+                                   or res["shortened"] != SHORTENED[rec["team"]]):
+            say("shortened-season selection disagrees with data/shortened.json")
         if season.get("ranking"):
             selection = res.get("selection")
             if not isinstance(selection, str) or not selection.strip() or not res["src"]:
@@ -492,7 +496,11 @@ def main():
                     source.get(k) for k in ("title", "url", "publisher", "read")
                 ) or not source["url"].startswith("https://"):
                     errs.append(f"data/seasons/{year}.json: curated ranking needs a method, note and HTTPS source")
-        for p, rec in robots().items():
+        records = robots()
+        selected = set(ADDED) | {(2020, t) for t in SHORTENED}
+        for year, team in sorted(selected - {(r["season"], r["team"]) for r in records.values()}):
+            errs.append(f"Missing selection {year}-{team}")
+        for p, rec in records.items():
             errs += check_robot(p, rec, ss)
             n = len(BEATS) - len(empty_beats(rec))
             print(f"{rec['id']}: {n}/{len(BEATS)} beats, {len(rec['functions'])} mechanisms, {len(rec['decisions'])} decisions")

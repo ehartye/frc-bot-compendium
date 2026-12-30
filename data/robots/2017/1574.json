@@ -1,0 +1,117 @@
+{
+  "id": "2017-1574",
+  "season": 2017,
+  "team": "1574",
+  "team_name": "MisCar",
+  "robot_name": "MisCar",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 1574 in 2017",
+      "url": "https://www.thebluealliance.com/team/1574/2017",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "scores": {
+      "title": "2017 official event results",
+      "url": "https://www.thebluealliance.com/events/2017",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "archive": {
+      "title": "2017 match scores",
+      "url": "https://github.com/the-blue-alliance/the-blue-alliance-data/tree/5bafb8049cafae97876d595a980a2d8830f5573e/events/2017",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Nitay on Chief Delphi",
+      "title": "Team 1574 in 2017. A yellow gear stands in front of the transparent hopper and above the low roller.",
+      "url": "https://www.chiefdelphi.com/t/pic-miscar-1574-with-new-gear-system-steamworks-2017/179336",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "49-13-2 in official play.",
+        "basis": "record",
+        "src": [
+          "s1"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Gear holder",
+      "type": "upright slot over roller",
+      "does": [
+        "retain"
+      ],
+      "facts": [
+        {
+          "text": "A yellow gear stands in front of the transparent hopper and above the low roller.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "gear"
+      ],
+      "serves": [],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 1574 in 2017. A yellow gear stands in front of the transparent hopper and above the low roller.",
+        "url": "https://www.chiefdelphi.com/t/pic-miscar-1574-with-new-gear-system-steamworks-2017/179336",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://www.chiefdelphi.com/uploads/default/optimized/3X/7/1/710aaaf9d47be53d5c05e25cbbf2e3d2490b3812_2_1024x746.jpeg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team and event results",
+    "Team-season imagery",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Roebling",
+    "division_opr": 107.95,
+    "opr_rank": 290,
+    "record": "49-13-2",
+    "einstein": null,
+    "src": [
+      "s1",
+      "scores",
+      "archive"
+    ],
+    "added": {
+      "why": "blended",
+      "rank": 14
+    },
+    "note": "Season scoring estimate #84. Blending the pre-championship estimate with Roebling OPR put this robot in the top 20. The estimates use alliance scores and can miss strong defense."
+  }
+}

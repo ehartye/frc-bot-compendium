@@ -52,12 +52,21 @@ def catalog(examples, seasons):
                     continue
                 observations[key] = values
         tasks = list(task_rows(e, seasons[e["season"]], grade))
+        # A retaining guide or transfer path can inform intake packaging without
+        # demonstrating pickup. Keep those references outside similarity scoring.
+        if (grade == "E" and not tasks and e["pieces"]
+                and {"retain", "transfer"}.intersection(e["functions"])):
+            tasks = [dict(kind="intake", piece=p["id"], fields={}, layoutOnly=True) for p in e["pieces"]]
+        if grade == "E" and not tasks and "structure" in e["functions"]:
+            tasks = [dict(kind="drive", piece=None, fields={}, layoutOnly=True)]
         if not (tasks or observations):
             continue
         rows.append(dict(id=e["id"], name=e["name"], team=e["team"], season=e["season"],
                          types=e["type_ids"], functions=e["functions"], pieces=[p["id"] for p in e["pieces"]],
                          grade=grade, reason=evidence.get("reason"), sources=e["sources"],
                          tasks=tasks, observations=observations))
+        if grade == "E":
+            rows[-1]["layout"] = e["facts"][evidence["facts"][0]]
     return dict(rows=rows, metrics=metrics, tests=envelopes.TESTS,
                 calibration=calibration.report(grades="ABCDE")["families"],
                 needs={k: v.split() for k, v in envelopes.NEEDS.items()},

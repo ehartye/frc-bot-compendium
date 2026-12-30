@@ -1,0 +1,127 @@
+{
+  "id": "2018-1323",
+  "season": 2018,
+  "team": "1323",
+  "team_name": "MadTown Robotics",
+  "robot_name": "ETR13",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 1323 in 2018",
+      "url": "https://www.thebluealliance.com/team/1323/2018",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "scores": {
+      "title": "2018 official event results",
+      "url": "https://www.thebluealliance.com/events/2018",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "archive": {
+      "title": "2018 match scores",
+      "url": "https://github.com/the-blue-alliance/the-blue-alliance-data/tree/5bafb8049cafae97876d595a980a2d8830f5573e/events/2018",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Team media linked from The Blue Alliance",
+      "title": "Team 1323 in 2018. A vertical carriage holds a yellow cube just above the red bumper next to a braced mast.",
+      "url": "https://i.imgur.com/30Q00Rgl.jpg",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "49-4-0 in official play. Played on Einstein.",
+        "basis": "record",
+        "src": [
+          "s1"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Cube lift",
+      "type": "braced mast and carriage",
+      "does": [
+        "position"
+      ],
+      "facts": [
+        {
+          "text": "A vertical carriage holds a yellow cube just above the red bumper next to a braced mast.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 1323 in 2018. A vertical carriage holds a yellow cube just above the red bumper next to a braced mast.",
+        "url": "https://i.imgur.com/30Q00Rgl.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://i.imgur.com/30Q00Rgl.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team and event results",
+    "Team-season imagery",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Roebling",
+    "division_opr": 190.33,
+    "opr_rank": 23,
+    "record": "49-4-0",
+    "einstein": {
+      "division": "Roebling",
+      "role": "1st pick"
+    },
+    "src": [
+      "s1",
+      "scores",
+      "archive"
+    ],
+    "added": {
+      "why": "blended",
+      "rank": 2
+    },
+    "note": "Season scoring estimate #5. Blending the pre-championship estimate with Roebling OPR put this robot in the top 20. The estimates use alliance scores and can miss strong defense."
+  }
+}

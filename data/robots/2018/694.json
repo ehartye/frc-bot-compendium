@@ -1,0 +1,131 @@
+{
+  "id": "2018-694",
+  "season": 2018,
+  "team": "694",
+  "team_name": "StuyPulse",
+  "robot_name": "WILDCARD",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 694 in 2018",
+      "url": "https://www.thebluealliance.com/team/694/2018",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "scores": {
+      "title": "2018 official event results",
+      "url": "https://www.thebluealliance.com/events/2018",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "archive": {
+      "title": "2018 match scores",
+      "url": "https://github.com/the-blue-alliance/the-blue-alliance-data/tree/5bafb8049cafae97876d595a980a2d8830f5573e/events/2018",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "echen01 on Chief Delphi",
+      "title": "Team 694 in 2018. A pair of white cylinders braces the tall frame behind a cube at bumper height.",
+      "url": "https://www.chiefdelphi.com/t/pic-810-694-and-4253-at-central-new-york/181453",
+      "read": "2026-12-30"
+    },
+    "cad1": {
+      "title": "Team 694 2018 CAD listing: Comp Robot",
+      "url": "https://grabcad.com/library/stuypulse-frc-694-2018-cad-wildcard-1",
+      "publisher": "grabcad.com",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "52-12-0 in official play.",
+        "basis": "record",
+        "src": [
+          "s1"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Cube holder",
+      "type": "low front pocket",
+      "does": [
+        "retain"
+      ],
+      "facts": [
+        {
+          "text": "A pair of white cylinders braces the tall frame behind a cube at bumper height.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [
+      {
+        "what": "Comp Robot",
+        "url": "https://grabcad.com/library/stuypulse-frc-694-2018-cad-wildcard-1",
+        "format": "STEP, Solidworks",
+        "state": "listed",
+        "src": "cad1"
+      }
+    ],
+    "graphics": [
+      {
+        "what": "Team 694 in 2018. A pair of white cylinders braces the tall frame behind a cube at bumper height.",
+        "url": "https://www.chiefdelphi.com/t/pic-810-694-and-4253-at-central-new-york/181453",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://www.chiefdelphi.com/uploads/default/optimized/3X/9/1/91c15e8f25a0f23cff53073d2dd849997083755e_2_1024x682.jpeg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team and event results",
+    "Team-season imagery",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Archimedes",
+    "division_opr": 159.74,
+    "opr_rank": 91,
+    "record": "52-12-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "scores",
+      "archive"
+    ],
+    "added": {
+      "why": "blended",
+      "rank": 14
+    },
+    "note": "Season scoring estimate #26. Blending the pre-championship estimate with Archimedes OPR put this robot in the top 20. The estimates use alliance scores and can miss strong defense."
+  }
+}

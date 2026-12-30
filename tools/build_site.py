@@ -32,7 +32,11 @@ QUESTION = {"drive": "How does the robot move?", "acquire": "How does it get a p
 SAY = {"team": "team says", "observer": "observer says", "record": "on record", "inference": "our reading"}
 KINDS = {"cad": "CAD", "documents": "Binders, notebooks and documents", "code": "Code", "graphics": "Video and photo pages"}
 ALSO = "Also strong all season"
-WHY = "The championship ranking misses these robots; a rating of the whole season puts them among the best."
+WHY = "These robots made the blended top 20 or reached the season top 20 without playing a championship division qualification."
+SHORT = "Shortened-season standouts"
+SAMPLE = ("We rated 3,806 qualifications across 52 events before play stopped. Of 1,998 teams with at least eight matches, "
+          "three of the top 20 already appear above (1690, 2910 and 1678). These are the other 17. "
+          "A single event could qualify a team, so the estimates are sensitive to partners and schedules.")
 ART = {  # each season's game piece, drawn
     2014: '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="35" cy="39" r="32" fill="#3784df"/><path d="M9 21q30 9 37 48M42 8Q19 29 18 65" stroke="#1d519e" stroke-width="3" fill="none"/><circle cx="59" cy="58" r="36" fill="#ed424b"/><path d="M25 47q37 2 53 41M60 23Q32 53 46 91" stroke="#ac2536" stroke-width="3" fill="none"/><path d="M62 31q12 1 19 12" fill="none" stroke="#ff9290" stroke-width="5" stroke-linecap="round"/></svg>',
     2015: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M52 25 76 6" stroke="#88d94a" stroke-width="9" stroke-linecap="round"/><path fill="#268756" d="M27 24h46l-6 39H33z"/><rect x="23" y="19" width="54" height="10" rx="3" fill="#45bd76"/><path d="M41 36h18l-2 15H43z" fill="#d9f3d4"/><path fill="#e6b921" d="M12 63h76l-6 30H18z"/><rect x="8" y="58" width="84" height="10" rx="3" fill="#ffde45"/><path d="M30 68v20m40-20v20" stroke="#b18812" stroke-width="5"/></svg>',
@@ -129,9 +133,20 @@ def has(rec):
     return "".join(tags)
 
 
+def list_name(r):
+    res = r["results"]
+    if "shortened" in res:
+        return "shortened"
+    if res.get("selection"):
+        return "curated"
+    return "added" if res.get("added") else "top20"
+
+
 def ranked(y):
-    """The championship top 20 in order, then the added robots."""
+    """Keep each original selection first, then its supplement in rating order."""
     def key(r):
+        if "shortened" in r["results"]:
+            return True, False, r["results"]["shortened"]["rank"]
         a = r["results"].get("added")
         return (bool(a), a["why"] == "season", a["rank"]) if a else (False, False, r["results"]["opr_rank"] or int(r["team"]))
     return sorted((r for r in RS.values() if r["season"] == y), key=key)
@@ -139,7 +154,10 @@ def ranked(y):
 
 def split(y):
     rs = ranked(y)
-    return [r for r in rs if not r["results"].get("added")], [r for r in rs if r["results"].get("added")]
+    primary, extra = [], []
+    for r in rs:
+        (extra if list_name(r) in {"shortened", "added"} else primary).append(r)
+    return primary, extra
 
 
 def seat(r):
@@ -236,13 +254,19 @@ def local_preview(base=""):
 </aside>"""
 
 
+def steps(label):
+    return (f'<div class="steps" hidden><button type="button" aria-label="Earlier {label}">←</button>'
+            f'<button type="button" aria-label="More {label}">→</button></div>')
+
+
 def home():
     lanes = ""
     for y, s in SS.items():
         top, also = ("".join(seat(r) for r in rs) for rs in split(y))
-        also = f'<h3 class="also">{ALSO}</h3><div class="lineup also" tabindex="0" role="region" aria-label="{y} robots, added">{also}</div>' if also else ""
+        heading = SHORT if y == 2020 else ALSO
+        also = f'<header><h3 class="also">{heading}</h3>{steps(f"{y} {heading}")}</header><div class="lineup also" tabindex="0" role="region" aria-label="{y} robots, {heading}">{also}</div>' if also else ""
         classification = E(s["ranking"]["method"]) if s.get("ranking") else "Ranked 1 to 20"
-        lanes += f'<section class="lane" data-season="{y}"><header><a href="{y}/">{art(y)}<div><h2>{y} {s["name"].title()}</h2><span>{classification}</span></div></a><div class="steps" hidden><button type="button" aria-label="Earlier {y} robots">←</button><button type="button" aria-label="More {y} robots">→</button></div></header><div class="lineup" tabindex="0" role="region" aria-label="{y} robots, {classification.lower()}">{top}</div>{also}</section>'
+        lanes += f'<section class="lane" data-season="{y}"><header><a href="{y}/">{art(y)}<div><h2>{y} {s["name"].title()}</h2><span>{classification}</span></div></a>{steps(f"{y} robots")}</header><div class="lineup" tabindex="0" role="region" aria-label="{y} robots, {classification.lower()}">{top}</div>{also}</section>'
     opts = "".join(f'<option value="{f}">{f}</option>' for f in FUNCTIONS)
     ys = "".join(f'<option value="{y}">{y}</option>' for y in SS)
     available = {type_id for e in EXAMPLES for type_id in e.get("type_ids", [])}
@@ -285,7 +309,8 @@ def season_page(y, s):
     pieces = ", ".join(f'{E(p["id"])} ({E(p["shape"])}, {E(p["size"])}, {E(p["compliance"])})' for p in s["pieces"])
     top, also = split(y)
     cards = "".join(card(r, "../") for r in top)
-    more = f'<h2 id="also">{ALSO}</h2><p>{WHY} <a href="../about/#added">How these were chosen</a>.</p><div class="cards">{"".join(card(r, "../") for r in also)}</div>' if also else ""
+    heading, why, anchor = (SHORT, SAMPLE, "shortened") if y == 2020 else (ALSO, WHY, "added")
+    more = f'<h2 id="also">{heading}</h2><p>{why} <a href="../about/#{anchor}">How these were chosen</a>.</p><div class="cards">{"".join(card(r, "../") for r in also)}</div>' if also else ""
     by = ""
     for f in FUNCTIONS:
         ms = [(r, m) for r in ranked(y) for m in r["functions"] if m["does"][0] == f]
@@ -299,6 +324,9 @@ def season_page(y, s):
         method = f'<p>{E(ranking["note"])} <a href="{E(source["url"])}">{E(source["title"])}</a>.</p>'
         selection = "".join(f'<li><a href="{r["team"]}/">{E(label(r))}</a> · {E(r["results"]["selection"])}</li>' for r in top)
         results = f'<h2>Selection</h2><ul class="selection-list">{selection}</ul>'
+        if also:
+            details = "".join(f'<li><a href="{r["team"]}/">{E(label(r))}</a> · {E(r["results"]["selection"])}</li>' for r in also)
+            results += f'<h3>{heading}</h3><ul class="selection-list">{details}</ul>'
     else:
         results = f"""<h2>Results</h2><div class="sheet scroll"><table><tr><th>Rank</th><th>Team</th><th>Division</th><th>OPR</th><th>{E(s.get("record_label", "Record"))}</th></tr>{res}</table></div><p class="muted" style="margin-top:1rem">Rank is by OPR in the championship division qualification matches. OPR credits points partners scored, so close ranks mean little. <a href="../about/">How the 20 were chosen</a>.</p>"""
         method = f'<p>{E(s["ranking_note"])}</p>' if s.get("ranking_note") else ""
@@ -474,10 +502,10 @@ def about():
     body = """<div class="season-head" style="grid-template-columns:1fr"><h1>About</h1></div>
 <p>The compendium helps people, and programs that help them, find how other teams solved a step of robot design: what they built, why, what it cost, and where to study it.</p>
 <h2>How the 20 were chosen</h2><p>For 2014–2019 and 2022–2026, we pooled championship division OPR tables from The Blue Alliance and kept the 20 highest. We recomputed OPR from the divisions’ qualification scores and matched to two decimals in all 94 divisions. OPR credits partners' points to a robot, and teams that missed the championship cannot appear. The cut is close: the 20th and 21st robots differ by 0.03 in 2022, 0.01 in 2024 and 0.04 in 2026.</p>
-<h2>2020 and 2021</h2><p><a href="../2020/">2020</a> includes examples from official events that took place before the championship was canceled. <a href="../2021/">2021</a> includes examples from INFINITE RECHARGE at Home. Both pages explain why each robot was selected.</p>
-<h2 id="added">The added robots</h2><p>Each robot plays about ten championship qualification matches, so luck with partners moves the cut. For 2022–2026, we also rated every robot over its whole season (968 events) and averaged that with championship OPR, weighing each by how uncertain it is. Robots in the top 20 of that blended rating that the OPR list misses are added after the 20, and so are robots in the season's top 20 that did not play in a championship division. That adds {n_added} robots. The 20 keep their places.</p><p>The blended rating is good enough to add a robot, not to rank one. On 658 championship playoff matches that neither rating had used, it picked the winner 64.1% of the time and OPR 62.5%. A gap that size could be chance (95% range -1.4 to +4.9 points). Both ratings see scoring only, so a strong defender can be missed. The code is <code>tools/roster/season.py</code>.</p>
+<h2 id="shortened">2020 and 2021</h2><p><a href="../2020/">2020</a> includes examples from official events that took place before the championship was canceled. The first eight are curated examples. A separate group adds 17 more from the top 20 by estimated scoring contribution in qualifying matches played before the shutdown. Teams needed at least eight matches. The sample is short and there was no championship to blend in. <a href="../2021/">2021</a> includes examples from INFINITE RECHARGE at Home. Both pages explain why each robot was selected.</p>
+<h2 id="added">The added robots</h2><p>Each robot plays about ten championship qualification matches, so luck with partners moves the cut. For each ranked year, we estimated each robot’s scoring contribution from qualification scores. We used scores before the championship to predict division OPR, then blended that prediction with observed OPR, weighting both by uncertainty. The separate season rating includes division qualifications and requires eight matches. Robots in the top 20 of that blended rating that the OPR list misses are added after the 20, and so are robots in the season's top 20 that did not play in a championship division. That adds {n_added} robots. The 20 keep their places.</p><p>The blended rating is good enough to add a robot, not to rank one. On 658 championship playoff matches from 2022–2026 that neither rating had used, it picked the winner 64.1% of the time and OPR 62.5%. A gap that size could be chance (95% range -1.4 to +4.9 points). Both ratings see scoring only, so a strong defender can be missed. The code is <code>tools/roster/season.py</code>.</p>
 <h2>How to read a page</h2><p>A statement with only a source number is the team's own claim, not a measurement. Others are tagged. <span class="tag observer">observer says</span> is someone else. <span class="tag record">on record</span> comes from results or rules. <span class="tag inference">our reading</span> is our inference, with its sources.</p><p>Coverage depends on what teams published and what is still accessible. Some older pages have only an event photograph or a short reveal, while others have binders and detailed design discussions.</p><p>Parts of the story with no source are listed once under "What isn't public", with where we looked. Not found does not mean it does not exist.</p>
-<h2>Pictures and files</h2><p>Pictures load from the sites where they were published and link back there. Each was looked at first, and pictures with recognizable faces were left out. If your team wants something changed or removed, say so and it will be.</p><p>CAD and files are links only. Fusion is marked only when the link is an Autodesk share link. "Not opened by us" means we saw the link on a page but did not open the file.</p>
+<h2>Pictures and files</h2><p>Pictures load from the sites where they were published and link back there. We reviewed each picture and preferred robot-only views. Some team and competition photos also show people. If your team wants something changed or removed, say so and it will be.</p><p>CAD and files are links only. Fusion is marked only when the link is an Autodesk share link. "Not opened by us" means we saw the link on a page but did not open the file.</p>
 <h2>Fonts</h2><p>Anybody, Hanken Grotesk, JetBrains Mono and Sofia Sans Extra Condensed, under the <a href="../fonts/OFL.txt">SIL Open Font License 1.1</a>.</p>""".replace("{n_added}", str(n_added))
     page("about/index.html", "About - FRC bot compendium", body, 1, desc="How robots were chosen and how to read a page.")
     page("404.html", "Not found - FRC bot compendium", '<div class="lead"><h1>Wrong pit</h1><p>That page is not here. Start from the <a href="/frc-bot-compendium/">wall of bumpers</a>.</p></div>', 0)
@@ -496,12 +524,12 @@ def data():
     w(d / "search.json", search_index())
     w(d / "mechanism-types.json", MECHANISM_TYPES)
     w(d / "seasons.json", list(SS.values()))
-    w(d / "index.json", [{"id": r["id"], "season": r["season"], "team": r["team"], "team_name": r["team_name"], "robot": r.get("robot_name"), "list": "curated" if r["results"].get("selection") else "added" if r["results"].get("added") else "top20", "page": f"{r['season']}/{r['team']}/", "record": f"data/robots/{r['id']}.json", "mechanisms": len(r["functions"]), "decisions": len(r["decisions"])} for r in RS.values()])
+    w(d / "index.json", [{"id": r["id"], "season": r["season"], "team": r["team"], "team_name": r["team_name"], "robot": r.get("robot_name"), "list": list_name(r), "page": f"{r['season']}/{r['team']}/", "record": f"data/robots/{r['id']}.json", "mechanisms": len(r["functions"]), "decisions": len(r["decisions"])} for r in RS.values()])
     for y in SS:
         w(d / f"{y}.json", [e for e in EXAMPLES if e["season"] == y])
     for r in RS.values():
         w(d / f"robots/{r['id']}.json", r)
-    (DIST / "llms.txt").write_text("# FRC bot compendium\n\nFRC robot design examples grouped by season, job and design type. Ranked seasons show the championship top 20 and added robots that were strong all season. Disrupted seasons have separate curated selections. An example is a precedent to study under its own season's rules, not a design to copy.\n\n## Data\n- data/examples.json: every mechanism and decision. Fields: id, kind, name, type, functions, pieces, serves, solves, facts, cost, basis, sources, season, team, outcome, study (CAD, documents, code, graphics links). claims lists every statement with its part, basis and source URLs. Mechanisms have type_ids and design_types with cited evidence for each assigned type. An empty type_ids array means no type is assigned.\n- data/mechanism-types.json: design type IDs and their names, groups and descriptions. See types/ for cited examples.\n- data/<year>.json: the same for one season. data/seasons.json: pieces and objectives.\n- data/index.json: all robots; list is top20, added or curated. data/robots/<year>-<team>.json: one full record.\n\n## Functions\n" + "".join(f"- {f}: {QUESTION[f]}\n" for f in FUNCTIONS) + "\n## Basis\nteam = the team's claim; observer = someone else; record = results or rules; inference = this site's reading.\n", encoding="utf-8")
+    (DIST / "llms.txt").write_text("# FRC bot compendium\n\nFRC robot design examples grouped by season, job and design type. Ranked seasons show the championship top 20 and added robots that were strong all season. Disrupted seasons have curated selections, with a separate shortened-season sample in 2020. An example is a precedent to study under its own season's rules, not a design to copy.\n\n## Data\n- data/examples.json: every mechanism and decision. Fields: id, kind, name, type, functions, pieces, serves, solves, facts, cost, basis, sources, season, team, outcome, study (CAD, documents, code, graphics links). claims lists every statement with its part, basis and source URLs. Mechanisms have type_ids and design_types with cited evidence for each assigned type. An empty type_ids array means no type is assigned.\n- data/mechanism-types.json: design type IDs and their names, groups and descriptions. See types/ for cited examples.\n- data/<year>.json: the same for one season. data/seasons.json: pieces and objectives.\n- data/index.json: all robots; list is top20, added, curated or shortened (2020 only). data/robots/<year>-<team>.json: one full record.\n\n## Functions\n" + "".join(f"- {f}: {QUESTION[f]}\n" for f in FUNCTIONS) + "\n## Basis\nteam = the team's claim; observer = someone else; record = results or rules; inference = this site's reading.\n", encoding="utf-8")
     with (DIST / "llms.txt").open("a", encoding="utf-8") as guide:
         guide.write("""
 ## From a rough motion requirement

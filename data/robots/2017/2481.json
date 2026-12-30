@@ -1,0 +1,124 @@
+{
+  "id": "2017-2481",
+  "season": 2017,
+  "team": "2481",
+  "team_name": "Roboteers",
+  "robot_name": "ArmaGEARdon",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 2481 in 2017",
+      "url": "https://www.thebluealliance.com/team/2481/2017",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "scores": {
+      "title": "2017 official event results",
+      "url": "https://www.thebluealliance.com/events/2017",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "archive": {
+      "title": "2017 match scores",
+      "url": "https://github.com/the-blue-alliance/the-blue-alliance-data/tree/5bafb8049cafae97876d595a980a2d8830f5573e/events/2017",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "barn34 on Chief Delphi",
+      "title": "Team 2481 in 2017. A gear stands vertically between the front guides with yellow balls behind it.",
+      "url": "https://www.chiefdelphi.com/t/pic-2481-tba-2017/158187",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "34-11-0 in official play.",
+        "basis": "record",
+        "src": [
+          "s1"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Gear guides",
+      "type": "opposed rails",
+      "does": [
+        "retain"
+      ],
+      "facts": [
+        {
+          "text": "A gear stands vertically between the front guides with yellow balls behind it.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "gear"
+      ],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "passive-guide",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 2481 in 2017. A gear stands vertically between the front guides with yellow balls behind it.",
+        "url": "https://www.chiefdelphi.com/t/pic-2481-tba-2017/158187",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://www.chiefdelphi.com/uploads/default/optimized/3X/e/5/e57181fe716948a9e93ac6e726b8c966732562b8_2_680x1024.jpeg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team and event results",
+    "Team-season imagery",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Curie",
+    "division_opr": 123.03,
+    "opr_rank": 106,
+    "record": "34-11-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "scores",
+      "archive"
+    ],
+    "added": {
+      "why": "blended",
+      "rank": 16
+    },
+    "note": "Season scoring estimate #29. Blending the pre-championship estimate with Curie OPR put this robot in the top 20. The estimates use alliance scores and can miss strong defense."
+  }
+}

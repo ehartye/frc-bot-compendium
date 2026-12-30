@@ -1,0 +1,139 @@
+{
+  "id": "2019-148",
+  "season": 2019,
+  "team": "148",
+  "team_name": "Robowranglers",
+  "robot_name": null,
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 148 in 2019",
+      "url": "https://www.thebluealliance.com/team/148/2019",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "scores": {
+      "title": "2019 official event results",
+      "url": "https://www.thebluealliance.com/events/2019",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "archive": {
+      "title": "2019 match scores",
+      "url": "https://github.com/the-blue-alliance/the-blue-alliance-data/tree/5bafb8049cafae97876d595a980a2d8830f5573e/events/2019",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Video linked from The Blue Alliance",
+      "title": "Team 148 in 2019. Two slender legs reach down to the carpet below the raised chassis beside the platform.",
+      "url": "https://www.youtube.com/watch?v=Xsur2oiqmjk",
+      "read": "2026-12-30"
+    },
+    "cad1": {
+      "title": "Team 148 2019 CAD listing: Comp Robot",
+      "url": "https://www.robowranglers148.com/uploads/1/0/5/4/10542658/g19-000-000.zip",
+      "publisher": "www.robowranglers148.com",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "66-10-0 in official play. Played on Einstein.",
+        "basis": "record",
+        "src": [
+          "s1"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Platform climb",
+      "type": "extending support legs",
+      "does": [
+        "endgame"
+      ],
+      "facts": [
+        {
+          "text": "Two slender legs reach down to the carpet below the raised chassis beside the platform.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "climbing-stilt",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [
+      {
+        "what": "Comp Robot",
+        "url": "https://www.robowranglers148.com/uploads/1/0/5/4/10542658/g19-000-000.zip",
+        "format": "STEP",
+        "state": "listed",
+        "src": "cad1"
+      }
+    ],
+    "graphics": [
+      {
+        "what": "Team 148 in 2019. Two slender legs reach down to the carpet below the raised chassis beside the platform.",
+        "url": "https://www.youtube.com/watch?v=Xsur2oiqmjk",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://i.ytimg.com/vi/Xsur2oiqmjk/hqdefault.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team and event results",
+    "Team-season imagery",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Roebling",
+    "division_opr": 31.75,
+    "opr_rank": 119,
+    "record": "66-10-0",
+    "einstein": {
+      "division": "Roebling",
+      "role": "captain"
+    },
+    "src": [
+      "s1",
+      "scores",
+      "archive"
+    ],
+    "added": {
+      "why": "blended",
+      "rank": 15
+    },
+    "note": "Season scoring estimate #23. Blending the pre-championship estimate with Roebling OPR put this robot in the top 20. The estimates use alliance scores and can miss strong defense."
+  }
+}

@@ -9,7 +9,8 @@ Reads every official event's match scores from public Blue Alliance event pages 
 3. A blended rating for championship robots: the season rating predicts championship OPR, and the two are averaged by how
    uncertain each is.
 Added robots are those in the blended top 20 but not the OPR top 20, plus those in the season's top 20 that did not play in a
-championship division. The ratings see scoring only. --write saves data/added.json.
+championship division. The ratings see scoring only. --write saves data/added.json and the separate 2020 season-only
+top 20 in data/shortened.json. See docs/selection.md for the historical inputs.
 """
 import html
 import json
@@ -22,15 +23,17 @@ import urllib.request
 from collections import defaultdict
 from pathlib import Path
 
-YEARS = [2022, 2023, 2024, 2025, 2026]
+if __package__:
+    from .opr import YEARS, divisions
+else:
+    from opr import YEARS, divisions
+
 NAMES = {"arc": "Archimedes", "cur": "Curie", "dal": "Daly", "gal": "Galileo", "hop": "Hopper", "carv": "Carver", "roe": "Roebling",
-         "tur": "Turing", "joh": "Johnson", "mil": "Milstein", "new": "Newton"}
-DIVS = {2022: ["carv", "gal", "hop", "new", "roe", "tur"]}  # six divisions that year; eight since
+         "tur": "Turing", "joh": "Johnson", "mil": "Milstein", "new": "Newton",
+         "cars": "Carson", "tes": "Tesla", "dar": "Darwin"}
 TOP = 20
-
-
-def divisions(year):
-    return DIVS.get(year, ["arc", "cur", "dal", "gal", "hop", "joh", "mil", "new"])
+# Minimum scored qualifications in the historical replay (see docs/selection.md).
+HISTORICAL_QUALS = {2014: 9001, 2015: 9878, 2016: 11063, 2017: 12683, 2018: 14143, 2019: 14916, 2020: 3806}
 
 
 def get(url):
@@ -71,7 +74,7 @@ def fetch(year, cache):
                 rs, bs = (re.search(rf'class="{c}Score[^"]*"[^>]*>(.*?)</td>', b, re.S) for c in ("red", "blue"))
                 if m and len(red) >= 3 and len(blue) >= 3 and rs and bs:
                     rn, bn = re.findall(r"\d+", strip(rs[1])), re.findall(r"\d+", strip(bs[1]))
-                    if rn and bn:
+                    if rn and bn and not any(re.search(r"[-−]\s*\d", strip(score[1])) for score in (rs, bs)):
                         rows.append([m[1], red[:3], int(rn[-1]), blue[:3], int(bn[-1])])
             f.write_text(json.dumps({"key": k, "name": name, "week": head, "rows": rows}), encoding="utf-8")
             time.sleep(1.2)
@@ -86,7 +89,8 @@ def week(e):
 
 
 def quals(e):
-    return sorted((m for m in e["rows"] if re.fullmatch(r"qm\d+", m[0])), key=lambda m: int(m[0][2:]))
+    return sorted((m for m in e["rows"] if re.fullmatch(r"qm\d+", m[0]) and min(m[2], m[4]) >= 0),
+                  key=lambda m: int(m[0][2:]))
 
 
 def inverse(a):
@@ -147,15 +151,25 @@ def blend(pool, before):
 
 def season(year, cache):
     evs = fetch(year, cache)
-    ch = {f"{year}{d}": d for d in divisions(year)}
+    if year in HISTORICAL_QUALS:
+        count = sum(len(quals(e)) for e in evs)
+        if count < HISTORICAL_QUALS[year]:
+            raise ValueError(f"{year}: only {count} scored qualifications. Check the event cache before rebuilding.")
+    ch = {} if year == 2020 else {f"{year}{d}": d for d in divisions(year)}
     earlier = sorted((e for e in evs if e["key"] not in ch and not e["key"].startswith(f"{year}cmptx")), key=lambda e: (week(e), e["key"]))
     champ = [e for e in evs if e["key"] in ch]
+    missing = ch.keys() - {e["key"] for e in champ if quals(e)}
+    if missing:
+        raise ValueError(f"Missing championship qualifications: {sorted(missing)}")
     first = [s for e in earlier if week(e) == 1 for m in quals(e) for s in (m[2], m[4])]
     start = sum(first) / len(first) / 3
     r, cnt = defaultdict(lambda: start), defaultdict(int)
     rate(earlier, r, cnt)
     before = defaultdict(lambda: start, r)
     rate(champ, r, cnt)
+    by_season = sorted((t for t in r if cnt[t] >= 8), key=lambda t: -r[t])
+    if year == 2020:
+        return [{"team": t, "rank": i, "count": cnt[t]} for i, t in enumerate(by_season[:TOP], 1)], [], []
     pool, div = {}, {}
     for e in champ:
         o = opr(e)
@@ -164,7 +178,6 @@ def season(year, cache):
     bl = blend(pool, before)
     by_opr = sorted(pool, key=lambda t: -pool[t][0])
     by_blend = sorted(bl, key=lambda t: -bl[t])
-    by_season = sorted((t for t in r if cnt[t] >= 8), key=lambda t: -r[t])
     rank = lambda order, t: order.index(t) + 1
     added = [{"season": year, "team": t, "why": "blended", "blended_rank": rank(by_blend, t), "season_rank": rank(by_season, t),
               "opr_rank": rank(by_opr, t), "division": div[t], "division_opr": round(pool[t][0], 2)}
@@ -189,18 +202,21 @@ def main():
     for y in YEARS:
         a, o, b = season(y, cache)
         added += a
-        by_o += o
-        by_b += b
+        if y >= 2022:  # Keep the published playoff comparison on its original cohort.
+            by_o += o
+            by_b += b
+    shortened, _, _ = season(2020, cache)
     for x in added:
         print(x)
     random.seed(5)
     n, gain = len(by_o), [b - o for b, o in zip(by_b, by_o)]
     d = sorted(sum(random.choices(gain, k=n)) / n for _ in range(2000))
-    print(f"held-out championship playoff matches: {n}; winner picked by OPR {100 * sum(by_o) / n:.1f}%, blended {100 * sum(by_b) / n:.1f}%; "
+    print(f"2022-26 held-out championship playoff matches: {n}; winner picked by OPR {100 * sum(by_o) / n:.1f}%, blended {100 * sum(by_b) / n:.1f}%; "
           f"difference {100 * sum(gain) / n:+.1f} points, 95% range {100 * d[50]:+.1f} to {100 * d[1950]:+.1f}")
     if "--write" in sys.argv:
-        out = Path(__file__).resolve().parents[2] / "data/added.json"
-        out.write_text(json.dumps(added, indent=1) + "\n", encoding="utf-8", newline="\n")
+        data = Path(__file__).resolve().parents[2] / "data"
+        for filename, rows in [("added.json", added), ("shortened.json", shortened)]:
+            (data / filename).write_text(json.dumps(rows, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

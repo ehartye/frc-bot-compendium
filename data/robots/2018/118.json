@@ -1,0 +1,138 @@
+{
+  "id": "2018-118",
+  "season": 2018,
+  "team": "118",
+  "team_name": "Robonauts",
+  "robot_name": "Ruckus",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 118 in 2018",
+      "url": "https://www.thebluealliance.com/team/118/2018",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "scores": {
+      "title": "2018 official event results",
+      "url": "https://www.thebluealliance.com/events/2018",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "archive": {
+      "title": "2018 match scores",
+      "url": "https://github.com/the-blue-alliance/the-blue-alliance-data/tree/5bafb8049cafae97876d595a980a2d8830f5573e/events/2018",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Team media linked from The Blue Alliance",
+      "title": "Team 118 in 2018. White cylinders flank the perforated gold mast behind a linkage tipped with small wheels.",
+      "url": "https://i.imgur.com/gqXk6rDl.jpg",
+      "read": "2026-12-30"
+    },
+    "cad1": {
+      "title": "Team 118 2018 CAD listing: Comp Robot",
+      "url": "https://ccisdrobonauts.org/?p=robots",
+      "publisher": "ccisdrobonauts.org",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "62-7-0 in official play.",
+        "basis": "record",
+        "src": [
+          "s1"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Cube arm",
+      "type": "wheel-tipped linkage",
+      "does": [
+        "position"
+      ],
+      "facts": [
+        {
+          "text": "White cylinders flank the perforated gold mast behind a linkage tipped with small wheels.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "design_types": [
+        {
+          "id": "pivoting-arm",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [
+      {
+        "what": "Comp Robot",
+        "url": "https://ccisdrobonauts.org/?p=robots",
+        "format": "STEP",
+        "state": "listed",
+        "src": "cad1"
+      }
+    ],
+    "graphics": [
+      {
+        "what": "Team 118 in 2018. White cylinders flank the perforated gold mast behind a linkage tipped with small wheels.",
+        "url": "https://i.imgur.com/gqXk6rDl.jpg",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://i.imgur.com/gqXk6rDl.jpg",
+        "hero": true
+      }
+    ],
+    "documents": [],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team and event results",
+    "Team-season imagery",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Newton",
+    "division_opr": 149.49,
+    "opr_rank": 146,
+    "record": "62-7-0",
+    "einstein": null,
+    "src": [
+      "s1",
+      "scores",
+      "archive"
+    ],
+    "added": {
+      "why": "blended",
+      "rank": 15
+    },
+    "note": "Season scoring estimate #24. Blending the pre-championship estimate with Newton OPR put this robot in the top 20. The estimates use alliance scores and can miss strong defense."
+  }
+}

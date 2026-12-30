@@ -1,0 +1,227 @@
+{
+  "id": "2016-1501",
+  "season": 2016,
+  "team": "1501",
+  "team_name": "Team THRUST",
+  "robot_name": "Invader",
+  "variant": null,
+  "sources": {
+    "s1": {
+      "title": "Team 1501 in 2016",
+      "url": "https://www.thebluealliance.com/team/1501/2016",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "scores": {
+      "title": "2016 official event results",
+      "url": "https://www.thebluealliance.com/events/2016",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "archive": {
+      "title": "2016 match scores",
+      "url": "https://github.com/the-blue-alliance/the-blue-alliance-data/tree/5bafb8049cafae97876d595a980a2d8830f5573e/events/2016",
+      "publisher": "The Blue Alliance",
+      "read": "2026-12-30"
+    },
+    "photo": {
+      "publisher": "Wayne_Doenges on Chief Delphi",
+      "title": "Team 1501 in 2016. A gray ball sits in the raised central assembly above two low projecting rails.",
+      "url": "https://www.chiefdelphi.com/t/pic-frc-team-1501-t-h-r-u-s-t-presents/150520",
+      "read": "2026-12-30"
+    }
+  },
+  "story": {
+    "outcome": [
+      {
+        "text": "68-22-0 in official play. Played on Einstein.",
+        "basis": "record",
+        "src": [
+          "s1"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "Boulder holder",
+      "type": "raised center cradle",
+      "does": [
+        "retain"
+      ],
+      "facts": [
+        {
+          "text": "A gray ball sits in the raised central assembly above two low projecting rails.",
+          "basis": "inference",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "boulder"
+      ],
+      "serves": [],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "E",
+          "facts": [
+            0
+          ],
+          "reason": "A single view supports this reading of the layout. Motion and performance are unverified."
+        }
+      }
+    },
+    {
+      "name": "Drivebase",
+      "type": "two-speed tracked drive",
+      "does": [
+        "drive"
+      ],
+      "facts": [
+        {
+          "text": "The team lists six CIM motors and two speeds on Rhino tracks. Reply 3 reports replacing practice robot pulleys while the competition set remained in service.",
+          "basis": "team",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [],
+      "serves": [
+        "cross"
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "facts": [
+            0
+          ],
+          "reason": "The published description identifies the design. Its performance was not independently measured."
+        }
+      }
+    },
+    {
+      "name": "Harvester",
+      "type": "through-bumper intake",
+      "does": [
+        "acquire"
+      ],
+      "facts": [
+        {
+          "text": "The team describes collecting boulders through an opening in the bumpers.",
+          "basis": "team",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "boulder"
+      ],
+      "serves": [],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "facts": [
+            0
+          ],
+          "reason": "The published description identifies the design. Its performance was not independently measured."
+        }
+      }
+    },
+    {
+      "name": "Aiming turret",
+      "type": "two elevation settings",
+      "does": [
+        "position"
+      ],
+      "facts": [
+        {
+          "text": "In reply 3, Team THRUST describes two angle settings at the top of its turret, with a shot from the batter as an alternative to shooting farther out.",
+          "basis": "team",
+          "src": [
+            "photo"
+          ]
+        }
+      ],
+      "pieces": [
+        "boulder"
+      ],
+      "serves": [
+        "high-goal"
+      ],
+      "design_types": [
+        {
+          "id": "rotary-turret",
+          "facts": [
+            0
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "facts": [
+            0
+          ],
+          "reason": "The published description identifies the design. Its performance was not independently measured."
+        }
+      }
+    }
+  ],
+  "decisions": [],
+  "assets": {
+    "cad": [],
+    "graphics": [
+      {
+        "what": "Team 1501 in 2016. A gray ball sits in the raised central assembly above two low projecting rails.",
+        "url": "https://www.chiefdelphi.com/t/pic-frc-team-1501-t-h-r-u-s-t-presents/150520",
+        "format": "image",
+        "state": "opened",
+        "src": "photo",
+        "kind": "robot-photo",
+        "img": "https://www.chiefdelphi.com/uploads/default/optimized/3X/a/a/aa079f25aa725e91eb9efe3af4e886d154b5bf41_2_1024x768.jpeg",
+        "hero": true
+      }
+    ],
+    "documents": [
+      {
+        "what": "Team THRUST 2016 design discussion",
+        "url": "https://www.chiefdelphi.com/t/pic-frc-team-1501-t-h-r-u-s-t-presents/150520",
+        "format": "web page",
+        "state": "opened",
+        "src": "photo"
+      }
+    ],
+    "code": []
+  },
+  "searched": [
+    "The Blue Alliance team and event results",
+    "Team-season imagery",
+    "Historical FRC community CAD index"
+  ],
+  "results": {
+    "division": "Archimedes",
+    "division_opr": 60.53,
+    "opr_rank": 25,
+    "record": "68-22-0",
+    "einstein": {
+      "division": "Archimedes",
+      "role": "captain"
+    },
+    "src": [
+      "s1",
+      "scores",
+      "archive"
+    ],
+    "added": {
+      "why": "blended",
+      "rank": 19
+    },
+    "note": "Season scoring estimate #21. Blending the pre-championship estimate with Archimedes OPR put this robot in the top 20. The estimates use alliance scores and can miss strong defense."
+  }
+}

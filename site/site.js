@@ -14,18 +14,17 @@ for (const img of document.querySelectorAll("img[data-hot]")) {
   if (img.complete && !img.naturalWidth) gone(); else img.addEventListener("error", gone);
 }
 
-for (const lane of document.querySelectorAll(".lane")) {
-  const row = lane.querySelector(".lineup"), steps = lane.querySelector(".steps");
-  if (!row || !steps) continue;
+for (const row of document.querySelectorAll(".lane .lineup")) {
+  const steps = row.previousElementSibling?.querySelector(".steps");
+  if (!steps) continue;
   const [back, on] = steps.children;
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
-  const show = () => { back.disabled = row.scrollLeft < 8; on.disabled = row.scrollLeft > row.scrollWidth - row.clientWidth - 8; };
+  const show = () => { steps.hidden = row.scrollWidth <= row.clientWidth; back.disabled = row.scrollLeft < 8; on.disabled = row.scrollLeft > row.scrollWidth - row.clientWidth - 8; };
   const go = (d) => row.scrollBy({ left: d * row.clientWidth * .8, behavior: calm.matches ? "auto" : "smooth" });
   back.addEventListener("click", () => go(-1));
   on.addEventListener("click", () => go(1));
   row.addEventListener("scroll", show, { passive: true });
   addEventListener("resize", show);
-  steps.hidden = false;
   show();
 }
 

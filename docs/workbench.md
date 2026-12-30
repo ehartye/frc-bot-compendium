@@ -15,6 +15,12 @@ Choose **Projects → Create project** after naming a project and choosing its m
 
 ## Explore and compare
 
+### Inspect a historical layout
+
+Choose an intake project and open **Research**. Set **Compare by** to **Task similarity**, enable **E** under **Evidence filters → Evidence grade**, then expand **Grade E · Layout references**. For example, filter by the 2017 gear to inspect how a robot holds one. The visible holder may tell you where a gear fits even if no source shows the pickup. Select the robot name for the complete evidence or follow its source link.
+
+These references respect year, type and piece filters. They appear separately from scores and disappear in metric searches. The intake view can include guides, storage and transfer paths. Drive can include chassis packaging. These extra layouts supply no comparable task fields and cannot supply hardware values. A mechanism with a documented task can also appear in the usual comparison when it has a matching field. The default still selects grades A–C.
+
 Hover over a field, tab to it or tap it for a short explanation. Press Escape to dismiss the tip. For example, turret **Acquisition time** includes the delay before motion and the time to turn. A 0.1 s delay and a 0.4 s turn take 0.5 s. Check settling time separately.
 
 **Define** loads sample projects. **Help** groups archive searches, file instructions and Agent FRC compatibility. The project summary above the section menu shows the mechanism, limits, pins and scope warnings. **Compare** shows how many hardware combinations meet the modeled limits. Only the menu stays in view as you scroll.
