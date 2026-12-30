@@ -97,6 +97,15 @@
           "src": [
             "video1"
           ]
+        },
+        {
+          "text": "About 1.5 s in playback across the near blue moat toward midfield. The red chassis pitches up around 130.6 s and levels beyond the far lip near 132.1 s. Allow 0.2 s for the oblique view and the rail obscuring the wheels",
+          "basis": "observer",
+          "src": [
+            "video1"
+          ],
+          "value": 1.5,
+          "unit": "s"
         }
       ],
       "engineering": {
@@ -106,7 +115,13 @@
             0
           ],
           "reason": "Einstein semifinal 2 match 2 footage shows this action in one sequence. It cannot establish repeatability or a success rate."
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-crossing-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

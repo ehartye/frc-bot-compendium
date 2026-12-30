@@ -62,15 +62,6 @@
           "src": [
             "photo"
           ]
-        },
-        {
-          "text": "Newton qualification 153 at 0:01–0:08 shows a red robot carrying a ball on a blue cradle with yellow guides toward the right goal and launching it. The guide colors and geometry match the 1507 photo, but the bumper number is too small to verify.",
-          "basis": "inference",
-          "src": [
-            "video1",
-            "photo",
-            "s1"
-          ]
         }
       ],
       "pieces": [
@@ -89,11 +80,57 @@
         "evidence": {
           "grade": "E",
           "facts": [
-            0,
-            1
+            0
           ],
-          "reason": "Shape and alliance support the identification. The wide shot cannot confirm the bumper number."
+          "reason": "The photograph shows the guide geometry. The match observation is listed separately."
         }
+      }
+    },
+    {
+      "name": "Ball launcher",
+      "type": "guided launch from a cradle",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [
+        "high-goal"
+      ],
+      "facts": [
+        {
+          "text": "Newton qualification 153 at 0:06–0:08. The 1080p view resolves 1507 on the red bumper. The red ball moves up from the blue cradle past the yellow guides toward the high goal.",
+          "basis": "observer",
+          "src": [
+            "video1"
+          ]
+        },
+        {
+          "text": "About four playback frames at 0.033 s per frame. The ball starts rising relative to the cradle near 6.91 s and shows a clear gap above the moving guide near 7.04 s. Allow 0.06 s for the blurred edges and frame selection",
+          "basis": "observer",
+          "src": [
+            "video1"
+          ],
+          "value": 0.13,
+          "unit": "s"
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "A continuous match view shows the action. Playback timing cannot establish repeatability or actual elapsed time."
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

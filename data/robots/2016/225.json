@@ -35,6 +35,12 @@
       "publisher": "TechFire 225",
       "url": "https://www.youtube.com/watch?v=aIiTJsUIH3Y&t=81s",
       "read": "2026-12-30"
+    },
+    "match": {
+      "title": "2016 Westtown qualification 6, boulder pickup near the tower",
+      "url": "https://www.youtube.com/watch?v=nngWALGgy10&t=133s",
+      "publisher": "FIRST Mid-Atlantic",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -232,6 +238,70 @@
           ],
           "reason": "The published description identifies the design. Its performance was not independently measured."
         }
+      }
+    },
+    {
+      "name": "Boulder pickup and lift",
+      "type": "opposed wheels on a pivot arm",
+      "does": [
+        "acquire",
+        "position"
+      ],
+      "pieces": [
+        "boulder"
+      ],
+      "serves": [
+        "high-goal"
+      ],
+      "facts": [
+        {
+          "text": "At 2:13–2:16 the red robot with the long twin rails and white intake wheels draws in a boulder beside the tower. The loaded arm then rises as the chassis turns.",
+          "basis": "observer",
+          "src": [
+            "match",
+            "photo",
+            "video1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.5 s in playback from first visible contact with the outer wheel near 133.5 s until the boulder sits between the wheels near 134.0 s. Allow 0.15 s for the angled view and white wheel overlap",
+          "basis": "observer",
+          "src": [
+            "match"
+          ],
+          "value": 0.5,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.8 s in playback from first upward movement of the loaded arm near 134.4 s to its first pause at a raised angle near 135.2 s. Allow 0.15 s for simultaneous chassis rotation. Later aiming adjustments excluded",
+          "basis": "observer",
+          "src": [
+            "match"
+          ],
+          "value": 0.8,
+          "unit": "s"
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "A continuous match view shows the action. Playback timing cannot establish repeatability or actual elapsed time."
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 1
+          },
+          {
+            "id": "playback-lift-time",
+            "fact": 2
+          }
+        ]
       }
     }
   ],
