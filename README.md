@@ -46,6 +46,7 @@ In **Design**, expand **Adjust a model** to use the original model controls. Ope
 4. **Find measured trials.** Under **Compare by** choose **Time to 95% position change** (`position-95-time`). Enter 0.30 s and ±0.03 s. Check 2025 team 111’s arm. The 0.299 s trial fits, while 0.583 s falls outside. Narrow the margin. Explore any of the [performance metrics and units](#search-dimensions-and-units), or combine launch range, speed and angle or lift travel and extension time.
 5. **Try a design.** Choose Drive, select wheel diameter and enter 0.0963676 m ±0. Pin the 2025 team 254 drivebase. In **Compare**, use **Try** for its effective radius and reduction. Inspect the revised free speed. Encoder calibration and unloaded speed both need verification under load.
 6. **Save the study.** **Export study** keeps your model, filters, case and pins. **Save fit JSON** produces a CLI request. **Import** accepts either file and Agent FRC reports. **Copy link** exposes assumptions in the URL. Use private files for team work. See the [round-trip guide](docs/workbench.md) and [model equations](docs/fit/README.md).
+7. **[Assemble the robot](docs/workbench.md#whole-robot).** Open Robot and load the example. Drive and shooter overlap at 158 A against a 140 A budget. Choose **Use later start** to see the cost of reducing peak draw to 133 A. Inspect mass, center of gravity, box clearances and same-robot archive leads. Capture your own plotted cases and **Export robot** for private conceptual and preliminary review.
 
 ## Historical model checks
 

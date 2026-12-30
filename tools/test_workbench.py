@@ -4,6 +4,7 @@ import shutil
 import subprocess
 import unittest
 
+import archetypes
 import build_site
 import design_fit
 import motion
@@ -14,6 +15,31 @@ class Workbench(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.db = workbench.catalog(build_site.EXAMPLES, build_site.SS)
+
+    def test_assembly_and_earlier_robot_tags(self):
+        self.db["archive"] = list(archetypes.archive_tags(build_site.RS.values(), build_site.SS))
+        query = self.browser("""
+            import {exampleRobot,history} from "./site/workbench/assembly.mjs";
+            import {integrate,proposal} from "./site/workbench/robot.mjs";
+            import {validate} from "./site/workbench/state.mjs";
+            const doc=exampleRobot(db), screen=()=>integrate(doc,s=>validate(s,db));
+            assert.equal(screen().peak_A,158);
+            doc.parts[2].start_s=3;
+            assert.equal(screen().peak_A,133);
+            assert.equal(screen().cycle_s,4);
+            doc.parts[2].duration_s=.001;
+            assert(screen().cases[2].margin_s<0);
+            const report=history(doc,db.archive);
+            assert(report.matches.length>0);
+            assert(report.matches.every(m=>m.season<doc.before && m.sources.length));
+            assert.equal(history({...doc,before:2017},db.archive).matches.length,0);
+            const tags=proposal(doc).proposals[0].mechanisms;
+            const split=tags.map(t=>({season:2000,tags:[t]}));
+            assert.deepEqual(history(doc,split),{matches:[],missing:[]});
+            console.log(JSON.stringify({request:proposal(doc),count:report.matches.length}));
+        """)
+        check = archetypes.report(query["request"])["proposal_checks"][0]
+        self.assertEqual(check["single_robot_mechanism_matches"], query["count"])
 
     def test_example_queries(self):
         self.browser("""

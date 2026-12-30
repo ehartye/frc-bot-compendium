@@ -1,3 +1,4 @@
+import {assembly} from "./assembly.mjs";
 import {notebook} from "./notebook.mjs";
 import {validate} from "./state.mjs";
 import {exampleBounds,factors,exampleProject,synthesis} from "./project.mjs";
@@ -19,7 +20,7 @@ const label = key => names[key] ?? words(key).replace(/^./, c=>c.toUpperCase()).
 const basis = {team:"Team report", observer:"Observer report", inference:"Inference", record:"Record"};
 const display = v => Array.isArray(v) ? v.map(display).join(typeof v[0] === "number" ? "–" : " / ") :
   typeof v === "number" ? fmt(v) : v;
-let db, state;
+let db, state, robot;
 function el(parent, tag, value, cls) {
   const node = document.createElement(tag);
   if (value != null) node.textContent = value;
@@ -1036,6 +1037,7 @@ function projectPanels() {
   el(record,"p",calculate({...s,model:rows[0].inputs}).limitations.join(" "));
   notes(record,"risk","Open risks","Unverified loads, clearance, heat or manufacturing limits");
   el(record,"p","Export study keeps this private record. A model screen does not establish readiness.");
+  link(record,"Combine cases in Robot →","#robot");
   link(record,"Files ↑","#files");
 }
 
@@ -1074,6 +1076,7 @@ function fromURL() {
 }
 function jumpTo(target) {
   if (target.id==="decide" && !$("generator").querySelector("[aria-invalid]")) projectPanels();
+  if (target.id==="robot") robot.refresh();
   const step = target.closest('[data-step]');
   if (step) {
     for (const panel of document.querySelectorAll('[data-step]')) panel.hidden = panel!==step;
@@ -1144,8 +1147,14 @@ async function start() {
     if (!file) return;
     try {
       if (file.size > 4*1024*1024) throw Error("Use a JSON file under 4 MiB.");
-      load(JSON.parse(await file.text()));
-      jumpTo($("define"));
+      const doc=JSON.parse(await file.text());
+      if (doc?.schema==="whole-robot/v1") {
+        robot.open(doc);
+        jumpTo($("robot"));
+      } else {
+        load(doc);
+        jumpTo($("define"));
+      }
       notify("Loaded "+file.name+". Recomputed from inputs.");
     } catch (err) { notify("Import failed. "+err.message); }
   };
@@ -1175,6 +1184,7 @@ async function start() {
   menu.className = "wb-menu";
   menu.setAttribute("aria-expanded","false");
   preset("shooter");
+  robot=assembly(db,()=>state,{el,button,link,select,download,fmt});
   $("workspace").hidden = false;
   navigation();
   fromURL();

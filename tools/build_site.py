@@ -491,7 +491,8 @@ def data():
     def w(p, o):
         p.write_text(json.dumps(o, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
-    w(d / "workbench.json", workbench.catalog(EXAMPLES, SS))
+    w(d / "workbench.json", dict(workbench.catalog(EXAMPLES, SS),
+                                archive=list(archetypes.archive_tags(RS.values(), SS))))
     w(d / "examples.json", EXAMPLES)
     w(d / "search.json", search_index())
     w(d / "mechanism-types.json", MECHANISM_TYPES)
