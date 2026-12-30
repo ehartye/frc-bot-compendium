@@ -15,6 +15,17 @@ class PublicSearch(unittest.TestCase):
     def setUpClass(cls):
         cls.index = build_site.search_index()
 
+    def test_local_preview_uses_the_whole_robot_proposal(self):
+        query = json.loads((build_site.ROOT / "docs/pickup-shot.json").read_text(encoding="utf-8"))
+        result = build_site.archetypes.report(query)
+        check = result["proposal_checks"][0]
+        self.assertEqual(check["co_packaging_status"], "supported_single_robot")
+        html = build_site.local_preview()
+        self.assertIn(f'{check["single_robot_mechanism_matches"]} list both mechanisms', html)
+        for item in check["supporting_robots"][:3]:
+            self.assertIn('href="' + item["id"].replace("-", "/") + '/"', html)
+        self.assertIn("#run-the-local-compendium", html)
+
     def test_projection_retains_all_ids_and_facets_without_study_payloads(self):
         rows = self.index["rows"]
         for e, row in zip(build_site.EXAMPLES, rows, strict=True):

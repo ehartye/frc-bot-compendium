@@ -2,7 +2,7 @@
 
 Site: https://ehartye.github.io/frc-bot-compendium/
 
-[Engineering workbench](#engineering-workbench) · [CAD geometry](#cad-geometry) · [Whole-robot archetypes](#whole-robot-archetypes) · [Search dimensions and units](#search-dimensions-and-units) · [Performance by function](#performance-by-function) · [Lift and launch requirements](#lift-and-launch-requirements)
+[Engineering workbench](#engineering-workbench) · [Run locally](#run-the-local-compendium) · [CAD geometry](#cad-geometry) · [Whole-robot archetypes](#whole-robot-archetypes) · [Search dimensions and units](#search-dimensions-and-units) · [Performance by function](#performance-by-function) · [Lift and launch requirements](#lift-and-launch-requirements)
 
 FRC robot design examples from 2017 through 2026. Ranked seasons include the top 20 by pooled championship division OPR. The 2020 and 2021 pages feature selected robots from played events and At Home respectively. The compendium records how each robot worked, what it cost, and where its team published CAD, pictures, binders and code.
 
@@ -75,6 +75,24 @@ In [Find a design example](https://ehartye.github.io/frc-bot-compendium/#find), 
 Pins stay on the page while you clear filters or switch seasons. Pin up to three mechanisms. On a narrow screen, scroll the comparison sideways. Decisions appear in search and link to the robot page.
 
 The static site loads `data/search.json` on demand and fetches the selected seasons' public examples for comparisons. Its exact filters use the same categories and inclusive dimensions as local search. Browser keyword ranking differs from SQLite. Run `python -m unittest discover -s tools` to check the data and exports. With Node.js installed, the suite also compares browser filters with SQLite.
+
+## Run the local compendium
+
+The [online workbench](https://ehartye.github.io/frc-bot-compendium/workbench/) already models mechanisms, ranks hardware and compares evidence. To try the [homepage whole-robot search](https://ehartye.github.io/frc-bot-compendium/#local) on your computer, [download the repository](https://github.com/ehartye/frc-bot-compendium/archive/refs/heads/main.zip), unzip it and open a terminal in the folder containing `tools`. With Python 3.14 or newer, run this command in a POSIX shell or Command Prompt. No database build or additional packages are needed.
+
+```sh
+python -B -X utf8 tools/discovery.py archetypes --json < docs/pickup-shot.json
+```
+
+PowerShell uses a pipeline instead of input redirection.
+
+```powershell
+Get-Content -Raw docs/pickup-shot.json | python -B -X utf8 tools/discovery.py archetypes --json
+```
+
+Look for `proposal_checks[0].single_robot_mechanism_matches`. In the [sample request](docs/pickup-shot.json), the proposal checks for a roller intake and a flywheel launcher on the same robot across all seasons before 2026. The sphere query ranks families separately. Follow the supporting robot IDs back to the archive. A matching pair cannot establish packaging or performance on a new robot. Edit a copy of the request to [try your own combination](docs/archetypes.md).
+
+For other local tools, build the search database below, add [optional semantic search](#optional-semantic-search) or [connect Agent FRC](#compare-a-task-and-size-a-candidate) for private design review.
 
 ## Search locally by engineering problem
 
