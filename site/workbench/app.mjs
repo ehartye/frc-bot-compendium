@@ -1,3 +1,5 @@
+import {notebook} from "./notebook.mjs";
+import {validate} from "./state.mjs";
 import {exampleBounds,factors,exampleProject,synthesis} from "./project.mjs";
 import {guidance,outputs,explain} from "./help.mjs";
 import {criteria,compareTrade} from "./trade.mjs";
@@ -841,7 +843,15 @@ function projectPanels() {
   $("active-design").textContent = (state.study ? state.study.candidate+" · " : "")+label(s.mechanism)+(f.metric ? " · Search "+fmt(f.target)+" ± "+fmt(f.margin)+" "+db.metrics[f.metric].unit : "");
   $("active-design").append(" · "+state.pins.length+" pinned");
   const testText=db.tests[s.mechanism];
+  function lab(record) {
+    notebook(state,test,record,{el,button,select,validate:s=>validate({schema:"design-fit/v1",...s},db),
+      save:notebook=>{
+        load({...state,notebook});
+        jumpTo($("notebook"));
+      }});
+  }
   if (!p) {
+    lab(decision);
     el(test,"p",testText);
     el(decision,"p",state.trade?.choice?.reason ?? "Select a trade option in Design or start a hardware search.");
     for (const host of [lesson,grid,decision]) button(host,"Start hardware search · replaces trade",()=>{
@@ -892,7 +902,7 @@ function projectPanels() {
   const enable=el(el(bounds,"label","Run combined stresses"),"input");
   enable.type="checkbox";
   enable.checked=!!p.robustness;
-  el(bounds,"p","Enter relative changes from nominal (0–50%). Zero holds a factor fixed. Replace the example bounds with measurements. Applying clears the choice and trial notes.");
+  el(bounds,"p","Enter relative changes from nominal (0–50%). Zero holds a factor fixed. Replace the example bounds with measurements. Applying clears the choice and trial notes. Recorded runs stay in history.");
   const defaults=p.robustness??exampleBounds(s.mechanism);
   const group=el(bounds,"div",null,"trade-inputs");
   const limits=Object.entries(factors(s.mechanism)).map(([key,f])=>{
@@ -1009,6 +1019,7 @@ function projectPanels() {
   notes(test,"evidence","Trial evidence","Results and source, or what remains unmeasured");
   link(test,"Review decision →","#decide");
   const record=el(decision,"div",null,"sheet trade-box");
+  lab(record);
   el(record,"strong",summary);
   if (chosen) {
     el(record,"p",Object.entries(chosen.inputs).map(([k,v])=>words(k)+" "+fmt(v)).join(" · "));
@@ -1021,7 +1032,7 @@ function projectPanels() {
   el(record,"p","Motor pairs are assumed. Check the exact catalog revision, voltage and current limits.");
   el(record,"p","Pins · "+(state.pins.join(", ")||"None. Check sources in Research."));
   el(record,"p","Plan · "+(p.plan||testText));
-  el(record,"p","Trial evidence · "+(p.evidence||"Missing. Record measurements in Test."));
+  el(record,"p","Trial notes · "+(p.evidence||"No extra notes."));
   el(record,"p",calculate({...s,model:rows[0].inputs}).limitations.join(" "));
   notes(record,"risk","Open risks","Unverified loads, clearance, heat or manufacturing limits");
   el(record,"p","Export study keeps this private record. A model screen does not establish readiness.");
