@@ -65,6 +65,12 @@
       "url": "https://github.com/Team254/FRC-2017-Public/blob/ab2b7a0c40a76d64e4be4f1c0471d8f2b3a4bcd4/src/com/team254/frc2017/subsystems/Drive.java",
       "publisher": "github.com",
       "read": "2026-12-29"
+    },
+    "timing1": {
+      "title": "2017 St. Louis FRC World Championship - Daly Subdivision Finals 2",
+      "url": "https://www.youtube.com/watch?v=19SWoSCdzVs&t=142s",
+      "publisher": "FRC Team 1676",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -874,6 +880,50 @@
             0
           ]
         }
+      }
+    },
+    {
+      "name": "Rope ascent",
+      "type": "rope climber",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The blue body with 254 on red swings up at the right rope of the left airship. Watch the bumper tilt and rise beside the white tape.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 1.97 s of playback. At 2:24.51 the bumper starts rising. At 2:26.48 the upward motion stops. Allow ±0.23 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 1.97,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

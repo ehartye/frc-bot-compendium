@@ -23,6 +23,12 @@
       "url": "https://i.imgur.com/aOQaG8El.jpg",
       "publisher": "Photograph linked from The Blue Alliance",
       "read": "2026-12-19"
+    },
+    "timing1": {
+      "title": "ONT District Champs - Finals Match 1",
+      "url": "https://www.youtube.com/watch?v=AzspR00UYSU&t=142s",
+      "publisher": "FRC Team 610",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -46,7 +52,52 @@
       }
     ]
   },
-  "functions": [],
+  "functions": [
+    {
+      "name": "Rope ascent",
+      "type": "rope climber",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The blue 4976 bumper appears just beyond the low field sign, then rotates and rises on the right side of the blue airship.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 2.16 s of playback. At 2:24.18 the bumper starts rising. At 2:26.34 the upward motion stops. Allow ±0.23 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 2.16,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 1
+          }
+        ]
+      }
+    }
+  ],
   "decisions": [],
   "assets": {
     "cad": [],

@@ -29,6 +29,12 @@
       "url": "https://blog.thebluealliance.com/2017/04/05/mountain-mans-summit-week-6/",
       "publisher": "The Blue Alliance Blog",
       "read": "2026-12-19"
+    },
+    "timing1": {
+      "title": "2017 idboi q029",
+      "url": "https://www.youtube.com/watch?v=jvKWIYbJtwQ&t=131s",
+      "publisher": "Idaho FRC Regional",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -100,6 +106,50 @@
             0
           ]
         }
+      }
+    },
+    {
+      "name": "Rope ascent",
+      "type": "rope climber",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The red 2122 machine with yellow top rollers pivots up, spins and lights the switch to the right of the airship.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 6.45 s of playback. At 2:13.83 the bumper starts rising. At 2:20.28 the upward motion stops. Allow ±0.24 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 6.45,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

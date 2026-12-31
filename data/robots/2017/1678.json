@@ -41,6 +41,12 @@
       "url": "https://www.citruscircuits.org/2017-robot",
       "publisher": "Citrus Circuits",
       "read": "2026-12-19"
+    },
+    "timing1": {
+      "title": "FRC Las Vegas 2017 Regional Qualification match 22 qm22",
+      "url": "https://www.youtube.com/watch?v=osXstUYz4Bc&t=342s",
+      "publisher": "Christopher Buck",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -424,6 +430,50 @@
             0
           ]
         }
+      }
+    },
+    {
+      "name": "Rope ascent",
+      "type": "rope climber",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The top view identifies the green-lit frame carrying fuel as 1678. Watch the same machine in the lower left view on the near rope.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 2.94 s of playback. At 5:44.56 the bumper starts rising. At 5:47.50 the upward motion stops. Allow ±0.25 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 2.94,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

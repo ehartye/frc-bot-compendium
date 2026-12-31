@@ -29,6 +29,12 @@
       "url": "https://i.imgur.com/7Ef8snVl.jpg",
       "publisher": "Photograph linked from The Blue Alliance",
       "read": "2026-12-19"
+    },
+    "timing1": {
+      "title": "FRC 2017 Darwin SF2-1",
+      "url": "https://www.youtube.com/watch?v=o60PGftb8ug&t=166s",
+      "publisher": "Acetexch",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -80,6 +86,50 @@
             0
           ]
         }
+      }
+    },
+    {
+      "name": "Rope ascent",
+      "type": "rope climber",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The upper right view shows the blue 1305 bumper tilting upward at the left rope. Follow it until the light comes on.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 2.18 s of playback. At 2:48.39 the bumper starts rising. At 2:50.57 the upward motion stops. Allow ±0.2 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 2.18,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

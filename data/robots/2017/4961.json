@@ -23,6 +23,12 @@
       "url": "https://i.imgur.com/4ekDtKfl.jpg",
       "publisher": "Photograph linked from The Blue Alliance",
       "read": "2026-12-19"
+    },
+    "timing1": {
+      "title": "2017 Troy  Regional Qualification 49",
+      "url": "https://www.youtube.com/watch?v=tr1bCPRJJRI&t=137s",
+      "publisher": "FiMVideo4 FiM",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -90,6 +96,50 @@
             0
           ]
         }
+      }
+    },
+    {
+      "name": "Rope ascent",
+      "type": "rope climber",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The black upright marked 4961 on red swings up on the far right rope of the left airship. Track the outside bumper until the light comes on.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 4.29 s of playback. At 2:19.24 the bumper starts rising. At 2:23.53 the upward motion stops. Allow ±0.35 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 4.29,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

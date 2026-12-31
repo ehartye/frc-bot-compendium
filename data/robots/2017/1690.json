@@ -29,6 +29,12 @@
       "url": "https://i.imgur.com/ctwflFsl.jpg",
       "publisher": "Photograph linked from The Blue Alliance",
       "read": "2026-12-19"
+    },
+    "timing1": {
+      "title": "QM47   FIRST Israel District Championship",
+      "url": "https://www.youtube.com/watch?v=BFJ9CV9cqWY&t=150s",
+      "publisher": "FIRST Israel",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -101,6 +107,50 @@
             0
           ]
         }
+      }
+    },
+    {
+      "name": "Rope ascent",
+      "type": "rope climber",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Follow 1690 on the right of the blue airship. Yellow balls spill out before the blue underside rotates into view.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 2.41 s of playback. At 2:32.53 the bumper starts rising. At 2:34.94 the upward motion stops. Allow ±0.3 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 2.41,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],
