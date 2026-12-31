@@ -47,6 +47,12 @@
       "title": "Qualification 87 - 2025 FIRST Championship - Archimedes Division · Shooter",
       "url": "https://www.youtube.com/watch?v=mrBfbZyPJqE&t=7s",
       "read": "2026-12-31"
+    },
+    "action64": {
+      "url": "https://www.youtube.com/watch?v=78j8oS4OfxY&t=143s",
+      "title": "Qualification 38 - 2025 FIM District Escanaba Event presented by Highline Fast · Climber",
+      "publisher": "FIRSTRoboticsCompetition",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -259,6 +265,15 @@
           "src": [
             "s4"
           ]
+        },
+        {
+          "text": "About 0.6 s of playback. In the top left Escanaba Q38 panel red 4391 starts lifting at the cage at 2:25.63 and the numbered end of the bumper reaches its first high point before swinging back at 2:26.23. Allow ±0.16 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action64"
+          ],
+          "value": 0.6,
+          "unit": "s"
         }
       ],
       "design_types": [],
@@ -269,7 +284,13 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 3
+          }
+        ]
       }
     },
     {

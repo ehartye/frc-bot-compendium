@@ -47,6 +47,18 @@
       "title": "Qualification 78 - 2024 FIRST Championship - Daly Division sponsored by Qualcomm · Opening shot",
       "url": "https://www.youtube.com/watch?v=CFmEF6SYsHw&t=6s",
       "read": "2026-12-30"
+    },
+    "action65": {
+      "url": "https://www.youtube.com/watch?v=ihsEKGrrbzc&t=9s",
+      "title": "QM90 2024 FIRST Mid Atlantic District Championship · Under-bumper intake and transfer",
+      "publisher": "FIRST Mid-Atlantic",
+      "read": "2026-12-31"
+    },
+    "action66": {
+      "url": "https://www.youtube.com/watch?v=ihsEKGrrbzc&t=14s",
+      "title": "QM90 2024 FIRST Mid Atlantic District Championship · Under-bumper intake and transfer",
+      "publisher": "FIRST Mid-Atlantic",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -228,6 +240,24 @@
           "src": [
             "s3"
           ]
+        },
+        {
+          "text": "About 0.25 s of playback. In Mid-Atlantic Q90 the left bumper corner on red 103 meets the center note on the white line at 0:11.26 and the orange rim disappears beneath the frame at 0:11.51. Allow ±0.09 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action65"
+          ],
+          "value": 0.25,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.4 s of playback. On the next pass red 103 reaches the note one position nearer the referee on the same line at 0:16.07 and the rim disappears beneath the bumper at 0:16.47. Allow ±0.1 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action66"
+          ],
+          "value": 0.4,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -261,7 +291,17 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 3
+          },
+          {
+            "id": "playback-transfer-time",
+            "fact": 4
+          }
+        ]
       }
     },
     {
