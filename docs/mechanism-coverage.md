@@ -1,8 +1,8 @@
 # Mechanism coverage from recordings and team reports
 
-**109 of 373 previously unmeasured mechanisms now appear in default performance search.** Frame review supplied 124 playback intervals on 84 mechanisms. Indexing quantitative team reports supplied 42 values on 27 mechanisms. Two entries have both kinds of evidence, `2024-1690/shooter` and `2025-254/elevator`. The index below gives the reason each of the remaining 264 entries is still unmeasured.
+**110 of 373 previously unmeasured mechanisms now appear in default performance search.** Frame review supplied 124 playback intervals on 84 mechanisms. Indexing quantitative team reports supplied 44 values on 28 mechanisms. Two entries have both kinds of evidence, `2024-1690/shooter` and `2025-254/elevator`. The index below gives the reason each of the remaining 263 entries is still unmeasured.
 
-The baseline is `79a8789`, after the [drive-only review](performance-coverage.md). We compared the same 932 grade A–C mechanism IDs with `motion.measurements(example, "performance")` on 2026-12-31. A mechanism counts once if any performance value is searchable. We kept every grade. Of 36 entries tagged only `drive` in the gap list, 4 gained values. The other 105 newly measured entries have functions beyond driving.
+The baseline is `79a8789`, after the [drive-only review](performance-coverage.md). We compared the same 932 grade A–C mechanism IDs with `motion.measurements(example, "performance")` on 2026-12-31. A mechanism counts once if any performance value is searchable. We kept every grade. Of 36 entries tagged only `drive` in the gap list, 4 gained values. The other 106 newly measured entries have functions beyond driving.
 
 ## Coverage by season
 
@@ -19,15 +19,15 @@ The baseline is `79a8789`, after the [drive-only review](performance-coverage.md
 | [2020](#2020) | 40 | 29 → 32 | 11 | 3 | 0 | 8 | 55 → 59 |
 | [2021](#2021) | 16 | 8 → 12 | 8 | 4 | 0 | 4 | 16 → 25 |
 | [2022](#2022) | 136 | 55 → 75 | 81 | 17 | 3 | 61 | 153 → 181 |
-| [2023](#2023) | 112 | 51 → 70 | 61 | 17 | 2 | 42 | 142 → 164 |
+| [2023](#2023) | 112 | 51 → 71 | 61 | 17 | 3 | 41 | 142 → 166 |
 | [2024](#2024) | 112 | 60 → 75 | 52 | 12 | 4 | 37 | 155 → 186 |
 | [2025](#2025) | 119 | 64 → 81 | 55 | 14 | 4 | 38 | 248 → 277 |
 | [2026](#2026) | 113 | 47 → 64 | 66 | 3 | 14 | 49 | 174 → 208 |
-| **All** | 932 | 559 → 668 | 373 | 84 | 27 | 264 | 1,220 → 1,393 |
+| **All** | 932 | 559 → 669 | 373 | 84 | 28 | 263 | 1,220 → 1,395 |
 
 ## Where another recording could help
 
-Three recurring gaps account for much of the remaining work. We found at least 57 entries where the video or profile could not isolate the action of a controller or sensor, 41 without a clear drive benchmark and 31 without both endpoints of a pickup or collector deployment. The drive group includes chassis that also serve structural or positioning functions.
+Three recurring gaps account for much of the remaining work. We found at least 56 entries where the video or profile could not isolate the action of a controller or sensor, 41 without a clear drive benchmark and 31 without both endpoints of a pickup or collector deployment. The drive group includes chassis that also serve structural or positioning functions.
 
 - For controls, synchronize the frame clock with command, state and sensor logs. A chassis turning toward a target does not establish tracking accuracy.
 - For drives, keep both bumper edges and a fixed transverse line in view during a straight pass. A turn during the crossing changes the reference distance.
@@ -318,6 +318,8 @@ Three recurring gaps account for much of the remaining work. We found at least 5
 
 | Mechanism | Grade | Metric | Reported value and context |
 | --- | :---: | --- | --- |
+| [2023-111/apriltag-auto-align](../data/robots/2023/111.json) | C | `localization-error` | [Position error at Midwest with one Limelight and odometry, about 12 in](https://www.chiefdelphi.com/t/420243/245) |
+| [2023-111/apriltag-auto-align](../data/robots/2023/111.json) | C | `localization-error` | [Position error on the practice field with one Limelight and odometry, about 3 in](https://www.chiefdelphi.com/t/420243/245) |
 | [2023-254/laterator](../data/robots/2023/254.json) | C | `extension-time` | [Full 49.875 in inclined stroke in 0.18 s. V6 technical binder, page 13. Load and timing method unspecified.](https://media.team254.com/2023/10/90bc07c6-2023-Tech-Binder-V6.pdf) |
 | [2023-7407/photonvision-odometry](../data/robots/2023/7407.json) | C | `localization-error` | [Accuracy seen in February, about 2 cm](https://www.chiefdelphi.com/t/421571/92) |
 
@@ -325,7 +327,6 @@ Three recurring gaps account for much of the remaining work. We found at least 5
 
 | Mechanism | Grade | Evidence limit |
 | --- | :---: | --- |
-| [2023-111/apriltag-auto-align](../data/robots/2023/111.json) | C | No visible control activation or independent on-target indication isolates assisted motion. |
 | [2023-111/maxswerve-base](../data/robots/2023/111.json) | B | The available runs lack a clear straight bumper crossing or a complete obstacle transition at identifiable landmarks. |
 | [2023-111/wrist](../data/robots/2023/111.json) | C | Joint motion overlaps carriage or chassis motion and its own endpoints are unclear. |
 | [2023-118/edgewalker](../data/robots/2023/118.json) | C | No clear view ties both ends of a loaded ascent or hook stroke to this mechanism. |
