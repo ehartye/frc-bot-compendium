@@ -47,6 +47,12 @@
       "url": "https://www.youtube.com/watch?v=rAy0k4jT36E&t=32s",
       "publisher": "FIRSTRoboticsCompetition",
       "read": "2026-12-30"
+    },
+    "review7": {
+      "title": "Qual 63 - 2018 FIRST Championship - Houston - Newton Subdivision · Wrist and lift",
+      "url": "https://www.youtube.com/watch?v=rAy0k4jT36E&t=30s",
+      "publisher": "FIRSTRoboticsCompetition",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -253,6 +259,15 @@
           "src": [
             "s6"
           ]
+        },
+        {
+          "text": "About 1.41 s of playback. The near red 1678 mast extends with the cube in the wide view at 0:32.31 and the cube pauses high beside the scale plate before release at 0:33.72. Allow ±0.21 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review7"
+          ],
+          "value": 1.41,
+          "unit": "s"
         }
       ],
       "pieces": [
@@ -337,7 +352,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 2
+          }
+        ]
       }
     },
     {

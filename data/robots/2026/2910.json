@@ -1157,6 +1157,15 @@
           "src": [
             "s48"
           ]
+        },
+        {
+          "text": "With the front backing board fitted, the team reports throughput of more than",
+          "src": [
+            "s30"
+          ],
+          "basis": "team",
+          "value": 30,
+          "unit": "pieces/s"
         }
       ],
       "design_types": [
@@ -1198,7 +1207,13 @@
           "facts": [
             5
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "feed-rate",
+            "fact": 13
+          }
+        ]
       }
     },
     {

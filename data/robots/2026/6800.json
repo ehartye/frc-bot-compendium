@@ -173,6 +173,12 @@
       "title": "Brushless Motors, Kraken X60 and X44 trapezoidal free speeds",
       "publisher": "WestCoast Products",
       "read": "2026-12-29"
+    },
+    "review28": {
+      "title": "6800 Valor | Behind the Bumpers | Curie Winners · Indexer",
+      "url": "https://www.youtube.com/watch?v=mPNj9xn-3dk&t=665s",
+      "publisher": "FUN Robotics Network (auto-caption transcript)",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -753,6 +759,15 @@
           "src": [
             "s13"
           ]
+        },
+        {
+          "text": "About 0.24 s of playback. The hand-loaded yellow ball emerges beside the silver bar on the 6800 pit test rig at 11:07.83 and disappears into the feeder beneath the net at 11:08.07. Allow ±0.05 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review28"
+          ],
+          "value": 0.24,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -770,7 +785,13 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-feed-time",
+            "fact": 4
+          }
+        ]
       }
     },
     {

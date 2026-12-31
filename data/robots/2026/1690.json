@@ -584,6 +584,15 @@
           "src": [
             "s35"
           ]
+        },
+        {
+          "text": "Student estimate for the hopper with netting, about",
+          "src": [
+            "s14"
+          ],
+          "basis": "team",
+          "value": 60,
+          "unit": "fuel"
         }
       ],
       "design_types": [],
@@ -610,7 +619,13 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "hopper-capacity",
+            "fact": 4
+          }
+        ]
       }
     },
     {
@@ -1124,7 +1139,13 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "piece-speed",
+            "fact": 1
+          }
+        ]
       }
     },
     {

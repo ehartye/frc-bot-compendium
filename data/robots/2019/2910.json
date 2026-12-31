@@ -41,6 +41,18 @@
       "title": "Qualification 22 - 2019 FIRST Championship - Houston - Newton Subdivision · Hatch presentation",
       "url": "https://www.youtube.com/watch?v=QBMRJoMwO84&t=8s",
       "read": "2026-12-31"
+    },
+    "review6": {
+      "title": "2019 team 2910 — FRC 2910, Reveal 2019, Jack In The Bot · Cargo rollers",
+      "url": "https://www.youtube.com/watch?v=zaXGIL_q7R8&t=37s",
+      "publisher": "FRC Team 2910: Jack in the Bot",
+      "read": "2026-12-31"
+    },
+    "review7": {
+      "title": "2019 team 2910 — FRC 2910, Reveal 2019, Jack In The Bot · HAB kickstands",
+      "url": "https://www.youtube.com/watch?v=zaXGIL_q7R8&t=65s",
+      "publisher": "FRC Team 2910: Jack in the Bot",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -175,6 +187,15 @@
           "src": [
             "s3"
           ]
+        },
+        {
+          "text": "About 0.21 s of playback. The low green roller of blue 2910 touches orange cargo beside the red tape at 0:39.91 and the upper roller traps the ball against the chassis at 0:40.12. Allow ±0.07 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review6"
+          ],
+          "value": 0.21,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -250,7 +271,13 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 3
+          }
+        ]
       }
     },
     {
@@ -278,6 +305,15 @@
           "src": [
             "s3"
           ]
+        },
+        {
+          "text": "About 0.96 s of playback. The near 2910 bumper rises on the narrow black foot beside the plywood step at 1:07.36 and the bumper levels with the edge as the green roller comes free at 1:08.32. Allow ±0.17 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review7"
+          ],
+          "value": 0.96,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -334,7 +370,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 2
+          }
+        ]
       }
     },
     {

@@ -83,6 +83,12 @@
       "url": "https://imgur.com/bU3K4BR",
       "publisher": "The Blue Alliance / Imgur",
       "read": "2026-11-25"
+    },
+    "review13": {
+      "title": "3 Ball Steal 2 Hide: Autonomous Routine Testing · Intake",
+      "url": "https://www.youtube.com/watch?v=mBihobC-ijA&t=8s",
+      "publisher": "FRC Team 1771",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -324,6 +330,15 @@
           "src": [
             "s7"
           ]
+        },
+        {
+          "text": "About 0.34 s of playback. The floating pickup on red 1771 meets the red ball beside the blue tape at 0:10.12 and the ball disappears inside while the nearby blue ball remains on the floor at 0:10.46. Allow ±0.1 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review13"
+          ],
+          "value": 0.34,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -349,7 +364,13 @@
           "facts": [
             4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 5
+          }
+        ]
       }
     },
     {

@@ -131,6 +131,12 @@
       "title": "Qualification 2 - 2020 PNW District Clackamas Academy Event · endgame lift",
       "url": "https://www.youtube.com/watch?v=okDc463BRrk&t=141s",
       "read": "2026-12-30"
+    },
+    "review21": {
+      "publisher": "Team 1540 video linked by The Blue Alliance",
+      "title": "Luna reveal, hook lift · Climb demonstration",
+      "url": "https://www.youtube.com/watch?v=iNo_8aDyXyc&t=41s",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -723,6 +729,15 @@
           "src": [
             "film43"
           ]
+        },
+        {
+          "text": "About 0.75 s of playback. The red 1540 bumper starts rising between the wood supports at 0:43.15 and reaches its last visible height before the angle changes at 0:43.90. Allow ±0.19 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review21"
+          ],
+          "value": 0.75,
+          "unit": "s"
         }
       ],
       "design_types": [],
@@ -733,7 +748,13 @@
             0
           ],
           "reason": "The robot visibly lifts. The cut and uncertain starting landmark prevent independent timing of the team’s sub-second claim."
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 1
+          }
+        ]
       }
     },
     {

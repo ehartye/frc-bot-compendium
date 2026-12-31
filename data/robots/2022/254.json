@@ -353,6 +353,18 @@
       "url": "https://github.com/Team254/FRC-2022-Public/blob/6a24236b37f0fcb75ceb9d5dec767be58ea903c0/src/main/java/com/team254/frc2022/Constants.java",
       "publisher": "github.com",
       "read": "2026-12-29"
+    },
+    "review58": {
+      "title": "2022 Recap Video (Team 254) · Dual intakes",
+      "url": "https://www.youtube.com/watch?v=onkTq9ga6Xc&t=58s",
+      "publisher": "youtube.com",
+      "read": "2026-12-31"
+    },
+    "review59": {
+      "title": "2022 Recap Video (Team 254) · Dual intakes",
+      "url": "https://www.youtube.com/watch?v=onkTq9ga6Xc&t=59s",
+      "publisher": "youtube.com",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -734,6 +746,42 @@
           "src": [
             "s35"
           ]
+        },
+        {
+          "text": "About 0.3 s of playback. The right intake on blue 254 contacts the blue ball in the side view at 1:00.83 and the ball clears the bumper beneath the lowered arm at 1:01.13. Allow ±0.08 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review58"
+          ],
+          "value": 0.3,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.17 s of playback. In the head-on practice view a ball contacts the roller to the right of the 254 frame at 1:01.46 and the ball moves inside past the angled white tube at 1:01.63. Allow ±0.08 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review59"
+          ],
+          "value": 0.17,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.2 s of playback. In the head-on practice view a ball contacts the roller to the right of the 254 frame at 1:01.63 and the ball moves inside past the angled white tube at 1:01.83. Allow ±0.08 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review59"
+          ],
+          "value": 0.2,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.33 s of playback. In the head-on practice view a ball contacts the roller to the right of the 254 frame at 1:01.90 and the ball moves inside past the angled white tube at 1:02.23. Allow ±0.08 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review59"
+          ],
+          "value": 0.33,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -787,7 +835,25 @@
           "facts": [
             8
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 9
+          },
+          {
+            "id": "playback-transfer-time",
+            "fact": 10
+          },
+          {
+            "id": "playback-transfer-time",
+            "fact": 11
+          },
+          {
+            "id": "playback-transfer-time",
+            "fact": 12
+          }
+        ]
       }
     },
     {

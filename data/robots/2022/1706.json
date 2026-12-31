@@ -1141,6 +1141,15 @@
           "src": [
             "s6"
           ]
+        },
+        {
+          "text": "The team estimates the pull to high, excluding approach, at about",
+          "src": [
+            "s6"
+          ],
+          "basis": "team",
+          "value": 12,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -1172,7 +1181,13 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "climb-time",
+            "fact": 6
+          }
+        ]
       }
     }
   ],

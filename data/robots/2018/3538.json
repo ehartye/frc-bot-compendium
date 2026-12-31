@@ -35,6 +35,18 @@
       "url": "https://www.youtube.com/watch?v=uWu1MIFc95w&t=50s",
       "publisher": "FIRST in Michigan 5",
       "read": "2026-12-30"
+    },
+    "review5": {
+      "title": "2018 team 3538 — RoboJackets 2018 - Season Recap · Side elevator",
+      "url": "https://www.youtube.com/watch?v=UiSh-nYHAug&t=96s",
+      "publisher": "RoboJackets 3538",
+      "read": "2026-12-31"
+    },
+    "review6": {
+      "title": "2018 team 3538 — RoboJackets 2018 - Season Recap · Side elevator",
+      "url": "https://www.youtube.com/watch?v=UiSh-nYHAug&t=100s",
+      "publisher": "RoboJackets 3538",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -70,6 +82,24 @@
           "src": [
             "s4"
           ]
+        },
+        {
+          "text": "About 1.2 s of playback. The cube starts rising up the side of blue 3538 during the three-cube practice routine at 1:38.30 and the carriage reaches the high plate at 1:39.50. Allow ±0.17 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review5"
+          ],
+          "value": 1.2,
+          "unit": "s"
+        },
+        {
+          "text": "About 1.13 s of playback. The cube starts rising up the side of blue 3538 during the three-cube practice routine at 1:42.60 and the carriage reaches the high plate at 1:43.73. Allow ±0.17 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review6"
+          ],
+          "value": 1.13,
+          "unit": "s"
         }
       ],
       "pieces": [
@@ -109,7 +139,17 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 2
+          },
+          {
+            "id": "playback-lift-time",
+            "fact": 3
+          }
+        ]
       }
     },
     {

@@ -65,6 +65,12 @@
       "url": "https://imgur.com/xu7bXY1",
       "publisher": "The Blue Alliance / Imgur",
       "read": "2026-11-25"
+    },
+    "review10": {
+      "title": "Behind the Bumpers 7034 2B Determined Rapid React Robot · Intake",
+      "url": "https://www.youtube.com/watch?v=XQcVoFaHaCU&t=149s",
+      "publisher": "FUN Robotics Network",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -254,6 +260,24 @@
           "src": [
             "s6"
           ]
+        },
+        {
+          "text": "About 0.3 s of playback. A hand-fed red ball contacts the green roller bank on 7034 in the off-season pit test at 2:31.32 and the ball disappears behind the rollers before retraction at 2:31.62. Allow ±0.08 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review10"
+          ],
+          "value": 0.3,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.2 s of playback. The green 7034 roller bank starts folding up after the hand feed at 2:31.82 and stops upright beside the mast at 2:32.02. Allow ±0.08 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review10"
+          ],
+          "value": 0.2,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -293,7 +317,17 @@
           "facts": [
             5
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 6
+          },
+          {
+            "id": "playback-retract-time",
+            "fact": 7
+          }
+        ]
       }
     },
     {

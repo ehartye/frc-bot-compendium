@@ -71,6 +71,18 @@
       "title": "Team 5172 Robot Reveal 2022 - Osprey · Intake",
       "url": "https://www.youtube.com/watch?v=PULGf4Zvps0&t=56s",
       "read": "2026-12-30"
+    },
+    "review11": {
+      "publisher": "FRC Team 5172 Gators",
+      "title": "Team 5172 Robot Reveal 2022 - Osprey · Shooter",
+      "url": "https://www.youtube.com/watch?v=PULGf4Zvps0&t=5s",
+      "read": "2026-12-31"
+    },
+    "review12": {
+      "publisher": "FRC Team 5172 Gators",
+      "title": "Team 5172 Robot Reveal 2022 - Osprey · Shooter",
+      "url": "https://www.youtube.com/watch?v=PULGf4Zvps0&t=11s",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -509,6 +521,24 @@
           "src": [
             "s9"
           ]
+        },
+        {
+          "text": "About 0.07 s of playback. The red ball begins moving along the inclined 5172 rail beside the blue lights at 0:07.60 and a gap appears between the ball and the rail at 0:07.67. Allow ±0.04 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review11"
+          ],
+          "value": 0.07,
+          "unit": "s"
+        },
+        {
+          "text": "About 1.63 s of playback. Red cargo clears the sloped rail at the right edge of the practice hub view of 5172 at 0:13.00 and blue cargo clears the same rail at 0:14.63. Allow ±0.07 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review12"
+          ],
+          "value": 1.63,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -550,7 +580,17 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
+            "fact": 4
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 5
+          }
+        ]
       }
     },
     {
