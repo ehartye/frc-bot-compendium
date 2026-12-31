@@ -1355,6 +1355,42 @@
           ],
           "value": 110,
           "unit": "mm"
+        },
+        {
+          "text": "ISR 1 climb rate by team count. Attempts and missed opportunities are unspecified here.",
+          "value": 64.7,
+          "unit": "%",
+          "basis": "team",
+          "src": [
+            "s23"
+          ]
+        },
+        {
+          "text": "ISR 3 climb rate by team count. Compare event conditions separately.",
+          "value": 76.4,
+          "unit": "%",
+          "basis": "team",
+          "src": [
+            "s23"
+          ]
+        },
+        {
+          "text": "Israel district championship climb rate by team count. Sample size matters.",
+          "value": 75,
+          "unit": "%",
+          "basis": "team",
+          "src": [
+            "s23"
+          ]
+        },
+        {
+          "text": "The team reports this rate at Johnson and Einstein. This does not predict future success.",
+          "value": 100,
+          "unit": "%",
+          "basis": "team",
+          "src": [
+            "s23"
+          ]
         }
       ],
       "cost": [
@@ -1388,7 +1424,25 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "climb-success",
+            "fact": 3
+          },
+          {
+            "id": "climb-success",
+            "fact": 4
+          },
+          {
+            "id": "climb-success",
+            "fact": 5
+          },
+          {
+            "id": "climb-success",
+            "fact": 6
+          }
+        ]
       }
     },
     {

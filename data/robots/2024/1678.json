@@ -455,6 +455,66 @@
       "url": "https://www.youtube.com/watch?v=RTVF_EQf5AA&t=79s",
       "publisher": "YouTube",
       "read": "2026-12-31"
+    },
+    "mech76": {
+      "title": "frc1678/C2024-Public · VisionPoseAcceptor.java lines 20-46",
+      "publisher": "Team 1678 on GitHub",
+      "url": "https://github.com/frc1678/C2024-Public/blob/17e78272e65a6ce4f87c00a3514c79f787439ca1/src/main/java/com/team1678/frc2024/subsystems/vision/VisionPoseAcceptor.java#L20-L46",
+      "read": "2026-12-31"
+    },
+    "mech77": {
+      "title": "frc1678/C2024-Public · RobotState.java lines 142-150",
+      "publisher": "Team 1678 on GitHub",
+      "url": "https://github.com/frc1678/C2024-Public/blob/17e78272e65a6ce4f87c00a3514c79f787439ca1/src/main/java/com/team1678/frc2024/RobotState.java#L142-L150",
+      "read": "2026-12-31"
+    },
+    "mech78": {
+      "title": "frc1678/C2024-Public · Twist2d.java lines 48-53",
+      "publisher": "Team 1678 on GitHub",
+      "url": "https://github.com/frc1678/C2024-Public/blob/17e78272e65a6ce4f87c00a3514c79f787439ca1/src/main/java/com/team254/lib/geometry/Twist2d.java#L48-L53",
+      "read": "2026-12-31"
+    },
+    "mech79": {
+      "title": "frc1678/C2024-Public · Constants.java lines 470-484",
+      "publisher": "Team 1678 on GitHub",
+      "url": "https://github.com/frc1678/C2024-Public/blob/17e78272e65a6ce4f87c00a3514c79f787439ca1/src/main/java/com/team1678/frc2024/Constants.java#L470-L484",
+      "read": "2026-12-31"
+    },
+    "mech80": {
+      "title": "frc1678/C2024-Public · SpeakerRegression.java lines 5-29",
+      "publisher": "Team 1678 on GitHub",
+      "url": "https://github.com/frc1678/C2024-Public/blob/17e78272e65a6ce4f87c00a3514c79f787439ca1/src/main/java/com/team1678/frc2024/shooting/SpeakerRegression.java#L5-L29",
+      "read": "2026-12-31"
+    },
+    "mech81": {
+      "title": "frc1678/C2024-Public · RegressionMaps.java lines 10-22",
+      "publisher": "Team 1678 on GitHub",
+      "url": "https://github.com/frc1678/C2024-Public/blob/17e78272e65a6ce4f87c00a3514c79f787439ca1/src/main/java/com/team1678/frc2024/shooting/RegressionMaps.java#L10-L22",
+      "read": "2026-12-31"
+    },
+    "mech82": {
+      "title": "frc1678/C2024-Public · ShootingUtil.java lines 87-100",
+      "publisher": "Team 1678 on GitHub",
+      "url": "https://github.com/frc1678/C2024-Public/blob/17e78272e65a6ce4f87c00a3514c79f787439ca1/src/main/java/com/team1678/frc2024/shooting/ShootingUtil.java#L87-L100",
+      "read": "2026-12-31"
+    },
+    "mech83": {
+      "title": "frc1678/C2024-Public · SpeakerRegression.java lines 32-49",
+      "publisher": "Team 1678 on GitHub",
+      "url": "https://github.com/frc1678/C2024-Public/blob/17e78272e65a6ce4f87c00a3514c79f787439ca1/src/main/java/com/team1678/frc2024/shooting/SpeakerRegression.java#L32-L49",
+      "read": "2026-12-31"
+    },
+    "mech84": {
+      "title": "frc1678/C2024-Public · RegressionMaps.java lines 16-22",
+      "publisher": "Team 1678 on GitHub",
+      "url": "https://github.com/frc1678/C2024-Public/blob/17e78272e65a6ce4f87c00a3514c79f787439ca1/src/main/java/com/team1678/frc2024/shooting/RegressionMaps.java#L16-L22",
+      "read": "2026-12-31"
+    },
+    "mech85": {
+      "title": "frc1678/C2024-Public · ShootingUtil.java lines 87-92",
+      "publisher": "Team 1678 on GitHub",
+      "url": "https://github.com/frc1678/C2024-Public/blob/17e78272e65a6ce4f87c00a3514c79f787439ca1/src/main/java/com/team1678/frc2024/shooting/ShootingUtil.java#L87-L92",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -1413,6 +1473,17 @@
             "s51",
             "s52"
           ]
+        },
+        {
+          "text": "After the first update the pose acceptor rejects translation speed norms above 4 m/s. The norm ignores yaw. Accuracy at the cutoff is unknown.",
+          "value": 4,
+          "unit": "m/s",
+          "basis": "team",
+          "src": [
+            "mech76",
+            "mech77",
+            "mech78"
+          ]
         }
       ],
       "design_types": [
@@ -1444,7 +1515,13 @@
           "facts": [
             5
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "vision-speed-limit",
+            "fact": 7
+          }
+        ]
       }
     },
     {
@@ -1582,6 +1659,15 @@
           "src": [
             "s28"
           ]
+        },
+        {
+          "text": "Hood servo cruise parameter in degrees per second. The 15–62° software bounds do not establish travel or achieved speed.",
+          "value": 200,
+          "unit": "deg/s",
+          "basis": "team",
+          "src": [
+            "mech79"
+          ]
         }
       ],
       "solves": [
@@ -1625,7 +1711,13 @@
             0,
             4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "angular-speed-limit",
+            "fact": 5
+          }
+        ]
       }
     },
     {
@@ -1664,6 +1756,83 @@
           "src": [
             "s60"
           ]
+        },
+        {
+          "text": "Speaker hood calibration at 2 m. This is the table angle before any other corrections. The hood angle need not equal note exit angle.",
+          "value": 45,
+          "unit": "deg",
+          "basis": "team",
+          "src": [
+            "mech80",
+            "mech81",
+            "mech82"
+          ]
+        },
+        {
+          "text": "Speaker hood calibration at 4 m before other corrections. Check target reference and hood zero.",
+          "value": 29.5,
+          "unit": "deg",
+          "basis": "team",
+          "src": [
+            "mech80",
+            "mech81",
+            "mech82"
+          ]
+        },
+        {
+          "text": "Speaker hood calibration at 6 m before other corrections. Launch angle and hit rate remain unknown.",
+          "value": 22,
+          "unit": "deg",
+          "basis": "team",
+          "src": [
+            "mech80",
+            "mech81",
+            "mech82"
+          ]
+        },
+        {
+          "text": "Speaker map target at every half meter from 2 to 5.5 m. Code flags the RPM table for revision. No measured speed or score is implied.",
+          "value": 5400,
+          "unit": "rpm",
+          "basis": "team",
+          "src": [
+            "mech83",
+            "mech84",
+            "mech85"
+          ]
+        },
+        {
+          "text": "Speaker map target at 6 m. Code flags the RPM table for revision. No loaded trace.",
+          "value": 6000,
+          "unit": "rpm",
+          "basis": "team",
+          "src": [
+            "mech83",
+            "mech84",
+            "mech85"
+          ]
+        },
+        {
+          "text": "Speaker map target at 6.5 and 7 m. Code flags the RPM table for revision. Reachability is unknown.",
+          "value": 7000,
+          "unit": "rpm",
+          "basis": "team",
+          "src": [
+            "mech83",
+            "mech84",
+            "mech85"
+          ]
+        },
+        {
+          "text": "Speaker map target at 7.5 m. Code flags the RPM table for revision. Reachability is unknown.",
+          "value": 8000,
+          "unit": "rpm",
+          "basis": "team",
+          "src": [
+            "mech83",
+            "mech84",
+            "mech85"
+          ]
         }
       ],
       "cost": [
@@ -1691,7 +1860,37 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "joint-angle-command",
+            "fact": 3
+          },
+          {
+            "id": "joint-angle-command",
+            "fact": 4
+          },
+          {
+            "id": "joint-angle-command",
+            "fact": 5
+          },
+          {
+            "id": "shooter-rpm-command",
+            "fact": 6
+          },
+          {
+            "id": "shooter-rpm-command",
+            "fact": 7
+          },
+          {
+            "id": "shooter-rpm-command",
+            "fact": 8
+          },
+          {
+            "id": "shooter-rpm-command",
+            "fact": 9
+          }
+        ]
       }
     },
     {

@@ -149,6 +149,12 @@
       "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java",
       "publisher": "WPILib",
       "read": "2026-12-29"
+    },
+    "swingReview": {
+      "title": "2022 team 118 — Team 118 Robonauts 2022 · climb",
+      "url": "https://www.youtube.com/watch?v=qQX1eJFwlHA&t=113s",
+      "publisher": "Robonauts 118",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -2145,6 +2151,15 @@
           "src": [
             "s23"
           ]
+        },
+        {
+          "text": "About 0.53 s of playback. In the wooden rig test the white bumper midpoint starts rising out of the low swing at 1:55.55 and reaches the next crest beneath the left support at 1:56.08. This loaded swing excludes settling and cannot establish the instant of hook lock. Allow ±0.1 s for frame selection and perspective. Editing speed is unknown.",
+          "basis": "observer",
+          "src": [
+            "swingReview"
+          ],
+          "value": 0.53,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -2170,7 +2185,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 2
+          }
+        ]
       }
     },
     {

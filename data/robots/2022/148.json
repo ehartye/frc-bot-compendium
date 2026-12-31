@@ -89,6 +89,24 @@
       "url": "https://www.youtube.com/watch?v=tVhXE8RNocU&t=79s",
       "publisher": "Robowranglers",
       "read": "2026-12-31"
+    },
+    "action14": {
+      "title": "2022 · Constants.java L212-215",
+      "url": "https://github.com/Team148/FRC-2022/blob/85e8e35ea87a2b87ee59afb20156d5b6f0a9d441/148/src/main/java/frc/Constants.java#L212-L215",
+      "publisher": "Team 148",
+      "read": "2026-12-31"
+    },
+    "action15": {
+      "title": "2022 · Swerve.java L487-490",
+      "url": "https://github.com/Team148/FRC-2022/blob/85e8e35ea87a2b87ee59afb20156d5b6f0a9d441/148/src/main/java/frc/subsystems/Swerve.java#L487-L490",
+      "publisher": "Team 148",
+      "read": "2026-12-31"
+    },
+    "action16": {
+      "title": "2022 · DriveMotionPlanner.java L207-212",
+      "url": "https://github.com/Team148/FRC-2022/blob/85e8e35ea87a2b87ee59afb20156d5b6f0a9d441/148/src/main/java/frc/DriveMotionPlanner.java#L207-L212",
+      "publisher": "Team 148",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -209,6 +227,17 @@
           "src": [
             "s12"
           ]
+        },
+        {
+          "text": "Unit drive vector scale in swerve velocity mode. The path planner normalizes its velocity by the same value. Individual module target, with chassis speed under load unknown.",
+          "basis": "inference",
+          "src": [
+            "action14",
+            "action15",
+            "action16"
+          ],
+          "value": 200,
+          "unit": "in/s"
         }
       ],
       "cost": [
@@ -228,7 +257,13 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "linear-speed-command",
+            "fact": 3
+          }
+        ]
       }
     },
     {

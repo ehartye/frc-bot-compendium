@@ -113,6 +113,42 @@
       "title": "Match 13 (R5) - 2023 FIRST Championship - Curie Division presented by Rockwell Automation · Intake",
       "url": "https://www.youtube.com/watch?v=ntWNDah7gbI&t=7s",
       "read": "2026-12-30"
+    },
+    "mech19": {
+      "title": "FRC5727/2023_ChargedUp · Constants.java lines 117-120",
+      "publisher": "Team 5727 on GitHub",
+      "url": "https://github.com/FRC5727/2023_ChargedUp/blob/6a15844f2fb14179519ccbe10b2bedeb7d4d5512/src/main/java/frc/robot/Constants.java#L117-L120",
+      "read": "2026-12-31"
+    },
+    "mech20": {
+      "title": "FRC5727/2023_ChargedUp · Swerve.java lines 58-73",
+      "publisher": "Team 5727 on GitHub",
+      "url": "https://github.com/FRC5727/2023_ChargedUp/blob/6a15844f2fb14179519ccbe10b2bedeb7d4d5512/src/main/java/frc/robot/subsystems/Swerve.java#L58-L73",
+      "read": "2026-12-31"
+    },
+    "mech21": {
+      "title": "FRC5727/2023_ChargedUp · AutoBalanceCommand.java lines 21-27",
+      "publisher": "Team 5727 on GitHub",
+      "url": "https://github.com/FRC5727/2023_ChargedUp/blob/6a15844f2fb14179519ccbe10b2bedeb7d4d5512/src/main/java/frc/robot/commands/AutoBalanceCommand.java#L21-L27",
+      "read": "2026-12-31"
+    },
+    "mech22": {
+      "title": "FRC5727/2023_ChargedUp · AutoBalanceCommand.java lines 44-65",
+      "publisher": "Team 5727 on GitHub",
+      "url": "https://github.com/FRC5727/2023_ChargedUp/blob/6a15844f2fb14179519ccbe10b2bedeb7d4d5512/src/main/java/frc/robot/commands/AutoBalanceCommand.java#L44-L65",
+      "read": "2026-12-31"
+    },
+    "mech23": {
+      "title": "FRC5727/2023_ChargedUp · AutoBalanceCommand.java lines 21-35",
+      "publisher": "Team 5727 on GitHub",
+      "url": "https://github.com/FRC5727/2023_ChargedUp/blob/6a15844f2fb14179519ccbe10b2bedeb7d4d5512/src/main/java/frc/robot/commands/AutoBalanceCommand.java#L21-L35",
+      "read": "2026-12-31"
+    },
+    "mech24": {
+      "title": "Qualification 100 - 2023 FIRST Championship - Curie Division presented by Rockwell Automation",
+      "publisher": "FIRSTRoboticsCompetition",
+      "url": "https://www.youtube.com/watch?v=PfbiC1LrU_g&t=8s",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -633,6 +669,25 @@
           "src": [
             "s3"
           ]
+        },
+        {
+          "text": "Wheel desaturation limit. Constants still carries a tuning TODO, and achieved speed is unknown.",
+          "value": 4.5,
+          "unit": "m/s",
+          "basis": "team",
+          "src": [
+            "mech19",
+            "mech20"
+          ]
+        },
+        {
+          "text": "About 0.23 s of playback. Curie Q100 lower right inset, blue 5727 first backs off the cone grid near 8.48 s. The tag behind the mast is fully exposed at 8.71 s. Allow ±0.10 s for perspective and first motion.",
+          "value": 0.23,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "mech24"
+          ]
         }
       ],
       "cost": [
@@ -674,7 +729,17 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "linear-speed-limit",
+            "fact": 4
+          },
+          {
+            "id": "playback-clearance-time",
+            "fact": 5
+          }
+        ]
       }
     },
     {
@@ -729,6 +794,26 @@
           "src": [
             "s13"
           ]
+        },
+        {
+          "text": "AutoBalance requests this magnitude opposite the pitch sign before switching to PID inside 8°. Pausing can suppress motion.",
+          "value": 0.5,
+          "unit": "m/s",
+          "basis": "team",
+          "src": [
+            "mech21",
+            "mech22"
+          ]
+        },
+        {
+          "text": "AutoBalance pitch PID target tolerance around level. The pause state also affects motion.",
+          "value": 2.5,
+          "unit": "deg",
+          "basis": "team",
+          "src": [
+            "mech23",
+            "mech22"
+          ]
         }
       ],
       "design_types": [],
@@ -739,7 +824,17 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "linear-speed-command",
+            "fact": 4
+          },
+          {
+            "id": "tilt-tolerance",
+            "fact": 5
+          }
+        ]
       }
     }
   ],

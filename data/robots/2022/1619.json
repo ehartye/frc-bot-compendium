@@ -101,6 +101,54 @@
       "url": "https://www.youtube.com/watch?v=n00526sB2JI&t=30s",
       "publisher": "Up-A-Creek Robotics",
       "read": "2026-12-31"
+    },
+    "action16": {
+      "title": "2022 · states.yaml L55-70",
+      "url": "https://github.com/Team1619/2022_Public/blob/3f15aeaa7db4f6c21b706c469c6003f4ef3dc54b/2022-frc-compbot/src/main/resources/states.yaml#L55-L70",
+      "publisher": "Team 1619",
+      "read": "2026-12-31"
+    },
+    "action17": {
+      "title": "2022 · Collector_States.java L42-51",
+      "url": "https://github.com/Team1619/2022_Public/blob/3f15aeaa7db4f6c21b706c469c6003f4ef3dc54b/2022-frc-compbot/src/main/java/org/team1619/behavior/Collector_States.java#L42-L51",
+      "publisher": "Team 1619",
+      "read": "2026-12-31"
+    },
+    "talon": {
+      "title": "1619 · Talon.java",
+      "url": "https://github.com/Team1619/2022_Public/blob/3f15aeaa7db4f6c21b706c469c6003f4ef3dc54b/frc-hardware/src/main/java/org/team1619/models/outputs/numeric/Talon.java#L64",
+      "publisher": "Team 1619",
+      "read": "2026-12-31"
+    },
+    "talonRobot": {
+      "title": "1619 · RobotTalon.java",
+      "url": "https://github.com/Team1619/2022_Public/blob/3f15aeaa7db4f6c21b706c469c6003f4ef3dc54b/frc-hardware/src/main/java/org/team1619/models/outputs/numeric/robot/RobotTalon.java#L123-L125",
+      "publisher": "Team 1619",
+      "read": "2026-12-31"
+    },
+    "action20": {
+      "title": "2022 · robot-configuration.yaml L167-168",
+      "url": "https://github.com/Team1619/2022_Public/blob/3f15aeaa7db4f6c21b706c469c6003f4ef3dc54b/2022-frc-compbot/src/main/resources/robot-configuration.yaml#L167-L168",
+      "publisher": "Team 1619",
+      "read": "2026-12-31"
+    },
+    "action21": {
+      "title": "2022 · Drivetrain_Swerve.java L128-130",
+      "url": "https://github.com/Team1619/2022_Public/blob/3f15aeaa7db4f6c21b706c469c6003f4ef3dc54b/2022-frc-compbot/src/main/java/org/team1619/behavior/Drivetrain_Swerve.java#L128-L130",
+      "publisher": "Team 1619",
+      "read": "2026-12-31"
+    },
+    "action22": {
+      "title": "2022 · BaseSwerve.java L206-208",
+      "url": "https://github.com/Team1619/2022_Public/blob/3f15aeaa7db4f6c21b706c469c6003f4ef3dc54b/2022-frc-compbot/src/main/java/org/team1619/behavior/BaseSwerve.java#L206-L208",
+      "publisher": "Team 1619",
+      "read": "2026-12-31"
+    },
+    "action23": {
+      "title": "2022 · output-numerics.yaml L12-17",
+      "url": "https://github.com/Team1619/2022_Public/blob/3f15aeaa7db4f6c21b706c469c6003f4ef3dc54b/2022-frc-compbot/src/main/resources/output-numerics.yaml#L12-L17",
+      "publisher": "Team 1619",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -221,6 +269,34 @@
           "src": [
             "s15"
           ]
+        },
+        {
+          "text": "Normal mode on the competition robot at unit module demand. The FX velocity command divides inches per second by 0.000898 inches per tick and by ten for ticks per 100 ms. Wheel slip and calibration error are unknown.",
+          "basis": "inference",
+          "src": [
+            "action20",
+            "action21",
+            "action22",
+            "action23",
+            "talon",
+            "talonRobot"
+          ],
+          "value": 180,
+          "unit": "in/s"
+        },
+        {
+          "text": "Slow mode on the competition robot at unit module demand. The FX velocity command divides inches per second by 0.000898 inches per tick and by ten for ticks per 100 ms. Wheel slip and calibration error are unknown.",
+          "basis": "inference",
+          "src": [
+            "action20",
+            "action21",
+            "action22",
+            "action23",
+            "talon",
+            "talonRobot"
+          ],
+          "value": 20,
+          "unit": "in/s"
         }
       ],
       "design_types": [
@@ -238,7 +314,17 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "linear-speed-command",
+            "fact": 2
+          },
+          {
+            "id": "linear-speed-command",
+            "fact": 3
+          }
+        ]
       }
     },
     {
@@ -281,6 +367,16 @@
           "src": [
             "s8"
           ]
+        },
+        {
+          "text": "Competition robot collect state. The roller controller sends 0.75 in percent mode while extended. Ejection uses the opposite sign.",
+          "basis": "inference",
+          "src": [
+            "action16",
+            "action17"
+          ],
+          "value": 75,
+          "unit": "%"
         }
       ],
       "design_types": [],
@@ -291,7 +387,13 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-duty-command",
+            "fact": 3
+          }
+        ]
       }
     },
     {

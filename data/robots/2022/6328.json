@@ -401,6 +401,30 @@
       "url": "https://github.com/Mechanical-Advantage/RobotCode2022/blob/422866cc2bca6434aeef52874537bddad0f9a7f2/src/main/java/frc/robot/subsystems/feeder/Feeder.java#L387-L398",
       "publisher": "Team 6328",
       "read": "2026-12-31"
+    },
+    "action66": {
+      "title": "2022 · RunIntake.java L89-91",
+      "url": "https://github.com/Mechanical-Advantage/RobotCode2022/blob/422866cc2bca6434aeef52874537bddad0f9a7f2/src/main/java/frc/robot/commands/RunIntake.java#L89-L91",
+      "publisher": "Team 6328",
+      "read": "2026-12-31"
+    },
+    "action67": {
+      "title": "2022 · RunIntake.java L152",
+      "url": "https://github.com/Mechanical-Advantage/RobotCode2022/blob/422866cc2bca6434aeef52874537bddad0f9a7f2/src/main/java/frc/robot/commands/RunIntake.java#L152",
+      "publisher": "Team 6328",
+      "read": "2026-12-31"
+    },
+    "action68": {
+      "title": "2022 · Intake.java L31",
+      "url": "https://github.com/Mechanical-Advantage/RobotCode2022/blob/422866cc2bca6434aeef52874537bddad0f9a7f2/src/main/java/frc/robot/subsystems/intake/Intake.java#L31",
+      "publisher": "Team 6328",
+      "read": "2026-12-31"
+    },
+    "action69": {
+      "title": "2022 · RunIntake.java L156",
+      "url": "https://github.com/Mechanical-Advantage/RobotCode2022/blob/422866cc2bca6434aeef52874537bddad0f9a7f2/src/main/java/frc/robot/commands/RunIntake.java#L156",
+      "publisher": "Team 6328",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -774,6 +798,28 @@
           ],
           "value": 0.09,
           "unit": "in"
+        },
+        {
+          "text": "BACKWARDS intake state with default tuning. Magnitude of −0.75 × 12 V. The motor controller and battery can limit delivery.",
+          "basis": "inference",
+          "src": [
+            "action66",
+            "action67",
+            "action68"
+          ],
+          "value": 9,
+          "unit": "V"
+        },
+        {
+          "text": "BACKWARDS_SLOW intake state with default tuning. Magnitude of −0.45 × 12 V. The motor controller and battery can limit delivery.",
+          "basis": "inference",
+          "src": [
+            "action66",
+            "action69",
+            "action68"
+          ],
+          "value": 5.4,
+          "unit": "V"
         }
       ],
       "design_types": [
@@ -816,7 +862,17 @@
           "facts": [
             5
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-voltage-command",
+            "fact": 6
+          },
+          {
+            "id": "roller-voltage-command",
+            "fact": 7
+          }
+        ]
       }
     },
     {

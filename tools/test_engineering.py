@@ -14,7 +14,12 @@ class EngineeringTest(unittest.TestCase):
     def test_metric_resolves_to_numeric_cited_fact_after_solves(self):
         e = list(examples(self.robot, seasons()[2022]))[1]
         self.assertEqual(e["claims"][0]["part"], "solves")
-        [metric] = e["engineering"]["metrics"]
+        metric, command = e["engineering"]["metrics"]
+        setting = [c for c in e["claims"] if c["part"] == "fact"][command["fact"]]
+        self.assertEqual((command["id"], setting["value"], setting["unit"], setting["basis"]),
+                         ("roller-motor-rpm-command", 11000, "rpm", "inference"))
+        self.assertEqual(setting["sources"], [self.robot["sources"][k]["url"]
+                                              for k in ("action36", "action37", "action38")])
         fact = [c for c in e["claims"] if c["part"] == "fact"][metric["fact"]]
         self.assertEqual((metric["id"], fact["value"], fact["unit"]), ("pickup-rotation", 90, "deg"))
         self.assertEqual(fact["sources"], [self.robot["sources"]["s6"]["url"]])

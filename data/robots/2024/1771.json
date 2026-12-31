@@ -65,6 +65,12 @@
       "title": "Qualification 24 - 2024 FIRST Championship - Daly Division sponsored by Qualcomm · Chameleon climber",
       "publisher": "FIRSTRoboticsCompetition",
       "read": "2026-12-31"
+    },
+    "mech11": {
+      "title": "Qualification Match 14 - 2024 PCH District - Gwinnett Event",
+      "publisher": "Georgia FRC",
+      "url": "https://www.youtube.com/watch?v=wtljHREIG9I&t=41s",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -186,6 +192,15 @@
           "src": [
             "s3"
           ]
+        },
+        {
+          "text": "About 0.37 s of playback. In Gwinnett Q14 blue 1771 starts backing away from the amp around 41.44 s. The left edge of the numbered bumper meets the white speaker wedge in projection at 41.81 s. Allow ±0.10 s for perspective, yaw and first motion.",
+          "value": 0.37,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "mech11"
+          ]
         }
       ],
       "design_types": [
@@ -203,7 +218,13 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-clearance-time",
+            "fact": 3
+          }
+        ]
       }
     },
     {

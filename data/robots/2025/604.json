@@ -203,6 +203,12 @@
       "title": "ScoreCoralCommand.java L463-476 (2025-public, 2025-06-04)",
       "publisher": "frc604",
       "read": "2026-12-31"
+    },
+    "mech34": {
+      "title": "frc604/2025-public · GripperSubsystem.java lines 173-184",
+      "publisher": "Team 604 on GitHub",
+      "url": "https://github.com/frc604/2025-public/blob/f178f14f165da90f894d02db1130c483b80241e3/FRC-2025/src/main/java/frc/robot/subsystems/GripperSubsystem.java#L173-L184",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -1910,6 +1916,15 @@
           "src": [
             "s15"
           ]
+        },
+        {
+          "text": "Algae possession clears after the timer exceeds this duration. Either roller above −80 rad/s resets it. Sampling and actual release delay are unknown.",
+          "value": 0.5,
+          "unit": "s",
+          "basis": "team",
+          "src": [
+            "mech34"
+          ]
         }
       ],
       "cost": [
@@ -1936,7 +1951,13 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "possession-clear-delay",
+            "fact": 3
+          }
+        ]
       }
     }
   ],

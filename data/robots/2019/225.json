@@ -29,6 +29,12 @@
       "url": "https://www.youtube.com/watch?v=bBeuRN34ozk",
       "publisher": "TechFire 225",
       "read": "2026-12-28"
+    },
+    "swingReview": {
+      "title": "2019 Fire & Ice · deploy",
+      "url": "https://www.youtube.com/watch?v=bBeuRN34ozk&t=95s",
+      "publisher": "TechFire 225",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -165,6 +171,15 @@
           "src": [
             "s4"
           ]
+        },
+        {
+          "text": "About 0.97 s of playback. On the empty manipulator the silver outer wrist starts folding forward at 1:37.13 and reaches the low open pickup angle at 1:38.10 before the cargo pile. The robot is driving throughout. Allow ±0.14 s for frame selection and perspective. Editing speed is unknown.",
+          "basis": "observer",
+          "src": [
+            "swingReview"
+          ],
+          "value": 0.97,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -207,6 +222,10 @@
           {
             "id": "plate-thickness",
             "fact": 1
+          },
+          {
+            "id": "playback-deploy-time",
+            "fact": 3
           }
         ],
         "evidence": {

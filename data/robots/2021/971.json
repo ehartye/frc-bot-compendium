@@ -89,6 +89,24 @@
       "url": "https://github.com/frc971/971-Robot-Code/commit/3840ada0ed8795865785bc98aa40827d6e5aefc5",
       "publisher": "Team 971",
       "read": "2026-12-31"
+    },
+    "fallback": {
+      "title": "2021 AutoNav revision · autonomous_actor.cc L123-L135",
+      "url": "https://github.com/frc971/971-Robot-Code/blob/3840ada0ed8795865785bc98aa40827d6e5aefc5/y2020/actors/autonomous_actor.cc#L123-L135",
+      "publisher": "Team 971",
+      "read": "2026-12-31"
+    },
+    "profile": {
+      "title": "2021 AutoNav revision · autonomous_actor.cc L270-L283",
+      "url": "https://github.com/frc971/971-Robot-Code/blob/3840ada0ed8795865785bc98aa40827d6e5aefc5/y2020/actors/autonomous_actor.cc#L270-L283",
+      "publisher": "Team 971",
+      "read": "2026-12-31"
+    },
+    "schema": {
+      "title": "2021 AutoNav revision · drivetrain_goal.fbs L33-L43",
+      "url": "https://github.com/frc971/971-Robot-Code/blob/3840ada0ed8795865785bc98aa40827d6e5aefc5/frc971/control_loops/drivetrain/drivetrain_goal.fbs#L33-L43",
+      "publisher": "Team 971",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -142,6 +160,17 @@
           "src": [
             "s3"
           ]
+        },
+        {
+          "text": "In the April 2021 AutoNav revision, the fallback one-metre DriveFwd profile caps forward speed with the first argument to MakeProfileParametersT. Selected only when all named modes are off. Actual course speed remains unknown.",
+          "basis": "inference",
+          "src": [
+            "fallback",
+            "profile",
+            "schema"
+          ],
+          "value": 0.3,
+          "unit": "m/s"
         }
       ],
       "pieces": [],
@@ -164,7 +193,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "linear-speed-limit",
+            "fact": 2
+          }
+        ]
       }
     },
     {

@@ -107,6 +107,66 @@
       "publisher": "YouTube",
       "url": "https://www.youtube.com/watch?v=g7N1Je1avWc&t=98s",
       "read": "2026-12-31"
+    },
+    "mech18": {
+      "title": "FRC3683/Dave2025Public · constants.java lines 140-145",
+      "publisher": "Team 3683 on GitHub",
+      "url": "https://github.com/FRC3683/Dave2025Public/blob/b8b9553c38198e7e83ea89805cfef6d19700268a/src/main/java/frc/robot/constants.java#L140-L145",
+      "read": "2026-12-31"
+    },
+    "mech19": {
+      "title": "FRC3683/Dave2025Public · constants.java lines 156-170",
+      "publisher": "Team 3683 on GitHub",
+      "url": "https://github.com/FRC3683/Dave2025Public/blob/b8b9553c38198e7e83ea89805cfef6d19700268a/src/main/java/frc/robot/constants.java#L156-L170",
+      "read": "2026-12-31"
+    },
+    "mech20": {
+      "title": "FRC3683/Dave2025Public · swerve.java lines 476-493",
+      "publisher": "Team 3683 on GitHub",
+      "url": "https://github.com/FRC3683/Dave2025Public/blob/b8b9553c38198e7e83ea89805cfef6d19700268a/src/main/java/frc/robot/subsystems/swerve.java#L476-L493",
+      "read": "2026-12-31"
+    },
+    "mech21": {
+      "title": "FRC3683/Dave2025Public · constants.java lines 126-133",
+      "publisher": "Team 3683 on GitHub",
+      "url": "https://github.com/FRC3683/Dave2025Public/blob/b8b9553c38198e7e83ea89805cfef6d19700268a/src/main/java/frc/robot/constants.java#L126-L133",
+      "read": "2026-12-31"
+    },
+    "mech22": {
+      "title": "FRC3683/Dave2025Public · commands.java lines 17-25",
+      "publisher": "Team 3683 on GitHub",
+      "url": "https://github.com/FRC3683/Dave2025Public/blob/b8b9553c38198e7e83ea89805cfef6d19700268a/src/main/java/frc/robot/commands/commands.java#L17-L25",
+      "read": "2026-12-31"
+    },
+    "mech23": {
+      "title": "FRC3683/Dave2025Public · ramp.java lines 127-130",
+      "publisher": "Team 3683 on GitHub",
+      "url": "https://github.com/FRC3683/Dave2025Public/blob/b8b9553c38198e7e83ea89805cfef6d19700268a/src/main/java/frc/robot/subsystems/ramp.java#L127-L130",
+      "read": "2026-12-31"
+    },
+    "mech24": {
+      "title": "FRC3683/Dave2025Public · climb.java lines 97-104",
+      "publisher": "Team 3683 on GitHub",
+      "url": "https://github.com/FRC3683/Dave2025Public/blob/b8b9553c38198e7e83ea89805cfef6d19700268a/src/main/java/frc/robot/subsystems/climb.java#L97-L104",
+      "read": "2026-12-31"
+    },
+    "mech25": {
+      "title": "FRC3683/Dave2025Public · autos.java lines 85-115",
+      "publisher": "Team 3683 on GitHub",
+      "url": "https://github.com/FRC3683/Dave2025Public/blob/b8b9553c38198e7e83ea89805cfef6d19700268a/src/main/java/frc/robot/commands/autos.java#L85-L115",
+      "read": "2026-12-31"
+    },
+    "mech26": {
+      "title": "FRC3683/Dave2025Public · autos.java lines 127-140",
+      "publisher": "Team 3683 on GitHub",
+      "url": "https://github.com/FRC3683/Dave2025Public/blob/b8b9553c38198e7e83ea89805cfef6d19700268a/src/main/java/frc/robot/commands/autos.java#L127-L140",
+      "read": "2026-12-31"
+    },
+    "mech27": {
+      "title": "FRC3683/Dave2025Public · swerve.java lines 476-494",
+      "publisher": "Team 3683 on GitHub",
+      "url": "https://github.com/FRC3683/Dave2025Public/blob/b8b9553c38198e7e83ea89805cfef6d19700268a/src/main/java/frc/robot/subsystems/swerve.java#L476-L494",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -269,6 +329,27 @@
           "src": [
             "s6"
           ]
+        },
+        {
+          "text": "Configured free speed for the selected MK4i L2. Check wheel size and motor version. The drive cap uses 95% of this nominal value.",
+          "value": 15,
+          "unit": "ft/s",
+          "basis": "team",
+          "src": [
+            "mech18",
+            "mech19"
+          ]
+        },
+        {
+          "text": "Computed speed limit of 15 ft/s × 0.95 for the selected MK4i L2. Actual carpet speed is unknown.",
+          "value": 14.25,
+          "unit": "ft/s",
+          "basis": "inference",
+          "src": [
+            "mech18",
+            "mech19",
+            "mech20"
+          ]
         }
       ],
       "design_types": [
@@ -284,6 +365,14 @@
           {
             "id": "robot-weight",
             "fact": 1
+          },
+          {
+            "id": "free-speed",
+            "fact": 4
+          },
+          {
+            "id": "linear-speed-limit",
+            "fact": 5
           }
         ],
         "evidence": {
@@ -384,6 +473,17 @@
           "src": [
             "s10"
           ]
+        },
+        {
+          "text": "Coral intake ramp VelocityVoltage request, 40 × 4/3 rotations per second × 60. Verify sensor scaling before inferring roller speed.",
+          "value": 3200,
+          "unit": "rpm",
+          "basis": "inference",
+          "src": [
+            "mech21",
+            "mech22",
+            "mech23"
+          ]
         }
       ],
       "design_types": [],
@@ -410,7 +510,13 @@
           "facts": [
             6
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-motor-rpm-command",
+            "fact": 7
+          }
+        ]
       }
     },
     {
@@ -691,6 +797,15 @@
           "src": [
             "s8"
           ]
+        },
+        {
+          "text": "Competition climber tap command requests +0.6 motor duty with a 0.35 s timeout. This is a short actuation, distinct from a full climb.",
+          "value": 60,
+          "unit": "%",
+          "basis": "team",
+          "src": [
+            "mech24"
+          ]
         }
       ],
       "design_types": [],
@@ -709,7 +824,13 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "output-duty-command",
+            "fact": 1
+          }
+        ]
       }
     },
     {
@@ -747,6 +868,17 @@
           "src": [
             "s10"
           ]
+        },
+        {
+          "text": "Red barge autonomous station approaches terminate at or inside the radial tolerance. This is the strafe command condition. Final error and coral count are unknown.",
+          "value": 0.07,
+          "unit": "m",
+          "basis": "team",
+          "src": [
+            "mech25",
+            "mech26",
+            "mech27"
+          ]
         }
       ],
       "design_types": [],
@@ -757,7 +889,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "alignment-tolerance",
+            "fact": 2
+          }
+        ]
       }
     }
   ],

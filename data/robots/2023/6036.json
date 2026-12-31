@@ -167,6 +167,36 @@
       "title": "Control.java L82-100 (FRC-2023-Public, 2024-10-06)",
       "publisher": "team6036",
       "read": "2026-12-31"
+    },
+    "mech28": {
+      "title": "team6036/FRC-2023-Public · SwerveConstants.java lines 30-32",
+      "publisher": "Team 6036 on GitHub",
+      "url": "https://github.com/team6036/FRC-2023-Public/blob/f4baeacce475c035ce5e5e2b49c55a9880847a90/src/main/java/com/peninsula/frc2023/config/SwerveConstants.java#L30-L32",
+      "read": "2026-12-31"
+    },
+    "mech29": {
+      "title": "team6036/FRC-2023-Public · BalanceController.java lines 32-39",
+      "publisher": "Team 6036 on GitHub",
+      "url": "https://github.com/team6036/FRC-2023-Public/blob/f4baeacce475c035ce5e5e2b49c55a9880847a90/src/main/java/com/peninsula/frc2023/subsystems/controllers/drive/BalanceController.java#L32-L39",
+      "read": "2026-12-31"
+    },
+    "mech30": {
+      "title": "team6036/FRC-2023-Public · CONE_SUBSTATION_to_CUBE_PICK.json lines 1-3",
+      "publisher": "Team 6036 on GitHub",
+      "url": "https://github.com/team6036/FRC-2023-Public/blob/f4baeacce475c035ce5e5e2b49c55a9880847a90/arm-opt/paths/CONE_SUBSTATION_to_CUBE_PICK.json#L1-L3",
+      "read": "2026-12-31"
+    },
+    "mech31": {
+      "title": "team6036/FRC-2023-Public · solve.py lines 25-30",
+      "publisher": "Team 6036 on GitHub",
+      "url": "https://github.com/team6036/FRC-2023-Public/blob/f4baeacce475c035ce5e5e2b49c55a9880847a90/arm-opt/solve.py#L25-L30",
+      "read": "2026-12-31"
+    },
+    "mech32": {
+      "title": "team6036/FRC-2023-Public · TrajectoryReader.java lines 18-23",
+      "publisher": "Team 6036 on GitHub",
+      "url": "https://github.com/team6036/FRC-2023-Public/blob/f4baeacce475c035ce5e5e2b49c55a9880847a90/src/main/java/com/peninsula/frc2023/util/TrajectoryReader.java#L18-L23",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -268,6 +298,16 @@
             "s21",
             "s1"
           ]
+        },
+        {
+          "text": "Normal teleop translation scale. Boost changes the setting. Wheel slip and actual ground speed are unknown.",
+          "value": 4.5,
+          "unit": "m/s",
+          "basis": "team",
+          "src": [
+            "mech28",
+            "mech29"
+          ]
         }
       ],
       "design_types": [
@@ -285,7 +325,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "linear-speed-limit",
+            "fact": 2
+          }
+        ]
       }
     },
     {
@@ -1261,6 +1307,17 @@
           "src": [
             "s12"
           ]
+        },
+        {
+          "text": "CONE_SUBSTATION to CUBE_PICK nominal arm sample interval, rounded from dt in the stored solution. Solver divides duration by 30. Scheduler timing is independent.",
+          "value": 0.022420735,
+          "unit": "s",
+          "basis": "team",
+          "src": [
+            "mech30",
+            "mech31",
+            "mech32"
+          ]
         }
       ],
       "design_types": [],
@@ -1271,7 +1328,13 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "path-step-period",
+            "fact": 4
+          }
+        ]
       }
     },
     {

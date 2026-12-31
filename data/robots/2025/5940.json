@@ -143,6 +143,24 @@
       "title": "GammaTunerConstants.java L96-L107 (2025-Public)",
       "publisher": "BREAD5940",
       "read": "2026-12-29"
+    },
+    "mech24": {
+      "title": "BREAD5940/2025-Public · Intake.java lines 138-142",
+      "publisher": "Team 5940 on GitHub",
+      "url": "https://github.com/BREAD5940/2025-Public/blob/b2bc1b5aa8d618fdc8a9eba3f2543d48cc522962/src/main/java/frc/robot/subsystems/intake/Intake.java#L138-L142",
+      "read": "2026-12-31"
+    },
+    "mech25": {
+      "title": "BREAD5940/2025-Public · Intake.java lines 339-345",
+      "publisher": "Team 5940 on GitHub",
+      "url": "https://github.com/BREAD5940/2025-Public/blob/b2bc1b5aa8d618fdc8a9eba3f2543d48cc522962/src/main/java/frc/robot/subsystems/intake/Intake.java#L339-L345",
+      "read": "2026-12-31"
+    },
+    "mech26": {
+      "title": "BREAD5940/2025-Public · Intake.java lines 456-458",
+      "publisher": "Team 5940 on GitHub",
+      "url": "https://github.com/BREAD5940/2025-Public/blob/b2bc1b5aa8d618fdc8a9eba3f2543d48cc522962/src/main/java/frc/robot/subsystems/intake/Intake.java#L456-L458",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -407,6 +425,17 @@
           "src": [
             "s16"
           ]
+        },
+        {
+          "text": "L1 intake default is +0.9 duty. It can be tuned independently of normal intake. Loaded speed is unknown.",
+          "value": 90,
+          "unit": "%",
+          "basis": "team",
+          "src": [
+            "mech24",
+            "mech25",
+            "mech26"
+          ]
         }
       ],
       "cost": [
@@ -463,7 +492,13 @@
           "facts": [
             7
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-duty-command",
+            "fact": 9
+          }
+        ]
       }
     },
     {

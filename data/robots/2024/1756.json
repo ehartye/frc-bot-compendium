@@ -83,6 +83,18 @@
       "url": "https://www.youtube.com/watch?v=Vnbv20qEBwQ&t=457s",
       "publisher": "FUN Robotics Network",
       "read": "2026-12-31"
+    },
+    "mech14": {
+      "title": "FRC1756-Argos/2024-Robot · intake_command.cpp lines 29-53",
+      "publisher": "Team 1756 on GitHub",
+      "url": "https://github.com/FRC1756-Argos/2024-Robot/blob/c37c2d8ae7d5ce037514892027049dc97bc0e776/src/main/cpp/commands/intake_command.cpp#L29-L53",
+      "read": "2026-12-31"
+    },
+    "mech15": {
+      "title": "FRC1756-Argos/2024-Robot · intake_subsystem.cpp lines 28-33",
+      "publisher": "Team 1756 on GitHub",
+      "url": "https://github.com/FRC1756-Argos/2024-Robot/blob/c37c2d8ae7d5ce037514892027049dc97bc0e776/src/main/cpp/subsystems/intake_subsystem.cpp#L28-L33",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -263,6 +275,16 @@
           "src": [
             "s11"
           ]
+        },
+        {
+          "text": "While the note sensor is active the intake command asks for +0.5 PercentOutput on the primary motor. Speed under compression is unknown.",
+          "value": 50,
+          "unit": "%",
+          "basis": "team",
+          "src": [
+            "mech14",
+            "mech15"
+          ]
         }
       ],
       "design_types": [
@@ -288,7 +310,13 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-duty-command",
+            "fact": 4
+          }
+        ]
       }
     },
     {

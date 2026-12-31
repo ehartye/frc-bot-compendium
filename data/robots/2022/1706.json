@@ -221,6 +221,90 @@
       "url": "https://github.com/rr1706/2022-Main/blob/9f72c3ec5e64c61344845051c57035b0f7320a54/src/main/java/frc/robot/subsystems/Limelight.java#L83-L94",
       "publisher": "Team 1706",
       "read": "2026-12-31"
+    },
+    "action36": {
+      "title": "2022 · Constants.java L203-210",
+      "url": "https://github.com/rr1706/2022-Main/blob/9f72c3ec5e64c61344845051c57035b0f7320a54/src/main/java/frc/robot/Constants.java#L203-L210",
+      "publisher": "Team 1706",
+      "read": "2026-12-31"
+    },
+    "action37": {
+      "title": "2022 · RunIntake.java L24",
+      "url": "https://github.com/rr1706/2022-Main/blob/9f72c3ec5e64c61344845051c57035b0f7320a54/src/main/java/frc/robot/commands/Intakes/RunIntake.java#L24",
+      "publisher": "Team 1706",
+      "read": "2026-12-31"
+    },
+    "action38": {
+      "title": "2022 · Intake.java L29-46",
+      "url": "https://github.com/rr1706/2022-Main/blob/9f72c3ec5e64c61344845051c57035b0f7320a54/src/main/java/frc/robot/subsystems/Intake.java#L29-L46",
+      "publisher": "Team 1706",
+      "read": "2026-12-31"
+    },
+    "action39": {
+      "title": "2022 · SmartFeed.java L87-117",
+      "url": "https://github.com/rr1706/2022-Main/blob/9f72c3ec5e64c61344845051c57035b0f7320a54/src/main/java/frc/robot/commands/Elevator/SmartFeed.java#L87-L117",
+      "publisher": "Team 1706",
+      "read": "2026-12-31"
+    },
+    "action40": {
+      "title": "2022 · Constants.java L214-223",
+      "url": "https://github.com/rr1706/2022-Main/blob/9f72c3ec5e64c61344845051c57035b0f7320a54/src/main/java/frc/robot/Constants.java#L214-L223",
+      "publisher": "Team 1706",
+      "read": "2026-12-31"
+    },
+    "action41": {
+      "title": "2022 · Elevator.java L27-41",
+      "url": "https://github.com/rr1706/2022-Main/blob/9f72c3ec5e64c61344845051c57035b0f7320a54/src/main/java/frc/robot/subsystems/Elevator.java#L27-L41",
+      "publisher": "Team 1706",
+      "read": "2026-12-31"
+    },
+    "action42": {
+      "title": "2022 · IndexElevator.java L51-62",
+      "url": "https://github.com/rr1706/2022-Main/blob/9f72c3ec5e64c61344845051c57035b0f7320a54/src/main/java/frc/robot/commands/Elevator/IndexElevator.java#L51-L62",
+      "publisher": "Team 1706",
+      "read": "2026-12-31"
+    },
+    "action43": {
+      "title": "2022 · Constants.java L278-281",
+      "url": "https://github.com/rr1706/2022-Main/blob/9f72c3ec5e64c61344845051c57035b0f7320a54/src/main/java/frc/robot/Constants.java#L278-L281",
+      "publisher": "Team 1706",
+      "read": "2026-12-31"
+    },
+    "action44": {
+      "title": "2022 · ShootAtHangar.java L36",
+      "url": "https://github.com/rr1706/2022-Main/blob/9f72c3ec5e64c61344845051c57035b0f7320a54/src/main/java/frc/robot/commands/TurretedShooter/ShootAtHangar.java#L36",
+      "publisher": "Team 1706",
+      "read": "2026-12-31"
+    },
+    "action45": {
+      "title": "2022 · Shooter.java L49-69",
+      "url": "https://github.com/rr1706/2022-Main/blob/9f72c3ec5e64c61344845051c57035b0f7320a54/src/main/java/frc/robot/subsystems/Shooter.java#L49-L69",
+      "publisher": "Team 1706",
+      "read": "2026-12-31"
+    },
+    "action46": {
+      "title": "2022 · Constants.java L271-273",
+      "url": "https://github.com/rr1706/2022-Main/blob/9f72c3ec5e64c61344845051c57035b0f7320a54/src/main/java/frc/robot/Constants.java#L271-L273",
+      "publisher": "Team 1706",
+      "read": "2026-12-31"
+    },
+    "action47": {
+      "title": "2022 · Shooter.java L49",
+      "url": "https://github.com/rr1706/2022-Main/blob/9f72c3ec5e64c61344845051c57035b0f7320a54/src/main/java/frc/robot/subsystems/Shooter.java#L49",
+      "publisher": "Team 1706",
+      "read": "2026-12-31"
+    },
+    "action48": {
+      "title": "2022 · Constants.java L226-229",
+      "url": "https://github.com/rr1706/2022-Main/blob/9f72c3ec5e64c61344845051c57035b0f7320a54/src/main/java/frc/robot/Constants.java#L226-L229",
+      "publisher": "Team 1706",
+      "read": "2026-12-31"
+    },
+    "action49": {
+      "title": "2022 · Turret.java L111-112",
+      "url": "https://github.com/rr1706/2022-Main/blob/9f72c3ec5e64c61344845051c57035b0f7320a54/src/main/java/frc/robot/subsystems/Turret.java#L111-L112",
+      "publisher": "Team 1706",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -486,6 +570,17 @@
             "s34",
             "s14"
           ]
+        },
+        {
+          "text": "RunIntake uses Spark MAX velocity control. Assumes default brushless encoder rpm and unchanged conversion. Gear ratio, attainable speed and ball speed are unknown.",
+          "basis": "inference",
+          "src": [
+            "action36",
+            "action37",
+            "action38"
+          ],
+          "value": 11000,
+          "unit": "rpm"
         }
       ],
       "design_types": [
@@ -536,6 +631,10 @@
           {
             "id": "pickup-rotation",
             "fact": 0
+          },
+          {
+            "id": "roller-motor-rpm-command",
+            "fact": 4
           }
         ],
         "failures": [
@@ -606,6 +705,26 @@
           "src": [
             "s6"
           ]
+        },
+        {
+          "text": "SmartFeed waits 0.140 s from the top sensor before color evaluation allows feeding. Readiness checks can extend this delay.",
+          "basis": "team",
+          "src": [
+            "action39"
+          ],
+          "value": 140,
+          "unit": "ms"
+        },
+        {
+          "text": "IndexElevator runs the top stage with a Spark MAX velocity request. Assumes the default brushless encoder velocity unit. No conversion to belt speed.",
+          "basis": "inference",
+          "src": [
+            "action40",
+            "action41",
+            "action42"
+          ],
+          "value": 10000,
+          "unit": "rpm"
         }
       ],
       "design_types": [
@@ -623,7 +742,17 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "feed-delay",
+            "fact": 4
+          },
+          {
+            "id": "roller-motor-rpm-command",
+            "fact": 5
+          }
+        ]
       }
     },
     {
@@ -675,6 +804,16 @@
           "src": [
             "s6"
           ]
+        },
+        {
+          "text": "The atDesiredAngle check accepts absolute error up to 2 × 0.0349 rad, about four degrees. Separate from the camera tracking check.",
+          "basis": "team",
+          "src": [
+            "action48",
+            "action49"
+          ],
+          "value": 0.0698,
+          "unit": "rad"
         }
       ],
       "design_types": [
@@ -710,7 +849,13 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "turret-tolerance",
+            "fact": 4
+          }
+        ]
       }
     },
     {
@@ -825,6 +970,36 @@
           "src": [
             "s27"
           ]
+        },
+        {
+          "text": "Hangar shot reference in ShootAtHangar. The closed loop may exhibit speed error.",
+          "basis": "inference",
+          "src": [
+            "action43",
+            "action44",
+            "action45"
+          ],
+          "value": 1200,
+          "unit": "rpm"
+        },
+        {
+          "text": "PID speed error tolerance used by the shooter controller. This acceptance setting cannot establish actual speed variation.",
+          "basis": "team",
+          "src": [
+            "action46",
+            "action47"
+          ],
+          "value": 200,
+          "unit": "rpm"
+        },
+        {
+          "text": "About 89.19% from the team count of 33 makes in 33 + 4 teleop attempts in one match. Excludes autonomous. Scouting definitions and match conditions limit comparison.",
+          "basis": "team",
+          "src": [
+            "s25"
+          ],
+          "value": 89.19,
+          "unit": "%"
         }
       ],
       "design_types": [
@@ -850,7 +1025,21 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "shooter-rpm-command",
+            "fact": 5
+          },
+          {
+            "id": "shooter-tolerance",
+            "fact": 6
+          },
+          {
+            "id": "scoring-success",
+            "fact": 7
+          }
+        ]
       }
     },
     {

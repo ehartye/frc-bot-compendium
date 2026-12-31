@@ -275,6 +275,36 @@
       "title": "FRC 2910, 2022 Robot Testing 2_27_22 · Intake",
       "url": "https://www.youtube.com/watch?v=G1mpWFiLv7M&t=29s",
       "read": "2026-12-30"
+    },
+    "sdsL3": {
+      "title": "Swerve library 1.1.0 · MK4 and MK4i L3 drive factors",
+      "url": "https://github.com/SwerveDriveSpecialties/swerve-lib/blob/777d5c524e80c0c356bd795c1528da7f25e109a6/src/main/java/com/swervedrivespecialties/swervelib/SdsModuleConfigurations.java#L33-L64",
+      "publisher": "Swerve Drive Specialties",
+      "read": "2026-12-31"
+    },
+    "action46": {
+      "title": "2022 · DrivetrainSubsystem.java L38-41",
+      "url": "https://github.com/FRCTeam2910/2022CompetitionRobot/blob/151cb50dc6d2101a1a6226ce6500c4c1158f9e67/src/main/java/org/frcteam2910/c2022/subsystems/DrivetrainSubsystem.java#L38-L41",
+      "publisher": "Team 2910",
+      "read": "2026-12-31"
+    },
+    "action47": {
+      "title": "2022 · DrivetrainSubsystem.java L90-102",
+      "url": "https://github.com/FRCTeam2910/2022CompetitionRobot/blob/151cb50dc6d2101a1a6226ce6500c4c1158f9e67/src/main/java/org/frcteam2910/c2022/subsystems/DrivetrainSubsystem.java#L90-L102",
+      "publisher": "Team 2910",
+      "read": "2026-12-31"
+    },
+    "action48": {
+      "title": "2022 · DrivetrainSubsystem.java L214-216",
+      "url": "https://github.com/FRCTeam2910/2022CompetitionRobot/blob/151cb50dc6d2101a1a6226ce6500c4c1158f9e67/src/main/java/org/frcteam2910/c2022/subsystems/DrivetrainSubsystem.java#L214-L216",
+      "publisher": "Team 2910",
+      "read": "2026-12-31"
+    },
+    "action49": {
+      "title": "2022 · SdsSwerveLib.json L1-14",
+      "url": "https://github.com/FRCTeam2910/2022CompetitionRobot/blob/151cb50dc6d2101a1a6226ce6500c4c1158f9e67/vendordeps/SdsSwerveLib.json#L1-L14",
+      "publisher": "Team 2910",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -501,6 +531,19 @@
           "src": [
             "s10"
           ]
+        },
+        {
+          "text": "Ideal unloaded estimate using the team wheel desaturation formula. The MK4 L3 factors match those for MK4i L3 in version 1.1.0. Use 6380 rpm ÷ 60 × (14/50)(28/16)(15/45) × π × 0.10033 m. Sag, drag and tread wear are omitted.",
+          "basis": "inference",
+          "src": [
+            "action46",
+            "action47",
+            "action48",
+            "action49",
+            "sdsL3"
+          ],
+          "value": 5.474254,
+          "unit": "m/s"
         }
       ],
       "design_types": [
@@ -516,6 +559,10 @@
           {
             "id": "robot-weight",
             "fact": 3
+          },
+          {
+            "id": "free-speed",
+            "fact": 6
           }
         ],
         "evidence": {

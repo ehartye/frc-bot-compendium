@@ -245,6 +245,54 @@
       "title": "2026 team 1768 — Nightshift reveal video · 4-Bar Intake",
       "url": "https://www.youtube.com/watch?v=nvv9AfdpOD4&t=15s",
       "read": "2026-12-31"
+    },
+    "mech41": {
+      "title": "Nashoba-Robotics/2026NashobaRobotics · TunerConstants.java lines 77-79",
+      "publisher": "Team 1768 on GitHub",
+      "url": "https://github.com/Nashoba-Robotics/2026NashobaRobotics/blob/a5ed8b4dc20c851c750da72f90bad9e612e8436e/src/main/java/frc/robot/subsystems/drive/generated/TunerConstants.java#L77-L79",
+      "read": "2026-12-31"
+    },
+    "mech42": {
+      "title": "Nashoba-Robotics/2026NashobaRobotics · TunerConstants.java lines 119-123",
+      "publisher": "Team 1768 on GitHub",
+      "url": "https://github.com/Nashoba-Robotics/2026NashobaRobotics/blob/a5ed8b4dc20c851c750da72f90bad9e612e8436e/src/main/java/frc/robot/subsystems/drive/generated/TunerConstants.java#L119-L123",
+      "read": "2026-12-31"
+    },
+    "mech43": {
+      "title": "Nashoba-Robotics/2026NashobaRobotics · Presets.java lines 52-57",
+      "publisher": "Team 1768 on GitHub",
+      "url": "https://github.com/Nashoba-Robotics/2026NashobaRobotics/blob/a5ed8b4dc20c851c750da72f90bad9e612e8436e/src/main/java/frc/robot/Presets.java#L52-L57",
+      "read": "2026-12-31"
+    },
+    "mech44": {
+      "title": "Nashoba-Robotics/2026NashobaRobotics · RobotContainer.java lines 351-357",
+      "publisher": "Team 1768 on GitHub",
+      "url": "https://github.com/Nashoba-Robotics/2026NashobaRobotics/blob/a5ed8b4dc20c851c750da72f90bad9e612e8436e/src/main/java/frc/robot/RobotContainer.java#L351-L357",
+      "read": "2026-12-31"
+    },
+    "mech45": {
+      "title": "Nashoba-Robotics/2026NashobaRobotics · EntryRollerIOTalonFX.java lines 46-46",
+      "publisher": "Team 1768 on GitHub",
+      "url": "https://github.com/Nashoba-Robotics/2026NashobaRobotics/blob/a5ed8b4dc20c851c750da72f90bad9e612e8436e/src/main/java/frc/robot/subsystems/entryroller/EntryRollerIOTalonFX.java#L46-L46",
+      "read": "2026-12-31"
+    },
+    "mech46": {
+      "title": "Nashoba-Robotics/2026NashobaRobotics · EntryRollerIOTalonFX.java lines 106-109",
+      "publisher": "Team 1768 on GitHub",
+      "url": "https://github.com/Nashoba-Robotics/2026NashobaRobotics/blob/a5ed8b4dc20c851c750da72f90bad9e612e8436e/src/main/java/frc/robot/subsystems/entryroller/EntryRollerIOTalonFX.java#L106-L109",
+      "read": "2026-12-31"
+    },
+    "mech47": {
+      "title": "Nashoba-Robotics/2026NashobaRobotics · Constants.java lines 66-69",
+      "publisher": "Team 1768 on GitHub",
+      "url": "https://github.com/Nashoba-Robotics/2026NashobaRobotics/blob/a5ed8b4dc20c851c750da72f90bad9e612e8436e/src/main/java/frc/robot/Constants.java#L66-L69",
+      "read": "2026-12-31"
+    },
+    "mech48": {
+      "title": "Nashoba-Robotics/2026NashobaRobotics · Hood.java lines 50-55",
+      "publisher": "Team 1768 on GitHub",
+      "url": "https://github.com/Nashoba-Robotics/2026NashobaRobotics/blob/a5ed8b4dc20c851c750da72f90bad9e612e8436e/src/main/java/frc/robot/subsystems/hood/Hood.java#L50-L55",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -373,6 +421,16 @@
             "s33",
             "s4"
           ]
+        },
+        {
+          "text": "Nominal 12 V free speed from the swerve tuner configuration. No loaded test is implied.",
+          "value": 4.75,
+          "unit": "m/s",
+          "basis": "team",
+          "src": [
+            "mech41",
+            "mech42"
+          ]
         }
       ],
       "design_types": [
@@ -390,7 +448,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "free-speed",
+            "fact": 2
+          }
+        ]
       }
     },
     {
@@ -879,6 +943,18 @@
             "s24",
             "s25"
           ]
+        },
+        {
+          "text": "Entry roller feed default, 275 rad/s × 60/(2π), rounded. The controller uses a sensor to mechanism ratio. Tuning and load affect actual speed.",
+          "value": 2626.06,
+          "unit": "rpm",
+          "basis": "inference",
+          "src": [
+            "mech43",
+            "mech44",
+            "mech45",
+            "mech46"
+          ]
         }
       ],
       "cost": [
@@ -905,7 +981,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-rpm-command",
+            "fact": 3
+          }
+        ]
       }
     },
     {
@@ -1085,6 +1167,16 @@
           "src": [
             "s29"
           ]
+        },
+        {
+          "text": "Hood at-setpoint check compares position setpoint with reported rotor position in radians using this tunable default. Verify physical angle calibration.",
+          "value": 1,
+          "unit": "deg",
+          "basis": "team",
+          "src": [
+            "mech47",
+            "mech48"
+          ]
         }
       ],
       "design_types": [
@@ -1110,7 +1202,13 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "joint-tolerance",
+            "fact": 4
+          }
+        ]
       }
     },
     {

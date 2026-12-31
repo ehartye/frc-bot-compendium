@@ -125,6 +125,18 @@
       "url": "https://github.com/bear-metal-2046/robot-2026/blob/ef8e30c78d67df11b230cfce70db41a8ccf46436/src/main/java/org/tahomarobotics/robot/shooter/ShooterSubsystem.java#L121-L155",
       "publisher": "Team 2046",
       "read": "2026-12-31"
+    },
+    "mech21": {
+      "title": "bear-metal-2046/robot-2026 · ChassisConstants.java lines 111-115",
+      "publisher": "Team 2046 on GitHub",
+      "url": "https://github.com/bear-metal-2046/robot-2026/blob/6bae153dfce394199b16b54d94132e9fbbfba5aa/src/main/java/org/tahomarobotics/robot/chassis/ChassisConstants.java#L111-L115",
+      "read": "2026-12-31"
+    },
+    "mech22": {
+      "title": "bear-metal-2046/robot-2026 · Chassis.java lines 109-114",
+      "publisher": "Team 2046 on GitHub",
+      "url": "https://github.com/bear-metal-2046/robot-2026/blob/6bae153dfce394199b16b54d94132e9fbbfba5aa/src/main/java/org/tahomarobotics/robot/chassis/Chassis.java#L109-L114",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -299,6 +311,16 @@
           "src": [
             "s18"
           ]
+        },
+        {
+          "text": "Chassis turn input scale of 2 rev/s × 360 degrees/rev. Wheel desaturation can reduce achieved yaw rate.",
+          "value": 720,
+          "unit": "deg/s",
+          "basis": "inference",
+          "src": [
+            "mech21",
+            "mech22"
+          ]
         }
       ],
       "design_types": [
@@ -316,7 +338,13 @@
           "facts": [
             4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "angular-speed-limit",
+            "fact": 5
+          }
+        ]
       }
     },
     {

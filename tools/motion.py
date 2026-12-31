@@ -22,6 +22,10 @@ COMMANDS = {
     "linear-speed-command": LIMITS["linear-speed-limit"],
     "lift-height-command": ("m", LENGTH),
     "angular-speed-command": LIMITS["angular-speed-limit"],
+    "drive-duty-command": ("%", {"%": 1}),
+    "output-duty-command": ("%", {"%": 1}),
+    "joint-angle-command": ("deg", ANGLE),
+    "shooter-rpm-command": ("rpm", {"rpm": 1, "RPM": 1}),
     "roller-duty-command": ("%", {"%": 1}),
     "roller-voltage-command": ("V", {"V": 1}),
     "roller-motor-rpm-command": ("rpm", {"rpm": 1}),
@@ -46,6 +50,23 @@ CONTROL_METRICS = {
     "log-heading-tolerance": ("deg", {**ANGLE, "rad": 180/math.pi}),
     "log-shoot-window-cutoff": ("s", {"s": 1, "ms": .001}),
     "camera-startup-wait": ("s", {"s": 1, "ms": .001}),
+    "shooter-tolerance": ("rpm", {"rpm": 1, "RPM": 1}),
+    "feed-delay": ("s", {"s": 1, "ms": .001}),
+    "joint-tolerance": ("deg", ANGLE),
+    "joint-error-limit": ("deg", ANGLE),
+    "climb-success": ("%", {"%": 1}),
+    "cycle-time-saved": ("s", {"s": 1, "ms": .001}),
+    "auto-time-saved": ("s", {"s": 1, "ms": .001}),
+    "brownouts-per-match-limit": ("events/match", {"events/match": 1}),
+    "motor-rpm-limit": ("rpm", {"rpm": 1, "RPM": 1}),
+    "current-trigger": ("A", {"A": 1}),
+    "sensor-debounce": ("s", {"s": 1, "ms": .001}),
+    "filter-reset-count": ("updates", {"updates": 1}),
+    "possession-clear-delay": ("s", {"s": 1, "ms": .001}),
+    "vision-speed-limit": LIMITS["linear-speed-limit"],
+    "pickups-per-match": ("pieces/match", {"pieces/match": 1}),
+    "playback-turn-time": ("s", {"s": 1, "ms": .001}),
+    "retraction-force": ("N", {"N": 1, "lbf": 4.4482216152605}),
     "alignment-tolerance": ("m", LENGTH),
     "heading-tolerance": ("deg", {**ANGLE, "rad": 180/math.pi}),
     "alignment-dwell": ("s", {"s": 1, "ms": .001}),
@@ -80,18 +101,23 @@ CONTROL_METRICS = {
 CONTROL_BOUNDS = {
     key for key in CONTROL_METRICS
     if key.endswith(("-limit", "-cutoff")) or key.startswith(("vision-calibration-", "simulated-angle-"))
-    or key == "simulated-speed-margin"
+    or key in ("simulated-speed-margin", "filter-reset-count", "current-trigger")
 }
 CONTROL_LABELS = {
     **dict.fromkeys(CONTROL_METRICS, "Setting"),
     **dict.fromkeys(("log-heading-tolerance", "log-shoot-window-cutoff"), "Log criterion"),
     **dict.fromkeys(("shot-window-energy", "shot-flywheel-share", "shot-feeder-share",
                      "shot-hopper-share", "shuttling-energy-increase"), "Reported"),
+    "pickups-per-match": "Reported",
+    **dict.fromkeys(COMMANDS, "Command"),
+    "retraction-force": "Reported",
     "shot-simulation-step": "Simulation",
     **{key: "Simulation" for key in CONTROL_METRICS if key.startswith("simulated-")},
     **dict.fromkeys(("sensor-loop-period", "linear-speed-limit"), "Setting"),
     **dict.fromkeys(("path-planning-time-saved", "approach-time-saved", "localization-error",
                      "scoring-success"), "Reported"),
+    **dict.fromkeys(("joint-error-limit", "climb-success", "cycle-time-saved", "auto-time-saved",
+                     "brownouts-per-match-limit"), "Reported"),
     "pickup-position-allowance": "Allowance",
     "zeroing-window-half-angle": "Allowance",
 }
@@ -139,6 +165,7 @@ PERFORMANCE = {
     "roller-speed": ("m/s", {"m/s": 1, "ft/s": .3048}),
     "angle-travel": ("deg", ANGLE),
 }
+CONTROL_LABELS.update({key: "Playback" for key in PERFORMANCE if key.startswith("playback-")})
 FACTORS = {
     **{key: factors for key, (_, factors) in PERFORMANCE.items()},
     **{f"{key}-{end}": PERFORMANCE[key][1]
@@ -206,6 +233,7 @@ def requirements(args):
             "playback-line-time": "Playback seconds only. Match line, heading and bumper dimensions. Perspective and retiming affect apparent transit.",
             "playback-clearance-time": "Playback seconds only. Match withdrawal and separation landmarks. Check perspective and retiming.",
             "playback-descent-time": "Playback seconds only. Match platform height, pitch and leveling landmarks. Check perspective and retiming.",
+            **{key: compendium.ENGINEERING["metrics"][key] for key in ("joint-angle-command", "shooter-rpm-command")},
             "lift-height-command": "Requested lift position only. Match the encoder zero and stage before comparing. Stroke and achieved height remain unknown.",
             **dict.fromkeys(ESTIMATES, "Ideal unloaded estimate only. Verify motor version, voltage and gearing. Measure speed under load."),
             **dict.fromkeys(LIMITS, "Software limit. Verify the selected mode and actual speed under load."),
@@ -299,9 +327,13 @@ def measurements(example, motion):
         bound = key.endswith(("-min", "-max")) or re.search(
             r"\b(under|less than|at most|at least|up to|over|more than)\b", fact["text"], re.I)
         if motion == "performance":
+            # Controller names and operating conditions are not numeric limits.
+            description = fact["text"]
+            if key in COMMANDS:
+                description = re.sub(r"\b(?:spark max|under (?:load|compression))\b", "", description, flags=re.I)
             bound = key in ESTIMATES or key in LIMITS or key in CONTROL_BOUNDS or key.endswith(("-min", "-max")) or re.search(
-                r"\b(under|less than|at most|at least|up to|(?<!-)over|more than|maximum|max|top speed|"
-                r"each way|either side|each direction|both directions|below|fastest|free speed)\b", fact["text"], re.I)
+                r"\b(under|less than|at most|at least|lower bound|up to|(?<!-)over|more than|maximum|max|top speed|"
+                r"each way|either side|each direction|both directions|below|fastest|free speed)\b", description, re.I)
         approximate = re.search(r"\b(?:about|roughly|approx\w*|estimate\w*)\b|~", fact["text"], re.I)
         if field in ("hopper-capacity", "localization-error"):
             approximate = approximate or re.search(r"\baround\b", fact["text"], re.I)

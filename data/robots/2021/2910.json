@@ -53,6 +53,24 @@
       "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java",
       "publisher": "WPILib",
       "read": "2026-12-29"
+    },
+    "action8": {
+      "title": "2021 · AutonomousTrajectories.java L53-69",
+      "url": "https://github.com/FRCTeam2910/2021CompetitionRobot/blob/5fabbff6814a8fa71ef614f691342847ad885bf5/src/main/java/org/frcteam2910/c2020/util/AutonomousTrajectories.java#L53-L69",
+      "publisher": "Team 2910",
+      "read": "2026-12-31"
+    },
+    "action9": {
+      "title": "2021 · DrivetrainSubsystem.java L108",
+      "url": "https://github.com/FRCTeam2910/2021CompetitionRobot/blob/5fabbff6814a8fa71ef614f691342847ad885bf5/src/main/java/org/frcteam2910/c2020/subsystems/DrivetrainSubsystem.java#L108",
+      "publisher": "Team 2910",
+      "read": "2026-12-31"
+    },
+    "action10": {
+      "title": "2021 · DrivetrainSubsystem.java L244",
+      "url": "https://github.com/FRCTeam2910/2021CompetitionRobot/blob/5fabbff6814a8fa71ef614f691342847ad885bf5/src/main/java/org/frcteam2910/c2020/subsystems/DrivetrainSubsystem.java#L244",
+      "publisher": "Team 2910",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -98,6 +116,17 @@
           "src": [
             "s5"
           ]
+        },
+        {
+          "text": "Eight-ball autonomous part two in the 2021 repository uses the slow path limit of 6 × 12 in/s. The module velocities use 39.37008 inches per metre. The archive includes MK4 L4 modules, so this is a path configuration only. Deployment on the MK3 robot is unverified.",
+          "basis": "inference",
+          "src": [
+            "action8",
+            "action9",
+            "action10"
+          ],
+          "value": 72,
+          "unit": "in/s"
         }
       ],
       "pieces": [],
@@ -121,7 +150,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "linear-speed-limit",
+            "fact": 2
+          }
+        ]
       }
     },
     {

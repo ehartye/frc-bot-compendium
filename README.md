@@ -378,6 +378,10 @@ Use the first ID in each row for `motion performance`. Additional `-min` and `-m
 | `roller-diameter` | m | m, ft, in, cm, mm | Diameter of a contact roller. |
 | `roller-reduction` | motor rev/roller rev | motor rev/roller rev | Motor revolutions per contact roller revolution. |
 | `lift-height-command` | m | m, ft, in, cm, mm | Requested lift position relative to the specified zero. Check the encoder and stage before comparing presets. |
+| `drive-duty-command` | % | % | Drive motor duty request magnitude during a named maneuver. Verify mode and direction. |
+| `output-duty-command` | % | % | Non-roller actuator duty request magnitude during a named action. Verify mode and direction. |
+| `joint-angle-command` | deg | deg, degrees | Requested joint angle. Verify zero, offset and mode before comparing. This is independent of projectile exit angle. |
+| `shooter-rpm-command` | rpm | rpm, RPM | Requested shooter speed. Check shaft, mode and calibration revision. Reachability needs a loaded test. |
 | `roller-duty-command` | % | % | Magnitude of a roller motor percent output request. |
 | `roller-voltage-command` | V | V | Magnitude of a roller motor voltage request. |
 | `roller-motor-rpm-command` | rpm | rpm | Motor shaft speed request for a roller drive. |
@@ -423,6 +427,23 @@ Use the first ID in each row for `motion performance`. Additional `-min` and `-m
 | `log-heading-tolerance` | deg | deg, degrees, rad | Heading error threshold used to time alignment in a recorded log. Actual latency remains unknown. |
 | `log-shoot-window-cutoff` | s | s, ms | Shortest completed shooting window retained for log analysis. Check how the script handles an unfinished window. |
 | `camera-startup-wait` | s | s, ms | Programmed delay before camera discovery. Time to first frame and streaming latency require measurements. |
+| `shooter-tolerance` | rpm | rpm, RPM | Allowed shooter speed error for a ready check. Match shaft and operating state. |
+| `feed-delay` | s | s, ms | Programmed wait in a feed sequence. Match trigger and stage before comparing. |
+| `joint-tolerance` | deg | deg, degrees | Allowed angular position error in a joint controller. Check reference axis and state. |
+| `joint-error-limit` | deg | deg, degrees | Reported upper edge of joint position error. Match test pose, load and sample scope. |
+| `climb-success` | % | % | Climb success reported by the team. Check event, attempts and scoring definition. |
+| `cycle-time-saved` | s | s, ms | Reported time saved per cycle. Check the previous mechanism and cycle endpoints. |
+| `auto-time-saved` | s | s, ms | Reported autonomous time saved after a change. Check route, setup and comparison run. |
+| `brownouts-per-match-limit` | events/match | events/match | Reported lower bound on brownouts per match. Check event and battery population. |
+| `motor-rpm-limit` | rpm | rpm, RPM | Motor controller velocity limit in RPM. Verify feedback source, scaling and overrides. |
+| `current-trigger` | A | A | Motor current level for a detector. Check current channel, comparison direction and dwell. |
+| `sensor-debounce` | s | s, ms | Debounce duration for a sensor condition. Actual response also depends on sampling and scheduling. |
+| `filter-reset-count` | updates | updates | Count threshold for resetting a filter. Check comparison direction, consecutiveness and startup allowance. |
+| `possession-clear-delay` | s | s, ms | Sustained sensor condition required to clear possession. Verify reset logic and sample period. |
+| `vision-speed-limit` | m/s | m/s, ft/s, in/s | Robot translation speed cutoff for accepting vision updates. Check frame and startup exceptions. |
+| `pickups-per-match` | pieces/match | pieces/match | Reported average pieces picked up per match. Check sample and repeat handling. This does not establish throughput. |
+| `playback-turn-time` | s | s, ms | Playback time from the first visible chassis rotation to the stated orientation landmark. Check camera motion, retiming and turn arc. |
+| `retraction-force` | N | N, lbf | Reported actuator retraction force. Verify pressure and number of cylinders. Hook load depends on linkage geometry. |
 | `alignment-tolerance` | m | m, ft, in, cm, mm | Controller position tolerance. Match the axis or radial distance, frame and stage. Actual error requires measurement. |
 | `heading-tolerance` | deg | deg, degrees, rad | Chassis heading tolerance setting. Check the sign convention and other release conditions. Actual yaw error is unknown. |
 | `alignment-dwell` | s | s, ms | Required time in the alignment window. Check which axes and mechanisms restart the timer. Approach time is excluded. |

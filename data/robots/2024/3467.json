@@ -299,6 +299,18 @@
       "title": "overrideAngleToNote.java L37 (Skip-5.14-Nocturne, 2024-07-16)",
       "publisher": "WHS-FRC-3467",
       "read": "2026-12-31"
+    },
+    "mech50": {
+      "title": "WHS-FRC-3467/Skip-5.14-Nocturne · Constants.java lines 139-143",
+      "publisher": "Team 3467 on GitHub",
+      "url": "https://github.com/WHS-FRC-3467/Skip-5.14-Nocturne/blob/7b10c8e0278b82250e5a627d608a2c6d3c5903e0/src/main/java/frc/robot/Constants.java#L139-L143",
+      "read": "2026-12-31"
+    },
+    "mech51": {
+      "title": "WHS-FRC-3467/Skip-5.14-Nocturne · IntakeSubsystem.java lines 126-148",
+      "publisher": "Team 3467 on GitHub",
+      "url": "https://github.com/WHS-FRC-3467/Skip-5.14-Nocturne/blob/7b10c8e0278b82250e5a627d608a2c6d3c5903e0/src/main/java/frc/robot/Subsystems/Intake/IntakeSubsystem.java#L126-L148",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -1172,6 +1184,16 @@
           "src": [
             "s28"
           ]
+        },
+        {
+          "text": "Intake command requests +0.5 Talon duty. The forward stage has its own setting. Roller speed under load is unknown.",
+          "value": 50,
+          "unit": "%",
+          "basis": "team",
+          "src": [
+            "mech50",
+            "mech51"
+          ]
         }
       ],
       "design_types": [
@@ -1209,7 +1231,13 @@
           "facts": [
             7
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-duty-command",
+            "fact": 8
+          }
+        ]
       }
     },
     {

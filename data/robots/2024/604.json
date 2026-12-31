@@ -95,6 +95,42 @@
       "title": "Constants.java L305-L307 (2024-public)",
       "publisher": "frc604",
       "read": "2026-12-29"
+    },
+    "mech16": {
+      "title": "frc604/2024-public · Constants.java lines 442-448",
+      "publisher": "Team 604 on GitHub",
+      "url": "https://github.com/frc604/2024-public/blob/31c758308c80be75332c093158b5f338da31a5a3/FRC-2024-NEW/src/main/java/frc/robot/Constants.java#L442-L448",
+      "read": "2026-12-31"
+    },
+    "mech17": {
+      "title": "frc604/2024-public · FollowQuikplan.java lines 210-216",
+      "publisher": "Team 604 on GitHub",
+      "url": "https://github.com/frc604/2024-public/blob/31c758308c80be75332c093158b5f338da31a5a3/FRC-2024-NEW/src/main/java/frc/robot/commands/FollowQuikplan.java#L210-L216",
+      "read": "2026-12-31"
+    },
+    "mech18": {
+      "title": "frc604/2024-public · Constants.java lines 458-461",
+      "publisher": "Team 604 on GitHub",
+      "url": "https://github.com/frc604/2024-public/blob/31c758308c80be75332c093158b5f338da31a5a3/FRC-2024-NEW/src/main/java/frc/robot/Constants.java#L458-L461",
+      "read": "2026-12-31"
+    },
+    "mech19": {
+      "title": "frc604/2024-public · AutoAim.java lines 278-285",
+      "publisher": "Team 604 on GitHub",
+      "url": "https://github.com/frc604/2024-public/blob/31c758308c80be75332c093158b5f338da31a5a3/FRC-2024-NEW/src/main/java/frc/robot/commands/AutoAim.java#L278-L285",
+      "read": "2026-12-31"
+    },
+    "mech20": {
+      "title": "frc604/2024-public · particle_filter.py lines 71-74",
+      "publisher": "Team 604 on GitHub",
+      "url": "https://github.com/frc604/2024-public/blob/31c758308c80be75332c093158b5f338da31a5a3/FRC-2024-NEW/offboard/quixpf/particle_filter.py#L71-L74",
+      "read": "2026-12-31"
+    },
+    "mech21": {
+      "title": "frc604/2024-public · particle_filter.py lines 278-305",
+      "publisher": "Team 604 on GitHub",
+      "url": "https://github.com/frc604/2024-public/blob/31c758308c80be75332c093158b5f338da31a5a3/FRC-2024-NEW/offboard/quixpf/particle_filter.py#L278-L305",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -407,6 +443,26 @@
           "src": [
             "s9"
           ]
+        },
+        {
+          "text": "Quikplan elevation check for launcher readiness. Angular tracking error is unknown.",
+          "value": 2,
+          "unit": "deg",
+          "basis": "team",
+          "src": [
+            "mech16",
+            "mech17"
+          ]
+        },
+        {
+          "text": "Speaker feed and redirect setpoint magnitude. Convert 300 rad/s × 60/(2π). Confirm wheel calibration before estimating surface speed.",
+          "value": 2864.79,
+          "unit": "rpm",
+          "basis": "inference",
+          "src": [
+            "mech18",
+            "mech19"
+          ]
         }
       ],
       "design_types": [
@@ -424,7 +480,17 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "joint-tolerance",
+            "fact": 4
+          },
+          {
+            "id": "roller-rpm-command",
+            "fact": 5
+          }
+        ]
       }
     },
     {
@@ -594,6 +660,16 @@
           "src": [
             "s9"
           ]
+        },
+        {
+          "text": "Particle filter reinitializes after more than ten consecutive bad measurements and more than 30 measurement updates since initialization. This gives the strict threshold, independent of frame rate.",
+          "value": 10,
+          "unit": "updates",
+          "basis": "team",
+          "src": [
+            "mech20",
+            "mech21"
+          ]
         }
       ],
       "design_types": [],
@@ -604,7 +680,13 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "filter-reset-count",
+            "fact": 3
+          }
+        ]
       }
     },
     {

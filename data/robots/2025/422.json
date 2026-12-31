@@ -143,6 +143,24 @@
       "title": "Qualification 18 - 2025 FIRST Championship - Newton Division · Opening coral lift",
       "url": "https://www.youtube.com/watch?v=S_wzvfLN-_8&t=7s",
       "read": "2026-12-30"
+    },
+    "mech24": {
+      "title": "team422/FRC-25 · Constants.java lines 346-346",
+      "publisher": "Team 422 on GitHub",
+      "url": "https://github.com/team422/FRC-25/blob/63a48d4bc7f322a17d7716f3711b2d7a16efa481/src/main/java/frc/robot/Constants.java#L346-L346",
+      "read": "2026-12-31"
+    },
+    "mech25": {
+      "title": "team422/FRC-25 · AprilTagVision.java lines 195-208",
+      "publisher": "Team 422 on GitHub",
+      "url": "https://github.com/team422/FRC-25/blob/63a48d4bc7f322a17d7716f3711b2d7a16efa481/src/main/java/frc/robot/subsystems/aprilTagVision/AprilTagVision.java#L195-L208",
+      "read": "2026-12-31"
+    },
+    "mech26": {
+      "title": "team422/FRC-25 · AprilTagVision.java lines 246-251",
+      "publisher": "Team 422 on GitHub",
+      "url": "https://github.com/team422/FRC-25/blob/63a48d4bc7f322a17d7716f3711b2d7a16efa481/src/main/java/frc/robot/subsystems/aprilTagVision/AprilTagVision.java#L246-L251",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -397,6 +415,25 @@
           "src": [
             "s12"
           ]
+        },
+        {
+          "text": "Two-pose branch accepts a candidate pair only if one error is strictly less than 0.4 times the other, then checks height. This is a ratio of errors.",
+          "value": 0.4,
+          "unit": "ratio",
+          "basis": "team",
+          "src": [
+            "mech24",
+            "mech25"
+          ]
+        },
+        {
+          "text": "Skip robot poses when absolute pitch plus absolute roll exceeds this angle. This is a combined tilt filter.",
+          "value": 20,
+          "unit": "deg",
+          "basis": "team",
+          "src": [
+            "mech26"
+          ]
         }
       ],
       "cost": [
@@ -424,7 +461,17 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "vision-ambiguity-limit",
+            "fact": 4
+          },
+          {
+            "id": "tilt-tolerance",
+            "fact": 5
+          }
+        ]
       }
     },
     {
@@ -549,6 +596,15 @@
           "src": [
             "s19"
           ]
+        },
+        {
+          "text": "Team-reported lower bound per elimination match at the district championship. Some batteries were borrowed, so individual pack performance is unknown.",
+          "value": 10,
+          "unit": "events/match",
+          "basis": "team",
+          "src": [
+            "s18"
+          ]
         }
       ],
       "design_types": [],
@@ -559,7 +615,13 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "brownouts-per-match-limit",
+            "fact": 2
+          }
+        ]
       }
     },
     {

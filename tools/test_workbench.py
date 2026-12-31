@@ -12,6 +12,15 @@ import workbench
 
 
 class Workbench(unittest.TestCase):
+    def test_mechanism_evidence_categories(self):
+        for metric in motion.COMMANDS:
+            self.assertEqual(self.db["metrics"][metric]["category"], "Command")
+        for metric in motion.PERFORMANCE:
+            if metric.startswith("playback-"):
+                self.assertEqual(self.db["metrics"][metric]["category"], "Playback")
+        self.assertEqual(self.db["metrics"]["climb-success"]["category"], "Reported")
+        self.assertEqual(self.db["metrics"]["sensor-debounce"]["category"], "Setting")
+
     @classmethod
     def setUpClass(cls):
         cls.db = workbench.catalog(build_site.EXAMPLES, build_site.SS)

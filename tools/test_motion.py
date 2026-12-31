@@ -11,6 +11,16 @@ import motion
 
 
 class MotionTest(unittest.TestCase):
+    def test_controller_name_and_load_are_not_command_bounds(self):
+        for text, bound in [("Spark MAX velocity request. Speed under load unknown.", False),
+                            ("Speed under compression is unknown.", False),
+                            ("Spark MAX maximum request", True), ("Under 1000 rpm", True)]:
+            with self.subTest(text=text):
+                key = "roller-motor-rpm-command"
+                fact = dict(text=text, part="fact", basis="team", unit="rpm", value=1000)
+                e = dict(engineering=dict(metrics=[dict(id=key, fact=0)]), claims=[fact])
+                self.assertEqual(motion.measurements(e, "performance")[key][0]["endpoint_or_bound"], bound)
+
     def test_cad_provenance_and_tolerance(self):
         cad = dict(sha256="a"*64, member="models/test.glb", locator="node 4",
                    frame="scene axes", method="vertex span", limit="mesh only")

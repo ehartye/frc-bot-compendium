@@ -47,6 +47,42 @@
       "title": "Einstein 1 - 2019 FIRST Championship - Houston · Hatch deployment",
       "url": "https://www.youtube.com/watch?v=EvEmLI0Yz20&t=8s",
       "read": "2026-12-30"
+    },
+    "poses": {
+      "title": "2019 · superstructure.h L24-36",
+      "url": "https://github.com/frc1678/robot-code-public/blob/9ed60edd4d7fb960dadf455bb8abec6e89908122/c2019/subsystems/superstructure/superstructure.h#L24-L36",
+      "publisher": "Citrus Circuits",
+      "read": "2026-12-31"
+    },
+    "scores": {
+      "title": "2019 · superstructure.cpp L428-438",
+      "url": "https://github.com/frc1678/robot-code-public/blob/9ed60edd4d7fb960dadf455bb8abec6e89908122/c2019/subsystems/superstructure/superstructure.cpp#L428-L438",
+      "publisher": "Citrus Circuits",
+      "read": "2026-12-31"
+    },
+    "encoder": {
+      "title": "2019 · superstructure_interface.cpp L6-9",
+      "url": "https://github.com/frc1678/robot-code-public/blob/9ed60edd4d7fb960dadf455bb8abec6e89908122/c2019/interfaces/superstructure_interface.cpp#L6-L9",
+      "publisher": "Citrus Circuits",
+      "read": "2026-12-31"
+    },
+    "cruise": {
+      "title": "2019 · superstructure_interface.cpp L32-35",
+      "url": "https://github.com/frc1678/robot-code-public/blob/9ed60edd4d7fb960dadf455bb8abec6e89908122/c2019/interfaces/superstructure_interface.cpp#L32-L35",
+      "publisher": "Citrus Circuits",
+      "read": "2026-12-31"
+    },
+    "config": {
+      "title": "2019 · superstructure_interface.cpp L182-185",
+      "url": "https://github.com/frc1678/robot-code-public/blob/9ed60edd4d7fb960dadf455bb8abec6e89908122/c2019/interfaces/superstructure_interface.cpp#L182-L185",
+      "publisher": "Citrus Circuits",
+      "read": "2026-12-31"
+    },
+    "magic": {
+      "title": "2019 · superstructure_interface.cpp L252-269",
+      "url": "https://github.com/frc1678/robot-code-public/blob/9ed60edd4d7fb960dadf455bb8abec6e89908122/c2019/interfaces/superstructure_interface.cpp#L252-L269",
+      "publisher": "Citrus Circuits",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -100,6 +136,54 @@
           "src": [
             "s6"
           ]
+        },
+        {
+          "text": "Rocket hatch, second level elevator reference. Height relative to the calibrated zero. Wrist interlocks and actual loaded tracking affect the attained position.",
+          "basis": "inference",
+          "src": [
+            "poses",
+            "scores",
+            "encoder",
+            "magic"
+          ],
+          "value": 0.987,
+          "unit": "m"
+        },
+        {
+          "text": "Rocket hatch, third level elevator reference. Height relative to the calibrated zero. Wrist interlocks and actual loaded tracking affect the attained position.",
+          "basis": "inference",
+          "src": [
+            "poses",
+            "scores",
+            "encoder",
+            "magic"
+          ],
+          "value": 1.74,
+          "unit": "m"
+        },
+        {
+          "text": "Elevator Motion Magic cruise setting. Convert 14325 encoder ticks per 100 ms to ticks per second, then multiply by π × 1.25 × 0.0254 × 1.6 metres per 4096 ticks. A short stroke may never reach cruise.",
+          "basis": "inference",
+          "src": [
+            "encoder",
+            "cruise",
+            "config",
+            "magic"
+          ],
+          "value": 5.581466,
+          "unit": "m/s"
+        },
+        {
+          "text": "Wrist Motion Magic cruise setting. The unsigned integer constant truncates 1432.5 to 1432 ticks per 100 ms. Multiply by 10 × 360/(4096 × 2.933) for degrees per second. Actual tracking is unknown.",
+          "basis": "inference",
+          "src": [
+            "encoder",
+            "cruise",
+            "config",
+            "magic"
+          ],
+          "value": 429.114814,
+          "unit": "deg/s"
         }
       ],
       "design_types": [
@@ -145,7 +229,25 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "lift-height-command",
+            "fact": 2
+          },
+          {
+            "id": "lift-height-command",
+            "fact": 3
+          },
+          {
+            "id": "linear-speed-limit",
+            "fact": 4
+          },
+          {
+            "id": "angular-speed-limit",
+            "fact": 5
+          }
+        ]
       }
     },
     {

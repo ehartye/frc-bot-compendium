@@ -377,6 +377,18 @@
       "title": "Superstructure.java L352-373 (2024CompetitionRobot-Public, 2024-05-26)",
       "publisher": "FRCTeam2910",
       "read": "2026-12-31"
+    },
+    "mech63": {
+      "title": "FRCTeam2910/2024CompetitionRobot-Public · FeederSubsystem.java lines 32-34",
+      "publisher": "Team 2910 on GitHub",
+      "url": "https://github.com/FRCTeam2910/2024CompetitionRobot-Public/blob/5ddd175c4fbab9441025789ee2ed669b7933fd37/src/main/java/frc/robot/subsystems/feeder/FeederSubsystem.java#L32-L34",
+      "read": "2026-12-31"
+    },
+    "mech64": {
+      "title": "FRCTeam2910/2024CompetitionRobot-Public · FeederSubsystem.java lines 157-189",
+      "publisher": "Team 2910 on GitHub",
+      "url": "https://github.com/FRCTeam2910/2024CompetitionRobot-Public/blob/5ddd175c4fbab9441025789ee2ed669b7933fd37/src/main/java/frc/robot/subsystems/feeder/FeederSubsystem.java#L157-L189",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -843,6 +855,16 @@
             "s33",
             "s13"
           ]
+        },
+        {
+          "text": "While feeding, the teacup rollers request this voltage magnitude and flip direction with turret orientation. Scoring can stop them at the beam break. Supply sag and loaded speed are unknown.",
+          "value": 12,
+          "unit": "V",
+          "basis": "team",
+          "src": [
+            "mech63",
+            "mech64"
+          ]
         }
       ],
       "cost": [
@@ -876,7 +898,13 @@
           "facts": [
             8
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-voltage-command",
+            "fact": 9
+          }
+        ]
       }
     },
     {

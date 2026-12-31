@@ -407,6 +407,18 @@
       "url": "https://github.com/Team254/FRC-2022-Public/blob/6a24236b37f0fcb75ceb9d5dec767be58ea903c0/src/main/java/com/team254/lib/drivers/PWMColorSensor.java#L26-L53",
       "publisher": "Team 254",
       "read": "2026-12-31"
+    },
+    "action67": {
+      "title": "2022 · Serializer.java L17-20",
+      "url": "https://github.com/Team254/FRC-2022-Public/blob/6a24236b37f0fcb75ceb9d5dec767be58ea903c0/src/main/java/com/team254/frc2022/subsystems/Serializer.java#L17-L20",
+      "publisher": "Team 254",
+      "read": "2026-12-31"
+    },
+    "action68": {
+      "title": "2022 · Serializer.java L281-294",
+      "url": "https://github.com/Team254/FRC-2022-Public/blob/6a24236b37f0fcb75ceb9d5dec767be58ea903c0/src/main/java/com/team254/frc2022/subsystems/Serializer.java#L281-L294",
+      "publisher": "Team 254",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -964,6 +976,26 @@
           "src": [
             "s36"
           ]
+        },
+        {
+          "text": "With both banners occupied the shooting offset delays the back feeder by 0.05 s. Empty slots bypass this condition.",
+          "basis": "team",
+          "src": [
+            "action67",
+            "action68"
+          ],
+          "value": 50,
+          "unit": "ms"
+        },
+        {
+          "text": "Shooting checks for more than 0.1 s since the last falling edge before enabling the feeder branch. This cooldown alone does not fix the spacing of shots.",
+          "basis": "team",
+          "src": [
+            "action67",
+            "action68"
+          ],
+          "value": 100,
+          "unit": "ms"
         }
       ],
       "cost": [
@@ -990,7 +1022,17 @@
           "facts": [
             5
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "feed-delay",
+            "fact": 6
+          },
+          {
+            "id": "feed-delay",
+            "fact": 7
+          }
+        ]
       }
     },
     {

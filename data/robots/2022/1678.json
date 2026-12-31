@@ -455,6 +455,24 @@
       "url": "https://github.com/frc1678/C2022-Public/blob/4eed97279ddd93c63f70f0f1ea8be80a3645f683/src/main/java/com/team1678/frc2022/subsystems/Limelight.java#L156-L160",
       "publisher": "Team 1678",
       "read": "2026-12-31"
+    },
+    "action75": {
+      "title": "2022 · Constants.java L267-278",
+      "url": "https://github.com/frc1678/C2022-Public/blob/4eed97279ddd93c63f70f0f1ea8be80a3645f683/src/main/java/com/team1678/frc2022/Constants.java#L267-L278",
+      "publisher": "Team 1678",
+      "read": "2026-12-31"
+    },
+    "action76": {
+      "title": "2022 · Intake.java L121-126",
+      "url": "https://github.com/frc1678/C2022-Public/blob/4eed97279ddd93c63f70f0f1ea8be80a3645f683/src/main/java/com/team1678/frc2022/subsystems/Intake.java#L121-L126",
+      "publisher": "Team 1678",
+      "read": "2026-12-31"
+    },
+    "action77": {
+      "title": "2022 · Intake.java L174-176",
+      "url": "https://github.com/frc1678/C2022-Public/blob/4eed97279ddd93c63f70f0f1ea8be80a3645f683/src/main/java/com/team1678/frc2022/subsystems/Intake.java#L174-L176",
+      "publisher": "Team 1678",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -1045,6 +1063,17 @@
           "src": [
             "s35"
           ]
+        },
+        {
+          "text": "Singulator during intake. The velocity conversion multiplies Falcon ticks per 100 ms by 600/2048 and divides by 1.9 to obtain roller rpm. The setpoint uses the inverse conversion.",
+          "basis": "inference",
+          "src": [
+            "action75",
+            "action76",
+            "action77"
+          ],
+          "value": 2300,
+          "unit": "rpm"
         }
       ],
       "design_types": [
@@ -1068,7 +1097,13 @@
           "facts": [
             4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-rpm-command",
+            "fact": 5
+          }
+        ]
       }
     },
     {

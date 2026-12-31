@@ -77,6 +77,36 @@
       "publisher": "FIRSTRoboticsCompetition",
       "title": "Qualification 115 - 2022 FIRST Championship - Newton Division · Hangar ascent",
       "read": "2026-12-31"
+    },
+    "action12": {
+      "title": "2022 · Conveyor.cpp L40-59",
+      "url": "https://github.com/Team973/2022-inseason/blob/d4ba8955555977692bf534a268888130358c2ab0/src/main/cpp/src/subsystems/Conveyor.cpp#L40-L59",
+      "publisher": "Team 973",
+      "read": "2026-12-31"
+    },
+    "action13": {
+      "title": "2022 · Conveyor.cpp L67-80",
+      "url": "https://github.com/Team973/2022-inseason/blob/d4ba8955555977692bf534a268888130358c2ab0/src/main/cpp/src/subsystems/Conveyor.cpp#L67-L80",
+      "publisher": "Team 973",
+      "read": "2026-12-31"
+    },
+    "action14": {
+      "title": "2022 · RobotInfo.h L65-69",
+      "url": "https://github.com/Team973/2022-inseason/blob/d4ba8955555977692bf534a268888130358c2ab0/src/main/include/src/RobotInfo.h#L65-L69",
+      "publisher": "Team 973",
+      "read": "2026-12-31"
+    },
+    "action15": {
+      "title": "2022 · Teleop.cpp L25-33",
+      "url": "https://github.com/Team973/2022-inseason/blob/d4ba8955555977692bf534a268888130358c2ab0/src/main/cpp/src/Teleop.cpp#L25-L33",
+      "publisher": "Team 973",
+      "read": "2026-12-31"
+    },
+    "action16": {
+      "title": "2022 · Shooter.cpp L68-75",
+      "url": "https://github.com/Team973/2022-inseason/blob/d4ba8955555977692bf534a268888130358c2ab0/src/main/cpp/src/subsystems/Shooter.cpp#L68-L75",
+      "publisher": "Team 973",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -392,6 +422,24 @@
           "src": [
             "s6"
           ]
+        },
+        {
+          "text": "Tower FeedIn state commands 0.4 in percent output mode. The shooting state has a separate sensor gate.",
+          "basis": "inference",
+          "src": [
+            "action12"
+          ],
+          "value": 40,
+          "unit": "%"
+        },
+        {
+          "text": "Floor FeedIn state commands 0.7 in percent output mode for both floor and ceiling motors.",
+          "basis": "inference",
+          "src": [
+            "action13"
+          ],
+          "value": 70,
+          "unit": "%"
         }
       ],
       "cost": [
@@ -418,7 +466,17 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-duty-command",
+            "fact": 3
+          },
+          {
+            "id": "roller-duty-command",
+            "fact": 4
+          }
+        ]
       }
     },
     {
@@ -486,6 +544,28 @@
           "src": [
             "s6"
           ]
+        },
+        {
+          "text": "Edge of tarmac preset. Velocity mode uses the flywheel conversion with a 12/18 factor. Actual wheel speed and scoring rate are unknown.",
+          "basis": "inference",
+          "src": [
+            "action14",
+            "action15",
+            "action16"
+          ],
+          "value": 2000,
+          "unit": "rpm"
+        },
+        {
+          "text": "Fixed low goal preset selected by right trigger and A. The velocity conversion uses the 12/18 factor in RobotInfo.",
+          "basis": "inference",
+          "src": [
+            "action14",
+            "action15",
+            "action16"
+          ],
+          "value": 1000,
+          "unit": "rpm"
         }
       ],
       "cost": [
@@ -521,7 +601,17 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "shooter-rpm-command",
+            "fact": 3
+          },
+          {
+            "id": "shooter-rpm-command",
+            "fact": 4
+          }
+        ]
       }
     },
     {
