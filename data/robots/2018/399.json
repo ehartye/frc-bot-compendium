@@ -23,6 +23,12 @@
       "url": "https://frc-events.firstinspires.org/2018/team/399",
       "publisher": "FIRST",
       "read": "2026-12-19"
+    },
+    "timing1": {
+      "title": "Qual 56 - 2018 Aerospace Valley Regional",
+      "url": "https://www.youtube.com/watch?v=C4mwQ6g-8Rs&t=33s",
+      "publisher": "FIRSTRoboticsCompetition",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -37,7 +43,54 @@
       }
     ]
   },
-  "functions": [],
+  "functions": [
+    {
+      "name": "Cube release",
+      "type": "roller gripper",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The 399 bumper and tall twin black uprights are visible to the right of center at 0:35. Watch the green rollers let go beside the near plate.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.23 s of playback. At 0:35.47 the cube starts moving relative to the rollers. At 0:35.70 the cube separates from the gripper. Allow ±0.09 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 0.23,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
+            "fact": 1
+          }
+        ]
+      }
+    }
+  ],
   "decisions": [],
   "assets": {
     "cad": [],
