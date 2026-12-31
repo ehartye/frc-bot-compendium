@@ -6,12 +6,68 @@ import unittest
 
 import archetypes
 import build_site
+import compendium
 import design_fit
 import motion
 import workbench
 
 
 class Workbench(unittest.TestCase):
+    def test_value_evidence_across_catalog(self):
+        kinds = set()
+        for row in self.db["rows"]:
+            for field, samples in row["observations"].items():
+                for sample in samples:
+                    kind = sample["evidence"]
+                    kinds.add(kind)
+                    if kind == "observed":
+                        self.assertEqual(sample["fact"]["basis"], "observer")
+                        self.assertTrue(field.startswith("playback-") or field in motion.LOG_METRICS)
+                    if kind == "reported":
+                        self.assertEqual(sample["fact"]["basis"], "team")
+                    if field in motion.COMMANDS or field in motion.LIMITS:
+                        self.assertEqual(kind, "command")
+                    if field in compendium.CAD_UNITS or field in motion.ESTIMATES:
+                        self.assertEqual(kind, "estimate")
+        self.assertEqual(kinds, {"command", "estimate", "observed", "reported", "unknown"})
+
+    def test_evidence_survives_mixed_values_and_endpoints(self):
+        rows = {row["id"]: row["observations"] for row in self.db["rows"]}
+        for example, field, expected in [
+            ("2025-341/drivebase", "drive-speed", ["unknown", "reported"]),
+            ("2025-341/drivebase", "drive-gear-spec", ["command"]),
+            ("2025-604/auto-scoring", "alignment-tolerance", ["command", "command"]),
+            ("2025-604/auto-scoring", "scoring-success", ["reported"]),
+            ("2026-4414/software", "simulated-launch-speed", ["estimate"]),
+            ("2022-118/climb-rotary-joint", "climb-time", ["estimate", "estimate"]),
+            ("2022-1678/shooter", "shot-distance", ["command", "command"]),
+            ("2024-6328/shooter", "shot-distance", ["reported"]),
+            ("2024-2056/after-buzzer-climber", "retraction-force", ["unknown"]),
+            ("2025-3005/coral-serializer", "cycle-time-saved", ["estimate"]),
+            ("2026-2046/fuel-shooter", "shot-rate", ["estimate", "estimate"]),
+        ]:
+            with self.subTest(example=example, field=field):
+                self.assertEqual([o["evidence"] for o in rows[example][field]], expected)
+
+    def test_reviewed_value_validation_and_unknown_fallback(self):
+        fact = dict(part="fact", text="Measured top speed", value=2, unit="m/s", basis="team")
+        tag = dict(id="drive-speed", fact=0)
+        example = dict(facts=[fact], claims=[fact], engineering=dict(metrics=[tag]))
+        self.assertEqual(motion.evidence_kind("drive-speed", tag, fact), "unknown")
+        tag["evidence"] = "reported"
+        self.assertFalse(list(compendium.engineering_errors(example)))
+        self.assertNotIn("evidence", motion.measurements(example, "performance")["drive-speed"][0])
+        for metric, label, basis in [
+            ("drive-speed", "observed", "team"), ("drive-speed", "reported", "inference"),
+            ("drive-speed", [], "team"), ("linear-speed-command", "reported", "team"),
+            ("simulated-launch-speed", "reported", "team"), ("cad-x", "observed", "observer"),
+        ]:
+            with self.subTest(metric=metric, label=label, basis=basis):
+                tag.update(id=metric, evidence=label)
+                fact["basis"] = basis
+                self.assertIn("invalid evidence", " ".join(compendium.engineering_errors(example)))
+                self.assertNotIn(motion.evidence_kind(metric, tag, fact), ("reported", "observed"))
+
     def test_mechanism_evidence_categories(self):
         for metric in motion.COMMANDS:
             self.assertEqual(self.db["metrics"][metric]["category"], "Command")

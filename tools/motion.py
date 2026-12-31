@@ -305,7 +305,23 @@ def requirements(args):
                                      "Default angle window 0 to 89.9 deg. Reported speed target is for comparison only.")
 
 
-def measurements(example, motion):
+LOG_METRICS = {"position-95-time", "prespin-95-time", "roller-angular-speed",
+               "intake-peak-torque-current", "angle-travel"}
+
+
+def evidence_kind(field, tag, fact):
+    """Grade and approximation describe different questions from a value's origin."""
+    category = CONTROL_LABELS.get(field)
+    if field in COMMANDS or field in LIMITS or category in ("Setting", "Log criterion"):
+        return "command"
+    if field in ESTIMATES or field in compendium.CAD_UNITS or category == "Simulation":
+        return "estimate"
+    if fact["basis"] == "observer" and (category == "Playback" or field in LOG_METRICS):
+        return "observed"
+    return compendium.reviewed_evidence(tag, fact)
+
+
+def measurements(example, motion, *, include_evidence=False):
     facts = [c for c in example["claims"] if c["part"] == "fact"]
     values = {}
     for tag in example["engineering"].get("metrics", []):
@@ -337,10 +353,11 @@ def measurements(example, motion):
         approximate = re.search(r"\b(?:about|roughly|approx\w*|estimate\w*)\b|~", fact["text"], re.I)
         if field in ("hopper-capacity", "localization-error"):
             approximate = approximate or re.search(r"\baround\b", fact["text"], re.I)
-        values.setdefault(field, []).append(dict(metric=key, value_si_or_deg=number,
-                                                endpoint_or_bound=bool(bound) and not cad,
-                                                approximate=bool(approximate),
-                                                fact=fact))
+        sample = dict(metric=key, value_si_or_deg=number, endpoint_or_bound=bool(bound) and not cad,
+                      approximate=bool(approximate), fact=fact)
+        if include_evidence:
+            sample["evidence"] = evidence_kind(field, tag, fact)
+        values.setdefault(field, []).append(sample)
     return values
 
 

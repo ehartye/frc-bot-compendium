@@ -400,7 +400,8 @@
         "metrics": [
           {
             "id": "output-reduction",
-            "fact": 5
+            "fact": 5,
+            "evidence": "command"
           },
           {
             "id": "free-speed",
@@ -408,7 +409,8 @@
           },
           {
             "id": "wheel-diameter",
-            "fact": 7
+            "fact": 7,
+            "evidence": "command"
           },
           {
             "id": "linear-speed-limit",
@@ -690,7 +692,8 @@
         "metrics": [
           {
             "id": "cycle-time-saved",
-            "fact": 1
+            "fact": 1,
+            "evidence": "estimate"
           }
         ]
       }
@@ -932,7 +935,8 @@
         "metrics": [
           {
             "id": "output-reduction",
-            "fact": 3
+            "fact": 3,
+            "evidence": "command"
           }
         ]
       }
@@ -1023,7 +1027,8 @@
         "metrics": [
           {
             "id": "output-reduction",
-            "fact": 3
+            "fact": 3,
+            "evidence": "command"
           }
         ]
       }

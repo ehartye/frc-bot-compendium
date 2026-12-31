@@ -35,6 +35,23 @@ CAD_UNITS = {key: {"cad-volume": "cm3", "cad-teeth": "count",
                    "cad-reduction": "motor rev/output rev"}.get(key, "mm")
              for key in ENGINEERING["metrics"] if key.startswith("cad-")}
 FACETS = ("problems", "conditions", "failures", "patterns")
+# Only ambiguous metric families take editorial labels. Direct observations
+# are reserved for the playback and telemetry measurements in motion.py.
+REVIEWABLE_METRICS = {
+    "command": {"drive-gear-spec", "output-reduction", "roller-reduction", "wheel-diameter",
+                "shot-distance", "shooter-speed"},
+    "estimate": {"angle-travel", "approach-time-saved", "climb-time", "cycle-time-saved",
+                 "extension-time", "hopper-capacity", "rotation-time", "trigger-delay",
+                 "localization-error", "path-planning-time-saved", "pickup-position-allowance",
+                 "roller-spec-rpm", "shot-rate", "spinup-time", "turret-speed"},
+    "reported": {"auto-time-saved", "brownouts-per-match-limit", "climb-success", "climb-time",
+                 "cycle-time-saved", "deploy-time", "drive-speed", "extension-time", "feed-rate",
+                 "feed-time", "joint-error-limit", "localization-error", "loop-runtime",
+                 "pickups-per-match", "rotation-time", "scoring-success",
+                 "shot-distance", "shot-feeder-share", "shot-flywheel-share", "shot-hopper-share",
+                 "shot-rate", "shot-window-energy", "shuttling-energy-increase", "spinup-time",
+                 "trigger-delay", "vacuum-ready-time", "vision-rate", "zeroing-window-half-angle"},
+}
 DIMENSIONS = {
     "sphere": {"diameter", "diameter_tolerance"},
     "gear": {"outer_diameter", "thickness"},
@@ -160,6 +177,16 @@ def cad_errors(key, fact):
         yield f"{key} needs a CAD inference in {CAD_UNITS[key]}"
 
 
+def reviewed_evidence(tag, fact):
+    kind = tag.get("evidence")
+    field = tag["id"].removesuffix("-min").removesuffix("-max")
+    if not isinstance(kind, str) or field not in REVIEWABLE_METRICS.get(kind, ()):
+        return "unknown"
+    if kind == "reported" and fact.get("basis") != "team":
+        return "unknown"
+    return kind
+
+
 def engineering_errors(mechanism):
     eng = mechanism.get("engineering", {})
     if not isinstance(eng, dict) or eng.keys() - {*FACETS, "metrics", "evidence"}:
@@ -181,7 +208,8 @@ def engineering_errors(mechanism):
         return
     seen = set()
     for m in metrics:
-        if (not isinstance(m, dict) or set(m) != {"id", "fact"} or not nonblank(m["id"])
+        if (not isinstance(m, dict) or m.keys() - {"id", "fact", "evidence"}
+                or "fact" not in m or not nonblank(m.get("id"))
                 or m["id"] not in ENGINEERING["metrics"] or not valid_refs([m["fact"]], mechanism)):
             yield "metric needs a known id and a valid fact index"
             continue
@@ -190,6 +218,8 @@ def engineering_errors(mechanism):
             yield f"duplicate metric reference {key}"
         seen.add(key)
         fact = mechanism["facts"][m["fact"]]
+        if "evidence" in m and reviewed_evidence(m, fact) == "unknown":
+            yield f"invalid evidence for metric {m['id']} and its fact basis"
         if m["id"] in CAD_UNITS:
             if not isinstance(fact.get("src"), list) or len(fact["src"]) != 1:
                 yield f"{m['id']} needs one model source"

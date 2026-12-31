@@ -686,15 +686,18 @@
           },
           {
             "id": "drive-gear-spec",
-            "fact": 7
+            "fact": 7,
+            "evidence": "command"
           },
           {
             "id": "wheel-diameter",
-            "fact": 8
+            "fact": 8,
+            "evidence": "command"
           },
           {
             "id": "output-reduction",
-            "fact": 9
+            "fact": 9,
+            "evidence": "command"
           }
         ],
         "evidence": {
@@ -903,7 +906,8 @@
           },
           {
             "id": "deploy-time",
-            "fact": 0
+            "fact": 0,
+            "evidence": "reported"
           }
         ],
         "evidence": {
@@ -1105,11 +1109,13 @@
           },
           {
             "id": "roller-reduction",
-            "fact": 5
+            "fact": 5,
+            "evidence": "command"
           },
           {
             "id": "roller-spec-rpm",
-            "fact": 6
+            "fact": 6,
+            "evidence": "estimate"
           }
         ],
         "evidence": {
@@ -1231,7 +1237,8 @@
           },
           {
             "id": "extension-time",
-            "fact": 1
+            "fact": 1,
+            "evidence": "reported"
           },
           {
             "id": "playback-lift-time",
@@ -1400,11 +1407,13 @@
           },
           {
             "id": "rotation-time",
-            "fact": 1
+            "fact": 1,
+            "evidence": "estimate"
           },
           {
             "id": "output-reduction",
-            "fact": 9
+            "fact": 9,
+            "evidence": "command"
           },
           {
             "id": "angular-speed-limit",
@@ -1874,7 +1883,8 @@
           },
           {
             "id": "path-planning-time-saved",
-            "fact": 8
+            "fact": 8,
+            "evidence": "estimate"
           }
         ]
       }

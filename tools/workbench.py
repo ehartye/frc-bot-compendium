@@ -9,68 +9,6 @@ import motion
 from compendium import ROOT
 
 
-# A metric can mix specifications, settings and outcomes even on one robot.
-# Match reviewed exceptions against the original claim, before display formatting.
-# A changed description falls back to the metric's default (unknown for specs).
-REVIEWED = {
-    "drive-speed": {
-        "Team test comment pairs": "reported",
-        "Top speed, measured": "reported",
-        "The team reports occasional shots": "reported",
-        "The team reports shooting while driving": "reported",
-    },
-    "shot-distance": {
-        "Approximate distance in the hand-loaded prototype test": "reported",
-        "At the reveal, the team reported little bounce-out": "reported",
-        "Shortest distance in the long-distance": "command",
-        "Longest distance in the long-distance": "command",
-        "Nearest distance in the reported shooter speed table": "command",
-        "Farthest distance in the reported shooter speed table": "command",
-        "First distance in the calibration table": "command",
-        "Last distance in the calibration table": "command",
-    },
-    "shooter-speed": {"Reported shooter table": "command"},
-    "roller-spec-rpm": {"Binder indexer only": "estimate", "Post 66 implies": "estimate"},
-    "angle-travel": {"About 35° of hood travel from the reported endpoints": "estimate"},
-    "hopper-capacity": {"Interview estimate": "estimate", "Student estimate": "estimate"},
-    "shot-rate": {"Team specification": "unknown"},
-    "localization-error": {"The team estimated a placement error": "estimate"},
-}
-LOG_METRICS = {"position-95-time", "prespin-95-time", "roller-angular-speed",
-               "intake-peak-torque-current", "angle-travel"}
-REPORTED = {"climb-time", "deploy-time", "rotation-time", "extension-time", "vacuum-ready-time",
-            "spinup-time", "trigger-delay", "vision-rate", "loop-runtime", "feed-rate", "feed-time",
-            "shot-rate"}
-
-
-def evidence_kind(field, fact):
-    """Classify the value's origin independently of mechanism grade and precision."""
-    category = motion.CONTROL_LABELS.get(field)
-    if field in motion.COMMANDS or field in motion.LIMITS or category in ("Setting", "Log criterion"):
-        return "command"
-    if field in motion.ESTIMATES or field in motion.compendium.CAD_UNITS or category == "Simulation":
-        return "estimate"
-    if fact["basis"] == "observer" and (category == "Playback" or field in LOG_METRICS):
-        return "observed"
-    description = fact["text"]
-    for start, kind in REVIEWED.get(field, {}).items():
-        if description.startswith(start):
-            return kind
-    if field == "drive-gear-spec" and ("configuration speed parameter" in description
-                                       or "feedforward assumption" in description):
-        return "command"
-    if field in ("pickup-position-allowance", "turret-speed", "approach-time-saved",
-                 "path-planning-time-saved"):
-        return "estimate"
-    if field == "zeroing-window-half-angle":
-        return "reported"
-    if fact["basis"] == "team" and (field in REPORTED or category == "Reported"):
-        if field in {"climb-time", "spinup-time", "shot-rate"} and "estimat" in description.lower():
-            return "estimate"
-        return "reported"
-    return "unknown"
-
-
 def task_rows(example, season, grade):
     # Ask candidate for every field at build time. Only the observed side
     # survives. Users supply targets and tolerances at runtime.
@@ -108,7 +46,7 @@ def catalog(examples, seasons):
         grade = evidence.get("grade")
         observations = {}
         for mode in motion.FIELDS:
-            for key, values in motion.measurements(e, mode).items():
+            for key, values in motion.measurements(e, mode, include_evidence=True).items():
                 if mode == "launch" and "deliver" not in e["functions"] and not (
                         "position" in e["functions"] and key == "shot-distance"):
                     continue
@@ -116,8 +54,7 @@ def catalog(examples, seasons):
                     continue
                 # Format the website copy without changing provider claims or citations.
                 observations[key] = [
-                    dict(o, evidence=evidence_kind(key, o["fact"]),
-                         fact=dict(o["fact"], text=motion.observation_text(o["fact"])))
+                    dict(o, fact=dict(o["fact"], text=motion.observation_text(o["fact"])))
                     for o in values
                 ]
         tasks = list(task_rows(e, seasons[e["season"]], grade))

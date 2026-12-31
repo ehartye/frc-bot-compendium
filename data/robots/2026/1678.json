@@ -683,15 +683,18 @@
         "metrics": [
           {
             "id": "drive-gear-spec",
-            "fact": 4
+            "fact": 4,
+            "evidence": "command"
           },
           {
             "id": "wheel-diameter",
-            "fact": 5
+            "fact": 5,
+            "evidence": "command"
           },
           {
             "id": "output-reduction",
-            "fact": 6
+            "fact": 6,
+            "evidence": "command"
           }
         ]
       }
@@ -897,7 +900,8 @@
           },
           {
             "id": "roller-reduction",
-            "fact": 9
+            "fact": 9,
+            "evidence": "command"
           },
           {
             "id": "roller-diameter",
@@ -1802,7 +1806,8 @@
         "metrics": [
           {
             "id": "trigger-delay",
-            "fact": 5
+            "fact": 5,
+            "evidence": "estimate"
           }
         ]
       }

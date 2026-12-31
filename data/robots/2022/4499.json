@@ -375,7 +375,8 @@
         "metrics": [
           {
             "id": "feed-time",
-            "fact": 2
+            "fact": 2,
+            "evidence": "reported"
           }
         ]
       }
@@ -665,11 +666,13 @@
         "metrics": [
           {
             "id": "climb-time-min",
-            "fact": 5
+            "fact": 5,
+            "evidence": "estimate"
           },
           {
             "id": "climb-time-max",
-            "fact": 6
+            "fact": 6,
+            "evidence": "estimate"
           }
         ]
       }

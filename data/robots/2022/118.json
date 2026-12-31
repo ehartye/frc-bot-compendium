@@ -1355,7 +1355,8 @@
           },
           {
             "id": "turret-speed",
-            "fact": 0
+            "fact": 0,
+            "evidence": "estimate"
           },
           {
             "id": "cad-x",
@@ -2143,11 +2144,13 @@
           },
           {
             "id": "climb-time-min",
-            "fact": 10
+            "fact": 10,
+            "evidence": "estimate"
           },
           {
             "id": "climb-time-max",
-            "fact": 11
+            "fact": 11,
+            "evidence": "estimate"
           },
           {
             "id": "output-reduction",
@@ -2349,7 +2352,8 @@
         "metrics": [
           {
             "id": "deploy-time",
-            "fact": 4
+            "fact": 4,
+            "evidence": "reported"
           }
         ]
       }
