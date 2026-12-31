@@ -161,6 +161,24 @@
       "title": "Qualification 13 - FIRST Championship - FIRST Robotics Competition - Hopper Division · Loaded bump approach",
       "url": "https://www.youtube.com/watch?v=p2Aa7W_PfRo&t=7s",
       "read": "2026-12-30"
+    },
+    "motion1": {
+      "title": "Qualification 13 - FIRST Championship - FIRST Robotics Competition - Hopper Division",
+      "url": "https://www.youtube.com/watch?v=p2Aa7W_PfRo&t=8s",
+      "publisher": "FIRSTRoboticsCompetition",
+      "read": "2026-12-31"
+    },
+    "motion2": {
+      "title": "Qualification 13 - FIRST Championship - FIRST Robotics Competition - Hopper Division",
+      "url": "https://www.youtube.com/watch?v=p2Aa7W_PfRo&t=8s",
+      "publisher": "FIRSTRoboticsCompetition",
+      "read": "2026-12-31"
+    },
+    "motion3": {
+      "title": "Qualification 13 - FIRST Championship - FIRST Robotics Competition - Hopper Division",
+      "url": "https://www.youtube.com/watch?v=p2Aa7W_PfRo&t=8s",
+      "publisher": "FIRSTRoboticsCompetition",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -1341,6 +1359,94 @@
           {
             "id": "playback-ascent-time",
             "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Fuel launch",
+      "type": "illuminated outlet beside hopper",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "fuel"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Track the open silver hopper of blue 2056 over the near bump in the main view. Watch the black outlet beside the white light above the referee.",
+          "basis": "observer",
+          "src": [
+            "motion1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.09 s of playback. At 0:10.05 the first ball in this sample separates from the outlet. At 0:10.14 the next ball separates. Allow ±0.04 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "motion1"
+          ],
+          "value": 0.09,
+          "unit": "s"
+        },
+        {
+          "text": "Watch the next exit over the white light on 2056. The row of fuel behind the robot stays on the floor.",
+          "basis": "observer",
+          "src": [
+            "motion2",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.07 s of playback. At 0:10.14 the second ball separates from the outlet. At 0:10.21 the third ball separates. Allow ±0.04 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "motion2"
+          ],
+          "value": 0.07,
+          "unit": "s"
+        },
+        {
+          "text": "A further launch from 2056 follows closely. Use the first visible gap above the outlet in both cases.",
+          "basis": "observer",
+          "src": [
+            "motion3",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.06 s of playback. At 0:10.21 the third ball separates from the outlet. At 0:10.27 the fourth ball separates. Allow ±0.04 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "motion3"
+          ],
+          "value": 0.06,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match video shows the motion in a continuous view. Playback rate and repeatability are unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-shot-gap",
+            "fact": 1
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 3
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 5
           }
         ]
       }
