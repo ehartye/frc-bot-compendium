@@ -327,9 +327,13 @@ def measurements(example, motion):
         bound = key.endswith(("-min", "-max")) or re.search(
             r"\b(under|less than|at most|at least|up to|over|more than)\b", fact["text"], re.I)
         if motion == "performance":
+            # Controller names and operating conditions are not numeric limits.
+            description = fact["text"]
+            if key in COMMANDS:
+                description = re.sub(r"\b(?:spark max|under (?:load|compression))\b", "", description, flags=re.I)
             bound = key in ESTIMATES or key in LIMITS or key in CONTROL_BOUNDS or key.endswith(("-min", "-max")) or re.search(
-                r"\b(under|less than|at most|at least|up to|(?<!-)over|more than|maximum|max|top speed|"
-                r"each way|either side|each direction|both directions|below|fastest|free speed)\b", fact["text"], re.I)
+                r"\b(under|less than|at most|at least|lower bound|up to|(?<!-)over|more than|maximum|max|top speed|"
+                r"each way|either side|each direction|both directions|below|fastest|free speed)\b", description, re.I)
         approximate = re.search(r"\b(?:about|roughly|approx\w*|estimate\w*)\b|~", fact["text"], re.I)
         if field in ("hopper-capacity", "localization-error"):
             approximate = approximate or re.search(r"\baround\b", fact["text"], re.I)
