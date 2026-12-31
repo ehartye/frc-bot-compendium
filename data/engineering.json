@@ -115,6 +115,8 @@
     "shot-rate-max": "Upper endpoint of a reported firing rate.",
     "vision-rate": "Reported imaging or processing rate in frames per second.",
     "localization-error": "Reported position error magnitude or accuracy allowance at the stated pose and test conditions.",
+    "ekf-prediction-cutoff": "Elapsed time at which the extended Kalman filter skips prediction. Check whether correction still runs.",
+    "current-update-rate": "Requested motor current signal update rate. A trace is needed to verify sample timing and gaps.",
     "alignment-tolerance": "Controller position tolerance. Match the axis or radial distance, frame and stage. Actual error requires measurement.",
     "heading-tolerance": "Chassis heading tolerance setting. Check the sign convention and other release conditions. Actual yaw error is unknown.",
     "alignment-dwell": "Required time in the alignment window. Check which axes and mechanisms restart the timer. Approach time is excluded.",

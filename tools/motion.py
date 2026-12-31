@@ -29,6 +29,8 @@ COMMANDS = {
     "roller-speed-command": ("m/s", {"m/s": 1, "ft/s": .3048}),
 }
 CONTROL_METRICS = {
+    "ekf-prediction-cutoff": ("s", {"s": 1, "ms": .001}),
+    "current-update-rate": ("Hz", {"Hz": 1}),
     "alignment-tolerance": ("m", LENGTH),
     "heading-tolerance": ("deg", {**ANGLE, "rad": 180/math.pi}),
     "alignment-dwell": ("s", {"s": 1, "ms": .001}),
@@ -60,7 +62,7 @@ CONTROL_METRICS = {
     "approach-time-saved": ("s", {"s": 1, "ms": .001}),
     "scoring-success": ("%", {"%": 1}),
 }
-CONTROL_BOUNDS = {key for key in CONTROL_METRICS if key.endswith("-limit") or key.startswith("vision-calibration-")}
+CONTROL_BOUNDS = {key for key in CONTROL_METRICS if key.endswith(("-limit", "-cutoff")) or key.startswith("vision-calibration-")}
 CONTROL_LABELS = {
     **dict.fromkeys(CONTROL_METRICS, "Setting"),
     **dict.fromkeys(("sensor-loop-period", "linear-speed-limit"), "Setting"),

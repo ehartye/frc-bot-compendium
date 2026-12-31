@@ -406,6 +406,8 @@ Use the first ID in each row for `motion performance`. Additional `-min` and `-m
 | `deploy-time` | s | s, ms | Time to deploy a mechanism to the stated position. |
 | `extension-time` | s | s, ms | Reported stroke time or upper bound. Use lift search to require travel too. |
 | `localization-error` | m | m, ft, in, cm, mm | Reported position error or accuracy allowance. Match pose, reference and error statistic. |
+| `ekf-prediction-cutoff` | s | s, ms | Elapsed time at which the extended Kalman filter skips prediction. Check whether correction still runs. |
+| `current-update-rate` | Hz | Hz | Requested motor current signal update rate. A trace is needed to verify sample timing and gaps. |
 | `alignment-tolerance` | m | m, ft, in, cm, mm | Controller position tolerance. Match the axis or radial distance, frame and stage. Actual error requires measurement. |
 | `heading-tolerance` | deg | deg, degrees, rad | Chassis heading tolerance setting. Check the sign convention and other release conditions. Actual yaw error is unknown. |
 | `alignment-dwell` | s | s, ms | Required time in the alignment window. Check which axes and mechanisms restart the timer. Approach time is excluded. |
