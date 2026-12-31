@@ -47,6 +47,12 @@
       "title": "Great Northern Regional qualification 87, opening switch",
       "url": "https://www.youtube.com/watch?v=y2GBzVQm2UI&t=19s",
       "read": "2026-12-30"
+    },
+    "review7": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Great Northern Regional qualification 87, opening switch · Scale suspension",
+      "url": "https://www.youtube.com/watch?v=y2GBzVQm2UI&t=147s",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -113,6 +119,15 @@
           "src": [
             "film148"
           ]
+        },
+        {
+          "text": "About 1.4 s of playback. The red 1986 bumper starts to rise on the green frame at 2:29.00 and levels out above the red platform at 2:30.40. Allow ±0.21 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review7"
+          ],
+          "value": 1.4,
+          "unit": "s"
         }
       ],
       "design_types": [],
@@ -123,7 +138,13 @@
             0
           ],
           "reason": "The view starts with the mechanism extended. It shows the lift but misses the initial engagement and does not establish a partner lift."
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 1
+          }
+        ]
       }
     },
     {
