@@ -29,6 +29,18 @@
       "url": "https://grabcad.com/library/2014-836-the-robobees-1",
       "publisher": "grabcad.com",
       "read": "2026-12-30"
+    },
+    "timing1": {
+      "title": "Quarter Final 3-2 - 2014 FRC Championship Galileo Division.MOV",
+      "url": "https://www.youtube.com/watch?v=x1OjpLHBgZw&t=6s",
+      "publisher": "Lucas Miller",
+      "read": "2026-12-30"
+    },
+    "timing2": {
+      "title": "Quarter Final 3-2 - 2014 FRC Championship Galileo Division.MOV",
+      "url": "https://www.youtube.com/watch?v=x1OjpLHBgZw&t=8s",
+      "publisher": "Lucas Miller",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -79,6 +91,99 @@
           ],
           "reason": "A single image supports the visible layout. Motion and performance remain unverified."
         }
+      }
+    },
+    {
+      "name": "Ball launch",
+      "type": "ball release from a cradle",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The two-ball blue starter has the angular rear plate and diagonal front roller frame of the team photo. Its first ball rises toward the left.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1",
+            "photo"
+          ]
+        },
+        {
+          "text": "About 0.17 s of playback. At 0:08.63 the ball begins moving relative to the cradle. At 0:08.80 the ball visibly separates from the frame. Allow ±0.09 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 0.17,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Ball collection",
+      "type": "pivoting ball carrier",
+      "does": [
+        "acquire"
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "After the shot the same blue machine draws the second ball from beneath its inclined roller frame into the cradle.",
+          "basis": "observer",
+          "src": [
+            "timing2",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.58 s of playback. At 0:10.18 the ball starts rising from the carpet. At 0:10.76 the ball settles in the raised frame. Allow ±0.12 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing2"
+          ],
+          "value": 0.58,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

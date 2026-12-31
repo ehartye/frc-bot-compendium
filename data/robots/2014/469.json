@@ -23,6 +23,12 @@
       "title": "Team 469 in 2014, match still with red bumpers at right beneath the truss",
       "url": "https://www.youtube.com/watch?v=9fFC5yQZPr0",
       "read": "2026-12-30"
+    },
+    "timing1": {
+      "title": "2014 Indiana Robotics Invitational Semi Final 2 Match 3 Replay",
+      "url": "https://www.youtube.com/watch?v=vyckOB3oYDY&t=23s",
+      "publisher": "FIRSTINRobotics",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -64,6 +70,50 @@
           ],
           "reason": "A single image supports the visible layout. Motion and performance remain unverified."
         }
+      }
+    },
+    {
+      "name": "Line transit",
+      "type": "bumpered drive base",
+      "does": [
+        "drive"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The red 469 bumper crosses the blue and white stripe toward the camera as the view pans left.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.33 s of playback. At 0:25.06 the leading bumper edge reaches the line. At 0:25.39 the trailing edge clears the same line. Allow ±0.08 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 0.33,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-line-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

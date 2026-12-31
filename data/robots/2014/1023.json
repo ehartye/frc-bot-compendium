@@ -23,6 +23,12 @@
       "title": "Team 1023 in 2014, red ball between two red panels at the Bedford district event",
       "url": "https://www.youtube.com/watch?v=n70W4m4GcGI",
       "read": "2026-12-30"
+    },
+    "timing1": {
+      "title": "Quarterfinals 4-1 - MSC - 2014",
+      "url": "https://www.youtube.com/watch?v=DA7udGjvFp8&t=6s",
+      "publisher": "FIRSTinMichigan",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -73,6 +79,52 @@
           ],
           "reason": "A single image supports the visible layout. Motion and performance remain unverified."
         }
+      }
+    },
+    {
+      "name": "Ball arm deployment",
+      "type": "lit pivoting guide",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "On the nearest blue starter, the lit red arm beside the fixed red side plate swings down. The bumper number is visible before it moves.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.27 s of playback. At 0:08.24 the illuminated arm starts tipping outward. At 0:08.51 the arm reaches its low angle beside the ball. Allow ±0.08 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 0.27,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-deploy-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

@@ -29,6 +29,18 @@
       "title": "Team 27 in 2014, illuminated uprights and red bumpers in the foreground at the Indiana Robotics Invitational",
       "url": "https://www.youtube.com/watch?v=myTeOhAZmkE",
       "read": "2026-12-30"
+    },
+    "timing1": {
+      "title": "Quarterfinals 4-1 - MSC - 2014",
+      "url": "https://www.youtube.com/watch?v=DA7udGjvFp8&t=1s",
+      "publisher": "FIRSTinMichigan",
+      "read": "2026-12-30"
+    },
+    "timing2": {
+      "title": "Quarterfinals 4-1 - MSC - 2014",
+      "url": "https://www.youtube.com/watch?v=DA7udGjvFp8&t=5s",
+      "publisher": "FIRSTinMichigan",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -80,6 +92,98 @@
           ],
           "reason": "A single image supports the visible layout. Motion and performance remain unverified."
         }
+      }
+    },
+    {
+      "name": "Ball arm deployment",
+      "type": "pivoting yellow roller arm",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The near red robot with two balls has the yellow roller arm and blue base lighting. Its arm swings toward the loose ball.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.5 s of playback. At 0:03.07 the yellow bar starts swinging right. At 0:03.57 the bar settles against the second ball. Allow ±0.08 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 0.5,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-deploy-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Ball launch",
+      "type": "ball release from a cradle",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The near red two-ball robot fires toward the left goal while the yellow arm holds the second ball.",
+          "basis": "observer",
+          "src": [
+            "timing2",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.1 s of playback. At 0:07.31 the ball begins moving relative to the cradle. At 0:07.41 the ball visibly separates from the frame. Allow ±0.07 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing2"
+          ],
+          "value": 0.1,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],
