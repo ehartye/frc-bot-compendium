@@ -297,6 +297,15 @@
           ],
           "value": 20,
           "unit": "in/s"
+        },
+        {
+          "text": "About 0.567 s of playback. 20.587–21.154 s at 29.97 fps. From first yaw inside the blue box until the deployed collector faces the incoming ball and the turn reverses. The chassis translates during this sweep. Allow ±0.1 s for landmark selection. Edited reveal, rate changes unknown.",
+          "basis": "observer",
+          "src": [
+            "s15"
+          ],
+          "unit": "s",
+          "value": 0.567
         }
       ],
       "design_types": [
@@ -323,6 +332,10 @@
           {
             "id": "linear-speed-command",
             "fact": 3
+          },
+          {
+            "id": "playback-turn-time",
+            "fact": 4
           }
         ]
       }
@@ -377,6 +390,24 @@
           ],
           "value": 75,
           "unit": "%"
+        },
+        {
+          "text": "About 0.434 s of playback. 20.587–21.021 s at 29.97 fps. The folded silver collector swings out as the chassis turns in the taped box. Stop at the first low forward position before ball contact. Allow ±0.1 s for landmark selection. Edited reveal, rate changes unknown.",
+          "basis": "observer",
+          "src": [
+            "s15"
+          ],
+          "unit": "s",
+          "value": 0.434
+        },
+        {
+          "text": "About 0.334 s of playback. 21.221–21.555 s at 29.97 fps. First blue ball contact with the outer roller to disappearance inside the bumper. Later retention is unknown. Allow ±0.067 s for landmark selection. Edited reveal, rate changes unknown.",
+          "basis": "observer",
+          "src": [
+            "s15"
+          ],
+          "unit": "s",
+          "value": 0.334
         }
       ],
       "design_types": [],
@@ -392,6 +423,14 @@
           {
             "id": "roller-duty-command",
             "fact": 3
+          },
+          {
+            "id": "playback-deploy-time",
+            "fact": 4
+          },
+          {
+            "id": "playback-transfer-time",
+            "fact": 5
           }
         ]
       }
