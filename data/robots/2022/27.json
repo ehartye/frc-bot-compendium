@@ -521,6 +521,23 @@
           ],
           "value": 1500,
           "unit": "rpm"
+        },
+        {
+          "text": "The floor clutch gear has 16 teeth. Motor reduction, engagement delay and cargo spacing remain unknown.",
+          "basis": "inference",
+          "src": [
+            "s16"
+          ],
+          "value": 16,
+          "unit": "count",
+          "cad": {
+            "sha256": "007d473c83e2ecb58965bcd3ffc7482a334f09533e0a9d06d51fa6adda0f09e6",
+            "member": "Direct STEP file",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #5118672 06_16t_16dp_gear^06_floor_clutch_asm_06_ballTrack_asm_revB_0000_06_indexWheel_revU_0000_06_IndexWheel, B-rep #1209265",
+            "method": "STEP ball track #4602117 contains floor clutch #907256. Count equally spaced outer arcs on the 28.575 mm crest circle about local Z. The gear label independently agrees.",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
         }
       ],
       "cost": [
@@ -552,6 +569,10 @@
           {
             "id": "roller-motor-rpm-command",
             "fact": 6
+          },
+          {
+            "id": "cad-teeth",
+            "fact": 7
           }
         ]
       }
