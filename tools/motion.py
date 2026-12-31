@@ -34,7 +34,33 @@ CONTROL_METRICS = {
     "alignment-dwell": ("s", {"s": 1, "ms": .001}),
     "turret-tolerance": ("deg", {**ANGLE, "rad": 180/math.pi}),
     "track-switch-delay": ("s", {"s": 1, "ms": .001}),
+    "path-step-period": ("s", {"s": 1, "ms": .001}),
+    "zeroing-window-half-angle": ("deg", {**ANGLE, "rad": 180/math.pi}),
+    "vision-range-limit": ("m", LENGTH),
+    "vision-ambiguity-limit": ("ratio", {"ratio": 1}),
+    "vision-capture-offset": ("s", {"s": 1, "ms": .001}),
+    "track-association-limit": ("m", LENGTH),
+    "track-smoothing-window": ("s", {"s": 1, "ms": .001}),
+    "color-ratio-threshold": ("ratio", {"ratio": 1}),
+    "color-pwm-threshold": ("%", {"%": 1}),
+    "shot-lead-time": ("s", {"s": 1, "ms": .001}),
+    "first-shot-offset": ("rpm", {"rpm": 1, "RPM": 1}),
+    "battery-screen-threshold": ("V", {"V": 1}),
+    "vision-calibration-near": ("m", LENGTH),
+    "vision-calibration-far": ("m", LENGTH),
+    "tilt-tolerance": ("deg", {**ANGLE, "rad": 180/math.pi}),
+    "pose-agreement-tolerance": ("m", LENGTH),
+    "pose-agreement-count": ("updates", {"updates": 1}),
+    "aim-deadband": ("%", {"%": 1}),
+    "path-abort-distance": ("m", LENGTH),
+    "vision-yaw-rate-limit": LIMITS["angular-speed-limit"],
+    "vision-offset-tolerance": ("deg", {**ANGLE, "rad": 180/math.pi}),
+    "path-planning-time-saved": ("s", {"s": 1, "ms": .001}),
+    "pickup-position-allowance": ("m", LENGTH),
+    "approach-time-saved": ("s", {"s": 1, "ms": .001}),
+    "scoring-success": ("%", {"%": 1}),
 }
+CONTROL_BOUNDS = {key for key in CONTROL_METRICS if key.endswith("-limit") or key.startswith("vision-calibration-")}
 PERFORMANCE = {
     **CONTROL_METRICS,
     **{key: (unit, {unit: 1}) for key, unit in compendium.CAD_UNITS.items()},
@@ -236,7 +262,7 @@ def measurements(example, motion):
         bound = key.endswith(("-min", "-max")) or re.search(
             r"\b(under|less than|at most|at least|up to|over|more than)\b", fact["text"], re.I)
         if motion == "performance":
-            bound = key in ESTIMATES or key in LIMITS or key.endswith(("-min", "-max")) or re.search(
+            bound = key in ESTIMATES or key in LIMITS or key in CONTROL_BOUNDS or key.endswith(("-min", "-max")) or re.search(
                 r"\b(under|less than|at most|at least|up to|(?<!-)over|more than|maximum|max|top speed|"
                 r"each way|either side|each direction|both directions|below|fastest|free speed)\b", fact["text"], re.I)
         approximate = re.search(r"\b(?:about|roughly|approx\w*|estimate\w*)\b|~", fact["text"], re.I)
