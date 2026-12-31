@@ -317,6 +317,36 @@
       "url": "https://www.youtube.com/watch?v=oewXodMP0-0&t=73s",
       "publisher": "StuyPulse",
       "read": "2026-12-31"
+    },
+    "control1": {
+      "url": "https://github.com/StuyPulse/Aunt-Mary/blob/fcc4862b7ef052ce03f924c0c5d5ee4b97515b74/src/main/java/com/stuypulse/robot/constants/Settings.java#L89-L106",
+      "title": "Settings.java L89-106 (Aunt-Mary, 2025-06-30)",
+      "publisher": "StuyPulse",
+      "read": "2026-12-31"
+    },
+    "control2": {
+      "url": "https://github.com/StuyPulse/Aunt-Mary/blob/fcc4862b7ef052ce03f924c0c5d5ee4b97515b74/src/main/java/com/stuypulse/robot/commands/swerve/pidToPose/coral/SwerveDrivePIDToBranchScore.java#L15-L22",
+      "title": "SwerveDrivePIDToBranchScore.java L15-22 (Aunt-Mary, 2025-06-30)",
+      "publisher": "StuyPulse",
+      "read": "2026-12-31"
+    },
+    "control3": {
+      "url": "https://github.com/StuyPulse/Aunt-Mary/blob/fcc4862b7ef052ce03f924c0c5d5ee4b97515b74/src/main/java/com/stuypulse/robot/commands/swerve/pidToPose/SwerveDrivePIDToPose.java#L86-L96",
+      "title": "SwerveDrivePIDToPose.java L86-96 (Aunt-Mary, 2025-06-30)",
+      "publisher": "StuyPulse",
+      "read": "2026-12-31"
+    },
+    "control4": {
+      "url": "https://github.com/StuyPulse/Aunt-Mary/blob/fcc4862b7ef052ce03f924c0c5d5ee4b97515b74/src/main/java/com/stuypulse/robot/commands/swerve/pidToPose/SwerveDrivePIDToPose.java#L146-L160",
+      "title": "SwerveDrivePIDToPose.java L146-160 (Aunt-Mary, 2025-06-30)",
+      "publisher": "StuyPulse",
+      "read": "2026-12-31"
+    },
+    "control5": {
+      "url": "https://github.com/StuyPulse/Aunt-Mary/blob/fcc4862b7ef052ce03f924c0c5d5ee4b97515b74/src/main/java/com/stuypulse/robot/commands/swerve/pidToPose/SwerveDrivePIDToPose.java#L188-L190",
+      "title": "SwerveDrivePIDToPose.java L188-190 (Aunt-Mary, 2025-06-30)",
+      "publisher": "StuyPulse",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -2139,6 +2169,45 @@
           "src": [
             "s42"
           ]
+        },
+        {
+          "text": "The branch scoring command inherits default position tolerances of 2 in on each field axis. Callers can override them.",
+          "basis": "team",
+          "src": [
+            "control1",
+            "control2",
+            "control3",
+            "control4",
+            "control5"
+          ],
+          "value": 2,
+          "unit": "in"
+        },
+        {
+          "text": "The branch scoring pose controller defaults to 2 degrees of heading tolerance and also checks velocity error.",
+          "basis": "team",
+          "src": [
+            "control1",
+            "control2",
+            "control3",
+            "control4",
+            "control5"
+          ],
+          "value": 2,
+          "unit": "deg"
+        },
+        {
+          "text": "The branch pose controller filters both transitions of its aligned signal with a 0.15 s debounce before checking completion.",
+          "basis": "team",
+          "src": [
+            "control1",
+            "control2",
+            "control3",
+            "control4",
+            "control5"
+          ],
+          "value": 0.15,
+          "unit": "s"
         }
       ],
       "cost": [
@@ -2195,7 +2264,21 @@
           "facts": [
             8
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "alignment-tolerance",
+            "fact": 9
+          },
+          {
+            "id": "heading-tolerance",
+            "fact": 10
+          },
+          {
+            "id": "alignment-dwell",
+            "fact": 11
+          }
+        ]
       }
     },
     {

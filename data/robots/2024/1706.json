@@ -191,6 +191,12 @@
       "url": "https://www.youtube.com/watch?v=s1pZHbQDQNk&t=81s",
       "publisher": "youtube.com",
       "read": "2026-12-31"
+    },
+    "control1": {
+      "url": "https://github.com/rr1706/2024-Riot/blob/d7ac5f4501526a11b7439f5572e217042b738975/src/main/java/frc/robot/subsystems/PoseEstimator.java#L62-L93",
+      "title": "PoseEstimator.java L62-93 (2024-Riot, 2026-04-15)",
+      "publisher": "rr1706",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -853,6 +859,15 @@
           "src": [
             "s12"
           ]
+        },
+        {
+          "text": "Vision fusion checks signed chassis yaw rate against 4π rad/s (720 deg/s). The code uses ≤ without taking absolute value. Tag count and image area also gate the update.",
+          "basis": "team",
+          "src": [
+            "control1"
+          ],
+          "value": 12.566370614359172,
+          "unit": "rad/s"
         }
       ],
       "design_types": [
@@ -876,7 +891,13 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "vision-yaw-rate-limit",
+            "fact": 4
+          }
+        ]
       }
     },
     {

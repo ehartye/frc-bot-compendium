@@ -413,6 +413,42 @@
       "url": "https://youtube.com/watch?v=B4irVP8ofzM&t=11s",
       "publisher": "Citrus Circuits via Chief Delphi post 161",
       "read": "2026-12-31"
+    },
+    "control1": {
+      "url": "https://github.com/frc1678/C2023-Public/blob/3918db0720bc2d89c649dad6a2ea24ec801ef549/src/main/java/com/team1678/frc2023/Constants.java#L42",
+      "title": "Constants.java L42 (C2023-Public, 2023-07-16)",
+      "publisher": "frc1678",
+      "read": "2026-12-31"
+    },
+    "control2": {
+      "url": "https://github.com/frc1678/C2023-Public/blob/3918db0720bc2d89c649dad6a2ea24ec801ef549/src/main/java/com/team1678/frc2023/Robot.java#L60-L62",
+      "title": "Robot.java L60-62 (C2023-Public, 2023-07-16)",
+      "publisher": "frc1678",
+      "read": "2026-12-31"
+    },
+    "control3": {
+      "url": "https://github.com/frc1678/C2023-Public/blob/3918db0720bc2d89c649dad6a2ea24ec801ef549/src/main/java/com/team1678/frc2023/Robot.java#L175",
+      "title": "Robot.java L175 (C2023-Public, 2023-07-16)",
+      "publisher": "frc1678",
+      "read": "2026-12-31"
+    },
+    "control4": {
+      "url": "https://github.com/frc1678/C2023-Public/blob/3918db0720bc2d89c649dad6a2ea24ec801ef549/src/main/java/com/team1678/frc2023/loops/Looper.java#L49-L55",
+      "title": "Looper.java L49-55 (C2023-Public, 2023-07-16)",
+      "publisher": "frc1678",
+      "read": "2026-12-31"
+    },
+    "control5": {
+      "url": "https://github.com/frc1678/C2023-Public/blob/3918db0720bc2d89c649dad6a2ea24ec801ef549/src/main/java/com/team1678/frc2023/loops/Looper.java#L74",
+      "title": "Looper.java L74 (C2023-Public, 2023-07-16)",
+      "publisher": "frc1678",
+      "read": "2026-12-31"
+    },
+    "control6": {
+      "url": "https://github.com/frc1678/C2023-Public/blob/3918db0720bc2d89c649dad6a2ea24ec801ef549/src/main/java/com/team1678/frc2023/subsystems/Drive.java#L162-L189",
+      "title": "Drive.java L162-189 (C2023-Public, 2023-07-16)",
+      "publisher": "frc1678",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -1464,6 +1500,20 @@
           "src": [
             "s19"
           ]
+        },
+        {
+          "text": "Configured 20 ms enabled loop. Drive updates wheel and heading odometry in this loop. The separate 2 ms logging loop is unrelated to pose updates.",
+          "basis": "team",
+          "src": [
+            "control1",
+            "control2",
+            "control3",
+            "control4",
+            "control5",
+            "control6"
+          ],
+          "value": 0.02,
+          "unit": "s"
         }
       ],
       "design_types": [],
@@ -1475,7 +1525,13 @@
             2,
             4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "sensor-loop-period",
+            "fact": 5
+          }
+        ]
       }
     },
     {

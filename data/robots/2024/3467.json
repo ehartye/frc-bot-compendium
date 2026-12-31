@@ -281,6 +281,24 @@
       "title": "2024 team 3467 — Harmony Hooks video · Arm",
       "url": "https://www.youtube.com/watch?v=2M0SuMmesZM&t=1s",
       "read": "2026-12-30"
+    },
+    "control1": {
+      "url": "https://github.com/WHS-FRC-3467/Skip-5.14-Nocturne/blob/7b10c8e0278b82250e5a627d608a2c6d3c5903e0/src/main/java/frc/robot/Commands/driveToNote.java#L36-L45",
+      "title": "driveToNote.java L36-45 (Skip-5.14-Nocturne, 2024-07-16)",
+      "publisher": "WHS-FRC-3467",
+      "read": "2026-12-31"
+    },
+    "control2": {
+      "url": "https://github.com/WHS-FRC-3467/Skip-5.14-Nocturne/blob/7b10c8e0278b82250e5a627d608a2c6d3c5903e0/src/main/java/frc/robot/Commands/driveToNote.java#L73-L79",
+      "title": "driveToNote.java L73-79 (Skip-5.14-Nocturne, 2024-07-16)",
+      "publisher": "WHS-FRC-3467",
+      "read": "2026-12-31"
+    },
+    "control3": {
+      "url": "https://github.com/WHS-FRC-3467/Skip-5.14-Nocturne/blob/7b10c8e0278b82250e5a627d608a2c6d3c5903e0/src/main/java/frc/robot/Commands/overrideAngleToNote.java#L37",
+      "title": "overrideAngleToNote.java L37 (Skip-5.14-Nocturne, 2024-07-16)",
+      "publisher": "WHS-FRC-3467",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -1519,6 +1537,35 @@
           "src": [
             "s32"
           ]
+        },
+        {
+          "text": "The note approach yaw controller uses 1 degree tolerance around zero horizontal camera offset (tx). At goal it zeroes rotation.",
+          "basis": "team",
+          "src": [
+            "control1",
+            "control2",
+            "control3"
+          ],
+          "value": 1,
+          "unit": "deg"
+        },
+        {
+          "text": "Team estimate for reaching the centerline after changing the path finish and note pickup handoff. The 0.5–1.0 s interval implies a gain of at least 0.5 s. The contribution of vision alone is unknown.",
+          "basis": "team",
+          "src": [
+            "s25"
+          ],
+          "value": 0.5,
+          "unit": "s"
+        },
+        {
+          "text": "Team estimate for reaching the centerline after changing the path finish and note pickup handoff. The 0.5–1.0 s interval implies a gain of at most 1 s. The contribution of vision alone is unknown.",
+          "basis": "team",
+          "src": [
+            "s25"
+          ],
+          "value": 1,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -1536,7 +1583,21 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "vision-offset-tolerance",
+            "fact": 3
+          },
+          {
+            "id": "approach-time-saved",
+            "fact": 4
+          },
+          {
+            "id": "approach-time-saved",
+            "fact": 5
+          }
+        ]
       }
     },
     {

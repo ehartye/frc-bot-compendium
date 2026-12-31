@@ -1638,6 +1638,15 @@
           "src": [
             "s27"
           ]
+        },
+        {
+          "text": "The team reports a 0.5 s cooldown between teleop reef pole changes while holding score. Stick magnitude must also exceed 0.5.",
+          "basis": "team",
+          "src": [
+            "s15"
+          ],
+          "value": 0.5,
+          "unit": "s"
         }
       ],
       "cost": [
@@ -1679,7 +1688,13 @@
             1,
             12
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "track-switch-delay",
+            "fact": 13
+          }
+        ]
       }
     },
     {

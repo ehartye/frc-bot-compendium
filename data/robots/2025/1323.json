@@ -1774,6 +1774,15 @@
           "src": [
             "s57"
           ]
+        },
+        {
+          "text": "The team estimated about 1 in of permissible error for a clean autonomous grab using algae tracking. This describes pickup geometry, not measured localization accuracy.",
+          "basis": "team",
+          "src": [
+            "s52"
+          ],
+          "value": 1,
+          "unit": "in"
         }
       ],
       "cost": [
@@ -1812,7 +1821,13 @@
           "facts": [
             5
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "pickup-position-allowance",
+            "fact": 9
+          }
+        ]
       }
     },
     {

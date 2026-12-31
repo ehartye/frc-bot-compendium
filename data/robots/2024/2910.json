@@ -347,6 +347,36 @@
       "title": "2024 team 2910 — Video posted with the new shooter reply · Under-bumper intake",
       "url": "https://www.youtube.com/watch?v=xP2E3VtpTvo&t=5s",
       "read": "2026-12-30"
+    },
+    "control1": {
+      "url": "https://github.com/FRCTeam2910/2024CompetitionRobot-Public/blob/5ddd175c4fbab9441025789ee2ed669b7933fd37/src/main/java/frc/robot/subsystems/turret/TurretSubsystem.java#L202-L210",
+      "title": "TurretSubsystem.java L202-210 (2024CompetitionRobot-Public, 2024-05-26)",
+      "publisher": "FRCTeam2910",
+      "read": "2026-12-31"
+    },
+    "control2": {
+      "url": "https://github.com/FRCTeam2910/2024CompetitionRobot-Public/blob/5ddd175c4fbab9441025789ee2ed669b7933fd37/src/main/java/frc/robot/subsystems/turret/TurretSubsystem.java#L281-L283",
+      "title": "TurretSubsystem.java L281-283 (2024CompetitionRobot-Public, 2024-05-26)",
+      "publisher": "FRCTeam2910",
+      "read": "2026-12-31"
+    },
+    "control3": {
+      "url": "https://github.com/FRCTeam2910/2024CompetitionRobot-Public/blob/5ddd175c4fbab9441025789ee2ed669b7933fd37/src/main/java/frc/robot/subsystems/servo/ServoSubsystem.java#L113-L115",
+      "title": "ServoSubsystem.java L113-115 (2024CompetitionRobot-Public, 2024-05-26)",
+      "publisher": "FRCTeam2910",
+      "read": "2026-12-31"
+    },
+    "control4": {
+      "url": "https://github.com/FRCTeam2910/2024CompetitionRobot-Public/blob/5ddd175c4fbab9441025789ee2ed669b7933fd37/src/main/java/frc/robot/subsystems/servo/ServoSubsystem.java#L182-L188",
+      "title": "ServoSubsystem.java L182-188 (2024CompetitionRobot-Public, 2024-05-26)",
+      "publisher": "FRCTeam2910",
+      "read": "2026-12-31"
+    },
+    "control5": {
+      "url": "https://github.com/FRCTeam2910/2024CompetitionRobot-Public/blob/5ddd175c4fbab9441025789ee2ed669b7933fd37/src/main/java/frc/robot/subsystems/Superstructure.java#L352-L373",
+      "title": "Superstructure.java L352-373 (2024CompetitionRobot-Public, 2024-05-26)",
+      "publisher": "FRCTeam2910",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -1242,6 +1272,19 @@
           "src": [
             "s12"
           ]
+        },
+        {
+          "text": "The autonomous shot readiness check uses a 2 degree turret setpoint tolerance. The adjacent teleop readiness function omits that check. This compares mechanism position with its command.",
+          "basis": "team",
+          "src": [
+            "control1",
+            "control2",
+            "control3",
+            "control4",
+            "control5"
+          ],
+          "value": 2,
+          "unit": "deg"
         }
       ],
       "cost": [
@@ -1269,7 +1312,13 @@
             1,
             4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "turret-tolerance",
+            "fact": 5
+          }
+        ]
       }
     },
     {
