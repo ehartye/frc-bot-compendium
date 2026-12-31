@@ -59,6 +59,18 @@
       "url": "https://www.chiefdelphi.com/t/1241-theory6-2016-cad-and-prototype-resources-release/152643/15",
       "publisher": "Jash_J on Chief Delphi",
       "read": "2026-12-30"
+    },
+    "stroke1": {
+      "title": "2016 FRC Waterloo regional Finals 3 (2016-04-03) · Boulder release",
+      "publisher": "Chris Choi",
+      "url": "https://www.youtube.com/watch?v=DUNAMLOl0ms&t=108s",
+      "read": "2026-12-31"
+    },
+    "stroke2": {
+      "title": "2016 FRC Waterloo regional Finals 3 (2016-04-03) · Boulder release",
+      "publisher": "Chris Choi",
+      "url": "https://www.youtube.com/watch?v=DUNAMLOl0ms&t=125s",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -261,6 +273,64 @@
           ],
           "reason": "A design account identifies the aiming strategy. Neither the accuracy target nor prototype demonstrations establish a measured hit rate."
         }
+      }
+    },
+    {
+      "name": "Boulder release",
+      "type": "hooded launcher",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "boulder"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Blue 1241 stops beside the red tower. Watch the gray ball rise out of the orange hood above the numbered bumper. Only the exposed part of each release is visible.",
+          "basis": "observer",
+          "src": [
+            "stroke1"
+          ]
+        },
+        {
+          "text": "About 0.07 s of playback. The ball emerges through the hood with a red defender behind it at 1:50.36 and a gap opens above the orange edge at 1:50.43. Allow ±0.04 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke1"
+          ],
+          "value": 0.07,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.05 s of playback. The next ball rises through the hood in front of a blue partner at 2:07.69 and its lower edge clears the hood at 2:07.74. Allow ±0.04 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke2"
+          ],
+          "value": 0.05,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Frame review shows the action in one recording. Playback speed and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
+            "fact": 1
+          },
+          {
+            "id": "playback-release-time",
+            "fact": 2
+          }
+        ]
       }
     }
   ],

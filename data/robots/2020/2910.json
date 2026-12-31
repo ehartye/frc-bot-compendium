@@ -47,6 +47,42 @@
       "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java",
       "publisher": "WPILib",
       "read": "2026-12-29"
+    },
+    "stroke1": {
+      "title": "2020 team 2910 — FRC 2910, Reveal 2020, Jack In The Bot, (Strobe Lighting Sensitivity Warning) · Ball pickup",
+      "url": "https://www.youtube.com/watch?v=MrewC-tz3x8&t=50s",
+      "publisher": "FRC Team 2910: Jack in the Bot",
+      "read": "2026-12-31"
+    },
+    "stroke2": {
+      "title": "2020 team 2910 — FRC 2910, Reveal 2020, Jack In The Bot, (Strobe Lighting Sensitivity Warning) · Shot spacing",
+      "url": "https://www.youtube.com/watch?v=MrewC-tz3x8&t=76s",
+      "publisher": "FRC Team 2910: Jack in the Bot",
+      "read": "2026-12-31"
+    },
+    "stroke3": {
+      "title": "2020 team 2910 — FRC 2910, Reveal 2020, Jack In The Bot, (Strobe Lighting Sensitivity Warning) · Shot spacing",
+      "url": "https://www.youtube.com/watch?v=MrewC-tz3x8&t=77s",
+      "publisher": "FRC Team 2910: Jack in the Bot",
+      "read": "2026-12-31"
+    },
+    "stroke4": {
+      "title": "2020 team 2910 — FRC 2910, Reveal 2020, Jack In The Bot, (Strobe Lighting Sensitivity Warning) · Shot spacing",
+      "url": "https://www.youtube.com/watch?v=MrewC-tz3x8&t=78s",
+      "publisher": "FRC Team 2910: Jack in the Bot",
+      "read": "2026-12-31"
+    },
+    "stroke5": {
+      "title": "2020 team 2910 — FRC 2910, Reveal 2020, Jack In The Bot, (Strobe Lighting Sensitivity Warning) · Shot spacing",
+      "url": "https://www.youtube.com/watch?v=MrewC-tz3x8&t=79s",
+      "publisher": "FRC Team 2910: Jack in the Bot",
+      "read": "2026-12-31"
+    },
+    "stroke6": {
+      "title": "2020 team 2910 — FRC 2910, Reveal 2020, Jack In The Bot, (Strobe Lighting Sensitivity Warning) · Shot spacing",
+      "url": "https://www.youtube.com/watch?v=MrewC-tz3x8&t=80s",
+      "publisher": "FRC Team 2910: Jack in the Bot",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -158,6 +194,226 @@
           {
             "id": "output-free-rpm",
             "fact": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "Ball pickup",
+      "type": "front roller intake",
+      "does": [
+        "acquire"
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "During the team reveal, a yellow ball rolls from a wall opening to the stationary blue 2910 bumper. The roller draws it under the front edge before the next ball arrives.",
+          "basis": "observer",
+          "src": [
+            "stroke1"
+          ]
+        },
+        {
+          "text": "About 0.3 s of playback. The ball touches the lower face of the roller at 0:52.75 and disappears inside the intake at 0:53.05. Allow ±0.08 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke1"
+          ],
+          "value": 0.3,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Frame review shows the action in one recording. Playback speed and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Shot spacing",
+      "type": "ball launcher",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "In the 2910 reveal, follow the foreground launcher in the gym. Count the green flash on each yellow ball just above the black belt, ignoring the distant target and other robots. These are gaps within three selected sequences in an edited demonstration. The team shows multiple builds, so these timings cannot identify a specific competition unit.",
+          "basis": "observer",
+          "src": [
+            "stroke2"
+          ]
+        },
+        {
+          "text": "About 0.23 s of playback. In sequence 1, ball 1 lights up at the outlet at 1:18.78 and ball 2 reaches the same point at 1:19.01. Allow ±0.07 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke2"
+          ],
+          "value": 0.23,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.44 s of playback. In sequence 1, ball 2 lights up at the outlet at 1:19.01 and ball 3 reaches the same point at 1:19.45. Allow ±0.07 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke3"
+          ],
+          "value": 0.44,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.23 s of playback. In sequence 2, ball 1 lights up at the outlet at 1:20.25 and ball 2 reaches the same point at 1:20.48. Allow ±0.07 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke4"
+          ],
+          "value": 0.23,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.27 s of playback. In sequence 2, ball 2 lights up at the outlet at 1:20.48 and ball 3 reaches the same point at 1:20.75. Allow ±0.07 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke4"
+          ],
+          "value": 0.27,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.26 s of playback. In sequence 2, ball 3 lights up at the outlet at 1:20.75 and ball 4 reaches the same point at 1:21.01. Allow ±0.07 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke4"
+          ],
+          "value": 0.26,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.27 s of playback. In sequence 2, ball 4 lights up at the outlet at 1:21.01 and ball 5 reaches the same point at 1:21.28. Allow ±0.07 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke5"
+          ],
+          "value": 0.27,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.23 s of playback. In sequence 3, ball 1 lights up at the outlet at 1:21.75 and ball 2 reaches the same point at 1:21.98. Allow ±0.07 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke5"
+          ],
+          "value": 0.23,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.24 s of playback. In sequence 3, ball 2 lights up at the outlet at 1:21.98 and ball 3 reaches the same point at 1:22.22. Allow ±0.07 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke5"
+          ],
+          "value": 0.24,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.26 s of playback. In sequence 3, ball 3 lights up at the outlet at 1:22.22 and ball 4 reaches the same point at 1:22.48. Allow ±0.07 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke6"
+          ],
+          "value": 0.26,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.27 s of playback. In sequence 3, ball 4 lights up at the outlet at 1:22.48 and ball 5 reaches the same point at 1:22.75. Allow ±0.07 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke6"
+          ],
+          "value": 0.27,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.27 s of playback. In sequence 3, ball 5 lights up at the outlet at 1:22.75 and ball 6 reaches the same point at 1:23.02. Allow ±0.07 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke6"
+          ],
+          "value": 0.27,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Frame review shows the action in one recording. Playback speed and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-shot-gap",
+            "fact": 1
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 2
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 3
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 4
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 5
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 6
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 7
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 8
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 9
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 10
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 11
           }
         ]
       }

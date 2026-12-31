@@ -41,6 +41,12 @@
       "url": "https://www.youtube.com/watch?v=A1tSdP6zuzw&t=2s",
       "publisher": "FRC Team 4561: TerrorBytes Robotics",
       "read": "2026-12-30"
+    },
+    "stroke1": {
+      "title": "2016 Guilford qualification 53 · Turret rotation",
+      "url": "https://www.youtube.com/watch?v=A1tSdP6zuzw&t=6s",
+      "publisher": "FRC Team 4561: TerrorBytes Robotics",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -217,6 +223,51 @@
           ],
           "reason": "The published description identifies the design. Its performance was not independently measured."
         }
+      }
+    },
+    {
+      "name": "Turret rotation",
+      "type": "rotating launcher",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "boulder"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "In Guilford qualification 53, the tower on blue 1501 turns relative to the stopped bumper near the batter. Follow the bright dot on the side as the striped face swings into view. The angle and aiming accuracy are unknown.",
+          "basis": "observer",
+          "src": [
+            "stroke1"
+          ]
+        },
+        {
+          "text": "About 0.57 s of playback. The bright dot starts moving right across the chassis at 0:08.03 and the illuminated stripes settle facing the camera at 0:08.60. Allow ±0.1 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke1"
+          ],
+          "value": 0.57,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Frame review shows the action in one recording. Playback speed and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-deploy-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

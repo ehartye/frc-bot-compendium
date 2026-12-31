@@ -35,6 +35,12 @@
       "publisher": "FIRSTRoboticsCompetition",
       "url": "https://www.youtube.com/watch?v=Pwt9qeWAJSc&t=128s",
       "read": "2026-12-30"
+    },
+    "stroke1": {
+      "title": "SF2M2 FIRST Championship Einstein Field (2016-05-02) · Launcher deployment",
+      "publisher": "FIRSTRoboticsCompetition",
+      "url": "https://www.youtube.com/watch?v=Pwt9qeWAJSc&t=166s",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -119,6 +125,52 @@
         "metrics": [
           {
             "id": "playback-crossing-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Launcher deployment",
+      "type": "pivoting ball carrier",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "boulder"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "In the lower right view on Einstein, match the low red chassis and white corner number to 987 at 2:10. The arm lifts a gray boulder relative to the bumper as the robot returns along the blue line. The base keeps moving during the lift.",
+          "basis": "observer",
+          "src": [
+            "stroke1",
+            "video1"
+          ]
+        },
+        {
+          "text": "About 0.47 s of playback. The loaded arm starts rising from the deck at 2:48.37 and holds at a steep angle above the bumper at 2:48.84. Allow ±0.13 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke1"
+          ],
+          "value": 0.47,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Frame review shows the action in one recording. Playback speed and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-deploy-time",
             "fact": 1
           }
         ]

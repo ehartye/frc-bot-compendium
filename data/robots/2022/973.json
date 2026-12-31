@@ -71,6 +71,12 @@
       "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java",
       "publisher": "WPILib",
       "read": "2026-12-29"
+    },
+    "stroke1": {
+      "url": "https://www.youtube.com/watch?v=8koYdiTi4R8&t=148s",
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Qualification 115 - 2022 FIRST Championship - Newton Division · Hangar ascent",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -553,6 +559,49 @@
             0
           ]
         }
+      }
+    },
+    {
+      "name": "Hangar ascent",
+      "type": "bar climber",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "In the lower left inset of Newton qualification 115, red 973 rises in front of a hanging partner. Follow the numbered bumper past the blue cargo on the floor. The chassis swings afterward.",
+          "basis": "observer",
+          "src": [
+            "stroke1"
+          ]
+        },
+        {
+          "text": "About 1.6 s of playback. The left end of the bumper starts lifting at 2:30.32 and the underside clears the blue ball in the camera view at 2:31.92. Allow ±0.17 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke1"
+          ],
+          "value": 1.6,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Frame review shows the action in one recording. Playback speed and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],
