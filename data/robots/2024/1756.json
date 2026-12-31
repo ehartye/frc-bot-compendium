@@ -71,6 +71,18 @@
       "title": "sensor_conversions.h L38-L39 (2024-Robot)",
       "publisher": "FRC1756-Argos",
       "read": "2026-12-29"
+    },
+    "stroke1": {
+      "title": "Behind the Bumpers | 1756 Argos | CRESCENDO FRC Robot (filmed at Central Illinois) · Stage ascent",
+      "url": "https://www.youtube.com/watch?v=Vnbv20qEBwQ&t=456s",
+      "publisher": "FUN Robotics Network",
+      "read": "2026-12-31"
+    },
+    "stroke2": {
+      "title": "Behind the Bumpers | 1756 Argos | CRESCENDO FRC Robot (filmed at Central Illinois) · Launcher",
+      "url": "https://www.youtube.com/watch?v=Vnbv20qEBwQ&t=457s",
+      "publisher": "FUN Robotics Network",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -356,6 +368,15 @@
           "src": [
             "s5"
           ]
+        },
+        {
+          "text": "About 0.4 s of playback. Track the loaded rotating carriage on blue 1756 along the yellow rails while hanging. This includes rotation toward the trap. At 7:39.89 the orange Note begins rising from inside the frame. At 7:40.29 the Note reaches the opening above the CAT panel and pauses. Allow ±0.1 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke2"
+          ],
+          "value": 0.4,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -379,7 +400,13 @@
           "facts": [
             5
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 6
+          }
+        ]
       }
     },
     {
@@ -611,6 +638,42 @@
             1
           ]
         }
+      }
+    },
+    {
+      "name": "Stage ascent",
+      "type": "suspended chassis",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "About 0.87 s of playback. Follow blue 1756 against the fixed stage upright with the chain engaged. At 7:38.49 the numbered bumper starts lifting from the carpet. At 7:39.36 the left bumper end reaches its first high point before swinging back. Allow ±0.12 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke1"
+          ],
+          "value": 0.87,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Continuous footage shows relative motion. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 0
+          }
+        ]
       }
     }
   ],

@@ -53,6 +53,18 @@
       "url": "https://www.youtube.com/watch?v=-q5Yj_8dUQQ&t=109s",
       "publisher": "Spectrum3847",
       "read": "2026-12-30"
+    },
+    "stroke1": {
+      "title": "QF4 - FRC Champs Tesla 2015 · Stack lift",
+      "url": "https://www.youtube.com/watch?v=-q5Yj_8dUQQ&t=48s",
+      "publisher": "Spectrum3847",
+      "read": "2026-12-31"
+    },
+    "stroke2": {
+      "title": "QF4 - FRC Champs Tesla 2015 · Stack lift",
+      "url": "https://www.youtube.com/watch?v=-q5Yj_8dUQQ&t=52s",
+      "publisher": "Spectrum3847",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -253,6 +265,65 @@
           {
             "id": "playback-clearance-time",
             "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Stack lift",
+      "type": "vertical stacker",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "tote",
+        "container"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "In Tesla quarterfinal 4, follow the green container behind the white 624 sign at the far loading wall. Its rim rises in steps while the mast stays put. The noodle bends independently.",
+          "basis": "observer",
+          "src": [
+            "stroke1"
+          ]
+        },
+        {
+          "text": "About 0.4 s of playback. The green rim starts climbing above the sign at 0:50.98 and pauses just above the sloping rail at 0:51.38. Allow ±0.13 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke1"
+          ],
+          "value": 0.4,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.47 s of playback. The rim resumes climbing at 0:54.69 and stops with the container logo above the sign at 0:55.16. Allow ±0.13 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke2"
+          ],
+          "value": 0.47,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Frame review shows the action in one recording. Playback speed and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 1
+          },
+          {
+            "id": "playback-lift-time",
+            "fact": 2
           }
         ]
       }

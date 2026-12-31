@@ -161,6 +161,24 @@
       "title": "Constants.java L60-L62 (2024-Riot)",
       "publisher": "rr1706",
       "read": "2026-12-29"
+    },
+    "stroke1": {
+      "title": "2024 Ratchet Rocker Robot - Riot · Climber",
+      "url": "https://www.youtube.com/watch?v=s1pZHbQDQNk&t=68s",
+      "publisher": "youtube.com",
+      "read": "2026-12-31"
+    },
+    "stroke2": {
+      "title": "2024 Ratchet Rocker Robot - Riot · Elevator and carriage",
+      "url": "https://www.youtube.com/watch?v=s1pZHbQDQNk&t=68s",
+      "publisher": "youtube.com",
+      "read": "2026-12-31"
+    },
+    "stroke3": {
+      "title": "2024 Ratchet Rocker Robot - Riot · Elevator and carriage",
+      "url": "https://www.youtube.com/watch?v=s1pZHbQDQNk&t=71s",
+      "publisher": "youtube.com",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -666,6 +684,24 @@
           "src": [
             "s4"
           ]
+        },
+        {
+          "text": "About 0.66 s of playback. The lift overlaps the climb. Watch the silver crossbar above the orange rollers on 1706 as the chassis swings. At 1:10.87 the loaded carriage leaves the roller bank. At 1:11.53 the crossbar reaches its high position with the Note at the opening. Allow ±0.1 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke2"
+          ],
+          "value": 0.66,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.7 s of playback. On suspended 1706 the Note is gone. Follow the top crossbar relative to the rollers. At 1:13.73 the crossbar begins descending. At 1:14.43 the crossbar settles just above the orange rollers. Allow ±0.1 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke3"
+          ],
+          "value": 0.7,
+          "unit": "s"
         }
       ],
       "cost": [
@@ -715,7 +751,17 @@
           "facts": [
             4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 5
+          },
+          {
+            "id": "playback-retract-time",
+            "fact": 6
+          }
+        ]
       }
     },
     {
@@ -859,6 +905,15 @@
           "src": [
             "s8"
           ]
+        },
+        {
+          "text": "About 0.7 s of playback. Watch the carpet gap beneath blue 1706 at the wooden practice stage. At 1:10.40 the near bumper corner begins rising. At 1:11.10 the opposite end clears the carpet and the chassis first hangs nearly level. Allow ±0.12 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke1"
+          ],
+          "value": 0.7,
+          "unit": "s"
         }
       ],
       "design_types": [],
@@ -869,7 +924,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 2
+          }
+        ]
       }
     }
   ],

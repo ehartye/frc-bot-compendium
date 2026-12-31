@@ -186,7 +186,15 @@ class MotionTest(unittest.TestCase):
         self.assertFalse(any(exit_hit["id"] in group for group in speed.values()))
         for key, mechanism, expected in (
             ("playback-lift-time", "2015-1678/stack-lift", [.80, .80, .81]),
+            ("playback-release-time", "2016-1241/boulder-release", [.07, .05]),
             ("playback-lift-time", "2019-1325/cargo-lift", [.40, .60]),
+            ("playback-retract-time", "2023-1678/intake", [.60, .54]),
+            ("playback-lift-time", "2023-2056/arm", [.50, .40]),
+            ("playback-lift-time", "2024-1706/elevator-and-carriage", [.66]),
+            ("playback-retract-time", "2024-1706/elevator-and-carriage", [.70]),
+            ("playback-deploy-time", "2025-1690/intake", [.27]),
+            ("playback-retract-time", "2025-1690/intake", [.20]),
+            ("playback-shot-group-gap", "2026-1114/roller-elevator-and-drum-shooter", [.24, .06]),
             ("playback-shot-gap", "2026-7769/shooter", [.08, .13]),
             ("playback-release-time", "2023-5727/intake", [.24, .17]),
             ("playback-lift-time", "2025-3005/elevator", [.77, .73]),
@@ -195,10 +203,13 @@ class MotionTest(unittest.TestCase):
             hit = find(f"performance {key} --target {expected[0]} --margin 0")["near"][mechanism]
             samples = hit["reported"][key]
             self.assertEqual([s["value_si_or_deg"] for s in samples], expected)
-            self.assertTrue(all(s["approximate"] and s["fact"]["sources"] for s in samples))
-            if mechanism in {"2023-5727/intake", "2015-1678/stack-lift"}:
+            self.assertTrue(all(s["approximate"] and not s["endpoint_or_bound"]
+                                and "&t=" in s["fact"]["sources"][0] for s in samples))
+            if mechanism in {"2023-5727/intake", "2015-1678/stack-lift", "2023-1678/intake",
+                             "2023-2056/arm", "2016-1241/boulder-release"}:
                 self.assertEqual(len({s["fact"]["sources"][0] for s in samples}), len(expected))
-                self.assertFalse(any(s["endpoint_or_bound"] for s in samples))
+        individual = find("performance playback-shot-gap --target .24 --margin 0")
+        self.assertNotIn("2026-1114/roller-elevator-and-drum-shooter", individual["near"])
         for metric, excluded, target, example in (
             ("ascent", "crossing", 1, "2016-1241/ramp-crossing"),
             ("retract", "deploy", .53, "2020-4911/intake-stow"),

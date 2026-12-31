@@ -41,6 +41,12 @@
       "title": "South Pacific Regional semifinal 2-2, switch withdrawal",
       "url": "https://www.youtube.com/watch?v=b59bem4UDpk&t=129s",
       "read": "2026-12-30"
+    },
+    "stroke1": {
+      "publisher": "Kee-An Seet (RuberCuber)",
+      "title": "South Pacific Regional semifinal 2-2 · Cube lift",
+      "url": "https://www.youtube.com/watch?v=b59bem4UDpk&t=8s",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -160,6 +166,51 @@
         "metrics": [
           {
             "id": "playback-clearance-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Cube lift",
+      "type": "vertical cube carrier",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "In South Pacific semifinal 2-2 (shown as semifinal 4 of 4), follow the blue robot nearest the lower right driver station. The overhead view shows its cube rising relative to the stationary bumper. Both endpoints precede the camera switch at 0:11.41. The side view confirms the raised cube and the 6579 number as the robot turns toward the switch.",
+          "basis": "observer",
+          "src": [
+            "stroke1"
+          ]
+        },
+        {
+          "text": "About 0.7 s of playback. The yellow cube starts moving up the mast away from the near bumper at 0:10.51 and holds beside the upper end of the mast at 0:11.21. Allow ±0.13 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke1"
+          ],
+          "value": 0.7,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Frame review shows the action in one recording. Playback speed and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
             "fact": 1
           }
         ]

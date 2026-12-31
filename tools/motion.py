@@ -48,7 +48,7 @@ PERFORMANCE = {
     "intake-peak-torque-current": ("A", {"A": 1}),
     **{key: ("s", {"s": 1, "ms": .001}) for key in (
         "playback-climb-time", "playback-deploy-time", "playback-shot-gap", "playback-retract-time",
-        "playback-crossing-time", "playback-ascent-time", "playback-line-time",
+        "playback-shot-group-gap", "playback-crossing-time", "playback-ascent-time", "playback-line-time",
         "playback-lift-time", "playback-clearance-time", "playback-descent-time", "playback-release-time",
         "playback-transfer-time", "position-95-time", "climb-time",
         "deploy-time", "rotation-time",
@@ -145,6 +145,7 @@ def requirements(args):
             "playback-climb-time": "Playback seconds only. Match rise and end landmarks. Check retiming and camera motion. Approach and attachment excluded.",
             "playback-retract-time": "Playback seconds only. Match load and stow landmarks. Check retiming and camera motion.",
             "playback-deploy-time": "Playback seconds only. Match load and deployment landmarks. Check retiming and camera motion.",
+            "playback-shot-group-gap": "Playback seconds only. Compare like landmarks and grouping rules. Overlap hides the ball count and precludes a throughput estimate.",
             "playback-shot-gap": "Playback seconds only. Check retiming, frame resolution and the landmark before comparing cadence.",
             "playback-transfer-time": "Playback seconds only. Match direction and capture or release landmarks. Check retiming and frame uncertainty.",
             "position-95-time": "First crossing of 95% of the commanded change. Check stroke, direction, load and sampling. Settling may take longer.",
