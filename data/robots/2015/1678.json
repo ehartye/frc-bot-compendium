@@ -23,6 +23,12 @@
       "title": "Team 1678 in 2015, Lemon Drop with tall rails near a stack of totes",
       "url": "https://www.citruscircuits.org/our-robots",
       "read": "2026-12-30"
+    },
+    "timing1": {
+      "title": "2015 Einstein FRC Champs - Semifinal 6",
+      "url": "https://www.youtube.com/watch?v=FMHQVwCFzHY&t=55s",
+      "publisher": "FRC Team 1676",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -64,6 +70,52 @@
           ],
           "reason": "A single image supports the visible layout. Motion and performance remain unverified."
         }
+      }
+    },
+    {
+      "name": "Stack withdrawal",
+      "type": "drive base with stack supports",
+      "does": [
+        "drive"
+      ],
+      "pieces": [
+        "tote"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The oval 1678 sign moves left after a green bin falls away. The gray totes remain standing on the white platform.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.6 s of playback. At 0:57.01 the chassis begins backing away. At 0:57.61 the gap opens between the upright and the stationary stack. Allow ±0.16 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 0.6,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-clearance-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

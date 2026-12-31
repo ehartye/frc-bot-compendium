@@ -23,6 +23,12 @@
       "title": "Team 987 in 2015, yellow tote and stack topped by a recycling container",
       "url": "https://i.imgur.com/PWKYuJTl.jpg",
       "read": "2026-12-30"
+    },
+    "timing1": {
+      "title": "2015 Einstein Field: Final Match: 2",
+      "url": "https://www.youtube.com/watch?v=Xem97fUWh2I&t=175s",
+      "publisher": "Skyehawk FRC",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -67,6 +73,52 @@
           ],
           "reason": "A single image supports the visible layout. Motion and performance remain unverified."
         }
+      }
+    },
+    {
+      "name": "Container lift",
+      "type": "opposed carrier arms",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "container"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The numbered silver frame of red 987 raises a green recycling container with a noodle, with a gray tote beneath it.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.87 s of playback. At 2:57.81 the container rim begins rising beside the mast. At 2:58.68 the rim steadies in the raised position. Allow ±0.13 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 0.87,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

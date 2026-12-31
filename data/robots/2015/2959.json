@@ -23,6 +23,12 @@
       "title": "Team 2959 in 2015, gray totes raised at Windsor Essex during quarterfinal 8",
       "url": "https://www.youtube.com/watch?v=F_N8SnPPY3I",
       "read": "2026-12-30"
+    },
+    "timing1": {
+      "title": "2015 Windsor QF 8",
+      "url": "https://www.youtube.com/watch?v=F_N8SnPPY3I&t=30s",
+      "publisher": "Trebor Knight",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -66,6 +72,52 @@
           ],
           "reason": "A single image supports the visible layout. Motion and performance remain unverified."
         }
+      }
+    },
+    {
+      "name": "Container lift",
+      "type": "pivoting container arms",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "container"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Blue 2959 carries the green bin on long black arms. This interval includes driving away from the center and ends at the first visible clearance of the gray tote stack.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 3.07 s of playback. At 0:32.97 the arms start pivoting upward from horizontal. At 0:36.04 the bottom of the bin passes the lip of the raised totes. Allow ±0.18 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 3.07,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

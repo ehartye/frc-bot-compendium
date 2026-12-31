@@ -23,6 +23,12 @@
       "title": "Team 2122 in 2015, match still showing a raised stack beside the field wall",
       "url": "https://www.youtube.com/watch?v=5iwdqrxpKoc",
       "read": "2026-12-30"
+    },
+    "timing1": {
+      "title": "Indiana Robotics Invitational SF4",
+      "url": "https://www.youtube.com/watch?v=UncAuUakOz4&t=242s",
+      "publisher": "FIRSTINRobotics",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -66,6 +72,52 @@
           ],
           "reason": "A single image supports the visible layout. Motion and performance remain unverified."
         }
+      }
+    },
+    {
+      "name": "Stack withdrawal",
+      "type": "drive base with stack supports",
+      "does": [
+        "drive"
+      ],
+      "pieces": [
+        "tote"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The white 2122 number board and container holder are visible at 2:00. Follow the far red stacker as it backs left from the tall stack with the green noodle.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.6 s of playback. At 4:04.71 the chassis begins backing away. At 4:05.31 the gap opens between the upright and the stationary stack. Allow ±0.14 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 0.6,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-clearance-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

@@ -23,6 +23,12 @@
       "title": "Team 548 in 2015, extended arms reaching toward recycling containers",
       "url": "https://www.chiefdelphi.com/t/pic-frc548-the-robostangs-2015-tba/144336",
       "read": "2026-12-30"
+    },
+    "timing1": {
+      "title": "Indiana Robotics Invitational Q99",
+      "url": "https://www.youtube.com/watch?v=vSLSM9TB8FQ&t=92s",
+      "publisher": "FIRSTINRobotics",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -66,6 +72,53 @@
           ],
           "reason": "A single image supports the visible layout. Motion and performance remain unverified."
         }
+      }
+    },
+    {
+      "name": "Stack withdrawal",
+      "type": "drive base with stack supports",
+      "does": [
+        "drive"
+      ],
+      "pieces": [
+        "tote"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The braced frame in the team photo withdraws right from the upright bin and totes on the far blue platform. The yellow-tote machine is 1640 and the near amber-lit stacker is 1730.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1",
+            "photo"
+          ]
+        },
+        {
+          "text": "About 0.73 s of playback. At 1:34.53 the chassis begins backing away. At 1:35.26 the gap opens between the upright and the stationary stack. Allow ±0.18 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 0.73,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-clearance-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

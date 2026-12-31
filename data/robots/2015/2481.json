@@ -23,6 +23,12 @@
       "title": "Team 2481 in 2015, tall frame beside stacks topped with recycling containers",
       "url": "https://www.chiefdelphi.com/t/pic-1-second-away-from-236-points/142904",
       "read": "2026-12-30"
+    },
+    "timing1": {
+      "title": "2015 Rock City Regional, Qualifier: 55",
+      "url": "https://www.youtube.com/watch?v=ct-OoW3QmCw&t=193s",
+      "publisher": "Breakaway3937",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -67,6 +73,52 @@
           ],
           "reason": "A single image supports the visible layout. Motion and performance remain unverified."
         }
+      }
+    },
+    {
+      "name": "Stack withdrawal",
+      "type": "drive base with stack supports",
+      "does": [
+        "drive"
+      ],
+      "pieces": [
+        "tote"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The number on the slim rails is visible at 3:12 before the wide shot. Watch the high number plate move right of the capped stack on the near blue platform.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.73 s of playback. At 3:15.77 the chassis begins backing away. At 3:16.50 the gap opens between the upright and the stationary stack. Allow ±0.18 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 0.73,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-clearance-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

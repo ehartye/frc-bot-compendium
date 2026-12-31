@@ -23,6 +23,12 @@
       "title": "Team 1806 in 2015, video still of black uprights and projecting beams",
       "url": "https://www.youtube.com/watch?v=DjOweQ4eNRU",
       "read": "2026-12-30"
+    },
+    "timing1": {
+      "title": "Indiana Robotics Invitational SF5",
+      "url": "https://www.youtube.com/watch?v=dROw-S8hG9w&t=126s",
+      "publisher": "FIRSTINRobotics",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -64,6 +70,53 @@
           ],
           "reason": "A single image supports the visible layout. Motion and performance remain unverified."
         }
+      }
+    },
+    {
+      "name": "Stack indexing",
+      "type": "vertical stacking carriage",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "tote",
+        "container"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The black frame with the white SWAT plate at 1:38 stacks at the near red loading slot. Follow the green bin through one indexing step.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.57 s of playback. At 2:08.36 the green bin starts rising with the gray totes. At 2:08.93 the bin pauses one level higher. Allow ±0.16 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 0.57,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

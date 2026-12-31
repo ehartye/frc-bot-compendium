@@ -35,6 +35,12 @@
       "url": "https://ccisdrobonauts.org/?p=robots",
       "publisher": "ccisdrobonauts.org",
       "read": "2026-12-30"
+    },
+    "timing1": {
+      "title": "2015 Einstein Field: Final Match: 2",
+      "url": "https://www.youtube.com/watch?v=Xem97fUWh2I&t=143s",
+      "publisher": "Skyehawk FRC",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -76,6 +82,52 @@
           ],
           "reason": "A single image supports the visible layout. Motion and performance remain unverified."
         }
+      }
+    },
+    {
+      "name": "Step arm return",
+      "type": "pivoting container linkage",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "container"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Watch the dark linkage at the foot of the gold frame marked 118. This times its initial upward pivot only. The containers remain on the step.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.43 s of playback. At 2:25.55 the low diagonal link first rotates upward. At 2:25.98 the link pauses at a steeper angle. Allow ±0.1 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 0.43,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-retract-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

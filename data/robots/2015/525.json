@@ -35,6 +35,12 @@
       "url": "https://cad.onshape.com/documents/b87919be9292bc7daf507cf8/w/d9217cc7a3c1b4bf967a2b14/e/4ad3681bf10a32731cedbf30",
       "publisher": "cad.onshape.com",
       "read": "2026-12-30"
+    },
+    "timing1": {
+      "title": "2015 10,000 Lakes Regional Qualification Match #25",
+      "url": "https://www.youtube.com/watch?v=u2o0ZD1tBuo&t=113s",
+      "publisher": "MN FRC Archive",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -76,6 +82,52 @@
           ],
           "reason": "A single image supports the visible layout. Motion and performance remain unverified."
         }
+      }
+    },
+    {
+      "name": "Stack withdrawal",
+      "type": "drive base with stack supports",
+      "does": [
+        "drive"
+      ],
+      "pieces": [
+        "tote"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Blue 525 backs right from the near stack with a sideways green bin. Follow the vertical cage edge beside the gray totes before the robot turns.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.83 s of playback. At 1:55.67 the chassis begins backing away. At 1:56.50 the gap opens between the upright and the stationary stack. Allow ±0.16 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 0.83,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-clearance-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

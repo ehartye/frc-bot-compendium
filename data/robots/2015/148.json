@@ -41,6 +41,12 @@
       "url": "https://www.robowranglers148.com/uploads/1/0/5/4/10542658/148-2015-step.20161117.zip",
       "publisher": "www.robowranglers148.com",
       "read": "2026-12-30"
+    },
+    "timing1": {
+      "title": "2015 Einstein FRC Champs - Semifinal 6",
+      "url": "https://www.youtube.com/watch?v=FMHQVwCFzHY&t=0s",
+      "publisher": "FRC Team 1676",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -89,6 +95,52 @@
           ],
           "reason": "A single image supports the visible layout. Motion and performance remain unverified."
         }
+      }
+    },
+    {
+      "name": "Paired container lift",
+      "type": "dual container carrier",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "container"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The near blue robot lifts both green bins on opposite sides of its dark mast. The red tower is marked 1114 and the far bare frame is 1923. Follow the nearer bin to separate rise from rotation.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.63 s of playback. At 0:00.22 the near bin begins to rise. At 0:00.85 the bin reaches the raised position before the base pivots. Allow ±0.16 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 0.63,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],
