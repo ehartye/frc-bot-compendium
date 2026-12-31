@@ -29,6 +29,12 @@
       "url": "https://www.youtube.com/watch?v=ct-OoW3QmCw&t=193s",
       "publisher": "Breakaway3937",
       "read": "2026-12-30"
+    },
+    "stroke1": {
+      "title": "2015 Rock City Regional, Qualifier: 55 · Container placement",
+      "url": "https://www.youtube.com/watch?v=ct-OoW3QmCw&t=157s",
+      "publisher": "Breakaway3937",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -116,6 +122,53 @@
         "metrics": [
           {
             "id": "playback-clearance-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Container placement",
+      "type": "linked container carrier",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "container"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The red links beside the 2481 plate draw the green container up and over the totes. This measures the visible swing from the camera change through alignment. The pickup is out of view.",
+          "basis": "observer",
+          "src": [
+            "stroke1",
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 2.7 s of playback. The container is visible low and left of the number plate at 2:39.20 and settles directly above the totes at 2:41.90. Allow ±0.24 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke1"
+          ],
+          "value": 2.7,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The continuous view shows motion relative to the frame. Playback speed and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
             "fact": 1
           }
         ]

@@ -29,6 +29,18 @@
       "url": "https://www.youtube.com/watch?v=UncAuUakOz4&t=242s",
       "publisher": "FIRSTINRobotics",
       "read": "2026-12-30"
+    },
+    "stroke1": {
+      "title": "Indiana Robotics Invitational SF4 · Stack lift",
+      "url": "https://www.youtube.com/watch?v=UncAuUakOz4&t=225s",
+      "publisher": "FIRSTINRobotics",
+      "read": "2026-12-31"
+    },
+    "stroke2": {
+      "title": "Indiana Robotics Invitational SF4 · Stack lift",
+      "url": "https://www.youtube.com/watch?v=UncAuUakOz4&t=230s",
+      "publisher": "FIRSTINRobotics",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -116,6 +128,67 @@
           {
             "id": "playback-clearance-time",
             "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Stack lift",
+      "type": "vertical tote stacker",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "tote",
+        "container"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Watch the rear of the two red stacks at the loading station. The short loop in the green noodle marks the container on 2122. Follow the container rim because the noodle flexes.",
+          "basis": "observer",
+          "src": [
+            "stroke1",
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.46 s of playback. The rim rises past the horizontal rail at 3:47.33 and pauses above the rail at 3:47.79. Allow ±0.17 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke1"
+          ],
+          "value": 0.46,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.57 s of playback. The rim resumes its rise at 3:52.90 and stops above the nearer stack at 3:53.47. Allow ±0.17 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke2"
+          ],
+          "value": 0.57,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The continuous view shows motion relative to the frame. Playback speed and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 1
+          },
+          {
+            "id": "playback-lift-time",
+            "fact": 2
           }
         ]
       }
