@@ -131,6 +131,12 @@
       "url": "https://www.chiefdelphi.com/t/493581/63",
       "publisher": "Chief Delphi",
       "read": "2026-11-25"
+    },
+    "timing6": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Qualification 22 - 2025 FIRST Championship - Johnson Division presented by Qualcomm · Arm",
+      "url": "https://www.youtube.com/watch?v=xkoS9GvIrYI&t=6s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -477,6 +483,15 @@
           "src": [
             "s9"
           ]
+        },
+        {
+          "text": "About 0.57 s of playback. The white tube on the near blue arm starts rising past the wide roller bar at 0:07.81 and its circular end pauses beside the top branch at 0:08.38. Allow ±0.13 s for frame choice and edge visibility.",
+          "value": 0.57,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing6"
+          ]
         }
       ],
       "design_types": [],
@@ -487,7 +502,13 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 4
+          }
+        ]
       }
     },
     {
@@ -844,6 +865,13 @@
         "format": "thread",
         "state": "opened",
         "src": "s1"
+      },
+      {
+        "what": "Qualification 22 - 2025 FIRST Championship - Johnson Division presented by Qualcomm · Arm",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=xkoS9GvIrYI&t=6s",
+        "state": "opened",
+        "src": "timing6"
       }
     ],
     "cad": [],

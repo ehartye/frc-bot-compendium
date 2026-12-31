@@ -35,6 +35,12 @@
       "url": "https://www.chiefdelphi.com/t/493457/32",
       "publisher": "chiefdelphi.com",
       "read": "2026-11-25"
+    },
+    "timing6": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Qualification 87 - 2025 FIRST Championship - Archimedes Division · Opening coral lift",
+      "url": "https://www.youtube.com/watch?v=mrBfbZyPJqE&t=6s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -456,6 +462,51 @@
           ]
         }
       }
+    },
+    {
+      "name": "Opening coral lift",
+      "type": "Loaded elevator",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "coral"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "The upper left camera resolves the white coral on blue 4391 rising along twin dark rails behind 117. The clock stops before the release.",
+          "basis": "observer",
+          "src": [
+            "timing6"
+          ]
+        },
+        {
+          "text": "About 0.54 s of playback. The tube starts rising relative to the open metal funnel at 0:07.87 and it stops level with the upper branches at 0:08.41. Allow ±0.09 s for frame choice and edge visibility.",
+          "value": 0.54,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing6"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The uninterrupted view shows the action and its landmarks. It does not establish repeatability or operating speed."
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 1
+          }
+        ]
+      }
     }
   ],
   "decisions": [
@@ -518,6 +569,13 @@
         "format": "video",
         "state": "listed",
         "src": "s5"
+      },
+      {
+        "what": "Qualification 87 - 2025 FIRST Championship - Archimedes Division · Opening coral lift",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=mrBfbZyPJqE&t=6s",
+        "state": "opened",
+        "src": "timing6"
       }
     ],
     "documents": [],

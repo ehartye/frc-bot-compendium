@@ -41,6 +41,12 @@
       "url": "https://www.chiefdelphi.com/t/456707/16",
       "publisher": "chiefdelphi.com",
       "read": "2026-11-25"
+    },
+    "timing72": {
+      "publisher": "Hemlock's Gray Matter",
+      "title": "QM28 - Kettering AllStar Alliance Invitational 2024 · Shooter",
+      "url": "https://www.youtube.com/watch?v=VWIdoYRSscY&t=72s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -321,6 +327,15 @@
           "src": [
             "s6"
           ]
+        },
+        {
+          "text": "About 0.45 s of playback. The upper shooter assembly on red 33 starts folding away from the amp opening in the practice inset at 1:13.50 and the top roller settles into its low driving position as 33 turns at 1:13.95. Allow ±0.08 s for frame choice and edge visibility.",
+          "value": 0.45,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing72"
+          ]
         }
       ],
       "design_types": [],
@@ -332,7 +347,13 @@
             2,
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-retract-time",
+            "fact": 4
+          }
+        ]
       }
     },
     {
@@ -636,6 +657,13 @@
         "state": "opened",
         "src": "s3",
         "kind": "cad"
+      },
+      {
+        "what": "QM28 - Kettering AllStar Alliance Invitational 2024 · Shooter",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=VWIdoYRSscY&t=72s",
+        "state": "opened",
+        "src": "timing72"
       }
     ],
     "documents": [],
