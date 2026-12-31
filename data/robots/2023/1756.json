@@ -59,6 +59,12 @@
       "url": "https://github.com/FRC1756-Argos/2023-Robot/blob/6375116c9331d3840823979990460ac4b9a83bfb/src/main/cpp/subsystems/intake_subsystem.cpp",
       "publisher": "github.com",
       "read": "2026-12-29"
+    },
+    "timing6": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Match 13 (R5) - 2023 FIRST Championship - Curie Division presented by Rockwell Automation · Drivetrain",
+      "url": "https://www.youtube.com/watch?v=ntWNDah7gbI&t=6s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -134,6 +140,15 @@
           "src": [
             "s9"
           ]
+        },
+        {
+          "text": "About 0.27 s of playback. The blue 1756 bumper starts withdrawing after the cone placement in the lower right view at 0:07.97 and the numbered face clears the blue grid base at 0:08.24. Allow ±0.08 s for frame choice and edge visibility.",
+          "value": 0.27,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing6"
+          ]
         }
       ],
       "design_types": [],
@@ -144,7 +159,13 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-clearance-time",
+            "fact": 1
+          }
+        ]
       }
     },
     {
@@ -677,6 +698,13 @@
         "src": "s8",
         "kind": "robot-photo",
         "hero": true
+      },
+      {
+        "what": "Match 13 (R5) - 2023 FIRST Championship - Curie Division presented by Rockwell Automation · Drivetrain",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=ntWNDah7gbI&t=6s",
+        "state": "opened",
+        "src": "timing6"
       }
     ],
     "documents": [
