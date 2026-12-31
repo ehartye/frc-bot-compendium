@@ -155,6 +155,12 @@
       "url": "https://docs.wcproducts.com/welcome/frc-build-system/electronics-and-pneumatics/brushless-motors",
       "publisher": "WestCoast Products",
       "read": "2026-12-29"
+    },
+    "timing7": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Qualification 13 - FIRST Championship - FIRST Robotics Competition - Hopper Division · Loaded bump approach",
+      "url": "https://www.youtube.com/watch?v=p2Aa7W_PfRo&t=7s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -1295,6 +1301,49 @@
           ]
         }
       }
+    },
+    {
+      "name": "Loaded bump approach",
+      "type": "Drive base",
+      "does": [
+        "drive"
+      ],
+      "pieces": [],
+      "serves": [],
+      "facts": [
+        {
+          "text": "Watch the open silver hopper on the near blue approach. The trench rail masks the far side of the crest, so stop at the first change of pitch.",
+          "basis": "observer",
+          "src": [
+            "timing7"
+          ]
+        },
+        {
+          "text": "About 0.25 s of playback. The loaded 2056 chassis pitches up against the ramp at 0:08.88 and the hopper levels momentarily at the blue crest at 0:09.13. Allow ±0.11 s for frame choice and edge visibility.",
+          "value": 0.25,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing7"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The uninterrupted view shows the action and its landmarks. It does not establish repeatability or operating speed."
+        },
+        "metrics": [
+          {
+            "id": "playback-ascent-time",
+            "fact": 1
+          }
+        ]
+      }
     }
   ],
   "decisions": [
@@ -1474,6 +1523,13 @@
         "format": "video",
         "state": "listed",
         "src": "s14"
+      },
+      {
+        "what": "Qualification 13 - FIRST Championship - FIRST Robotics Competition - Hopper Division · Loaded bump approach",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=p2Aa7W_PfRo&t=7s",
+        "state": "opened",
+        "src": "timing7"
       }
     ],
     "documents": [

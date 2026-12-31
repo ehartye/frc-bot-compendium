@@ -65,6 +65,12 @@
       "url": "https://www.chiefdelphi.com/t/517772/107",
       "publisher": "chiefdelphi.com",
       "read": "2026-11-25"
+    },
+    "timing6": {
+      "publisher": "FIRSTINRobotics",
+      "title": "Quals 54 | 2026 Indiana Robotics Invitational · Loaded bump approach",
+      "url": "https://www.youtube.com/watch?v=hVcbIKYUVYg&t=6s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -205,6 +211,49 @@
           ]
         }
       }
+    },
+    {
+      "name": "Loaded bump approach",
+      "type": "Drive base",
+      "does": [
+        "drive"
+      ],
+      "pieces": [],
+      "serves": [],
+      "facts": [
+        {
+          "text": "At the Indiana invitational red 8044 approaches the near bump with fuel visible inside. Track the bright white strip as the chassis tips.",
+          "basis": "observer",
+          "src": [
+            "timing6"
+          ]
+        },
+        {
+          "text": "About 0.56 s of playback. The loaded 8044 chassis pitches up against the ramp at 0:07.97 and the white strip and box tip through level at the red crest at 0:08.53. Allow ±0.13 s for frame choice and edge visibility.",
+          "value": 0.56,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing6"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The uninterrupted view shows the action and its landmarks. It does not establish repeatability or operating speed."
+        },
+        "metrics": [
+          {
+            "id": "playback-ascent-time",
+            "fact": 1
+          }
+        ]
+      }
     }
   ],
   "decisions": [
@@ -271,6 +320,13 @@
         "format": "image",
         "state": "opened",
         "src": "s8"
+      },
+      {
+        "what": "Quals 54 | 2026 Indiana Robotics Invitational · Loaded bump approach",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=hVcbIKYUVYg&t=6s",
+        "state": "opened",
+        "src": "timing6"
       }
     ],
     "documents": [],

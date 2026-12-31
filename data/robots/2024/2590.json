@@ -83,6 +83,12 @@
       "title": "Constants.java L102-L105 (FRC2024-Robot-Code)",
       "publisher": "Team2590",
       "read": "2026-12-29"
+    },
+    "timing153": {
+      "publisher": "FIRST Mid-Atlantic",
+      "title": "QM90 2024 FIRST Mid Atlantic District Championship · Chain lift",
+      "url": "https://www.youtube.com/watch?v=ihsEKGrrbzc&t=153s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -585,6 +591,49 @@
           ]
         }
       }
+    },
+    {
+      "name": "Chain lift",
+      "type": "Suspended chassis",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [],
+      "facts": [
+        {
+          "text": "In the overhead shot follow the silver upright with a bright vertical strip. Red 2590 swings at the near side of the stage. The clock excludes the subsequent note movement.",
+          "basis": "observer",
+          "src": [
+            "timing153"
+          ]
+        },
+        {
+          "text": "About 0.85 s of playback. The numbered bumper rises away from the diagonal red line at 2:34.25 and the frame reaches the first high point of its swing at 2:35.10. Allow ±0.14 s for frame choice and edge visibility.",
+          "value": 0.85,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing153"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The uninterrupted view shows the action and its landmarks. It does not establish repeatability or operating speed."
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 1
+          }
+        ]
+      }
     }
   ],
   "decisions": [
@@ -638,6 +687,13 @@
         "src": "s7",
         "kind": "robot-photo",
         "hero": true
+      },
+      {
+        "what": "QM90 2024 FIRST Mid Atlantic District Championship · Chain lift",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=ihsEKGrrbzc&t=153s",
+        "state": "opened",
+        "src": "timing153"
       }
     ],
     "documents": [],
