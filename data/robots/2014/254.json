@@ -35,6 +35,30 @@
       "url": "https://www.youtube.com/watch?v=qlROKvXr-gE&t=1s",
       "publisher": "FRC Team 1676",
       "read": "2026-12-30"
+    },
+    "motion1": {
+      "title": "2014 Curie Division FRC Champs - Semifinal 1, Match 3",
+      "url": "https://www.youtube.com/watch?v=qlROKvXr-gE&t=4s",
+      "publisher": "FRC Team 1676",
+      "read": "2026-12-31"
+    },
+    "motion2": {
+      "title": "2014 Curie Division FRC Champs - Semifinal 1, Match 3",
+      "url": "https://www.youtube.com/watch?v=qlROKvXr-gE&t=6s",
+      "publisher": "FRC Team 1676",
+      "read": "2026-12-31"
+    },
+    "motion3": {
+      "title": "2014 Curie Division FRC Champs - Semifinal 1, Match 3",
+      "url": "https://www.youtube.com/watch?v=qlROKvXr-gE&t=8s",
+      "publisher": "FRC Team 1676",
+      "read": "2026-12-31"
+    },
+    "motion4": {
+      "title": "2014 Curie Division FRC Champs - Semifinal 1, Match 3",
+      "url": "https://www.youtube.com/watch?v=qlROKvXr-gE&t=4s",
+      "publisher": "FRC Team 1676",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -237,6 +261,140 @@
         "metrics": [
           {
             "id": "playback-line-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Ball launch",
+      "type": "central launcher",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The three red balls on Barrage distinguish 254 near the right goal. Track the first launch from the middle, with another ball on each side.",
+          "basis": "observer",
+          "src": [
+            "motion1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.1 s of playback. At 0:06.24 the middle ball begins rising. At 0:06.34 the ball separates above the dark linkage. Allow ±0.05 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "motion1"
+          ],
+          "value": 0.1,
+          "unit": "s"
+        },
+        {
+          "text": "The second ball on red 254 has moved in from the left. The right ball stays outside the launcher during this shot.",
+          "basis": "observer",
+          "src": [
+            "motion2",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.1 s of playback. At 0:08.22 the second ball begins rising. At 0:08.32 the ball clears the dark linkage. Allow ±0.05 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "motion2"
+          ],
+          "value": 0.1,
+          "unit": "s"
+        },
+        {
+          "text": "Red 254 launches the last ball from the same position after drawing it from the right.",
+          "basis": "observer",
+          "src": [
+            "motion3",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.1 s of playback. At 0:10.38 the last ball begins rising. At 0:10.48 the ball clears the dark linkage. Allow ±0.05 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "motion3"
+          ],
+          "value": 0.1,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match video shows the motion in a continuous view. Playback rate and repeatability are unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
+            "fact": 1
+          },
+          {
+            "id": "playback-release-time",
+            "fact": 3
+          },
+          {
+            "id": "playback-release-time",
+            "fact": 5
+          }
+        ]
+      }
+    },
+    {
+      "name": "Side ball transfer",
+      "type": "inward swinging ball carrier",
+      "does": [
+        "acquire"
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Follow the left ball on 254 after the first shot. It lifts above the bumper, pauses outside and then moves into the center.",
+          "basis": "observer",
+          "src": [
+            "motion4",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.97 s of playback. At 0:06.44 the left ball starts lifting. At 0:07.41 the ball settles in the middle. Allow ±0.12 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "motion4"
+          ],
+          "value": 0.97,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match video shows the motion in a continuous view. Playback rate and repeatability are unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
             "fact": 1
           }
         ]

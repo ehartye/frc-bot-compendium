@@ -29,6 +29,12 @@
       "url": "https://www.youtube.com/watch?v=KNAYsoKdUSg&t=4s",
       "publisher": "McKinley Robotics",
       "read": "2026-12-30"
+    },
+    "motion1": {
+      "title": "2014 FRC Championship - Newton Division Semifinal Match 2-3",
+      "url": "https://www.youtube.com/watch?v=KNAYsoKdUSg&t=17s",
+      "publisher": "McKinley Robotics",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -121,6 +127,53 @@
         "metrics": [
           {
             "id": "playback-line-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Loaded guide swing",
+      "type": "loaded pivoting guide",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Follow the low blue robot with the flower panel from the team photo across midfield to the right wall. Beside the tall red defender, the silver crossbar swings away from the camera over the ball. Contact could affect the motion.",
+          "basis": "observer",
+          "src": [
+            "motion1",
+            "s1",
+            "photo"
+          ]
+        },
+        {
+          "text": "About 0.2 s of playback. At 0:19.79 the crossbar begins tipping toward the wall. At 0:19.99 the side rails settle at a shallow angle. Allow ±0.08 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "motion1"
+          ],
+          "value": 0.2,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match video shows the motion in a continuous view. Playback rate and repeatability are unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-deploy-time",
             "fact": 1
           }
         ]

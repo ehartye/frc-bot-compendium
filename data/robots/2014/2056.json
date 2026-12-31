@@ -29,6 +29,18 @@
       "url": "https://www.youtube.com/watch?v=vyckOB3oYDY&t=82s",
       "publisher": "FIRSTINRobotics",
       "read": "2026-12-30"
+    },
+    "motion1": {
+      "title": "2014 Indiana Robotics Invitational Semi Final 2 Match 3 Replay",
+      "url": "https://www.youtube.com/watch?v=vyckOB3oYDY&t=5s",
+      "publisher": "FIRSTINRobotics",
+      "read": "2026-12-31"
+    },
+    "motion2": {
+      "title": "2014 Indiana Robotics Invitational Semi Final 2 Match 3 Replay",
+      "url": "https://www.youtube.com/watch?v=vyckOB3oYDY&t=9s",
+      "publisher": "FIRSTINRobotics",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -121,6 +133,73 @@
           {
             "id": "playback-line-time",
             "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Ball launch",
+      "type": "silver launch frame",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Track the far red starter through to the numbered 2056 bumper at 0:19. Follow the ball rising to the left of the black panel on 1625, excluding the nearer ball.",
+          "basis": "observer",
+          "src": [
+            "motion1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.13 s of playback. At 0:07.31 the ball starts climbing from the silver frame. At 0:07.44 the clear space appears above the frame beneath the ball. Allow ±0.07 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "motion1"
+          ],
+          "value": 0.13,
+          "unit": "s"
+        },
+        {
+          "text": "The same far red 2056 frame launches again beside the black panel. Time only the visible departure from the frame.",
+          "basis": "observer",
+          "src": [
+            "motion2",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.13 s of playback. At 0:11.31 the ball starts rising. At 0:11.44 the gap opens beneath the ball above the frame. Allow ±0.07 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "motion2"
+          ],
+          "value": 0.13,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match video shows the motion in a continuous view. Playback rate and repeatability are unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
+            "fact": 1
+          },
+          {
+            "id": "playback-release-time",
+            "fact": 3
           }
         ]
       }

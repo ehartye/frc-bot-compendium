@@ -29,6 +29,12 @@
       "url": "https://www.youtube.com/watch?v=vyckOB3oYDY&t=23s",
       "publisher": "FIRSTINRobotics",
       "read": "2026-12-30"
+    },
+    "motion1": {
+      "title": "2014 Indiana Robotics Invitational Semi Final 2 Match 3 Replay",
+      "url": "https://www.youtube.com/watch?v=vyckOB3oYDY&t=92s",
+      "publisher": "FIRSTINRobotics",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -111,6 +117,52 @@
         "metrics": [
           {
             "id": "playback-line-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Ball launch",
+      "type": "swinging launcher",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "In the close view the red 469 bumper sits directly below the ball. Watch the linkage lift the ball above the horizontal silver rail.",
+          "basis": "observer",
+          "src": [
+            "motion1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.17 s of playback. At 1:34.46 the ball starts rising behind the rail. At 1:34.63 the gap opens beneath the ball above the frame. Allow ±0.06 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "motion1"
+          ],
+          "value": 0.17,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match video shows the motion in a continuous view. Playback rate and repeatability are unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
             "fact": 1
           }
         ]
