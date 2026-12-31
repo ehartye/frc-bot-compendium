@@ -117,7 +117,15 @@ For a single-axis search from the repository checkout, run
 python tools/discovery.py motion performance cad-x --target 355.6 --margin 1 --include-unverified
 ```
 
-Each CAD result carries a model hash, member, selection, frame, extraction method, limits and source. A tolerance compares modeled dimensions. Always verify the part revision, coordinate axes and physical fit. See [extraction and replay](docs/cad-geometry.md), [units](#search-dimensions-and-units) and [comparison and handoff](docs/workbench.md#cad-geometry).
+For a gearbox comparison, select **CAD reduction** or run
+
+```sh
+python tools/motion.py performance cad-reduction --target 4 --margin 2
+```
+
+The band includes Team 118’s 2022 swerve spur stages (2.041 motor turns per intermediate shaft turn) and its 2025 drive through the bevel pair (5.903 motor turns per wheel turn with steering held fixed). **Check the output shaft before comparing ratios.** Select **6.42 ± 0.001** to find the 2025 elevator gearbox instead. The [frame and CAD review](docs/frame-review.md) separates the modeled ratios from actions timed on video.
+
+Each CAD result carries a model hash, member, selection, frame, extraction method, limits and source. For reductions, replay checks the model digest, counts teeth on the selected solids and multiplies the named ratios. Inspect the assembly to verify which gears mesh, share a shaft or turn at right angles. Always verify the part revision, coordinate axes and physical fit. See [extraction and replay](docs/cad-geometry.md), [units](#search-dimensions-and-units) and [comparison and handoff](docs/workbench.md#cad-geometry).
 
 ## Compare mechanisms on the site
 
@@ -373,6 +381,7 @@ Use the first ID in each row for `motion performance`. Additional `-min` and `-m
 | `cad-wheel-diameter` | mm | mm | Modeled drive wheel outside diameter before compression. |
 | `cad-roller-diameter` | mm | mm | Modeled roller outside diameter. Check for omitted tread, sleeves and compression. |
 | `cad-teeth` | count | count | Gear or pulley tooth count. Check the method for a nominal label or geometric count. |
+| `cad-reduction` | motor rev/output rev | motor rev/output rev | Modeled motor turns per output turn. Check the named shafts and assumed coupling. Loaded speed needs a separate measurement. |
 | `cad-pitch` | mm | mm | Nominal tooth pitch from the indicated product label. |
 | `cad-gap` | mm | mm | Projected gap between modeled envelopes in the stated pose. Check covers and compression. |
 | `roller-diameter` | m | m, ft, in, cm, mm | Diameter of a contact roller. |
