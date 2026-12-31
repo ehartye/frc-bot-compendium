@@ -144,6 +144,8 @@
     "path-planning-time-saved": "Team estimate of planning time saved per path. Check cache state. Driving time is separate.",
     "pickup-position-allowance": "Reported position error a pickup could tolerate. This describes the task, not achieved accuracy.",
     "approach-time-saved": "Team-reported approach time improvement. Match landmarks, path variant and baseline. Other changes may contribute.",
+    "approach-time-saved-min": "Lower endpoint of a reported approach time improvement.",
+    "approach-time-saved-max": "Upper endpoint of a reported approach time improvement.",
     "scoring-success": "Team-reported successful scores per hundred attempts. Match levels, events and denominator. Includes the full scoring system.",
     "sensor-loop-period": "Reported time between successive runs of the sensor processing loop. This is distinct from sensing latency.",
     "vacuum-ready-time": "Reported time from a piece sensor trigger to sufficient vacuum for transport.",

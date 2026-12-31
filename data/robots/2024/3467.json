@@ -1550,7 +1550,7 @@
           "unit": "deg"
         },
         {
-          "text": "Team estimate for reaching the centerline after changing the path finish and note pickup handoff. The 0.5–1.0 s interval implies a gain of at least 0.5 s. The contribution of vision alone is unknown.",
+          "text": "Lower end of the team's estimated 0.5–1.0 s gain to the centerline after changing the path finish and note pickup handoff.",
           "basis": "team",
           "src": [
             "s25"
@@ -1559,7 +1559,7 @@
           "unit": "s"
         },
         {
-          "text": "Team estimate for reaching the centerline after changing the path finish and note pickup handoff. The 0.5–1.0 s interval implies a gain of at most 1 s. The contribution of vision alone is unknown.",
+          "text": "Upper end of the team's estimated 0.5–1.0 s gain to the centerline. The contribution of vision alone is unknown.",
           "basis": "team",
           "src": [
             "s25"
@@ -1590,11 +1590,11 @@
             "fact": 3
           },
           {
-            "id": "approach-time-saved",
+            "id": "approach-time-saved-min",
             "fact": 4
           },
           {
-            "id": "approach-time-saved",
+            "id": "approach-time-saved-max",
             "fact": 5
           }
         ]
