@@ -59,6 +59,18 @@
       "url": "https://github.com/Simbotics/2018-Simbot-Smokescreen/blob/390982295236fd88e82bed8f14d956a89f97987f/src/org/simbotics/frc2018/subsystems/Intake.java#L404",
       "publisher": "Team 1114 • Simbotics",
       "read": "2026-12-30"
+    },
+    "match5": {
+      "publisher": "Celt-X Robotics",
+      "title": "Q17 Match Ryerson District Event 2018 · switch ejections",
+      "url": "https://www.youtube.com/watch?v=7XrQm25ucBI&t=5s",
+      "read": "2026-12-30"
+    },
+    "match14": {
+      "publisher": "Celt-X Robotics",
+      "title": "Q17 Match Ryerson District Event 2018 · switch ejections",
+      "url": "https://www.youtube.com/watch?v=7XrQm25ucBI&t=14s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -205,6 +217,64 @@
           }
         ]
       }
+    },
+    {
+      "name": "Switch ejections",
+      "type": "Elevator gripper",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "Red 1114 releases a cube, turns back to the pyramid and delivers another. The bumper is legible at 0:10.",
+          "basis": "observer",
+          "src": [
+            "match5"
+          ]
+        },
+        {
+          "text": "About 0.18 s of playback. The starting cube slides outward at 0:06.94 and clears the tips at 0:07.12. Allow ±0.06 s for frame selection and edge visibility.",
+          "value": 0.18,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "match5"
+          ]
+        },
+        {
+          "text": "About 0.18 s of playback. The second cube slides outward at 0:15.05 and clears the tips at 0:15.23. Allow ±0.06 s for frame selection and edge visibility.",
+          "value": 0.18,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "match14"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The continuous side view resolves both departures from the fork tips. The first cube overlaps the switch wall shortly after release."
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
+            "fact": 1
+          },
+          {
+            "id": "playback-release-time",
+            "fact": 2
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -220,6 +290,20 @@
         "kind": "robot-photo",
         "img": "https://i.imgur.com/tLyD2Vbl.jpg",
         "hero": true
+      },
+      {
+        "what": "Q17 Match Ryerson District Event 2018 · switch ejections",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=7XrQm25ucBI&t=5s",
+        "state": "opened",
+        "src": "match5"
+      },
+      {
+        "what": "Q17 Match Ryerson District Event 2018 · switch ejections",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=7XrQm25ucBI&t=14s",
+        "state": "opened",
+        "src": "match14"
       }
     ],
     "documents": [],
@@ -244,7 +328,8 @@
     "The Blue Alliance team and event results",
     "Team-season imagery",
     "Historical FRC community CAD index",
-    "Team source code at Simbotics/2018-Simbot-Smokescreen 39098229"
+    "Team source code at Simbotics/2018-Simbot-Smokescreen 39098229",
+    "Time-indexed playback of Q17 Match Ryerson District Event 2018 · switch ejections"
   ],
   "results": {
     "division": "Archimedes",

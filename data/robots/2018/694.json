@@ -71,6 +71,12 @@
       "title": "StuyPulse 2018 Wildcard reveal",
       "url": "https://www.youtube.com/watch?v=hVL89F4Zv-A&t=39s",
       "read": "2026-12-30"
+    },
+    "match36": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Qual 2 - 2018 Central New York Regional · scale approach",
+      "url": "https://www.youtube.com/watch?v=MoTZ1WLv5AM&t=36s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -279,6 +285,51 @@
           "reason": "The clip shows retention through a turn. The initial pickup is partially obscured."
         }
       }
+    },
+    {
+      "name": "Scale approach",
+      "type": "Loaded silver mast",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "Red 694 drives from the far lane to midfield and turns toward the scale with a low cube. The red bumper number is visible around 0:40.",
+          "basis": "observer",
+          "src": [
+            "match36"
+          ]
+        },
+        {
+          "text": "About 1.3 s of playback. The cube begins rising from just above bumper height at 0:37.80 and reaches the high pause beside the top of the mast at 0:39.10. Allow ±0.15 s for frame selection and edge visibility.",
+          "value": 1.3,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "match36"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The cube and mast top stay visible as a field official and a passing robot mask the lower frame. The turn changes the apparent stroke."
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 1
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -309,6 +360,13 @@
         "url": "https://www.youtube.com/watch?v=hVL89F4Zv-A&t=39s",
         "state": "opened",
         "src": "film39"
+      },
+      {
+        "what": "Qual 2 - 2018 Central New York Regional · scale approach",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=MoTZ1WLv5AM&t=36s",
+        "state": "opened",
+        "src": "match36"
       }
     ],
     "documents": [],
@@ -341,7 +399,8 @@
     "Team-season imagery",
     "Historical FRC community CAD index",
     "Team source code at StuyPulse/Wildcard 73f967e9",
-    "Time-indexed playback of StuyPulse 2018 Wildcard reveal"
+    "Time-indexed playback of StuyPulse 2018 Wildcard reveal",
+    "Time-indexed playback of Qual 2 - 2018 Central New York Regional · scale approach"
   ],
   "results": {
     "division": "Archimedes",

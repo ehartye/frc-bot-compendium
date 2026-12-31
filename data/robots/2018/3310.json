@@ -107,6 +107,12 @@
       "url": "https://github.com/Team3310/FRC-2018/blob/8bb62dba9a2003526227d61cefe35e604c3512b9/src/main/java/org/usfirst/frc/team3310/robot/OI.java#L86",
       "publisher": "Team 3310 • Black Hawk Robotics",
       "read": "2026-12-30"
+    },
+    "match45": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Qual 4 - 2018 Arkansas Rock City Regional · floor pickup",
+      "url": "https://www.youtube.com/watch?v=1ENRzBJtWWg&t=45s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -319,6 +325,51 @@
           }
         ]
       }
+    },
+    {
+      "name": "Floor pickup",
+      "type": "Low roller intake",
+      "does": [
+        "acquire"
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "Red 3310 reaches a loose cube beside the switch, nudges it forward, then backs away with it tilted and retained.",
+          "basis": "observer",
+          "src": [
+            "match45"
+          ]
+        },
+        {
+          "text": "About 2.1 s of playback. The near roller touches the cube at 0:46.80 and the cube tilts up and seats against the inner plate at 0:48.90. Allow ±0.15 s for frame selection and edge visibility.",
+          "value": 2.1,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "match45"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The same shot shows initial contact and the cube seating against the intake. Includes the push before capture. The switch masks the outer corner."
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 1
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -334,6 +385,13 @@
         "kind": "robot-photo",
         "img": "https://i.ytimg.com/vi/kWsmh7VsB5A/maxresdefault.jpg",
         "hero": true
+      },
+      {
+        "what": "Qual 4 - 2018 Arkansas Rock City Regional · floor pickup",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=1ENRzBJtWWg&t=45s",
+        "state": "opened",
+        "src": "match45"
       }
     ],
     "documents": [],
@@ -379,7 +437,8 @@
     "The Blue Alliance team and event results",
     "Team-season imagery",
     "Historical FRC community CAD index",
-    "Team source code at Team3310/FRC-2018 8bb62dba"
+    "Team source code at Team3310/FRC-2018 8bb62dba",
+    "Time-indexed playback of Qual 4 - 2018 Arkansas Rock City Regional · floor pickup"
   ],
   "results": {
     "division": "Newton",
