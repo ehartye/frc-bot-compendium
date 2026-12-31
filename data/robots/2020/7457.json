@@ -65,6 +65,24 @@
       "title": "FIRST Indiana Robotics - 2020 Bloomington District Event Qualification Match 3 · intake deployment",
       "url": "https://www.youtube.com/watch?v=fgT0NlulDaA&t=8s",
       "read": "2026-12-30"
+    },
+    "action10": {
+      "title": "2020 · Robot.cpp L56-60",
+      "url": "https://github.com/suPURDUEper/2020-Code/blob/93e83e43c3c5113f4fd220660b97d21e97b6b5e3/2020_Columbus_Code/src/main/cpp/Robot.cpp#L56-L60",
+      "publisher": "Team 7457",
+      "read": "2026-12-31"
+    },
+    "action11": {
+      "title": "2020 · Robot.cpp L164",
+      "url": "https://github.com/suPURDUEper/2020-Code/blob/93e83e43c3c5113f4fd220660b97d21e97b6b5e3/2020_Columbus_Code/src/main/cpp/Robot.cpp#L164",
+      "publisher": "Team 7457",
+      "read": "2026-12-31"
+    },
+    "action12": {
+      "title": "2020 · Robot.cpp L957-964",
+      "url": "https://github.com/suPURDUEper/2020-Code/blob/93e83e43c3c5113f4fd220660b97d21e97b6b5e3/2020_Columbus_Code/src/main/cpp/Robot.cpp#L957-L964",
+      "publisher": "Team 7457",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -229,6 +247,17 @@
           "src": [
             "film51"
           ]
+        },
+        {
+          "text": "Columbus code, left trigger intake branch. Talon normalized command 0.6 with Victor follower. The deployed program and actual wheel speed are unknown.",
+          "basis": "inference",
+          "src": [
+            "action10",
+            "action11",
+            "action12"
+          ],
+          "value": 60,
+          "unit": "%"
         }
       ],
       "design_types": [
@@ -246,7 +275,13 @@
             0
           ],
           "reason": "The demonstration shows pickup. Overlapping cells obscure full capture, and the Columbus code revision is unconfirmed."
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-duty-command",
+            "fact": 1
+          }
+        ]
       }
     },
     {

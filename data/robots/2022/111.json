@@ -191,6 +191,54 @@
       "url": "https://github.com/wildstang/2022_111_robot_software/blob/b019b187b32ab5f1f3f4e26668b6901de449f057/src/main/java/org/wildstang/year2022/subsystems/Hood/AimHelper.java#L101-L113",
       "publisher": "Team 111",
       "read": "2026-12-31"
+    },
+    "action31": {
+      "title": "2022 · Ballpath.java L36-37",
+      "url": "https://github.com/wildstang/2022_111_robot_software/blob/b019b187b32ab5f1f3f4e26668b6901de449f057/src/main/java/org/wildstang/year2022/subsystems/ballpath/Ballpath.java#L36-L37",
+      "publisher": "Team 111",
+      "read": "2026-12-31"
+    },
+    "action32": {
+      "title": "2022 · Ballpath.java L55-68",
+      "url": "https://github.com/wildstang/2022_111_robot_software/blob/b019b187b32ab5f1f3f4e26668b6901de449f057/src/main/java/org/wildstang/year2022/subsystems/ballpath/Ballpath.java#L55-L68",
+      "publisher": "Team 111",
+      "read": "2026-12-31"
+    },
+    "action33": {
+      "title": "2022 · Ballpath.java L127-132",
+      "url": "https://github.com/wildstang/2022_111_robot_software/blob/b019b187b32ab5f1f3f4e26668b6901de449f057/src/main/java/org/wildstang/year2022/subsystems/ballpath/Ballpath.java#L127-L132",
+      "publisher": "Team 111",
+      "read": "2026-12-31"
+    },
+    "action34": {
+      "title": "2022 · WsSparkMax.java L207-214",
+      "url": "https://github.com/wildstang/2022_111_robot_software/blob/b019b187b32ab5f1f3f4e26668b6901de449f057/src/main/java/org/wildstang/hardware/roborio/outputs/WsSparkMax.java#L207-L214",
+      "publisher": "Team 111",
+      "read": "2026-12-31"
+    },
+    "action35": {
+      "title": "2022 · Launcher.java L103-112",
+      "url": "https://github.com/wildstang/2022_111_robot_software/blob/b019b187b32ab5f1f3f4e26668b6901de449f057/src/main/java/org/wildstang/year2022/subsystems/launcher/Launcher.java#L103-L112",
+      "publisher": "Team 111",
+      "read": "2026-12-31"
+    },
+    "action36": {
+      "title": "2022 · DriveConstants.java L28",
+      "url": "https://github.com/wildstang/2022_111_robot_software/blob/b019b187b32ab5f1f3f4e26668b6901de449f057/src/main/java/org/wildstang/year2022/subsystems/swerve/DriveConstants.java#L28",
+      "publisher": "Team 111",
+      "read": "2026-12-31"
+    },
+    "action37": {
+      "title": "2022 · SwerveDrive.java L98-113",
+      "url": "https://github.com/wildstang/2022_111_robot_software/blob/b019b187b32ab5f1f3f4e26668b6901de449f057/src/main/java/org/wildstang/year2022/subsystems/swerve/SwerveDrive.java#L98-L113",
+      "publisher": "Team 111",
+      "read": "2026-12-31"
+    },
+    "action38": {
+      "title": "2022 · SwerveModule.java L131-132",
+      "url": "https://github.com/wildstang/2022_111_robot_software/blob/b019b187b32ab5f1f3f4e26668b6901de449f057/src/main/java/org/wildstang/year2022/subsystems/swerve/SwerveModule.java#L131-L132",
+      "publisher": "Team 111",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -347,6 +395,18 @@
           "src": [
             "s13"
           ]
+        },
+        {
+          "text": "Straight translation at unit stick with trigger released. Thrust factor 1 − 0.4 scales the input before module optimization. Assumes aligned modules in duty mode.",
+          "basis": "inference",
+          "src": [
+            "action36",
+            "action37",
+            "action38",
+            "action34"
+          ],
+          "value": 60,
+          "unit": "%"
         }
       ],
       "design_types": [
@@ -365,7 +425,13 @@
             0,
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "drive-duty-command",
+            "fact": 7
+          }
+        ]
       }
     },
     {
@@ -620,6 +686,18 @@
           "src": [
             "s12"
           ]
+        },
+        {
+          "text": "During right-trigger shooting the feed motor receives −1 in Spark MAX duty mode. This is the magnitude for active feeding. Sensor stops also apply outside shooting.",
+          "basis": "inference",
+          "src": [
+            "action31",
+            "action32",
+            "action33",
+            "action34"
+          ],
+          "value": 100,
+          "unit": "%"
         }
       ],
       "design_types": [
@@ -653,7 +731,13 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-duty-command",
+            "fact": 5
+          }
+        ]
       }
     },
     {
@@ -696,6 +780,16 @@
           "src": [
             "s13"
           ]
+        },
+        {
+          "text": "Low shot branch with flywheel request −0.18 in Spark MAX duty mode. Magnitude excludes the separate kicker.",
+          "basis": "inference",
+          "src": [
+            "action35",
+            "action34"
+          ],
+          "value": 18,
+          "unit": "%"
         }
       ],
       "design_types": [
@@ -713,7 +807,13 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-duty-command",
+            "fact": 3
+          }
+        ]
       }
     },
     {

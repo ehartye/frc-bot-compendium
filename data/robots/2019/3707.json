@@ -47,6 +47,18 @@
       "title": "2019 team 3707 — FRC Team 3707 Robot Reveal Video · Scoring elevator",
       "url": "https://www.youtube.com/watch?v=cgKF0w3puug&t=47s",
       "read": "2026-12-30"
+    },
+    "action7": {
+      "title": "2019 · SwerveDrive.java L140-166",
+      "url": "https://github.com/technodogs/Creedence/blob/c0b750dd0f4fd79912d7d1cee2c2b2729cb0563e/src/main/java/org/usfirst/frc3707/Creedence/swerve/SwerveDrive.java#L140-L166",
+      "publisher": "Team 3707",
+      "read": "2026-12-31"
+    },
+    "action8": {
+      "title": "2019 · SwerveWheel.java L25-37",
+      "url": "https://github.com/technodogs/Creedence/blob/c0b750dd0f4fd79912d7d1cee2c2b2729cb0563e/src/main/java/org/usfirst/frc3707/Creedence/swerve/SwerveWheel.java#L25-L37",
+      "publisher": "Team 3707",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -85,6 +97,16 @@
           "src": [
             "s6"
           ]
+        },
+        {
+          "text": "Slow mode halves all four wheel commands before SpeedController.set. Magnitude assumes unit straight translation without rotation and no wheel lock. Loaded speed unknown.",
+          "basis": "inference",
+          "src": [
+            "action7",
+            "action8"
+          ],
+          "value": 50,
+          "unit": "%"
         }
       ],
       "design_types": [
@@ -102,7 +124,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "drive-duty-command",
+            "fact": 2
+          }
+        ]
       }
     },
     {

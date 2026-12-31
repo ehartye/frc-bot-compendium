@@ -137,6 +137,24 @@
       "url": "https://github.com/Team624/2022Robot/blob/587cc16e255be375c3edc4a19f0c53b93f40dddd/src/main/java/frc/robot/commands/Drivetrain/VisionTurn.java#L181-L187",
       "publisher": "Team 624",
       "read": "2026-12-31"
+    },
+    "action22": {
+      "title": "2022 · Drivetrain.java L38-40",
+      "url": "https://github.com/Team624/2022Robot/blob/587cc16e255be375c3edc4a19f0c53b93f40dddd/src/main/java/frc/robot/subsystems/Drivetrain.java#L38-L40",
+      "publisher": "Team 624",
+      "read": "2026-12-31"
+    },
+    "action23": {
+      "title": "2022 · Drivetrain.java L108-112",
+      "url": "https://github.com/Team624/2022Robot/blob/587cc16e255be375c3edc4a19f0c53b93f40dddd/src/main/java/frc/robot/subsystems/Drivetrain.java#L108-L112",
+      "publisher": "Team 624",
+      "read": "2026-12-31"
+    },
+    "action24": {
+      "title": "2022 · SdsModuleConfigurations.java L26-28",
+      "url": "https://github.com/Team624/2022Robot/blob/587cc16e255be375c3edc4a19f0c53b93f40dddd/src/main/java/com/swervedrivespecialties/swervelib/SdsModuleConfigurations.java#L26-L28",
+      "publisher": "Team 624",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -271,6 +289,17 @@
           "src": [
             "s12"
           ]
+        },
+        {
+          "text": "Ideal unloaded MK4 L2 speed estimate following the team formula. Falcon 6379 rpm ÷ 60 × (14/50)(27/17)(15/45) × π × 0.10033 m. Ignores tread wear, drag and battery sag.",
+          "basis": "inference",
+          "src": [
+            "action22",
+            "action23",
+            "action24"
+          ],
+          "value": 4.967452,
+          "unit": "m/s"
         }
       ],
       "design_types": [],
@@ -281,7 +310,13 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "free-speed",
+            "fact": 4
+          }
+        ]
       }
     },
     {

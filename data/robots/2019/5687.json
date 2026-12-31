@@ -59,6 +59,24 @@
       "title": "2019 team 5687 — FRC Team 5687 2019 Condensed Recap Video · Drivebase",
       "url": "https://www.youtube.com/watch?v=2vaVqdO8R_Q&t=23s",
       "read": "2026-12-30"
+    },
+    "action9": {
+      "title": "2019 · Constants.java L62-63",
+      "url": "https://github.com/frc5687/2019-robot/blob/418a3fb7d57c1ea38779f10e5b8a05fe47aa9288/src/main/java/org/frc5687/deepspace/robot/Constants.java#L62-L63",
+      "publisher": "Team 5687",
+      "read": "2026-12-31"
+    },
+    "action10": {
+      "title": "2019 · StartRoller.java L33-41",
+      "url": "https://github.com/frc5687/2019-robot/blob/418a3fb7d57c1ea38779f10e5b8a05fe47aa9288/src/main/java/org/frc5687/deepspace/robot/commands/intake/StartRoller.java#L33-L41",
+      "publisher": "Team 5687",
+      "read": "2026-12-31"
+    },
+    "action11": {
+      "title": "2019 · CargoIntake.java L72-84",
+      "url": "https://github.com/frc5687/2019-robot/blob/418a3fb7d57c1ea38779f10e5b8a05fe47aa9288/src/main/java/org/frc5687/deepspace/robot/subsystems/CargoIntake.java#L72-L84",
+      "publisher": "Team 5687",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -170,6 +188,17 @@
           "src": [
             "s7"
           ]
+        },
+        {
+          "text": "The cargo StartRoller command requests 0.7 in Talon percent output mode. The controller can limit or interrupt the request.",
+          "basis": "inference",
+          "src": [
+            "action9",
+            "action10",
+            "action11"
+          ],
+          "value": 70,
+          "unit": "%"
         }
       ],
       "design_types": [
@@ -195,7 +224,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-duty-command",
+            "fact": 2
+          }
+        ]
       }
     },
     {

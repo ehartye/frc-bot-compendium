@@ -107,6 +107,48 @@
       "url": "https://drive.google.com/file/d/1CynSvsOb4LVCn93DJ8J9ghLUIWIQtD0F/view",
       "publisher": "Team 27",
       "read": "2026-12-29"
+    },
+    "action17": {
+      "title": "2022 · HopperCals.java L20-21",
+      "url": "https://github.com/TeamRUSH/2022-Robot-Public/blob/02faee9937c3839ec3a14508b0373cbbeec57548/src/main/java/net/teamrush27/frc2022/calibrations/HopperCals.java#L20-L21",
+      "publisher": "Team 27",
+      "read": "2026-12-31"
+    },
+    "action18": {
+      "title": "2022 · Hopper.java L277-281",
+      "url": "https://github.com/TeamRUSH/2022-Robot-Public/blob/02faee9937c3839ec3a14508b0373cbbeec57548/src/main/java/net/teamrush27/frc2022/subsystems/Hopper.java#L277-L281",
+      "publisher": "Team 27",
+      "read": "2026-12-31"
+    },
+    "action19": {
+      "title": "2022 · Hopper.java L356",
+      "url": "https://github.com/TeamRUSH/2022-Robot-Public/blob/02faee9937c3839ec3a14508b0373cbbeec57548/src/main/java/net/teamrush27/frc2022/subsystems/Hopper.java#L356",
+      "publisher": "Team 27",
+      "read": "2026-12-31"
+    },
+    "action20": {
+      "title": "2022 · Launcher.java L307-310",
+      "url": "https://github.com/TeamRUSH/2022-Robot-Public/blob/02faee9937c3839ec3a14508b0373cbbeec57548/src/main/java/net/teamrush27/frc2022/subsystems/Launcher.java#L307-L310",
+      "publisher": "Team 27",
+      "read": "2026-12-31"
+    },
+    "action21": {
+      "title": "2022 · Drivetrain.java L42-44",
+      "url": "https://github.com/TeamRUSH/2022-Robot-Public/blob/02faee9937c3839ec3a14508b0373cbbeec57548/src/main/java/net/teamrush27/frc2022/subsystems/Drivetrain.java#L42-L44",
+      "publisher": "Team 27",
+      "read": "2026-12-31"
+    },
+    "action22": {
+      "title": "2022 · Drivetrain.java L161-167",
+      "url": "https://github.com/TeamRUSH/2022-Robot-Public/blob/02faee9937c3839ec3a14508b0373cbbeec57548/src/main/java/net/teamrush27/frc2022/subsystems/Drivetrain.java#L161-L167",
+      "publisher": "Team 27",
+      "read": "2026-12-31"
+    },
+    "action23": {
+      "title": "2022 · SdsModuleConfigurations.java L26-28",
+      "url": "https://github.com/TeamRUSH/2022-Robot-Public/blob/02faee9937c3839ec3a14508b0373cbbeec57548/src/main/java/com/swervedrivespecialties/swervelib/SdsModuleConfigurations.java#L26-L28",
+      "publisher": "Team 27",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -203,6 +245,17 @@
           "src": [
             "s15"
           ]
+        },
+        {
+          "text": "Ideal unloaded MK4 L2 speed estimate following the team formula. Falcon 6380 rpm ÷ 60 × (14/50)(27/17)(15/45) × π × 0.10033 m. Ignores tread wear, drag and battery sag.",
+          "basis": "inference",
+          "src": [
+            "action21",
+            "action22",
+            "action23"
+          ],
+          "value": 4.96823,
+          "unit": "m/s"
         }
       ],
       "design_types": [
@@ -220,7 +273,13 @@
           "facts": [
             4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "free-speed",
+            "fact": 5
+          }
+        ]
       }
     },
     {
@@ -450,6 +509,18 @@
           "src": [
             "s10"
           ]
+        },
+        {
+          "text": "Rear hopper Falcon during shooting. The team converts motor rpm to ticks per 100 ms by multiplying by 2048/600. Roller speed downstream of the transmission is unknown.",
+          "basis": "inference",
+          "src": [
+            "action17",
+            "action18",
+            "action19",
+            "action20"
+          ],
+          "value": 1500,
+          "unit": "rpm"
         }
       ],
       "cost": [
@@ -476,7 +547,13 @@
           "facts": [
             5
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-motor-rpm-command",
+            "fact": 6
+          }
+        ]
       }
     },
     {

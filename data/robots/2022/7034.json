@@ -71,6 +71,36 @@
       "url": "https://www.youtube.com/watch?v=XQcVoFaHaCU&t=149s",
       "publisher": "FUN Robotics Network",
       "read": "2026-12-31"
+    },
+    "action11": {
+      "title": "2022 · TimedShooter.java L70-74",
+      "url": "https://github.com/2BDetermined-7034/2022-Rapid-React/blob/530600c9b57cca5ea3abb905b0166c4b6d70fa98/src/main/java/frc/robot/commands/auto/TimedShooter.java#L70-L74",
+      "publisher": "Team 7034",
+      "read": "2026-12-31"
+    },
+    "action12": {
+      "title": "2022 · Constants.java L133-134",
+      "url": "https://github.com/2BDetermined-7034/2022-Rapid-React/blob/530600c9b57cca5ea3abb905b0166c4b6d70fa98/src/main/java/frc/robot/Constants.java#L133-L134",
+      "publisher": "Team 7034",
+      "read": "2026-12-31"
+    },
+    "action13": {
+      "title": "2022 · Indexer.java L32-33",
+      "url": "https://github.com/2BDetermined-7034/2022-Rapid-React/blob/530600c9b57cca5ea3abb905b0166c4b6d70fa98/src/main/java/frc/robot/subsystems/Indexer.java#L32-L33",
+      "publisher": "Team 7034",
+      "read": "2026-12-31"
+    },
+    "action14": {
+      "title": "2022 · TimedShooter.java L53-57",
+      "url": "https://github.com/2BDetermined-7034/2022-Rapid-React/blob/530600c9b57cca5ea3abb905b0166c4b6d70fa98/src/main/java/frc/robot/commands/auto/TimedShooter.java#L53-L57",
+      "publisher": "Team 7034",
+      "read": "2026-12-31"
+    },
+    "action15": {
+      "title": "2022 · Shooter.java L42-53",
+      "url": "https://github.com/2BDetermined-7034/2022-Rapid-React/blob/530600c9b57cca5ea3abb905b0166c4b6d70fa98/src/main/java/frc/robot/subsystems/Shooter.java#L42-L53",
+      "publisher": "Team 7034",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -379,6 +409,17 @@
           "src": [
             "s6"
           ]
+        },
+        {
+          "text": "TimedShooter enables indexing when the horizontal error and voltage checks pass. Both index motors receive −0.85 normalized output. Magnitude only.",
+          "basis": "inference",
+          "src": [
+            "action11",
+            "action12",
+            "action13"
+          ],
+          "value": 85,
+          "unit": "%"
         }
       ],
       "design_types": [
@@ -410,7 +451,13 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-duty-command",
+            "fact": 4
+          }
+        ]
       }
     },
     {
@@ -469,6 +516,16 @@
           "src": [
             "s6"
           ]
+        },
+        {
+          "text": "TimedShooter polynomial at a vertical camera input of zero. Both shooter motors receive −5.1 V at that reference. Magnitude only. No claim that zero was reached in a match.",
+          "basis": "inference",
+          "src": [
+            "action14",
+            "action15"
+          ],
+          "value": 5.1,
+          "unit": "V"
         }
       ],
       "design_types": [
@@ -486,7 +543,13 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-voltage-command",
+            "fact": 4
+          }
+        ]
       }
     },
     {

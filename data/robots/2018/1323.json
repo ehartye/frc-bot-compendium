@@ -155,6 +155,30 @@
       "title": "Qual 10 - 2018 Sacramento Regional · opening switch release",
       "url": "https://www.youtube.com/watch?v=AcsAgGRGqhI&t=8s",
       "read": "2026-12-30"
+    },
+    "action25": {
+      "title": "2018 · PathfinderPath.java L14-37",
+      "url": "https://github.com/Team1323/2018PowerUp/blob/c307d5d03382d7632a9f83e9bb7c9a5ee3119d1c/src/com/team1323/frc2018/pathfinder/PathfinderPath.java#L14-L37",
+      "publisher": "Team 1323",
+      "read": "2026-12-31"
+    },
+    "action26": {
+      "title": "2018 · PathfinderPath.java L48-49",
+      "url": "https://github.com/Team1323/2018PowerUp/blob/c307d5d03382d7632a9f83e9bb7c9a5ee3119d1c/src/com/team1323/frc2018/pathfinder/PathfinderPath.java#L48-L49",
+      "publisher": "Team 1323",
+      "read": "2026-12-31"
+    },
+    "action27": {
+      "title": "2018 · FrontLeftSwitchPath.java L9-19",
+      "url": "https://github.com/Team1323/2018PowerUp/blob/c307d5d03382d7632a9f83e9bb7c9a5ee3119d1c/src/com/team1323/frc2018/pathfinder/frontswitch/FrontLeftSwitchPath.java#L9-L19",
+      "publisher": "Team 1323",
+      "read": "2026-12-31"
+    },
+    "action28": {
+      "title": "2018 · LeftFrontSwitchMode.java L35-38",
+      "url": "https://github.com/Team1323/2018PowerUp/blob/c307d5d03382d7632a9f83e9bb7c9a5ee3119d1c/src/com/team1323/frc2018/auto/modes/LeftFrontSwitchMode.java#L35-L38",
+      "publisher": "Team 1323",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -442,6 +466,18 @@
           "src": [
             "film43"
           ]
+        },
+        {
+          "text": "Front left switch path inherits the trajectory generator cap. Lookahead in feet divided by speed and sample period gives sample count. The 6.3 default speed is separate. Whether this path ran in the filmed match is unknown.",
+          "basis": "inference",
+          "src": [
+            "action25",
+            "action26",
+            "action27",
+            "action28"
+          ],
+          "value": 10,
+          "unit": "ft/s"
         }
       ],
       "design_types": [],
@@ -452,7 +488,13 @@
             0
           ],
           "reason": "The match shows a change of heading during the approach. Neither module angles nor ground speed can be read from this view."
-        }
+        },
+        "metrics": [
+          {
+            "id": "linear-speed-limit",
+            "fact": 1
+          }
+        ]
       }
     },
     {

@@ -41,6 +41,18 @@
       "url": "https://www.youtube.com/watch?v=DREJBifWDFQ",
       "publisher": "FRC Team 3255 - SuperNURDs",
       "read": "2026-12-28"
+    },
+    "action6": {
+      "title": "2020 · RobotPreferences.java L53-59",
+      "url": "https://github.com/FRCTeam3255/Robot2020/blob/07bc02dd08e61e980c0cb722c5538c9490bdb38c/src/main/java/frc/robot/RobotPreferences.java#L53-L59",
+      "publisher": "Team 3255",
+      "read": "2026-12-31"
+    },
+    "action7": {
+      "title": "2020 · Drivetrain.java L86-101",
+      "url": "https://github.com/FRCTeam3255/Robot2020/blob/07bc02dd08e61e980c0cb722c5538c9490bdb38c/src/main/java/frc/robot/subsystems/Drivetrain.java#L86-L101",
+      "publisher": "Team 3255",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -94,6 +106,16 @@
           "src": [
             "s6"
           ]
+        },
+        {
+          "text": "Low mode arcade drive at unit forward input and zero turn, with default 0.4 preference and PercentOutput control. Preference overrides change the result.",
+          "basis": "inference",
+          "src": [
+            "action6",
+            "action7"
+          ],
+          "value": 40,
+          "unit": "%"
         }
       ],
       "pieces": [],
@@ -115,7 +137,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "drive-duty-command",
+            "fact": 2
+          }
+        ]
       }
     },
     {
