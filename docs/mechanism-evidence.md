@@ -1,6 +1,8 @@
 # Performance evidence for 207 mechanisms
 
-**108 mechanisms gained 150 searchable values.** Among the 932 grade A–C mechanisms, coverage rose from 712 to 820. The other 99 entries here still need evidence. The [controller review](controller-evidence.md) tracks another 13 open cases separately. Together they account for all 112 remaining gaps.
+**108 mechanisms gained 150 searchable values.** Among the 932 grade A–C mechanisms, coverage rose from 712 to 820. At the end of that pass, 99 entries here and 13 in the [controller review](controller-evidence.md) remained open.
+
+The [frame and CAD review](frame-review.md) revisited all 99 and found searchable values for 16 of them. The tables below preserve the original selection at `aa7ac90`. The follow-up lists the 83 that remain open here and distinguishes observed motion from geometry.
 
 ## What the numbers mean
 
