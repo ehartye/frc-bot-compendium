@@ -10,7 +10,7 @@ import {exampleBounds,factors,exampleProject,synthesis,descending,rejectionGroup
 import {guidance,outputs,explain} from "./help.mjs";
 import {describe,fields,goals,installTips,tolerance} from "./tips.mjs";
 import {criteria,compareTrade} from "./trade.mjs";
-import {checks, bandCounts, restore, ranked, compare, matchMetrics, metricMatch, defaultTolerance, hardware, siblings, bands, spans, exampleQueries, exampleFilters, evidenceLabels, evidenceOf} from "./state.mjs";
+import {checks, bandCounts, restore, ranked, compare, matchMetrics, metricMatch, defaultTolerance, hardware, siblings, bands, spans, exampleQueries, exampleFilters, evidenceLabels, evidenceOf, fitRequest} from "./state.mjs";
 import {calculate, mountPhysics} from "../physics.mjs";
 
 const $ = id => document.getElementById(id);
@@ -70,10 +70,10 @@ function saveStudy(primaryOnly) {
   const filters = {...state.filters};
   if (primaryOnly) {
     delete filters.targets;
-    delete filters.evidence;
     if (filters.metric?.startsWith("cad-")) delete filters.extra;
   }
-  download({...state,filters,refs,results:calculate(state.scenario)},primaryOnly ? "workbench-primary" : "workbench");
+  const scenario=fitRequest(state.scenario,filters);
+  download({...state,scenario,filters,refs,results:calculate(scenario)},primaryOnly ? "workbench-primary" : "workbench");
 }
 
 function excluded(row,s=state.scenario) {
@@ -269,20 +269,28 @@ function field(parent,title,value,action,type="number") {
   };
   return input;
 }
+function clearScope(s) {
+  delete s.evidence;
+  delete s.evidence_metrics;
+}
 function update(input,action) {
   try {
     const copy = structuredClone(state);
     action(copy);
+    if (state.filters.evidence) clearScope(copy.scenario);
+    copy.scenario=fitRequest(copy.scenario,copy.filters);
     if (same(copy,state)) { input?.removeAttribute("aria-invalid"); checkErrors(); notify(); return; }
     const taskChanged=!same(copy.scenario.task,state.scenario.task);
-    if (taskChanged) {
+    const scopeChanged=copy.scenario.evidence!==state.scenario.evidence ||
+      !same(copy.scenario.evidence_metrics,state.scenario.evidence_metrics);
+    if (taskChanged || scopeChanged) {
       if (copy.trade) delete copy.trade.choice;
       clearProjectChoice(copy);
       for (const key of Object.keys(copy.filters.targets??{}))
         if (!(key in copy.scenario.task)) delete copy.filters.targets[key];
     }
     if (!same(copy.scenario,state.scenario) || !same(copy.project,state.project)) {
-      if ((hasDecision() && (taskChanged || !same(copy.project,state.project))) || state.pins.some(id=>{
+      if ((hasDecision() && (taskChanged || scopeChanged || !same(copy.project,state.project))) || state.pins.some(id=>{
         const row=db.rows.find(row=>row.id===id);
         return excluded(row,copy.scenario) && !excluded(row);
       })) return propose(copy);
@@ -290,7 +298,7 @@ function update(input,action) {
     state = restore(copy,db);
     input?.removeAttribute("aria-invalid"); notify();
     checkErrors();
-    if (taskChanged) controls();
+    if (taskChanged || scopeChanged) controls();
     if (input?.closest("#brief") || taskChanged) physics();
     results();
   } catch (err) {
@@ -353,15 +361,16 @@ function controls() {
   const opts = Object.entries(db.metrics).sort().map(([k,m])=>
     [k,metricName(k)+" ("+m.unit+")"+(m.category && m.category!=="Reported" ? " · "+m.category : "")]);
   select(root,"Compare by",[["","Task similarity · "+s.mechanism],...opts],metric,k=>{
-    const f = state.filters;
-    for (const key of ["metric","target","margin","extra"]) delete f[key];
-    if (k) {
-      const first = db.rows.flatMap(r=>r.observations[k] ?? [])[0];
-      const target = first?.value_si_or_deg ?? 1;
-      Object.assign(f,{metric:k,target,margin:Number(fmt(defaultTolerance(target)))});
-    } else delete f.evidence;
+    update(null,copy=>{
+      const f = copy.filters;
+      for (const key of ["metric","target","margin","extra"]) delete f[key];
+      if (k) {
+        const first = db.rows.flatMap(r=>r.observations[k] ?? [])[0];
+        const target = first?.value_si_or_deg ?? 1;
+        Object.assign(f,{metric:k,target,margin:Number(fmt(defaultTolerance(target)))});
+      } else delete f.evidence;
+    });
     controls();
-    results();
   });
   const issue = el(root,"p",null,"wb-error");
   issue.id = "issue";
@@ -393,8 +402,12 @@ function controls() {
     taskSearch(root,s,f);
   }
   el(root,"h3","Evidence filters");
-  if (metric) select(root,"Value evidence",[["","All values"],...Object.entries(evidenceLabels)],f.evidence,
+  if (s.evidence && !f.evidence) {
+    el(root,"p","Design evidence · "+evidenceLabels[s.evidence]+" · "+(s.evidence_metrics?.join(", ")??"any metric")+". Clear this scope to choose a new filter.");
+    button(root,"Clear design evidence",()=>update(null,copy=>clearScope(copy.scenario)));
+  } else if (metric) select(root,"Value evidence",[["","All values"],...Object.entries(evidenceLabels)],f.evidence,
     v=>update(null,copy=>put(copy.filters,"evidence",v)));
+  if (s.evidence) el(root,"p","Fit requires matching values for each selected metric. Changing evidence requires a fresh conceptual review.");
   const scope = el(root,"div",null,"wb-pair");
   field(scope,"Before year",s.before,(copy,v)=>put(copy.scenario,"before",v)).placeholder = "All";
   field(scope,"Show up to",s.limit,(copy,v)=>put(copy.scenario,"limit",v)).placeholder = "5";
@@ -424,6 +437,11 @@ function controls() {
   button(actions,"Clear filters",()=>{
     const next=structuredClone(state);
     next.filters={};
+    clearScope(next.scenario);
+    if (s.evidence) {
+      clearProjectChoice(next);
+      if (next.trade) delete next.trade.choice;
+    }
     delete next.scenario.tolerances;
     delete next.scenario.before;
     delete next.scenario.grades;
@@ -562,9 +580,10 @@ function historicalChecks() {
   $("check-scope").textContent = "Design · "+s.mechanism+" / Archive check · "+label(kind)+" · Grades "+grades.join(", ")+
     (s.before ? " · Before "+s.before : " · All seasons")+" · "+gap;
   if (kind!==s.mechanism) button(root,"Return to "+s.mechanism+" task search",()=>{
-    for (const k of ["metric","target","margin","extra","evidence"]) delete f[k];
+    update(null,copy=>{
+      for (const k of ["metric","target","margin","extra","evidence"]) delete copy.filters[k];
+    });
     controls();
-    results();
     jumpTo($("checks"));
   });
   if (!cases.length) {
@@ -654,8 +673,12 @@ function results() {
   const {scenario:s,filters:f,pins} = state;
   const combined = f.metric?.startsWith("cad-") && bands(f).length>1;
   const custom=Object.keys(f.targets??{}).length>0;
-  $("cad-handoff").hidden = !combined && !custom && !f.evidence;
-  $("handoff-note").textContent="Export study keeps your full search. The Agent FRC copy uses "+[custom&&"the requirements from Define",combined&&"only the primary CAD axis",f.evidence&&"all value evidence (including commands and estimates)"].filter(Boolean).join(" and ")+". Set Before year in Research for handoff.";
+  $("cad-handoff").hidden = !combined && !custom && !s.evidence;
+  const changes=[custom&&"the requirements from Define",combined&&"only the primary CAD axis"].filter(Boolean);
+  $("handoff-note").textContent="Export study keeps your full search. "+
+    (changes.length?"The Agent FRC copy uses "+changes.join(" and ")+". ":"")+
+    (s.evidence?"Both files keep "+evidenceLabels[s.evidence]+" (requires value-evidence support). ":"")+
+    "Set Before year in Research for handoff.";
   const root = $("results");
   root.replaceChildren();
   const task=searchTask(s,f);
@@ -1574,10 +1597,9 @@ async function start() {
   for (const query of exampleQueries) {
     const b = button($("queries"),query.name,()=>{
       $("start-here").open = false;
-      state.filters = exampleFilters(state.filters,query);
+      update(null,copy=>copy.filters=exampleFilters(copy.filters,query));
       notify();
       controls();
-      results();
       jumpTo($(query.section));
     });
     const {metric,target,margin,extra} = query.band;

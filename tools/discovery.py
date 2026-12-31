@@ -26,6 +26,9 @@ CREATE TABLE example(pk INTEGER PRIMARY KEY, id TEXT UNIQUE, robot TEXT REFERENC
 CREATE TABLE facet(example TEXT REFERENCES example(id), key TEXT, value TEXT,
                    PRIMARY KEY(example,key,value));
 CREATE INDEX by_value ON facet(key,value,example);
+CREATE TABLE value_evidence(example TEXT REFERENCES example(id), metric TEXT, fact INTEGER, origin TEXT,
+                            PRIMARY KEY(example,metric,fact));
+CREATE INDEX by_origin ON value_evidence(origin,metric,example);
 CREATE TABLE piece(id INTEGER PRIMARY KEY, season INTEGER, name TEXT, shape TEXT, material TEXT,
                    UNIQUE(season,name));
 CREATE TABLE dimension(piece INTEGER REFERENCES piece, name TEXT, mm REAL, PRIMARY KEY(piece,name));
@@ -77,6 +80,11 @@ def insert_example(db, robot, e, pieces, mechanism):
             if "value" in c:
                 db.execute("INSERT INTO measurement VALUES(?,?,?)", (claim, c["value"], c["unit"]))
     eng = e.get("engineering", {})
+    facts = [c for c in e["claims"] if c["part"] == "fact"]
+    for tag in eng.get("metrics", []):
+        field = tag["id"].removesuffix("-min").removesuffix("-max")
+        origin = motion.evidence_kind(field, tag, facts[tag["fact"]])
+        db.execute("INSERT INTO value_evidence VALUES(?,?,?,?)", (key, tag["id"], tag["fact"], origin))
     for field in (*TAGS, "type"):
         assignments = mechanism.get("design_types", []) if field == "type" else eng.get(field + "s", [])
         for tag in assignments:
@@ -139,12 +147,25 @@ def rebuild(path=DATABASE, *, embeddings=False):
     return count
 
 
-def find(db, *, text=None, limit=5, before=None, dimension=None, **filters):
+def find(db, *, text=None, limit=5, before=None, dimension=None, evidence=None, **filters):
     if limit < 1:
         raise ValueError("limit must be positive")
+    if evidence is not None and evidence not in motion.EVIDENCE:
+        raise ValueError("invalid evidence")
     query = "SELECT payload FROM example e JOIN robot r ON r.id=e.robot JOIN result ON result.example=e.id"
     order = "e.id"
     where, params = [], []
+    if evidence is not None:
+        if not db.execute("PRAGMA table_info(value_evidence)").fetchone():
+            raise ValueError("Rebuild the index for value evidence: python tools/discovery.py build "
+                             "(add --semantic to retain hybrid search)")
+        condition = "origin=?"
+        values = [evidence]
+        if filters.get("metric") is not None:
+            condition += " AND metric=?"
+            values.append(filters.pop("metric"))
+        where.append("e.id IN (SELECT example FROM value_evidence WHERE " + condition + ")")
+        params.extend(values)
     if text is not None:
         words = [w for w in dict.fromkeys(re.findall(r"[^\W_]+", text.lower())) if w not in catalog.STOP]
         if not words:
@@ -184,7 +205,12 @@ def find(db, *, text=None, limit=5, before=None, dimension=None, **filters):
     if where:
         query += " WHERE " + " AND ".join(where)
     for payload, in db.execute(query + " ORDER BY " + order + " LIMIT ?", [*params, limit]):
-        yield json.loads(payload)
+        example = json.loads(payload)
+        if evidence is not None:
+            matches = db.execute("SELECT metric,fact FROM value_evidence WHERE example=? AND " +
+                                 condition + " ORDER BY metric,fact", [example["id"], *values])
+            example["value_evidence"] = [dict(id=key, fact=index, evidence=evidence) for key, index in matches]
+        yield example
 
 
 def provenance(example, manifest):
@@ -278,6 +304,7 @@ def main():
     arch.add_argument("--json", action="store_true", required=True, help="read one UTF-8 JSON request on stdin")
     motion.add_commands(commands.add_parser("motion", help=motion.__doc__))
     search = commands.add_parser("find")
+    motion.add_evidence(search)
     search.add_argument("--hybrid", action="store_true")
     search.add_argument("--historical", action="store_true",
                         help="rebuild hybrid search candidates and word statistics before the cutoff")

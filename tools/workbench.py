@@ -44,19 +44,11 @@ def catalog(examples, seasons):
             continue
         evidence = e["engineering"].get("evidence", {})
         grade = evidence.get("grade")
-        observations = {}
-        for mode in motion.FIELDS:
-            for key, values in motion.measurements(e, mode, include_evidence=True).items():
-                if mode == "launch" and "deliver" not in e["functions"] and not (
-                        "position" in e["functions"] and key == "shot-distance"):
-                    continue
-                if mode == "lift" and "position" not in e["functions"]:
-                    continue
-                # Format the website copy without changing provider claims or citations.
-                observations[key] = [
-                    dict(o, fact=dict(o["fact"], text=motion.observation_text(o["fact"])))
-                    for o in values
-                ]
+        # Format the website copy without changing provider claims or citations.
+        observations = {key: [
+            dict(o, fact=dict(o["fact"], text=motion.observation_text(o["fact"])))
+            for o in values
+        ] for key, values in motion.observations(e)}
         tasks = list(task_rows(e, seasons[e["season"]], grade))
         # A retaining guide or transfer path can inform intake packaging without
         # demonstrating pickup. Keep those references outside similarity scoring.
@@ -74,6 +66,8 @@ def catalog(examples, seasons):
         if grade == "E":
             rows[-1]["layout"] = e["facts"][evidence["facts"][0]]
     return dict(rows=rows, metrics=metrics, tests=envelopes.TESTS,
+                taskMetrics={kind: {field: key for field, (_, key) in fields.items()}
+                             for kind, fields in design_fit.METRICS.items()},
                 calibration=calibration.report(grades="ABCDE")["families"],
                 needs={k: v.split() for k, v in envelopes.NEEDS.items()},
                 text=sorted(design_fit.TEXT), numeric=sorted(design_fit.NUMERIC),

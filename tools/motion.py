@@ -309,6 +309,14 @@ LOG_METRICS = {"position-95-time", "prespin-95-time", "roller-angular-speed",
                "intake-peak-torque-current", "angle-travel"}
 
 
+EVIDENCE = ("observed", "reported", "command", "estimate", "unknown")
+
+
+def add_evidence(parser):
+    parser.add_argument("--evidence", "--value-evidence", choices=EVIDENCE, default=argparse.SUPPRESS,
+                        help="require this value origin for each requested metric (default: all origins)")
+
+
 def evidence_kind(field, tag, fact):
     """Grade and approximation describe different questions from a value's origin."""
     category = CONTROL_LABELS.get(field)
@@ -321,7 +329,7 @@ def evidence_kind(field, tag, fact):
     return compendium.reviewed_evidence(tag, fact)
 
 
-def measurements(example, motion, *, include_evidence=False):
+def measurements(example, motion, *, include_evidence=False, evidence=None):
     facts = [c for c in example["claims"] if c["part"] == "fact"]
     values = {}
     for tag in example["engineering"].get("metrics", []):
@@ -355,10 +363,24 @@ def measurements(example, motion, *, include_evidence=False):
             approximate = approximate or re.search(r"\baround\b", fact["text"], re.I)
         sample = dict(metric=key, value_si_or_deg=number, endpoint_or_bound=bool(bound) and not cad,
                       approximate=bool(approximate), fact=fact)
-        if include_evidence:
+        if include_evidence or evidence is not None:
             sample["evidence"] = evidence_kind(field, tag, fact)
+            if evidence is not None and sample["evidence"] != evidence:
+                continue
         values.setdefault(field, []).append(sample)
     return values
+
+
+def observations(example, evidence=None):
+    """Mechanism values eligible for Workbench and design-fit evidence checks."""
+    for mode in FIELDS:
+        for key, values in measurements(example, mode, include_evidence=True, evidence=evidence).items():
+            if mode == "launch" and "deliver" not in example["functions"] and not (
+                    "position" in example["functions"] and key == "shot-distance"):
+                continue
+            if mode == "lift" and "position" not in example["functions"]:
+                continue
+            yield key, values
 
 
 def tolerances(args, targets):
@@ -417,7 +439,10 @@ def search(examples, args, targets):
         grade = evidence.get("grade")
         if grade not in ("A", "B", "C") and not args.include_unverified:
             continue
-        metrics = measurements(e, args.motion)
+        origin = getattr(args, "evidence", None)
+        metrics = measurements(e, args.motion, evidence=origin)
+        if origin is not None and not targets.keys() <= metrics.keys():
+            continue
         if args.motion == "performance":
             if args.metric not in metrics:
                 continue
@@ -505,6 +530,7 @@ def add_commands(cli):
         for key in ("shape", "piece", "type"):
             command.add_argument("--"+key)
         command.add_argument("--tolerance", type=float, default=.15, help="relative difference, except launch angle")
+        add_evidence(command)
         command.add_argument("--include-unverified", action="store_true")
         command.add_argument("--json", action="store_true")
         command.add_argument("--limit", type=int, default=3, help="per comparison group")
@@ -550,6 +576,8 @@ def observation_text(fact):
 
 def display(report):
     model = report["model"]
+    if origin := report["request"].get("evidence"):
+        print(f"Value evidence: {origin} for each requested metric.")
     print(f"Exploratory search, relative tolerance {report['request']['tolerance']:.1%} unless overridden.")
     units = {"extension-time": "s", "launch-speed": "m/s", "launch-angle": "deg"}
     units.update({k: unit for k, (unit, _) in PERFORMANCE.items()})
