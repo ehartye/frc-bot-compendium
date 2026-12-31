@@ -1214,6 +1214,24 @@
           "src": [
             "s40"
           ]
+        },
+        {
+          "text": "Position error on the practice field with one Limelight and odometry, about",
+          "basis": "team",
+          "src": [
+            "s31"
+          ],
+          "value": 3,
+          "unit": "in"
+        },
+        {
+          "text": "Position error at Midwest with one Limelight and odometry, about",
+          "basis": "team",
+          "src": [
+            "s31"
+          ],
+          "value": 12,
+          "unit": "in"
         }
       ],
       "design_types": [
@@ -1232,7 +1250,17 @@
             3,
             4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "localization-error",
+            "fact": 5
+          },
+          {
+            "id": "localization-error",
+            "fact": 6
+          }
+        ]
       }
     },
     {
