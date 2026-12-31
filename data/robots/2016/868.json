@@ -29,6 +29,12 @@
       "url": "https://www.youtube.com/watch?v=YKXZ2bRqEkk&t=5s",
       "publisher": "FRC 5254: HYPE",
       "read": "2026-12-30"
+    },
+    "motion1": {
+      "title": "QM99 - 2016 Indiana Robotics Invitational",
+      "url": "https://www.youtube.com/watch?v=YKXZ2bRqEkk&t=148s",
+      "publisher": "FRC 5254: HYPE",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -118,6 +124,50 @@
         "metrics": [
           {
             "id": "playback-ascent-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Tower ascent",
+      "type": "tower climber",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The right tower close view at 2:43 confirms blue 868. Follow its bumper past the red light on the adjacent robot, including a brief hesitation.",
+          "basis": "observer",
+          "src": [
+            "motion1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 2.07 s of playback. At 2:30.75 the bumper begins lifting from the platform. At 2:32.82 the bumper steadies above its partner. Allow ±0.22 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "motion1"
+          ],
+          "value": 2.07,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match video shows the motion in a continuous view. Playback rate and repeatability are unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
             "fact": 1
           }
         ]

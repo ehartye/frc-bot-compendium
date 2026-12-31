@@ -35,6 +35,12 @@
       "url": "https://www.youtube.com/watch?v=oXgF9xvqnXk&t=12s",
       "publisher": "FIRSTRoboticsCompetition",
       "read": "2026-12-30"
+    },
+    "motion1": {
+      "title": "F1M1   FIRST Championship   Hopper Subdivision",
+      "url": "https://www.youtube.com/watch?v=oXgF9xvqnXk&t=156s",
+      "publisher": "FIRSTRoboticsCompetition",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -117,6 +123,50 @@
         "metrics": [
           {
             "id": "playback-crossing-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Tower ascent",
+      "type": "tower climber",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Watch the rightmost red bumper in the lower right view. The close view at 2:50 shows 1678 hanging beside the vertically oriented 148. Include the final swing to level.",
+          "basis": "observer",
+          "src": [
+            "motion1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 1.67 s of playback. At 2:38.29 the low corner starts rising from the platform. At 2:39.96 the bumper steadies horizontally at the tower. Allow ±0.21 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "motion1"
+          ],
+          "value": 1.67,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match video shows the motion in a continuous view. Playback rate and repeatability are unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
             "fact": 1
           }
         ]

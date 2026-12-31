@@ -29,6 +29,12 @@
       "url": "https://www.youtube.com/watch?v=IWlHJCjMaaY&t=6s",
       "publisher": "FRC 5254: HYPE",
       "read": "2026-12-30"
+    },
+    "motion1": {
+      "title": "SF1M1 - 2016 Indiana Robotics Invitational",
+      "url": "https://www.youtube.com/watch?v=IWlHJCjMaaY&t=145s",
+      "publisher": "FRC 5254: HYPE",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -111,6 +117,50 @@
         "metrics": [
           {
             "id": "playback-crossing-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Tower ascent",
+      "type": "tower climber",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Watch the silver and green 2056 frame on the left tower. The close view at 2:43 confirms the red number. Exclude the approach and attachment.",
+          "basis": "observer",
+          "src": [
+            "motion1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 2.14 s of playback. At 2:27.11 the bumper starts rising from the white platform. At 2:29.25 the bumper reaches its suspended height. Allow ±0.25 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "motion1"
+          ],
+          "value": 2.14,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match video shows the motion in a continuous view. Playback rate and repeatability are unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
             "fact": 1
           }
         ]
