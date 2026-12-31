@@ -482,6 +482,24 @@
           "src": [
             "s25"
           ]
+        },
+        {
+          "text": "Approximate total capacity with the new intake and net, at least",
+          "src": [
+            "s14"
+          ],
+          "basis": "team",
+          "value": 60,
+          "unit": "fuel"
+        },
+        {
+          "text": "Approximate total capacity with the new intake and net, at most",
+          "src": [
+            "s14"
+          ],
+          "basis": "team",
+          "value": 70,
+          "unit": "fuel"
         }
       ],
       "design_types": [],
@@ -492,7 +510,17 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "hopper-capacity",
+            "fact": 3
+          },
+          {
+            "id": "hopper-capacity",
+            "fact": 4
+          }
+        ]
       }
     },
     {

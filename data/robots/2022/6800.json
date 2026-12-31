@@ -161,6 +161,12 @@
       "title": "Valor 6800 - 2022 Reveal · Intake",
       "url": "https://www.youtube.com/watch?v=i4QskCG2ttc&t=76s",
       "read": "2026-12-30"
+    },
+    "review26": {
+      "publisher": "Valor 6800",
+      "title": "Valor 6800 - 2022 Reveal · Flywheel",
+      "url": "https://www.youtube.com/watch?v=i4QskCG2ttc&t=106s",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -1008,6 +1014,15 @@
           "src": [
             "s23"
           ]
+        },
+        {
+          "text": "About 0.07 s of playback. Red cargo first rises from the dark guide on the practice robot marked 6800 at 1:48.20 and the ball clears the guide against the white wall at 1:48.27. Allow ±0.04 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review26"
+          ],
+          "value": 0.07,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -1033,7 +1048,13 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
+            "fact": 3
+          }
+        ]
       }
     },
     {

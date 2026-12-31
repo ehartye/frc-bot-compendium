@@ -149,6 +149,18 @@
       "url": "https://drive.google.com/file/d/1K4WmgKO2AWadxuIo6biRZ5wGNK3x4nt5/view",
       "publisher": "Team 5940",
       "read": "2026-12-29"
+    },
+    "review24": {
+      "title": "FRC 5940 2022 Teaser | Brioche | 6 Cargo Auto · Gut",
+      "url": "https://www.youtube.com/watch?v=Yx3drL6_gKI&t=3s",
+      "publisher": "Team 5940 BREAD",
+      "read": "2026-12-31"
+    },
+    "review25": {
+      "title": "FRC 5940 2022 Teaser | Brioche | 6 Cargo Auto · Gut",
+      "url": "https://www.youtube.com/watch?v=Yx3drL6_gKI&t=4s",
+      "publisher": "Team 5940 BREAD",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -727,6 +739,24 @@
           "src": [
             "s23"
           ]
+        },
+        {
+          "text": "About 0.51 s of playback. Red cargo fills the lower left belt camera on 5940 at 0:05.30 and the ball clears that camera on its way into the machine at 0:05.81. Allow ±0.08 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review24"
+          ],
+          "value": 0.51,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.5 s of playback. Red cargo fills the lower left belt camera on 5940 at 0:06.61 and the ball clears that camera on its way into the machine at 0:07.11. Allow ±0.08 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review25"
+          ],
+          "value": 0.5,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -756,7 +786,17 @@
           "facts": [
             4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-feed-time",
+            "fact": 5
+          },
+          {
+            "id": "playback-feed-time",
+            "fact": 6
+          }
+        ]
       }
     },
     {

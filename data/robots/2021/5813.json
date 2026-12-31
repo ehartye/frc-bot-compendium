@@ -29,6 +29,24 @@
       "url": "https://www.youtube.com/watch?v=2ngeJPTF5w4",
       "publisher": "Daler99Productions",
       "read": "2026-12-29"
+    },
+    "review4": {
+      "title": "5813 Morpheus 2021 At-Home Reveal · Brushed hopper and feeder tower",
+      "url": "https://www.youtube.com/watch?v=2ngeJPTF5w4&t=50s",
+      "publisher": "Daler99Productions",
+      "read": "2026-12-31"
+    },
+    "review5": {
+      "title": "5813 Morpheus 2021 At-Home Reveal · Brushed hopper and feeder tower",
+      "url": "https://www.youtube.com/watch?v=2ngeJPTF5w4&t=51s",
+      "publisher": "Daler99Productions",
+      "read": "2026-12-31"
+    },
+    "review6": {
+      "title": "5813 Morpheus 2021 At-Home Reveal · Intake",
+      "url": "https://www.youtube.com/watch?v=2ngeJPTF5w4&t=35s",
+      "publisher": "Daler99Productions",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -75,6 +93,15 @@
           "src": [
             "s3"
           ]
+        },
+        {
+          "text": "About 0.27 s of playback. In the garage view the low blue rollers on 5813 contact the yellow ball at 0:37.30 and it passes inside past the next roller row at 0:37.57. Allow ±0.07 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review6"
+          ],
+          "value": 0.27,
+          "unit": "s"
         }
       ],
       "pieces": [
@@ -145,7 +172,13 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 1
+          }
+        ]
       }
     },
     {
@@ -169,6 +202,33 @@
           "src": [
             "s4"
           ]
+        },
+        {
+          "text": "About 0.07 s of playback. A yellow ball rises into the bottom opening in the 5813 feeder tower at 0:52.50 and reaches the upper opening beside the red wheel at 0:52.57. Allow ±0.04 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review4"
+          ],
+          "value": 0.07,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.06 s of playback. A yellow ball rises into the bottom opening in the 5813 feeder tower at 0:53.07 and reaches the upper opening beside the red wheel at 0:53.13. Allow ±0.04 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review5"
+          ],
+          "value": 0.06,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.07 s of playback. A yellow ball rises into the bottom opening in the 5813 feeder tower at 0:53.60 and reaches the upper opening beside the red wheel at 0:53.67. Allow ±0.04 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review5"
+          ],
+          "value": 0.07,
+          "unit": "s"
         }
       ],
       "pieces": [
@@ -231,7 +291,21 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-feed-time",
+            "fact": 2
+          },
+          {
+            "id": "playback-feed-time",
+            "fact": 3
+          },
+          {
+            "id": "playback-feed-time",
+            "fact": 4
+          }
+        ]
       }
     },
     {

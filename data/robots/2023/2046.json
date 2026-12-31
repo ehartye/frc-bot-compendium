@@ -53,6 +53,12 @@
       "title": "Behind the Bumpers | 2046 Bear Metal | Side Climber | Charged Up Robot · Arm",
       "url": "https://www.youtube.com/watch?v=2NLt-NnRgAo&t=340s",
       "read": "2026-12-30"
+    },
+    "action8": {
+      "title": "Behind the Bumpers | 2046 Bear Metal | Side Climber | Charged Up Robot · Claw",
+      "url": "https://www.youtube.com/watch?v=2NLt-NnRgAo&t=338s",
+      "publisher": "youtube.com",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -440,6 +446,15 @@
           "src": [
             "s7"
           ]
+        },
+        {
+          "text": "About 0.17 s of playback. At the high pole, the tilted cone begins slipping down relative to the horizontal claw on red 2046 at 5:40.84 and a gap opens as the claw pulls back at 5:41.01. Allow ±0.09 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action8"
+          ],
+          "value": 0.17,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -473,7 +488,13 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
+            "fact": 4
+          }
+        ]
       }
     }
   ],

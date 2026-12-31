@@ -485,6 +485,24 @@
           "src": [
             "s9"
           ]
+        },
+        {
+          "text": "Approximate capacity range with the rack intake, at least",
+          "src": [
+            "s9"
+          ],
+          "basis": "team",
+          "value": 65,
+          "unit": "fuel"
+        },
+        {
+          "text": "Approximate capacity range with the rack intake, at most",
+          "src": [
+            "s9"
+          ],
+          "basis": "team",
+          "value": 70,
+          "unit": "fuel"
         }
       ],
       "design_types": [],
@@ -503,7 +521,17 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "hopper-capacity",
+            "fact": 3
+          },
+          {
+            "id": "hopper-capacity",
+            "fact": 4
+          }
+        ]
       }
     },
     {

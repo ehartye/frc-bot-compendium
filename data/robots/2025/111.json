@@ -371,6 +371,12 @@
       "title": "DCMotor.java v2024.3.2, getFalcon500, getNEO and getNeoVortex",
       "publisher": "WPILib",
       "read": "2026-12-29"
+    },
+    "action60": {
+      "url": "https://www.youtube.com/watch?v=FIfwP9b8D7s&t=12s",
+      "title": "Team 111 championship auto practice · Algae gripper",
+      "publisher": "YouTube",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -908,6 +914,15 @@
           "src": [
             "s12"
           ]
+        },
+        {
+          "text": "About 0.33 s of playback. At the practice reef, the gripper on 111 reaches the low red ball standing in for algae at 0:14.27 and the ball clears the angled supports and seats against the tool at 0:14.60. Allow ±0.1 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action60"
+          ],
+          "value": 0.33,
+          "unit": "s"
         }
       ],
       "cost": [
@@ -941,7 +956,13 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 4
+          }
+        ]
       }
     },
     {
@@ -1374,7 +1395,13 @@
             1,
             5
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "localization-error",
+            "fact": 1
+          }
+        ]
       }
     },
     {

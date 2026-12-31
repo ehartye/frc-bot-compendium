@@ -53,6 +53,12 @@
       "publisher": "Justin Ridley",
       "url": "https://www.youtube.com/watch?v=PtRewwr59d8&t=95s",
       "read": "2026-12-30"
+    },
+    "review8": {
+      "title": "Team 118 Robonauts 2014 (2014-02-19) · Ball catch",
+      "publisher": "Justin Ridley",
+      "url": "https://www.youtube.com/watch?v=PtRewwr59d8&t=114s",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -607,6 +613,15 @@
           "src": [
             "video1"
           ]
+        },
+        {
+          "text": "About 0.53 s of playback. The descending red ball first meets the high white guide on 118 at 1:56.32 and settles inside after the rebound at 1:56.85. Allow ±0.1 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review8"
+          ],
+          "value": 0.53,
+          "unit": "s"
         }
       ],
       "pieces": [
@@ -623,7 +638,13 @@
             0
           ],
           "reason": "Demo footage shows this action in one sequence. It cannot establish repeatability or a success rate."
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 1
+          }
+        ]
       }
     },
     {

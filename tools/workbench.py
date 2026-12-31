@@ -35,7 +35,7 @@ def catalog(examples, seasons):
         for key, (unit, _) in motion.PERFORMANCE.items()
     }
     for key, unit in zip(motion.FIELDS["launch"] + motion.FIELDS["lift"], ("m", "m/s", "deg", "m", "s"), strict=True):
-        metrics[key] = dict(unit=unit, note="Check reference point, load and timing against the original test.")
+        metrics.setdefault(key, dict(unit=unit, note="Check reference point, load and timing against the original test."))
     rows = []
     for e in examples:
         if e["kind"] != "mechanism":

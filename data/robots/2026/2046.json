@@ -880,6 +880,69 @@
           "src": [
             "s18"
           ]
+        },
+        {
+          "text": "Technical binder capacity for trench clearance",
+          "src": [
+            "s4"
+          ],
+          "basis": "team",
+          "value": 60,
+          "unit": "fuel"
+        },
+        {
+          "text": "Technical binder capacity range for crossing the bump, at least",
+          "src": [
+            "s4"
+          ],
+          "basis": "team",
+          "value": 75,
+          "unit": "fuel"
+        },
+        {
+          "text": "Technical binder capacity range for crossing the bump, at most",
+          "src": [
+            "s4"
+          ],
+          "basis": "team",
+          "value": 80,
+          "unit": "fuel"
+        },
+        {
+          "text": "Interview estimate for trench clearance, at least",
+          "src": [
+            "s10"
+          ],
+          "basis": "team",
+          "value": 50,
+          "unit": "fuel"
+        },
+        {
+          "text": "Interview estimate for trench clearance, at most",
+          "src": [
+            "s10"
+          ],
+          "basis": "team",
+          "value": 60,
+          "unit": "fuel"
+        },
+        {
+          "text": "Interview estimate for a full hopper, at least",
+          "src": [
+            "s10"
+          ],
+          "basis": "team",
+          "value": 70,
+          "unit": "fuel"
+        },
+        {
+          "text": "Interview estimate for a full hopper, at most",
+          "src": [
+            "s10"
+          ],
+          "basis": "team",
+          "value": 80,
+          "unit": "fuel"
         }
       ],
       "design_types": [],
@@ -890,7 +953,37 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "hopper-capacity",
+            "fact": 4
+          },
+          {
+            "id": "hopper-capacity",
+            "fact": 5
+          },
+          {
+            "id": "hopper-capacity",
+            "fact": 6
+          },
+          {
+            "id": "hopper-capacity",
+            "fact": 7
+          },
+          {
+            "id": "hopper-capacity",
+            "fact": 8
+          },
+          {
+            "id": "hopper-capacity",
+            "fact": 9
+          },
+          {
+            "id": "hopper-capacity",
+            "fact": 10
+          }
+        ]
       }
     },
     {

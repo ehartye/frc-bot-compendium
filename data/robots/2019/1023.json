@@ -29,6 +29,12 @@
       "title": "Qualification 29 - 2019 FIRST Championship - Detroit - Curie Subdivision · Hatch deployment",
       "url": "https://www.youtube.com/watch?v=8ZmxHMNZBSw&t=8s",
       "read": "2026-12-30"
+    },
+    "review4": {
+      "title": "Qualification 80 - 2019 FIRST Championship - Detroit - Curie Subdivision (2019-04-26) · HAB lift",
+      "url": "https://www.youtube.com/watch?v=Q-u8nUK4HEY&t=145s",
+      "publisher": "FIRSTRoboticsCompetition",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -61,6 +67,15 @@
           "src": [
             "s3"
           ]
+        },
+        {
+          "text": "About 1.77 s of playback. In the upper right view the high step end of blue 1023 starts pitching upward between white 2056 and 303 at 2:27.40 and the bumper levels on the extended support at 2:29.17. Allow ±0.19 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review4"
+          ],
+          "value": 1.77,
+          "unit": "s"
         }
       ],
       "design_types": [],
@@ -87,7 +102,13 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 1
+          }
+        ]
       }
     },
     {

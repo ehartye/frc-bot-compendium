@@ -173,6 +173,12 @@
       "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java",
       "publisher": "WPILib",
       "read": "2026-12-29"
+    },
+    "action13": {
+      "title": "2023 team 5460 — Strike Zone Team 5460 - 2023 Robot Reveal · Drivetrain",
+      "url": "https://www.youtube.com/watch?v=ff1TQMWaZ9M&t=0s",
+      "publisher": "Strike Zone | Team 5460",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -723,6 +729,15 @@
             "s27",
             "s1"
           ]
+        },
+        {
+          "text": "About 1.3 s of playback. The numbered bumper on blue 5460 starts pitching up the practice ramp at 0:02.30 and it first levels near the deck center at 0:03.60. Allow ±0.16 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action13"
+          ],
+          "value": 1.3,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -740,7 +755,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-ascent-time",
+            "fact": 2
+          }
+        ]
       }
     },
     {

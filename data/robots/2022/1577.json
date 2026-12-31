@@ -83,6 +83,12 @@
       "url": "https://www.youtube.com/watch?v=-61gXj3da-o",
       "publisher": "Steampunk 1577",
       "read": "2026-12-28"
+    },
+    "review13": {
+      "title": "Steampunk 1577: Oasis 2022 Robot Reveal · Intake",
+      "url": "https://www.youtube.com/watch?v=-61gXj3da-o&t=2s",
+      "publisher": "Steampunk 1577",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -248,6 +254,15 @@
           "src": [
             "s13"
           ]
+        },
+        {
+          "text": "About 0.28 s of playback. The low 1577 roller touches the first red ball in the straight practice run at 0:04.80 and the ball clears the roller into the frame at 0:05.08. Allow ±0.1 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review13"
+          ],
+          "value": 0.28,
+          "unit": "s"
         }
       ],
       "design_types": [],
@@ -258,7 +273,13 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 3
+          }
+        ]
       }
     },
     {

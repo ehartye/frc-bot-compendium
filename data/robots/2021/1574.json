@@ -29,6 +29,12 @@
       "url": "https://www.youtube.com/watch?v=mIUmvVOGrT0",
       "publisher": "MisCar #1574",
       "read": "2026-12-28"
+    },
+    "review4": {
+      "title": "2021 team 1574 — MisCar 1574 - FRC 2021 Robot Reveal · Intake",
+      "url": "https://www.youtube.com/watch?v=mIUmvVOGrT0&t=26s",
+      "publisher": "MisCar #1574",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -82,6 +88,15 @@
           "src": [
             "s4"
           ]
+        },
+        {
+          "text": "About 0.53 s of playback. The leading blue bumper corner of 1574 reaches the black gym floor seam near the middle of the ball row at 0:28.36 and the trailing corner clears that seam in the same side view at 0:28.89. Allow ±0.07 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review4"
+          ],
+          "value": 0.53,
+          "unit": "s"
         }
       ],
       "pieces": [],
@@ -104,7 +119,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-line-time",
+            "fact": 2
+          }
+        ]
       }
     },
     {
@@ -128,6 +149,42 @@
           "src": [
             "s4"
           ]
+        },
+        {
+          "text": "About 0.21 s of playback. In the side view a yellow ball meets the low roller on 1574 at 0:28.09 and appears inside the frame above the roller at 0:28.30. Allow ±0.09 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review4"
+          ],
+          "value": 0.21,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.2 s of playback. In the side view a yellow ball meets the low roller on 1574 at 0:28.30 and appears inside the frame above the roller at 0:28.50. Allow ±0.09 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review4"
+          ],
+          "value": 0.2,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.2 s of playback. In the side view a yellow ball meets the low roller on 1574 at 0:28.50 and appears inside the frame above the roller at 0:28.70. Allow ±0.09 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review4"
+          ],
+          "value": 0.2,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.19 s of playback. In the side view a yellow ball meets the low roller on 1574 at 0:28.70 and appears inside the frame above the roller at 0:28.89. Allow ±0.09 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review4"
+          ],
+          "value": 0.19,
+          "unit": "s"
         }
       ],
       "pieces": [
@@ -151,7 +208,25 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 2
+          },
+          {
+            "id": "playback-transfer-time",
+            "fact": 3
+          },
+          {
+            "id": "playback-transfer-time",
+            "fact": 4
+          },
+          {
+            "id": "playback-transfer-time",
+            "fact": 5
+          }
+        ]
       }
     },
     {

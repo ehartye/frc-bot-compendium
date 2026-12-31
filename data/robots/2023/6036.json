@@ -137,6 +137,12 @@
       "url": "https://drive.google.com/file/d/1NGKDbl50dAI0oS8JyQaHTgHGxmoA06Pc/view",
       "publisher": "Team 6036",
       "read": "2026-12-29"
+    },
+    "action16": {
+      "title": "2023 team 6036 — Qual 5 | 90 solo 1v3 | Arizona East 2023 | 6036 · Rollers",
+      "url": "https://www.youtube.com/watch?v=JjuG2zb0xWs&t=21s",
+      "publisher": "Team 6036 Peninsula Robotics",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -834,6 +840,15 @@
             "s21",
             "s1"
           ]
+        },
+        {
+          "text": "About 1.2 s of playback. In the side view of red 6036, the green rollers touch the nearest cube in the row at 0:23.39 and it seats between the rollers after tipping at 0:24.59. Allow ±0.2 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action16"
+          ],
+          "value": 1.2,
+          "unit": "s"
         }
       ],
       "cost": [
@@ -853,7 +868,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 2
+          }
+        ]
       }
     },
     {

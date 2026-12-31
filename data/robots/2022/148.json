@@ -77,6 +77,18 @@
       "url": "https://www.youtube.com/watch?v=tVhXE8RNocU",
       "publisher": "Robowranglers",
       "read": "2026-12-28"
+    },
+    "review12": {
+      "title": "Robowranglers 2022: Quickdraw · Intake",
+      "url": "https://www.youtube.com/watch?v=tVhXE8RNocU&t=89s",
+      "publisher": "Robowranglers",
+      "read": "2026-12-31"
+    },
+    "review13": {
+      "title": "Robowranglers 2022: Quickdraw · Climber",
+      "url": "https://www.youtube.com/watch?v=tVhXE8RNocU&t=79s",
+      "publisher": "Robowranglers",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -275,6 +287,15 @@
           "src": [
             "s12"
           ]
+        },
+        {
+          "text": "About 0.17 s of playback. The striped front roller of 148 touches the near blue ball at 1:31.12 and the ball disappears inside the black frame at 1:31.29. Allow ±0.06 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review12"
+          ],
+          "value": 0.17,
+          "unit": "s"
         }
       ],
       "cost": [
@@ -339,7 +360,13 @@
           "facts": [
             4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 5
+          }
+        ]
       }
     },
     {
@@ -561,6 +588,15 @@
           "src": [
             "s12"
           ]
+        },
+        {
+          "text": "About 1.4 s of playback. The hanging 148 chassis starts its upward swing to the right in the white practice rig at 1:21.55 and reaches the high point near the right upright at 1:22.95. Allow ±0.19 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review13"
+          ],
+          "value": 1.4,
+          "unit": "s"
         }
       ],
       "cost": [
@@ -587,7 +623,13 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 3
+          }
+        ]
       }
     },
     {

@@ -221,6 +221,24 @@
       "url": "https://www.118robonauts.org/_files/archives/209e0c_4695e2fde9b745009095fa908fe804df.zip?dn=00_0000_2025_firefly.zip",
       "publisher": "Team 118",
       "read": "2026-12-29"
+    },
+    "action43": {
+      "title": "2025 team 118 — Team 118 Robonauts 2025 · End-Effector",
+      "url": "https://www.youtube.com/watch?v=ndos8iP0w88&t=96s",
+      "publisher": "Robonauts 118",
+      "read": "2026-12-31"
+    },
+    "action44": {
+      "title": "2025 team 118 — Team 118 Robonauts 2025 · End-Effector",
+      "url": "https://www.youtube.com/watch?v=ndos8iP0w88&t=38s",
+      "publisher": "Robonauts 118",
+      "read": "2026-12-31"
+    },
+    "action45": {
+      "title": "2025 team 118 — Team 118 Robonauts 2025 · End-Effector",
+      "url": "https://www.youtube.com/watch?v=ndos8iP0w88&t=102s",
+      "publisher": "Robonauts 118",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -2191,6 +2209,33 @@
           "src": [
             "s37"
           ]
+        },
+        {
+          "text": "About 0.13 s of playback. In the Firefly close-up, the white tube starts sliding down relative to the white gripper at 1:38.43 and its upper lip separates from the tool at the practice branch at 1:38.56. Allow ±0.07 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action43"
+          ],
+          "value": 0.13,
+          "unit": "s"
+        },
+        {
+          "text": "About 1.0 s of playback. The white end rollers on Firefly first touch the algae at the reef at 0:40.74 and the ball clears the branch within the curved jaws at 0:41.74. Allow ±0.16 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action44"
+          ],
+          "value": 1.0,
+          "unit": "s"
+        },
+        {
+          "text": "About 1.31 s of playback. In the later side view the white end rollers meet the algae beside the upright at 1:44.50 and it clears the branch within the jaws at 1:45.81. Allow ±0.21 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action45"
+          ],
+          "value": 1.31,
+          "unit": "s"
         }
       ],
       "design_types": [],
@@ -2201,7 +2246,21 @@
           "facts": [
             7
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
+            "fact": 8
+          },
+          {
+            "id": "playback-transfer-time",
+            "fact": 9
+          },
+          {
+            "id": "playback-transfer-time",
+            "fact": 10
+          }
+        ]
       }
     },
     {

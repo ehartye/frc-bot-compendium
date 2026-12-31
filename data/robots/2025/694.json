@@ -305,6 +305,18 @@
       "title": "2025 team 694 — 2025 FRC Robot Reveal | StuyPulse Team 694 · Arm",
       "url": "https://www.youtube.com/watch?v=oewXodMP0-0&t=71s",
       "read": "2026-12-30"
+    },
+    "action58": {
+      "title": "2025 team 694 — 2025 FRC Robot Reveal | StuyPulse Team 694 · Elevator",
+      "url": "https://www.youtube.com/watch?v=oewXodMP0-0&t=68s",
+      "publisher": "StuyPulse",
+      "read": "2026-12-31"
+    },
+    "action59": {
+      "title": "2025 team 694 — 2025 FRC Robot Reveal | StuyPulse Team 694 · Elevator",
+      "url": "https://www.youtube.com/watch?v=oewXodMP0-0&t=73s",
+      "publisher": "StuyPulse",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -1595,6 +1607,24 @@
           "src": [
             "s45"
           ]
+        },
+        {
+          "text": "About 0.5 s of playback. After the first high placement the red shoulder on 694 begins dropping along the mast at 1:10.60 and it reaches the fixed frame before loading at 1:11.10. Allow ±0.14 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action58"
+          ],
+          "value": 0.5,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.5 s of playback. After the next high placement the red shoulder begins descending along the mast at 1:15.21 and it reaches the fixed frame as 694 heads toward the station at 1:15.71. Allow ±0.14 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action59"
+          ],
+          "value": 0.5,
+          "unit": "s"
         }
       ],
       "cost": [
@@ -1633,6 +1663,14 @@
           {
             "id": "lift-travel",
             "fact": 2
+          },
+          {
+            "id": "playback-retract-time",
+            "fact": 8
+          },
+          {
+            "id": "playback-retract-time",
+            "fact": 9
           }
         ]
       }

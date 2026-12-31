@@ -50,10 +50,17 @@ PERFORMANCE = {
         "playback-climb-time", "playback-deploy-time", "playback-shot-gap", "playback-retract-time",
         "playback-shot-group-gap", "playback-crossing-time", "playback-ascent-time", "playback-line-time",
         "playback-lift-time", "playback-clearance-time", "playback-descent-time", "playback-release-time",
-        "playback-transfer-time", "position-95-time", "climb-time",
-        "deploy-time", "rotation-time",
+        "playback-transfer-time", "playback-feed-time", "position-95-time", "climb-time",
+        "deploy-time", "rotation-time", "extension-time", "sensor-loop-period", "vacuum-ready-time",
         "spinup-time", "trigger-delay")},
     "vision-rate": ("fps", {"fps": 1}),
+    "localization-error": ("m", LENGTH),
+    "hopper-capacity": ("pieces", {"pieces": 1, "balls": 1, "fuel": 1}),
+    "odometry-rate": ("Hz", {"Hz": 1}),
+    "loop-runtime": ("s", {"s": 1, "ms": .001}),
+    "feed-rate": ("pieces/s", {"pieces/s": 1, "balls/s": 1}),
+    "feed-time": ("s", {"s": 1, "ms": .001}),
+    "piece-speed": ("m/s", {"m/s": 1, "ft/s": .3048}),
     "shooter-speed": ("rpm", {"rpm": 1}),
     "turret-speed": ("deg/s", {"deg/s": 1}),
     "shot-rate": ("pieces/s", {"balls/s": 1, "pieces/s": 1}),
@@ -69,7 +76,7 @@ FACTORS = {
     **{f"{key}-{end}": PERFORMANCE[key][1]
        for key in ("climb-time", "vision-rate", "shot-rate", "shooter-speed") for end in ("min", "max")},
     "shot-distance": LENGTH, "shot-distance-min": LENGTH, "shot-distance-max": LENGTH,
-    "lift-travel": LENGTH, "extension-time": {"s": 1, "ms": .001},
+    "lift-travel": LENGTH,
     "launch-speed": {"m/s": 1, "ft/s": .3048}, "launch-angle": ANGLE,
     "launch-angle-min": ANGLE, "launch-angle-max": ANGLE,
 }
@@ -147,6 +154,17 @@ def requirements(args):
             "playback-deploy-time": "Playback seconds only. Match load and deployment landmarks. Check retiming and camera motion.",
             "playback-shot-group-gap": "Playback seconds only. Compare like landmarks and grouping rules. Overlap hides the ball count and precludes a throughput estimate.",
             "playback-shot-gap": "Playback seconds only. Check retiming, frame resolution and the landmark before comparing cadence.",
+            "playback-feed-time": "Playback seconds only. Compare the same visible part of one piece along matching internal paths. Check endpoints, direction and editing speed.",
+            "extension-time": "Reported stroke time. Match travel, direction, payload and endpoints. Treat upper bounds separately.",
+            "localization-error": "Check reference position, motion, camera setup and error statistic. A stated accuracy may be approximate or a bound.",
+            "sensor-loop-period": "Reported polling interval only. Check the sensor, loop and controller. It does not establish response latency.",
+            "vacuum-ready-time": "Match trigger, seal, vacuum threshold and game piece. Excludes the subsequent transport stroke.",
+            "hopper-capacity": "Match game piece and hopper configuration. Check whether the feed path is included and whether this is a range endpoint.",
+            "odometry-rate": "Match sensor source and check whether this is the configured or observed update rate.",
+            "loop-runtime": "Check processor, workload and timing statistic. Execution time differs from loop period.",
+            "feed-rate": "Match piece, path and sample window. A feeder rate does not establish scoring throughput.",
+            "feed-time": "Check the number of pieces, path and timing endpoints. Match the same load.",
+            "piece-speed": "Match game piece and position along the path. Check whether the speed was measured or estimated.",
             "playback-transfer-time": "Playback seconds only. Match direction and capture or release landmarks. Check retiming and frame uncertainty.",
             "position-95-time": "First crossing of 95% of the commanded change. Check stroke, direction, load and sampling. Settling may take longer.",
             "shot-rate": "Check burst length and whether the count covers makes or attempts.",
@@ -213,6 +231,8 @@ def measurements(example, motion):
                 r"\b(under|less than|at most|at least|up to|(?<!-)over|more than|maximum|max|top speed|"
                 r"each way|either side|each direction|both directions|below|fastest|free speed)\b", fact["text"], re.I)
         approximate = re.search(r"\b(?:about|roughly|approx\w*|estimate\w*)\b|~", fact["text"], re.I)
+        if field in ("hopper-capacity", "localization-error"):
+            approximate = approximate or re.search(r"\baround\b", fact["text"], re.I)
         values.setdefault(field, []).append(dict(metric=key, value_si_or_deg=number,
                                                 endpoint_or_bound=bool(bound) and not cad,
                                                 approximate=bool(approximate),
@@ -223,7 +243,8 @@ def measurements(example, motion):
 def tolerances(args, targets):
     keys = {"shot-distance": "range_tol_m", "lift-travel": "travel_tol_m",
             "extension-time": "time_tol_s", "launch-speed": "speed_tol_m_s"}
-    keys.update(dict.fromkeys(PERFORMANCE, "margin"))
+    if args.motion == "performance":
+        keys.update(dict.fromkeys(PERFORMANCE, "margin"))
     result = {}
     for field, (_, high) in targets.items():
         absolute = getattr(args, keys.get(field, ""), None)

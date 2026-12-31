@@ -35,6 +35,12 @@
       "url": "https://www.youtube.com/watch?v=6ILGf7JqYxU&t=23s",
       "publisher": "FIRSTRoboticsCompetition",
       "read": "2026-12-30"
+    },
+    "review5": {
+      "title": "Quarterfinal 7 - 2018 FIRST Championship - Houston - Carver Subdivision · Cube elevation",
+      "url": "https://www.youtube.com/watch?v=6ILGf7JqYxU&t=40s",
+      "publisher": "FIRSTRoboticsCompetition",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -90,6 +96,15 @@
           "src": [
             "s4"
           ]
+        },
+        {
+          "text": "About 1.39 s of playback. On a later approach the red 1690 frame starts raising a cube from the far switch row at 0:42.62 and the cube pauses high beside the scale in the wide view at 0:44.01. Allow ±0.15 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review5"
+          ],
+          "value": 1.39,
+          "unit": "s"
         }
       ],
       "pieces": [
@@ -130,7 +145,13 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 1
+          }
+        ]
       }
     },
     {

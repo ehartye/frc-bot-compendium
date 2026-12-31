@@ -47,6 +47,12 @@
       "title": "Great Northern Regional qualification 87, opening switch",
       "url": "https://www.youtube.com/watch?v=y2GBzVQm2UI&t=19s",
       "read": "2026-12-30"
+    },
+    "review7": {
+      "title": "2018 FRC CTTD SEMI FINALS 1-1, 319 RED 490 BLUE 525, 2410, 4329 V. 5006, 1986, 1723 (2018-11-06) · Scale suspension",
+      "url": "https://www.youtube.com/watch?v=r3Ri84cSi2U&t=155s",
+      "publisher": "hrench",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -113,6 +119,15 @@
           "src": [
             "film148"
           ]
+        },
+        {
+          "text": "About 1.6 s of playback. In the off-season semifinal the blue bumper of green twin-rail 1986 starts rising with a partner aboard at 2:37.99 and the two bases level out above the platform at 2:39.59. Allow ±0.22 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review7"
+          ],
+          "value": 1.6,
+          "unit": "s"
         }
       ],
       "design_types": [],
@@ -123,7 +138,13 @@
             0
           ],
           "reason": "The view starts with the mechanism extended. It shows the lift but misses the initial engagement and does not establish a partner lift."
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 1
+          }
+        ]
       }
     },
     {

@@ -377,6 +377,12 @@
       "url": "https://drive.google.com/file/d/1uO6CgIp117k6t6U4rDMocJF60joQy8P2/view?usp=sharing",
       "publisher": "Team 254",
       "read": "2026-12-29"
+    },
+    "action50": {
+      "title": "Qualification 125 - 2025 FIRST Championship - Milstein Division · Elevator",
+      "url": "https://www.youtube.com/watch?v=lIte-HVJZgY&t=7s",
+      "publisher": "FIRSTRoboticsCompetition",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -1170,6 +1176,15 @@
           "src": [
             "s35"
           ]
+        },
+        {
+          "text": "About 0.43 s of playback. In the upper view the angled white tube on blue 254 starts climbing the far mast behind 8393 at 0:09.98 and it holds above the upper branches as the base approaches the reef at 0:10.41. Allow ±0.12 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action50"
+          ],
+          "value": 0.43,
+          "unit": "s"
         }
       ],
       "cost": [
@@ -1205,6 +1220,10 @@
           {
             "id": "extension-time",
             "fact": 1
+          },
+          {
+            "id": "playback-lift-time",
+            "fact": 6
           }
         ]
       }

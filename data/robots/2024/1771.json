@@ -59,6 +59,12 @@
       "title": "Qualification Match 14 - 2024 PCH District - Gwinnett Event · Amp presentation",
       "url": "https://www.youtube.com/watch?v=wtljHREIG9I&t=40s",
       "read": "2026-12-30"
+    },
+    "action63": {
+      "url": "https://www.youtube.com/watch?v=wtvGQUI3g_A&t=152s",
+      "title": "Qualification 24 - 2024 FIRST Championship - Daly Division sponsored by Qualcomm · Chameleon climber",
+      "publisher": "FIRSTRoboticsCompetition",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -466,6 +472,15 @@
           "src": [
             "s3"
           ]
+        },
+        {
+          "text": "About 1.13 s of playback. In the upper Daly Q24 panel the left end of the numbered blue 1771 bumper lifts beside the stage leg at 2:34.49 and the bumper reaches its first high point near the silver crossbar at 2:35.62. Allow ±0.14 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action63"
+          ],
+          "value": 1.13,
+          "unit": "s"
         }
       ],
       "cost": [
@@ -514,7 +529,13 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 3
+          }
+        ]
       }
     },
     {

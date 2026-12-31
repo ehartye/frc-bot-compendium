@@ -419,6 +419,18 @@
       "url": "https://github.com/frc1678/C2022/blob/4eed97279ddd93c63f70f0f1ea8be80a3645f683/src/main/java/com/team1678/frc2022/drivers/SwerveModule.java",
       "publisher": "github.com",
       "read": "2026-12-29"
+    },
+    "review69": {
+      "title": "1678 Premiere Night Uncensored 2022 · Indexer, or \"pooper\"",
+      "url": "https://www.youtube.com/watch?v=RiUaItTKomU&t=27s",
+      "publisher": "Citrus Circuits",
+      "read": "2026-12-31"
+    },
+    "review70": {
+      "title": "1678 Premiere Night Uncensored 2022 · Indexer, or \"pooper\"",
+      "url": "https://www.youtube.com/watch?v=RiUaItTKomU&t=28s",
+      "publisher": "Citrus Circuits",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -1117,6 +1129,24 @@
           "src": [
             "s52"
           ]
+        },
+        {
+          "text": "About 0.13 s of playback. Red cargo starts moving toward the rear opening of 1678 beneath the sloping silver panel at 0:29.70 and a gap opens between ball and bumper in the practice ejection at 0:29.83. Allow ±0.06 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review69"
+          ],
+          "value": 0.13,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.13 s of playback. Red cargo starts moving toward the rear opening of 1678 beneath the sloping silver panel at 0:30.33 and a gap opens between ball and bumper in the practice ejection at 0:30.46. Allow ±0.06 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review70"
+          ],
+          "value": 0.13,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -1146,7 +1176,17 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
+            "fact": 7
+          },
+          {
+            "id": "playback-release-time",
+            "fact": 8
+          }
+        ]
       }
     },
     {

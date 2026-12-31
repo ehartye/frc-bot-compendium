@@ -125,6 +125,12 @@
       "url": "https://www.youtube.com/watch?v=IfX5bYZahtg&t=28s",
       "publisher": "FUN Robotics Network (auto-caption transcript)",
       "read": "2026-12-31"
+    },
+    "action9": {
+      "title": "Behind the Bumpers | 2056 OP Robotics | Charged Up Robot · Intake",
+      "url": "https://www.youtube.com/watch?v=IfX5bYZahtg&t=21s",
+      "publisher": "FUN Robotics Network (auto-caption transcript)",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -856,6 +862,15 @@
           "src": [
             "s8"
           ]
+        },
+        {
+          "text": "About 0.34 s of playback. The first upright cone in the sideline row meets the pickup on blue 2056 at 0:23.92 and the base seats between the side rollers at 0:24.26. Allow ±0.13 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action9"
+          ],
+          "value": 0.34,
+          "unit": "s"
         }
       ],
       "cost": [
@@ -926,7 +941,13 @@
           "facts": [
             5
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 6
+          }
+        ]
       }
     },
     {

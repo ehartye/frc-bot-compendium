@@ -53,6 +53,12 @@
       "publisher": "Justin Ridley",
       "url": "https://www.youtube.com/watch?v=x6CtdZ91qzI&t=124s",
       "read": "2026-12-30"
+    },
+    "review8": {
+      "title": "Team 118 Robonauts 2017 (2017-02-23) · Fuel collection",
+      "publisher": "Justin Ridley",
+      "url": "https://www.youtube.com/watch?v=x6CtdZ91qzI&t=122s",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -167,6 +173,15 @@
           "src": [
             "video2"
           ]
+        },
+        {
+          "text": "About 0.1 s of playback. The isolated yellow ball meets the low white roller just inside the left bumper of 118 at 2:04.69 and disappears behind the roller at 2:04.79. Allow ±0.05 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review8"
+          ],
+          "value": 0.1,
+          "unit": "s"
         }
       ],
       "pieces": [
@@ -181,7 +196,13 @@
             0
           ],
           "reason": "Demo footage shows this action in one sequence. It cannot establish repeatability or a success rate."
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

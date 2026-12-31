@@ -41,6 +41,12 @@
       "url": "https://www.youtube.com/watch?v=1qYQWPyCoec&t=133s",
       "publisher": "Darwin Division",
       "read": "2026-12-30"
+    },
+    "review6": {
+      "title": "FRC 2017 Darwin F1-1 (2017-04-30) · Climber",
+      "url": "https://www.youtube.com/watch?v=e0Eg9DcyV4E&t=152s",
+      "publisher": "Acetexch",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -406,6 +412,15 @@
           "src": [
             "s4"
           ]
+        },
+        {
+          "text": "About 3.34 s of playback. In the upper left Darwin final view the green-lit red 1986 frame starts tipping upward beside the rope at 2:34.42 and its bumper hangs vertical near the davit at 2:37.76. Allow ±0.25 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review6"
+          ],
+          "value": 3.34,
+          "unit": "s"
         }
       ],
       "pieces": [],
@@ -435,7 +450,13 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 1
+          }
+        ]
       }
     },
     {

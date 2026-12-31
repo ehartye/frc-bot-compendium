@@ -53,6 +53,18 @@
       "url": "https://www.youtube.com/watch?v=2-x3dW7XMGI&t=29s",
       "publisher": "FIRSTRoboticsCompetition",
       "read": "2026-12-30"
+    },
+    "review8": {
+      "title": "2018 team 148 — Robowranglers Season Recap 2018: Uppercut · Cube elevator",
+      "url": "https://www.youtube.com/watch?v=cwLyksdgTMA&t=103s",
+      "publisher": "Robowranglers",
+      "read": "2026-12-31"
+    },
+    "review9": {
+      "title": "2018 team 148 — Robowranglers Season Recap 2018: Uppercut · Rung climber",
+      "url": "https://www.youtube.com/watch?v=cwLyksdgTMA&t=78s",
+      "publisher": "Robowranglers",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -290,6 +302,15 @@
           "src": [
             "s8"
           ]
+        },
+        {
+          "text": "About 1.01 s of playback. The yellow cube starts rising along the black 148 mast at 1:45.70 and pauses at scale height at 1:46.71. Allow ±0.12 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review8"
+          ],
+          "value": 1.01,
+          "unit": "s"
         }
       ],
       "pieces": [
@@ -360,7 +381,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 2
+          }
+        ]
       }
     },
     {
@@ -383,6 +410,15 @@
           "src": [
             "s8"
           ]
+        },
+        {
+          "text": "About 0.9 s of playback. The red 148 bumper starts rising beside 2789 at 1:20.21 and levels out with both chassis clear of the deck at 1:21.11. Allow ±0.14 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review9"
+          ],
+          "value": 0.9,
+          "unit": "s"
         }
       ],
       "pieces": [],
@@ -450,7 +486,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 2
+          }
+        ]
       }
     },
     {

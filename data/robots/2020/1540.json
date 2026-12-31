@@ -131,6 +131,18 @@
       "title": "Qualification 2 - 2020 PNW District Clackamas Academy Event · endgame lift",
       "url": "https://www.youtube.com/watch?v=okDc463BRrk&t=141s",
       "read": "2026-12-30"
+    },
+    "review21": {
+      "publisher": "Team 1540 video linked by The Blue Alliance",
+      "title": "Luna reveal, hook lift · Climb demonstration",
+      "url": "https://www.youtube.com/watch?v=iNo_8aDyXyc&t=41s",
+      "read": "2026-12-31"
+    },
+    "review22": {
+      "publisher": "Team 1540 video linked by The Blue Alliance",
+      "title": "Luna reveal, firing · Cell firing demonstration",
+      "url": "https://www.youtube.com/watch?v=iNo_8aDyXyc&t=38s",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -723,6 +735,15 @@
           "src": [
             "film43"
           ]
+        },
+        {
+          "text": "About 0.75 s of playback. The red 1540 bumper starts rising between the wood supports at 0:43.15 and reaches its last visible height before the angle changes at 0:43.90. Allow ±0.19 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review21"
+          ],
+          "value": 0.75,
+          "unit": "s"
         }
       ],
       "design_types": [],
@@ -733,7 +754,13 @@
             0
           ],
           "reason": "The robot visibly lifts. The cut and uncertain starting landmark prevent independent timing of the team’s sub-second claim."
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 1
+          }
+        ]
       }
     },
     {
@@ -753,6 +780,24 @@
           "src": [
             "film40"
           ]
+        },
+        {
+          "text": "About 0.13 s of playback. The leading edge of a blurred yellow cell crosses the dark vertical post behind the red rail beside 1540 at 0:40.65 and the next cell crosses that post before the pan at 0:40.78. Allow ±0.06 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review22"
+          ],
+          "value": 0.13,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.1 s of playback. The leading edge of a blurred yellow cell crosses the dark vertical post behind the red rail beside 1540 at 0:40.78 and the next cell crosses that post before the pan at 0:40.88. Allow ±0.06 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review22"
+          ],
+          "value": 0.1,
+          "unit": "s"
         }
       ],
       "design_types": [],
@@ -763,7 +808,17 @@
             0
           ],
           "reason": "The demonstration shows firing. Motion blur obscures separation and the video does not identify the active RPM target."
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-shot-gap",
+            "fact": 1
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 2
+          }
+        ]
       }
     },
     {

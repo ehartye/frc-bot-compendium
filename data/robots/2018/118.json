@@ -47,6 +47,12 @@
       "title": "Team 118 Robonauts 2018, floor pickup",
       "url": "https://www.youtube.com/watch?v=0fRt6sdKN7Y&t=99s",
       "read": "2026-12-30"
+    },
+    "review7": {
+      "publisher": "Justin Ridley",
+      "title": "Team 118 Robonauts 2018, floor pickup · Partner lift demonstration",
+      "url": "https://www.youtube.com/watch?v=0fRt6sdKN7Y&t=52s",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -113,6 +119,15 @@
           "src": [
             "film51"
           ]
+        },
+        {
+          "text": "About 0.93 s of playback. The red 118 bumper starts rising beside the white partner at 0:54.99 and both bumpers level out clear of the platform at 0:55.92. Allow ±0.13 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review7"
+          ],
+          "value": 0.93,
+          "unit": "s"
         }
       ],
       "design_types": [],
@@ -123,7 +138,13 @@
             0
           ],
           "reason": "The practice demonstration shows a paired lift. The load split and latch details are unclear."
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 1
+          }
+        ]
       }
     },
     {

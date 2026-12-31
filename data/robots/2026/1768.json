@@ -239,6 +239,12 @@
       "title": "2026 team 1768 — Nightshift reveal video · Full Width Hooded Drum Shooter",
       "url": "https://www.youtube.com/watch?v=nvv9AfdpOD4&t=27s",
       "read": "2026-12-30"
+    },
+    "review39": {
+      "publisher": "YouTube",
+      "title": "2026 team 1768 — Nightshift reveal video · 4-Bar Intake",
+      "url": "https://www.youtube.com/watch?v=nvv9AfdpOD4&t=15s",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -453,6 +459,24 @@
           "src": [
             "s12"
           ]
+        },
+        {
+          "text": "About 0.13 s of playback. The leading black roller on blue 1768 meets a yellow ball in the gym close-up at 0:17.07 and the ball disappears beneath the intake lip at 0:17.20. Allow ±0.05 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review39"
+          ],
+          "value": 0.13,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.13 s of playback. The leading black roller on blue 1768 meets a yellow ball in the gym close-up at 0:17.20 and the ball disappears beneath the intake lip at 0:17.33. Allow ±0.05 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review39"
+          ],
+          "value": 0.13,
+          "unit": "s"
         }
       ],
       "cost": [
@@ -508,7 +532,17 @@
           "facts": [
             5
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 6
+          },
+          {
+            "id": "playback-transfer-time",
+            "fact": 7
+          }
+        ]
       }
     },
     {
@@ -555,6 +589,24 @@
             "s33",
             "s4"
           ]
+        },
+        {
+          "text": "Hopper capacity in the reveal, roughly",
+          "src": [
+            "s4"
+          ],
+          "basis": "team",
+          "value": 65,
+          "unit": "fuel"
+        },
+        {
+          "text": "Hopper capacity in the later technical slides, roughly",
+          "src": [
+            "s5"
+          ],
+          "basis": "team",
+          "value": 60,
+          "unit": "fuel"
         }
       ],
       "design_types": [],
@@ -581,7 +633,17 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "hopper-capacity",
+            "fact": 3
+          },
+          {
+            "id": "hopper-capacity",
+            "fact": 4
+          }
+        ]
       }
     },
     {

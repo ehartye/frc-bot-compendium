@@ -77,6 +77,12 @@
       "title": "FRC Team 2481 Roboteers 2025 Reveal Video FIRST REEFSCAPE · Algae intake",
       "url": "https://www.youtube.com/watch?v=NxCZMjOX7qA&t=62s",
       "read": "2026-12-30"
+    },
+    "action49": {
+      "title": "FRC Team 2481 Roboteers 2025 Reveal Video FIRST REEFSCAPE · Climber",
+      "url": "https://www.youtube.com/watch?v=NxCZMjOX7qA&t=149s",
+      "publisher": "Roboteers Team 2481",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -702,6 +708,15 @@
           "src": [
             "s4"
           ]
+        },
+        {
+          "text": "About 1.46 s of playback. In the frontal cage test the left end of the 2481 bumper starts rising against the silver upright at 2:31.33 and the numbered bumper reaches the rightward turnaround of the first swing at 2:32.79. Allow ±0.22 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action49"
+          ],
+          "value": 1.46,
+          "unit": "s"
         }
       ],
       "cost": [
@@ -736,7 +751,13 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 3
+          }
+        ]
       }
     }
   ],

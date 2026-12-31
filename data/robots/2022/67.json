@@ -83,6 +83,12 @@
       "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java",
       "publisher": "WPILib",
       "read": "2026-12-29"
+    },
+    "review13": {
+      "title": "2022 FIM DTE Q36 / FRC 67 and 1684 / Clean Robot Video · Indexer",
+      "url": "https://www.youtube.com/watch?v=NiX7I3RAyLg&t=22s",
+      "publisher": "youtube.com",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -457,6 +463,15 @@
           "src": [
             "s8"
           ]
+        },
+        {
+          "text": "About 0.2 s of playback. Red cargo rises behind the orange rollers on 67 at 0:24.19 and its lower edge clears the rectangular opening at 0:24.39. Allow ±0.07 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review13"
+          ],
+          "value": 0.2,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -482,7 +497,13 @@
           "facts": [
             7
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-feed-time",
+            "fact": 8
+          }
+        ]
       }
     },
     {
@@ -542,6 +563,15 @@
           "src": [
             "s8"
           ]
+        },
+        {
+          "text": "About 0.07 s of playback. Red cargo starts rising along the upper slotted guide on 67 at 0:24.39 and a visible gap opens before the camera pans up at 0:24.46. Allow ±0.04 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review13"
+          ],
+          "value": 0.07,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -559,7 +589,13 @@
           "facts": [
             4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
+            "fact": 5
+          }
+        ]
       }
     },
     {
