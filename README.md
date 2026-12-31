@@ -442,7 +442,6 @@ Lift searches positioning mechanisms with tagged values or guided, continuous or
 | Metric IDs | Query | Source | Reference and interpretation |
 |---|---|---|---|
 | `lift-travel` | m | m, ft, in, cm, mm | Reported lift stroke or extension. Check the stage, load and design revision. |
-| `extension-time` | s | s, ms | Reported time or upper bound for lift extension. |
 
 Launch searches delivery mechanisms with tagged values or flywheel launcher or adjustable hood designs, plus positioning mechanisms with shot distance. Set `--range-m`, optionally `--speed-m-s` and `--angle-deg LOW HIGH`. Use `--range-tol-m` and `--speed-tol-m-s` for absolute margins. Release angle is positive upward. Confirm that reported distance, angle and speed refer to the same trial.
 
@@ -463,7 +462,6 @@ Use `find --metric` for these fields. Read the original units on the cited fact.
 | `pickup-rotation` | deg | Approximate maximum chassis rotation needed to collect a piece. |
 | `plate-thickness` | in | Thickness of a reinforcement plate. |
 | `robot-weight` | kg, lb | Whole robot weight. Check whether the battery, bumpers and ballast were included. |
-| `hopper-capacity` | balls, fuel | Number of pieces stored in the hopper in the stated configuration. |
 | `gear-ratio` | :1 | Reported transmission ratio. Check which stage, direction and revision it describes. |
 
 ## Inventory private study materials
