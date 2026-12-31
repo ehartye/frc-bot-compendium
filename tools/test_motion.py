@@ -177,6 +177,21 @@ class MotionTest(unittest.TestCase):
         self.assertTrue(sample["approximate"])
         self.assertIn("9rER1JJaBig&t=44s", sample["fact"]["sources"][0])
         self.assertNotIn("2018-1796/switch-release", pickup)
+        for metric, excluded, target, example in (
+            ("ascent", "crossing", 1, "2016-1241/ramp-crossing"),
+            ("retract", "deploy", .53, "2020-4911/intake-stow"),
+            ("release", "transfer", .18, "2018-1114/switch-ejections"),
+        ):
+            key = f"playback-{metric}-time"
+            match = find(f"performance {key} --target {target} --margin 0")["near"][example]
+            self.assertEqual(match["evidence"]["grade"], "C")
+            samples = match["reported"][key]
+            self.assertTrue(all(s["approximate"] and not s["endpoint_or_bound"] for s in samples))
+            if metric == "release":
+                self.assertEqual([s["fact"]["sources"][0].split("&t=")[1] for s in samples],
+                                 ["5s", "14s"])
+            other = find(f"performance playback-{excluded}-time --target {target}")
+            self.assertFalse(any(example in group for group in other.values()))
         for metric, target, example, group, expected in (
             ("drive-ramp-command", .25, "2015-624/drivebase", "near", [.25, .25]),
             ("linear-speed-limit", 3, "2018-2767/drive", "partial", [3.5, 3.0]),
