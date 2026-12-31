@@ -402,6 +402,11 @@ Use the first ID in each row for `motion performance`. Additional `-min` and `-m
 | `deploy-time` | s | s, ms | Time to deploy a mechanism to the stated position. |
 | `extension-time` | s | s, ms | Reported stroke time or upper bound. Use lift search to require travel too. |
 | `localization-error` | m | m, ft, in, cm, mm | Reported position error or accuracy allowance. Match pose, reference and error statistic. |
+| `alignment-tolerance` | m | m, ft, in, cm, mm | Controller position tolerance. Match the axis or radial distance, frame and stage. Actual error requires measurement. |
+| `heading-tolerance` | deg | deg, degrees, rad | Chassis heading tolerance setting. Check the sign convention and other release conditions. Actual yaw error is unknown. |
+| `alignment-dwell` | s | s, ms | Required time in the alignment window. Check which axes and mechanisms restart the timer. Approach time is excluded. |
+| `turret-tolerance` | deg | deg, degrees, rad | Turret controller tolerance around its setpoint. Check encoder units and compensation. Target tracking error requires a separate test. |
+| `track-switch-delay` | s | s, ms | Minimum interval for changing selected targets. Check the operator input or tracker mode. |
 | `sensor-loop-period` | s | s, ms | Time between sensor processing iterations. Response latency requires a separate test. |
 | `vacuum-ready-time` | s | s, ms | From sensor trigger to sufficient vacuum for transport. |
 | `hopper-capacity` | pieces | pieces, balls, fuel | Stored pieces. Check the configuration and whether the feed path counts. |

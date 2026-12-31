@@ -28,7 +28,15 @@ COMMANDS = {
     "roller-rpm-command": ("rpm", {"rpm": 1}),
     "roller-speed-command": ("m/s", {"m/s": 1, "ft/s": .3048}),
 }
+CONTROL_METRICS = {
+    "alignment-tolerance": ("m", LENGTH),
+    "heading-tolerance": ("deg", {**ANGLE, "rad": 180/math.pi}),
+    "alignment-dwell": ("s", {"s": 1, "ms": .001}),
+    "turret-tolerance": ("deg", {**ANGLE, "rad": 180/math.pi}),
+    "track-switch-delay": ("s", {"s": 1, "ms": .001}),
+}
 PERFORMANCE = {
+    **CONTROL_METRICS,
     **{key: (unit, {unit: 1}) for key, unit in compendium.CAD_UNITS.items()},
     **COMMANDS,
     **LIMITS,
@@ -157,6 +165,7 @@ def requirements(args):
             "playback-feed-time": "Playback seconds only. Compare the same visible part of one piece along matching internal paths. Check endpoints, direction and editing speed.",
             "extension-time": "Reported stroke time. Match travel, direction, payload and endpoints. Treat upper bounds separately.",
             "localization-error": "Check reference position, motion, camera setup and error statistic. A stated accuracy may be approximate or a bound.",
+            **{key: compendium.ENGINEERING["metrics"][key] for key in CONTROL_METRICS},
             "sensor-loop-period": "Reported polling interval only. Check the sensor, loop and controller. It does not establish response latency.",
             "vacuum-ready-time": "Match trigger, seal, vacuum threshold and game piece. Excludes the subsequent transport stroke.",
             "hopper-capacity": "Match game piece and hopper configuration. Check whether the feed path is included and whether this is a range endpoint.",
