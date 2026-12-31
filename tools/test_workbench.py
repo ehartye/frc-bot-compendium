@@ -16,6 +16,18 @@ class Workbench(unittest.TestCase):
     def setUpClass(cls):
         cls.db = workbench.catalog(build_site.EXAMPLES, build_site.SS)
 
+    def test_display_numeric_facts_without_double_punctuation(self):
+        example = "2018-1114/switch-ejections"
+        row = next(r for r in self.db["rows"] if r["id"] == example)
+        for sample in row["observations"]["playback-release-time"]:
+            self.assertTrue(sample["fact"]["text"].endswith("visibility: 0.18 s"))
+        raw = next(e for e in build_site.EXAMPLES if e["id"] == example)
+        self.assertTrue(raw["claims"][-1]["text"].endswith("visibility.: 0.18 s"))
+        fact = dict(text="A sentence.", basis="team", src=[])
+        self.assertEqual(build_site.fact(fact), "A sentence.")
+        self.assertEqual(build_site.fact(dict(fact, value=1, unit="s")),
+                         "A sentence: <strong>1 s</strong>")
+
     def test_lesson_opens_only_public_shooter_combinations(self):
         self.browser("""
             import {lessonRequest} from "./site/workbench/learn.mjs";
