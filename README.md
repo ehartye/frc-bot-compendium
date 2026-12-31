@@ -378,6 +378,8 @@ Use the first ID in each row for `motion performance`. Additional `-min` and `-m
 | `roller-diameter` | m | m, ft, in, cm, mm | Diameter of a contact roller. |
 | `roller-reduction` | motor rev/roller rev | motor rev/roller rev | Motor revolutions per contact roller revolution. |
 | `lift-height-command` | m | m, ft, in, cm, mm | Requested lift position relative to the specified zero. Check the encoder and stage before comparing presets. |
+| `drive-duty-command` | % | % | Drive motor duty request magnitude during a named maneuver. Verify mode and direction. |
+| `output-duty-command` | % | % | Non-roller actuator duty request magnitude during a named action. Verify mode and direction. |
 | `roller-duty-command` | % | % | Magnitude of a roller motor percent output request. |
 | `roller-voltage-command` | V | V | Magnitude of a roller motor voltage request. |
 | `roller-motor-rpm-command` | rpm | rpm | Motor shaft speed request for a roller drive. |
@@ -423,6 +425,14 @@ Use the first ID in each row for `motion performance`. Additional `-min` and `-m
 | `log-heading-tolerance` | deg | deg, degrees, rad | Heading error threshold used to time alignment in a recorded log. Actual latency remains unknown. |
 | `log-shoot-window-cutoff` | s | s, ms | Shortest completed shooting window retained for log analysis. Check how the script handles an unfinished window. |
 | `camera-startup-wait` | s | s, ms | Programmed delay before camera discovery. Time to first frame and streaming latency require measurements. |
+| `shooter-tolerance` | rpm | rpm, RPM | Allowed shooter speed error for a ready check. Match shaft and operating state. |
+| `feed-delay` | s | s, ms | Programmed wait in a feed sequence. Match trigger and stage before comparing. |
+| `joint-tolerance` | deg | deg, degrees | Allowed angular position error in a joint controller. Check reference axis and state. |
+| `joint-error-limit` | deg | deg, degrees | Reported upper edge of joint position error. Match test pose, load and sample scope. |
+| `climb-success` | % | % | Climb success reported by the team. Check event, attempts and scoring definition. |
+| `cycle-time-saved` | s | s, ms | Reported time saved per cycle. Check the previous mechanism and cycle endpoints. |
+| `auto-time-saved` | s | s, ms | Reported autonomous time saved after a change. Check route, setup and comparison run. |
+| `brownouts-per-match-limit` | events/match | events/match | Reported lower bound on brownouts per match. Check event and battery population. |
 | `alignment-tolerance` | m | m, ft, in, cm, mm | Controller position tolerance. Match the axis or radial distance, frame and stage. Actual error requires measurement. |
 | `heading-tolerance` | deg | deg, degrees, rad | Chassis heading tolerance setting. Check the sign convention and other release conditions. Actual yaw error is unknown. |
 | `alignment-dwell` | s | s, ms | Required time in the alignment window. Check which axes and mechanisms restart the timer. Approach time is excluded. |
