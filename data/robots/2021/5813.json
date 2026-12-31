@@ -41,6 +41,12 @@
       "url": "https://www.youtube.com/watch?v=2ngeJPTF5w4&t=51s",
       "publisher": "Daler99Productions",
       "read": "2026-12-31"
+    },
+    "review6": {
+      "title": "5813 Morpheus 2021 At-Home Reveal · Intake",
+      "url": "https://www.youtube.com/watch?v=2ngeJPTF5w4&t=35s",
+      "publisher": "Daler99Productions",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -87,6 +93,15 @@
           "src": [
             "s3"
           ]
+        },
+        {
+          "text": "About 0.27 s of playback. In the garage view the low blue rollers on 5813 contact the yellow ball at 0:37.30 and it passes inside past the next roller row at 0:37.57. Allow ±0.07 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review6"
+          ],
+          "value": 0.27,
+          "unit": "s"
         }
       ],
       "pieces": [
@@ -157,7 +172,13 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 1
+          }
+        ]
       }
     },
     {

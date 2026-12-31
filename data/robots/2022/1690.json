@@ -287,6 +287,12 @@
       "url": "https://www.youtube.com/watch?v=7jxxmzWwlZY&t=145s",
       "publisher": "Orbit Archive",
       "read": "2026-12-31"
+    },
+    "review47": {
+      "publisher": "Orbit 1690",
+      "title": "FRC team 1690 Orbit 2022 robot reveal - \"PARKER\" · Shooter and hood",
+      "url": "https://www.youtube.com/watch?v=9s7zUlTgnDc&t=71s",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -867,6 +873,24 @@
           ],
           "value": 4,
           "unit": "m"
+        },
+        {
+          "text": "About 1.2 s of playback. A rising blue ball passes the height of the dark camera mast on 1690 in the gym run at 1:13.21 and another blue ball passes that height at 1:14.41. Allow ±0.07 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review47"
+          ],
+          "value": 1.2,
+          "unit": "s"
+        },
+        {
+          "text": "About 1.37 s of playback. A rising blue ball passes the height of the dark camera mast on 1690 in the gym run at 1:14.41 and another blue ball passes that height at 1:15.78. Allow ±0.07 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing72"
+          ],
+          "value": 1.37,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -911,6 +935,14 @@
           {
             "id": "shot-distance",
             "fact": 5
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 6
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 7
           }
         ]
       }

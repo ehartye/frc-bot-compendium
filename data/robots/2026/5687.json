@@ -149,6 +149,12 @@
       "title": "Qualification 9 - New England FIRST District Championship - Burns Division · Intake",
       "url": "https://www.youtube.com/watch?v=zP88Q9ESqm8&t=6s",
       "read": "2026-12-30"
+    },
+    "review24": {
+      "title": "Qualification 85 - New England FIRST District Championship - Burns Division (2026-04-20) · Drum shooter",
+      "url": "https://www.youtube.com/watch?v=DgCb8kHfmTk&t=14s",
+      "publisher": "FIRSTRoboticsCompetition",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -523,6 +529,24 @@
           "src": [
             "s19"
           ]
+        },
+        {
+          "text": "About 0.13 s of playback. At the near red bump a group first clears the drum of 5687 at 0:16.40 and the next visible group clears it in the same stream at 0:16.53. Allow ±0.05 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review24"
+          ],
+          "value": 0.13,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.14 s of playback. At the near red bump a group first clears the drum of 5687 at 0:16.53 and the next visible group clears it in the same stream at 0:16.67. Allow ±0.05 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review24"
+          ],
+          "value": 0.14,
+          "unit": "s"
         }
       ],
       "cost": [
@@ -550,7 +574,17 @@
             0,
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-shot-group-gap",
+            "fact": 5
+          },
+          {
+            "id": "playback-shot-group-gap",
+            "fact": 6
+          }
+        ]
       }
     },
     {
