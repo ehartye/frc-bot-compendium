@@ -53,6 +53,36 @@
       "url": "https://www.youtube.com/watch?v=rAy0k4jT36E&t=30s",
       "publisher": "FIRSTRoboticsCompetition",
       "read": "2026-12-31"
+    },
+    "buddy": {
+      "title": "2018 · climber.cpp L60-82",
+      "url": "https://github.com/frc1678/robot-code-public/blob/9ed60edd4d7fb960dadf455bb8abec6e89908122/c2018/subsystems/climber/climber.cpp#L60-L82",
+      "publisher": "Citrus Circuits",
+      "read": "2026-12-31"
+    },
+    "winch": {
+      "title": "2018 · climber_interface.cpp L45-52",
+      "url": "https://github.com/frc1678/robot-code-public/blob/9ed60edd4d7fb960dadf455bb8abec6e89908122/c2018/wpilib/climber_interface.cpp#L45-L52",
+      "publisher": "Citrus Circuits",
+      "read": "2026-12-31"
+    },
+    "roller": {
+      "title": "2018 · wrist.h L39-45",
+      "url": "https://github.com/frc1678/robot-code-public/blob/9ed60edd4d7fb960dadf455bb8abec6e89908122/c2018/subsystems/score_subsystem/wrist/wrist.h#L39-L45",
+      "publisher": "Citrus Circuits",
+      "read": "2026-12-31"
+    },
+    "state": {
+      "title": "2018 · wrist.cpp L56-96",
+      "url": "https://github.com/frc1678/robot-code-public/blob/9ed60edd4d7fb960dadf455bb8abec6e89908122/c2018/subsystems/score_subsystem/wrist/wrist.cpp#L56-L96",
+      "publisher": "Citrus Circuits",
+      "read": "2026-12-31"
+    },
+    "rollerMotor": {
+      "title": "2018 · score_interface.cpp L91-95",
+      "url": "https://github.com/frc1678/robot-code-public/blob/9ed60edd4d7fb960dadf455bb8abec6e89908122/c2018/wpilib/score_interface.cpp#L91-L95",
+      "publisher": "Citrus Circuits",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -194,6 +224,37 @@
           ],
           "value": 10,
           "unit": "cubes/game"
+        },
+        {
+          "text": "The team reports ten cube pickups per game on average. One cube counts as one piece. Sample size, attempts and number subsequently scored are unknown.",
+          "basis": "team",
+          "src": [
+            "s6"
+          ],
+          "value": 10,
+          "unit": "pieces/match"
+        },
+        {
+          "text": "The powered rollers receive the intake request in INTAKE_OPEN and INTAKE_CLOSE. The motor interface reverses its sign. This magnitude excludes pneumatic arm actuation.",
+          "basis": "inference",
+          "src": [
+            "roller",
+            "state",
+            "rollerMotor"
+          ],
+          "value": 12,
+          "unit": "V"
+        },
+        {
+          "text": "When the controller detects a cube with no active intake command, it closes the arms and requests this holding voltage magnitude at the rollers.",
+          "basis": "inference",
+          "src": [
+            "roller",
+            "state",
+            "rollerMotor"
+          ],
+          "value": 1.5,
+          "unit": "V"
         }
       ],
       "pieces": [
@@ -235,7 +296,21 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "pickups-per-match",
+            "fact": 2
+          },
+          {
+            "id": "roller-voltage-command",
+            "fact": 3
+          },
+          {
+            "id": "roller-voltage-command",
+            "fact": 4
+          }
+        ]
       }
     },
     {
@@ -381,6 +456,16 @@
           "src": [
             "s6"
           ]
+        },
+        {
+          "text": "In CLIMBING with the partner platform deployed the controller requests 12 V on the winch. The interface divides by 12 for full normalized motor output. Approach and ramp deployment alone do not run the winch. Payload capacity and actual rise time remain unknown.",
+          "basis": "inference",
+          "src": [
+            "buddy",
+            "winch"
+          ],
+          "value": 100,
+          "unit": "%"
         }
       ],
       "pieces": [],
@@ -451,7 +536,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "output-duty-command",
+            "fact": 2
+          }
+        ]
       }
     },
     {
