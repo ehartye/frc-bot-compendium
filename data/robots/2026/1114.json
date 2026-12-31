@@ -197,6 +197,12 @@
       "url": "https://www.youtube.com/watch?v=ksvuenS2gGY&t=315s",
       "publisher": "FUN Robotics Network",
       "read": "2026-12-31"
+    },
+    "control32": {
+      "title": "Simbotics/2026-Simbot-Tim · VisionSubsystem.java lines 167–192",
+      "url": "https://github.com/Simbotics/2026-Simbot-Tim/blob/b02f50832cc0ca7694798f61d41cf230edfd62b8/src/main/java/frc/robot/subsystems/vision/VisionSubsystem.java#L167-L192",
+      "publisher": "Team 1114",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -710,6 +716,15 @@
           "src": [
             "s4"
           ]
+        },
+        {
+          "text": "The pose filter rejects a mean tag distance beyond this limit. Single-tag results are already rejected before the separate ambiguity test.",
+          "basis": "team",
+          "src": [
+            "control32"
+          ],
+          "value": 5.5,
+          "unit": "m"
         }
       ],
       "design_types": [
@@ -735,7 +750,13 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "vision-range-limit",
+            "fact": 5
+          }
+        ]
       }
     },
     {

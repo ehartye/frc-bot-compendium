@@ -581,6 +581,30 @@
       "url": "https://www.youtube.com/watch?v=OcYb_mau730&t=115s",
       "publisher": "FUN Robotics Network",
       "read": "2026-12-31"
+    },
+    "control1": {
+      "url": "https://github.com/FRCTeam2910/2025CompetitionRobot-Public/blob/1b9e161c7719da0522ec826e2a48d2afb63232a5/src/main/java/org/frc2910/robot/subsystems/drive/SwerveSubsystem.java#L34-L36",
+      "title": "SwerveSubsystem.java L34-36 (2025CompetitionRobot-Public, 2025-06-27)",
+      "publisher": "FRCTeam2910",
+      "read": "2026-12-31"
+    },
+    "control2": {
+      "url": "https://github.com/FRCTeam2910/2025CompetitionRobot-Public/blob/1b9e161c7719da0522ec826e2a48d2afb63232a5/src/main/java/org/frc2910/robot/subsystems/drive/SwerveSubsystem.java#L435-L450",
+      "title": "SwerveSubsystem.java L435-450 (2025CompetitionRobot-Public, 2025-06-27)",
+      "publisher": "FRCTeam2910",
+      "read": "2026-12-31"
+    },
+    "control3": {
+      "url": "https://github.com/FRCTeam2910/2025CompetitionRobot-Public/blob/1b9e161c7719da0522ec826e2a48d2afb63232a5/src/main/java/org/frc2910/robot/subsystems/Superstructure.java#L1340-L1344",
+      "title": "Superstructure.java L1340-1344 (2025CompetitionRobot-Public, 2025-06-27)",
+      "publisher": "FRCTeam2910",
+      "read": "2026-12-31"
+    },
+    "control4": {
+      "url": "https://github.com/FRCTeam2910/2025CompetitionRobot-Public/blob/1b9e161c7719da0522ec826e2a48d2afb63232a5/src/main/java/org/frc2910/robot/subsystems/Superstructure.java#L1109-L1114",
+      "title": "Superstructure.java L1109-1114 (2025CompetitionRobot-Public, 2025-06-27)",
+      "publisher": "FRCTeam2910",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -1987,6 +2011,30 @@
             "s73",
             "s74"
           ]
+        },
+        {
+          "text": "Teleop scoring uses the drive-to-point distance tolerance of 1 in. A separate 0.5 in constant does not supply this check.",
+          "basis": "team",
+          "src": [
+            "control1",
+            "control2",
+            "control3",
+            "control4"
+          ],
+          "value": 1,
+          "unit": "in"
+        },
+        {
+          "text": "Teleop ejection compares signed heading controller error with 2 degrees. It omits the absolute value, so this is a one-sided threshold.",
+          "basis": "team",
+          "src": [
+            "control1",
+            "control2",
+            "control3",
+            "control4"
+          ],
+          "value": 2,
+          "unit": "deg"
         }
       ],
       "cost": [
@@ -2035,7 +2083,17 @@
           "facts": [
             4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "alignment-tolerance",
+            "fact": 11
+          },
+          {
+            "id": "heading-tolerance",
+            "fact": 12
+          }
+        ]
       }
     },
     {

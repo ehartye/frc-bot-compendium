@@ -28,7 +28,49 @@ COMMANDS = {
     "roller-rpm-command": ("rpm", {"rpm": 1}),
     "roller-speed-command": ("m/s", {"m/s": 1, "ft/s": .3048}),
 }
+CONTROL_METRICS = {
+    "alignment-tolerance": ("m", LENGTH),
+    "heading-tolerance": ("deg", {**ANGLE, "rad": 180/math.pi}),
+    "alignment-dwell": ("s", {"s": 1, "ms": .001}),
+    "turret-tolerance": ("deg", {**ANGLE, "rad": 180/math.pi}),
+    "track-switch-delay": ("s", {"s": 1, "ms": .001}),
+    "path-step-period": ("s", {"s": 1, "ms": .001}),
+    "zeroing-window-half-angle": ("deg", {**ANGLE, "rad": 180/math.pi}),
+    "vision-range-limit": ("m", LENGTH),
+    "vision-ambiguity-limit": ("ratio", {"ratio": 1}),
+    "vision-capture-offset": ("s", {"s": 1, "ms": .001}),
+    "track-association-limit": ("m", LENGTH),
+    "track-smoothing-window": ("s", {"s": 1, "ms": .001}),
+    "color-ratio-threshold": ("ratio", {"ratio": 1}),
+    "color-pwm-threshold": ("%", {"%": 1}),
+    "shot-lead-time": ("s", {"s": 1, "ms": .001}),
+    "first-shot-offset": ("rpm", {"rpm": 1, "RPM": 1}),
+    "battery-screen-threshold": ("V", {"V": 1}),
+    "vision-calibration-near": ("m", LENGTH),
+    "vision-calibration-far": ("m", LENGTH),
+    "tilt-tolerance": ("deg", {**ANGLE, "rad": 180/math.pi}),
+    "pose-agreement-tolerance": ("m", LENGTH),
+    "pose-agreement-count": ("updates", {"updates": 1}),
+    "aim-deadband": ("%", {"%": 1}),
+    "path-abort-distance": ("m", LENGTH),
+    "vision-yaw-rate-limit": LIMITS["angular-speed-limit"],
+    "vision-offset-tolerance": ("deg", {**ANGLE, "rad": 180/math.pi}),
+    "path-planning-time-saved": ("s", {"s": 1, "ms": .001}),
+    "pickup-position-allowance": ("m", LENGTH),
+    "approach-time-saved": ("s", {"s": 1, "ms": .001}),
+    "scoring-success": ("%", {"%": 1}),
+}
+CONTROL_BOUNDS = {key for key in CONTROL_METRICS if key.endswith("-limit") or key.startswith("vision-calibration-")}
+CONTROL_LABELS = {
+    **dict.fromkeys(CONTROL_METRICS, "Setting"),
+    **dict.fromkeys(("sensor-loop-period", "linear-speed-limit"), "Setting"),
+    **dict.fromkeys(("path-planning-time-saved", "approach-time-saved", "localization-error",
+                     "scoring-success"), "Reported"),
+    "pickup-position-allowance": "Allowance",
+    "zeroing-window-half-angle": "Allowance",
+}
 PERFORMANCE = {
+    **CONTROL_METRICS,
     **{key: (unit, {unit: 1}) for key, unit in compendium.CAD_UNITS.items()},
     **COMMANDS,
     **LIMITS,
@@ -74,7 +116,8 @@ PERFORMANCE = {
 FACTORS = {
     **{key: factors for key, (_, factors) in PERFORMANCE.items()},
     **{f"{key}-{end}": PERFORMANCE[key][1]
-       for key in ("climb-time", "vision-rate", "shot-rate", "shooter-speed") for end in ("min", "max")},
+       for key in ("climb-time", "vision-rate", "shot-rate", "shooter-speed", "approach-time-saved")
+       for end in ("min", "max")},
     "shot-distance": LENGTH, "shot-distance-min": LENGTH, "shot-distance-max": LENGTH,
     "lift-travel": LENGTH,
     "launch-speed": {"m/s": 1, "ft/s": .3048}, "launch-angle": ANGLE,
@@ -157,6 +200,7 @@ def requirements(args):
             "playback-feed-time": "Playback seconds only. Compare the same visible part of one piece along matching internal paths. Check endpoints, direction and editing speed.",
             "extension-time": "Reported stroke time. Match travel, direction, payload and endpoints. Treat upper bounds separately.",
             "localization-error": "Check reference position, motion, camera setup and error statistic. A stated accuracy may be approximate or a bound.",
+            **{key: compendium.ENGINEERING["metrics"][key] for key in CONTROL_METRICS},
             "sensor-loop-period": "Reported polling interval only. Check the sensor, loop and controller. It does not establish response latency.",
             "vacuum-ready-time": "Match trigger, seal, vacuum threshold and game piece. Excludes the subsequent transport stroke.",
             "hopper-capacity": "Match game piece and hopper configuration. Check whether the feed path is included and whether this is a range endpoint.",
@@ -177,6 +221,8 @@ def requirements(args):
             "intake-peak-torque-current": "Largest positive torque current sample in the cited window. Check sample rate, load and motor identity. Excludes supply current.",
             "prespin-95-time": "A match means at least one paired first crossing falls in the band. Check all trials and goal RPM. This is not time to settle.",
         }.get(args.metric, "Check the timing window, mechanism revision and load.")
+        if args.metric in CONTROL_LABELS:
+            context = CONTROL_LABELS[args.metric] + " · " + context
         return {args.metric: (args.target, args.target)}, {
             "unit": PERFORMANCE[args.metric][0],
             "assumptions": context}
@@ -227,7 +273,7 @@ def measurements(example, motion):
         bound = key.endswith(("-min", "-max")) or re.search(
             r"\b(under|less than|at most|at least|up to|over|more than)\b", fact["text"], re.I)
         if motion == "performance":
-            bound = key in ESTIMATES or key in LIMITS or key.endswith(("-min", "-max")) or re.search(
+            bound = key in ESTIMATES or key in LIMITS or key in CONTROL_BOUNDS or key.endswith(("-min", "-max")) or re.search(
                 r"\b(under|less than|at most|at least|up to|(?<!-)over|more than|maximum|max|top speed|"
                 r"each way|either side|each direction|both directions|below|fastest|free speed)\b", fact["text"], re.I)
         approximate = re.search(r"\b(?:about|roughly|approx\w*|estimate\w*)\b|~", fact["text"], re.I)

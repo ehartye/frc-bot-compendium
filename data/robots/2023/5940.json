@@ -191,6 +191,18 @@
       "url": "https://www.youtube.com/watch?v=9lz-ed8U4ps&t=12s",
       "publisher": "YouTube",
       "read": "2026-12-31"
+    },
+    "control1": {
+      "url": "https://github.com/BREAD5940/2023-Onseason/blob/1c6cba97125d5bbbf5d3008c8d4385f8ec7a46c9/src/main/java/frc/robot/subsystems/swerve/AutoPlaceCommand.java#L121",
+      "title": "AutoPlaceCommand.java L121 (2023-Onseason, 2023-12-02)",
+      "publisher": "BREAD5940",
+      "read": "2026-12-31"
+    },
+    "control2": {
+      "url": "https://github.com/BREAD5940/2023-Onseason/blob/1c6cba97125d5bbbf5d3008c8d4385f8ec7a46c9/src/main/java/frc/robot/subsystems/swerve/AutoPlaceCommand.java#L187-L197",
+      "title": "AutoPlaceCommand.java L187-197 (2023-Onseason, 2023-12-02)",
+      "publisher": "BREAD5940",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -1042,6 +1054,46 @@
           "src": [
             "s10"
           ]
+        },
+        {
+          "text": "With Limelight feedback, requesting pre-score requires convergence and radial error smaller than 1 in.",
+          "basis": "team",
+          "src": [
+            "control1",
+            "control2"
+          ],
+          "value": 1,
+          "unit": "in"
+        },
+        {
+          "text": "The Limelight branch checks absolute heading error against 1 degree before pre-score.",
+          "basis": "team",
+          "src": [
+            "control1",
+            "control2"
+          ],
+          "value": 1,
+          "unit": "deg"
+        },
+        {
+          "text": "Without Limelight feedback, the pre-score request uses a 3 in radial tolerance.",
+          "basis": "team",
+          "src": [
+            "control1",
+            "control2"
+          ],
+          "value": 3,
+          "unit": "in"
+        },
+        {
+          "text": "Without Limelight feedback, the pre-score request uses a 2 degree heading tolerance.",
+          "basis": "team",
+          "src": [
+            "control1",
+            "control2"
+          ],
+          "value": 2,
+          "unit": "deg"
         }
       ],
       "design_types": [
@@ -1065,7 +1117,25 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "alignment-tolerance",
+            "fact": 4
+          },
+          {
+            "id": "heading-tolerance",
+            "fact": 5
+          },
+          {
+            "id": "alignment-tolerance",
+            "fact": 6
+          },
+          {
+            "id": "heading-tolerance",
+            "fact": 7
+          }
+        ]
       }
     },
     {

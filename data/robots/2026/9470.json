@@ -149,6 +149,24 @@
       "title": "TunerConstants.java L34-L103 (Alpha2026)",
       "publisher": "frc9470",
       "read": "2026-12-29"
+    },
+    "control24": {
+      "title": "frc9470/Beta2026 · AutoAim.java lines 23–23",
+      "url": "https://github.com/frc9470/Beta2026/blob/eb730dc7619911c614f40d1e26fc4468ee931467/src/main/java/com/team9470/util/AutoAim.java#L23-L23",
+      "publisher": "Team 9470",
+      "read": "2026-12-31"
+    },
+    "control25": {
+      "title": "frc9470/Beta2026 · AutoAim.java lines 174–174",
+      "url": "https://github.com/frc9470/Beta2026/blob/eb730dc7619911c614f40d1e26fc4468ee931467/src/main/java/com/team9470/util/AutoAim.java#L174-L174",
+      "publisher": "Team 9470",
+      "read": "2026-12-31"
+    },
+    "control26": {
+      "title": "frc9470/Beta2026 · AutoAim.java lines 352–366",
+      "url": "https://github.com/frc9470/Beta2026/blob/eb730dc7619911c614f40d1e26fc4468ee931467/src/main/java/com/team9470/util/AutoAim.java#L352-L366",
+      "publisher": "Team 9470",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -944,6 +962,17 @@
             "s7",
             "s13"
           ]
+        },
+        {
+          "text": "Beta2026 moving-shot solver advances the pose using chassis speeds for this fixed control delay. Flight time is separate.",
+          "basis": "team",
+          "src": [
+            "control24",
+            "control25",
+            "control26"
+          ],
+          "value": 0.03,
+          "unit": "s"
         }
       ],
       "design_types": [],
@@ -954,7 +983,17 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "first-shot-offset",
+            "fact": 1
+          },
+          {
+            "id": "shot-lead-time",
+            "fact": 3
+          }
+        ]
       }
     },
     {

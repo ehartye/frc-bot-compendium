@@ -425,6 +425,30 @@
       "title": "Constants.java L46-L47 (2026CompetitionRobot-Public)",
       "publisher": "FRCTeam2910",
       "read": "2026-12-29"
+    },
+    "control70": {
+      "title": "FRCTeam2910/2026CompetitionRobot-Public · VisionInterpolation.java lines 6–27",
+      "url": "https://github.com/FRCTeam2910/2026CompetitionRobot-Public/blob/921c85bf725fbd9c488eb7d557e0e065640da095/src/main/java/org/frc2910/robot/util/VisionInterpolation.java#L6-L27",
+      "publisher": "Team 2910",
+      "read": "2026-12-31"
+    },
+    "control71": {
+      "title": "FRCTeam2910/2026CompetitionRobot-Public · VisionIOLimelight.java lines 95–117",
+      "url": "https://github.com/FRCTeam2910/2026CompetitionRobot-Public/blob/921c85bf725fbd9c488eb7d557e0e065640da095/src/main/java/org/frc2910/robot/subsystems/vision/VisionIOLimelight.java#L95-L117",
+      "publisher": "Team 2910",
+      "read": "2026-12-31"
+    },
+    "control72": {
+      "title": "FRCTeam2910/2026CompetitionRobot-Public · SuperStructure.java lines 103–107",
+      "url": "https://github.com/FRCTeam2910/2026CompetitionRobot-Public/blob/921c85bf725fbd9c488eb7d557e0e065640da095/src/main/java/org/frc2910/robot/subsystems/SuperStructure.java#L103-L107",
+      "publisher": "Team 2910",
+      "read": "2026-12-31"
+    },
+    "control73": {
+      "title": "FRCTeam2910/2026CompetitionRobot-Public · SuperStructure.java lines 561–585",
+      "url": "https://github.com/FRCTeam2910/2026CompetitionRobot-Public/blob/921c85bf725fbd9c488eb7d557e0e065640da095/src/main/java/org/frc2910/robot/subsystems/SuperStructure.java#L561-L585",
+      "publisher": "Team 2910",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -1609,6 +1633,26 @@
           "src": [
             "s61"
           ]
+        },
+        {
+          "text": "AprilTag pixel height to distance lookup, near calibration endpoint. Detection accuracy and useful range were not established.",
+          "basis": "team",
+          "src": [
+            "control70",
+            "control71"
+          ],
+          "value": 29,
+          "unit": "in"
+        },
+        {
+          "text": "AprilTag pixel height to distance lookup, far calibration endpoint. Detection accuracy and useful range were not established.",
+          "basis": "team",
+          "src": [
+            "control70",
+            "control71"
+          ],
+          "value": 240,
+          "unit": "in"
         }
       ],
       "cost": [
@@ -1650,7 +1694,17 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "vision-calibration-near",
+            "fact": 6
+          },
+          {
+            "id": "vision-calibration-far",
+            "fact": 7
+          }
+        ]
       }
     },
     {
@@ -1692,6 +1746,16 @@
           "src": [
             "s7"
           ]
+        },
+        {
+          "text": "Superstructure scoring readiness uses this chassis rotation tolerance alongside speed and shooter checks. The operator can override the checks.",
+          "basis": "team",
+          "src": [
+            "control72",
+            "control73"
+          ],
+          "value": 4,
+          "unit": "deg"
         }
       ],
       "design_types": [],
@@ -1702,7 +1766,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "heading-tolerance",
+            "fact": 3
+          }
+        ]
       }
     },
     {

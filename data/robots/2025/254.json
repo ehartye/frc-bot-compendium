@@ -383,6 +383,18 @@
       "url": "https://www.youtube.com/watch?v=lIte-HVJZgY&t=7s",
       "publisher": "FIRSTRoboticsCompetition",
       "read": "2026-12-31"
+    },
+    "control1": {
+      "url": "https://github.com/Team254/FRC-2025-Public/blob/ae1aa582b1cadb8462e6cb90718880d11a8f42b1/src/main/java/com/team254/frc2025/commands/AutoAlignToPoseCommand.java#L87-L121",
+      "title": "AutoAlignToPoseCommand.java L87-121 (FRC-2025-Public, 2025-09-08)",
+      "publisher": "Team254",
+      "read": "2026-12-31"
+    },
+    "control2": {
+      "url": "https://github.com/Team254/FRC-2025-Public/blob/ae1aa582b1cadb8462e6cb90718880d11a8f42b1/src/main/java/com/team254/frc2025/commands/AutoAlignToPoseCommand.java#L149-L153",
+      "title": "AutoAlignToPoseCommand.java L149-153 (FRC-2025-Public, 2025-09-08)",
+      "publisher": "Team254",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -1811,6 +1823,35 @@
           "src": [
             "s15"
           ]
+        },
+        {
+          "text": "Final pose alignment sets a 0.04 m distance tolerance and zeros translation inside it.",
+          "basis": "team",
+          "src": [
+            "control1",
+            "control2"
+          ],
+          "value": 0.04,
+          "unit": "m"
+        },
+        {
+          "text": "Final pose alignment sets a 2 degree heading tolerance and zeros rotation inside it.",
+          "basis": "team",
+          "src": [
+            "control1",
+            "control2"
+          ],
+          "value": 2,
+          "unit": "deg"
+        },
+        {
+          "text": "The team estimates at least 100 ms saved per autonomous path by warming the path cache. Driving time and final alignment are separate.",
+          "basis": "team",
+          "src": [
+            "s15"
+          ],
+          "value": 100,
+          "unit": "ms"
         }
       ],
       "design_types": [],
@@ -1821,7 +1862,21 @@
           "facts": [
             5
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "alignment-tolerance",
+            "fact": 6
+          },
+          {
+            "id": "heading-tolerance",
+            "fact": 7
+          },
+          {
+            "id": "path-planning-time-saved",
+            "fact": 8
+          }
+        ]
       }
     },
     {

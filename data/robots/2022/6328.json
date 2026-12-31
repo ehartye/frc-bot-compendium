@@ -389,6 +389,18 @@
       "url": "https://github.com/Mechanical-Advantage/RobotCode2022/blob/422866cc2bca6434aeef52874537bddad0f9a7f2/src/main/java/frc/robot/subsystems/climber/ClimberIOSparkMAX.java",
       "publisher": "github.com",
       "read": "2026-12-29"
+    },
+    "control64": {
+      "title": "Mechanical-Advantage/RobotCode2022 · Feeder.java lines 38–39",
+      "url": "https://github.com/Mechanical-Advantage/RobotCode2022/blob/422866cc2bca6434aeef52874537bddad0f9a7f2/src/main/java/frc/robot/subsystems/feeder/Feeder.java#L38-L39",
+      "publisher": "Team 6328",
+      "read": "2026-12-31"
+    },
+    "control65": {
+      "title": "Mechanical-Advantage/RobotCode2022 · Feeder.java lines 387–398",
+      "url": "https://github.com/Mechanical-Advantage/RobotCode2022/blob/422866cc2bca6434aeef52874537bddad0f9a7f2/src/main/java/frc/robot/subsystems/feeder/Feeder.java#L387-L398",
+      "publisher": "Team 6328",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -1474,6 +1486,16 @@
           "src": [
             "s30"
           ]
+        },
+        {
+          "text": "With the sensor connected and enabled, a red or blue reading must exceed the opposing channel multiplied by this factor.",
+          "basis": "team",
+          "src": [
+            "control64",
+            "control65"
+          ],
+          "value": 1.5,
+          "unit": "ratio"
         }
       ],
       "design_types": [],
@@ -1484,7 +1506,13 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "color-ratio-threshold",
+            "fact": 4
+          }
+        ]
       }
     },
     {

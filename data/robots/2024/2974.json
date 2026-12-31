@@ -191,6 +191,24 @@
       "url": "https://www.youtube.com/watch?v=ohGKEKJsuFs&t=19s",
       "publisher": "YouTube",
       "read": "2026-12-31"
+    },
+    "control1": {
+      "url": "https://github.com/WaltonRobotics/Crescendo/blob/7b2f42c7bf5fab413602c0ca564f5b18a32e20ce/src/main/java/frc/robot/Robot.java#L69-L70",
+      "title": "Robot.java L69-70 (Crescendo, 2024-10-18)",
+      "publisher": "WaltonRobotics",
+      "read": "2026-12-31"
+    },
+    "control2": {
+      "url": "https://github.com/WaltonRobotics/Crescendo/blob/7b2f42c7bf5fab413602c0ca564f5b18a32e20ce/src/main/java/frc/robot/Constants.java#L137-L143",
+      "title": "Constants.java L137-143 (Crescendo, 2024-10-18)",
+      "publisher": "WaltonRobotics",
+      "read": "2026-12-31"
+    },
+    "control3": {
+      "url": "https://github.com/WaltonRobotics/Crescendo/blob/7b2f42c7bf5fab413602c0ca564f5b18a32e20ce/src/main/java/frc/robot/subsystems/Swerve.java#L162-L169",
+      "title": "Swerve.java L162-169 (Crescendo, 2024-10-18)",
+      "publisher": "WaltonRobotics",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -1524,6 +1542,17 @@
           "src": [
             "s11"
           ]
+        },
+        {
+          "text": "The holonomic path follower takes 5 m/s as its module speed limit. The nearby comment says 5.21 m/s, but the assigned constant is 5.",
+          "basis": "team",
+          "src": [
+            "control1",
+            "control2",
+            "control3"
+          ],
+          "value": 5,
+          "unit": "m/s"
         }
       ],
       "cost": [
@@ -1543,7 +1572,13 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "linear-speed-limit",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

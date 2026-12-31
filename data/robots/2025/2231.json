@@ -766,6 +766,15 @@
           "src": [
             "s5"
           ]
+        },
+        {
+          "text": "The Auto Pilot section of the team catalog reports at most 2 cm deviation for vision plus odometry. Test conditions and reference are unspecified. This is a position estimate, separate from path tracking.",
+          "basis": "team",
+          "src": [
+            "s5"
+          ],
+          "value": 2,
+          "unit": "cm"
         }
       ],
       "design_types": [],
@@ -776,7 +785,13 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "localization-error",
+            "fact": 3
+          }
+        ]
       }
     },
     {

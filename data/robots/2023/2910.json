@@ -533,6 +533,30 @@
       "url": "https://www.youtube.com/watch?v=GRmIriirBhg&t=3s",
       "publisher": "FRC Team 2910: Jack in the Bot",
       "read": "2026-12-31"
+    },
+    "control1": {
+      "url": "https://github.com/FRCTeam2910/2023CompetitionRobot-Public/blob/7f38faa9afbd41e4372ae7e518dbff692a5abdeb/src/main/java/org/frcteam2910/c2023/commands/DriveToScoringLocationCommand.java#L40-L47",
+      "title": "DriveToScoringLocationCommand.java L40-47 (2023CompetitionRobot-Public, 2023-11-02)",
+      "publisher": "FRCTeam2910",
+      "read": "2026-12-31"
+    },
+    "control2": {
+      "url": "https://github.com/FRCTeam2910/2023CompetitionRobot-Public/blob/7f38faa9afbd41e4372ae7e518dbff692a5abdeb/src/main/java/org/frcteam2910/c2023/commands/DriveToScoringLocationCommand.java#L344-L373",
+      "title": "DriveToScoringLocationCommand.java L344-373 (2023CompetitionRobot-Public, 2023-11-02)",
+      "publisher": "FRCTeam2910",
+      "read": "2026-12-31"
+    },
+    "control3": {
+      "url": "https://github.com/FRCTeam2910/2023CompetitionRobot-Public/blob/7f38faa9afbd41e4372ae7e518dbff692a5abdeb/src/main/java/org/frcteam2910/c2023/commands/DriveToScoringLocationCommand.java#L221-L236",
+      "title": "DriveToScoringLocationCommand.java L221-236 (2023CompetitionRobot-Public, 2023-11-02)",
+      "publisher": "FRCTeam2910",
+      "read": "2026-12-31"
+    },
+    "control4": {
+      "url": "https://github.com/FRCTeam2910/2023CompetitionRobot-Public/blob/7f38faa9afbd41e4372ae7e518dbff692a5abdeb/src/main/java/org/frcteam2910/c2023/commands/DriveToScoringLocationCommand.java#L64",
+      "title": "DriveToScoringLocationCommand.java L64 (2023CompetitionRobot-Public, 2023-11-02)",
+      "publisher": "FRCTeam2910",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -1771,6 +1795,53 @@
             "s83",
             "s31"
           ]
+        },
+        {
+          "text": "Cone scoring checks absolute Y error against 1 in. The X check accepts signed actual minus desired X strictly between −3 and +1 in, unlike the symmetric team summary.",
+          "basis": "team",
+          "src": [
+            "control1",
+            "control2",
+            "control3",
+            "s56"
+          ],
+          "value": 1,
+          "unit": "in"
+        },
+        {
+          "text": "Scoring checks yaw against 1 degree after the operator rotation offset.",
+          "basis": "team",
+          "src": [
+            "control1",
+            "control2",
+            "control3",
+            "s56"
+          ],
+          "value": 1,
+          "unit": "deg"
+        },
+        {
+          "text": "Scoring also checks pitch against 3 degrees from level.",
+          "basis": "team",
+          "src": [
+            "control1",
+            "control2",
+            "control3"
+          ],
+          "value": 3,
+          "unit": "deg"
+        },
+        {
+          "text": "The X-enabled scoring check uses a 0.1 s debounce on the combined pose and pitch conditions.",
+          "basis": "team",
+          "src": [
+            "control1",
+            "control2",
+            "control3",
+            "control4"
+          ],
+          "value": 0.1,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -1788,7 +1859,25 @@
           "facts": [
             5
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "alignment-tolerance",
+            "fact": 6
+          },
+          {
+            "id": "heading-tolerance",
+            "fact": 7
+          },
+          {
+            "id": "tilt-tolerance",
+            "fact": 8
+          },
+          {
+            "id": "alignment-dwell",
+            "fact": 9
+          }
+        ]
       }
     },
     {

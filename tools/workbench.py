@@ -34,6 +34,8 @@ def catalog(examples, seasons):
             motion="performance", metric=key, target=1))[1]["assumptions"])
         for key, (unit, _) in motion.PERFORMANCE.items()
     }
+    for key, label in motion.CONTROL_LABELS.items():
+        metrics[key]["category"] = label
     for key, unit in zip(motion.FIELDS["launch"] + motion.FIELDS["lift"], ("m", "m/s", "deg", "m", "s"), strict=True):
         metrics.setdefault(key, dict(unit=unit, note="Check reference point, load and timing against the original test."))
     rows = []

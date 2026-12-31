@@ -41,6 +41,10 @@ Python 3.14 or newer, standard library only.
 
 ## Engineering workbench
 
+To compare [controller and sensor evidence](docs/controller-evidence.md), try **alignment tolerance** at **0.0254 m** with zero margin in Research. Team 604’s 2025 scoring command uses that setting for Y and 0.0381 m for X in the target frame. **Scoring success** shows a different result for the same mechanism. The team reported 547 successes in 549 attempts at levels two through four across two events. That count includes the entire scoring sequence.
+
+**Setting** labels a configured threshold, timing or limit. **Allowance** describes what the task permits. **Reported** identifies a result or estimate from the source. Read the cited conditions before comparing two rows. A controller can signal completion even when its position estimate is wrong.
+
 Open the [workbench on GitHub Pages](https://ehartye.github.io/frc-bot-compendium/workbench/) or serve the same files locally from the repository root.
 
 ```sh
@@ -402,6 +406,36 @@ Use the first ID in each row for `motion performance`. Additional `-min` and `-m
 | `deploy-time` | s | s, ms | Time to deploy a mechanism to the stated position. |
 | `extension-time` | s | s, ms | Reported stroke time or upper bound. Use lift search to require travel too. |
 | `localization-error` | m | m, ft, in, cm, mm | Reported position error or accuracy allowance. Match pose, reference and error statistic. |
+| `alignment-tolerance` | m | m, ft, in, cm, mm | Controller position tolerance. Match the axis or radial distance, frame and stage. Actual error requires measurement. |
+| `heading-tolerance` | deg | deg, degrees, rad | Chassis heading tolerance setting. Check the sign convention and other release conditions. Actual yaw error is unknown. |
+| `alignment-dwell` | s | s, ms | Required time in the alignment window. Check which axes and mechanisms restart the timer. Approach time is excluded. |
+| `turret-tolerance` | deg | deg, degrees, rad | Turret controller tolerance around its setpoint. Check encoder units and compensation. Target tracking error requires a separate test. |
+| `track-switch-delay` | s | s, ms | Minimum interval for changing selected targets. Check the operator input or tracker mode. |
+| `path-step-period` | s | s, ms | Time step in the path configuration. Check resampling and scheduler rate before comparing. |
+| `zeroing-window-half-angle` | deg | deg, degrees, rad | Half width of the accepted angle window during homing. Operating accuracy requires a separate test. |
+| `vision-range-limit` | m | m, ft, in, cm, mm | Configured range cutoff for a vision observation. Detection range depends on scene and optics. |
+| `vision-ambiguity-limit` | ratio | ratio | Configured ambiguity cutoff for a pose solution. Match the ambiguity definition. |
+| `vision-capture-offset` | s | s, ms | Time offset used to timestamp camera observations. Verify the clock, sign and included processing stages. |
+| `track-association-limit` | m | m, ft, in, cm, mm | Distance cutoff for assigning an observation to a track. Match coordinate frames. |
+| `track-smoothing-window` | s | s, ms | Observation history interval used to smooth a track. Actual lag depends on the filter. |
+| `color-ratio-threshold` | ratio | ratio | Configured color classification ratio. Check the signal channels and comparison direction. |
+| `color-pwm-threshold` | % | % | PWM duty cycle threshold for classifying color. Check sensor calibration and channel. |
+| `shot-lead-time` | s | s, ms | Prediction horizon used for aiming. Check when the interval starts and what motion it includes. |
+| `first-shot-offset` | rpm | rpm, RPM | Speed adjustment for the first shot. Check sign and shaft reference. |
+| `battery-screen-threshold` | V | V | Voltage threshold for a battery check. Match the applied load and test duration. |
+| `vision-calibration-near` | m | m, ft, in, cm, mm | Near endpoint of the vision calibration. Check camera pose and reference point. |
+| `vision-calibration-far` | m | m, ft, in, cm, mm | Far endpoint of the vision calibration. Check camera pose and reference point. |
+| `tilt-tolerance` | deg | deg, degrees, rad | Tilt angle setting for a control decision. Check axis and reference attitude. |
+| `pose-agreement-tolerance` | m | m, ft, in, cm, mm | Allowed position difference between pose solutions. Agreement alone cannot establish accuracy. |
+| `pose-agreement-count` | updates | updates | Required count of agreeing updates. Check continuity and sampling interval. |
+| `aim-deadband` | % | % | Aim control deadband. Match the input scale and signal. |
+| `path-abort-distance` | m | m, ft, in, cm, mm | Distance threshold for aborting a path. Match the reference and direction of comparison. |
+| `vision-yaw-rate-limit` | deg/s | deg/s, rad/s | Robot yaw rate cutoff for accepting vision. Check signed versus absolute rate. |
+| `vision-offset-tolerance` | deg | deg, degrees, rad | Controller tolerance on camera target offset. Check the image axis and camera mounting. |
+| `path-planning-time-saved` | s | s, ms | Team estimate of planning time saved per path. Check cache state. Driving time is separate. |
+| `pickup-position-allowance` | m | m, ft, in, cm, mm | Reported position error a pickup could tolerate. This describes the task, not achieved accuracy. |
+| `approach-time-saved`, `approach-time-saved-min`, `approach-time-saved-max` | s | s, ms | Team-reported approach time improvement. Match landmarks, path variant and baseline. Other changes may contribute. |
+| `scoring-success` | % | % | Team-reported successful scores per hundred attempts. Match levels, events and denominator. Includes the full scoring system. |
 | `sensor-loop-period` | s | s, ms | Time between sensor processing iterations. Response latency requires a separate test. |
 | `vacuum-ready-time` | s | s, ms | From sensor trigger to sufficient vacuum for transport. |
 | `hopper-capacity` | pieces | pieces, balls, fuel | Stored pieces. Check the configuration and whether the feed path counts. |

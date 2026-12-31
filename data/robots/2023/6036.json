@@ -143,6 +143,30 @@
       "url": "https://www.youtube.com/watch?v=JjuG2zb0xWs&t=21s",
       "publisher": "Team 6036 Peninsula Robotics",
       "read": "2026-12-31"
+    },
+    "control1": {
+      "url": "https://github.com/team6036/FRC-2023-Public/blob/f4baeacce475c035ce5e5e2b49c55a9880847a90/src/main/java/com/peninsula/frc2023/subsystems/controllers/drive/FSDController.java#L34-L63",
+      "title": "FSDController.java L34-63 (FRC-2023-Public, 2024-10-06)",
+      "publisher": "team6036",
+      "read": "2026-12-31"
+    },
+    "control2": {
+      "url": "https://github.com/team6036/FRC-2023-Public/blob/f4baeacce475c035ce5e5e2b49c55a9880847a90/src/main/java/com/peninsula/frc2023/subsystems/controllers/drive/FSDController.java#L96-L99",
+      "title": "FSDController.java L96-99 (FRC-2023-Public, 2024-10-06)",
+      "publisher": "team6036",
+      "read": "2026-12-31"
+    },
+    "control3": {
+      "url": "https://github.com/team6036/FRC-2023-Public/blob/f4baeacce475c035ce5e5e2b49c55a9880847a90/src/main/java/com/peninsula/frc2023/robot/Control.java#L40-L47",
+      "title": "Control.java L40-47 (FRC-2023-Public, 2024-10-06)",
+      "publisher": "team6036",
+      "read": "2026-12-31"
+    },
+    "control4": {
+      "url": "https://github.com/team6036/FRC-2023-Public/blob/f4baeacce475c035ce5e5e2b49c55a9880847a90/src/main/java/com/peninsula/frc2023/robot/Control.java#L82-L100",
+      "title": "Control.java L82-100 (FRC-2023-Public, 2024-10-06)",
+      "publisher": "team6036",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -1122,6 +1146,39 @@
           "src": [
             "s18"
           ]
+        },
+        {
+          "text": "Automatic placement sets X and Y position tolerances to 0.01 m each. The aligned state also depends on derivative and rotation checks.",
+          "basis": "team",
+          "src": [
+            "control1",
+            "control2",
+            "control3",
+            "control4"
+          ],
+          "value": 0.01,
+          "unit": "m"
+        },
+        {
+          "text": "Automatic placement sets the heading tolerance to 0.02 rad and separately constrains its error derivative.",
+          "basis": "team",
+          "src": [
+            "control1",
+            "control2",
+            "control3",
+            "control4"
+          ],
+          "value": 0.02,
+          "unit": "rad"
+        },
+        {
+          "text": "The team estimated a placement error of about ±0.5 in, possibly ±0.25 in. The larger estimate corresponds to at most about 0.5 in. No reference measurement or distribution was given.",
+          "basis": "team",
+          "src": [
+            "s17"
+          ],
+          "value": 0.5,
+          "unit": "in"
         }
       ],
       "design_types": [
@@ -1139,7 +1196,21 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "alignment-tolerance",
+            "fact": 6
+          },
+          {
+            "id": "heading-tolerance",
+            "fact": 7
+          },
+          {
+            "id": "localization-error",
+            "fact": 8
+          }
+        ]
       }
     },
     {

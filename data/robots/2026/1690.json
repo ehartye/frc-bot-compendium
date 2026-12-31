@@ -1434,6 +1434,15 @@
           "src": [
             "s21"
           ]
+        },
+        {
+          "text": "Orbit reports a working encoder zeroing window of about this many degrees either side of the intended starting orientation. This describes initialization only.",
+          "basis": "team",
+          "src": [
+            "s21"
+          ],
+          "value": 30,
+          "unit": "deg"
         }
       ],
       "cost": [
@@ -1460,7 +1469,13 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "zeroing-window-half-angle",
+            "fact": 4
+          }
+        ]
       }
     },
     {

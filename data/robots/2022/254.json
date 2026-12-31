@@ -365,6 +365,48 @@
       "url": "https://www.youtube.com/watch?v=onkTq9ga6Xc&t=59s",
       "publisher": "youtube.com",
       "read": "2026-12-31"
+    },
+    "control60": {
+      "title": "Team254/FRC-2022-Public · Constants.java lines 307–312",
+      "url": "https://github.com/Team254/FRC-2022-Public/blob/6a24236b37f0fcb75ceb9d5dec767be58ea903c0/src/main/java/com/team254/frc2022/Constants.java#L307-L312",
+      "publisher": "Team 254",
+      "read": "2026-12-31"
+    },
+    "control61": {
+      "title": "Team254/FRC-2022-Public · GoalTrack.java lines 37–47",
+      "url": "https://github.com/Team254/FRC-2022-Public/blob/6a24236b37f0fcb75ceb9d5dec767be58ea903c0/src/main/java/com/team254/lib/vision/GoalTrack.java#L37-L47",
+      "publisher": "Team 254",
+      "read": "2026-12-31"
+    },
+    "control62": {
+      "title": "Team254/FRC-2022-Public · GoalTrack.java lines 90–113",
+      "url": "https://github.com/Team254/FRC-2022-Public/blob/6a24236b37f0fcb75ceb9d5dec767be58ea903c0/src/main/java/com/team254/lib/vision/GoalTrack.java#L90-L113",
+      "publisher": "Team 254",
+      "read": "2026-12-31"
+    },
+    "control63": {
+      "title": "Team254/FRC-2022-Public · Constants.java lines 331–332",
+      "url": "https://github.com/Team254/FRC-2022-Public/blob/6a24236b37f0fcb75ceb9d5dec767be58ea903c0/src/main/java/com/team254/frc2022/Constants.java#L331-L332",
+      "publisher": "Team 254",
+      "read": "2026-12-31"
+    },
+    "control64": {
+      "title": "Team254/FRC-2022-Public · Limelight.java lines 84–88",
+      "url": "https://github.com/Team254/FRC-2022-Public/blob/6a24236b37f0fcb75ceb9d5dec767be58ea903c0/src/main/java/com/team254/frc2022/subsystems/Limelight.java#L84-L88",
+      "publisher": "Team 254",
+      "read": "2026-12-31"
+    },
+    "control65": {
+      "title": "Team254/FRC-2022-Public · PWMColorSensor.java lines 9–10",
+      "url": "https://github.com/Team254/FRC-2022-Public/blob/6a24236b37f0fcb75ceb9d5dec767be58ea903c0/src/main/java/com/team254/lib/drivers/PWMColorSensor.java#L9-L10",
+      "publisher": "Team 254",
+      "read": "2026-12-31"
+    },
+    "control66": {
+      "title": "Team254/FRC-2022-Public · PWMColorSensor.java lines 26–53",
+      "url": "https://github.com/Team254/FRC-2022-Public/blob/6a24236b37f0fcb75ceb9d5dec767be58ea903c0/src/main/java/com/team254/lib/drivers/PWMColorSensor.java#L26-L53",
+      "publisher": "Team 254",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -1498,6 +1540,26 @@
           "src": [
             "s27"
           ]
+        },
+        {
+          "text": "The sensor classifies cargo as red when the adjusted PWM ratio exceeds this threshold. The ratio is rescaled from the raw duty cycle.",
+          "basis": "team",
+          "src": [
+            "control65",
+            "control66"
+          ],
+          "value": 60,
+          "unit": "%"
+        },
+        {
+          "text": "The sensor classifies cargo as blue when the adjusted PWM ratio falls short of this threshold. The ratio is rescaled from the raw duty cycle.",
+          "basis": "team",
+          "src": [
+            "control65",
+            "control66"
+          ],
+          "value": 41,
+          "unit": "%"
         }
       ],
       "cost": [
@@ -1524,7 +1586,17 @@
           "facts": [
             4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "color-pwm-threshold",
+            "fact": 5
+          },
+          {
+            "id": "color-pwm-threshold",
+            "fact": 6
+          }
+        ]
       }
     },
     {
@@ -1561,6 +1633,36 @@
           ],
           "value": 250,
           "unit": "ms"
+        },
+        {
+          "text": "An observation must fall strictly inside this distance from the smoothed track to join it.",
+          "basis": "team",
+          "src": [
+            "control60",
+            "control61"
+          ],
+          "value": 1,
+          "unit": "m"
+        },
+        {
+          "text": "Configured lookback for goal position smoothing. Older tracks can persist after this window.",
+          "basis": "team",
+          "src": [
+            "control60",
+            "control62"
+          ],
+          "value": 0.5,
+          "unit": "s"
+        },
+        {
+          "text": "Limelight latency calculation adds this fixed capture allowance to pipeline and transmission time.",
+          "basis": "team",
+          "src": [
+            "control63",
+            "control64"
+          ],
+          "value": 11,
+          "unit": "ms"
         }
       ],
       "design_types": [],
@@ -1579,7 +1681,25 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "track-switch-delay",
+            "fact": 1
+          },
+          {
+            "id": "track-association-limit",
+            "fact": 2
+          },
+          {
+            "id": "track-smoothing-window",
+            "fact": 3
+          },
+          {
+            "id": "vision-capture-offset",
+            "fact": 4
+          }
+        ]
       }
     },
     {

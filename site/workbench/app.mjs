@@ -347,7 +347,8 @@ function controls() {
   const root = $("controls");
   root.replaceChildren();
   const metric = f.metric;
-  const opts = Object.entries(db.metrics).sort().map(([k,m])=>[k,metricName(k)+" ("+m.unit+")"]);
+  const opts = Object.entries(db.metrics).sort().map(([k,m])=>
+    [k,metricName(k)+" ("+m.unit+")"+(m.category ? " · "+m.category : "")]);
   select(root,"Compare by",[["","Task similarity · "+s.mechanism],...opts],metric,k=>{
     const f = state.filters;
     for (const key of ["metric","target","margin","extra"]) delete f[key];
@@ -506,6 +507,8 @@ function observation(parent,o,unit,band,row) {
   const measured = /playback|95-time|peak-torque-current/.test(o.metric);
   const cad = o.fact.cad;
   const category = cad ? "CAD inference" : o.fact.basis === "inference" ? "Calculated or inferred" :
+    db.metrics[o.metric]?.category === "Setting" ? "Setting · "+basis[o.fact.basis] :
+    db.metrics[o.metric]?.category === "Allowance" ? "Allowance · "+basis[o.fact.basis] :
     measured ? "Measured · "+basis[o.fact.basis] : basis[o.fact.basis];
   const line = el(parent,"p");
   el(line,"strong",category+" · "+(o.approximate ? "≈ " : "")+fmt(o.value_si_or_deg)+" "+unit+

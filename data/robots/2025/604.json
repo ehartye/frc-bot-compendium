@@ -191,6 +191,18 @@
       "url": "https://github.com/frc604/2025-public/blob/f178f14f165da90f894d02db1130c483b80241e3/FRC-2025/advantagescope_assets/Robot_2025-FRC604/model_2.glb",
       "publisher": "Team 604",
       "read": "2026-12-29"
+    },
+    "control1": {
+      "url": "https://github.com/frc604/2025-public/blob/f178f14f165da90f894d02db1130c483b80241e3/FRC-2025/src/main/java/frc/robot/commands/ScoreCoralCommand.java#L315-L329",
+      "title": "ScoreCoralCommand.java L315-329 (2025-public, 2025-06-04)",
+      "publisher": "frc604",
+      "read": "2026-12-31"
+    },
+    "control2": {
+      "url": "https://github.com/frc604/2025-public/blob/f178f14f165da90f894d02db1130c483b80241e3/FRC-2025/src/main/java/frc/robot/commands/ScoreCoralCommand.java#L463-L476",
+      "title": "ScoreCoralCommand.java L463-476 (2025-public, 2025-06-04)",
+      "publisher": "frc604",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -1703,6 +1715,46 @@
           ],
           "value": 99.6,
           "unit": "%"
+        },
+        {
+          "text": "Before entering SCORE, the robot checks target-relative absolute Y error against 1 in.",
+          "basis": "team",
+          "src": [
+            "control1",
+            "control2"
+          ],
+          "value": 1,
+          "unit": "in"
+        },
+        {
+          "text": "The final scoring gate checks absolute heading error against 1 degree.",
+          "basis": "team",
+          "src": [
+            "control1",
+            "control2"
+          ],
+          "value": 1,
+          "unit": "deg"
+        },
+        {
+          "text": "The final scoring gate checks target-relative absolute X error against 1.5 in.",
+          "basis": "team",
+          "src": [
+            "control1",
+            "control2"
+          ],
+          "value": 1.5,
+          "unit": "in"
+        },
+        {
+          "text": "Entering SCORE requires the timer to exceed 0.05 s. Pose, elevator, arm or wrist errors can reset it.",
+          "basis": "team",
+          "src": [
+            "control1",
+            "control2"
+          ],
+          "value": 0.05,
+          "unit": "s"
         }
       ],
       "cost": [
@@ -1729,7 +1781,29 @@
           "facts": [
             6
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "alignment-tolerance",
+            "fact": 7
+          },
+          {
+            "id": "heading-tolerance",
+            "fact": 8
+          },
+          {
+            "id": "alignment-tolerance",
+            "fact": 9
+          },
+          {
+            "id": "alignment-dwell",
+            "fact": 10
+          },
+          {
+            "id": "scoring-success",
+            "fact": 6
+          }
+        ]
       }
     },
     {

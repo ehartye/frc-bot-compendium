@@ -431,6 +431,30 @@
       "url": "https://www.youtube.com/watch?v=RiUaItTKomU&t=28s",
       "publisher": "Citrus Circuits",
       "read": "2026-12-31"
+    },
+    "control71": {
+      "title": "frc1678/C2022-Public · Constants.java lines 149–155",
+      "url": "https://github.com/frc1678/C2022-Public/blob/4eed97279ddd93c63f70f0f1ea8be80a3645f683/src/main/java/com/team1678/frc2022/Constants.java#L149-L155",
+      "publisher": "Team 1678",
+      "read": "2026-12-31"
+    },
+    "control72": {
+      "title": "frc1678/C2022-Public · Swerve.java lines 215–227",
+      "url": "https://github.com/frc1678/C2022-Public/blob/4eed97279ddd93c63f70f0f1ea8be80a3645f683/src/main/java/com/team1678/frc2022/subsystems/Swerve.java#L215-L227",
+      "publisher": "Team 1678",
+      "read": "2026-12-31"
+    },
+    "control73": {
+      "title": "frc1678/C2022-Public · Constants.java lines 241–244",
+      "url": "https://github.com/frc1678/C2022-Public/blob/4eed97279ddd93c63f70f0f1ea8be80a3645f683/src/main/java/com/team1678/frc2022/Constants.java#L241-L244",
+      "publisher": "Team 1678",
+      "read": "2026-12-31"
+    },
+    "control74": {
+      "title": "frc1678/C2022-Public · Limelight.java lines 156–160",
+      "url": "https://github.com/frc1678/C2022-Public/blob/4eed97279ddd93c63f70f0f1ea8be80a3645f683/src/main/java/com/team1678/frc2022/subsystems/Limelight.java#L156-L160",
+      "publisher": "Team 1678",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -1495,6 +1519,36 @@
           "src": [
             "s50"
           ]
+        },
+        {
+          "text": "Snap completion requires absolute yaw error strictly inside this setting unless forced to stop.",
+          "basis": "team",
+          "src": [
+            "control71",
+            "control72"
+          ],
+          "value": 1,
+          "unit": "deg"
+        },
+        {
+          "text": "Snap completion dwell configured for the 1° yaw check. A forced stop bypasses the check.",
+          "basis": "team",
+          "src": [
+            "control71",
+            "control72"
+          ],
+          "value": 0.25,
+          "unit": "s"
+        },
+        {
+          "text": "Limelight timestamp correction adds this fixed capture allowance to pipeline latency.",
+          "basis": "team",
+          "src": [
+            "control73",
+            "control74"
+          ],
+          "value": 11,
+          "unit": "ms"
         }
       ],
       "design_types": [
@@ -1512,7 +1566,21 @@
           "facts": [
             4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "heading-tolerance",
+            "fact": 5
+          },
+          {
+            "id": "alignment-dwell",
+            "fact": 6
+          },
+          {
+            "id": "vision-capture-offset",
+            "fact": 7
+          }
+        ]
       }
     },
     {

@@ -431,6 +431,30 @@
       "title": "2024 team 6328 — Auto amp align, video · Intake",
       "url": "https://www.youtube.com/watch?v=8YzjC43fl3Y&t=3s",
       "read": "2026-12-30"
+    },
+    "control1": {
+      "url": "https://github.com/Mechanical-Advantage/RobotCode2024Public/blob/45144b3daefaca93a54de1d5c5e163c29d9ad378/src/main/java/org/littletonrobotics/frc2024/subsystems/drive/controllers/AutoAlignController.java#L36-L41",
+      "title": "AutoAlignController.java L36-41 (RobotCode2024Public, 2025-04-27)",
+      "publisher": "Mechanical-Advantage",
+      "read": "2026-12-31"
+    },
+    "control2": {
+      "url": "https://github.com/Mechanical-Advantage/RobotCode2024Public/blob/45144b3daefaca93a54de1d5c5e163c29d9ad378/src/main/java/org/littletonrobotics/frc2024/subsystems/drive/controllers/AutoAlignController.java#L168-L199",
+      "title": "AutoAlignController.java L168-199 (RobotCode2024Public, 2025-04-27)",
+      "publisher": "Mechanical-Advantage",
+      "read": "2026-12-31"
+    },
+    "control3": {
+      "url": "https://github.com/Mechanical-Advantage/RobotCode2024Public/blob/45144b3daefaca93a54de1d5c5e163c29d9ad378/src/main/java/org/littletonrobotics/frc2024/RobotContainer.java#L718-L742",
+      "title": "RobotContainer.java L718-742 (RobotCode2024Public, 2025-04-27)",
+      "publisher": "Mechanical-Advantage",
+      "read": "2026-12-31"
+    },
+    "control4": {
+      "url": "https://github.com/Mechanical-Advantage/RobotCode2024Public/blob/45144b3daefaca93a54de1d5c5e163c29d9ad378/src/main/java/org/littletonrobotics/frc2024/subsystems/drive/controllers/AutoAlignController.java#L224-L227",
+      "title": "AutoAlignController.java L224-227 (RobotCode2024Public, 2025-04-27)",
+      "publisher": "Mechanical-Advantage",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -2093,6 +2117,40 @@
             "s61",
             "s44"
           ]
+        },
+        {
+          "text": "Amp auto-align uses a tunable radial position tolerance with a 0.08 m default. The driver can shift the target.",
+          "basis": "team",
+          "src": [
+            "control1",
+            "control2",
+            "control3"
+          ],
+          "value": 0.08,
+          "unit": "m"
+        },
+        {
+          "text": "Amp auto-align defaults to a 2 degree heading tolerance.",
+          "basis": "team",
+          "src": [
+            "control1",
+            "control2",
+            "control3"
+          ],
+          "value": 2,
+          "unit": "deg"
+        },
+        {
+          "text": "Auto-align defaults to 0.5 s with both profiled controllers at goal. Either controller leaving goal resets the timer. The driver decides when to score.",
+          "basis": "team",
+          "src": [
+            "control1",
+            "control2",
+            "control3",
+            "control4"
+          ],
+          "value": 0.5,
+          "unit": "s"
         }
       ],
       "solves": [
@@ -2121,7 +2179,21 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "alignment-tolerance",
+            "fact": 4
+          },
+          {
+            "id": "heading-tolerance",
+            "fact": 5
+          },
+          {
+            "id": "alignment-dwell",
+            "fact": 6
+          }
+        ]
       }
     },
     {
