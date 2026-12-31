@@ -101,6 +101,18 @@
       "url": "https://github.com/frc4911/2020-InfiniteRecharge-Public/blob/6f23260b9348228bb88b216ccc4b79ae3008a425/src/main/java/frc/robot/subsystems/Shooter.java#L331",
       "publisher": "Team 4911 • CyberKnights",
       "read": "2026-12-30"
+    },
+    "match11": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Qualification 6 - 2020 PNW District Glacier Peak Event · intake stow",
+      "url": "https://www.youtube.com/watch?v=vopp-E3RV8c&t=11s",
+      "read": "2026-12-30"
+    },
+    "match148": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Qualification 6 - 2020 PNW District Glacier Peak Event · endgame lift",
+      "url": "https://www.youtube.com/watch?v=vopp-E3RV8c&t=148s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -356,6 +368,94 @@
           }
         ]
       }
+    },
+    {
+      "name": "Intake stow",
+      "type": "Folding intake",
+      "does": [
+        "acquire"
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "Red 4911 crosses the white line and folds the silver intake back above the front bumper before turning.",
+          "basis": "observer",
+          "src": [
+            "match11"
+          ]
+        },
+        {
+          "text": "About 0.53 s of playback. The silver frame begins pivoting upward at 0:12.97 and stops above the sloped rails at 0:13.50. Allow ±0.07 s for frame selection and edge visibility.",
+          "value": 0.53,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "match11"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The close view shows the roller moving relative to the frame throughout the fold. No cell is visible on the roller."
+        },
+        "metrics": [
+          {
+            "id": "playback-retract-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Endgame lift",
+      "type": "Suspended chassis",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [],
+      "facts": [
+        {
+          "text": "Red 4911 lifts beside its partner and turns until two numbered bumper faces are visible above the blue robot in the background.",
+          "basis": "observer",
+          "src": [
+            "match148"
+          ]
+        },
+        {
+          "text": "About 3.5 s of playback. The right end of the red bumper begins rising at 2:29.10 and the rotated chassis reaches its high hold above the loose yellow cell at 2:32.60. Allow ±0.3 s for frame selection and edge visibility.",
+          "value": 3.5,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "match148"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The right corner remains visible as a foreground machine masks the left. The rise includes bar tilt, a pause and chassis rotation. It cannot isolate winch speed."
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 1
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -371,6 +471,20 @@
         "kind": "robot-photo",
         "img": "https://i.imgur.com/TzQJdcEl.jpg",
         "hero": true
+      },
+      {
+        "what": "Qualification 6 - 2020 PNW District Glacier Peak Event · intake stow",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=vopp-E3RV8c&t=11s",
+        "state": "opened",
+        "src": "match11"
+      },
+      {
+        "what": "Qualification 6 - 2020 PNW District Glacier Peak Event · endgame lift",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=vopp-E3RV8c&t=148s",
+        "state": "opened",
+        "src": "match148"
       }
     ],
     "documents": [],
@@ -409,7 +523,9 @@
     "The Blue Alliance team and event results",
     "Team-season imagery",
     "Historical FRC community CAD index",
-    "Team source code at frc4911/2020-InfiniteRecharge-Public 6f23260b"
+    "Team source code at frc4911/2020-InfiniteRecharge-Public 6f23260b",
+    "Time-indexed playback of Qualification 6 - 2020 PNW District Glacier Peak Event · intake stow",
+    "Time-indexed playback of Qualification 6 - 2020 PNW District Glacier Peak Event · endgame lift"
   ],
   "results": {
     "division": null,

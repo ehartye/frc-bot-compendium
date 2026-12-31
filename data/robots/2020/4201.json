@@ -53,6 +53,18 @@
       "url": "https://github.com/4201VitruvianBots/InfiniteRecharge2020/blob/e0109424d63b1b1d1a0eeb8f86fa61f9fb417fae/src/main/java/frc/robot/subsystems/Intake.java#L68",
       "publisher": "Team 4201 • The Vitruvian Bots",
       "read": "2026-12-30"
+    },
+    "match9": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Qualification 5 - 2020 Los Angeles Regional · opening volley",
+      "url": "https://www.youtube.com/watch?v=2T1K1OIjwC8&t=9s",
+      "read": "2026-12-30"
+    },
+    "match144": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Qualification 5 - 2020 Los Angeles Regional · endgame lift",
+      "url": "https://www.youtube.com/watch?v=2T1K1OIjwC8&t=144s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -230,6 +242,94 @@
           }
         ]
       }
+    },
+    {
+      "name": "Opening volley",
+      "type": "Hooded launcher",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "Blue 4201 fires from the near sideline beside the blue goal before driving toward the control panel. The curved hood and diagonal light strip distinguish it from 3512.",
+          "basis": "observer",
+          "src": [
+            "match9"
+          ]
+        },
+        {
+          "text": "About 0.17 s of playback. One green-lit cell first appears above the hood at 0:10.60 and the next appears at the same edge at 0:10.77. Allow ±0.07 s for frame selection and edge visibility.",
+          "value": 0.17,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "match9"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The wide view shows consecutive departures over the black hood. A person hides part of the base. Flight time and goal credit are excluded."
+        },
+        "metrics": [
+          {
+            "id": "playback-shot-gap",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Endgame lift",
+      "type": "Suspended chassis",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [],
+      "facts": [
+        {
+          "text": "Blue 4201 rises under the truss as blue 3512 drives across the foreground. The illuminated diagonal strips turn toward the camera.",
+          "basis": "observer",
+          "src": [
+            "match144"
+          ]
+        },
+        {
+          "text": "About 1.0 s of playback. The right bumper corner begins rising above its shadow at 2:25.30 and holds above the diagonal floor seam before the chassis turns at 2:26.30. Allow ±0.15 s for frame selection and edge visibility.",
+          "value": 1.0,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "match144"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The right corner stays visible through the rise and into sustained suspension despite the other robot. The truss and bar limit the view of the hook."
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 1
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -245,6 +345,20 @@
         "kind": "robot-photo",
         "img": "https://i.imgur.com/v1CP57Tl.jpg",
         "hero": true
+      },
+      {
+        "what": "Qualification 5 - 2020 Los Angeles Regional · opening volley",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=2T1K1OIjwC8&t=9s",
+        "state": "opened",
+        "src": "match9"
+      },
+      {
+        "what": "Qualification 5 - 2020 Los Angeles Regional · endgame lift",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=2T1K1OIjwC8&t=144s",
+        "state": "opened",
+        "src": "match144"
       }
     ],
     "documents": [],
@@ -276,7 +390,9 @@
     "The Blue Alliance team and event results",
     "Team-season imagery",
     "Historical FRC community CAD index",
-    "Team source code at 4201VitruvianBots/InfiniteRecharge2020 e0109424"
+    "Team source code at 4201VitruvianBots/InfiniteRecharge2020 e0109424",
+    "Time-indexed playback of Qualification 5 - 2020 Los Angeles Regional · opening volley",
+    "Time-indexed playback of Qualification 5 - 2020 Los Angeles Regional · endgame lift"
   ],
   "results": {
     "division": null,

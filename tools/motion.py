@@ -47,7 +47,8 @@ PERFORMANCE = {
     "roller-angular-speed": ("rad/s", {"rad/s": 1}),
     "intake-peak-torque-current": ("A", {"A": 1}),
     **{key: ("s", {"s": 1, "ms": .001}) for key in (
-        "playback-climb-time", "playback-deploy-time", "playback-shot-gap", "playback-crossing-time", "playback-ascent-time",
+        "playback-climb-time", "playback-deploy-time", "playback-shot-gap", "playback-retract-time",
+        "playback-crossing-time", "playback-ascent-time",
         "playback-lift-time", "playback-clearance-time", "playback-descent-time", "playback-release-time",
         "playback-transfer-time", "position-95-time", "climb-time",
         "deploy-time", "rotation-time",
@@ -141,6 +142,7 @@ def requirements(args):
             "shooter-speed": "Check shaft reference, load and whether the range describes calibration commands.",
             "turret-speed": "Free speed is a ceiling. Check tracking speed under load.",
             "playback-climb-time": "Playback seconds only. Match rise and end landmarks. Check retiming and camera motion. Approach and attachment excluded.",
+            "playback-retract-time": "Playback seconds only. Match load and stow landmarks. Check retiming and camera motion.",
             "playback-deploy-time": "Playback seconds only. Match load and deployment landmarks. Check retiming and camera motion.",
             "playback-shot-gap": "Playback seconds only. Check retiming, frame resolution and the landmark before comparing cadence.",
             "playback-transfer-time": "Playback seconds only. Match direction and capture or release landmarks. Check retiming and frame uncertainty.",
