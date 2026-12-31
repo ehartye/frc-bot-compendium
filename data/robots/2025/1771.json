@@ -65,6 +65,18 @@
       "url": "https://www.youtube.com/watch?v=uqmYobZdajo",
       "publisher": "FRC Team 1771",
       "read": "2026-12-28"
+    },
+    "timing21": {
+      "publisher": "FRC Team 1771",
+      "title": "1771 2025 Reveal  Driftwood · End effector",
+      "url": "https://www.youtube.com/watch?v=uqmYobZdajo&t=21s",
+      "read": "2026-12-30"
+    },
+    "timing18": {
+      "publisher": "FRC Team 1771",
+      "title": "1771 2025 Reveal  Driftwood · End effector",
+      "url": "https://www.youtube.com/watch?v=uqmYobZdajo&t=18s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -396,6 +408,24 @@
           "src": [
             "s10"
           ]
+        },
+        {
+          "text": "About 0.17 s of playback. The white tube reaches the green wheels at 0:22.23 and the wheels hold it clear of the lower cradle at 0:22.40. Allow ±0.07 s for frame choice and edge visibility.",
+          "value": 0.17,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing21"
+          ]
+        },
+        {
+          "text": "About 0.1 s of playback. The white tube moves down relative to the green wheels at 0:19.27 and a gap opens at the mock reef at 0:19.37. Allow ±0.07 s for frame choice and edge visibility.",
+          "value": 0.1,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing18"
+          ]
         }
       ],
       "design_types": [
@@ -413,7 +443,17 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 4
+          },
+          {
+            "id": "playback-release-time",
+            "fact": 5
+          }
+        ]
       }
     },
     {
@@ -703,6 +743,20 @@
         "src": "s9",
         "kind": "robot-photo",
         "hero": true
+      },
+      {
+        "what": "1771 2025 Reveal  Driftwood · End effector",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=uqmYobZdajo&t=21s",
+        "state": "opened",
+        "src": "timing21"
+      },
+      {
+        "what": "1771 2025 Reveal  Driftwood · End effector",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=uqmYobZdajo&t=18s",
+        "state": "opened",
+        "src": "timing18"
       }
     ],
     "documents": [

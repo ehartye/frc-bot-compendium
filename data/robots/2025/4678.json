@@ -53,6 +53,12 @@
       "url": "https://www.youtube.com/watch?v=-5fMrgzJu8o",
       "publisher": "CyberCavs Team 4678",
       "read": "2026-12-28"
+    },
+    "timing68": {
+      "publisher": "CyberCavs Team 4678",
+      "title": "FRC Team 4678 CyberCavs 2025 Robot Reveal: \"Orville\" · Climber",
+      "url": "https://www.youtube.com/watch?v=-5fMrgzJu8o&t=68s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -477,6 +483,15 @@
           "src": [
             "s8"
           ]
+        },
+        {
+          "text": "About 0.33 s of playback. The left end of the blue bumper rises as the red cage takes load at 1:09.57 and the bumper reaches its first high point at 1:09.90. Allow ±0.13 s for frame choice and edge visibility.",
+          "value": 0.33,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing68"
+          ]
         }
       ],
       "cost": [
@@ -523,7 +538,13 @@
           "facts": [
             5
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 6
+          }
+        ]
       }
     },
     {
@@ -731,6 +752,13 @@
         "format": "video",
         "state": "listed",
         "src": "s7"
+      },
+      {
+        "what": "FRC Team 4678 CyberCavs 2025 Robot Reveal: \"Orville\" · Climber",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=-5fMrgzJu8o&t=68s",
+        "state": "opened",
+        "src": "timing68"
       }
     ],
     "documents": [],

@@ -95,6 +95,18 @@
       "url": "https://www.youtube.com/watch?v=8yha1qAHkDs",
       "publisher": "YouTube",
       "read": "2026-12-28"
+    },
+    "timing9": {
+      "publisher": "YouTube",
+      "title": "2024 team 9483 — Snapfire reveal (the team's robots page lists this address as its 7.5-note auto) · Intake",
+      "url": "https://www.youtube.com/watch?v=8yha1qAHkDs&t=9s",
+      "read": "2026-12-30"
+    },
+    "timing12": {
+      "publisher": "YouTube",
+      "title": "2024 team 9483 — Snapfire reveal (the team's robots page lists this address as its 7.5-note auto) · Intake",
+      "url": "https://www.youtube.com/watch?v=8yha1qAHkDs&t=12s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -237,6 +249,24 @@
             "s15",
             "s10"
           ]
+        },
+        {
+          "text": "About 0.17 s of playback. The pickup contacts the note beside the floor seam at 0:10.64 and the note sits inside the white rollers at 0:10.81. Allow ±0.07 s for frame choice and edge visibility.",
+          "value": 0.17,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing9"
+          ]
+        },
+        {
+          "text": "About 0.2 s of playback. The bumper reaches the note near the right wall at 0:13.61 and the note clears the outer white roller at 0:13.81. Allow ±0.07 s for frame choice and edge visibility.",
+          "value": 0.2,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing12"
+          ]
         }
       ],
       "cost": [
@@ -277,7 +307,17 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 4
+          },
+          {
+            "id": "playback-transfer-time",
+            "fact": 5
+          }
+        ]
       }
     },
     {
@@ -650,6 +690,20 @@
         "src": "s13",
         "kind": "robot-photo",
         "hero": true
+      },
+      {
+        "what": "2024 team 9483 — Snapfire reveal (the team's robots page lists this address as its 7.5-note auto) · Intake",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=8yha1qAHkDs&t=9s",
+        "state": "opened",
+        "src": "timing9"
+      },
+      {
+        "what": "2024 team 9483 — Snapfire reveal (the team's robots page lists this address as its 7.5-note auto) · Intake",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=8yha1qAHkDs&t=12s",
+        "state": "opened",
+        "src": "timing12"
       }
     ],
     "documents": [
