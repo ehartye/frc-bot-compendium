@@ -437,6 +437,23 @@
           "src": [
             "s37"
           ]
+        },
+        {
+          "text": "Modeled drive motor to wheel, holding azimuth fixed. The 16T pinion drives the 50T/27T cluster, then the 17T shaft drives the 15T to 45T bevel pair. Ratio (50/16) × (17/27) × (45/15), rounded. Wheel speed under load is unknown.",
+          "value": 5.903,
+          "unit": "motor rev/output rev",
+          "basis": "inference",
+          "src": [
+            "s39"
+          ],
+          "cad": {
+            "sha256": "c89f0f421d1f3c977b86b66384eb72b93f37dcd6dc9108f8a40675a3f02d5bdc",
+            "member": "00_0000_2025_firefly.stp",
+            "frame": "Module #289911, motor #5217 and turret #285631 in their released pose. Inch coordinates converted to mm.",
+            "method": "STEP occurrence #5158 drives #62574, a compound gear driving #100983. Parallel Z axes at 41.986 and 28.016 mm match 20 DP centers within 0.08 mm. #110796 shares the 17T axis. #285518 in wheel assembly #285575 turns at right angles. Count spur crests and paired bevel root fillets.",
+            "limit": "Assumes locked steering and rigid shaft coupling. The separate 15T motor pinion is excluded. Check motor revision and installed gearing.",
+            "locator": "#5102 16T to #62518 50T, #62518 27T to #100930 17T, #110743 15T to #285465 45T"
+          }
         }
       ],
       "cost": [
@@ -471,7 +488,13 @@
           "facts": [
             7
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "cad-reduction",
+            "fact": 8
+          }
+        ]
       }
     },
     {
@@ -534,6 +557,23 @@
           "src": [
             "s22"
           ]
+        },
+        {
+          "text": "Modeled elevator motor to final gearbox shaft. The 16T pinion turns a 43T gear sharing its shaft with the 18T driver of the final 43T gear. Ratio (43/16) × (43/18), rounded. Loaded carriage speed is unknown.",
+          "value": 6.42,
+          "unit": "motor rev/output rev",
+          "basis": "inference",
+          "src": [
+            "s39"
+          ],
+          "cad": {
+            "sha256": "c89f0f421d1f3c977b86b66384eb72b93f37dcd6dc9108f8a40675a3f02d5bdc",
+            "member": "00_0000_2025_firefly.stp",
+            "frame": "Elevator gearbox #5605251, parallel X axes. Inch coordinates converted to mm.",
+            "method": "STEP occurrences #5504890 to #5486314 and #5465205 to #5454346. Count tooth crests. YZ axis distances of 37.465 and 38.735 mm match the 20 DP centers. First 43T and 18T share YZ (33.336, −19.725) mm.",
+            "limit": "Assumes the two gears on the intermediate hex shaft rotate together. Excludes pulley and carriage travel.",
+            "locator": "#5504837 16T to #5486261 43T, #5465152 18T to #5168409 43T"
+          }
         }
       ],
       "design_types": [
@@ -587,7 +627,13 @@
           "facts": [
             6
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "cad-reduction",
+            "fact": 7
+          }
+        ]
       }
     },
     {
@@ -2083,6 +2129,32 @@
           "src": [
             "s37"
           ]
+        },
+        {
+          "text": "Modeled algae deployment motor to second 100T shaft. Two instances of the same gear flank a 20T intermediate pinion coupled to the first. Ratio (100/15) × (100/20), rounded. The separate roller motor is excluded.",
+          "value": 33.333,
+          "unit": "motor rev/output rev",
+          "basis": "inference",
+          "src": [
+            "s39"
+          ],
+          "cad": {
+            "sha256": "c89f0f421d1f3c977b86b66384eb72b93f37dcd6dc9108f8a40675a3f02d5bdc",
+            "member": "00_0000_2025_firefly.stp",
+            "frame": "Algae intake #6142728, parallel X axes. Inch coordinates converted to mm.",
+            "method": "STEP occurrences #5945587 to #5985249 and #5774323 to #5766462. Count tooth crests. YZ axis distances of 45.720 and 47.701 mm match 32 DP centers within 0.08 mm. First 100T and 20T share YZ (56.892, −171.116) mm.",
+            "limit": "Assumes rigid intermediate coupling. Ends at the second 100T gear before the belt. Excludes roller gearing and pivot travel.",
+            "locator": "#5945534 15T to #5766409 100T, #5774270 20T to #5766409 100T"
+          }
+        },
+        {
+          "text": "Firefly reveal, edited playback near 30 fps. At 0:42.61 the upper roller meets the stationary floor algae. A gap appears beneath the ball at 0:42.81 as it rides up at the bumper. Allow ±0.08 s for contact and shadow. Excludes handoff. Retiming is unknown.",
+          "value": 0.2,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "s37"
+          ]
         }
       ],
       "cost": [
@@ -2124,7 +2196,17 @@
           "facts": [
             4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "cad-reduction",
+            "fact": 5
+          },
+          {
+            "id": "playback-transfer-time",
+            "fact": 6
+          }
+        ]
       }
     },
     {

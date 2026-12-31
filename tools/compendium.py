@@ -31,7 +31,8 @@ def load(path):
 SHORTENED = {x["team"]: {"rank": x["rank"], "count": x["count"]} for x in load(ROOT / "data/shortened.json")}
 MECHANISM_TYPES = load(ROOT / "data/mechanism-types.json")
 ENGINEERING = load(ROOT / "data/engineering.json")
-CAD_UNITS = {key: {"cad-volume": "cm3", "cad-teeth": "count"}.get(key, "mm")
+CAD_UNITS = {key: {"cad-volume": "cm3", "cad-teeth": "count",
+                   "cad-reduction": "motor rev/output rev"}.get(key, "mm")
              for key in ENGINEERING["metrics"] if key.startswith("cad-")}
 FACETS = ("problems", "conditions", "failures", "patterns")
 DIMENSIONS = {

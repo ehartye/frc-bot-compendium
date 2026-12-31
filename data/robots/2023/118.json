@@ -2241,6 +2241,74 @@
           "src": [
             "s10"
           ]
+        },
+        {
+          "text": "01_EDGEWALKER_TUBE_3 · local X span (STEP #4064830). Long tube in the AF0 branch. The AF1 branch references the same product.",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 274.165,
+          "unit": "mm",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #4064830 01_EDGEWALKER_TUBE_3, B-rep #4064827",
+            "method": "OCP optimal axis-aligned solid bounds. STEP occurrence path by product #4193261 → #4192802 → #4064830.",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "01_EDGEWALKER_TUBE_2_1 · local X span (STEP #4192718). Short tube in AF1. The assembly also contains the long tube.",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 42.672,
+          "unit": "mm",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #4192718 01_EDGEWALKER_TUBE_2_1, B-rep #4192715",
+            "method": "OCP optimal axis-aligned solid bounds. STEP occurrence path by product #4193261 → #4193205 → #4192718.",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "01_EDGEWALKER_SHAFT_PLATE_6 · local Z span (STEP #4057896). Shaft plate thickness. No load rating follows.",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 3.302,
+          "unit": "mm",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #4057896 01_EDGEWALKER_SHAFT_PLATE_6, B-rep #4057893",
+            "method": "OCP optimal axis-aligned solid bounds. STEP occurrence path by product #4193261 → #4192802 → #4057896.",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "01_EDGEWALKER_BELT_TOP_7 · local Z span (STEP #4087764). Top belt span along local Z. The pulley failed the single valid solid check, so no pitch ratio follows.",
+          "basis": "inference",
+          "src": [
+            "s19"
+          ],
+          "value": 14.986,
+          "unit": "mm",
+          "cad": {
+            "sha256": "df704ad5da055a74944bfce5f8cba27cb1d76ab9a7d1027dc11efbd5b4a14f96",
+            "member": "2023_Robonauts_Echo.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #4087764 01_EDGEWALKER_BELT_TOP_7, B-rep #4087761",
+            "method": "OCP optimal axis-aligned solid bounds. STEP occurrence path by product #4193261 → #4193205 → #4087764.",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
         }
       ],
       "cost": [
@@ -2260,7 +2328,25 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "cad-x",
+            "fact": 2
+          },
+          {
+            "id": "cad-x",
+            "fact": 3
+          },
+          {
+            "id": "cad-z",
+            "fact": 4
+          },
+          {
+            "id": "cad-z",
+            "fact": 5
+          }
+        ]
       }
     },
     {

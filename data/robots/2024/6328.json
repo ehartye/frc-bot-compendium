@@ -1121,6 +1121,15 @@
           ],
           "value": 1.5,
           "unit": ":1"
+        },
+        {
+          "text": "Close five-note practice auto near 30 fps. The leading orange arc appears between the front white rollers at 0:06.91 and reaches the base of the raised rear bank by 0:07.21. Allow ±0.07 s for partial views through the rollers. This internal passage in continuous playback cannot establish shaft speed or the effect of the axle design.",
+          "value": 0.3,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "s59"
+          ]
         }
       ],
       "solves": [
@@ -1176,6 +1185,10 @@
           {
             "id": "gear-ratio",
             "fact": 5
+          },
+          {
+            "id": "playback-feed-time",
+            "fact": 6
           }
         ]
       }

@@ -107,6 +107,15 @@
           ],
           "value": 50,
           "unit": "%"
+        },
+        {
+          "text": "About 0.959 s of playback. 39.666–40.625 s at 24 fps. Red 3707 carrying orange cargo. From the first yaw with the split bumper facing camera until the solid numbered side faces camera by the rocket, roughly a quarter turn. The tracking shot blurs the corners. Allow ±0.17 s for landmark selection. Edited reveal, rate changes unknown.",
+          "basis": "observer",
+          "src": [
+            "s6"
+          ],
+          "unit": "s",
+          "value": 0.959
         }
       ],
       "design_types": [
@@ -129,6 +138,10 @@
           {
             "id": "drive-duty-command",
             "fact": 2
+          },
+          {
+            "id": "playback-turn-time",
+            "fact": 3
           }
         ]
       }

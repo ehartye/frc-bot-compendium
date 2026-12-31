@@ -3,6 +3,7 @@ import argparse
 from collections import defaultdict
 import hashlib
 import json
+import math
 from pathlib import Path
 import re
 import zipfile
@@ -24,6 +25,8 @@ def reviewed():
 
 
 def identify(locator):
+    if locator.startswith("#"):
+        return gear_pairs(locator)[0][0]
     m = re.match(r'(?:PRODUCT #|node )(\d+) ', locator)
     if not m:
         raise ValueError(f"unknown CAD locator {locator}")
@@ -69,13 +72,71 @@ def scalar(key, locator, rows):
     return rollers([row], axis)['diameters_mm'][0]
 
 
+def gear_pairs(locator):
+    """Reviewed STEP products in mesh order. Adjacent stages share a shaft."""
+    token = r"#(\d+) (\d+)T"
+    pair = token + " to " + token
+    if not re.fullmatch(pair + "(?:, " + pair + ")*", locator):
+        raise ValueError(f"invalid gear train {locator}")
+    return [(int(a), int(n), int(b), int(m)) for a, n, b, m in re.findall(pair, locator)]
+
+
+def check_teeth(row, count):
+    """Confirm reviewed spur crests or the two root fillets per bevel tooth."""
+    if count in row["periodic_outer_arcs"].values():
+        return
+    if row["name"].startswith("BEVEL_GEAR__"):
+        # These two inch-model bevel solids have Y shafts and inclined root fillets.
+        faces = [c for c in row["cylinders"] if c["inner"] and 0.9 < c["diameter_mm"] < 1.2
+                 and 0.3 < abs(c["axis"][1]) < 0.99]
+        if count > 0 and len(faces) == 2 * count:
+            return
+    else:
+        # Some spur solids use local X for the shaft. Check one crest per tooth.
+        crests = [c for c in row["cylinders"] if not c["inner"] and abs(c["axis"][0]) > .999999
+                  and math.hypot(*c["origin_mm"][1:]) < .005]
+        if crests:
+            diameter = max(c["diameter_mm"] for c in crests)
+            arcs = sorted((math.atan2(*c["mid_mm"][1:]), c["sweep_rad"]) for c in crests
+                          if abs(c["diameter_mm"] - diameter) < .001)
+            # A STEP seam at zero can divide a single crest into two half arcs.
+            if len(arcs) == count + 1:
+                for i, ((a, u), (b, v)) in enumerate(zip(arcs, arcs[1:])):
+                    if abs(a + u/2) < 1e-6 and abs(b - v/2) < 1e-6:
+                        arcs[i:i+2] = [((v-u)/2, u+v)]
+                        break
+            angles = [angle for angle, sweep in arcs]
+            if len(angles) == count >= 6 and all(
+                    abs((b - a) % math.tau - math.tau/count) < 5e-5
+                    for a, b in zip(angles, angles[1:] + angles[:1])):
+                return
+    raise ValueError(f"cannot confirm {count} teeth on {row['name']}")
+
+
+def reduction(locator, rows):
+    ratio = 1
+    for driver, n, driven, m in gear_pairs(locator):
+        check_teeth(rows[driver], n)
+        check_teeth(rows[driven], m)
+        ratio *= m / n
+    return ratio
+
+
 def verify(data, facts):
-    ids = sorted({identify(f['cad']['locator']) for _, f in facts})
-    mesh = data.startswith(b'glTF')
-    rows = glb(data) if mesh else step(data, ids)
+    ids = set()
     for key, fact in facts:
         locator = fact['cad']['locator']
-        actual = round(scalar(key, locator, rows), 1 if mesh else 3)
+        if key == "reduction":
+            for a, _, b, _ in gear_pairs(locator):
+                ids.update((a, b))
+        else:
+            ids.add(identify(locator))
+    mesh = data.startswith(b'glTF')
+    rows = glb(data) if mesh else step(data, sorted(ids))
+    for key, fact in facts:
+        locator = fact['cad']['locator']
+        value = reduction(locator, rows) if key == "reduction" else scalar(key, locator, rows)
+        actual = round(value, 1 if mesh else 3)
         if actual != fact['value']:
             raise ValueError(f"{locator} {key}: expected {fact['value']}, got {actual}")
 

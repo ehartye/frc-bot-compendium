@@ -37,6 +37,15 @@ def triangle(datum=None):
 
 
 class GeometryTests(unittest.TestCase):
+    def test_replay_gear_train(self):
+        rows = {i: dict(name="gear", periodic_outer_arcs={50: teeth}, cylinders=[])
+                for i, teeth in enumerate((16, 43, 18, 43))}
+        locator = "#0 16T to #1 43T, #2 18T to #3 43T"
+        self.assertAlmostEqual(cad_replay.reduction(locator, rows), 43**2/(16*18))
+        for invalid in (locator + "?", locator.replace("16T", "15T")):
+            with self.assertRaises(ValueError):
+                cad_replay.reduction(invalid, rows)
+
     @unittest.skipUnless(find_spec('numpy'), 'optional GLB reader')
     def test_scene(self):
         data = triangle()

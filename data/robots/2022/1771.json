@@ -251,6 +251,15 @@
           "src": [
             "s7"
           ]
+        },
+        {
+          "text": "About 1.076 s of playback. 3.364–4.440 s at 29.75 fps. First yaw beside the loose red ball to the opposite bumper corner facing the camera beside the blue ball. The numbered face passes square to the camera midway. Translation continues. Allow ±0.14 s for landmark selection. Continuous autonomous test, apparent regular speed. No clock check.",
+          "basis": "observer",
+          "src": [
+            "s7"
+          ],
+          "unit": "s",
+          "value": 1.076
         }
       ],
       "design_types": [
@@ -268,7 +277,13 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-turn-time",
+            "fact": 4
+          }
+        ]
       }
     },
     {

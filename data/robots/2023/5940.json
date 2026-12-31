@@ -671,6 +671,15 @@
             "mech34",
             "mech35"
           ]
+        },
+        {
+          "text": "About 0.367 s of playback. 6.640–7.007 s at 29.97 fps. Blue 5940 in the wide view. First contact with the farther purple cube to the cube seated clear of the floor and moving with the gripper. Perspective hides the back roller. Allow ±0.1 s for landmark selection. Continuous auto with a running timer. Inset synchronization is unknown.",
+          "basis": "observer",
+          "src": [
+            "s28"
+          ],
+          "unit": "s",
+          "value": 0.367
         }
       ],
       "design_types": [
@@ -693,6 +702,10 @@
           {
             "id": "roller-duty-command",
             "fact": 2
+          },
+          {
+            "id": "playback-transfer-time",
+            "fact": 3
           }
         ]
       }

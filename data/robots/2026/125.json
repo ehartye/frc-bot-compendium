@@ -172,6 +172,15 @@
             "s6",
             "s1"
           ]
+        },
+        {
+          "text": "FLUX reveal, edited 29.97 fps playback. At the white floor corner the loaded chassis starts yawing near 0:26.13, with the black intake on camera right. The intake reaches camera left and the opposite red side faces the lens by 0:26.90. Allow ±0.12 s for simultaneous translation and camera pan. Retiming unknown.",
+          "value": 0.77,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "s6"
+          ]
         }
       ],
       "design_types": [
@@ -189,7 +198,13 @@
           "facts": [
             4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-turn-time",
+            "fact": 5
+          }
+        ]
       }
     },
     {
@@ -257,6 +272,15 @@
           "src": [
             "s4"
           ]
+        },
+        {
+          "text": "FLUX reveal, edited 29.97 fps playback. Of the two balls ahead of the black intake, the nearer touches the roller at 0:25.86. Its last visible edge at the near end disappears by 0:25.96 while a third ball stays outside the red bumper. Allow ±0.07 s for occlusion. The hopper exit and editing speed are unknown.",
+          "value": 0.1,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "s6"
+          ]
         }
       ],
       "design_types": [
@@ -298,7 +322,13 @@
           "facts": [
             5
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 6
+          }
+        ]
       }
     },
     {

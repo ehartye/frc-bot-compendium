@@ -321,6 +321,15 @@
             "mech21",
             "mech22"
           ]
+        },
+        {
+          "text": "Continuous match view at 29.97 fps. Loaded red 2046 pitches down from the red bump beside the hub at 0:11.81. The side number and load return to a near-level pose at 0:12.22. Allow ±0.10 s for roll, rail occlusion and perspective. This does not verify the yaw limit.",
+          "value": 0.41,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "s18"
+          ]
         }
       ],
       "design_types": [
@@ -343,6 +352,10 @@
           {
             "id": "angular-speed-limit",
             "fact": 5
+          },
+          {
+            "id": "playback-descent-time",
+            "fact": 6
           }
         ]
       }

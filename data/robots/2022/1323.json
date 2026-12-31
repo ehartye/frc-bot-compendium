@@ -169,6 +169,15 @@
           "src": [
             "s5"
           ]
+        },
+        {
+          "text": "About 0.734 s of playback. 141.341–142.075 s at 29.97 fps. Red 1323 by the hangar, from first yaw beside the falling blue cargo until the next face after the blue uprights squares to camera. Roughly a third turn into a continuing spin. Allow ±0.1 s for landmark selection. Continuous match footage at apparent regular speed. No independent clock check.",
+          "basis": "observer",
+          "src": [
+            "s5"
+          ],
+          "unit": "s",
+          "value": 0.734
         }
       ],
       "design_types": [
@@ -186,7 +195,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-turn-time",
+            "fact": 2
+          }
+        ]
       }
     },
     {
@@ -246,6 +261,15 @@
           "src": [
             "s11"
           ]
+        },
+        {
+          "text": "About 0.2 s of playback. 4.705–4.905 s at 29.97 fps. Carver F2 opening. The near black roller starts dropping from the tower and the blue rails reach their low position behind the field camera. Allow ±0.067 s for landmark selection. Continuous match footage at apparent regular speed. No independent clock check.",
+          "basis": "observer",
+          "src": [
+            "s5"
+          ],
+          "unit": "s",
+          "value": 0.2
         }
       ],
       "design_types": [
@@ -263,7 +287,13 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-deploy-time",
+            "fact": 5
+          }
+        ]
       }
     },
     {
@@ -356,6 +386,15 @@
           "src": [
             "s15"
           ]
+        },
+        {
+          "text": "About 0.5 s of playback. 6.273–6.773 s at 29.97 fps. Carver F2 opening. Successive red cargo first protrude past the black top rail of the turret on exit. One pair only. Allow ±0.067 s for landmark selection. Continuous match footage at apparent regular speed. No independent clock check.",
+          "basis": "observer",
+          "src": [
+            "s5"
+          ],
+          "unit": "s",
+          "value": 0.5
         }
       ],
       "design_types": [
@@ -389,7 +428,13 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-shot-gap",
+            "fact": 3
+          }
+        ]
       }
     },
     {
