@@ -59,6 +59,12 @@
       "url": "https://github.com/hot67/2014/blob/0ae7c3352ed6428351a1c9580f4edbebcc1242b7/further-suggestions.cpp#L1757-L1785",
       "publisher": "Team 67",
       "read": "2026-12-30"
+    },
+    "match": {
+      "title": "2014 Einstein FRC Champs - Semifinal 1, Match 2",
+      "url": "https://www.youtube.com/watch?v=AmpuX6QBu04&t=67s",
+      "publisher": "FRC Team 1676",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -188,6 +194,53 @@
         "metrics": [
           {
             "id": "roller-duty-command",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Ball launch",
+      "type": "inclined ball cradle",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [
+        "high-goal"
+      ],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Einstein semifinal. The blue 67 bumper is visible at 1:08. Follow the inclined cradle with the dark logo plate to the near left corner where it launches the blue ball toward the goal.",
+          "basis": "observer",
+          "src": [
+            "match"
+          ]
+        },
+        {
+          "text": "About 0.1 s of playback. Blue ball starts rising against the dark plate near 1:19.18 and shows a gap above the rails by 1:19.28. Allow ±0.07 s for frame choice and overlap at the guide tips.",
+          "basis": "observer",
+          "src": [
+            "match"
+          ],
+          "value": 0.1,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "One continuous view shows this action. Playback timing depends on the edit and cannot establish repeatability."
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
             "fact": 1
           }
         ]

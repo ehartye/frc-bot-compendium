@@ -163,6 +163,15 @@
           "src": [
             "video1"
           ]
+        },
+        {
+          "text": "About 0.38 s of playback. The orange cargo starts rising beside the teal mast near 0:58.88 and pauses at the top near 0:59.26. Allow ±0.09 s for the moving camera and the 24 fps sampling. The subsequent release is obscured.",
+          "basis": "observer",
+          "src": [
+            "video1"
+          ],
+          "value": 0.38,
+          "unit": "s"
         }
       ],
       "pieces": [
@@ -179,7 +188,13 @@
             0
           ],
           "reason": "Mid-season match recap footage shows this action in one sequence. It cannot establish repeatability or a success rate."
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

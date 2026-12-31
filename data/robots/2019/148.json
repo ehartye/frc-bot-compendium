@@ -705,6 +705,15 @@
           "src": [
             "video1"
           ]
+        },
+        {
+          "text": "About 0.9 s of playback. In the second view the dark bumper starts rising on two supports near 2:24.6 and clears the platform lip near 2:25.5. Allow ±0.1 s for chassis tilt and dark edges. The shot does not establish a completed climb.",
+          "basis": "observer",
+          "src": [
+            "video1"
+          ],
+          "value": 0.9,
+          "unit": "s"
         }
       ],
       "pieces": [],
@@ -719,7 +728,13 @@
             0
           ],
           "reason": "Demo footage shows this action in one sequence. It cannot establish repeatability or a success rate."
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

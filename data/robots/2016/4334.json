@@ -65,6 +65,12 @@
       "url": "https://github.com/ataarobotics/4334-robot-code2016/blob/e23c2cd7dccffb757a335c36bedb7f1cbf9cb490/robot-code16/src/org/usfirst/frc/team4334/subsystems/IntakeArmConst.java#L9-L13",
       "publisher": "Team 4334",
       "read": "2026-12-30"
+    },
+    "match": {
+      "title": "SF1M1   FIRST Championship   Hopper Subdivision",
+      "url": "https://www.youtube.com/watch?v=s1JnFrt6WNQ&t=18s",
+      "publisher": "FIRSTRoboticsCompetition",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -255,6 +261,51 @@
         "metrics": [
           {
             "id": "roller-duty-command",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Roller deployment",
+      "type": "pivoting roller frame",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "boulder"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Hopper semifinal, upper view. The low blue robot nearest the camera backs away from the tower as its roller frame pivots out. The other blue bumpers read 294 and 1732. The scoreboard identifies the third as 4334.",
+          "basis": "observer",
+          "src": [
+            "match"
+          ]
+        },
+        {
+          "text": "About 0.8 s of playback. The transverse roller starts lifting away from the chassis near 0:23.2. The arms reach their extended position near 0:24.0 before the robot turns. Allow ±0.2 s for the rail, small image and moving base. No boulder contact is visible.",
+          "basis": "observer",
+          "src": [
+            "match"
+          ],
+          "value": 0.8,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "One continuous view shows this action. Playback timing depends on the edit and cannot establish repeatability."
+        },
+        "metrics": [
+          {
+            "id": "playback-deploy-time",
             "fact": 1
           }
         ]

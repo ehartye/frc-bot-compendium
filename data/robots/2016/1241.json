@@ -195,6 +195,15 @@
           ],
           "value": 2.1,
           "unit": "s"
+        },
+        {
+          "text": "About 1.0 s of playback. Leaving the red tower, blue 1241 starts pitching up the ramp at 1:53.9. Its numbered bumper first tips back toward level over the crest near 1:54.9. Allow ±0.15 s for the viewing angle. The descent behind the post is excluded.",
+          "basis": "observer",
+          "src": [
+            "match"
+          ],
+          "value": 1.0,
+          "unit": "s"
         }
       ],
       "engineering": {
@@ -204,7 +213,13 @@
             0
           ],
           "reason": "One continuous match view supports the visible motion. Playback timing may differ from elapsed time and cannot establish repeatability."
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-ascent-time",
+            "fact": 2
+          }
+        ]
       }
     },
     {

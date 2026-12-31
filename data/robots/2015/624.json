@@ -47,6 +47,12 @@
       "url": "https://github.com/team624/2015robot/blob/e0055fc1393cf6e2384d0fd222bfe033eb8fa516/624%20Dashboard%20Values.ini#L67-L75",
       "publisher": "Team 624",
       "read": "2026-12-30"
+    },
+    "match": {
+      "title": "QF4 - FRC Champs Tesla 2015",
+      "url": "https://www.youtube.com/watch?v=-q5Yj_8dUQQ&t=109s",
+      "publisher": "Spectrum3847",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -199,6 +205,54 @@
           {
             "id": "drive-ramp-command",
             "fact": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "Stack placement",
+      "type": "stack withdrawal",
+      "does": [
+        "drive"
+      ],
+      "pieces": [
+        "tote",
+        "container"
+      ],
+      "serves": [
+        "stacked-set"
+      ],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Tesla quarterfinal. Follow the green lights and white 624 sign from the far wall. The robot leaves a capped stack upright on the white platform and backs away to the left.",
+          "basis": "observer",
+          "src": [
+            "match"
+          ]
+        },
+        {
+          "text": "About 0.8 s of playback. The frame starts retreating from the left stack near 1:59.4. A strip of background separates the upright from the gray totes near 2:00.2. Allow ±0.2 s for the oblique view and passing container. This excludes stack building.",
+          "basis": "observer",
+          "src": [
+            "match"
+          ],
+          "value": 0.8,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "One continuous view shows this action. Playback timing depends on the edit and cannot establish repeatability."
+        },
+        "metrics": [
+          {
+            "id": "playback-clearance-time",
+            "fact": 1
           }
         ]
       }

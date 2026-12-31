@@ -41,6 +41,12 @@
       "url": "https://www.chiefdelphi.com/t/pic-team-1619-presents-compositron/135965/6",
       "publisher": "mott, Team 1619 on Chief Delphi",
       "read": "2026-12-30"
+    },
+    "match": {
+      "title": "FRC 2014 Colorado Regional Semi-Final 2-1",
+      "url": "https://www.youtube.com/watch?v=HQdVzEqjz7E&t=6s",
+      "publisher": "mmbstaley",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -276,6 +282,55 @@
             "facts": [
               0
             ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Ball release",
+      "type": "low ball cradle",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [
+        "high-goal"
+      ],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Colorado semifinal. Of the three red starters, the far one has the low tilted disc and pale side plates in the team photo. It launches first toward the right. The other two robots have tall arms.",
+          "basis": "observer",
+          "src": [
+            "match",
+            "photo",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.12 s of playback. The far red ball starts rising relative to the low cradle around 0:08.20 and clears the overlapping frames by 0:08.32. Allow ±0.08 s for two frames at 25 fps. The nearer arm obscures exact loss of contact.",
+          "basis": "observer",
+          "src": [
+            "match"
+          ],
+          "value": 0.12,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "One continuous view shows this action. Playback timing depends on the edit and cannot establish repeatability."
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
+            "fact": 1
           }
         ]
       }

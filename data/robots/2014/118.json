@@ -47,6 +47,12 @@
       "publisher": "Justin Ridley",
       "url": "https://www.youtube.com/watch?v=PtRewwr59d8&t=115s",
       "read": "2026-12-30"
+    },
+    "launch": {
+      "title": "Team 118 Robonauts 2014 (2014-02-19)",
+      "publisher": "Justin Ridley",
+      "url": "https://www.youtube.com/watch?v=PtRewwr59d8&t=95s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -618,6 +624,51 @@
           ],
           "reason": "Demo footage shows this action in one sequence. It cannot establish repeatability or a success rate."
         }
+      }
+    },
+    {
+      "name": "Ball launch",
+      "type": "guided ball release",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "In the Robonauts demonstration the red ball moves out between the curved guides as 118 passes the practice truss.",
+          "basis": "observer",
+          "src": [
+            "launch"
+          ]
+        },
+        {
+          "text": "About 0.17 s of playback. Red ball first shifts outward from the gold cradle at 1:36.33 and clears the white guide tips at 1:36.50. Allow ±0.07 s for the camera pan and blurred edges.",
+          "basis": "observer",
+          "src": [
+            "launch"
+          ],
+          "value": 0.17,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "One continuous view shows this action. Playback timing depends on the edit and cannot establish repeatability."
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

@@ -177,6 +177,15 @@
           "src": [
             "video1"
           ]
+        },
+        {
+          "text": "About 0.2 s of playback. First reverse motion from the practice peg near 0:29.90 to a gap between the blue bumper and the gear left hanging at 0:30.10. Allow ±0.07 s for motion blur and perspective.",
+          "basis": "observer",
+          "src": [
+            "video1"
+          ],
+          "value": 0.2,
+          "unit": "s"
         }
       ],
       "pieces": [
@@ -193,7 +202,13 @@
             0
           ],
           "reason": "Demo footage shows this action in one sequence. It cannot establish repeatability or a success rate."
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-clearance-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],
