@@ -323,6 +323,24 @@
       "url": "https://www.youtube.com/watch?v=MZ63P2KEr2M",
       "publisher": "Orbit 1690",
       "read": "2026-12-28"
+    },
+    "stroke1": {
+      "title": "1690 Orbit | Behind the Bumpers | FRC 2025 REEFSCAPE · Intake",
+      "url": "https://www.youtube.com/watch?v=cR4SveW2Rjc&t=20s",
+      "publisher": "FUN Robotics Network",
+      "read": "2026-12-31"
+    },
+    "stroke2": {
+      "title": "1690 Orbit | Behind the Bumpers | FRC 2025 REEFSCAPE · Intake",
+      "url": "https://www.youtube.com/watch?v=cR4SveW2Rjc&t=21s",
+      "publisher": "FUN Robotics Network",
+      "read": "2026-12-31"
+    },
+    "stroke3": {
+      "title": "1690 Orbit | Behind the Bumpers | FRC 2025 REEFSCAPE · Differential elevator and arm",
+      "url": "https://www.youtube.com/watch?v=cR4SveW2Rjc&t=297s",
+      "publisher": "FUN Robotics Network",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -677,6 +695,24 @@
           "src": [
             "s28"
           ]
+        },
+        {
+          "text": "About 0.27 s of playback. Use the green roller bank and blue 1690 bumper in the match insert. The field rail partly masks the bottom. At 0:22.32 the green rollers begin swinging out. At 0:22.59 the black upper row levels near the bumper and the green bank drops behind the rail. Allow ±0.08 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke1"
+          ],
+          "value": 0.27,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.2 s of playback. Watch the intake rise on blue 1690. The loose white pipe stays on the carpet. At 0:23.79 the upper roller row starts rising relative to the bumper. At 0:23.99 the green wheels settle upright above the bumper. Allow ±0.07 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke2"
+          ],
+          "value": 0.2,
+          "unit": "s"
         }
       ],
       "cost": [
@@ -737,7 +773,17 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-deploy-time",
+            "fact": 6
+          },
+          {
+            "id": "playback-retract-time",
+            "fact": 7
+          }
+        ]
       }
     },
     {
@@ -929,6 +975,15 @@
           "src": [
             "s33"
           ]
+        },
+        {
+          "text": "About 0.33 s of playback. Follow the coral attached to the black arm against the mast of blue 1690. This times the visible swing toward the reef. At 4:59.30 the white pipe starts emerging on the left of the mast. At 4:59.63 the pipe settles near upright on the extended arm. Allow ±0.09 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke3"
+          ],
+          "value": 0.33,
+          "unit": "s"
         }
       ],
       "cost": [
@@ -1009,7 +1064,13 @@
           "facts": [
             7
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-deploy-time",
+            "fact": 10
+          }
+        ]
       }
     },
     {
