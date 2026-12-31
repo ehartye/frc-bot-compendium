@@ -295,6 +295,15 @@
           "src": [
             "video1"
           ]
+        },
+        {
+          "text": "About 0.8 s of playback. The red bumper starts rising alongside the practice step near 0:10.0 and pauses above its edge at 0:10.8. Allow ±0.1 s for the oblique view. Forward travel and settling are excluded.",
+          "basis": "observer",
+          "src": [
+            "video1"
+          ],
+          "value": 0.8,
+          "unit": "s"
         }
       ],
       "engineering": {
@@ -304,7 +313,13 @@
             0
           ],
           "reason": "Demo footage shows this action in one sequence. It cannot establish repeatability or a success rate."
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

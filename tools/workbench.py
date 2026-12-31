@@ -50,7 +50,11 @@ def catalog(examples, seasons):
                     continue
                 if mode == "lift" and "position" not in e["functions"]:
                     continue
-                observations[key] = values
+                # Format the website copy without changing provider claims or citations.
+                observations[key] = [
+                    dict(o, fact=dict(o["fact"], text=motion.observation_text(o["fact"])))
+                    for o in values
+                ]
         tasks = list(task_rows(e, seasons[e["season"]], grade))
         # A retaining guide or transfer path can inform intake packaging without
         # demonstrating pickup. Keep those references outside similarity scoring.

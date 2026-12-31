@@ -1,6 +1,72 @@
 # Engineering evidence for the 73 historical additions
 
-## Performance review of the remaining 35
+## Default performance coverage for the final 24
+
+**All 73 historical additions now have a performance value at grades A–C.** At `03c8763`, 24 robots had only grade D values in performance search. Reviewing match footage and demonstrations added 30 grade C intervals on 27 mechanisms for those 24 robots. The earlier settings and design evidence keep their grades.
+
+| Measure | 24 before | 24 after | 73 before | 73 after |
+| --- | ---: | ---: | ---: | ---: |
+| Functions | 85 | 106 | 215 | 236 |
+| Numeric facts | 145 | 175 | 249 | 279 |
+| Metric references | 138 | 168 | 235 | 265 |
+| Functions in performance search, all grades | 40 | 67 | 99 | 126 |
+| Performance values, all grades | 132 | 162 | 225 | 255 |
+| Performance values, default grades | 0 | 30 | 70 | 100 |
+| Robots in performance search, default grades | 0 | 24 | 49 | 73 |
+
+### Frame review
+
+Each row times one continuous shot. Open a recording just before the first landmark or follow the season-team link for identification, endpoint descriptions and sources. The ± allowance estimates how much frame choice, blur or overlap could move the interval. Editing speed and run-to-run variation remain unknown. Search uses the nominal seconds. A second sample counts separately even if it rounds to the same duration.
+
+| Robot | Action | Recording window | Playback seconds |
+| --- | --- | --- | ---: |
+| [2014-67](../data/robots/2014/67.json) | Release | [1:19.18–1:19.28](https://www.youtube.com/watch?v=AmpuX6QBu04&t=78s) | 0.1 ± 0.07 |
+| [2014-118](../data/robots/2014/118.json) | Release | [1:36.33–1:36.50](https://www.youtube.com/watch?v=PtRewwr59d8&t=95s) | 0.17 ± 0.07 |
+| [2014-1619](../data/robots/2014/1619.json) | Release | [0:08.20–0:08.32](https://www.youtube.com/watch?v=HQdVzEqjz7E&t=7s) | 0.12 ± 0.08 |
+| [2015-624](../data/robots/2015/624.json) | Clearance | [1:59.4–2:00.2](https://www.youtube.com/watch?v=-q5Yj_8dUQQ&t=118s) | 0.8 ± 0.2 |
+| [2015-4488](../data/robots/2015/4488.json) | Lift | [0:46.2–0:47.9](https://www.youtube.com/watch?v=VpZazV3wP1s&t=45s) | 1.7 ± 0.2 |
+| [2016-1241](../data/robots/2016/1241.json) | Ascent | [1:53.9–1:54.9](https://www.youtube.com/watch?v=DUNAMLOl0ms&t=112s) | 1 ± 0.15 |
+| [2016-4334](../data/robots/2016/4334.json) | Deploy | [0:23.2–0:24.0](https://www.youtube.com/watch?v=s1JnFrt6WNQ&t=22s) | 0.8 ± 0.2 |
+| [2017-2481](../data/robots/2017/2481.json) | Clearance | [0:29.90–0:30.10](https://www.youtube.com/watch?v=-mxbvsfb8xk&t=28s) | 0.2 ± 0.07 |
+| [2017-3238](../data/robots/2017/3238.json) | Release | [0:03.07–0:03.27](https://www.youtube.com/watch?v=N35DEW8bFbk&t=2s) | 0.2 ± 0.07 |
+| [2017-3238](../data/robots/2017/3238.json) | Release | [0:56.62–0:56.82](https://www.youtube.com/watch?v=N35DEW8bFbk&t=55s) | 0.2 ± 0.07 |
+| [2017-3238](../data/robots/2017/3238.json) | Deploy | [1:07.4–1:07.8](https://www.youtube.com/watch?v=N35DEW8bFbk&t=66s) | 0.4 ± 0.07 |
+| [2017-3238](../data/robots/2017/3238.json) | Transfer | [1:09.2–1:10.5](https://www.youtube.com/watch?v=N35DEW8bFbk&t=68s) | 1.3 ± 0.15 |
+| [2018-694](../data/robots/2018/694.json) | Lift | [0:37.80–0:39.10](https://www.youtube.com/watch?v=MoTZ1WLv5AM&t=36s) | 1.3 ± 0.15 |
+| [2018-1114](../data/robots/2018/1114.json) | Release | [0:06.94–0:07.12](https://www.youtube.com/watch?v=7XrQm25ucBI&t=5s) | 0.18 ± 0.06 |
+| [2018-1114](../data/robots/2018/1114.json) | Release | [0:15.05–0:15.23](https://www.youtube.com/watch?v=7XrQm25ucBI&t=14s) | 0.18 ± 0.06 |
+| [2018-1323](../data/robots/2018/1323.json) | Release | [0:09.40–0:09.63](https://www.youtube.com/watch?v=AcsAgGRGqhI&t=8s) | 0.23 ± 0.07 |
+| [2018-2122](../data/robots/2018/2122.json) | Lift | [1:40.10–1:40.90](https://www.youtube.com/watch?v=JRe_V1YbO9M&t=99s) | 0.8 ± 0.1 |
+| [2018-2767](../data/robots/2018/2767.json) | Release | [0:15.30–0:15.65](https://www.youtube.com/watch?v=SnuiDLfwnaE&t=14s) | 0.35 ± 0.09 |
+| [2018-3309](../data/robots/2018/3309.json) | Release | [0:26.13–0:26.30](https://www.youtube.com/watch?v=JRe_V1YbO9M&t=25s) | 0.17 ± 0.07 |
+| [2018-3310](../data/robots/2018/3310.json) | Transfer | [0:46.80–0:48.90](https://www.youtube.com/watch?v=1ENRzBJtWWg&t=45s) | 2.1 ± 0.15 |
+| [2019-148](../data/robots/2019/148.json) | Climb | [2:24.6–2:25.5](https://www.youtube.com/watch?v=Xsur2oiqmjk&t=143s) | 0.9 ± 0.1 |
+| [2019-973](../data/robots/2019/973.json) | Climb | [0:10.0–0:10.8](https://www.youtube.com/watch?v=tJAYLQFs9b4&t=9s) | 0.8 ± 0.1 |
+| [2019-3538](../data/robots/2019/3538.json) | Lift | [0:58.88–0:59.26](https://www.youtube.com/watch?v=-_ff-ZplkaI&t=57s) | 0.38 ± 0.09 |
+| [2020-1540](../data/robots/2020/1540.json) | Climb | [2:22.80–2:23.60](https://www.youtube.com/watch?v=okDc463BRrk&t=141s) | 0.8 ± 0.15 |
+| [2020-2200](../data/robots/2020/2200.json) | Transfer | [0:05.07–0:05.50](https://www.youtube.com/watch?v=dmdaNSlWBf0&t=4s) | 0.43 ± 0.1 |
+| [2020-4201](../data/robots/2020/4201.json) | Shot-gap | [0:10.60–0:10.77](https://www.youtube.com/watch?v=2T1K1OIjwC8&t=9s) | 0.17 ± 0.07 |
+| [2020-4201](../data/robots/2020/4201.json) | Climb | [2:25.30–2:26.30](https://www.youtube.com/watch?v=2T1K1OIjwC8&t=144s) | 1 ± 0.15 |
+| [2020-4911](../data/robots/2020/4911.json) | Retract | [0:12.97–0:13.50](https://www.youtube.com/watch?v=vopp-E3RV8c&t=11s) | 0.53 ± 0.07 |
+| [2020-4911](../data/robots/2020/4911.json) | Climb | [2:29.10–2:32.60](https://www.youtube.com/watch?v=vopp-E3RV8c&t=148s) | 3.5 ± 0.3 |
+| [2020-7457](../data/robots/2020/7457.json) | Deploy | [0:09.75–0:10.02](https://www.youtube.com/watch?v=fgT0NlulDaA&t=8s) | 0.27 ± 0.09 |
+
+### Comparing the clips
+
+- The three 2014 launches span 0.10–0.17 s from initial outward motion to separation. Their allowances overlap, so the footage cannot rank the launchers by release speed.
+- Team 3238’s onboard view shows two gear releases of about 0.2 s each. Its 1.3 s pickup includes rotating the gear upright. The empty collector deploys in a separate 0.4 s interval.
+- Team 1241’s 1.0 s ramp ascent ends as the bumper tips toward level at the crest. A post hides part of the descent. The older 2.1 s observation ends when the bumper reappears and stays outside the full crossing metric.
+- Team 148’s 2019 climb ends here at bumper clearance. Team 973’s ends at the first high pause. The 2020 hanging climbs use different landmarks. Compare the supports, load and endpoint before using these examples to set a design target.
+
+To find the ramp ascent with the default grades, run the following from the repository root.
+
+```sh
+python tools/motion.py performance playback-ascent-time --target 1 --margin .15
+```
+
+## Earlier performance review of 35 robots
+
+The following tables describe the changes from `20e4d66` to `03c8763`.
 
 **All 35 robots gained searchable values**, bringing coverage to **73 of 73** with all grades enabled. The default A–C search gained 37 video intervals across 32 robots. Including grade D adds five settings from team code on the other three robots. The 42 additions comprise 39 new numeric facts and three existing facts connected to new metrics.
 

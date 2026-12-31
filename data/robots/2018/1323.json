@@ -149,6 +149,12 @@
       "title": "Sacramento Regional qualification 10",
       "url": "https://www.youtube.com/watch?v=AcsAgGRGqhI&t=43s",
       "read": "2026-12-30"
+    },
+    "match8": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Qual 10 - 2018 Sacramento Regional · opening switch release",
+      "url": "https://www.youtube.com/watch?v=AcsAgGRGqhI&t=8s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -448,6 +454,51 @@
           "reason": "The match shows a change of heading during the approach. Neither module angles nor ground speed can be read from this view."
         }
       }
+    },
+    {
+      "name": "Opening switch release",
+      "type": "Mast-mounted holder",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "The blue frame on red 1323 approaches the switch from the right. Its cube leaves above the near row while the far robot still holds its cube.",
+          "basis": "observer",
+          "src": [
+            "match8"
+          ]
+        },
+        {
+          "text": "About 0.23 s of playback. The cube rolls up relative to the holder at 0:09.40 and a gap opens at the green wheels at 0:09.63. Allow ±0.07 s for frame selection and edge visibility.",
+          "value": 0.23,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "match8"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The side view resolves departure despite motion blur. Bumper and frame are clearer at 0:40."
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
+            "fact": 1
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -470,6 +521,13 @@
         "url": "https://www.youtube.com/watch?v=AcsAgGRGqhI&t=43s",
         "state": "opened",
         "src": "film43"
+      },
+      {
+        "what": "Qual 10 - 2018 Sacramento Regional · opening switch release",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=AcsAgGRGqhI&t=8s",
+        "state": "opened",
+        "src": "match8"
       }
     ],
     "documents": [],
@@ -502,7 +560,8 @@
     "Team-season imagery",
     "Historical FRC community CAD index",
     "Team source code at Team1323/2018PowerUp c307d5d0",
-    "Time-indexed playback of Sacramento Regional qualification 10"
+    "Time-indexed playback of Sacramento Regional qualification 10",
+    "Time-indexed playback of Qual 10 - 2018 Sacramento Regional · opening switch release"
   ],
   "results": {
     "division": "Roebling",

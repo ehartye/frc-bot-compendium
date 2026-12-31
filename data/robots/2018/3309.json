@@ -71,6 +71,12 @@
       "title": "Arizona North Regional recap",
       "url": "https://www.youtube.com/watch?v=UtaeLx7AP98&t=33s",
       "read": "2026-12-30"
+    },
+    "match25": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Qual 2 - 2018 Arizona North Regional · switch ejection",
+      "url": "https://www.youtube.com/watch?v=JRe_V1YbO9M&t=25s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -253,6 +259,51 @@
           "reason": "A single event sequence shows release. Neither the active motor request nor the scoring outcome follows from the footage."
         }
       }
+    },
+    {
+      "name": "Switch ejection",
+      "type": "Tilted cube holder",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "Red 3309 approaches from the right with the cube on one corner. The bumper is visible as the robot turns away at 0:28.",
+          "basis": "observer",
+          "src": [
+            "match25"
+          ]
+        },
+        {
+          "text": "About 0.17 s of playback. The cube begins rotating outward at 0:26.13 and a gap opens behind it at 0:26.30. Allow ±0.07 s for frame selection and edge visibility.",
+          "value": 0.17,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "match25"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The wide shot resolves separation despite a second chassis in the background. Excludes flight."
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
+            "fact": 1
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -275,6 +326,13 @@
         "url": "https://www.youtube.com/watch?v=UtaeLx7AP98&t=33s",
         "state": "opened",
         "src": "film33"
+      },
+      {
+        "what": "Qual 2 - 2018 Arizona North Regional · switch ejection",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=JRe_V1YbO9M&t=25s",
+        "state": "opened",
+        "src": "match25"
       }
     ],
     "documents": [],
@@ -307,7 +365,8 @@
     "Team-season imagery",
     "Historical FRC community CAD index",
     "Team source code at Team3309/FRC2018 b5860b0d",
-    "Time-indexed playback of Arizona North Regional recap"
+    "Time-indexed playback of Arizona North Regional recap",
+    "Time-indexed playback of Qual 2 - 2018 Arizona North Regional · switch ejection"
   ],
   "results": {
     "division": "Newton",

@@ -83,6 +83,12 @@
       "url": "https://github.com/Team2122/LeviTator/blob/5555e876f76e171209bc57c46b6d80725e3bb673/rio/src/main/java/org/teamtators/levitator/commands/PickerRelease.java#L26",
       "publisher": "Team 2122 • Team Tators",
       "read": "2026-12-30"
+    },
+    "match99": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Qual 2 - 2018 Arizona North Regional · scale approach",
+      "url": "https://www.youtube.com/watch?v=JRe_V1YbO9M&t=99s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -234,6 +240,51 @@
           }
         ]
       }
+    },
+    {
+      "name": "Scale approach",
+      "type": "Loaded elevator",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "Blue 2122 turns with a low cube held between white plates and raises it beside the scale. The bumper faces the camera at 1:41.",
+          "basis": "observer",
+          "src": [
+            "match99"
+          ]
+        },
+        {
+          "text": "About 0.8 s of playback. The cube begins rising above the bumper at 1:40.10 and stops with its upper corner above the scale edge at 1:40.90. Allow ±0.1 s for frame selection and edge visibility.",
+          "value": 0.8,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "match99"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The foreground view shows the loaded rise through the turn and the pause before the tool rotates. The pickup is partly hidden."
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 1
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -249,6 +300,13 @@
         "kind": "robot-photo",
         "img": "https://i.imgur.com/0DngT64l.jpg",
         "hero": true
+      },
+      {
+        "what": "Qual 2 - 2018 Arizona North Regional · scale approach",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=JRe_V1YbO9M&t=99s",
+        "state": "opened",
+        "src": "match99"
       }
     ],
     "documents": [],
@@ -287,7 +345,8 @@
     "The Blue Alliance team and event results",
     "Team-season imagery",
     "Historical FRC community CAD index",
-    "Team source code at Team2122/LeviTator 5555e876"
+    "Team source code at Team2122/LeviTator 5555e876",
+    "Time-indexed playback of Qual 2 - 2018 Arizona North Regional · scale approach"
   ],
   "results": {
     "division": "Turing",

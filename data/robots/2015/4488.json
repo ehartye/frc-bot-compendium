@@ -168,6 +168,15 @@
           "src": [
             "video1"
           ]
+        },
+        {
+          "text": "About 1.7 s of playback. After a small tilt and reset, the clamped container starts rising from the floor near 0:46.2. The long links finish swinging upright with the container behind the number plate near 0:47.9. Allow ±0.2 s for the pan and hidden upper edge.",
+          "basis": "observer",
+          "src": [
+            "video1"
+          ],
+          "value": 1.7,
+          "unit": "s"
         }
       ],
       "pieces": [
@@ -184,7 +193,13 @@
             0
           ],
           "reason": "Demo footage shows this action in one sequence. It cannot establish repeatability or a success rate."
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

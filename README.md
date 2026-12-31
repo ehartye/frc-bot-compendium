@@ -12,7 +12,9 @@ The archive covers **336 robots from 161 teams**. Each ranked season starts with
 
 To compare layouts, open the [workbench](https://ehartye.github.io/frc-bot-compendium/workbench/), select a mechanism and go to **Research → Task similarity → Evidence filters**. Include grade E and open **Layout references**. Use the linked pictures to inspect the hardware. A still can show where a roller sits. It cannot establish pickup time or success rate. The workbench keeps these unscored references separate from ranked matches.
 
-To search the [historical evidence](docs/historical-evidence.md), open **Research**, include grade D and choose **lift height command** under **Compare by**. Enter **1.54 ± 0.001 m**. Team 1323’s 2018 balanced-scale preset is 5.05 ft (1.53924 m) above its elevator encoder starting position. Tighten the tolerance to 0.0001 m and the preset falls outside the band. The code documents a requested position. It leaves actual stroke and time to reach the target unverified.
+All 73 robots in the [historical evidence review](docs/historical-evidence.md) have a performance value in the default evidence grades. In **Research**, choose **playback release time** and enter **0.18 ± 0.01 s**. Open **Other samples** on Team 1114’s 2018 switch ejections. Both releases took about 0.18 seconds of playback. The ±0.06 s frame allowance exceeds this search margin, so matching values alone cannot establish repeatability.
+
+To compare control settings, open **Research**, include grade D and choose **lift height command** under **Compare by**. Enter **1.54 ± 0.001 m**. Team 1323’s 2018 balanced-scale preset is 5.05 ft (1.53924 m) above its elevator encoder starting position. Tighten the tolerance to 0.0001 m and the preset falls outside the band. The code documents a requested position. It leaves actual stroke and time to reach the target unverified.
 
 ```sh
 python -B tools/motion.py performance lift-height-command --target 1.54 --margin 0.001 --include-unverified
@@ -398,10 +400,12 @@ Use the first ID in each row for `motion performance`. Additional `-min` and `-m
 | `position-95-time` | s | s, ms | Delay from a position command to the first sensor reading crossing 95% of the change from the initial position toward the goal. |
 | `prespin-95-time` | s | s, ms | From the pre-spin goal change to the first paired wheel readings at or above 95% of their respective goals. Not a settled-speed test. |
 | `playback-climb-time` | s | s, ms | Playback seconds from first visible chassis rise to the stated climb landmark in one continuous shot. Check the endpoint, camera motion and editing speed. |
+| `playback-retract-time` | s | s, ms | Playback seconds from first visible retraction to the stated stowed position in one continuous shot. Match load, direction and landmarks. |
 | `playback-deploy-time` | s | s, ms | Playback seconds from first visible mechanism motion to the stated deployed position in one continuous shot. Check load, camera motion and editing speed. |
 | `playback-lift-time` | s | s, ms | Playback seconds from first visible loaded lift motion to the next stop or placement in one shot. Match payload, direction and stroke endpoints. |
 | `playback-release-time` | s | s, ms | Playback seconds from first visible piece motion relative to its holder to visible separation in one shot. Excludes approach, tool positioning and flight. |
 | `playback-descent-time` | s | s, ms | Playback seconds from first visible forward pitch off a platform to chassis leveling in one shot. Match platform height and landmarks. |
+| `playback-ascent-time` | s | s, ms | Playback seconds from first visible upward pitch against an obstacle to the stated crest landmark in one shot. Match obstacle and approach. Excludes descent. |
 | `playback-crossing-time` | s | s, ms | Playback seconds from first visible chassis pitch on an obstacle through return to level beyond it in one shot. Match obstacle and direction. |
 | `playback-clearance-time` | s | s, ms | Playback seconds from first visible chassis withdrawal at a scoring interface to stated separation in one shot. Match separation landmarks. |
 | `playback-shot-gap` | s | s, ms | Playback seconds between successive visible projectiles at a common landmark. Editing or slow motion can change this interval. |

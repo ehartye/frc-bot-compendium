@@ -100,7 +100,10 @@ def para(items):
 
 
 def fact(c):
-    return E(say(c)) + (f": <strong>{c['value']} {E(c['unit'])}</strong>" if "value" in c else "") + cite(c)
+    text = E(say(c))
+    if "value" in c:
+        text = text.removesuffix(".") + f": <strong>{c['value']} {E(c['unit'])}</strong>"
+    return text + cite(c)
 
 
 def pictures(rec):

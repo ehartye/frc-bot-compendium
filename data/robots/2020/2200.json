@@ -53,6 +53,12 @@
       "url": "https://github.com/BCR2200/2020/blob/f093fb2e3a371e8928499f09c42e2d1947ba5bb4/src/main/java/frc/robot/Shooter.java#L46",
       "publisher": "Team 2200 • BCR Blackout",
       "read": "2026-12-30"
+    },
+    "match4": {
+      "publisher": "WFN",
+      "title": "2020 ONOSH Q3 · sideline pickup",
+      "url": "https://www.youtube.com/watch?v=dmdaNSlWBf0&t=4s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -160,6 +166,51 @@
           }
         ]
       }
+    },
+    {
+      "name": "Sideline pickup",
+      "type": "Front intake and channel",
+      "does": [
+        "acquire"
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "Red 2200 drives left along the near boundary. A loose cell passes under the projecting intake and reappears in the open channel.",
+          "basis": "observer",
+          "src": [
+            "match4"
+          ]
+        },
+        {
+          "text": "About 0.43 s of playback. The front edge reaches the stationary cell at 0:05.07 and the cell is fully visible inside the channel above the bumper at 0:05.50. Allow ±0.1 s for frame selection and edge visibility.",
+          "value": 0.43,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "match4"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The rail masks part of the intake during entry. The same cell rises into view behind the intake and stays aboard as the robot advances."
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 1
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -175,6 +226,13 @@
         "kind": "robot-photo",
         "img": "https://i.imgur.com/X189t0Zl.jpg",
         "hero": true
+      },
+      {
+        "what": "2020 ONOSH Q3 · sideline pickup",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=dmdaNSlWBf0&t=4s",
+        "state": "opened",
+        "src": "match4"
       }
     ],
     "documents": [],
@@ -199,7 +257,8 @@
     "The Blue Alliance team and event results",
     "Team-season imagery",
     "Historical FRC community CAD index",
-    "Team source code at BCR2200/2020 f093fb2e"
+    "Team source code at BCR2200/2020 f093fb2e",
+    "Time-indexed playback of 2020 ONOSH Q3 · sideline pickup"
   ],
   "results": {
     "division": null,

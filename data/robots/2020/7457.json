@@ -59,6 +59,12 @@
       "title": "suPURDUEper Robotics 2020 Dark Side reveal",
       "url": "https://www.youtube.com/watch?v=7d_nuHwmD1o&t=51s",
       "read": "2026-12-30"
+    },
+    "match8": {
+      "publisher": "FIRSTINRobotics",
+      "title": "FIRST Indiana Robotics - 2020 Bloomington District Event Qualification Match 3 · intake deployment",
+      "url": "https://www.youtube.com/watch?v=fgT0NlulDaA&t=8s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -242,6 +248,51 @@
           "reason": "The demonstration shows pickup. Overlapping cells obscure full capture, and the Columbus code revision is unconfirmed."
         }
       }
+    },
+    {
+      "name": "Intake deployment",
+      "type": "Pivoting green roller",
+      "does": [
+        "acquire"
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "Blue 7457 lowers the green roller beside silver 8103 while the chassis remains on the white line.",
+          "basis": "observer",
+          "src": [
+            "match8"
+          ]
+        },
+        {
+          "text": "About 0.27 s of playback. The roller starts to tip forward from its raised position at 0:09.75 and it stops low at the left end of the bumper at 0:10.02. Allow ±0.09 s for frame selection and edge visibility.",
+          "value": 0.27,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "match8"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The high view shows the green roller moving down relative to the bumper. The adjacent robot obscures part of its far edge. Floor contact is unresolved."
+        },
+        "metrics": [
+          {
+            "id": "playback-deploy-time",
+            "fact": 1
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -264,6 +315,13 @@
         "url": "https://www.youtube.com/watch?v=7d_nuHwmD1o&t=51s",
         "state": "opened",
         "src": "film51"
+      },
+      {
+        "what": "FIRST Indiana Robotics - 2020 Bloomington District Event Qualification Match 3 · intake deployment",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=fgT0NlulDaA&t=8s",
+        "state": "opened",
+        "src": "match8"
       }
     ],
     "documents": [],
@@ -282,7 +340,8 @@
     "Team-season imagery",
     "Historical FRC community CAD index",
     "Team source code at suPURDUEper/2020-Code 93e83e43",
-    "Time-indexed playback of suPURDUEper Robotics 2020 Dark Side reveal"
+    "Time-indexed playback of suPURDUEper Robotics 2020 Dark Side reveal",
+    "Time-indexed playback of FIRST Indiana Robotics - 2020 Bloomington District Event Qualification Match 3 · intake deployment"
   ],
   "results": {
     "division": null,
