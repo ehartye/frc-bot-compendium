@@ -53,6 +53,12 @@
       "title": "Qualification 15 - 2025 FIRST Championship - Daly Division · Elevator",
       "url": "https://www.youtube.com/watch?v=SOMal4HY_-A&t=8s",
       "read": "2026-12-30"
+    },
+    "action48": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Qualification 15 - 2025 FIRST Championship - Daly Division · Coral end effector",
+      "url": "https://www.youtube.com/watch?v=SOMal4HY_-A&t=6s",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -359,6 +365,15 @@
           "src": [
             "s5"
           ]
+        },
+        {
+          "text": "About 0.17 s of playback. In the lower right inset a white rim starts sliding away from the green mast of red 1796 at 0:08.94 and a gap opens between the tube and the tool at the high branch at 0:09.11. Allow ±0.09 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action48"
+          ],
+          "value": 0.17,
+          "unit": "s"
         }
       ],
       "design_types": [],
@@ -385,7 +400,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
+            "fact": 3
+          }
+        ]
       }
     }
   ],

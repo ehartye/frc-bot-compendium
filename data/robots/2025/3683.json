@@ -101,6 +101,12 @@
       "title": "Brushless Motors, Kraken X60 and X44 trapezoidal free speeds",
       "publisher": "WestCoast Products",
       "read": "2026-12-29"
+    },
+    "action54": {
+      "title": "Team DAVE 2025 reveal, linked in Chief Delphi topic 493251 · Gantry",
+      "publisher": "YouTube",
+      "url": "https://www.youtube.com/watch?v=g7N1Je1avWc&t=98s",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -603,6 +609,15 @@
           "src": [
             "s15"
           ]
+        },
+        {
+          "text": "About 0.21 s of playback. In the DAVE placement close-up the tube starts sliding down from the green rollers along the purple branch at 1:40.12 and the tube lip separates from the rollers at 1:40.33. Allow ±0.1 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action54"
+          ],
+          "value": 0.21,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -642,7 +657,13 @@
           "facts": [
             6
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
+            "fact": 7
+          }
+        ]
       }
     },
     {

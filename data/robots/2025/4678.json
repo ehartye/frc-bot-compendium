@@ -59,6 +59,18 @@
       "title": "FRC Team 4678 CyberCavs 2025 Robot Reveal: \"Orville\" · Climber",
       "url": "https://www.youtube.com/watch?v=-5fMrgzJu8o&t=68s",
       "read": "2026-12-30"
+    },
+    "action56": {
+      "title": "FRC Team 4678 CyberCavs 2025 Robot Reveal: \"Orville\" · End effector",
+      "url": "https://www.youtube.com/watch?v=-5fMrgzJu8o&t=46s",
+      "publisher": "CyberCavs Team 4678",
+      "read": "2026-12-31"
+    },
+    "action57": {
+      "title": "FRC Team 4678 CyberCavs 2025 Robot Reveal: \"Orville\" · End effector",
+      "url": "https://www.youtube.com/watch?v=-5fMrgzJu8o&t=50s",
+      "publisher": "CyberCavs Team 4678",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -309,6 +321,24 @@
           "src": [
             "s2"
           ]
+        },
+        {
+          "text": "About 0.17 s of playback. In the onboard Orville view, the white tube starts moving left through the roller head onto the purple branch at 0:48.81 and the trailing lip clears the holder at 0:48.98. Allow ±0.07 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action56"
+          ],
+          "value": 0.17,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.1 s of playback. On the next onboard approach, the tube starts moving left through the same head onto a dark branch at 0:52.85 and the trailing lip clears the holder at 0:52.95. Allow ±0.06 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action57"
+          ],
+          "value": 0.1,
+          "unit": "s"
         }
       ],
       "cost": [
@@ -336,7 +366,17 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
+            "fact": 5
+          },
+          {
+            "id": "playback-release-time",
+            "fact": 6
+          }
+        ]
       }
     },
     {

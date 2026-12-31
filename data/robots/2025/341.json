@@ -724,6 +724,15 @@
           "src": [
             "s28"
           ]
+        },
+        {
+          "text": "About 0.53 s of playback. In the head-on 341 test the tube reaches the yellow wheels above the intake at 0:27.63 and the gripper carries it clear of the lower bar at 0:28.16. Allow ±0.09 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing25"
+          ],
+          "value": 0.53,
+          "unit": "s"
         }
       ],
       "cost": [
@@ -759,7 +768,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 2
+          }
+        ]
       }
     },
     {

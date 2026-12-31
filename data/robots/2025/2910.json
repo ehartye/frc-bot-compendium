@@ -569,6 +569,18 @@
       "title": "Constants.java L214-L216 (2025CompetitionRobot-Public)",
       "publisher": "FRCTeam2910",
       "read": "2026-12-29"
+    },
+    "action51": {
+      "title": "2910 Jack in the Bot | B-Roll Bonus Clean Match Video | Newton M7 · One-bolt arm",
+      "url": "https://www.youtube.com/watch?v=OcYb_mau730&t=113s",
+      "publisher": "FUN Robotics Network",
+      "read": "2026-12-31"
+    },
+    "action52": {
+      "title": "2910 Jack in the Bot | B-Roll Bonus Clean Match Video | Newton M7 · One-bolt arm",
+      "url": "https://www.youtube.com/watch?v=OcYb_mau730&t=115s",
+      "publisher": "FUN Robotics Network",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -2080,6 +2092,24 @@
           "src": [
             "s78"
           ]
+        },
+        {
+          "text": "About 0.4 s of playback. In the red 2910 approach, the loaded arm begins swinging down from upright at 1:55.77 and it holds its incline at the reef at 1:56.17. Allow ±0.12 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action51"
+          ],
+          "value": 0.4,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.27 s of playback. The extended arm on red 2910 starts shortening beside the lower branches at 1:57.00 and the head folds to bumper height before the robot leaves the view at 1:57.27. Allow ±0.09 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action52"
+          ],
+          "value": 0.27,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -2127,7 +2157,17 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-deploy-time",
+            "fact": 5
+          },
+          {
+            "id": "playback-retract-time",
+            "fact": 6
+          }
+        ]
       }
     }
   ],
