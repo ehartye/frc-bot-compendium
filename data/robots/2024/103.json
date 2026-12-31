@@ -41,6 +41,12 @@
       "title": "Constants.java L30-L32 (2024-Robot)",
       "publisher": "Cybersonics",
       "read": "2026-12-29"
+    },
+    "timing6": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Qualification 78 - 2024 FIRST Championship - Daly Division sponsored by Qualcomm · Opening shot",
+      "url": "https://www.youtube.com/watch?v=CFmEF6SYsHw&t=6s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -456,6 +462,51 @@
           ]
         }
       }
+    },
+    {
+      "name": "Opening shot",
+      "type": "Note launcher",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "note"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "The yellow-topped red 103 sends the orange note up and right in the speaker view. The clock covers the visible release only.",
+          "basis": "observer",
+          "src": [
+            "timing6"
+          ]
+        },
+        {
+          "text": "About 0.13 s of playback. The note starts sliding up the angled chute at 0:07.54 and a gap opens between its trailing edge and the chute at 0:07.67. Allow ±0.07 s for frame choice and edge visibility.",
+          "value": 0.13,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing6"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The uninterrupted view shows the action and its landmarks. It does not establish repeatability or operating speed."
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
+            "fact": 1
+          }
+        ]
+      }
     }
   ],
   "decisions": [
@@ -509,6 +560,13 @@
         "format": "web page",
         "state": "listed",
         "src": "s5"
+      },
+      {
+        "what": "Qualification 78 - 2024 FIRST Championship - Daly Division sponsored by Qualcomm · Opening shot",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=CFmEF6SYsHw&t=6s",
+        "state": "opened",
+        "src": "timing6"
       }
     ],
     "documents": [],

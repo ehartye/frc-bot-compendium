@@ -143,6 +143,12 @@
       "url": "https://www.chiefdelphi.com/t/463590/30",
       "publisher": "chiefdelphi.com",
       "read": "2026-11-25"
+    },
+    "timing8": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Qualification 37 - 2024 FIRST Championship - Newton Division sponsored by Medtronic · Speaker withdrawal",
+      "url": "https://www.youtube.com/watch?v=Fxur0juooxw&t=8s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -673,6 +679,49 @@
           ]
         }
       }
+    },
+    {
+      "name": "Speaker withdrawal",
+      "type": "Drive base",
+      "does": [
+        "drive"
+      ],
+      "pieces": [],
+      "serves": [],
+      "facts": [
+        {
+          "text": "In the upper left view the dark tilted shooter identifies the far blue partner beside the white wedge. Follow the bumper after the note leaves.",
+          "basis": "observer",
+          "src": [
+            "timing8"
+          ]
+        },
+        {
+          "text": "About 0.33 s of playback. The 1323 bumper starts backing from the speaker at 0:09.81 and the white wedge and bumper separate with carpet visible between them at 0:10.14. Allow ±0.1 s for frame choice and edge visibility.",
+          "value": 0.33,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing8"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The uninterrupted view shows the action and its landmarks. It does not establish repeatability or operating speed."
+        },
+        "metrics": [
+          {
+            "id": "playback-clearance-time",
+            "fact": 1
+          }
+        ]
+      }
     }
   ],
   "decisions": [
@@ -750,6 +799,13 @@
         "src": "s3",
         "kind": "robot-photo",
         "hero": true
+      },
+      {
+        "what": "Qualification 37 - 2024 FIRST Championship - Newton Division sponsored by Medtronic · Speaker withdrawal",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=Fxur0juooxw&t=8s",
+        "state": "opened",
+        "src": "timing8"
       }
     ],
     "documents": [],

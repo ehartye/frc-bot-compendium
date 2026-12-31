@@ -41,6 +41,12 @@
       "url": "https://www.chiefdelphi.com/t/457510/9",
       "publisher": "chiefdelphi.com",
       "read": "2026-11-25"
+    },
+    "timing8": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Qualification 123 - 2024 FIRST Championship - Johnson Division sponsored by Gene Haas Foundation · Speaker withdrawal",
+      "url": "https://www.youtube.com/watch?v=5Up4wVfukVw&t=8s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -653,6 +659,49 @@
           ]
         }
       }
+    },
+    {
+      "name": "Speaker withdrawal",
+      "type": "Drive base",
+      "does": [
+        "drive"
+      ],
+      "pieces": [],
+      "serves": [],
+      "facts": [
+        {
+          "text": "The far red partner with bright green sides backs left behind 2642. Use the upper view to see the chassis leave the far edge of the speaker.",
+          "basis": "observer",
+          "src": [
+            "timing8"
+          ]
+        },
+        {
+          "text": "About 0.27 s of playback. The 1796 bumper starts backing from the speaker at 0:09.44 and the leading face is inside the outline of the stage upright in the upper view at 0:09.71. Allow ±0.12 s for frame choice and edge visibility.",
+          "value": 0.27,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing8"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The uninterrupted view shows the action and its landmarks. It does not establish repeatability or operating speed."
+        },
+        "metrics": [
+          {
+            "id": "playback-clearance-time",
+            "fact": 1
+          }
+        ]
+      }
     }
   ],
   "decisions": [
@@ -736,6 +785,13 @@
         "state": "opened",
         "src": "s3",
         "kind": "mechanism"
+      },
+      {
+        "what": "Qualification 123 - 2024 FIRST Championship - Johnson Division sponsored by Gene Haas Foundation · Speaker withdrawal",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=5Up4wVfukVw&t=8s",
+        "state": "opened",
+        "src": "timing8"
       }
     ],
     "documents": [],
