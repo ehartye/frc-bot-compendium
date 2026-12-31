@@ -47,7 +47,7 @@ PERFORMANCE = {
     "roller-angular-speed": ("rad/s", {"rad/s": 1}),
     "intake-peak-torque-current": ("A", {"A": 1}),
     **{key: ("s", {"s": 1, "ms": .001}) for key in (
-        "playback-climb-time", "playback-deploy-time", "playback-shot-gap", "playback-crossing-time",
+        "playback-climb-time", "playback-deploy-time", "playback-shot-gap", "playback-crossing-time", "playback-ascent-time",
         "playback-lift-time", "playback-clearance-time", "playback-descent-time", "playback-release-time",
         "playback-transfer-time", "position-95-time", "climb-time",
         "deploy-time", "rotation-time",
@@ -124,6 +124,7 @@ def requirements(args):
             "drive-ramp-command": "Configured output ramp duration. Check controller mode and span. Loaded acceleration is unknown.",
             "playback-lift-time": "Playback seconds only. Match direction, payload and stroke endpoints. Check retiming and frame uncertainty.",
             "playback-release-time": "Playback seconds only. Check first relative motion, separation and frame uncertainty. Excludes flight.",
+            "playback-ascent-time": "Playback seconds only. Match obstacle, approach and crest landmark. Excludes descent.",
             "playback-crossing-time": "Playback seconds only. Match obstacle and pitch landmarks. Check approach speed and perspective.",
             "playback-clearance-time": "Playback seconds only. Match withdrawal and separation landmarks. Check perspective and retiming.",
             "playback-descent-time": "Playback seconds only. Match platform height, pitch and leveling landmarks. Check perspective and retiming.",

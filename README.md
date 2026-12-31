@@ -402,6 +402,7 @@ Use the first ID in each row for `motion performance`. Additional `-min` and `-m
 | `playback-lift-time` | s | s, ms | Playback seconds from first visible loaded lift motion to the next stop or placement in one shot. Match payload, direction and stroke endpoints. |
 | `playback-release-time` | s | s, ms | Playback seconds from first visible piece motion relative to its holder to visible separation in one shot. Excludes approach, tool positioning and flight. |
 | `playback-descent-time` | s | s, ms | Playback seconds from first visible forward pitch off a platform to chassis leveling in one shot. Match platform height and landmarks. |
+| `playback-ascent-time` | s | s, ms | Playback seconds from first visible upward pitch against an obstacle to the stated crest landmark in one shot. Match obstacle and approach. Excludes descent. |
 | `playback-crossing-time` | s | s, ms | Playback seconds from first visible chassis pitch on an obstacle through return to level beyond it in one shot. Match obstacle and direction. |
 | `playback-clearance-time` | s | s, ms | Playback seconds from first visible chassis withdrawal at a scoring interface to stated separation in one shot. Match separation landmarks. |
 | `playback-shot-gap` | s | s, ms | Playback seconds between successive visible projectiles at a common landmark. Editing or slow motion can change this interval. |
