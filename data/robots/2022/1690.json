@@ -281,6 +281,12 @@
       "title": "FRC team 1690 Orbit 2022 robot reveal - \"PARKER\" · Clutch intake",
       "url": "https://www.youtube.com/watch?v=9s7zUlTgnDc&t=72s",
       "read": "2026-12-30"
+    },
+    "review46": {
+      "title": "QM26 (2022-04-30) · Truss reactor climber",
+      "url": "https://www.youtube.com/watch?v=7jxxmzWwlZY&t=145s",
+      "publisher": "Orbit Archive",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -1051,6 +1057,15 @@
           "src": [
             "s37"
           ]
+        },
+        {
+          "text": "About 3.12 s of playback. The right end of the red 1690 bumper starts lifting near the orange tape beside 695 at 2:27.53 and the chassis reaches the first high point of its swing at 2:30.65. Allow ±0.19 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review46"
+          ],
+          "value": 3.12,
+          "unit": "s"
         }
       ],
       "cost": [
@@ -1092,7 +1107,13 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 3
+          }
+        ]
       }
     },
     {

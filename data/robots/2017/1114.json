@@ -41,6 +41,12 @@
       "url": "https://www.youtube.com/watch?v=McBSkc-mtXg&t=135s",
       "publisher": "Darwin Division",
       "read": "2026-12-30"
+    },
+    "review6": {
+      "title": "2017 ONTO1 SF3 (2020-03-25) · Climb shaft",
+      "url": "https://www.youtube.com/watch?v=NwnvXdT-Ha8&t=128s",
+      "publisher": "WFN",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -364,6 +370,15 @@
           "src": [
             "s5"
           ]
+        },
+        {
+          "text": "About 1.0 s of playback. The red 1114 bumper starts rising as the clear hopper tilts toward the Ryerson airship at 2:10.53 and the front corner clears the nearby yellow balls and pauses at 2:11.53. Allow ±0.18 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review6"
+          ],
+          "value": 1.0,
+          "unit": "s"
         }
       ],
       "pieces": [],
@@ -424,7 +439,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 2
+          }
+        ]
       }
     },
     {
