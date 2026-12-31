@@ -2,6 +2,19 @@
 
 Start with the [request fields](../../README.md#compare-a-task-and-size-a-candidate). For each [shooter](shooter.json), [intake](intake.json), [arm](arm.json), [elevator](elevator.json), [climber](climber.json), [drive](drive.json) or [turret](turret.json) example, run `python -B tools/discovery.py fit --json < docs/fit/NAME.json` from the repository root. Replace NAME with the mechanism. Reports echo the input. Keep candidate assumptions and reports private.
 
+## Filter value evidence
+
+Pass a request like this to `python -B tools/discovery.py fit --json` on standard input.
+
+```json
+{"schema":"design-fit/v1","mechanism":"intake","before":2026,
+ "task":{"shape":"torus"},"evidence":"observed","evidence_metrics":["playback-feed-time"]}
+```
+
+This asks for an intake handling a ring with a timed feed on the same mechanism. Inspect `matches[].value_evidence` for facts and citations. A feed time alone cannot establish pickup speed. With just [`evidence`](../../README.md#filter-individual-values), any qualifying Workbench measurement on the mechanism suffices. Add `evidence_metrics` to require every listed metric. Use distinct base IDs, such as `shot-distance` for an interval. Multiple CAD spans require the same archive, member, locator and frame. Omit both fields for the original search.
+
+The score still compares the task. Each mapped performance field uses only qualifying samples, even when it is outside the list. Missing fields earn zero. Piece properties, season context and model calculations keep their original meaning. Zero matches leave the envelope available. The filter alone never guarantees a task match or simultaneous performance.
+
 ## Read a result
 
 The shooter and intake examples explore one synthetic task before 2026. They ask about a 152.4 mm sphere of 0.3 kg, a 3 m/s approach, 4 m range, 2 m rise and 3 shots/s. The launch comparison ranks [2022 team 27](../../data/robots/2022/27.json) first. Five of seven fields can be compared. Its spherical cargo matches shape. [Season specifications](../../data/seasons/2022.json) give 241.3 mm diameter and approximately 0.27 kg. The diameter is outside the 30 mm tolerance. The reported 0.3048–4.8768 m interval covers 4 m, while the reported 2/s is outside the 0.3/s tolerance. Neither release-relative rise nor approach speed is established. The score is about 0.355.

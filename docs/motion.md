@@ -2,6 +2,12 @@
 
 Use Python 3.14 or newer from this checkout. The search reads the cited records offline. Begin with the input you actually know. Try the examples below with `--limit 1` for a short list or `--json` for structured results. Each limit applies per group.
 
+## Filter the values
+
+Run `python -B tools/discovery.py motion launch --range-m 3 --evidence reported --json`. Use [one value origin](../README.md#filter-individual-values) or omit the flag for all values. The standalone `tools/motion.py` accepts the same option. In an Agent FRC 0.228.0 or newer launch or lift request, add `"evidence":"reported"` alongside `"motion"`.
+
+Filtered results echo `request.evidence`. Each sample in `reported` carries its own `evidence`, even when the origin is a command or estimate. The separate `evidence.grade` describes the mechanism. Every requested metric needs at least one eligible sample. Requiring both range and speed can leave no precedents even when range alone matches. Check original trial conditions. A matching endpoint remains a bound, and a model can still run without historical matches.
+
 ## Connect a preliminary design
 
 Set `FRC_EXAMPLE_PROVIDER` in the agent environment to the absolute path of this checkout’s `tools/discovery.py`. This authorizes executing Python code, so use a checkout you trust. No database build is required for motion. The separate conceptual search still needs its index.

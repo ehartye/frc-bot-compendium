@@ -31,7 +31,9 @@ Try **Arm response** with **Observed**. Open the source and ask what happened be
 
 For a mixed example, search **Drive speed** at 4.8 m/s with zero tolerance and include all grades. Team 341 in 2025 gave a test speed at 10.9 V and a separate maximum of 19.4 ft/s. **Reported result** keeps the test speed. Switch to **Unverified** to inspect the maximum. The test comment leaves load and method open.
 
-**All values** is the default. The filter applies to each requested metric before ranking. A missing companion can leave a partial match. Pins keep their context in **Compare**. **Export study** saves the filter. An Agent FRC copy searches all value types, including commands and estimates.
+**All values** is the default. The filter applies to each requested metric before ranking. With a specific origin, every requested metric needs a qualifying value. Without an origin, a missing companion can leave a partial match. Pins keep their context in **Compare**.
+
+**Export study** and **Export for Agent FRC** keep `filters.evidence`. **Save fit JSON** and both study exports bind the origin and selected metrics to [the fit request](fit/README.md#filter-value-evidence) as `evidence` and `evidence_metrics`. A primary-axis copy binds only that axis. Fit compares Define requirements, so Research targets, source filters and pins stay separate. When opening a fit request alone, check **Design evidence** under Research. Clear it explicitly to change scope. Changing the origin or required metrics after selection requires a new conceptual review.
 
 ### Inspect a historical layout
 
@@ -85,7 +87,7 @@ For a synthetic Shooter exercise set Before year to 2026 and keep the 4 m range,
 
 Changing the cutoff, grades, task or hardware can clear the choice, rationale, plan, trial notes, risks and shortlist. Review the impact before applying. **Cancel** returns to the applied study. **Export then apply** downloads that study before changing it. Import the file to recover it. Recorded observations keep their original conditions. Pins excluded by grade or cutoff are context only. The shortlist travels privately by full inputs. Copy link omits it and any conceptual revision.
 
-Before browser-first or agent-first exchange, run `node scripts/design-fit.mjs capabilities` in the trusted plugin. Use [Agent FRC 0.216.0 or later](https://github.com/ehartye/agent-frc/blob/main/docs/design-fit.md#decision-handoff) with guided-project/v1, concept-revision, shortlist, template and recover. Check plugin.json if unavailable. Version 0.205.0 lacks guided exchange and 0.215.0 lacks revision binding. Keep the exact conceptual report, generate `template selected.json`, revise both scalar and grid, and import the tuned preliminary study with selected.json. A different scope requires a fresh concept. For legacy files verify both decisions manually before `recover tuned.json selected.json`.
+Before browser-first or agent-first exchange, run `node scripts/design-fit.mjs capabilities` in the trusted plugin. Use [Agent FRC 0.216.0 or later](https://github.com/ehartye/agent-frc/blob/main/docs/design-fit.md#decision-handoff) with guided-project/v1, concept-revision, shortlist, template and recover. Filtered studies require `value-evidence` from 0.228.0 or newer. Check plugin.json if unavailable. Version 0.205.0 lacks guided exchange and 0.215.0 lacks revision binding. Keep the exact conceptual report, generate `template selected.json`, revise both scalar and grid, and import the tuned preliminary study with selected.json. A different scope requires a fresh concept. For legacy files verify both decisions manually before `recover tuned.json selected.json`.
 
 ## Guided hardware search
 

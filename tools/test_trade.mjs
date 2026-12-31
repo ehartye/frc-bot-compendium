@@ -12,7 +12,8 @@ import {checkChoices,choiceName,parseSheet} from '../site/workbench/choices.mjs'
   const row={id:'2025-1/shooter',season:2025,grade:'A',observations:{
     'shot-distance':[sample(3,'command'),sample(2,'observed','observer'),sample(5)],
     'launch-angle':[sample(45,'estimate')]}};
-  const db={presets:{shooter:{}},numeric:['distance_m'],text:[],rows:[row],metrics:{'shot-distance':{}}};
+  const db={presets:{shooter:{}},numeric:['distance_m'],text:[],rows:[row],
+    metrics:{'shot-distance':{},'launch-angle':{},'launch-speed':{}}};
   const band={metric:'shot-distance',target:3,margin:0};
   const load=filters=>restore({schema:'workbench/v1',scenario,pins:[row.id],filters},db);
   const search=extra=>ranked(load({...band,...extra}),db);
@@ -24,8 +25,17 @@ import {checkChoices,choiceName,parseSheet} from '../site/workbench/choices.mjs'
   const filters={...band,evidence:'command',extra:{'launch-angle':{target:45,margin:1}}};
   const study=load(filters);
   assert.deepEqual(restore(JSON.parse(JSON.stringify(study)),db),study);
-  assert.equal(search(filters)[0].status,'Partial');
-  assert.equal(search(filters)[0].trials[1].status,'Unknown');
+  assert.deepEqual(study.scenario.evidence_metrics,['shot-distance','launch-angle']);
+  assert.equal(search(filters).length,0);
+  const missing={extra:{'launch-speed':{target:7,margin:0}}};
+  assert.equal(search(missing)[0].status,'Partial');
+  assert.equal(search(missing)[0].trials[1].status,'Unknown');
+  assert.equal(search({...missing,evidence:'command'}).length,0);
+  row.observations['launch-angle'].push(sample(44,'command'));
+  const joined=search(filters)[0];
+  assert.equal(joined.status,'Near');
+  assert.deepEqual(joined.trials.map(t=>t.rows.map(o=>o.evidence)),[['command'],['command']]);
+  assert.throws(()=>restore({...study,scenario:{...study.scenario,evidence_metrics:['shot-distance']}},db));
   assert.equal(search({})[0].rows.length,3);
   for (const evidence of ['constructor','',null,['observed']]) assert.throws(()=>load({...band,evidence}));
   assert.throws(()=>load({evidence:'observed'}));
