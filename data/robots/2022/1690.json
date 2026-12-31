@@ -293,6 +293,42 @@
       "title": "FRC team 1690 Orbit 2022 robot reveal - \"PARKER\" · Shooter and hood",
       "url": "https://www.youtube.com/watch?v=9s7zUlTgnDc&t=71s",
       "read": "2026-12-31"
+    },
+    "control48": {
+      "title": "Orbit software session · 2022 simulation question (post 11)",
+      "url": "https://www.chiefdelphi.com/t/467814/11",
+      "publisher": "Chief Delphi",
+      "read": "2026-12-31"
+    },
+    "control49": {
+      "title": "Orbit software session · numerical method clarification (post 19)",
+      "url": "https://www.chiefdelphi.com/t/467814/19",
+      "publisher": "Chief Delphi",
+      "read": "2026-12-31"
+    },
+    "control50": {
+      "title": "Orbit software session · Orbit explains integration (post 20)",
+      "url": "https://www.chiefdelphi.com/t/467814/20",
+      "publisher": "Chief Delphi",
+      "read": "2026-12-31"
+    },
+    "control51": {
+      "title": "Orbit software session · integration step question (post 27)",
+      "url": "https://www.chiefdelphi.com/t/467814/27",
+      "publisher": "Chief Delphi",
+      "read": "2026-12-31"
+    },
+    "control52": {
+      "title": "Orbit software session · Orbit estimates the step (post 28)",
+      "url": "https://www.chiefdelphi.com/t/467814/28",
+      "publisher": "Chief Delphi",
+      "read": "2026-12-31"
+    },
+    "control53": {
+      "title": "Orbit software session · Orbit verifies the step (post 30)",
+      "url": "https://www.chiefdelphi.com/t/467814/30",
+      "publisher": "Chief Delphi",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -1013,6 +1049,21 @@
           "src": [
             "s11"
           ]
+        },
+        {
+          "text": "Orbit confirmed this integration step for its offline 2022 ball flight simulation in a 2024 follow-up. The robot evaluated fitted polynomials. The step describes simulated time and gives no execution time or hit rate.",
+          "basis": "team",
+          "src": [
+            "control48",
+            "control49",
+            "control50",
+            "control51",
+            "control52",
+            "control53",
+            "s11"
+          ],
+          "value": 0.01,
+          "unit": "s"
         }
       ],
       "design_types": [],
@@ -1047,7 +1098,13 @@
           "facts": [
             5
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "shot-simulation-step",
+            "fact": 6
+          }
+        ]
       }
     },
     {

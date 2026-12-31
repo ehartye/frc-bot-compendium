@@ -43,7 +43,7 @@ Python 3.14 or newer, standard library only.
 
 To compare [controller and sensor evidence](docs/controller-evidence.md), try **alignment tolerance** at **0.0254 m** with zero margin in Research. Team 604’s 2025 scoring command uses that setting for Y and 0.0381 m for X in the target frame. **Scoring success** shows a different result for the same mechanism. The team reported 547 successes in 549 attempts at levels two through four across two events. That count includes the entire scoring sequence.
 
-**Setting** labels a configured threshold, timing or limit. **Allowance** describes what the task permits. **Reported** identifies a result or estimate from the source. Read the cited conditions before comparing two rows. A controller can signal completion even when its position estimate is wrong.
+**Setting** labels a configured threshold, timing or limit. **Allowance** describes what the task permits. **Log criterion** marks an offline rule for analyzing telemetry. **Simulation** identifies a model input or output. **Reported** identifies a result or estimate from the source. Read the cited conditions before comparing two rows. A controller can signal completion even when its position estimate is wrong.
 
 Open the [workbench on GitHub Pages](https://ehartye.github.io/frc-bot-compendium/workbench/) or serve the same files locally from the repository root.
 
@@ -210,7 +210,7 @@ python tools/discovery.py motion launch --range-m 4 --range-tol-m 0.5 --shape sp
 python tools/discovery.py motion lift --travel-m 1.05 --travel-tol-m 0.05 --time-s 0.4 --time-tol-s 0.05 --before 2026
 ```
 
-The position query finds two arm responses within the requested window and a third that took 0.583 s. See [how to measure motion](docs/measurements.md) for the log replay. The release query finds two 0.24 s samples on 2024 team 1690’s shooter. The ±0.01 s search margin filters stored values. Each clip has ±0.08 s of frame and perspective uncertainty. Browse [2017–2022](docs/classic-motion.md) and [2023–2026](docs/modern-motion.md) for more examples. Video timing uses playback seconds. Launcher simulations stay outside measured performance search.
+The position query finds two arm responses within the requested window and a third that took 0.583 s. See [how to measure motion](docs/measurements.md) for the log replay. The release query finds two 0.24 s samples on 2024 team 1690’s shooter. The ±0.01 s search margin filters stored values. Each clip has ±0.08 s of frame and perspective uncertainty. Browse [2017–2022](docs/classic-motion.md) and [2023–2026](docs/modern-motion.md) for more examples. Video timing uses playback seconds. Use the separate `simulated-*` metrics for the shot map example. They do not contribute to measured launch metrics.
 
 Add `--json` for a structured report. See [preliminary design setup, trajectory constraints, lift and performance examples](docs/motion.md). The optional [private CAD and silhouette pilot](docs/similarity.md) retrieved fewer functionally relevant mechanisms than text. Treat shape matches as leads.
 
@@ -406,6 +406,23 @@ Use the first ID in each row for `motion performance`. Additional `-min` and `-m
 | `deploy-time` | s | s, ms | Time to deploy a mechanism to the stated position. |
 | `extension-time` | s | s, ms | Reported stroke time or upper bound. Use lift search to require travel too. |
 | `localization-error` | m | m, ft, in, cm, mm | Reported position error or accuracy allowance. Match pose, reference and error statistic. |
+| `ekf-prediction-cutoff` | s | s, ms | Elapsed time at which the extended Kalman filter skips prediction. Check whether correction still runs. |
+| `current-update-rate` | Hz | Hz | Requested motor current signal update rate. A trace is needed to verify sample timing and gaps. |
+| `simulated-launch-angle` | deg | deg, degrees | Optimal ball launch angle in one simulated shot. Check model inputs before comparing with field data. |
+| `simulated-launch-speed` | m/s | m/s, ft/s | Optimal ball launch speed in one simulated shot. Check model inputs before comparing with field data. |
+| `simulated-flight-time` | s | s, ms | Ball flight time at the optimum in one simulated shot. Check model inputs before comparing with field data. |
+| `simulated-speed-margin` | m/s | m/s, ft/s | Speed margin in either direction at the optimal launch angle in one simulated shot. Check model inputs before comparing with field data. |
+| `simulated-angle-decrease` | deg | deg, degrees | Permitted decrease in launch angle at the optimal speed in one simulated shot. Check model inputs before comparing with field data. |
+| `simulated-angle-increase` | deg | deg, degrees | Permitted increase in launch angle at the optimal speed in one simulated shot. Check model inputs before comparing with field data. |
+| `shot-simulation-step` | s | s, ms | Time increment for offline trajectory integration. Wall-clock computation and ball flight times are separate quantities. |
+| `shot-window-energy` | kJ | kJ, J | Motor energy summed across the logged shooting windows. Compare counts, durations and channels. |
+| `shot-flywheel-share` | % | % | Flywheel share of the combined flywheel, feeder and hopper motor energy during shooting windows. |
+| `shot-feeder-share` | % | % | Feeder share of the combined flywheel, feeder and hopper motor energy during shooting windows. |
+| `shot-hopper-share` | % | % | Hopper share of the combined flywheel, feeder and hopper motor energy during shooting windows. |
+| `shuttling-energy-increase` | % | % | Increase in mean motor energy per shuttling window relative to scoring. Window length and ball count can differ. |
+| `log-heading-tolerance` | deg | deg, degrees, rad | Heading error threshold used to time alignment in a recorded log. Actual latency remains unknown. |
+| `log-shoot-window-cutoff` | s | s, ms | Shortest completed shooting window retained for log analysis. Check how the script handles an unfinished window. |
+| `camera-startup-wait` | s | s, ms | Programmed delay before camera discovery. Time to first frame and streaming latency require measurements. |
 | `alignment-tolerance` | m | m, ft, in, cm, mm | Controller position tolerance. Match the axis or radial distance, frame and stage. Actual error requires measurement. |
 | `heading-tolerance` | deg | deg, degrees, rad | Chassis heading tolerance setting. Check the sign convention and other release conditions. Actual yaw error is unknown. |
 | `alignment-dwell` | s | s, ms | Required time in the alignment window. Check which axes and mechanisms restart the timer. Approach time is excluded. |

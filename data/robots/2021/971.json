@@ -41,6 +41,54 @@
       "title": "Q42   Chezy Champs 2021 · Opening volley",
       "url": "https://www.youtube.com/watch?v=-anN-TDVbgk&t=6s",
       "read": "2026-12-30"
+    },
+    "control6": {
+      "title": "971 · hybrid_ekf.h L168",
+      "url": "https://github.com/frc971/971-Robot-Code/blob/3840ada0ed8795865785bc98aa40827d6e5aefc5/frc971/control_loops/drivetrain/hybrid_ekf.h#L168",
+      "publisher": "Team 971",
+      "read": "2026-12-31"
+    },
+    "control7": {
+      "title": "971 · hybrid_ekf.h L566-L579",
+      "url": "https://github.com/frc971/971-Robot-Code/blob/3840ada0ed8795865785bc98aa40827d6e5aefc5/frc971/control_loops/drivetrain/hybrid_ekf.h#L566-L579",
+      "publisher": "Team 971",
+      "read": "2026-12-31"
+    },
+    "control8": {
+      "title": "971 · hybrid_ekf.h L679-L683",
+      "url": "https://github.com/frc971/971-Robot-Code/blob/3840ada0ed8795865785bc98aa40827d6e5aefc5/frc971/control_loops/drivetrain/hybrid_ekf.h#L679-L683",
+      "publisher": "Team 971",
+      "read": "2026-12-31"
+    },
+    "control9": {
+      "title": "971 · localizer.cc L73-L76",
+      "url": "https://github.com/frc971/971-Robot-Code/blob/3840ada0ed8795865785bc98aa40827d6e5aefc5/y2020/control_loops/drivetrain/localizer.cc#L73-L76",
+      "publisher": "Team 971",
+      "read": "2026-12-31"
+    },
+    "control10": {
+      "title": "971 · localizer.cc L139-L150",
+      "url": "https://github.com/frc971/971-Robot-Code/blob/3840ada0ed8795865785bc98aa40827d6e5aefc5/y2020/control_loops/drivetrain/localizer.cc#L139-L150",
+      "publisher": "Team 971",
+      "read": "2026-12-31"
+    },
+    "control11": {
+      "title": "971 · localizer.h L30-L32",
+      "url": "https://github.com/frc971/971-Robot-Code/blob/3840ada0ed8795865785bc98aa40827d6e5aefc5/y2020/control_loops/drivetrain/localizer.h#L30-L32",
+      "publisher": "Team 971",
+      "read": "2026-12-31"
+    },
+    "control12": {
+      "title": "971 · drivetrain_main.cc L15-L21",
+      "url": "https://github.com/frc971/971-Robot-Code/blob/3840ada0ed8795865785bc98aa40827d6e5aefc5/y2020/control_loops/drivetrain/drivetrain_main.cc#L15-L21",
+      "publisher": "Team 971",
+      "read": "2026-12-31"
+    },
+    "control13": {
+      "title": "971 · April 4, 2021 final AutoNav splines",
+      "url": "https://github.com/frc971/971-Robot-Code/commit/3840ada0ed8795865785bc98aa40827d6e5aefc5",
+      "publisher": "Team 971",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -132,6 +180,22 @@
           "src": [
             "s3"
           ]
+        },
+        {
+          "text": "In the April 2021 AutoNav revision, the extended Kalman filter skips prediction when the gap between observations equals or exceeds this cutoff or is zero. Measurement correction still runs. The localizer disables acceleration input to prediction. Actual timing and pose error remain unknown.",
+          "basis": "team",
+          "src": [
+            "control6",
+            "control7",
+            "control8",
+            "control9",
+            "control10",
+            "control11",
+            "control12",
+            "control13"
+          ],
+          "value": 20,
+          "unit": "ms"
         }
       ],
       "pieces": [],
@@ -216,7 +280,13 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "ekf-prediction-cutoff",
+            "fact": 1
+          }
+        ]
       }
     },
     {

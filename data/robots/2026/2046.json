@@ -119,6 +119,12 @@
       "url": "https://github.com/bear-metal-2046/robot-2026/blob/ef8e30c78d67df11b230cfce70db41a8ccf46436/src/main/java/org/tahomarobotics/robot/vision/VisionSubsystem.java#L140-L163",
       "publisher": "Team 2046",
       "read": "2026-12-31"
+    },
+    "control19": {
+      "title": "bear-metal-2046/robot-2026 · ShooterSubsystem.java lines 121–155",
+      "url": "https://github.com/bear-metal-2046/robot-2026/blob/ef8e30c78d67df11b230cfce70db41a8ccf46436/src/main/java/org/tahomarobotics/robot/shooter/ShooterSubsystem.java#L121-L155",
+      "publisher": "Team 2046",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -1910,6 +1916,15 @@
             "s15",
             "s16"
           ]
+        },
+        {
+          "text": "The Einstein release requests this update rate for supply current on three shooter motors and the hood motor. The team links the setting to CTRE Hoot log resolution. Actual sample intervals and command durations remain unknown.",
+          "basis": "team",
+          "src": [
+            "control19"
+          ],
+          "value": 50,
+          "unit": "Hz"
         }
       ],
       "design_types": [],
@@ -1920,7 +1935,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "current-update-rate",
+            "fact": 3
+          }
+        ]
       }
     },
     {

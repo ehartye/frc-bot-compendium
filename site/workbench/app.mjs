@@ -509,6 +509,8 @@ function observation(parent,o,unit,band,row) {
   const category = cad ? "CAD inference" : o.fact.basis === "inference" ? "Calculated or inferred" :
     db.metrics[o.metric]?.category === "Setting" ? "Setting · "+basis[o.fact.basis] :
     db.metrics[o.metric]?.category === "Allowance" ? "Allowance · "+basis[o.fact.basis] :
+    db.metrics[o.metric]?.category === "Log criterion" ? "Log criterion · "+basis[o.fact.basis] :
+    db.metrics[o.metric]?.category === "Simulation" ? "Simulation · "+basis[o.fact.basis] :
     measured ? "Measured · "+basis[o.fact.basis] : basis[o.fact.basis];
   const line = el(parent,"p");
   el(line,"strong",category+" · "+(o.approximate ? "≈ " : "")+fmt(o.value_si_or_deg)+" "+unit+
