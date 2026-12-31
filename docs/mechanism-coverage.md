@@ -1,6 +1,6 @@
 # Mechanism coverage from recordings and team reports
 
-**Follow-up.** The [controller and sensor review](controller-evidence.md) added 72 searchable values on 37 of the 56 controls gaps below. Five mechanisms have team-reported outcomes. The tables on this page preserve the earlier baseline.
+**Follow-up.** The [controller and sensor review](controller-evidence.md) and archive follow-up added 89 searchable values on 43 of the 56 controls gaps below. The second pass contributed five team-reported energy results, three settings, two log analysis criteria and seven simulation values on six mechanisms. Six mechanisms have team-reported outcomes. The tables on this page preserve the earlier baseline.
 
 **110 of 373 previously unmeasured mechanisms now appear in default performance search.** Frame review supplied 124 playback intervals on 84 mechanisms. Indexing quantitative team reports supplied 44 values on 28 mechanisms. Two entries have both kinds of evidence, `2024-1690/shooter` and `2025-254/elevator`. The index below gives the reason each of the remaining 263 entries is still unmeasured.
 
