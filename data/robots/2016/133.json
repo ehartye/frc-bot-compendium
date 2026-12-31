@@ -29,6 +29,12 @@
       "url": "https://www.youtube.com/watch?v=IWlHJCjMaaY&t=4s",
       "publisher": "FRC 5254: HYPE",
       "read": "2026-12-30"
+    },
+    "motion1": {
+      "title": "SF1M1 - 2016 Indiana Robotics Invitational",
+      "url": "https://www.youtube.com/watch?v=IWlHJCjMaaY&t=64s",
+      "publisher": "FRC 5254: HYPE",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -120,6 +126,52 @@
         "metrics": [
           {
             "id": "playback-crossing-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Boulder launch",
+      "type": "deck launcher",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "boulder"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The green underside and blue 133 bumper identify the stationary robot beyond midfield. Follow its boulder moving upward to the right, clear of the passing machine.",
+          "basis": "observer",
+          "src": [
+            "motion1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.1 s of playback. At 1:06.80 the ball starts rising from the deck. At 1:06.90 the ball clears the frame. Allow ±0.05 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "motion1"
+          ],
+          "value": 0.1,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match video shows the motion in a continuous view. Playback rate and repeatability are unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
             "fact": 1
           }
         ]

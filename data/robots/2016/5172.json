@@ -29,6 +29,18 @@
       "url": "https://www.youtube.com/watch?v=ERZoWFB3kK4&t=2s",
       "publisher": "FIRSTRoboticsCompetition",
       "read": "2026-12-30"
+    },
+    "motion1": {
+      "title": "POV- Minnesota State Championships 2016 Finals 2",
+      "url": "https://www.youtube.com/watch?v=335aqTPBVDY&t=75s",
+      "publisher": "FRC Team 5172 Gators",
+      "read": "2026-12-31"
+    },
+    "motion2": {
+      "title": "POV- Minnesota State Championships 2016 Finals 2",
+      "url": "https://www.youtube.com/watch?v=335aqTPBVDY&t=100s",
+      "publisher": "FRC Team 5172 Gators",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -122,6 +134,72 @@
           {
             "id": "playback-ascent-time",
             "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Guide return",
+      "type": "rotating ball guide",
+      "does": [
+        "position"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "In the Gators’ onboard finals view, use the green-lit upright and curved blue guide from the team photo. The roller swings from the right to face the camera while the chassis turns. Time only rotation in the onboard view.",
+          "basis": "observer",
+          "src": [
+            "motion1",
+            "s1",
+            "photo"
+          ]
+        },
+        {
+          "text": "About 1.1 s of playback. At 1:17.34 the guide begins turning inward from its side position. At 1:18.44 the roller faces the camera and the upright steadies near center. Allow ±0.15 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "motion1"
+          ],
+          "value": 1.1,
+          "unit": "s"
+        },
+        {
+          "text": "A boulder sits inside the same blue guide on 5172 during this return. Track the near roller against the onboard camera as a red opponent passes.",
+          "basis": "observer",
+          "src": [
+            "motion2",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 1.27 s of playback. At 1:42.70 the side-facing guide starts rotating inward. At 1:43.97 the roller steadies facing the camera. Allow ±0.16 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "motion2"
+          ],
+          "value": 1.27,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match video shows the motion in a continuous view. Playback rate and repeatability are unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-retract-time",
+            "fact": 1
+          },
+          {
+            "id": "playback-retract-time",
+            "fact": 3
           }
         ]
       }

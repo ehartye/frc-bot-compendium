@@ -29,6 +29,12 @@
       "url": "https://www.youtube.com/watch?v=DXS8h4Xynoc&t=93s",
       "publisher": "FIRSTRoboticsCompetition",
       "read": "2026-12-30"
+    },
+    "motion1": {
+      "title": "QF4M2   FIRST Championship   Galileo Subdivision",
+      "url": "https://www.youtube.com/watch?v=DXS8h4Xynoc&t=92s",
+      "publisher": "FIRSTRoboticsCompetition",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -120,6 +126,52 @@
         "metrics": [
           {
             "id": "playback-crossing-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Loaded arm deployment",
+      "type": "loaded pivoting frame",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "boulder"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Watch blue 558 beside the center stripe in the upper view. The right-hand linkage lifts a boulder against the frame before the crossing. Exclude initial carpet contact.",
+          "basis": "observer",
+          "src": [
+            "motion1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.8 s of playback. At 1:34.56 the outer assembly starts pivoting upward. At 1:35.36 the ball settles high against the inclined frame. Allow ±0.12 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "motion1"
+          ],
+          "value": 0.8,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match video shows the motion in a continuous view. Playback rate and repeatability are unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-deploy-time",
             "fact": 1
           }
         ]

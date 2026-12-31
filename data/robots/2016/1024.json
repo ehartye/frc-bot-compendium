@@ -29,6 +29,18 @@
       "url": "https://www.youtube.com/watch?v=k43JgcmpujM&t=5s",
       "publisher": "FRC 5254: HYPE",
       "read": "2026-12-30"
+    },
+    "motion1": {
+      "title": "QM99 - 2016 Indiana Robotics Invitational",
+      "url": "https://www.youtube.com/watch?v=YKXZ2bRqEkk&t=25s",
+      "publisher": "FRC 5254: HYPE",
+      "read": "2026-12-31"
+    },
+    "motion2": {
+      "title": "QM99 - 2016 Indiana Robotics Invitational",
+      "url": "https://www.youtube.com/watch?v=YKXZ2bRqEkk&t=26s",
+      "publisher": "FRC 5254: HYPE",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -111,6 +123,97 @@
         "metrics": [
           {
             "id": "playback-crossing-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Twin rod stow",
+      "type": "paired yellow rods",
+      "does": [
+        "position"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The twin yellow rods from the 1024 team photo fold down alongside the red machine, one disappearing before the other. Time both together.",
+          "basis": "observer",
+          "src": [
+            "motion1",
+            "s1",
+            "photo"
+          ]
+        },
+        {
+          "text": "About 0.67 s of playback. At 0:27.16 the near rod starts descending. At 0:27.83 the second rod settles at deck height. Allow ±0.1 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "motion1"
+          ],
+          "value": 0.67,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match video shows the motion in a continuous view. Playback rate and repeatability are unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-retract-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Boulder launch",
+      "type": "yellow throwing linkage",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "boulder"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "After the rods fold, the yellow linkage on red 1024 launches the ball toward the left tower.",
+          "basis": "observer",
+          "src": [
+            "motion2",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.14 s of playback. At 0:28.76 the ball begins rising from the chassis. At 0:28.90 the ball clears the yellow linkage. Allow ±0.06 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "motion2"
+          ],
+          "value": 0.14,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match video shows the motion in a continuous view. Playback rate and repeatability are unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
             "fact": 1
           }
         ]
