@@ -161,6 +161,18 @@
       "title": "Qualification 31 - FIRST Championship - FIRST Robotics Competition - Galileo Division · Loaded bump approach",
       "url": "https://www.youtube.com/watch?v=o-1cUdZYucI&t=8s",
       "read": "2026-12-30"
+    },
+    "motion1": {
+      "title": "Qualification 31 - FIRST Championship - FIRST Robotics Competition - Galileo Division",
+      "url": "https://www.youtube.com/watch?v=o-1cUdZYucI&t=10s",
+      "publisher": "FIRSTRoboticsCompetition",
+      "read": "2026-12-31"
+    },
+    "motion2": {
+      "title": "Qualification 31 - FIRST Championship - FIRST Robotics Competition - Galileo Division",
+      "url": "https://www.youtube.com/watch?v=o-1cUdZYucI&t=10s",
+      "publisher": "FIRSTRoboticsCompetition",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -677,6 +689,40 @@
           "src": [
             "s16"
           ]
+        },
+        {
+          "text": "In the lower left view, follow the white rail above blue 7769 as the cluster thins to individual launches. Ignore fuel bouncing in the foreground.",
+          "basis": "observer",
+          "src": [
+            "motion1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.08 s of playback. At 0:12.77 the first isolated ball clears the white rail. At 0:12.85 the next ball clears it. Allow ±0.03 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "motion1"
+          ],
+          "value": 0.08,
+          "unit": "s"
+        },
+        {
+          "text": "The same view of 7769 shows a longer pause before the next ball rises against the striped shirt.",
+          "basis": "observer",
+          "src": [
+            "motion2",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.13 s of playback. At 0:12.85 the second ball clears the rail. At 0:12.98 the third ball clears it. Allow ±0.03 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "motion2"
+          ],
+          "value": 0.13,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -702,7 +748,17 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-shot-gap",
+            "fact": 4
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 6
+          }
+        ]
       }
     },
     {

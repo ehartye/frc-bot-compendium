@@ -29,6 +29,18 @@
       "url": "https://www.youtube.com/watch?v=FaiUPX2uQHE&t=101s",
       "publisher": "New England FIRST",
       "read": "2026-12-30"
+    },
+    "stroke1": {
+      "title": "Q42   2015 Hartford District · Stack lift",
+      "url": "https://www.youtube.com/watch?v=FaiUPX2uQHE&t=42s",
+      "publisher": "New England FIRST",
+      "read": "2026-12-31"
+    },
+    "stroke2": {
+      "title": "Q42   2015 Hartford District · Stack lift",
+      "url": "https://www.youtube.com/watch?v=FaiUPX2uQHE&t=50s",
+      "publisher": "New England FIRST",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -118,6 +130,67 @@
           {
             "id": "playback-clearance-time",
             "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Stack lift",
+      "type": "vertical tote stacker",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "tote",
+        "container"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "In the inset, the 2836 number plate stays beside the loading slot as the gray totes rise. Watch the bottom edge open space for the next tote.",
+          "basis": "observer",
+          "src": [
+            "stroke1",
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 1.0 s of playback. One gray tote starts rising beneath the green container at 0:44.40 and stops above the incoming tote at 0:45.40. Allow ±0.15 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke1"
+          ],
+          "value": 1.0,
+          "unit": "s"
+        },
+        {
+          "text": "About 1.0 s of playback. The pair begins rising at 0:52.60 and pauses above the next tote at 0:53.60. Allow ±0.15 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke2"
+          ],
+          "value": 1.0,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The continuous view shows motion relative to the frame. Playback speed and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 1
+          },
+          {
+            "id": "playback-lift-time",
+            "fact": 2
           }
         ]
       }

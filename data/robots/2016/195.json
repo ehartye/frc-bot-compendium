@@ -29,6 +29,18 @@
       "url": "https://www.youtube.com/watch?v=rW_qtkGeaX4&t=8s",
       "publisher": "FRC 5254: HYPE",
       "read": "2026-12-30"
+    },
+    "motion1": {
+      "title": "SF2M1 - 2016 Indiana Robotics Invitational",
+      "url": "https://www.youtube.com/watch?v=rW_qtkGeaX4&t=4s",
+      "publisher": "FRC 5254: HYPE",
+      "read": "2026-12-31"
+    },
+    "motion2": {
+      "title": "SF2M1 - 2016 Indiana Robotics Invitational",
+      "url": "https://www.youtube.com/watch?v=rW_qtkGeaX4&t=12s",
+      "publisher": "FRC 5254: HYPE",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -111,6 +123,94 @@
         "metrics": [
           {
             "id": "playback-crossing-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Roller deployment",
+      "type": "pivoting roller frame",
+      "does": [
+        "position"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The white rollers swing down on red 195 before its low-bar run. Track the rollers against the numbered bumper.",
+          "basis": "observer",
+          "src": [
+            "motion1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.47 s of playback. At 0:06.97 the upright starts tilting right. At 0:07.44 the rollers settle outside the right edge. Allow ±0.09 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "motion1"
+          ],
+          "value": 0.47,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match video shows the motion in a continuous view. Playback rate and repeatability are unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-deploy-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Frame stow",
+      "type": "folding upper rail",
+      "does": [
+        "position"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "After crossing, the black frame above the red 195 bumper folds down beside the referee. Time the downward swing only.",
+          "basis": "observer",
+          "src": [
+            "motion2",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.24 s of playback. At 0:14.71 the high rail starts falling. At 0:14.95 the rail lies against the bumper edge. Allow ±0.08 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "motion2"
+          ],
+          "value": 0.24,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match video shows the motion in a continuous view. Playback rate and repeatability are unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-retract-time",
             "fact": 1
           }
         ]

@@ -29,6 +29,18 @@
       "url": "https://www.youtube.com/watch?v=H2-GEUc5uE0&t=5s",
       "publisher": "FIRSTRoboticsCompetition",
       "read": "2026-12-30"
+    },
+    "motion1": {
+      "title": "Q106   FIRST Championship   Carver Subdivision",
+      "url": "https://www.youtube.com/watch?v=H2-GEUc5uE0&t=2s",
+      "publisher": "FIRSTRoboticsCompetition",
+      "read": "2026-12-31"
+    },
+    "motion2": {
+      "title": "Q106   FIRST Championship   Carver Subdivision",
+      "url": "https://www.youtube.com/watch?v=H2-GEUc5uE0&t=10s",
+      "publisher": "FIRSTRoboticsCompetition",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -111,6 +123,96 @@
         "metrics": [
           {
             "id": "playback-crossing-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Outer frame deployment",
+      "type": "hinged outer frame",
+      "does": [
+        "position"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The far blue 842 bumper faces the upper camera at setup. Follow the right-hand frame as it lowers beside the boulder before crossing.",
+          "basis": "observer",
+          "src": [
+            "motion1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.53 s of playback. At 0:04.77 the outer rail begins tilting out. At 0:05.30 the rail settles flat beyond the bumper. Allow ±0.09 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "motion1"
+          ],
+          "value": 0.53,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match video shows the motion in a continuous view. Playback rate and repeatability are unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-deploy-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Boulder launch",
+      "type": "inclined launcher",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "boulder"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Follow blue 842 through the far defense in the upper view. The ball rises from the stationary robot beside the blue panel.",
+          "basis": "observer",
+          "src": [
+            "motion2",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.14 s of playback. At 0:12.24 the ball starts rising above the chassis. At 0:12.38 the ball separates above the inclined frame. Allow ±0.06 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "motion2"
+          ],
+          "value": 0.14,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match video shows the motion in a continuous view. Playback rate and repeatability are unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
             "fact": 1
           }
         ]

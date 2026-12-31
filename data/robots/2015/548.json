@@ -29,6 +29,12 @@
       "url": "https://www.youtube.com/watch?v=vSLSM9TB8FQ&t=92s",
       "publisher": "FIRSTINRobotics",
       "read": "2026-12-30"
+    },
+    "stroke1": {
+      "title": "Indiana Robotics Invitational Q99 · Stack lift",
+      "url": "https://www.youtube.com/watch?v=vSLSM9TB8FQ&t=71s",
+      "publisher": "FIRSTINRobotics",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -116,6 +122,55 @@
         "metrics": [
           {
             "id": "playback-clearance-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Stack lift",
+      "type": "vertical tote stacker",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "tote",
+        "container"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The far blue braced tower on 548 raises the upright container. Follow the bin rim against the stationary black upright below it, away from the near sideways bin.",
+          "basis": "observer",
+          "src": [
+            "stroke1",
+            "timing1",
+            "s1",
+            "photo"
+          ]
+        },
+        {
+          "text": "About 0.53 s of playback. The rim starts rising beside the upright at 1:13.01 and pauses above the blue rail at 1:13.54. Allow ±0.14 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke1"
+          ],
+          "value": 0.53,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The continuous view shows motion relative to the frame. Playback speed and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
             "fact": 1
           }
         ]

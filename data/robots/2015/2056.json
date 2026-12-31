@@ -29,6 +29,12 @@
       "url": "https://www.youtube.com/watch?v=dROw-S8hG9w&t=147s",
       "publisher": "FIRSTINRobotics",
       "read": "2026-12-30"
+    },
+    "stroke1": {
+      "title": "Indiana Robotics Invitational SF5 · Stack lift",
+      "url": "https://www.youtube.com/watch?v=dROw-S8hG9w&t=126s",
+      "publisher": "FIRSTINRobotics",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -113,6 +119,54 @@
         "metrics": [
           {
             "id": "playback-clearance-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Stack lift",
+      "type": "vertical tote stacker",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "tote",
+        "container"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Follow the near red stacker with the 2056 side plate. The upright bin rises relative to the white triangular frame while a referee obscures the lower totes.",
+          "basis": "observer",
+          "src": [
+            "stroke1",
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.47 s of playback. The bin rim begins moving upward beside the mast at 2:08.26 and holds above the red light strip at 2:08.73. Allow ±0.15 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke1"
+          ],
+          "value": 0.47,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The continuous view shows motion relative to the frame. Playback speed and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
             "fact": 1
           }
         ]

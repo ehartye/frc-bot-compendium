@@ -29,6 +29,12 @@
       "url": "https://www.youtube.com/watch?v=DXS8h4Xynoc&t=4s",
       "publisher": "FIRSTRoboticsCompetition",
       "read": "2026-12-30"
+    },
+    "motion1": {
+      "title": "QF4M2   FIRST Championship   Galileo Subdivision",
+      "url": "https://www.youtube.com/watch?v=DXS8h4Xynoc&t=1s",
+      "publisher": "FIRSTRoboticsCompetition",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -112,6 +118,51 @@
         "metrics": [
           {
             "id": "playback-crossing-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Belt frame stow",
+      "type": "folding green belt frame",
+      "does": [
+        "position"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The inclined green belts in the team photo identify the far red starter. Watch the angle of the belts before the low bar.",
+          "basis": "observer",
+          "src": [
+            "motion1",
+            "s1",
+            "photo"
+          ]
+        },
+        {
+          "text": "About 1.47 s of playback. At 0:03.14 the high end begins descending. At 0:04.61 the belts lie parallel to the base. Allow ±0.17 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "motion1"
+          ],
+          "value": 1.47,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match video shows the motion in a continuous view. Playback rate and repeatability are unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-retract-time",
             "fact": 1
           }
         ]

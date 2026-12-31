@@ -29,6 +29,12 @@
       "url": "https://www.youtube.com/watch?v=ybCm6GeEyDo&t=79s",
       "publisher": "MN FRC Archive",
       "read": "2026-12-30"
+    },
+    "stroke1": {
+      "title": "2015 Minnesota North Star Regional Semifinals Match 06 · Stack lift",
+      "url": "https://www.youtube.com/watch?v=ybCm6GeEyDo&t=50s",
+      "publisher": "MN FRC Archive",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -117,6 +123,55 @@
         "metrics": [
           {
             "id": "playback-clearance-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Stack lift",
+      "type": "vertical tote stacker",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "tote",
+        "container"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Track the single upright bin in the curved carrier on red 3130. The other red carrier has two horizontal bins. The stack rises beside the wall before the robot turns.",
+          "basis": "observer",
+          "src": [
+            "stroke1",
+            "timing1",
+            "s1",
+            "photo"
+          ]
+        },
+        {
+          "text": "About 0.47 s of playback. The container rises relative to the silver rails at 0:52.23 and holds above the wall edge at 0:52.70. Allow ±0.16 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke1"
+          ],
+          "value": 0.47,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The continuous view shows motion relative to the frame. Playback speed and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
             "fact": 1
           }
         ]

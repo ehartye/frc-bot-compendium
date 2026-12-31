@@ -41,6 +41,12 @@
       "url": "https://www.youtube.com/watch?v=u2o0ZD1tBuo&t=113s",
       "publisher": "MN FRC Archive",
       "read": "2026-12-30"
+    },
+    "stroke1": {
+      "title": "2015 10,000 Lakes Regional Qualification Match #25 · Stack lift",
+      "url": "https://www.youtube.com/watch?v=u2o0ZD1tBuo&t=100s",
+      "publisher": "MN FRC Archive",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -125,6 +131,54 @@
         "metrics": [
           {
             "id": "playback-clearance-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Stack lift",
+      "type": "vertical tote stacker",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "tote",
+        "container"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Watch the sideways green bin on the blue 525 cage at the loading station. The gray tote rim rises relative to the cage corner behind the diagonal field rail.",
+          "basis": "observer",
+          "src": [
+            "stroke1",
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.57 s of playback. The top tote begins rising at 1:42.70 and stops with its rim near the upper brace at 1:43.27. Allow ±0.13 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke1"
+          ],
+          "value": 0.57,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The continuous view shows motion relative to the frame. Playback speed and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
             "fact": 1
           }
         ]

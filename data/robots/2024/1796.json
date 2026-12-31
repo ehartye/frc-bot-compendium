@@ -47,6 +47,18 @@
       "title": "Qualification 123 - 2024 FIRST Championship - Johnson Division sponsored by Gene Haas Foundation · Speaker withdrawal",
       "url": "https://www.youtube.com/watch?v=5Up4wVfukVw&t=8s",
       "read": "2026-12-30"
+    },
+    "stroke1": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Qualification 123 - 2024 FIRST Championship - Johnson Division sponsored by Gene Haas Foundation · Note lift",
+      "url": "https://www.youtube.com/watch?v=5Up4wVfukVw&t=139s",
+      "read": "2026-12-31"
+    },
+    "stroke2": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Qualification 123 - 2024 FIRST Championship - Johnson Division sponsored by Gene Haas Foundation · Stage lift",
+      "url": "https://www.youtube.com/watch?v=5Up4wVfukVw&t=140s",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -698,6 +710,96 @@
         "metrics": [
           {
             "id": "playback-clearance-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Note lift",
+      "type": "telescoping note carrier",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "note"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The green tower on red 1796 raises a horizontal note at the stage. Watch the blue light and orange rim on the carriage as the mast extends.",
+          "basis": "observer",
+          "src": [
+            "stroke1",
+            "timing8"
+          ]
+        },
+        {
+          "text": "About 0.5 s of playback. The carriage starts rising from its folded position at 2:21.21 and the note pauses near the chain at 2:21.71. Allow ±0.1 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke1"
+          ],
+          "value": 0.5,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The continuous view shows motion relative to the frame. Playback speed and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Stage lift",
+      "type": "suspended chassis",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Watch the red 1796 bumper rise relative to the extended green tower beside the stage leg. The machine subsequently drops back down. This is an attempt only.",
+          "basis": "observer",
+          "src": [
+            "stroke2",
+            "timing8"
+          ]
+        },
+        {
+          "text": "About 0.5 s of playback. The bumper starts lifting clear of the carpet at 2:22.81 and reaches its first high point at 2:23.31. Allow ±0.15 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke2"
+          ],
+          "value": 0.5,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The continuous view shows motion relative to the frame. Playback speed and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
             "fact": 1
           }
         ]

@@ -35,6 +35,12 @@
       "url": "https://www.youtube.com/watch?v=dROw-S8hG9w&t=147s",
       "publisher": "FIRSTINRobotics",
       "read": "2026-12-30"
+    },
+    "stroke1": {
+      "title": "Indiana Robotics Invitational SF5 · Stack lift",
+      "url": "https://www.youtube.com/watch?v=dROw-S8hG9w&t=133s",
+      "publisher": "FIRSTINRobotics",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -122,6 +128,55 @@
         "metrics": [
           {
             "id": "playback-clearance-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Stack lift",
+      "type": "vertical tote stacker",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "tote",
+        "container"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The horizontal green container on the amber-lit 1730 tower rises past the blue rail. Watch its rounded end against the top of the tower. Only the upper portion is visible.",
+          "basis": "observer",
+          "src": [
+            "stroke1",
+            "timing1",
+            "s1",
+            "identity"
+          ]
+        },
+        {
+          "text": "About 0.5 s of playback. The green end emerges above the silver crossbar at 2:15.47 and stops at the top of the frame at 2:15.97. Allow ±0.16 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke1"
+          ],
+          "value": 0.5,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The continuous view shows motion relative to the frame. Playback speed and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
             "fact": 1
           }
         ]

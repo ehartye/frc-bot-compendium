@@ -35,6 +35,18 @@
       "title": "Qualification 36 - 2019 FIRST Championship - Detroit - Archimedes Subdivision · Platform exit",
       "url": "https://www.youtube.com/watch?v=Je6dUeQuhNU&t=7s",
       "read": "2026-12-30"
+    },
+    "stroke1": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Qualification 36 - 2019 FIRST Championship - Detroit - Archimedes Subdivision · Cargo lift",
+      "url": "https://www.youtube.com/watch?v=Je6dUeQuhNU&t=141s",
+      "read": "2026-12-31"
+    },
+    "stroke2": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Qualification 36 - 2019 FIRST Championship - Detroit - Archimedes Subdivision · Cargo lift",
+      "url": "https://www.youtube.com/watch?v=Je6dUeQuhNU&t=144s",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -197,6 +209,65 @@
           {
             "id": "playback-descent-time",
             "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Cargo lift",
+      "type": "vertical ball carrier",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "cargo"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Watch the ball relative to the red 1325 bumper in the upper left inset. The first lift ends near a ship port. After the ball drops, the machine lifts it again.",
+          "basis": "observer",
+          "src": [
+            "stroke1",
+            "timing7"
+          ]
+        },
+        {
+          "text": "About 0.4 s of playback. The ball rises beside the tower at 2:23.80 and pauses beside the sloping ship wall at 2:24.20. Allow ±0.13 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke1"
+          ],
+          "value": 0.4,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.6 s of playback. The low ball starts up beside the mast at 2:26.80 and pauses beside the upper rim at 2:27.40. Allow ±0.13 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke2"
+          ],
+          "value": 0.6,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The continuous view shows motion relative to the frame. Playback speed and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 1
+          },
+          {
+            "id": "playback-lift-time",
+            "fact": 2
           }
         ]
       }

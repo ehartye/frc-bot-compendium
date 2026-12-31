@@ -185,6 +185,9 @@ class MotionTest(unittest.TestCase):
         speed = find("performance drive-speed --target .56")
         self.assertFalse(any(exit_hit["id"] in group for group in speed.values()))
         for key, mechanism, expected in (
+            ("playback-lift-time", "2015-1678/stack-lift", [.80, .80, .81]),
+            ("playback-lift-time", "2019-1325/cargo-lift", [.40, .60]),
+            ("playback-shot-gap", "2026-7769/shooter", [.08, .13]),
             ("playback-release-time", "2023-5727/intake", [.24, .17]),
             ("playback-lift-time", "2025-3005/elevator", [.77, .73]),
             ("playback-shot-gap", "2026-6329/drum-shooter", [.07, .06, .10]),
@@ -193,8 +196,9 @@ class MotionTest(unittest.TestCase):
             samples = hit["reported"][key]
             self.assertEqual([s["value_si_or_deg"] for s in samples], expected)
             self.assertTrue(all(s["approximate"] and s["fact"]["sources"] for s in samples))
-            if mechanism == "2023-5727/intake":
-                self.assertEqual(len({s["fact"]["sources"][0] for s in samples}), 2)
+            if mechanism in {"2023-5727/intake", "2015-1678/stack-lift"}:
+                self.assertEqual(len({s["fact"]["sources"][0] for s in samples}), len(expected))
+                self.assertFalse(any(s["endpoint_or_bound"] for s in samples))
         for metric, excluded, target, example in (
             ("ascent", "crossing", 1, "2016-1241/ramp-crossing"),
             ("retract", "deploy", .53, "2020-4911/intake-stow"),

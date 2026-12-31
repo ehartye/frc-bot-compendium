@@ -41,6 +41,18 @@
       "url": "https://www.youtube.com/watch?v=i1repWTe0j0&t=7s",
       "publisher": "FIRSTRoboticsCompetition",
       "read": "2026-12-30"
+    },
+    "motion1": {
+      "title": "F1M3   FIRST Championship Einstein Field",
+      "url": "https://www.youtube.com/watch?v=i1repWTe0j0&t=139s",
+      "publisher": "FIRSTRoboticsCompetition",
+      "read": "2026-12-31"
+    },
+    "motion2": {
+      "title": "F1M3   FIRST Championship Einstein Field",
+      "url": "https://www.youtube.com/watch?v=i1repWTe0j0&t=143s",
+      "publisher": "FIRSTRoboticsCompetition",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -133,6 +145,98 @@
         "metrics": [
           {
             "id": "playback-crossing-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Loaded frame deployment",
+      "type": "loaded pivoting frame",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "boulder"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "In the lower left view, the illuminated frame on blue 1690 swings up as the robot turns. Follow the boulder relative to the numbered bumper.",
+          "basis": "observer",
+          "src": [
+            "motion1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.9 s of playback. At 2:21.34 the loaded frame starts rising from the deck. At 2:22.24 the ball steadies on the raised frame. Allow ±0.12 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "motion1"
+          ],
+          "value": 0.9,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match video shows the motion in a continuous view. Playback rate and repeatability are unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-deploy-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Boulder launch",
+      "type": "raised launcher",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "boulder"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The ball on the raised 1690 frame leaves toward the left as the light turns green. Ignore the separate loose ball rolling across the foreground.",
+          "basis": "observer",
+          "src": [
+            "motion2",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.07 s of playback. At 2:25.04 the loaded ball begins moving left. At 2:25.11 the ball clears the raised frame. Allow ±0.04 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "motion2"
+          ],
+          "value": 0.07,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match video shows the motion in a continuous view. Playback rate and repeatability are unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
             "fact": 1
           }
         ]

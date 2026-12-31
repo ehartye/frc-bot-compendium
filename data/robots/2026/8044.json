@@ -71,6 +71,24 @@
       "title": "Quals 54 | 2026 Indiana Robotics Invitational · Loaded bump approach",
       "url": "https://www.youtube.com/watch?v=hVcbIKYUVYg&t=6s",
       "read": "2026-12-30"
+    },
+    "motion1": {
+      "title": "Quals 54 | 2026 Indiana Robotics Invitational",
+      "url": "https://www.youtube.com/watch?v=hVcbIKYUVYg&t=7s",
+      "publisher": "FIRSTINRobotics",
+      "read": "2026-12-31"
+    },
+    "motion2": {
+      "title": "Quals 54 | 2026 Indiana Robotics Invitational",
+      "url": "https://www.youtube.com/watch?v=hVcbIKYUVYg&t=7s",
+      "publisher": "FIRSTINRobotics",
+      "read": "2026-12-31"
+    },
+    "motion3": {
+      "title": "Quals 54 | 2026 Indiana Robotics Invitational",
+      "url": "https://www.youtube.com/watch?v=hVcbIKYUVYg&t=7s",
+      "publisher": "FIRSTINRobotics",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -251,6 +269,94 @@
           {
             "id": "playback-ascent-time",
             "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Fuel launch",
+      "type": "top outlet beside white strip",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "fuel"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "In the main view, track the white strip on red 8044 across the near bump. Follow only fuel rising from the dark outlet beside that strip.",
+          "basis": "observer",
+          "src": [
+            "motion1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.1 s of playback. At 0:09.60 the ball clears the outlet. At 0:09.70 the next ball clears it. Allow ±0.04 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "motion1"
+          ],
+          "value": 0.1,
+          "unit": "s"
+        },
+        {
+          "text": "The next pair of exits on 8044 overlaps the far robot in projection. Use separation at the near outlet.",
+          "basis": "observer",
+          "src": [
+            "motion2",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.1 s of playback. At 0:09.70 the second ball clears the outlet. At 0:09.80 the third ball clears it. Allow ±0.04 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "motion2"
+          ],
+          "value": 0.1,
+          "unit": "s"
+        },
+        {
+          "text": "Red 8044 continues firing beside the bump. Stop at the gap beneath the next rising ball.",
+          "basis": "observer",
+          "src": [
+            "motion3",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.1 s of playback. At 0:09.80 the third ball clears the outlet. At 0:09.90 the fourth ball clears it. Allow ±0.04 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "motion3"
+          ],
+          "value": 0.1,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match video shows the motion in a continuous view. Playback rate and repeatability are unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-shot-gap",
+            "fact": 1
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 3
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 5
           }
         ]
       }

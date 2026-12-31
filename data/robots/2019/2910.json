@@ -35,6 +35,12 @@
       "title": "Qualification 22 - 2019 FIRST Championship - Houston - Newton Subdivision · Swerve drivetrain",
       "url": "https://www.youtube.com/watch?v=QBMRJoMwO84&t=7s",
       "read": "2026-12-30"
+    },
+    "stroke1": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Qualification 22 - 2019 FIRST Championship - Houston - Newton Subdivision · Hatch presentation",
+      "url": "https://www.youtube.com/watch?v=QBMRJoMwO84&t=8s",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -329,6 +335,52 @@
             1
           ]
         }
+      }
+    },
+    {
+      "name": "Hatch presentation",
+      "type": "tilting panel tool",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "hatch-panel"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "At the far side of the ship the green-lit 2910 tool tilts its hatch toward the ship while the two bumper corners remain fixed. This times only the visible tip forward.",
+          "basis": "observer",
+          "src": [
+            "stroke1",
+            "timing7"
+          ]
+        },
+        {
+          "text": "About 0.2 s of playback. The upper yellow rim starts tipping forward at 0:10.73 and the rim levels at the blue ship edge at 0:10.93. Allow ±0.08 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke1"
+          ],
+          "value": 0.2,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The continuous view shows motion relative to the frame. Playback speed and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-deploy-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

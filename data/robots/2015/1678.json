@@ -29,6 +29,24 @@
       "url": "https://www.youtube.com/watch?v=FMHQVwCFzHY&t=55s",
       "publisher": "FRC Team 1676",
       "read": "2026-12-30"
+    },
+    "stroke1": {
+      "title": "2015 Einstein FRC Champs - Semifinal 6 · Stack lift",
+      "url": "https://www.youtube.com/watch?v=FMHQVwCFzHY&t=28s",
+      "publisher": "FRC Team 1676",
+      "read": "2026-12-31"
+    },
+    "stroke2": {
+      "title": "2015 Einstein FRC Champs - Semifinal 6 · Stack lift",
+      "url": "https://www.youtube.com/watch?v=FMHQVwCFzHY&t=31s",
+      "publisher": "FRC Team 1676",
+      "read": "2026-12-31"
+    },
+    "stroke3": {
+      "title": "2015 Einstein FRC Champs - Semifinal 6 · Stack lift",
+      "url": "https://www.youtube.com/watch?v=FMHQVwCFzHY&t=36s",
+      "publisher": "FRC Team 1676",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -114,6 +132,80 @@
           {
             "id": "playback-clearance-time",
             "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Stack lift",
+      "type": "vertical tote stacker",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "tote",
+        "container"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Follow the tall silver frame from the red loading station to the platform where the oval 1678 sign turns toward the camera. The carrier raises successively larger stacks under the upright container.",
+          "basis": "observer",
+          "src": [
+            "stroke1",
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.8 s of playback. The first gray tote starts rising at 0:30.21 and stops above the open forks at 0:31.01. Allow ±0.14 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke1"
+          ],
+          "value": 0.8,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.8 s of playback. The pair of totes lifts at 0:33.80 and holds clear of the forks at 0:34.60. Allow ±0.14 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke2"
+          ],
+          "value": 0.8,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.81 s of playback. Three totes rise together at 0:38.00 and pause beneath the green bin at 0:38.81. Allow ±0.14 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke3"
+          ],
+          "value": 0.81,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The continuous view shows motion relative to the frame. Playback speed and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 1
+          },
+          {
+            "id": "playback-lift-time",
+            "fact": 2
+          },
+          {
+            "id": "playback-lift-time",
+            "fact": 3
           }
         ]
       }

@@ -29,6 +29,12 @@
       "url": "https://www.youtube.com/watch?v=Dbi-ustBNXA&t=7s",
       "publisher": "FRC 5254: HYPE",
       "read": "2026-12-30"
+    },
+    "motion1": {
+      "title": "QM77 - 2016 Indiana Robotics Invitational",
+      "url": "https://www.youtube.com/watch?v=Dbi-ustBNXA&t=5s",
+      "publisher": "FRC 5254: HYPE",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -111,6 +117,52 @@
         "metrics": [
           {
             "id": "playback-crossing-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Loaded arm deployment",
+      "type": "loaded pivoting linkage",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "boulder"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The red 3620 bumper pauses against the defense while the silver linkage swings the boulder forward and down.",
+          "basis": "observer",
+          "src": [
+            "motion1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.33 s of playback. At 0:07.71 the ball starts dropping relative to the bumper. At 0:08.04 the links hold the ball low beyond the bumper. Allow ±0.09 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "motion1"
+          ],
+          "value": 0.33,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match video shows the motion in a continuous view. Playback rate and repeatability are unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-deploy-time",
             "fact": 1
           }
         ]

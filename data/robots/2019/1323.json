@@ -47,6 +47,12 @@
       "title": "Qualification 38 - 2019 FIRST Championship - Houston - Newton Subdivision · Rocket withdrawal",
       "url": "https://www.youtube.com/watch?v=FG_XEdBjD48&t=11s",
       "read": "2026-12-30"
+    },
+    "stroke1": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Qualification 38 - 2019 FIRST Championship - Houston - Newton Subdivision · Cargo delivery",
+      "url": "https://www.youtube.com/watch?v=FG_XEdBjD48&t=148s",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -194,6 +200,52 @@
         "metrics": [
           {
             "id": "playback-clearance-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Cargo delivery",
+      "type": "ball outlet",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "cargo"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Red 1323 lines up at the last side bay. Watch the orange ball emerge past the dark crossbars ahead of the bright blue strip. This covers only the visible part of the release.",
+          "basis": "observer",
+          "src": [
+            "stroke1",
+            "timing11"
+          ]
+        },
+        {
+          "text": "About 0.23 s of playback. The first orange arc emerges past the bars at 2:30.80 and the trailing edge clears the last bar at 2:31.03. Allow ±0.07 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke1"
+          ],
+          "value": 0.23,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The continuous view shows motion relative to the frame. Playback speed and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
             "fact": 1
           }
         ]

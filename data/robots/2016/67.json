@@ -29,6 +29,18 @@
       "url": "https://www.youtube.com/watch?v=rW_qtkGeaX4&t=6s",
       "publisher": "FRC 5254: HYPE",
       "read": "2026-12-30"
+    },
+    "motion1": {
+      "title": "SF2M1 - 2016 Indiana Robotics Invitational",
+      "url": "https://www.youtube.com/watch?v=rW_qtkGeaX4&t=8s",
+      "publisher": "FRC 5254: HYPE",
+      "read": "2026-12-31"
+    },
+    "motion2": {
+      "title": "SF2M1 - 2016 Indiana Robotics Invitational",
+      "url": "https://www.youtube.com/watch?v=rW_qtkGeaX4&t=144s",
+      "publisher": "FRC 5254: HYPE",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -113,6 +125,96 @@
         "metrics": [
           {
             "id": "playback-crossing-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Loaded arm deployment",
+      "type": "loaded pivoting arm",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "boulder"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Track the far blue low-bar starter beyond 5254 and 3620. The black link raises a boulder on 67 beside the far wall.",
+          "basis": "observer",
+          "src": [
+            "motion1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.7 s of playback. At 0:10.74 the ball starts rising from the flat chassis. At 0:11.44 the link pauses with the ball high. Allow ±0.14 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "motion1"
+          ],
+          "value": 0.7,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match video shows the motion in a continuous view. Playback rate and repeatability are unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-deploy-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Arm deployment",
+      "type": "pivoting arm",
+      "does": [
+        "position"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The same far blue arm on 67 swings up beside the right tower. Use the moving outer end against the blue chassis before the final adjustment.",
+          "basis": "observer",
+          "src": [
+            "motion2",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.5 s of playback. At 2:26.01 the outer end starts rising. At 2:26.51 the arm first pauses at a steep angle. Allow ±0.13 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "motion2"
+          ],
+          "value": 0.5,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match video shows the motion in a continuous view. Playback rate and repeatability are unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-deploy-time",
             "fact": 1
           }
         ]

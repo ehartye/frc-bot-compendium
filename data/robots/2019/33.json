@@ -41,6 +41,12 @@
       "title": "Bloomfield Hills All Girls Qualification Match 20 · Platform exit",
       "url": "https://www.youtube.com/watch?v=BMziqo-dgyM&t=0s",
       "read": "2026-12-30"
+    },
+    "stroke1": {
+      "publisher": "FIRST in Michigan 3",
+      "title": "Bloomfield Hills All Girls Qualification Match 20 · Carriage return",
+      "url": "https://www.youtube.com/watch?v=BMziqo-dgyM&t=104s",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -592,6 +598,50 @@
         "metrics": [
           {
             "id": "playback-descent-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Carriage return",
+      "type": "sliding upper carriage",
+      "does": [
+        "position"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "In this offseason match the purple-lit red 33 is stationary by the wall. Watch the upper crosspiece descend inside the mast next to the green light. The load is unclear.",
+          "basis": "observer",
+          "src": [
+            "stroke1",
+            "timing0"
+          ]
+        },
+        {
+          "text": "About 0.33 s of playback. The crosspiece leaves the top brace at 1:46.51 and settles near the green lamp at 1:46.84. Allow ±0.1 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke1"
+          ],
+          "value": 0.33,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The continuous view shows motion relative to the frame. Playback speed and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-retract-time",
             "fact": 1
           }
         ]
