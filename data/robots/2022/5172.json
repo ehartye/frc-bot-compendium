@@ -179,6 +179,15 @@
           "src": [
             "s9"
           ]
+        },
+        {
+          "text": "About 0.534 s of playback. 10.900–11.434 s at 30 fps. Osprey in the floor view. From the first change in bumper angle at the red ball to the near corner pointing at camera as the intake swings toward the blue ball. Roughly an eighth turn, still rotating. Allow ±0.1 s for landmark selection. Edited reveal, rate changes unknown.",
+          "basis": "observer",
+          "src": [
+            "s9"
+          ],
+          "unit": "s",
+          "value": 0.534
         }
       ],
       "design_types": [
@@ -196,7 +205,13 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-turn-time",
+            "fact": 3
+          }
+        ]
       }
     },
     {

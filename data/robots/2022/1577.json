@@ -192,6 +192,15 @@
           "src": [
             "s13"
           ]
+        },
+        {
+          "text": "About 0.72 s of playback. 18.960–19.680 s at 25 fps. Blue 1577 beside the wood practice hub. First yaw as the intake meets the blue cargo to the opposite numbered side facing camera with the intake pointing left. Nearly half a turn with translation. Allow ±0.12 s for landmark selection. Edited reveal, rate changes unknown.",
+          "basis": "observer",
+          "src": [
+            "s13"
+          ],
+          "unit": "s",
+          "value": 0.72
         }
       ],
       "design_types": [
@@ -209,7 +218,13 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-turn-time",
+            "fact": 3
+          }
+        ]
       }
     },
     {

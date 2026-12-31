@@ -335,6 +335,74 @@
           ],
           "value": 4,
           "unit": "modules"
+        },
+        {
+          "text": "WHEEL__SDS__NITRILE_TREAD__4IN_ · local Y span (STEP #637951). Bare wheel body in the L3 model. Excludes tread.",
+          "basis": "inference",
+          "src": [
+            "s12"
+          ],
+          "value": 88.9,
+          "unit": "mm",
+          "cad": {
+            "sha256": "676de6b0e39e7bbc4f714c1e40cd71e15f1201a6deb0b4b3e799ee6f6358dd76",
+            "member": "00_top_robot_2022_asm.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #637951 WHEEL__SDS__NITRILE_TREAD__4IN_, B-rep #637949",
+            "method": "OCP optimal axis-aligned solid bounds. STEP occurrence path by product #1066423 → #1066364 → #712289 → #637951.",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "TREAD__BLUE_NITRILE_4IN_X_1_5IN · local Y span (STEP #712086). Separate nitrile tread. Uncompressed envelope only. Practice and competition ratios may differ.",
+          "basis": "inference",
+          "src": [
+            "s12"
+          ],
+          "value": 100.129,
+          "unit": "mm",
+          "cad": {
+            "sha256": "676de6b0e39e7bbc4f714c1e40cd71e15f1201a6deb0b4b3e799ee6f6358dd76",
+            "member": "00_top_robot_2022_asm.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #712086 TREAD__BLUE_NITRILE_4IN_X_1_5IN, B-rep #712083",
+            "method": "OCP optimal axis-aligned solid bounds. STEP occurrence path by product #1066423 → #1066364 → #712289 → #712086.",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "TREAD__BLUE_NITRILE_4IN_X_1_5IN · local X span (STEP #712086). Axial tread width. Contact patch under load is unknown.",
+          "basis": "inference",
+          "src": [
+            "s12"
+          ],
+          "value": 38.1,
+          "unit": "mm",
+          "cad": {
+            "sha256": "676de6b0e39e7bbc4f714c1e40cd71e15f1201a6deb0b4b3e799ee6f6358dd76",
+            "member": "00_top_robot_2022_asm.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "PRODUCT #712086 TREAD__BLUE_NITRILE_4IN_X_1_5IN, B-rep #712083",
+            "method": "OCP optimal axis-aligned solid bounds. STEP occurrence path by product #1066423 → #1066364 → #712289 → #712086.",
+            "limit": "Isolated release solid only. No installed pose, material or as-built verification."
+          }
+        },
+        {
+          "text": "Drive Falcon pinion to intermediate shaft in the L3 STEP assembly. The 50T and 28T sections share one solid. (50/14) × (16/28) = 2.041 motor turns per shaft turn before the bevel pair. This is a partial reduction.",
+          "basis": "inference",
+          "src": [
+            "s12"
+          ],
+          "value": 2.041,
+          "unit": "motor rev/output rev",
+          "cad": {
+            "sha256": "676de6b0e39e7bbc4f714c1e40cd71e15f1201a6deb0b4b3e799ee6f6358dd76",
+            "member": "00_top_robot_2022_asm.stp",
+            "frame": "STEP product frame, INCH to mm via OCP",
+            "locator": "#888446 14T to #975664 50T, #975664 28T to #893522 16T",
+            "method": "Count spur crests, joining two half arcs at the pinion seam. In module #1066364 the STEP placements #888499, #975717 and #893575 give Y-parallel axes at 40.716 and 28.016 mm spacing, each 0.076 mm beyond nominal 20 DP pitch centers.",
+            "limit": "L3 model only. Fixed azimuth assumed. Excludes the right-angle wheel stage, the separate steering drive and any competition ratio change."
+          }
         }
       ],
       "design_types": [
@@ -352,7 +420,25 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "cad-y",
+            "fact": 4
+          },
+          {
+            "id": "cad-y",
+            "fact": 5
+          },
+          {
+            "id": "cad-x",
+            "fact": 6
+          },
+          {
+            "id": "cad-reduction",
+            "fact": 7
+          }
+        ]
       }
     },
     {
