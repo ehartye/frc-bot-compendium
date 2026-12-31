@@ -60,7 +60,7 @@ Visit [the local workbench](http://127.0.0.1:8765/workbench/). All calculations 
 
 **[Learn how it works](docs/workbench.md#learn-how-it-works).** Predict what happens if you leave out a launch angle. Run the Shooter experiment, inspect a failed check and slide the piece along its flight path. Try another mix and open it in **Design** or **Compare** in a new tab. Your study and pending edits stay in the original tab.
 
-**[Review a decision](docs/workbench.md#review-a-decision).** Shortlist three cases in Compare. Use **Compare motors** to vary just the count. Inspect the first rejection and return directly. Before changing a decision, cancel or save the original study and apply the edit. Check `node scripts/design-fit.mjs capabilities` from Agent FRC 0.216.0 before exchanging private studies.
+**[Review a decision](docs/workbench.md#review-a-decision).** Shortlist three cases in Compare. Use **Compare motors** to vary just the count. Inspect the first rejection and return directly. Before changing a decision, cancel or save the original study and apply the edit. Check `node scripts/design-fit.mjs capabilities` before exchanging private studies. Look for `value-evidence` in Agent FRC 0.228.0 or newer for filtered studies.
 
 **Research a design question.** Start with a measurable requirement such as recovery within 0.33 seconds. [Find evidence, compare hardware and plan a test](docs/workbench.md#design-inputs). Keep a private **Export study** file for [Agent FRC review](docs/workbench.md#guided-hardware-search).
 
@@ -160,6 +160,25 @@ Look for `proposal_checks[0].single_robot_mechanism_matches`. In the [sample req
 For other local tools, build the search database below, add [optional semantic search](#optional-semantic-search) or [connect Agent FRC](#compare-a-task-and-size-a-candidate) for private design review.
 
 ## Search locally by engineering problem
+
+### Filter individual values
+
+Use `--evidence` (alias `--value-evidence`) with `find`, `motion launch`, `motion lift` or `motion performance`. Choose `observed` (video or telemetry), `reported` (team outcome), `command` (setting or limit), `estimate` (including simulations and CAD) or `unknown` (unverified or unclear). Omit the flag for all values. Mechanism grade and claim basis remain separate.
+
+Rebuild older indexes before filtering `find`. **To retain hybrid search, use `build --semantic` in the first command.** A plain build replaces the embedding index.
+
+```sh
+python -B tools/discovery.py build
+python -B tools/discovery.py find --team 341 --season 2025 --metric drive-speed --evidence reported
+python -B tools/motion.py performance drive-speed --target 4.8 --margin 0.01 --evidence reported
+python -B tools/discovery.py motion performance playback-feed-time --target 0.3 --evidence observed
+```
+
+With `--metric`, the same tagged fact must qualify. Without it, any qualifying metric suffices. Read `value_evidence` for the matching metric IDs and zero-based indexes among fact claims. The complete example keeps other claims for context. Four additional indexed metrics (`gear-ratio`, `robot-weight`, `plate-thickness` and `pickup-rotation`) have no motion or Workbench comparison. Their unclassified values appear under `unknown` in `find`. In 2025 team 341’s drivebase, only the 4.8 m/s result qualifies as reported. The 19.4 ft/s maximum is unverified. Both still need a loaded test.
+
+[Motion](docs/motion.md) reads records directly and requires a qualifying sample for every requested metric before comparison. [Design-fit](docs/fit/README.md#filter-value-evidence) accepts `evidence` and optional `evidence_metrics` in JSON. [Workbench](docs/workbench.md#read-the-evidence-for-a-number) carries that scope through Agent FRC conceptual and preliminary review.
+
+### Build the local index
 
 Use Python with SQLite FTS5 enabled. Run the first command after changing the records. It builds a fresh database in the ignored `local/` directory and replaces `local/discovery.sqlite` only after a successful build.
 

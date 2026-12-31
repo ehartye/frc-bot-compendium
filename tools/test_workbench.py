@@ -245,6 +245,31 @@ class Workbench(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         return json.loads(result.stdout or "null")
 
+    def test_evidence_roundtrip_and_fit(self):
+        request = dict(schema="design-fit/v1", mechanism="intake", task=dict(shape="torus"),
+                       evidence="observed", evidence_metrics=["playback-feed-time"], before=2026)
+        report = design_fit.report(request)
+        self.assertTrue(report["matches"])
+        for row in report["matches"]:
+            self.assertEqual(list(row["value_evidence"]), request["evidence_metrics"])
+            self.assertTrue(all(r["evidence"] == "observed" for r in row["value_evidence"]["playback-feed-time"]))
+        ids = self.browser("const request=" + json.dumps(request) + """;
+            const filters={metric:"playback-feed-time",target:.3,margin:.1,evidence:"observed"};
+            const {evidence,evidence_metrics,...scenario}=request;
+            const study={schema:"workbench/v1",scenario,filters};
+            assert.deepEqual(restore(study,db).scenario,request);
+            assert.deepEqual(restore({request,workbench:{filters}},db).filters,filters);
+            assert.throws(()=>restore({...study,scenario:{...request,evidence:"unknown"}},db));
+            assert.throws(()=>restore({...request,evidence_metrics:["unknown"]},db));
+            console.log(JSON.stringify(ranked(restore(request,db),db).slice(0,5).map(h=>h.row.id)));
+        """)
+        self.assertEqual(ids, [r["id"] for r in report["matches"]])
+        self.assertFalse(design_fit.report(dict(request, evidence="command"))["matches"])
+        for patch in (dict(evidence=None), dict(evidence="all"), dict(evidence_metrics=[]),
+                      dict(evidence_metrics=["lift-travel"]*2), dict(evidence_metrics=[{}])):
+            with self.assertRaises(ValueError):
+                design_fit.report(request | patch)
+
     def test_mechanism_timing_units_and_bounds_match_cli(self):
         cases = [
             ("2026-6800/valkyrie-software-library", "shot-window-energy", 33.7, "Near"),

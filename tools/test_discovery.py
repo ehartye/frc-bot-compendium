@@ -40,6 +40,19 @@ class SearchTests(unittest.TestCase):
             WHERE s.example=? AND s.key='metric' AND s.value='pickup-rotation'""", (hit["id"],))
         self.assertIn((90, "deg", fact["sources"][0]), rows.fetchall())
 
+    def test_evidence_is_on_one_tag_before_ranking(self):
+        scope = dict(metric="drive-speed", season=2025, team="341", limit=1)
+        for origin, index in (("reported", 6), ("unknown", 1)):
+            hit, = discovery.find(self.db, **scope, evidence=origin)
+            self.assertEqual(hit["value_evidence"], [dict(id="drive-speed", fact=index, evidence=origin)])
+        self.assertEqual(list(discovery.find(self.db, **scope, evidence="command")), [])
+        self.assertNotIn("value_evidence", next(discovery.find(self.db, **scope)))
+        with patch.object(discovery.semantic, "similarities", return_value=("stub", {"2025-341/drivebase": 1})) as sim:
+            hit, = discovery.hybrid(self.db, **scope, evidence="reported", text="drive")
+            self.assertEqual(list(sim.call_args.args[-1]), [hit["id"]])
+        with closing(sqlite3.connect(":memory:")) as old, self.assertRaisesRegex(ValueError, "Rebuild"):
+            list(discovery.find(old, evidence="unknown"))
+
     def test_dimensions_must_belong_to_same_piece(self):
         self.assertEqual(list(discovery.find(self.db, season=2023, shape="cone", piece="cube")), [])
         self.assertEqual(list(discovery.find(self.db, season=2023, piece="cube", dimension=("height", 300, 400))), [])

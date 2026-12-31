@@ -60,12 +60,22 @@ METRICS = {
 
 def validate(request):
     if not isinstance(request, dict) or request.get("schema") != SCHEMA or request.keys() - {
-        "schema", "mechanism", "task", "model", "grades", "before", "limit", "tolerances"
+        "schema", "mechanism", "task", "model", "grades", "before", "limit", "tolerances",
+        "evidence", "evidence_metrics"
     }:
         raise ValueError("expected design-fit/v1 request")
     kind = request.get("mechanism")
     if not isinstance(kind, str) or kind not in envelopes.FIELDS:
         raise ValueError("unknown mechanism")
+    if "evidence" in request and request["evidence"] not in motion.EVIDENCE:
+        raise ValueError("invalid evidence")
+    if "evidence_metrics" in request:
+        metrics = request["evidence_metrics"]
+        known = set().union(*motion.FIELDS.values())
+        if ("evidence" not in request or not isinstance(metrics, list) or not metrics
+                or not all(isinstance(key, str) and key in known for key in metrics)
+                or len(set(metrics)) != len(metrics)):
+            raise ValueError("evidence_metrics requires evidence and distinct known metrics")
     task = request.get("task")
     if not isinstance(task, dict) or not task or task.keys() - TEXT - NUMERIC:
         raise ValueError("expected nonempty task with known fields")
@@ -118,7 +128,7 @@ def compare(task, tolerances, known):
     return comparisons
 
 
-def candidate(kind, example, piece, season, task, tolerances, grade):
+def candidate(kind, example, piece, season, task, tolerances, grade, *, origin=None):
     physical = piece.get("physical", {})
     known = {k + "_mm": v for k, v in physical.get("dimensions_mm", {}).items()}
     known.update({k: physical[k] for k in ("shape", "material") if k in physical})
@@ -153,7 +163,7 @@ def candidate(kind, example, piece, season, task, tolerances, grade):
     for field, (mode, metric) in METRICS.get(kind, {}).items():
         if field not in task:
             continue
-        rows = motion.measurements(example, mode).get(metric, [])
+        rows = motion.measurements(example, mode, evidence=origin).get(metric, [])
         if rows:
             observations[field] = rows
             if len(rows) == 1 and not rows[0]["endpoint_or_bound"]:
@@ -186,7 +196,26 @@ def candidate(kind, example, piece, season, task, tolerances, grade):
                 missing=sorted(task.keys()-comparisons.keys()))
 
 
-def search(kind, task, grades, tolerances, before):
+def matching_values(example, origin, metrics):
+    values = {key: rows for key, rows in motion.observations(example, origin)
+              if not metrics or key in metrics}
+    if not values.keys() >= set(metrics):
+        return {}
+    axes = set(metrics) & {"cad-x", "cad-y", "cad-z"}
+    if len(axes) > 1:
+        def selection(row):
+            cad = row["fact"]["cad"]
+            return tuple(cad[k] for k in ("sha256", "member", "locator", "frame"))
+
+        common = set.intersection(*({selection(r) for r in values[k]} for k in axes))
+        if not common:
+            return {}
+        for key in axes:
+            values[key] = [r for r in values[key] if selection(r) in common]
+    return values
+
+
+def search(kind, task, grades, tolerances, before, *, evidence=None, evidence_metrics=()):
     seasons = compendium.seasons()
     for robot in compendium.robots().values():
         if robot["season"] >= before:
@@ -201,17 +230,26 @@ def search(kind, task, grades, tolerances, before):
                     continue
             elif not TYPES[kind].intersection(e["type_ids"]):
                 continue
+            if evidence is not None:
+                values = matching_values(e, evidence, evidence_metrics)
+                if not values:
+                    continue
             pieces = [] if kind in ("drive", "climber") else e["pieces"]
-            options = [candidate(kind, e, p, season, task, tolerances, grade) for p in pieces or [{}]]
+            options = [candidate(kind, e, p, season, task, tolerances, grade, origin=evidence)
+                       for p in pieces or [{}]]
             eligible = [row for row in options if len(row["comparisons"]) > len(row["outside"])]
             if eligible:
-                yield max(eligible, key=lambda row: row["score"])
+                best = max(eligible, key=lambda row: row["score"])
+                if evidence is not None:
+                    best["value_evidence"] = values
+                yield best
 
 
 def report(request):
     kind, task, grades, tolerances = validate(request)
     envelope = envelopes.envelope(kind, task, request["model"]) if "model" in request else None
-    hits = search(kind, task, grades, tolerances, request.get("before", 10000))
+    hits = search(kind, task, grades, tolerances, request.get("before", 10000),
+                  evidence=request.get("evidence"), evidence_metrics=request.get("evidence_metrics", ()))
     matches = sorted(hits, key=lambda row: (-row["score"], row["grade"], row["id"]))[:request.get("limit", 5)]
     gaps = []
     if not matches:

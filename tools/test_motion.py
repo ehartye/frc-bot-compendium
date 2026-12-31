@@ -11,6 +11,24 @@ import motion
 
 
 class MotionTest(unittest.TestCase):
+    def test_filter_mixed_samples_and_require_companion(self):
+        robot = compendium.load(compendium.ROOT / "data/robots/2025/341.json")
+        examples = list(compendium.examples(robot, compendium.seasons()[2025]))
+        for origin, speed in (("unknown", 5.91312), ("reported", 4.8)):
+            args = motion.parser().parse_args(["performance", "drive-speed", "--target", "4.8",
+                                               "--value-evidence", origin])
+            groups = motion.search(examples, args, motion.requirements(args)[0])
+            hit, = [h for rows in groups.values() for h in rows]
+            sample, = hit["reported"]["drive-speed"]
+            self.assertEqual((sample["evidence"], sample["value_si_or_deg"]), (origin, speed))
+            self.assertEqual(hit["comparison"]["drive-speed"]["nearest"], sample)
+        robot = compendium.load(compendium.ROOT / "data/robots/2024/6328.json")
+        examples = list(compendium.examples(robot, compendium.seasons()[2024]))
+        for extra, expected in (([], True), (["--speed-m-s", "12"], False)):
+            args = motion.parser().parse_args(["launch", "--range-m", "3", "--evidence", "reported",
+                                               "--include-unverified", *extra])
+            self.assertEqual(any(motion.search(examples, args, motion.requirements(args)[0]).values()), expected)
+
     def test_controller_name_and_load_are_not_command_bounds(self):
         for text, bound in [("Spark MAX velocity request. Speed under load unknown.", False),
                             ("Speed under compression is unknown.", False),

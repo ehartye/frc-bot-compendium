@@ -21,7 +21,13 @@ function number(key, v) {
 }
 
 export function validate(s, db) {
-  keys(s, ["schema","mechanism","task","tolerances","grades","limit","before","model"], "request");
+  keys(s, ["schema","mechanism","task","tolerances","grades","limit","before","model","evidence","evidence_metrics"], "request");
+  if ("evidence" in s) check(typeof s.evidence==="string" && Object.hasOwn(evidenceLabels,s.evidence),
+    "Choose a valid value evidence filter.");
+  if ("evidence_metrics" in s) check(s.evidence && Array.isArray(s.evidence_metrics) && s.evidence_metrics.length &&
+    new Set(s.evidence_metrics).size===s.evidence_metrics.length &&
+    s.evidence_metrics.every(k=>typeof k==="string" && Object.hasOwn(db.metrics,k)),
+    "Value evidence needs distinct known metrics.");
   check(s.schema === "design-fit/v1" && typeof s.mechanism === "string" && Object.hasOwn(db.presets,s.mechanism),
     "Choose a design-fit/v1 request for one of the seven mechanisms.");
   keys(s.task, [...db.text,...db.numeric], "task");
@@ -88,6 +94,11 @@ export function exampleFilters(filters,example) {
 function validBand({target,margin}) {
   return [target,margin].every(v=>Number.isFinite(v) && v >= 0 && v <= 1e9);
 }
+export function fitRequest(scenario,filters) {
+  if (!filters.evidence) return scenario;
+  return {...scenario,evidence:filters.evidence,evidence_metrics:[filters.metric,...Object.keys(filters.extra??{}).sort()]};
+}
+
 export function restore(input, db) {
   check(record(input),"Choose a JSON object.");
   let scenario, study, filters = {}, pins = [];
@@ -130,6 +141,13 @@ export function restore(input, db) {
     }
   }
   if ("basis" in filters) check(["team","record","observer","inference"].includes(filters.basis),"Unknown evidence basis.");
+  if (filters.evidence) {
+    const request=fitRequest(scenario,filters);
+    check((!scenario.evidence || scenario.evidence===request.evidence) &&
+      (!scenario.evidence_metrics || JSON.stringify(scenario.evidence_metrics)===JSON.stringify(request.evidence_metrics)),
+      "The study and design request disagree about value evidence. Check the original concept.");
+    scenario=request;
+  }
   for (const key of ["type","piece"]) if (key in filters) {
     check(db.rows.some(r => r[key+"s"].includes(filters[key])), "Unknown " + key + ".");
   }
@@ -259,7 +277,7 @@ export function matchMetrics(row,f) {
       samples.get(metric).push(obs);
     }
   }
-  return [...groups.values()].map(samples=>{
+  return [...groups.values()].filter(samples=>!f.evidence || samples.size===criteria.length).map(samples=>{
     const trials = criteria.map(band=>{
       const rows = samples.get(band.metric);
       return rows ? {...metricMatch(rows,band),band} : {band,status:"Unknown",rows:[]};
@@ -280,10 +298,37 @@ export function searchTask(s,f) {
 
 // Photos can show useful packaging even when no measured fields overlap.
 export function layouts({scenario:s,filters:f},db) {
-  if (f.metric || !s.grades?.includes("E") || f.basis && f.basis!=="inference") return [];
+  if (s.evidence || f.metric || !s.grades?.includes("E") || f.basis && f.basis!=="inference") return [];
   return db.rows.filter(row=>row.grade==="E" && row.layout && row.season < (s.before ?? 10000) &&
     (!f.type || row.types.includes(f.type)) &&
     row.tasks.some(t=>t.kind===s.mechanism && (!f.piece || t.piece===f.piece)));
+}
+
+function eligible(row,s) {
+  const keys=s.evidence_metrics??Object.keys(row.observations);
+  const values=k=>(row.observations[k]??[]).filter(v=>evidenceOf(v)===s.evidence);
+  if (!s.evidence_metrics) return keys.some(k=>values(k).length);
+  if (!keys.every(k=>values(k).length)) return false;
+  const axes=keys.filter(k=>["cad-x","cad-y","cad-z"].includes(k));
+  return axes.length<2 || values(axes[0]).some(v=>axes.every(k=>
+    values(k).some(other=>cadSelection(v.fact.cad)===cadSelection(other.fact.cad))));
+}
+
+function scopedFields(row,option,s,db) {
+  if (!s.evidence) return option.fields;
+  const fields={...option.fields};
+  for (const [field,key] of Object.entries(db.taskMetrics[option.kind]??{})) {
+    delete fields[field];
+    const rows=(row.observations[key]??[]).filter(v=>evidenceOf(v)===s.evidence);
+    const low=rows.find(r=>r.metric===key+"-min"),high=rows.find(r=>r.metric===key+"-max");
+    let actual;
+    if (rows.length===1 && !rows[0].endpoint_or_bound) actual=rows[0].value_si_or_deg;
+    else if (rows.length===2 && low && high && low.value_si_or_deg<=high.value_si_or_deg &&
+      JSON.stringify(low.fact.sources)===JSON.stringify(high.fact.sources)) actual=[low.value_si_or_deg,high.value_si_or_deg];
+    else continue;
+    fields[field]={actual,basis:[...new Set(rows.map(r=>r.fact.basis))],sources:[...new Set(rows.flatMap(r=>r.fact.sources))]};
+  }
+  return fields;
 }
 
 export function ranked({scenario:s,filters:f}, db) {
@@ -292,14 +337,15 @@ export function ranked({scenario:s,filters:f}, db) {
   for (const row of db.rows) {
     if (row.season >= (s.before ?? 10000) || !(s.grades ?? ["A","B","C"]).includes(row.grade) ||
         f.type && !row.types.includes(f.type) || f.piece && !row.pieces.includes(f.piece)) continue;
+    if (s.evidence && !f.evidence && !eligible(row,s)) continue;
     if (f.metric) {
-      const hit = matchMetrics(row,f);
+      const hit = matchMetrics(row,s.evidence ? {...f,evidence:s.evidence} : f);
       if (hit) results.push(hit);
     } else {
       let best;
       for (const option of row.tasks) {
         if (option.layoutOnly || option.kind !== s.mechanism || f.piece && f.piece !== option.piece) continue;
-        const match = compare(task,s.tolerances,option.fields);
+        const match = compare(task,s.tolerances,scopedFields(row,option,s,db));
         if (f.basis && !Object.values(match.details).some(d => d.basis.includes(f.basis))) continue;
         if (match.hits && (!best || match.score > best.score)) best = {row,option,...match};
       }
