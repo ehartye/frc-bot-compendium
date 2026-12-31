@@ -89,6 +89,12 @@
       "url": "https://www.youtube.com/watch?v=mBihobC-ijA&t=8s",
       "publisher": "FRC Team 1771",
       "read": "2026-12-31"
+    },
+    "climbInterview": {
+      "title": "Rapid React · 1771 on climb times at 7:15",
+      "url": "https://www.youtube.com/watch?v=ZYonfJLN_q8&t=435s",
+      "publisher": "FUN Robotics Network",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -635,6 +641,24 @@
           "src": [
             "s6"
           ]
+        },
+        {
+          "text": "The team estimates nine to ten seconds to traversal. Approximate lower endpoint. The same interview gives about one second for mid and two to three seconds for high. Starting landmarks and sample size are unknown.",
+          "basis": "team",
+          "src": [
+            "climbInterview"
+          ],
+          "value": 9,
+          "unit": "s"
+        },
+        {
+          "text": "The team estimates nine to ten seconds to traversal. Approximate upper endpoint. The same interview gives about one second for mid and two to three seconds for high. Starting landmarks and sample size are unknown.",
+          "basis": "team",
+          "src": [
+            "climbInterview"
+          ],
+          "value": 10,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -658,7 +682,17 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "climb-time-min",
+            "fact": 4
+          },
+          {
+            "id": "climb-time-max",
+            "fact": 5
+          }
+        ]
       }
     },
     {
