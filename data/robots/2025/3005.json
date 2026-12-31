@@ -173,6 +173,30 @@
       "title": "ClimberConstants.java L38-L39 (Reefscape-2025)",
       "publisher": "FRC3005",
       "read": "2026-12-29"
+    },
+    "timing30": {
+      "publisher": "FRC3005 - RoboChargers",
+      "title": "2025 team 3005 — 3005 RoboChargers 2025 Robot Reveal - \"RELAY\" · Elevator",
+      "url": "https://www.youtube.com/watch?v=kVqYEoLIWE0&t=30s",
+      "read": "2026-12-30"
+    },
+    "timing38": {
+      "publisher": "FRC3005 - RoboChargers",
+      "title": "2025 team 3005 — 3005 RoboChargers 2025 Robot Reveal - \"RELAY\" · Elevator",
+      "url": "https://www.youtube.com/watch?v=kVqYEoLIWE0&t=38s",
+      "read": "2026-12-30"
+    },
+    "timing32": {
+      "publisher": "FRC3005 - RoboChargers",
+      "title": "2025 team 3005 — 3005 RoboChargers 2025 Robot Reveal - \"RELAY\" · Elevator",
+      "url": "https://www.youtube.com/watch?v=kVqYEoLIWE0&t=32s",
+      "read": "2026-12-30"
+    },
+    "timing39": {
+      "publisher": "FRC3005 - RoboChargers",
+      "title": "2025 team 3005 — 3005 RoboChargers 2025 Robot Reveal - \"RELAY\" · Coral ejector",
+      "url": "https://www.youtube.com/watch?v=kVqYEoLIWE0&t=39s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -451,6 +475,33 @@
           ],
           "value": 2.8,
           "unit": "m/s"
+        },
+        {
+          "text": "About 0.77 s of playback. The loaded carriage starts rising above the red practice frame at 0:31.00 and the top crossbar stops beside the purple branch at 0:31.77. Allow ±0.11 s for frame choice and edge visibility.",
+          "value": 0.77,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing30"
+          ]
+        },
+        {
+          "text": "About 0.73 s of playback. The loaded carriage rises on the next approach from the left at 0:39.30 and the crossbar stops at the upper branch at 0:40.03. Allow ±0.11 s for frame choice and edge visibility.",
+          "value": 0.73,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing38"
+          ]
+        },
+        {
+          "text": "About 0.54 s of playback. The carriage drops after leaving the tube at 0:33.03 and it reaches the low position inside the frame at 0:33.57. Allow ±0.11 s for frame choice and edge visibility.",
+          "value": 0.54,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing32"
+          ]
         }
       ],
       "design_types": [
@@ -489,6 +540,18 @@
           {
             "id": "linear-speed-limit",
             "fact": 5
+          },
+          {
+            "id": "playback-lift-time",
+            "fact": 6
+          },
+          {
+            "id": "playback-lift-time",
+            "fact": 7
+          },
+          {
+            "id": "playback-retract-time",
+            "fact": 8
           }
         ]
       }
@@ -685,6 +748,24 @@
           "src": [
             "s13"
           ]
+        },
+        {
+          "text": "About 0.53 s of playback. The white tube slides out beside the top purple branch at 0:31.97 and a gap opens between tube and rollers at 0:32.50. Allow ±0.08 s for frame choice and edge visibility.",
+          "value": 0.53,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing30"
+          ]
+        },
+        {
+          "text": "About 0.43 s of playback. The next white tube slides from the slanted roller frame at 0:40.50 and a gap opens between tube and rollers at 0:40.93. Allow ±0.08 s for frame choice and edge visibility.",
+          "value": 0.43,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing39"
+          ]
         }
       ],
       "cost": [
@@ -739,7 +820,17 @@
           "facts": [
             4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
+            "fact": 5
+          },
+          {
+            "id": "playback-release-time",
+            "fact": 6
+          }
+        ]
       }
     },
     {
@@ -1292,6 +1383,34 @@
         "format": "video",
         "state": "listed",
         "src": "s12"
+      },
+      {
+        "what": "2025 team 3005 — 3005 RoboChargers 2025 Robot Reveal - \"RELAY\" · Elevator",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=kVqYEoLIWE0&t=30s",
+        "state": "opened",
+        "src": "timing30"
+      },
+      {
+        "what": "2025 team 3005 — 3005 RoboChargers 2025 Robot Reveal - \"RELAY\" · Elevator",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=kVqYEoLIWE0&t=38s",
+        "state": "opened",
+        "src": "timing38"
+      },
+      {
+        "what": "2025 team 3005 — 3005 RoboChargers 2025 Robot Reveal - \"RELAY\" · Elevator",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=kVqYEoLIWE0&t=32s",
+        "state": "opened",
+        "src": "timing32"
+      },
+      {
+        "what": "2025 team 3005 — 3005 RoboChargers 2025 Robot Reveal - \"RELAY\" · Coral ejector",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=kVqYEoLIWE0&t=39s",
+        "state": "opened",
+        "src": "timing39"
       }
     ],
     "documents": [

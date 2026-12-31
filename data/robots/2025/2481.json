@@ -71,6 +71,12 @@
       "title": "TunerConstantsComp.java L82-L93 (frc-2025)",
       "publisher": "Frc2481",
       "read": "2026-12-29"
+    },
+    "timing62": {
+      "publisher": "Roboteers Team 2481",
+      "title": "FRC Team 2481 Roboteers 2025 Reveal Video FIRST REEFSCAPE · Algae intake",
+      "url": "https://www.youtube.com/watch?v=NxCZMjOX7qA&t=62s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -436,6 +442,15 @@
           "src": [
             "s8"
           ]
+        },
+        {
+          "text": "About 1.21 s of playback. The orange rollers contact the teal ball at 1:03.12 and the ball pulls clear of both practice branches in the close view at 1:04.33. Allow ±0.12 s for frame choice and edge visibility.",
+          "value": 1.21,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing62"
+          ]
         }
       ],
       "design_types": [],
@@ -462,7 +477,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 2
+          }
+        ]
       }
     },
     {
@@ -803,6 +824,13 @@
         "format": "video",
         "state": "opened",
         "src": "s8"
+      },
+      {
+        "what": "FRC Team 2481 Roboteers 2025 Reveal Video FIRST REEFSCAPE · Algae intake",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=NxCZMjOX7qA&t=62s",
+        "state": "opened",
+        "src": "timing62"
       }
     ],
     "documents": [],

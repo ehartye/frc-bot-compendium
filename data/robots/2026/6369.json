@@ -53,6 +53,18 @@
       "title": "TunerConstants.java L75-L86 (2026-FRC-6369-Bravo)",
       "publisher": "MercsMavs-MSA",
       "read": "2026-12-29"
+    },
+    "timing485": {
+      "publisher": "FUN Robotics Network (auto-caption transcript)",
+      "title": "6369 Mercenary Robotics | Behind the Bumpers | FRC REBUILT Robot · Drivebase",
+      "url": "https://www.youtube.com/watch?v=FpoHvjmMULY&t=485s",
+      "read": "2026-12-30"
+    },
+    "timing496": {
+      "publisher": "FUN Robotics Network (auto-caption transcript)",
+      "title": "6369 Mercenary Robotics | Behind the Bumpers | FRC REBUILT Robot · Drivebase",
+      "url": "https://www.youtube.com/watch?v=FpoHvjmMULY&t=496s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -189,6 +201,24 @@
           ],
           "value": 6.026786,
           "unit": "motor rev/output rev"
+        },
+        {
+          "text": "About 0.4 s of playback. The full red machine tips up behind the rail on its way to the hub at 8:06.73 and the black hopper passes through level at the crest at 8:07.13. Allow ±0.1 s for frame choice and edge visibility.",
+          "value": 0.4,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing485"
+          ]
+        },
+        {
+          "text": "About 0.34 s of playback. The loaded machine pitches up beside the same red rail at 8:17.13 and the top of the hopper levels at the crest at 8:17.47. Allow ±0.1 s for frame choice and edge visibility.",
+          "value": 0.34,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing496"
+          ]
         }
       ],
       "design_types": [
@@ -219,6 +249,14 @@
           {
             "id": "output-reduction",
             "fact": 4
+          },
+          {
+            "id": "playback-ascent-time",
+            "fact": 5
+          },
+          {
+            "id": "playback-ascent-time",
+            "fact": 6
           }
         ]
       }
@@ -799,6 +837,20 @@
         "src": "s5",
         "kind": "robot-photo",
         "hero": true
+      },
+      {
+        "what": "6369 Mercenary Robotics | Behind the Bumpers | FRC REBUILT Robot · Drivebase",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=FpoHvjmMULY&t=485s",
+        "state": "opened",
+        "src": "timing485"
+      },
+      {
+        "what": "6369 Mercenary Robotics | Behind the Bumpers | FRC REBUILT Robot · Drivebase",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=FpoHvjmMULY&t=496s",
+        "state": "opened",
+        "src": "timing496"
       }
     ],
     "documents": [],

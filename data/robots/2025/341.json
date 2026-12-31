@@ -191,6 +191,18 @@
       "title": "TunerConstants.java L92-L103 (FRC2025-Public)",
       "publisher": "Team341",
       "read": "2026-12-29"
+    },
+    "timing25": {
+      "publisher": "Miss Daisy",
+      "title": "2025 team 341 — 2025 Robot Reveal: Team 341, Miss Daisy XXIII · Coral floor intake",
+      "url": "https://www.youtube.com/watch?v=6DlGywSMCS4&t=25s",
+      "read": "2026-12-30"
+    },
+    "timing27": {
+      "publisher": "Miss Daisy",
+      "title": "2025 team 341 — 2025 Robot Reveal: Team 341, Miss Daisy XXIII · Coral floor intake",
+      "url": "https://www.youtube.com/watch?v=6DlGywSMCS4&t=27s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -572,6 +584,24 @@
           "src": [
             "s19"
           ]
+        },
+        {
+          "text": "About 0.67 s of playback. The wide green roller engages the horizontal white tube at 0:26.96 and the tube clears the roller into the robot at 0:27.63. Allow ±0.09 s for frame choice and edge visibility.",
+          "value": 0.67,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing25"
+          ]
+        },
+        {
+          "text": "About 0.4 s of playback. The green roller bar starts rising from the floor at 0:28.63 and it folds clear of the numbered bumper face at 0:29.03. Allow ±0.08 s for frame choice and edge visibility.",
+          "value": 0.4,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing27"
+          ]
         }
       ],
       "cost": [
@@ -645,7 +675,17 @@
             4,
             5
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 9
+          },
+          {
+            "id": "playback-retract-time",
+            "fact": 10
+          }
+        ]
       }
     },
     {
@@ -1658,6 +1698,20 @@
         "state": "opened",
         "src": "s12",
         "kind": "diagram"
+      },
+      {
+        "what": "2025 team 341 — 2025 Robot Reveal: Team 341, Miss Daisy XXIII · Coral floor intake",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=6DlGywSMCS4&t=25s",
+        "state": "opened",
+        "src": "timing25"
+      },
+      {
+        "what": "2025 team 341 — 2025 Robot Reveal: Team 341, Miss Daisy XXIII · Coral floor intake",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=6DlGywSMCS4&t=27s",
+        "state": "opened",
+        "src": "timing27"
       }
     ],
     "documents": [
