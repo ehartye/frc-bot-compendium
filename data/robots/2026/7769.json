@@ -173,6 +173,24 @@
       "url": "https://www.youtube.com/watch?v=o-1cUdZYucI&t=10s",
       "publisher": "FIRSTRoboticsCompetition",
       "read": "2026-12-31"
+    },
+    "control28": {
+      "title": "Team7769/2026-Season · Drivetrain.java lines 103–107",
+      "url": "https://github.com/Team7769/2026-Season/blob/6f82f71ea348ea9986388b698ad8dd397d7b21d2/src/main/java/frc/robot/subsystems/Drivetrain.java#L103-L107",
+      "publisher": "Team 7769",
+      "read": "2026-12-31"
+    },
+    "control29": {
+      "title": "Team7769/2026-Season · Drivetrain.java lines 285–290",
+      "url": "https://github.com/Team7769/2026-Season/blob/6f82f71ea348ea9986388b698ad8dd397d7b21d2/src/main/java/frc/robot/subsystems/Drivetrain.java#L285-L290",
+      "publisher": "Team 7769",
+      "read": "2026-12-31"
+    },
+    "control30": {
+      "title": "Team7769/2026-Season · Drivetrain.java lines 313–316",
+      "url": "https://github.com/Team7769/2026-Season/blob/6f82f71ea348ea9986388b698ad8dd397d7b21d2/src/main/java/frc/robot/subsystems/Drivetrain.java#L313-L316",
+      "publisher": "Team 7769",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -889,6 +907,17 @@
           "src": [
             "s9"
           ]
+        },
+        {
+          "text": "The AIM rotation controller has this PID tolerance. The release shows a steering command, with no evidence that this tolerance gates firing.",
+          "basis": "team",
+          "src": [
+            "control28",
+            "control29",
+            "control30"
+          ],
+          "value": 2,
+          "unit": "deg"
         }
       ],
       "cost": [
@@ -908,7 +937,13 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "heading-tolerance",
+            "fact": 1
+          }
+        ]
       }
     },
     {

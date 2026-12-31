@@ -335,6 +335,30 @@
       "title": "Shooter.java L109-L123 (RobotCode2026Public)",
       "publisher": "LynkRobotics",
       "read": "2026-12-29"
+    },
+    "control55": {
+      "title": "LynkRobotics/RobotCode2026Public · Aiming.java lines 35–59",
+      "url": "https://github.com/LynkRobotics/RobotCode2026Public/blob/6f60fc922916c545dad909ee42fa715b992a41e5/src/main/java/frc/robot/Aiming.java#L35-L59",
+      "publisher": "Team 9496",
+      "read": "2026-12-31"
+    },
+    "control56": {
+      "title": "LynkRobotics/RobotCode2026Public · Aiming.java lines 152–167",
+      "url": "https://github.com/LynkRobotics/RobotCode2026Public/blob/6f60fc922916c545dad909ee42fa715b992a41e5/src/main/java/frc/robot/Aiming.java#L152-L167",
+      "publisher": "Team 9496",
+      "read": "2026-12-31"
+    },
+    "control57": {
+      "title": "LynkRobotics/RobotCode2026Public · VisionConstants.java lines 14–15",
+      "url": "https://github.com/LynkRobotics/RobotCode2026Public/blob/6f60fc922916c545dad909ee42fa715b992a41e5/src/main/java/frc/robot/subsystems/vision/VisionConstants.java#L14-L15",
+      "publisher": "Team 9496",
+      "read": "2026-12-31"
+    },
+    "control58": {
+      "title": "LynkRobotics/RobotCode2026Public · Vision.java lines 136–144",
+      "url": "https://github.com/LynkRobotics/RobotCode2026Public/blob/6f60fc922916c545dad909ee42fa715b992a41e5/src/main/java/frc/robot/subsystems/vision/Vision.java#L136-L144",
+      "publisher": "Team 9496",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -909,6 +933,36 @@
           "src": [
             "s50"
           ]
+        },
+        {
+          "text": "Hub start threshold expressed as a chord length. The controller converts it to an angle using distance to the target.",
+          "basis": "team",
+          "src": [
+            "control55",
+            "control56"
+          ],
+          "value": 5,
+          "unit": "in"
+        },
+        {
+          "text": "Hub stop threshold expressed as a chord length. The controller converts it to an angle using distance to the target.",
+          "basis": "team",
+          "src": [
+            "control55",
+            "control56"
+          ],
+          "value": 12,
+          "unit": "in"
+        },
+        {
+          "text": "Single-tag pose candidates with ambiguity exceeding this setting are rejected. The automatic acceptance cutoff has a separate role.",
+          "basis": "team",
+          "src": [
+            "control57",
+            "control58"
+          ],
+          "value": 0.35,
+          "unit": "ratio"
         }
       ],
       "cost": [
@@ -952,7 +1006,21 @@
             3,
             4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "alignment-tolerance",
+            "fact": 5
+          },
+          {
+            "id": "alignment-tolerance",
+            "fact": 6
+          },
+          {
+            "id": "vision-ambiguity-limit",
+            "fact": 7
+          }
+        ]
       }
     },
     {

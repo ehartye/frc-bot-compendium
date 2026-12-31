@@ -167,6 +167,30 @@
       "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java",
       "publisher": "WPILib",
       "read": "2026-12-29"
+    },
+    "control27": {
+      "title": "wildstang/2022_111_robot_software · SwervePathFollowerStep.java lines 53–65",
+      "url": "https://github.com/wildstang/2022_111_robot_software/blob/b019b187b32ab5f1f3f4e26668b6901de449f057/src/main/java/org/wildstang/framework/auto/steps/SwervePathFollowerStep.java#L53-L65",
+      "publisher": "Team 111",
+      "read": "2026-12-31"
+    },
+    "control28": {
+      "title": "wildstang/2022_111_robot_software · DriveConstants.java lines 25–26",
+      "url": "https://github.com/wildstang/2022_111_robot_software/blob/b019b187b32ab5f1f3f4e26668b6901de449f057/src/main/java/org/wildstang/year2022/subsystems/swerve/DriveConstants.java#L25-L26",
+      "publisher": "Team 111",
+      "read": "2026-12-31"
+    },
+    "control29": {
+      "title": "wildstang/2022_111_robot_software · AimHelper.java lines 155–158",
+      "url": "https://github.com/wildstang/2022_111_robot_software/blob/b019b187b32ab5f1f3f4e26668b6901de449f057/src/main/java/org/wildstang/year2022/subsystems/Hood/AimHelper.java#L155-L158",
+      "publisher": "Team 111",
+      "read": "2026-12-31"
+    },
+    "control30": {
+      "title": "wildstang/2022_111_robot_software · AimHelper.java lines 101–113",
+      "url": "https://github.com/wildstang/2022_111_robot_software/blob/b019b187b32ab5f1f3f4e26668b6901de449f057/src/main/java/org/wildstang/year2022/subsystems/Hood/AimHelper.java#L101-L113",
+      "publisher": "Team 111",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -747,6 +771,17 @@
           "src": [
             "s13"
           ]
+        },
+        {
+          "text": "Moving-shot compensation ignores each translation stick axis inside this fraction of full scale. The subsequent two-axis test uses 0.1 after that deadband.",
+          "basis": "team",
+          "src": [
+            "control28",
+            "control29",
+            "control30"
+          ],
+          "value": 15,
+          "unit": "%"
         }
       ],
       "design_types": [],
@@ -773,7 +808,13 @@
           "facts": [
             4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "aim-deadband",
+            "fact": 5
+          }
+        ]
       }
     },
     {
@@ -812,6 +853,15 @@
           "src": [
             "s13"
           ]
+        },
+        {
+          "text": "Configured path sample interval. The follower advances the timer by 0.02 s and uses that interval to calculate velocity.",
+          "basis": "team",
+          "src": [
+            "control27"
+          ],
+          "value": 20,
+          "unit": "ms"
         }
       ],
       "design_types": [
@@ -829,7 +879,13 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "path-step-period",
+            "fact": 4
+          }
+        ]
       }
     },
     {

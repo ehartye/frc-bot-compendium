@@ -1227,6 +1227,16 @@
             "s11",
             "s27"
           ]
+        },
+        {
+          "text": "A team member flagged lower Battery Beak readings as risky for this robot. An immediate post-charge reading can be higher than the later driver station display.",
+          "basis": "team",
+          "src": [
+            "s11",
+            "s27"
+          ],
+          "value": 13.5,
+          "unit": "V"
         }
       ],
       "design_types": [],
@@ -1237,7 +1247,13 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "battery-screen-threshold",
+            "fact": 2
+          }
+        ]
       }
     }
   ],

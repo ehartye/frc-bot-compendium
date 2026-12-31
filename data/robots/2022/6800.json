@@ -167,6 +167,36 @@
       "title": "Valor 6800 - 2022 Reveal · Flywheel",
       "url": "https://www.youtube.com/watch?v=i4QskCG2ttc&t=106s",
       "read": "2026-12-31"
+    },
+    "control27": {
+      "title": "Valor6800/FRC-6800-2022-code · Constants.h lines 173–176",
+      "url": "https://github.com/Valor6800/FRC-6800-2022-code/blob/d99c37dcb21b402acd3007c0c862fc08190496cd/Competition/src/main/include/Constants.h#L173-L176",
+      "publisher": "Team 6800",
+      "read": "2026-12-31"
+    },
+    "control28": {
+      "title": "Valor6800/FRC-6800-2022-code · Shooter.cpp lines 89–94",
+      "url": "https://github.com/Valor6800/FRC-6800-2022-code/blob/d99c37dcb21b402acd3007c0c862fc08190496cd/Competition/src/main/cpp/subsystems/Shooter.cpp#L89-L94",
+      "publisher": "Team 6800",
+      "read": "2026-12-31"
+    },
+    "control29": {
+      "title": "Valor6800/FRC-6800-2022-code · Shooter.cpp lines 373–377",
+      "url": "https://github.com/Valor6800/FRC-6800-2022-code/blob/d99c37dcb21b402acd3007c0c862fc08190496cd/Competition/src/main/cpp/subsystems/Shooter.cpp#L373-L377",
+      "publisher": "Team 6800",
+      "read": "2026-12-31"
+    },
+    "control30": {
+      "title": "Valor6800/FRC-6800-2022-code · TurretTracker.cpp lines 89–96",
+      "url": "https://github.com/Valor6800/FRC-6800-2022-code/blob/d99c37dcb21b402acd3007c0c862fc08190496cd/Competition/src/main/cpp/subsystems/TurretTracker.cpp#L89-L96",
+      "publisher": "Team 6800",
+      "read": "2026-12-31"
+    },
+    "control31": {
+      "title": "Valor6800/FRC-6800-2022-code · Shooter.cpp lines 443–445",
+      "url": "https://github.com/Valor6800/FRC-6800-2022-code/blob/d99c37dcb21b402acd3007c0c862fc08190496cd/Competition/src/main/cpp/subsystems/Shooter.cpp#L443-L445",
+      "publisher": "Team 6800",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -1363,6 +1393,19 @@
           "src": [
             "s6"
           ]
+        },
+        {
+          "text": "At Roebling, Smart Motion allowed closed-loop error in turret encoder degrees. The tracker sends a position target to this controller.",
+          "basis": "team",
+          "src": [
+            "control27",
+            "control28",
+            "control29",
+            "control30",
+            "control31"
+          ],
+          "value": 0.75,
+          "unit": "deg"
         }
       ],
       "design_types": [
@@ -1396,7 +1439,13 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "turret-tolerance",
+            "fact": 3
+          }
+        ]
       }
     }
   ],

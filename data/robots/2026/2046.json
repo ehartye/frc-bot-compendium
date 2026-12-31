@@ -113,6 +113,12 @@
       "url": "https://www.youtube.com/watch?v=VnznWjlWrmE",
       "publisher": " Clean Robot Video 4K ",
       "read": "2026-12-29"
+    },
+    "control18": {
+      "title": "bear-metal-2046/robot-2026 · VisionSubsystem.java lines 140–163",
+      "url": "https://github.com/bear-metal-2046/robot-2026/blob/ef8e30c78d67df11b230cfce70db41a8ccf46436/src/main/java/org/tahomarobotics/robot/vision/VisionSubsystem.java#L140-L163",
+      "publisher": "Team 2046",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -1823,6 +1829,15 @@
           "src": [
             "s10"
           ]
+        },
+        {
+          "text": "In the Einstein release, the combined pose update returns early when mean MegaTag1 fiducial ambiguity exceeds this setting. The translation comes from MegaTag2.",
+          "basis": "team",
+          "src": [
+            "control18"
+          ],
+          "value": 0.5,
+          "unit": "ratio"
         }
       ],
       "design_types": [
@@ -1848,7 +1863,13 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "vision-ambiguity-limit",
+            "fact": 4
+          }
+        ]
       }
     },
     {

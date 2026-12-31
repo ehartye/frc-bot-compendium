@@ -209,6 +209,18 @@
       "url": "https://www.chiefdelphi.com/t/1706-code-public-release/413415/10",
       "publisher": "chiefdelphi.com",
       "read": "2026-11-25"
+    },
+    "control34": {
+      "title": "rr1706/2022-Main · Limelight.java lines 21–35",
+      "url": "https://github.com/rr1706/2022-Main/blob/9f72c3ec5e64c61344845051c57035b0f7320a54/src/main/java/frc/robot/subsystems/Limelight.java#L21-L35",
+      "publisher": "Team 1706",
+      "read": "2026-12-31"
+    },
+    "control35": {
+      "title": "rr1706/2022-Main · Limelight.java lines 83–94",
+      "url": "https://github.com/rr1706/2022-Main/blob/9f72c3ec5e64c61344845051c57035b0f7320a54/src/main/java/frc/robot/subsystems/Limelight.java#L83-L94",
+      "publisher": "Team 1706",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -1030,6 +1042,26 @@
           "src": [
             "s19"
           ]
+        },
+        {
+          "text": "Off-season corrected Limelight angle to distance lookup, near calibration endpoint. Detection accuracy and useful range were not established.",
+          "basis": "team",
+          "src": [
+            "control34",
+            "control35"
+          ],
+          "value": 75,
+          "unit": "in"
+        },
+        {
+          "text": "Off-season corrected Limelight angle to distance lookup, far calibration endpoint. Detection accuracy and useful range were not established.",
+          "basis": "team",
+          "src": [
+            "control34",
+            "control35"
+          ],
+          "value": 290,
+          "unit": "in"
         }
       ],
       "design_types": [
@@ -1077,7 +1109,17 @@
           "facts": [
             4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "vision-calibration-near",
+            "fact": 5
+          },
+          {
+            "id": "vision-calibration-far",
+            "fact": 6
+          }
+        ]
       }
     },
     {

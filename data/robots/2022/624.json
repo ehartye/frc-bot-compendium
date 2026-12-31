@@ -101,6 +101,42 @@
       "url": "https://www.youtube.com/watch?v=UUrBm5_JU9w&t=52s",
       "publisher": "CRyptonite Robotics: FRC Team 624",
       "read": "2026-12-31"
+    },
+    "control16": {
+      "title": "Team624/2022Robot · AutonPointCommand.java lines 144–158",
+      "url": "https://github.com/Team624/2022Robot/blob/587cc16e255be375c3edc4a19f0c53b93f40dddd/src/main/java/frc/robot/commands/Drivetrain/auton/AutonPointCommand.java#L144-L158",
+      "publisher": "Team 624",
+      "read": "2026-12-31"
+    },
+    "control17": {
+      "title": "Team624/2022Robot · AutonPointCommand.java lines 48–49",
+      "url": "https://github.com/Team624/2022Robot/blob/587cc16e255be375c3edc4a19f0c53b93f40dddd/src/main/java/frc/robot/commands/Drivetrain/auton/AutonPointCommand.java#L48-L49",
+      "publisher": "Team 624",
+      "read": "2026-12-31"
+    },
+    "control18": {
+      "title": "Team624/2022Robot · Drivetrain.java lines 332–334",
+      "url": "https://github.com/Team624/2022Robot/blob/587cc16e255be375c3edc4a19f0c53b93f40dddd/src/main/java/frc/robot/subsystems/Drivetrain.java#L332-L334",
+      "publisher": "Team 624",
+      "read": "2026-12-31"
+    },
+    "control19": {
+      "title": "Team624/2022Robot · VisionTurn.java lines 26–27",
+      "url": "https://github.com/Team624/2022Robot/blob/587cc16e255be375c3edc4a19f0c53b93f40dddd/src/main/java/frc/robot/commands/Drivetrain/VisionTurn.java#L26-L27",
+      "publisher": "Team 624",
+      "read": "2026-12-31"
+    },
+    "control20": {
+      "title": "Team624/2022Robot · VisionTurn.java lines 77–105",
+      "url": "https://github.com/Team624/2022Robot/blob/587cc16e255be375c3edc4a19f0c53b93f40dddd/src/main/java/frc/robot/commands/Drivetrain/VisionTurn.java#L77-L105",
+      "publisher": "Team 624",
+      "read": "2026-12-31"
+    },
+    "control21": {
+      "title": "Team624/2022Robot · VisionTurn.java lines 181–187",
+      "url": "https://github.com/Team624/2022Robot/blob/587cc16e255be375c3edc4a19f0c53b93f40dddd/src/main/java/frc/robot/commands/Drivetrain/VisionTurn.java#L181-L187",
+      "publisher": "Team 624",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -651,6 +687,17 @@
           "src": [
             "s5"
           ]
+        },
+        {
+          "text": "During normal targeting, a pose reset requires positive radius and absolute camera angle strictly inside this window.",
+          "basis": "team",
+          "src": [
+            "control19",
+            "control20",
+            "control21"
+          ],
+          "value": 1,
+          "unit": "deg"
         }
       ],
       "design_types": [],
@@ -685,7 +732,13 @@
           "facts": [
             4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "vision-offset-tolerance",
+            "fact": 5
+          }
+        ]
       }
     },
     {
@@ -716,6 +769,17 @@
           "src": [
             "s12"
           ]
+        },
+        {
+          "text": "The autonomous point command sets the emergency stop flag if distance to the next waypoint exceeds this setting. The last point has a separate completion test.",
+          "basis": "team",
+          "src": [
+            "control16",
+            "control17",
+            "control18"
+          ],
+          "value": 1,
+          "unit": "m"
         }
       ],
       "design_types": [],
@@ -726,7 +790,13 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "path-abort-distance",
+            "fact": 3
+          }
+        ]
       }
     },
     {
