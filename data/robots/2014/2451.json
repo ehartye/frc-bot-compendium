@@ -23,6 +23,18 @@
       "title": "Team 2451 in 2014, upper roller above a red ball",
       "url": "https://www.chiefdelphi.com/t/pic-team-2451-pwnage-midwest-picture/169783",
       "read": "2026-12-30"
+    },
+    "timing1": {
+      "title": "2014 Indiana Robotics Invitational Qualifying Match 067",
+      "url": "https://www.youtube.com/watch?v=3YZgHmII4zE&t=3s",
+      "publisher": "FIRSTINRobotics",
+      "read": "2026-12-30"
+    },
+    "timing2": {
+      "title": "2014 Indiana Robotics Invitational Qualifying Match 067",
+      "url": "https://www.youtube.com/watch?v=3YZgHmII4zE&t=4s",
+      "publisher": "FIRSTINRobotics",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -73,6 +85,98 @@
           ],
           "reason": "A single image supports the visible layout. Motion and performance remain unverified."
         }
+      }
+    },
+    {
+      "name": "Ball launch",
+      "type": "ball release from a cradle",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Follow the red robot with blue base lighting at the far rail. Its 2451 bumper is clear at 0:34. The first shot leaves a second ball on the carpet.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.15 s of playback. At 0:05.74 the ball begins moving relative to the cradle. At 0:05.89 the ball visibly separates from the frame. Allow ±0.07 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 0.15,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Ball collection",
+      "type": "pivoting ball carrier",
+      "does": [
+        "acquire"
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The far red robot with blue base lighting rotates the second ball inward between its silver arms.",
+          "basis": "observer",
+          "src": [
+            "timing2",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.62 s of playback. At 0:06.44 the ball starts rising from the carpet. At 0:07.06 the ball settles in the raised frame. Allow ±0.1 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing2"
+          ],
+          "value": 0.62,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

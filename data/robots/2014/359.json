@@ -23,6 +23,18 @@
       "title": "Team 359 in 2014, blue bumpers and tall frame on the right at the Indiana Robotics Invitational",
       "url": "https://www.youtube.com/watch?v=HFb0k4JhKks",
       "read": "2026-12-30"
+    },
+    "timing1": {
+      "title": "2014 Curie Division FRC Champs - Semifinal 1, Match 3",
+      "url": "https://www.youtube.com/watch?v=qlROKvXr-gE&t=1s",
+      "publisher": "FRC Team 1676",
+      "read": "2026-12-30"
+    },
+    "timing2": {
+      "title": "2014 Curie Division FRC Champs - Semifinal 1, Match 3",
+      "url": "https://www.youtube.com/watch?v=qlROKvXr-gE&t=2s",
+      "publisher": "FRC Team 1676",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -64,6 +76,99 @@
           ],
           "reason": "A single image supports the visible layout. Motion and performance remain unverified."
         }
+      }
+    },
+    {
+      "name": "Ball launch",
+      "type": "ball release from a cradle",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Match the tall square projecting frame in the team photo to the far blue starter. Its elevated ball launches while the second remains on the floor.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1",
+            "photo"
+          ]
+        },
+        {
+          "text": "About 0.16 s of playback. At 0:03.04 the ball begins moving relative to the cradle. At 0:03.20 the ball visibly separates from the frame. Allow ±0.08 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 0.16,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Ball collection",
+      "type": "pivoting ball carrier",
+      "does": [
+        "acquire"
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The same tall blue starter moves toward the second blue ball beside the white line and draws it into the front of the frame.",
+          "basis": "observer",
+          "src": [
+            "timing2",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.61 s of playback. At 0:04.80 the ball starts rising from the carpet. At 0:05.41 the ball settles in the raised frame. Allow ±0.14 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing2"
+          ],
+          "value": 0.61,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

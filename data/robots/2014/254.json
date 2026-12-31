@@ -29,6 +29,12 @@
       "url": "https://www.team254.com/frc/2014/",
       "publisher": "Team 254",
       "read": "2026-12-30"
+    },
+    "timing1": {
+      "title": "2014 Curie Division FRC Champs - Semifinal 1, Match 3",
+      "url": "https://www.youtube.com/watch?v=qlROKvXr-gE&t=1s",
+      "publisher": "FRC Team 1676",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -190,6 +196,50 @@
           ],
           "reason": "Team 254 describes the design in its season specifications. The page provides no measured performance trace."
         }
+      }
+    },
+    {
+      "name": "Line transit",
+      "type": "bumpered drive base",
+      "does": [
+        "drive"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Barrage is the red robot carrying three balls in its distinctive dual intakes. It drives right across the white stripe.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.3 s of playback. At 0:03.19 the leading bumper edge reaches the line. At 0:03.49 the trailing edge clears the same line. Allow ±0.07 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 0.3,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-line-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],
