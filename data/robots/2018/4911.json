@@ -29,6 +29,18 @@
       "url": "https://i.imgur.com/au9Ot9cl.jpg",
       "publisher": "Photograph linked from The Blue Alliance",
       "read": "2026-12-19"
+    },
+    "timing1": {
+      "title": "2018 PNW FRC Glacier Peak District Event - Qualification 36",
+      "url": "https://www.youtube.com/watch?v=gfVaj6xvAPE&t=1s",
+      "publisher": "FIRST Washington",
+      "read": "2026-12-30"
+    },
+    "timing2": {
+      "title": "2018 PNW FRC Glacier Peak District Event - Qualification 36",
+      "url": "https://www.youtube.com/watch?v=gfVaj6xvAPE&t=5s",
+      "publisher": "FIRST Washington",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -123,6 +135,98 @@
             0
           ]
         }
+      }
+    },
+    {
+      "name": "Scale lift",
+      "type": "cube carrier",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The long black arm carries the cube around the pivot as 4911 drives along the near wall toward the scale. Use the top of the arc.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 1.22 s of playback. At 0:03.81 the cube starts rising. At 0:05.03 the cube reaches its high position. Allow ±0.18 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 1.22,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Arm return",
+      "type": "pivoting cube gripper",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "After releasing the cube the green gripper on 4911 swings down toward the floor.",
+          "basis": "observer",
+          "src": [
+            "timing2",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.61 s of playback. At 0:07.48 the empty gripper starts moving down. At 0:08.09 the arm reaches its low position. Allow ±0.12 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing2"
+          ],
+          "value": 0.61,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-retract-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

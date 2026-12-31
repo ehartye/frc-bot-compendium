@@ -29,6 +29,12 @@
       "url": "https://www.chiefdelphi.com/t/orbit-1690-year-in-review-16-actually/464915/1",
       "publisher": "Team 1690",
       "read": "2026-12-19"
+    },
+    "timing1": {
+      "title": "Quarterfinal 7 - 2018 FIRST Championship - Houston - Carver Subdivision",
+      "url": "https://www.youtube.com/watch?v=6ILGf7JqYxU&t=23s",
+      "publisher": "FIRSTRoboticsCompetition",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -212,6 +218,52 @@
             1
           ]
         }
+      }
+    },
+    {
+      "name": "Scale lift",
+      "type": "cube carrier",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The blue frame on red 1690 raises the cube while approaching the far plate. Follow the cube until the camera loses it against the top of the field view.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.94 s of playback. At 0:25.49 the cube starts rising. At 0:26.43 the cube reaches the height of the far plate. Allow ±0.18 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 0.94,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

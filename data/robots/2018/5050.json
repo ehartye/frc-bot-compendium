@@ -17,6 +17,12 @@
       "url": "https://www.thebluealliance.com/event/2018cars",
       "publisher": "The Blue Alliance",
       "read": "2026-12-19"
+    },
+    "timing1": {
+      "title": "Quarterfinal 8 - 2018 FIRST Championship - Detroit - Carson Subdivision",
+      "url": "https://www.youtube.com/watch?v=Gk6D49Jy_Q4&t=10s",
+      "publisher": "FIRSTRoboticsCompetition",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -31,7 +37,54 @@
       }
     ]
   },
-  "functions": [],
+  "functions": [
+    {
+      "name": "Scale lift",
+      "type": "cube carrier",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Follow the tall pale frame with 5050 on the red bumper. Time the upward stroke from mid-height after the machine turns toward the near scale plate.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 1.31 s of playback. At 0:12.65 the cube starts rising. At 0:13.96 the cube reaches its high position. Allow ±0.19 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 1.31,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 1
+          }
+        ]
+      }
+    }
+  ],
   "decisions": [],
   "assets": {
     "cad": [],

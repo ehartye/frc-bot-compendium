@@ -23,6 +23,12 @@
       "url": "https://i.imgur.com/E81Wrool.jpg",
       "publisher": "Photograph linked from The Blue Alliance",
       "read": "2026-12-19"
+    },
+    "timing1": {
+      "title": "2018 Center Line Semifinal Match 3",
+      "url": "https://www.youtube.com/watch?v=9KhvDR-ZMcA&t=6s",
+      "publisher": "FIRST in Michigan 2",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -101,6 +107,52 @@
             0
           ]
         }
+      }
+    },
+    {
+      "name": "Scale lift",
+      "type": "cube carrier",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Watch the green-lit mast on the near red machine. The cube rises from bumper height as the chassis pauses. The later drop is outside this interval.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 1.84 s of playback. At 0:08.03 the cube starts rising. At 0:09.87 the cube reaches its high position. Allow ±0.19 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 1.84,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

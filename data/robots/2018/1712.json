@@ -17,6 +17,12 @@
       "url": "https://www.thebluealliance.com/event/2018tes",
       "publisher": "The Blue Alliance",
       "read": "2026-12-19"
+    },
+    "timing1": {
+      "title": "SF2M2 - 2018 MAR District Westtown Event",
+      "url": "https://www.youtube.com/watch?v=muLNu-9B-60&t=10s",
+      "publisher": "FIRST Mid-Atlantic",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -31,7 +37,54 @@
       }
     ]
   },
-  "functions": [],
+  "functions": [
+    {
+      "name": "Scale lift",
+      "type": "cube carrier",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The red 1712 bumper moves right along the near wall as the cube rises. Stop before it leaves the claw.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 1.07 s of playback. At 0:12.85 the cube starts rising. At 0:13.92 the cube reaches its high position. Allow ±0.16 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 1.07,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 1
+          }
+        ]
+      }
+    }
+  ],
   "decisions": [],
   "assets": {
     "cad": [],
