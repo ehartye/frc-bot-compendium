@@ -1,6 +1,76 @@
 # Performance coverage from match footage and demonstrations
 
-**All 50 robots that gained only drive measurements in the previous review now have a measurement for another mechanism.** Frame review of 39 recordings added 73 playback intervals on 57 mechanism entries. Eighteen robots contributed more than one interval. The 51 original drive measurements remain available.
+**All 14 robots that had only drivetrain measurements at `37b860d` now have a measured action beyond driving.** Frame review of 14 recordings added 36 playback intervals across 19 mechanism entries. Nine robots contributed multiple intervals. The 24 original drivetrain values remain searchable.
+
+| Scope | Robots | Beyond drive | Drive only | Measured entries | Eligible entries | Values |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Remaining group | 14 | 0 → 14 | 14 → 0 | 14 → 33 | 46 → 56 | 24 → 60 |
+| Whole site | 336 | 320 → 334 | 14 → 0 | 540 → 559 | 922 → 932 | 1,184 → 1,220 |
+
+The table compares `37b860d` with this review using the default grade A–C performance search. **Beyond drive** counts robots with a measured mechanism whose function list differs from `[drive]`. **Measured entries** counts each mechanism once. **Eligible entries** includes unmeasured mechanisms. Ten newly observed entries qualify at grade C and nine existing entries gained measurements. All previous mechanism IDs and grades remain unchanged.
+
+[2021-691](../data/robots/2021/691.json) and [2021-1912](../data/robots/2021/1912.json) still have no eligible performance values. They fall outside the drive-only group. Across the site, 373 eligible mechanisms still lack a performance value.
+
+## What the footage shows
+
+- **Lift and release.** In 2015, 624 raises a container in two steps of about 0.40 and 0.47 s. In 2016, 1241’s two visible boulder releases take about 0.07 and 0.05 s. The orange hood hides the start of ball motion. These short intervals exclude flight and reloading.
+- **Camera changes.** The first match reviewed for 6579 cuts into an ongoing cube lift. Another match shows the cube move and settle over 0.70 s before the broadcast switches angles. The following side view confirms the number and raised cube.
+- **Repeated shots.** Eleven of the 36 values come from three sequences in 2910’s 2020 reveal. The gaps range from 0.23 to 0.44 s. Adjacent measurements share an endpoint. The edited demo shows multiple builds and contains strobe lighting. It cannot establish sustained match throughput.
+- **Overlapping balls.** For 1114 in 2026, one pair crosses a rail side by side. The two intervals between visible groups use `playback-shot-group-gap`. Keep them separate from `playback-shot-gap`, which times individual balls.
+- **Competition configuration.** For 973, the Newton qualification match shows the chassis rising in the hangar. An off-season demonstration shows a rebuilt robot. The measured climb belongs to the competition robot.
+
+All 36 observations match their nominal values in default performance search with a 0.001 s margin. For example, this query finds the 6579 lift.
+
+```sh
+python -B tools/motion.py performance playback-lift-time --target 0.70 --margin 0.001 --limit 100
+```
+
+### Source index for the final 14
+
+Times use minutes and seconds from the recording start. Links open just before the action. Each profile gives the landmarks. The ± allowance estimates frame selection and perspective uncertainty. It excludes playback edits and variation between attempts. Some actions overlap in time, so adding them together can overstate cycle time.
+
+| Robot | Mechanism | Metric | Playback interval | Seconds |
+| --- | --- | --- | --- | ---: |
+| [2015-624](../data/robots/2015/624.json) | Stack lift | Lift | [0:50.98–0:51.38](https://www.youtube.com/watch?v=-q5Yj_8dUQQ&t=48s) | 0.40 ± 0.13 |
+| [2015-624](../data/robots/2015/624.json) | Stack lift | Lift | [0:54.69–0:55.16](https://www.youtube.com/watch?v=-q5Yj_8dUQQ&t=52s) | 0.47 ± 0.13 |
+| [2016-987](../data/robots/2016/987.json) | Launcher deployment | Deploy | [2:48.37–2:48.84](https://www.youtube.com/watch?v=Pwt9qeWAJSc&t=166s) | 0.47 ± 0.13 |
+| [2016-1241](../data/robots/2016/1241.json) | Boulder release | Release | [1:50.36–1:50.43](https://www.youtube.com/watch?v=DUNAMLOl0ms&t=108s) | 0.07 ± 0.04 |
+| [2016-1241](../data/robots/2016/1241.json) | Boulder release | Release | [2:07.69–2:07.74](https://www.youtube.com/watch?v=DUNAMLOl0ms&t=125s) | 0.05 ± 0.04 |
+| [2016-1501](../data/robots/2016/1501.json) | Turret rotation | Deploy | [0:08.03–0:08.60](https://www.youtube.com/watch?v=A1tSdP6zuzw&t=6s) | 0.57 ± 0.10 |
+| [2018-6579](../data/robots/2018/6579.json) | Cube lift | Lift | [0:10.51–0:11.21](https://www.youtube.com/watch?v=b59bem4UDpk&t=8s) | 0.70 ± 0.13 |
+| [2020-2910](../data/robots/2020/2910.json) | Ball pickup | Transfer | [0:52.75–0:53.05](https://www.youtube.com/watch?v=MrewC-tz3x8&t=50s) | 0.30 ± 0.08 |
+| [2020-2910](../data/robots/2020/2910.json) | Shot spacing | Shot gap | [1:18.78–1:19.01](https://www.youtube.com/watch?v=MrewC-tz3x8&t=76s) | 0.23 ± 0.07 |
+| [2020-2910](../data/robots/2020/2910.json) | Shot spacing | Shot gap | [1:19.01–1:19.45](https://www.youtube.com/watch?v=MrewC-tz3x8&t=77s) | 0.44 ± 0.07 |
+| [2020-2910](../data/robots/2020/2910.json) | Shot spacing | Shot gap | [1:20.25–1:20.48](https://www.youtube.com/watch?v=MrewC-tz3x8&t=78s) | 0.23 ± 0.07 |
+| [2020-2910](../data/robots/2020/2910.json) | Shot spacing | Shot gap | [1:20.48–1:20.75](https://www.youtube.com/watch?v=MrewC-tz3x8&t=78s) | 0.27 ± 0.07 |
+| [2020-2910](../data/robots/2020/2910.json) | Shot spacing | Shot gap | [1:20.75–1:21.01](https://www.youtube.com/watch?v=MrewC-tz3x8&t=78s) | 0.26 ± 0.07 |
+| [2020-2910](../data/robots/2020/2910.json) | Shot spacing | Shot gap | [1:21.01–1:21.28](https://www.youtube.com/watch?v=MrewC-tz3x8&t=79s) | 0.27 ± 0.07 |
+| [2020-2910](../data/robots/2020/2910.json) | Shot spacing | Shot gap | [1:21.75–1:21.98](https://www.youtube.com/watch?v=MrewC-tz3x8&t=79s) | 0.23 ± 0.07 |
+| [2020-2910](../data/robots/2020/2910.json) | Shot spacing | Shot gap | [1:21.98–1:22.22](https://www.youtube.com/watch?v=MrewC-tz3x8&t=79s) | 0.24 ± 0.07 |
+| [2020-2910](../data/robots/2020/2910.json) | Shot spacing | Shot gap | [1:22.22–1:22.48](https://www.youtube.com/watch?v=MrewC-tz3x8&t=80s) | 0.26 ± 0.07 |
+| [2020-2910](../data/robots/2020/2910.json) | Shot spacing | Shot gap | [1:22.48–1:22.75](https://www.youtube.com/watch?v=MrewC-tz3x8&t=80s) | 0.27 ± 0.07 |
+| [2020-2910](../data/robots/2020/2910.json) | Shot spacing | Shot gap | [1:22.75–1:23.02](https://www.youtube.com/watch?v=MrewC-tz3x8&t=80s) | 0.27 ± 0.07 |
+| [2022-973](../data/robots/2022/973.json) | Hangar ascent | Climb | [2:30.32–2:31.92](https://www.youtube.com/watch?v=8koYdiTi4R8&t=148s) | 1.60 ± 0.17 |
+| [2023-1678](../data/robots/2023/1678.json) | Cone lift | Lift | [0:00.10–0:01.50](https://youtube.com/watch?v=B4irVP8ofzM&t=0s) | 1.40 ± 0.12 |
+| [2023-1678](../data/robots/2023/1678.json) | Intake | Retract | [0:06.20–0:06.80](https://youtube.com/watch?v=B4irVP8ofzM&t=4s) | 0.60 ± 0.10 |
+| [2023-1678](../data/robots/2023/1678.json) | Intake | Retract | [0:13.73–0:14.27](https://youtube.com/watch?v=B4irVP8ofzM&t=11s) | 0.54 ± 0.10 |
+| [2023-2056](../data/robots/2023/2056.json) | Arm | Lift | [0:24.43–0:24.93](https://www.youtube.com/watch?v=IfX5bYZahtg&t=22s) | 0.50 ± 0.10 |
+| [2023-2056](../data/robots/2023/2056.json) | Arm | Lift | [0:30.03–0:30.43](https://www.youtube.com/watch?v=IfX5bYZahtg&t=28s) | 0.40 ± 0.10 |
+| [2024-1706](../data/robots/2024/1706.json) | Climber | Climb | [1:10.40–1:11.10](https://www.youtube.com/watch?v=s1pZHbQDQNk&t=68s) | 0.70 ± 0.12 |
+| [2024-1706](../data/robots/2024/1706.json) | Elevator and carriage | Lift | [1:10.87–1:11.53](https://www.youtube.com/watch?v=s1pZHbQDQNk&t=68s) | 0.66 ± 0.10 |
+| [2024-1706](../data/robots/2024/1706.json) | Elevator and carriage | Retract | [1:13.73–1:14.43](https://www.youtube.com/watch?v=s1pZHbQDQNk&t=71s) | 0.70 ± 0.10 |
+| [2024-1756](../data/robots/2024/1756.json) | Stage ascent | Climb | [7:38.49–7:39.36](https://www.youtube.com/watch?v=Vnbv20qEBwQ&t=456s) | 0.87 ± 0.12 |
+| [2024-1756](../data/robots/2024/1756.json) | Launcher | Lift | [7:39.89–7:40.29](https://www.youtube.com/watch?v=Vnbv20qEBwQ&t=457s) | 0.40 ± 0.10 |
+| [2024-2056](../data/robots/2024/2056.json) | Shooter | Deploy | [1:58.55–1:58.82](https://www.youtube.com/watch?v=H5Jgxo5VBJE&t=116s) | 0.27 ± 0.07 |
+| [2025-1690](../data/robots/2025/1690.json) | Intake | Deploy | [0:22.32–0:22.59](https://www.youtube.com/watch?v=cR4SveW2Rjc&t=20s) | 0.27 ± 0.08 |
+| [2025-1690](../data/robots/2025/1690.json) | Intake | Retract | [0:23.79–0:23.99](https://www.youtube.com/watch?v=cR4SveW2Rjc&t=21s) | 0.20 ± 0.07 |
+| [2025-1690](../data/robots/2025/1690.json) | Differential elevator and arm | Deploy | [4:59.30–4:59.63](https://www.youtube.com/watch?v=cR4SveW2Rjc&t=297s) | 0.33 ± 0.09 |
+| [2026-1114](../data/robots/2026/1114.json) | Roller elevator and drum shooter | Shot group gap | [5:17.03–5:17.27](https://www.youtube.com/watch?v=ksvuenS2gGY&t=315s) | 0.24 ± 0.06 |
+| [2026-1114](../data/robots/2026/1114.json) | Roller elevator and drum shooter | Shot group gap | [5:17.27–5:17.33](https://www.youtube.com/watch?v=ksvuenS2gGY&t=315s) | 0.06 ± 0.05 |
+
+## Previous follow-up at `37b860d`
+
+**All 50 robots that gained only drive measurements in the previous review had a measurement for another mechanism.** Frame review of 39 recordings added 73 playback intervals on 57 mechanism entries. Eighteen robots contributed more than one interval. The 51 original drive measurements remain available.
 
 ## What the follow-up added
 
@@ -18,7 +88,7 @@ The [previous review](#previous-review-at-3056d43) identified 50 robot seasons w
 | Group | 50 | 0 → 50 | 50 → 0 | 50 → 107 | 65 → 121 | 51 → 124 |
 | Whole site | 336 | 270 → 320 | 64 → 14 | 483 → 540 | 866 → 922 | 1,111 → 1,184 |
 
-The count of measured entries grew by 57 and the eligible count by 56 because [7769’s shooter](../data/robots/2026/7769.json) already qualified. Across the site, 334 of 336 robot seasons still have at least one searchable measurement. [2021-691](../data/robots/2021/691.json) and [2021-1912](../data/robots/2021/1912.json) still have none. The 14 robots below already had drive-only coverage at `d2d7921`. They remain outside the 50-robot group and still lack measurements for other mechanisms at grades A–C.
+The count of measured entries grew by 57 and the eligible count by 56 because [7769’s shooter](../data/robots/2026/7769.json) already qualified. Across the site, 334 of 336 robot seasons still have at least one searchable measurement. [2021-691](../data/robots/2021/691.json) and [2021-1912](../data/robots/2021/1912.json) still have none. The 14 robots below already had drive-only coverage at `d2d7921`. These 14 fell outside the 50-robot group and are covered in the [final review](#source-index-for-the-final-14).
 
 [2015-624](../data/robots/2015/624.json), [2016-1241](../data/robots/2016/1241.json), [2016-1501](../data/robots/2016/1501.json), [2016-987](../data/robots/2016/987.json), [2018-6579](../data/robots/2018/6579.json), [2020-2910](../data/robots/2020/2910.json), [2022-973](../data/robots/2022/973.json), [2023-1678](../data/robots/2023/1678.json), [2023-2056](../data/robots/2023/2056.json), [2024-1706](../data/robots/2024/1706.json), [2024-1756](../data/robots/2024/1756.json), [2024-2056](../data/robots/2024/2056.json), [2025-1690](../data/robots/2025/1690.json), [2026-1114](../data/robots/2026/1114.json).
 
