@@ -1,5 +1,7 @@
 # Mechanism coverage from recordings and team reports
 
+**Follow-up.** The [controller and sensor review](controller-evidence.md) added 72 searchable values on 37 of the 56 controls gaps below. Five mechanisms have team-reported outcomes. The tables on this page preserve the earlier baseline.
+
 **110 of 373 previously unmeasured mechanisms now appear in default performance search.** Frame review supplied 124 playback intervals on 84 mechanisms. Indexing quantitative team reports supplied 44 values on 28 mechanisms. Two entries have both kinds of evidence, `2024-1690/shooter` and `2025-254/elevator`. The index below gives the reason each of the remaining 263 entries is still unmeasured.
 
 The baseline is `79a8789`, after the [drive-only review](performance-coverage.md). We compared the same 932 grade A–C mechanism IDs with `motion.measurements(example, "performance")` on 2026-12-31. A mechanism counts once if any performance value is searchable. We kept every grade. Of 36 entries tagged only `drive` in the gap list, 4 gained values. The other 106 newly measured entries have functions beyond driving.
