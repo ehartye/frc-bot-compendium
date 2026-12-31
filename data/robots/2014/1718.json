@@ -23,6 +23,12 @@
       "title": "Team 1718 in 2014, blue bumper and raised frame below a blue ball",
       "url": "https://www.fightingpi.org/history",
       "read": "2026-12-30"
+    },
+    "timing1": {
+      "title": "2014 Indiana Robotics Invitational Qualifying Match 067",
+      "url": "https://www.youtube.com/watch?v=3YZgHmII4zE&t=2s",
+      "publisher": "FIRSTINRobotics",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -64,6 +70,52 @@
           ],
           "reason": "A single image supports the visible layout. Motion and performance remain unverified."
         }
+      }
+    },
+    {
+      "name": "Ball launch",
+      "type": "ball release from a cradle",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The nearest blue bumper reads 1718 at the start. Its low ball rises beside the referee, distinct from the higher ball held by 195.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.15 s of playback. At 0:04.55 the ball begins moving relative to the cradle. At 0:04.70 the ball visibly separates from the frame. Allow ±0.07 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 0.15,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

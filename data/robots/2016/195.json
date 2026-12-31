@@ -23,6 +23,12 @@
       "title": "Team 195 in 2016, triangular linkage and blue bumpers",
       "url": "https://i.imgur.com/vX81BQpl.jpg",
       "read": "2026-12-30"
+    },
+    "timing1": {
+      "title": "SF2M1 - 2016 Indiana Robotics Invitational",
+      "url": "https://www.youtube.com/watch?v=rW_qtkGeaX4&t=8s",
+      "publisher": "FRC 5254: HYPE",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -64,6 +70,50 @@
           ],
           "reason": "A single image supports the visible layout. Motion and performance remain unverified."
         }
+      }
+    },
+    {
+      "name": "Defense traversal",
+      "type": "drive base crossing a defense",
+      "does": [
+        "drive"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The red 195 chassis folds down and passes left through the near low bar. Track the frame and trailing white rollers.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.77 s of playback. At 0:10.11 the leading frame reaches the flap. At 0:10.88 the trailing rollers emerge. Allow ±0.16 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 0.77,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-crossing-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

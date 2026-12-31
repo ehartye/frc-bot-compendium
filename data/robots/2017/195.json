@@ -29,6 +29,12 @@
       "url": "https://team195.com/robots",
       "publisher": "Team 195",
       "read": "2026-12-19"
+    },
+    "timing1": {
+      "title": "2017 Indiana Robotics Invitational - Semifinal Match 2",
+      "url": "https://www.youtube.com/watch?v=8RYTPwXG_bY&t=139s",
+      "publisher": "FIRSTINRobotics",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -189,6 +195,50 @@
             0
           ]
         }
+      }
+    },
+    {
+      "name": "Rope ascent",
+      "type": "rope climber",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The transparent hopper above blue 195 turns nearly vertical on the near rope of the right airship. Use the rising bumper and ignore the final sway.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 2.46 s of playback. At 2:21.93 the bumper starts rising. At 2:24.39 the upward motion stops. Allow ±0.25 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 2.46,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

@@ -47,6 +47,12 @@
       "url": "https://www.youtube.com/watch?v=cwLyksdgTMA",
       "publisher": "Robowranglers",
       "read": "2026-12-28"
+    },
+    "timing1": {
+      "title": "Qual 91 - 2018 FIRST Championship - Houston - Hopper Subdivision",
+      "url": "https://www.youtube.com/watch?v=2-x3dW7XMGI&t=29s",
+      "publisher": "FIRSTRoboticsCompetition",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -531,6 +537,52 @@
             0
           ]
         }
+      }
+    },
+    {
+      "name": "Scale lift",
+      "type": "cube carrier",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "After the blue 148 bumper turns toward the far plate, the cube rises on the black mast with the white circular logo. End before release.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.79 s of playback. At 0:31.98 the cube starts rising. At 0:32.77 the cube reaches its high position. Allow ±0.13 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 0.79,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

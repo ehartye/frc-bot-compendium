@@ -41,6 +41,12 @@
       "publisher": "Black Hawk Robotics",
       "url": "https://www.youtube.com/watch?v=ZwkTMX3YrLg",
       "read": "2026-12-29"
+    },
+    "timing136": {
+      "publisher": "Black Hawk Robotics",
+      "title": "FRC 3310 | 2019 Season Recap · Scoring elevator",
+      "url": "https://www.youtube.com/watch?v=ZwkTMX3YrLg&t=136s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -86,6 +92,15 @@
           "src": [
             "s6"
           ]
+        },
+        {
+          "text": "About 0.73 s of playback. Red 3310 starts raising the orange ball from the bumper at 2:17.71 and the ball stops at the high rocket port at 2:18.44. Allow ±0.11 s for frame choice and edge visibility.",
+          "value": 0.73,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing136"
+          ]
         }
       ],
       "design_types": [
@@ -119,7 +134,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 2
+          }
+        ]
       }
     }
   ],
@@ -136,6 +157,13 @@
         "kind": "image",
         "img": "https://i.imgur.com/44FYIYbm.jpg",
         "hero": true
+      },
+      {
+        "what": "FRC 3310 | 2019 Season Recap · Scoring elevator",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=ZwkTMX3YrLg&t=136s",
+        "state": "opened",
+        "src": "timing136"
       }
     ],
     "documents": [],

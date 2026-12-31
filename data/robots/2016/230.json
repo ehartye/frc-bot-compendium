@@ -23,6 +23,12 @@
       "title": "Team 230 in 2016, raised boulder cradle on the field",
       "url": "https://i.imgur.com/6dEQ7xol.jpg",
       "read": "2026-12-30"
+    },
+    "timing1": {
+      "title": "2016 FRC NE District Championship Semifinal 2-2 (Replay Attempt #1)",
+      "url": "https://www.youtube.com/watch?v=0lwiy_eiUBc&t=30s",
+      "publisher": "FRC Team 1519 Mechanical Mayhem",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -73,6 +79,50 @@
           ],
           "reason": "A single image supports the visible layout. Motion and performance remain unverified."
         }
+      }
+    },
+    {
+      "name": "Frame stow",
+      "type": "folding frame",
+      "does": [
+        "position"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The light-colored blue frame folds its tall rectangular assembly flat beside the far red tape. The other two blue machines have the narrow arm and the orange frame.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.48 s of playback. At 0:32.62 the upright starts folding. At 0:33.10 the panel lies flat on the robot. Allow ±0.14 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 0.48,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-retract-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

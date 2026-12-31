@@ -23,6 +23,12 @@
       "title": "Team 33 in 2014, roller bank and tall yellow frame",
       "url": "https://www.chiefdelphi.com/t/pic-killer-bees-buzz19/137262",
       "read": "2026-12-30"
+    },
+    "timing1": {
+      "title": "Quarterfinals 4-1 - MSC - 2014",
+      "url": "https://www.youtube.com/watch?v=DA7udGjvFp8&t=7s",
+      "publisher": "FIRSTinMichigan",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -74,6 +80,52 @@
           ],
           "reason": "A single image supports the visible layout. Motion and performance remain unverified."
         }
+      }
+    },
+    {
+      "name": "Ball launch",
+      "type": "ball release from a cradle",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The far red starter has the distinctive tall honeycomb panel and yellow tray. The ball lifts past the open black arms.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.1 s of playback. At 0:09.68 the ball begins moving relative to the cradle. At 0:09.78 the ball visibly separates from the frame. Allow ±0.07 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 0.1,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

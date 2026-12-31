@@ -23,6 +23,12 @@
       "url": "https://allendalerobotics.com/wp-content/uploads/2024/04/Week-6-5.pdf",
       "publisher": "Team 4003",
       "read": "2026-12-19"
+    },
+    "timing1": {
+      "title": "2017 West Michigan Qualification Match 64",
+      "url": "https://www.youtube.com/watch?v=Cv73IDR0XkE&t=126s",
+      "publisher": "FiMVideo3 FiM",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -84,6 +90,50 @@
             0
           ]
         }
+      }
+    },
+    {
+      "name": "Rope ascent",
+      "type": "rope climber",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Watch the right rope of the left airship. The 4003 bumper rises across the white diagonal and stops when the light comes on.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 6.14 s of playback. At 2:08.22 the bumper starts rising. At 2:14.36 the upward motion stops. Allow ±0.32 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 6.14,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

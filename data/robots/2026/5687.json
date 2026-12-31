@@ -143,6 +143,12 @@
       "url": "https://imgur.com/78Dan4m",
       "publisher": "The Blue Alliance / Imgur",
       "read": "2026-11-25"
+    },
+    "timing6": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Qualification 9 - New England FIRST District Championship - Burns Division · Intake",
+      "url": "https://www.youtube.com/watch?v=zP88Q9ESqm8&t=6s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -327,6 +333,15 @@
           "src": [
             "s14"
           ]
+        },
+        {
+          "text": "About 0.26 s of playback. The dark front roller starts swinging down on blue 5687 after the far trench at 0:07.31 and it settles at carpet height with the yellow balls now visible behind it at 0:07.57. Allow ±0.1 s for frame choice and edge visibility.",
+          "value": 0.26,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing6"
+          ]
         }
       ],
       "cost": [
@@ -381,7 +396,13 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-deploy-time",
+            "fact": 7
+          }
+        ]
       }
     },
     {
@@ -722,6 +743,13 @@
         "src": "s23",
         "kind": "robot-photo",
         "hero": true
+      },
+      {
+        "what": "Qualification 9 - New England FIRST District Championship - Burns Division · Intake",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=zP88Q9ESqm8&t=6s",
+        "state": "opened",
+        "src": "timing6"
       }
     ],
     "documents": [

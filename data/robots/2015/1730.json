@@ -23,6 +23,18 @@
       "title": "Team 1730 in 2015, video still of a tall frame holding a gray tote",
       "url": "https://www.youtube.com/watch?v=I9ceoJls16s",
       "read": "2026-12-30"
+    },
+    "identity": {
+      "title": "Indiana Robotics Invitational Q99",
+      "url": "https://www.youtube.com/watch?v=vSLSM9TB8FQ&t=94s",
+      "publisher": "FIRSTINRobotics",
+      "read": "2026-12-30"
+    },
+    "timing1": {
+      "title": "Indiana Robotics Invitational SF5",
+      "url": "https://www.youtube.com/watch?v=dROw-S8hG9w&t=147s",
+      "publisher": "FIRSTINRobotics",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -66,6 +78,53 @@
           ],
           "reason": "A single image supports the visible layout. Motion and performance remain unverified."
         }
+      }
+    },
+    {
+      "name": "Stack withdrawal",
+      "type": "drive base with stack supports",
+      "does": [
+        "drive"
+      ],
+      "pieces": [
+        "tote"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The silver tower with a vertical strip of amber lights leaves the sideways container and totes on the near blue platform. The same tower appears in qualification 99 beside different partners.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1",
+            "identity"
+          ]
+        },
+        {
+          "text": "About 0.5 s of playback. At 2:29.38 the chassis begins backing away. At 2:29.88 the gap opens between the upright and the stationary stack. Allow ±0.15 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 0.5,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-clearance-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

@@ -29,6 +29,12 @@
       "url": "https://i.imgur.com/Zc7R7tjl.jpg",
       "publisher": "Photograph linked from The Blue Alliance",
       "read": "2026-12-19"
+    },
+    "timing1": {
+      "title": "FRC 2017 Carver Final 1",
+      "url": "https://www.youtube.com/watch?v=j88V7GJZ4B8&t=140s",
+      "publisher": "987 Robotics",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -100,6 +106,50 @@
             0
           ]
         }
+      }
+    },
+    {
+      "name": "Rope ascent",
+      "type": "rope climber",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "In the wide view the last blue robot to reach the far right rope swings out toward the white diagonal and lights its switch. The 4910 bumper is on the near face and the yellow roller frame of 2122 hangs to the left.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 3.3 s of playback. At 2:22.61 the bumper starts rising. At 2:25.91 the upward motion stops. Allow ±0.36 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 3.3,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

@@ -23,6 +23,12 @@
       "url": "https://i.imgur.com/GGzOTxwl.jpg",
       "publisher": "Photograph linked from The Blue Alliance",
       "read": "2026-12-19"
+    },
+    "timing1": {
+      "title": "Final 1 - 2018 FIRST Championship - Detroit - Daly Subdivision",
+      "url": "https://www.youtube.com/watch?v=upuTDOcBvr8&t=5s",
+      "publisher": "FIRSTRoboticsCompetition",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -100,6 +106,52 @@
             0
           ]
         }
+      }
+    },
+    {
+      "name": "Scale lift",
+      "type": "cube carrier",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Track the inclined frame moving right beside the near wall. Its red 141 bumper is visible in the lower left view on the return at 0:14. Use the top view for the rise from just past the referee.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 1.31 s of playback. At 0:07.31 the cube starts rising. At 0:08.62 the cube reaches its high position. Allow ±0.23 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 1.31,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

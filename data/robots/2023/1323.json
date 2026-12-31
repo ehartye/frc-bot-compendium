@@ -77,6 +77,12 @@
       "url": "https://www.youtube.com/watch?v=v9LpGpjBBas",
       "publisher": "rzhov_xt4content",
       "read": "2026-12-28"
+    },
+    "timing15": {
+      "publisher": "rzhov_xt4content",
+      "title": "2023 team 1323 — 2023 HOPPER M11 R4 / FRC 1323 MADTOWN ROBOTICS / CLEAN ROBOT VIDEO · Claw",
+      "url": "https://www.youtube.com/watch?v=v9LpGpjBBas&t=15s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -452,6 +458,15 @@
           "src": [
             "s13"
           ]
+        },
+        {
+          "text": "About 0.26 s of playback. The cone starts sliding down between the white rollers at 0:16.32 and daylight opens between cone and claw at 0:16.58. Allow ±0.07 s for frame choice and edge visibility.",
+          "value": 0.26,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing15"
+          ]
         }
       ],
       "cost": [
@@ -471,7 +486,13 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
+            "fact": 4
+          }
+        ]
       }
     },
     {
@@ -703,6 +724,13 @@
         "format": "video",
         "state": "listed",
         "src": "s4"
+      },
+      {
+        "what": "2023 team 1323 — 2023 HOPPER M11 R4 / FRC 1323 MADTOWN ROBOTICS / CLEAN ROBOT VIDEO · Claw",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=v9LpGpjBBas&t=15s",
+        "state": "opened",
+        "src": "timing15"
       }
     ],
     "documents": [],

@@ -413,6 +413,24 @@
       "url": "https://github.com/Mechanical-Advantage/RobotCode2024Public/blob/45144b3daefaca93a54de1d5c5e163c29d9ad378/ascope_assets/Robot_Presto/model_0.glb",
       "publisher": "Team 6328",
       "read": "2026-12-29"
+    },
+    "timing3": {
+      "publisher": "YouTube",
+      "title": "2024 team 6328 — Close 5-note auto, video · Intake",
+      "url": "https://www.youtube.com/watch?v=s0m1r5LaLZg&t=3s",
+      "read": "2026-12-30"
+    },
+    "timing5": {
+      "publisher": "YouTube",
+      "title": "2024 team 6328 — Close 5-note auto, video · Intake",
+      "url": "https://www.youtube.com/watch?v=s0m1r5LaLZg&t=5s",
+      "read": "2026-12-30"
+    },
+    "timing3b": {
+      "publisher": "YouTube",
+      "title": "2024 team 6328 — Auto amp align, video · Intake",
+      "url": "https://www.youtube.com/watch?v=8YzjC43fl3Y&t=3s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -802,6 +820,33 @@
             "method": "Nominal product label only. No tooth geometry measured.",
             "limit": "Static visualization pose only. Mesh approximation excludes motion and compression. No as-built claim."
           }
+        },
+        {
+          "text": "About 0.17 s of playback. The front of the red bumper meets the note closest to the practice stage at 0:04.34 and the last orange edge disappears beneath the bumper at 0:04.51. Allow ±0.07 s for frame choice and edge visibility.",
+          "value": 0.17,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing3"
+          ]
+        },
+        {
+          "text": "About 0.2 s of playback. The red bumper reaches the next note toward the camera at 0:06.81 and the trailing orange edge disappears beneath the bumper at 0:07.01. Allow ±0.07 s for frame choice and edge visibility.",
+          "value": 0.2,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing5"
+          ]
+        },
+        {
+          "text": "About 0.23 s of playback. The blue bumper reaches the orange ring in the side view at 0:04.80 and the ring clears the bottom edge of the bumper into the machine at 0:05.03. Allow ±0.09 s for frame choice and edge visibility.",
+          "value": 0.23,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing3b"
+          ]
         }
       ],
       "design_types": [
@@ -916,6 +961,18 @@
           {
             "id": "cad-pitch",
             "fact": 24
+          },
+          {
+            "id": "playback-transfer-time",
+            "fact": 25
+          },
+          {
+            "id": "playback-transfer-time",
+            "fact": 26
+          },
+          {
+            "id": "playback-transfer-time",
+            "fact": 27
           }
         ]
       }
@@ -3267,6 +3324,27 @@
         "format": "video",
         "state": "listed",
         "src": "s17"
+      },
+      {
+        "what": "2024 team 6328 — Close 5-note auto, video · Intake",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=s0m1r5LaLZg&t=3s",
+        "state": "opened",
+        "src": "timing3"
+      },
+      {
+        "what": "2024 team 6328 — Close 5-note auto, video · Intake",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=s0m1r5LaLZg&t=5s",
+        "state": "opened",
+        "src": "timing5"
+      },
+      {
+        "what": "2024 team 6328 — Auto amp align, video · Intake",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=8YzjC43fl3Y&t=3s",
+        "state": "opened",
+        "src": "timing3b"
       }
     ],
     "documents": [

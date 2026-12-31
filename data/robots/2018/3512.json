@@ -41,6 +41,12 @@
       "url": "https://i.imgur.com/nb6y9ekl.jpg",
       "publisher": "Photograph linked from The Blue Alliance",
       "read": "2026-12-19"
+    },
+    "timing1": {
+      "title": "FRC Chezy Champs 2018 QM 70",
+      "url": "https://www.youtube.com/watch?v=8uT8nZ1oRKc&t=366s",
+      "publisher": "Tyler Chatow",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -109,6 +115,52 @@
             0
           ]
         }
+      }
+    },
+    {
+      "name": "Scale lift",
+      "type": "cube carrier",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Use the lineup at 0:07 to distinguish the straight silver tower of 3512 from its sloping blue partners. Follow the far blue starter along the wall. The last part of the rise is against the crowd.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 1.82 s of playback. At 6:08.37 the cube starts rising. At 6:10.19 the cube reaches its high position. Allow ±0.23 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 1.82,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

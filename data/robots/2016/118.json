@@ -35,6 +35,18 @@
       "url": "https://ccisdrobonauts.org/?p=robots",
       "publisher": "ccisdrobonauts.org",
       "read": "2026-12-30"
+    },
+    "timing1": {
+      "title": "QM92 - 2016 Indiana Robotics Invitational",
+      "url": "https://www.youtube.com/watch?v=k43JgcmpujM&t=7s",
+      "publisher": "FRC 5254: HYPE",
+      "read": "2026-12-30"
+    },
+    "timing2": {
+      "title": "SF1M1 - 2016 Indiana Robotics Invitational",
+      "url": "https://www.youtube.com/watch?v=IWlHJCjMaaY&t=4s",
+      "publisher": "FRC 5254: HYPE",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -85,6 +97,71 @@
           ],
           "reason": "A single image supports the visible layout. Motion and performance remain unverified."
         }
+      }
+    },
+    {
+      "name": "Defense traversal",
+      "type": "drive base crossing a defense",
+      "does": [
+        "drive"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The white robot with gold 118 numerals passes the hinged defense on the right. Use the body pitch through the opening, excluding the wait at the gate.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 1.16 s of playback. At 0:09.35 the nose starts pitching up. At 0:10.51 the base levels on the far side. Allow ±0.18 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 1.16,
+          "unit": "s"
+        },
+        {
+          "text": "Follow the white and gold 118 body on red through the gate on the left, in front of 2056.",
+          "basis": "observer",
+          "src": [
+            "timing2",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 1.3 s of playback. At 0:06.97 the nose starts pitching up. At 0:08.27 the base levels on the far side. Allow ±0.23 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing2"
+          ],
+          "value": 1.3,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-crossing-time",
+            "fact": 1
+          },
+          {
+            "id": "playback-crossing-time",
+            "fact": 3
+          }
+        ]
       }
     }
   ],

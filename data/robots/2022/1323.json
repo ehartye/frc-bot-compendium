@@ -101,6 +101,12 @@
       "url": "https://imgur.com/fyOduzP",
       "publisher": "The Blue Alliance / Imgur",
       "read": "2026-11-25"
+    },
+    "timing151": {
+      "publisher": "youtube.com",
+      "title": "2022 Carver F2 / FRC 1323 / Clean Robot Video · Climber",
+      "url": "https://www.youtube.com/watch?v=pSQX5c7G8yg&t=151s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -428,6 +434,15 @@
           "src": [
             "s5"
           ]
+        },
+        {
+          "text": "About 1.6 s of playback. The right end of the 1323 bumper lifts in the red hangar at 2:32.19 and the chassis reaches the first peak of its swing beside its hanging partner at 2:33.79. Allow ±0.16 s for frame choice and edge visibility.",
+          "value": 1.6,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing151"
+          ]
         }
       ],
       "design_types": [],
@@ -438,7 +453,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 2
+          }
+        ]
       }
     },
     {
@@ -520,6 +541,13 @@
         "src": "s17",
         "kind": "robot-photo",
         "hero": true
+      },
+      {
+        "what": "2022 Carver F2 / FRC 1323 / Clean Robot Video · Climber",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=pSQX5c7G8yg&t=151s",
+        "state": "opened",
+        "src": "timing151"
       }
     ],
     "documents": [],

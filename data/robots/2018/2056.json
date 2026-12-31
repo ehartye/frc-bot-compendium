@@ -35,6 +35,12 @@
       "url": "https://i.imgur.com/CAK1fqhl.jpg",
       "publisher": "Photograph linked from The Blue Alliance",
       "read": "2026-12-19"
+    },
+    "timing1": {
+      "title": "Qual 75 - 2018 FIRST Championship - Detroit - Tesla Subdivision",
+      "url": "https://www.youtube.com/watch?v=F3MGNl82pt4&t=4s",
+      "publisher": "FIRSTRoboticsCompetition",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -111,6 +117,52 @@
             0
           ]
         }
+      }
+    },
+    {
+      "name": "Scale lift",
+      "type": "cube carrier",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The white triangular side plate and blue 2056 bumper appear near the bottom of the wide view. The cube rises on approach to the near plate.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 1.02 s of playback. At 0:06.14 the cube starts rising. At 0:07.16 the cube reaches its high position. Allow ±0.2 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 1.02,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

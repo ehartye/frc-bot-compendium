@@ -161,6 +161,18 @@
       "url": "https://www.youtube.com/watch?v=8Q35zErAfHI",
       "publisher": "FRC3005 - RoboChargers",
       "read": "2026-12-28"
+    },
+    "timing44": {
+      "publisher": "FRC3005 - RoboChargers",
+      "title": "2024 team 3005 — 3005 RoboChargers 2024 Robot Reveal - \"SURGE\" · Intake",
+      "url": "https://www.youtube.com/watch?v=8Q35zErAfHI&t=44s",
+      "read": "2026-12-30"
+    },
+    "timing49": {
+      "publisher": "FRC3005 - RoboChargers",
+      "title": "2024 team 3005 — 3005 RoboChargers 2024 Robot Reveal - \"SURGE\" · Intake",
+      "url": "https://www.youtube.com/watch?v=8Q35zErAfHI&t=49s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -409,6 +421,24 @@
             "s28",
             "s1"
           ]
+        },
+        {
+          "text": "About 0.2 s of playback. The note nearest the wooden speaker meets the bumper intake at 0:45.97 and disappears inside while the foreground note stays put at 0:46.17. Allow ±0.08 s for frame choice and edge visibility.",
+          "value": 0.2,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing44"
+          ]
+        },
+        {
+          "text": "About 0.16 s of playback. The front intake contacts the note on the red stripe at 0:50.07 and the trailing orange edge disappears beneath the bumper at 0:50.23. Allow ±0.08 s for frame choice and edge visibility.",
+          "value": 0.16,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing49"
+          ]
         }
       ],
       "design_types": [
@@ -426,7 +456,17 @@
           "facts": [
             4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 5
+          },
+          {
+            "id": "playback-transfer-time",
+            "fact": 6
+          }
+        ]
       }
     },
     {
@@ -1029,6 +1069,20 @@
         "state": "opened",
         "src": "s5",
         "kind": "cad"
+      },
+      {
+        "what": "2024 team 3005 — 3005 RoboChargers 2024 Robot Reveal - \"SURGE\" · Intake",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=8Q35zErAfHI&t=44s",
+        "state": "opened",
+        "src": "timing44"
+      },
+      {
+        "what": "2024 team 3005 — 3005 RoboChargers 2024 Robot Reveal - \"SURGE\" · Intake",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=8Q35zErAfHI&t=49s",
+        "state": "opened",
+        "src": "timing49"
       }
     ],
     "documents": [

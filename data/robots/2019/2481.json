@@ -29,6 +29,12 @@
       "url": "https://i.imgur.com/kRtJTEF.jpg",
       "publisher": "The Blue Alliance contributor",
       "read": "2026-12-19"
+    },
+    "timing137": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Qualification 14 - 2019 FIRST Championship - Detroit - Archimedes Subdivision · Platform lift",
+      "url": "https://www.youtube.com/watch?v=8qbN7ixq7y8&t=137s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -214,6 +220,49 @@
           ]
         }
       }
+    },
+    {
+      "name": "Platform lift",
+      "type": "Chassis jack",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [],
+      "facts": [
+        {
+          "text": "In the blue inset, the tall twin-column 2481 raises its frame on supports to reach the central top step. The later tilt onto the platform is excluded.",
+          "basis": "observer",
+          "src": [
+            "timing137"
+          ]
+        },
+        {
+          "text": "About 2.13 s of playback. The blue bumper starts rising beside the black riser at 2:18.40 and its lower edge reaches the top of the step at 2:20.53. Allow ±0.15 s for frame choice and edge visibility.",
+          "value": 2.13,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing137"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The uninterrupted view shows the action and its landmarks. It does not establish repeatability or operating speed."
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 1
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -229,6 +278,13 @@
         "kind": "robot-photo",
         "img": "https://i.imgur.com/kRtJTEFm.jpg",
         "hero": true
+      },
+      {
+        "what": "Qualification 14 - 2019 FIRST Championship - Detroit - Archimedes Subdivision · Platform lift",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=8qbN7ixq7y8&t=137s",
+        "state": "opened",
+        "src": "timing137"
       }
     ],
     "documents": [],

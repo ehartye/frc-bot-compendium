@@ -29,6 +29,18 @@
       "url": "https://media.team254.com/2021/07/959307c8-Team-254-Tech-Binder-2020.pdf",
       "publisher": "Team 254",
       "read": "2026-12-19"
+    },
+    "timing4": {
+      "publisher": "He Xuguo",
+      "title": "FRC Team 254 Chezy Champs Qualification 17 · Opening volley",
+      "url": "https://www.youtube.com/watch?v=p7kIs5LfQRY&t=4s",
+      "read": "2026-12-30"
+    },
+    "timing5": {
+      "publisher": "He Xuguo",
+      "title": "FRC Team 254 Chezy Champs Qualification 17 · Opening volley",
+      "url": "https://www.youtube.com/watch?v=p7kIs5LfQRY&t=5s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -304,6 +316,64 @@
           ]
         }
       }
+    },
+    {
+      "name": "Opening volley",
+      "type": "Ball launcher",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "In the lower right view at Chezy Champs, balls leave red 254 in the foreground. Track centers level with the white truss hub just behind its turret. This is an offseason match.",
+          "basis": "observer",
+          "src": [
+            "timing4"
+          ]
+        },
+        {
+          "text": "About 0.23 s of playback. A yellow ball reaches the stated landmark at 0:05.97 and the next reaches it at 0:06.20. Allow ±0.067 s for frame choice and edge visibility.",
+          "value": 0.23,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing4"
+          ]
+        },
+        {
+          "text": "About 0.1 s of playback. A yellow ball reaches the stated landmark at 0:06.20 and the next reaches it at 0:06.30. Allow ±0.067 s for frame choice and edge visibility.",
+          "value": 0.1,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing5"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The uninterrupted view shows the action and its landmarks. It does not establish repeatability or operating speed."
+        },
+        "metrics": [
+          {
+            "id": "playback-shot-gap",
+            "fact": 1
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 2
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -319,6 +389,20 @@
         "kind": "image",
         "img": "https://media.team254.com/2026/10/737a672d-frc-2020-1200.webp",
         "hero": true
+      },
+      {
+        "what": "FRC Team 254 Chezy Champs Qualification 17 · Opening volley",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=p7kIs5LfQRY&t=4s",
+        "state": "opened",
+        "src": "timing4"
+      },
+      {
+        "what": "FRC Team 254 Chezy Champs Qualification 17 · Opening volley",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=p7kIs5LfQRY&t=5s",
+        "state": "opened",
+        "src": "timing5"
       }
     ],
     "documents": [

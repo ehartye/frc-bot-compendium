@@ -23,6 +23,12 @@
       "url": "https://team1912.org/robots.html",
       "publisher": "Team Combustion",
       "read": "2026-12-19"
+    },
+    "timing146": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Quarterfinal 7 - 2020 Arkansas Regional · Rung lift",
+      "url": "https://www.youtube.com/watch?v=OPpCOjd0L9E&t=146s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -150,6 +156,49 @@
           ]
         }
       }
+    },
+    {
+      "name": "Rung lift",
+      "type": "Suspended chassis",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [],
+      "facts": [
+        {
+          "text": "In the central view the tall silver-framed red 1912 swings to the right of its partner under the generator. Follow the red bumper as the chassis tips and hangs.",
+          "basis": "observer",
+          "src": [
+            "timing146"
+          ]
+        },
+        {
+          "text": "About 1.6 s of playback. The left end of the bumper starts rising at 2:27.10 and the chassis reaches the first high point of its swing with both ends clear at 2:28.70. Allow ±0.17 s for frame choice and edge visibility.",
+          "value": 1.6,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing146"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The uninterrupted view shows the action and its landmarks. It does not establish repeatability or operating speed."
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 1
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -165,6 +214,13 @@
         "kind": "robot-photo",
         "img": "https://i.imgur.com/FXnEWwAm.jpg",
         "hero": true
+      },
+      {
+        "what": "Quarterfinal 7 - 2020 Arkansas Regional · Rung lift",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=OPpCOjd0L9E&t=146s",
+        "state": "opened",
+        "src": "timing146"
       }
     ],
     "documents": [

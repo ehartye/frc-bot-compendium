@@ -23,6 +23,12 @@
       "title": "Team 3620 in 2016, red bumpers against the tower with a boulder in flight",
       "url": "https://www.chiefdelphi.com/t/pic-average-batter-shot/150437",
       "read": "2026-12-30"
+    },
+    "timing1": {
+      "title": "QM77 - 2016 Indiana Robotics Invitational",
+      "url": "https://www.youtube.com/watch?v=Dbi-ustBNXA&t=7s",
+      "publisher": "FRC 5254: HYPE",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -64,6 +70,50 @@
           ],
           "reason": "A single image supports the visible layout. Motion and performance remain unverified."
         }
+      }
+    },
+    {
+      "name": "Defense traversal",
+      "type": "drive base crossing a defense",
+      "does": [
+        "drive"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Watch the silver frame with 3620 on red tip up and then down across the central blue-lit obstacle. The pause with the arm out precedes this interval.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 1.6 s of playback. At 0:09.21 the nose starts pitching up. At 0:10.81 the base levels on the far side. Allow ±0.16 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 1.6,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-crossing-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

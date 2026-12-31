@@ -23,6 +23,12 @@
       "title": "Team 2485 in 2014, striped rollers flanking a blue ball",
       "url": "https://www.chiefdelphi.com/t/pic-sdr-pic-for-the-blue-alliance/135794",
       "read": "2026-12-30"
+    },
+    "timing1": {
+      "title": "Q26 - Chezy Champs 2014",
+      "url": "https://www.youtube.com/watch?v=NqvoWSEOLbQ&t=145s",
+      "publisher": "RoboSports Network",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -73,6 +79,52 @@
           ],
           "reason": "A single image supports the visible layout. Motion and performance remain unverified."
         }
+      }
+    },
+    {
+      "name": "Ball launch",
+      "type": "ball release from a cradle",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The black inclined upper frame in the opening lineup identifies the far blue starter. Its ball rises toward the left.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.13 s of playback. At 2:27.85 the ball begins moving relative to the cradle. At 2:27.98 the ball visibly separates from the frame. Allow ±0.07 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 0.13,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

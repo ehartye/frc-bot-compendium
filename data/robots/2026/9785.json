@@ -29,6 +29,12 @@
       "url": "https://www.chiefdelphi.com/t/successful-rebuilds/507401/24",
       "publisher": "chiefdelphi.com",
       "read": "2026-11-25"
+    },
+    "timing6": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Qualification 79 - FIRST Championship - FIRST Robotics Competition - Hopper Division · Opening pickup",
+      "url": "https://www.youtube.com/watch?v=YS0vz70vVKM&t=6s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -83,11 +89,65 @@
       }
     ]
   },
-  "functions": [],
+  "functions": [
+    {
+      "name": "Opening pickup",
+      "type": "Moving roller frame",
+      "does": [
+        "acquire"
+      ],
+      "pieces": [
+        "fuel"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "After the far red trench the roller frame on 9785 opens toward the fuel as the chassis turns. Use the height of the outer bar relative to the bumper.",
+          "basis": "observer",
+          "src": [
+            "timing6"
+          ]
+        },
+        {
+          "text": "About 0.25 s of playback. The outer bar begins lowering beside the white upright at 0:07.08 and it reaches the bottom edge of the red bumper at 0:07.33. Allow ±0.1 s for frame choice and edge visibility.",
+          "value": 0.25,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing6"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The uninterrupted view shows the action and its landmarks. It does not establish repeatability or operating speed."
+        },
+        "metrics": [
+          {
+            "id": "playback-deploy-time",
+            "fact": 1
+          }
+        ]
+      }
+    }
+  ],
   "decisions": [],
   "assets": {
     "cad": [],
-    "graphics": [],
+    "graphics": [
+      {
+        "what": "Qualification 79 - FIRST Championship - FIRST Robotics Competition - Hopper Division · Opening pickup",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=YS0vz70vVKM&t=6s",
+        "state": "opened",
+        "src": "timing6"
+      }
+    ],
     "documents": [],
     "code": []
   },

@@ -29,6 +29,12 @@
       "url": "https://github.com/Team2337/2020-Perpetual-Supercharger/tree/May-The-Fourth-be-With-You",
       "publisher": "Team 2337",
       "read": "2026-12-19"
+    },
+    "timing204": {
+      "publisher": "FIRST in Michigan 3",
+      "title": "St  Joseph Qualification Match 26 · Hanging chassis",
+      "url": "https://www.youtube.com/watch?v=dxrf5FvfXxo&t=204s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -174,6 +180,49 @@
           ]
         }
       }
+    },
+    {
+      "name": "Hanging chassis",
+      "type": "Climbing lift",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [],
+      "facts": [
+        {
+          "text": "At St. Joseph, the red 2337 bumper rises beside its partner and swings clear of the carpet.",
+          "basis": "observer",
+          "src": [
+            "timing204"
+          ]
+        },
+        {
+          "text": "About 0.77 s of playback. The near side of 2337 starts rising at 3:25.67 and the bumper reaches its first high point at 3:26.44. Allow ±0.11 s for frame choice and edge visibility.",
+          "value": 0.77,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing204"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The uninterrupted view shows the action and its landmarks. It does not establish repeatability or operating speed."
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 1
+          }
+        ]
+      }
     }
   ],
   "decisions": [
@@ -198,6 +247,13 @@
         "kind": "robot-photo",
         "img": "https://i.imgur.com/siq2ULcm.jpg",
         "hero": true
+      },
+      {
+        "what": "St  Joseph Qualification Match 26 · Hanging chassis",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=dxrf5FvfXxo&t=204s",
+        "state": "opened",
+        "src": "timing204"
       }
     ],
     "documents": [

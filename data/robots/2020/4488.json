@@ -29,6 +29,12 @@
       "url": "https://github.com/shockwave4488/FRC-2020-Public",
       "publisher": "Team 4488",
       "read": "2026-12-19"
+    },
+    "timing151": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Quarterfinal 8 - 2020 PNW District Clackamas Academy Event · Hanging chassis",
+      "url": "https://www.youtube.com/watch?v=DTYx6ldnc3w&t=151s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -102,6 +108,49 @@
           ]
         }
       }
+    },
+    {
+      "name": "Hanging chassis",
+      "type": "Climbing lift",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [],
+      "facts": [
+        {
+          "text": "The red 4488 bumper lifts and the suspended chassis swings toward 3674 in the elimination match.",
+          "basis": "observer",
+          "src": [
+            "timing151"
+          ]
+        },
+        {
+          "text": "About 0.94 s of playback. The red bumper rises from the carpet at 2:32.73 and the chassis reaches its first crest before swinging back at 2:33.67. Allow ±0.1 s for frame choice and edge visibility.",
+          "value": 0.94,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing151"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The uninterrupted view shows the action and its landmarks. It does not establish repeatability or operating speed."
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 1
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -117,6 +166,13 @@
         "kind": "robot-photo",
         "img": "https://i.imgur.com/XpevTggm.jpg",
         "hero": true
+      },
+      {
+        "what": "Quarterfinal 8 - 2020 PNW District Clackamas Academy Event · Hanging chassis",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=DTYx6ldnc3w&t=151s",
+        "state": "opened",
+        "src": "timing151"
       }
     ],
     "documents": [

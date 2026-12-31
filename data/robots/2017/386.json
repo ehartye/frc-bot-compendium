@@ -17,6 +17,12 @@
       "url": "https://www.thebluealliance.com/event/2017gal",
       "publisher": "The Blue Alliance",
       "read": "2026-12-19"
+    },
+    "timing1": {
+      "title": "Match 79 Orlando Regional 2017",
+      "url": "https://www.youtube.com/watch?v=cSTf5n8BGXw&t=139s",
+      "publisher": "RoboVision On Demand",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -31,7 +37,52 @@
       }
     ]
   },
-  "functions": [],
+  "functions": [
+    {
+      "name": "Rope ascent",
+      "type": "rope climber",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The yellow panel with 386 on blue is visible at 0:12. In the lower left view balls spill as the robot rises to the right of the airship. Ignore the subsequent swinging.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 5.15 s of playback. At 2:21.63 the bumper starts rising. At 2:26.78 the upward motion stops. Allow ±0.32 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 5.15,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 1
+          }
+        ]
+      }
+    }
+  ],
   "decisions": [],
   "assets": {
     "cad": [],

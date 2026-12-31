@@ -275,6 +275,12 @@
       "url": "https://www.youtube.com/watch?v=9s7zUlTgnDc",
       "publisher": "Orbit 1690",
       "read": "2026-12-28"
+    },
+    "timing72": {
+      "publisher": "Orbit 1690",
+      "title": "FRC team 1690 Orbit 2022 robot reveal - \"PARKER\" · Clutch intake",
+      "url": "https://www.youtube.com/watch?v=9s7zUlTgnDc&t=72s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -498,6 +504,15 @@
           "src": [
             "s47"
           ]
+        },
+        {
+          "text": "About 0.36 s of playback. A blue ball meets the outer roller at 1:13.41 and clears the angled pickup into the chassis at 1:13.77. Allow ±0.08 s for frame choice and edge visibility.",
+          "value": 0.36,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing72"
+          ]
         }
       ],
       "design_types": [],
@@ -524,7 +539,13 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 4
+          }
+        ]
       }
     },
     {
@@ -1501,6 +1522,13 @@
         "src": "s3",
         "kind": "robot-photo",
         "hero": true
+      },
+      {
+        "what": "FRC team 1690 Orbit 2022 robot reveal - \"PARKER\" · Clutch intake",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=9s7zUlTgnDc&t=72s",
+        "state": "opened",
+        "src": "timing72"
       }
     ],
     "documents": [],

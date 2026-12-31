@@ -29,6 +29,12 @@
       "url": "https://i.imgur.com/bOAo70Wl.jpg",
       "publisher": "Photograph linked from The Blue Alliance",
       "read": "2026-12-19"
+    },
+    "timing1": {
+      "title": "2018 Indiana Robotics Invitational - Quarterfinal Match 4",
+      "url": "https://www.youtube.com/watch?v=GBYdUsWzRso&t=9s",
+      "publisher": "FIRSTINRobotics",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -156,6 +162,52 @@
             0
           ]
         }
+      }
+    },
+    {
+      "name": "Cube release",
+      "type": "wheeled cube gripper",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Follow the center red starter to the right switch. The green wheels on the straight tower send the cube up and left. Time the release before the cube drops.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.31 s of playback. At 0:11.48 the cube starts moving out of the raised gripper. At 0:11.79 the gap opens between cube and wheels. Allow ±0.1 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 0.31,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

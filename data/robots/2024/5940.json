@@ -149,6 +149,18 @@
       "title": "GammaTunerConstants.java L44-L55 (2024-Onseason)",
       "publisher": "BREAD5940",
       "read": "2026-12-29"
+    },
+    "timing12": {
+      "publisher": "YouTube",
+      "title": "2024 team 5940 — 6-piece auto video · Ground Intake",
+      "url": "https://www.youtube.com/watch?v=vGajw5-vbo8&t=12s",
+      "read": "2026-12-30"
+    },
+    "timing15": {
+      "publisher": "YouTube",
+      "title": "2024 team 5940 — 6-piece auto video · Ground Intake",
+      "url": "https://www.youtube.com/watch?v=vGajw5-vbo8&t=15s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -436,6 +448,24 @@
             "s20",
             "s15"
           ]
+        },
+        {
+          "text": "About 0.2 s of playback. The low pickup reaches the note beside the white stripe at 0:13.11 and the trailing orange edge clears the bottom roller inside the frame at 0:13.31. Allow ±0.07 s for frame choice and edge visibility.",
+          "value": 0.2,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing12"
+          ]
+        },
+        {
+          "text": "About 0.17 s of playback. The rollers contact the second note near the camera at 0:16.65 and the entire ring rises inside the pickup clear of the floor roller at 0:16.82. Allow ±0.07 s for frame choice and edge visibility.",
+          "value": 0.17,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing15"
+          ]
         }
       ],
       "cost": [
@@ -485,6 +515,14 @@
           {
             "id": "roller-speed",
             "fact": 1
+          },
+          {
+            "id": "playback-transfer-time",
+            "fact": 5
+          },
+          {
+            "id": "playback-transfer-time",
+            "fact": 6
           }
         ],
         "evidence": {
@@ -1062,6 +1100,20 @@
         "state": "opened",
         "src": "s19",
         "kind": "mechanism"
+      },
+      {
+        "what": "2024 team 5940 — 6-piece auto video · Ground Intake",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=vGajw5-vbo8&t=12s",
+        "state": "opened",
+        "src": "timing12"
+      },
+      {
+        "what": "2024 team 5940 — 6-piece auto video · Ground Intake",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=vGajw5-vbo8&t=15s",
+        "state": "opened",
+        "src": "timing15"
       }
     ],
     "documents": [

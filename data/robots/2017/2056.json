@@ -29,6 +29,12 @@
       "url": "https://2056.ca/history/#2017",
       "publisher": "OP Robotics",
       "read": "2026-12-19"
+    },
+    "timing1": {
+      "title": "2017 Indiana Robotics Invitational - Semifinal Match 2",
+      "url": "https://www.youtube.com/watch?v=8RYTPwXG_bY&t=141s",
+      "publisher": "FIRSTINRobotics",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -96,6 +102,50 @@
             0
           ]
         }
+      }
+    },
+    {
+      "name": "Rope ascent",
+      "type": "rope climber",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Follow the red 2056 bumper and silver hopper on the near face of the left airship. The machine climbs nearly flat before rotating slightly.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 1.36 s of playback. At 2:23.82 the bumper starts rising. At 2:25.18 the upward motion stops. Allow ±0.19 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 1.36,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

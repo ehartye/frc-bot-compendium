@@ -23,6 +23,24 @@
       "title": "Team 2826 in 2015, practice video still with three containers above yellow totes",
       "url": "https://www.youtube.com/watch?v=GK2XC0OLkSQ",
       "read": "2026-12-30"
+    },
+    "timing1": {
+      "title": "FRC2826 Wave Robotics 2015 Robot Reveal:  Depthcharge",
+      "url": "https://www.youtube.com/watch?v=GK2XC0OLkSQ&t=34s",
+      "publisher": "WaveRobotics",
+      "read": "2026-12-30"
+    },
+    "timing2": {
+      "title": "FRC2826 Wave Robotics 2015 Robot Reveal:  Depthcharge",
+      "url": "https://www.youtube.com/watch?v=GK2XC0OLkSQ&t=37s",
+      "publisher": "WaveRobotics",
+      "read": "2026-12-30"
+    },
+    "timing3": {
+      "title": "FRC2826 Wave Robotics 2015 Robot Reveal:  Depthcharge",
+      "url": "https://www.youtube.com/watch?v=GK2XC0OLkSQ&t=41s",
+      "publisher": "WaveRobotics",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -66,6 +84,94 @@
           ],
           "reason": "A single image supports the visible layout. Motion and performance remain unverified."
         }
+      }
+    },
+    {
+      "name": "Container lift",
+      "type": "pivoting container carrier",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "container"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Team 2826 practice demonstration. The first blue container rotates onto the empty carrier beside the yellow totes.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 1.24 s of playback. At 0:36.20 the blue container begins rising. At 0:37.44 the container reaches horizontal on the upper carrier. Allow ±0.1 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 1.24,
+          "unit": "s"
+        },
+        {
+          "text": "In the same demonstration, a second blue container joins the first as the machine travels right.",
+          "basis": "observer",
+          "src": [
+            "timing2",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 1.24 s of playback. At 0:39.57 the second blue container starts lifting. At 0:40.81 the second container reaches horizontal beside the first. Allow ±0.1 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing2"
+          ],
+          "value": 1.24,
+          "unit": "s"
+        },
+        {
+          "text": "The third container is green. The base pivots during this lift, exposing the three containers side by side.",
+          "basis": "observer",
+          "src": [
+            "timing3",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 1.37 s of playback. At 0:43.01 the green container begins rising. At 0:44.38 the container reaches horizontal between the two blue bins. Allow ±0.13 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing3"
+          ],
+          "value": 1.37,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 1
+          },
+          {
+            "id": "playback-lift-time",
+            "fact": 3
+          },
+          {
+            "id": "playback-lift-time",
+            "fact": 5
+          }
+        ]
       }
     }
   ],

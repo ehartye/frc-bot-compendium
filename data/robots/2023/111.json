@@ -287,6 +287,12 @@
       "url": "https://www.youtube.com/watch?v=Owx0vMR-j-A",
       "publisher": "YouTube",
       "read": "2026-12-28"
+    },
+    "timing11": {
+      "publisher": "YouTube",
+      "title": "2023 team 111 — Full-link autonomous, called the reveal video · Carbon fiber arm",
+      "url": "https://www.youtube.com/watch?v=Owx0vMR-j-A&t=11s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -780,6 +786,15 @@
             "s48",
             "s43"
           ]
+        },
+        {
+          "text": "About 0.7 s of playback. The loaded arm starts sweeping up from the carpet at 0:12.22 and the cube reaches its high point above the chassis at 0:12.92. Allow ±0.12 s for frame choice and edge visibility.",
+          "value": 0.7,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing11"
+          ]
         }
       ],
       "design_types": [
@@ -825,7 +840,13 @@
           "facts": [
             5
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 6
+          }
+        ]
       }
     },
     {
@@ -1362,6 +1383,13 @@
         "state": "opened",
         "src": "s47",
         "kind": "cad"
+      },
+      {
+        "what": "2023 team 111 — Full-link autonomous, called the reveal video · Carbon fiber arm",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=Owx0vMR-j-A&t=11s",
+        "state": "opened",
+        "src": "timing11"
       }
     ],
     "documents": [

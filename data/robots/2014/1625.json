@@ -23,6 +23,24 @@
       "title": "Team 1625 in 2014, red ball cradled between upright guides",
       "url": "https://www.chiefdelphi.com/t/pic-frc-team-1625-2014-robot/172096",
       "read": "2026-12-30"
+    },
+    "timing1": {
+      "title": "2014 Indiana Robotics Invitational Semi Final 2 Match 3 Replay",
+      "url": "https://www.youtube.com/watch?v=vyckOB3oYDY&t=2s",
+      "publisher": "FIRSTINRobotics",
+      "read": "2026-12-30"
+    },
+    "timing2": {
+      "title": "2014 Indiana Robotics Invitational Semi Final 2 Match 3 Replay",
+      "url": "https://www.youtube.com/watch?v=vyckOB3oYDY&t=5s",
+      "publisher": "FIRSTINRobotics",
+      "read": "2026-12-30"
+    },
+    "timing3": {
+      "title": "2014 Indiana Robotics Invitational Semi Final 2 Match 3 Replay",
+      "url": "https://www.youtube.com/watch?v=vyckOB3oYDY&t=8s",
+      "publisher": "FIRSTINRobotics",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -73,6 +91,119 @@
           ],
           "reason": "A single image supports the visible layout. Motion and performance remain unverified."
         }
+      }
+    },
+    {
+      "name": "Ball launch",
+      "type": "ball release from a cradle",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Match the black logo plate with the 1625 number at 0:29. The nearer red starter releases the first of two balls.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.13 s of playback. At 0:04.54 the ball begins moving relative to the cradle. At 0:04.67 the ball visibly separates from the frame. Allow ±0.07 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 0.13,
+          "unit": "s"
+        },
+        {
+          "text": "The second ball passes the black logo plate and leaves toward the right.",
+          "basis": "observer",
+          "src": [
+            "timing3",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.14 s of playback. At 0:10.34 the ball begins moving relative to the cradle. At 0:10.48 the ball visibly separates from the frame. Allow ±0.07 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing3"
+          ],
+          "value": 0.14,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
+            "fact": 1
+          },
+          {
+            "id": "playback-release-time",
+            "fact": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "Ball collection",
+      "type": "pivoting ball carrier",
+      "does": [
+        "acquire"
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The red robot with the black logo panel draws the second ball inward from its right side.",
+          "basis": "observer",
+          "src": [
+            "timing2",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.56 s of playback. At 0:07.11 the ball starts rising from the carpet. At 0:07.67 the ball settles in the raised frame. Allow ±0.1 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing2"
+          ],
+          "value": 0.56,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

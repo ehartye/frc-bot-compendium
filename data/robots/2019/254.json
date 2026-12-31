@@ -41,6 +41,12 @@
       "url": "https://github.com/Team254/FRC-2019-Public/blob/576b25d15cb51aebbc73d0b95b49d762bb96ebe1/src/main/java/com/team254/frc2019/Constants.java",
       "publisher": "github.com",
       "read": "2026-12-29"
+    },
+    "timing9": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Qualification 66 - 2019 FIRST Championship - Houston - Turing Subdivision · Platform exit",
+      "url": "https://www.youtube.com/watch?v=FZx3LH8MkGo&t=9s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -431,6 +437,49 @@
           ]
         }
       }
+    },
+    {
+      "name": "Platform exit",
+      "type": "Drive base",
+      "does": [
+        "drive"
+      ],
+      "pieces": [],
+      "serves": [],
+      "facts": [
+        {
+          "text": "Blue 254 carries a hatch in the near lane with an arm trailing behind. Follow the numbered bumper, excluding the arm.",
+          "basis": "observer",
+          "src": [
+            "timing9"
+          ]
+        },
+        {
+          "text": "About 0.56 s of playback. The leading bumper corner passes the carpet edge of the blue starting strip at 0:10.37 and the last bumper corner clears that edge at 0:10.93. Allow ±0.11 s for frame choice and edge visibility.",
+          "value": 0.56,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing9"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The uninterrupted view shows the action and its landmarks. It does not establish repeatability or operating speed."
+        },
+        "metrics": [
+          {
+            "id": "playback-line-time",
+            "fact": 1
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -446,6 +495,13 @@
         "kind": "robot-photo",
         "img": "https://i.imgur.com/G57PSWum.jpg",
         "hero": true
+      },
+      {
+        "what": "Qualification 66 - 2019 FIRST Championship - Houston - Turing Subdivision · Platform exit",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=FZx3LH8MkGo&t=9s",
+        "state": "opened",
+        "src": "timing9"
       }
     ],
     "documents": [],

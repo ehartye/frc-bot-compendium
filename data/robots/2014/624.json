@@ -23,6 +23,24 @@
       "title": "Team 624 in 2014, rectangular upper frame and green lights",
       "url": "https://www.chiefdelphi.com/t/pic-frc-624-2014-robot/135367",
       "read": "2026-12-30"
+    },
+    "timing1": {
+      "title": "2014 Indiana Robotics Invitational Qualifying Match 067",
+      "url": "https://www.youtube.com/watch?v=3YZgHmII4zE&t=1s",
+      "publisher": "FIRSTINRobotics",
+      "read": "2026-12-30"
+    },
+    "timing2": {
+      "title": "2014 Indiana Robotics Invitational Qualifying Match 067",
+      "url": "https://www.youtube.com/watch?v=3YZgHmII4zE&t=2s",
+      "publisher": "FIRSTINRobotics",
+      "read": "2026-12-30"
+    },
+    "timing3": {
+      "title": "2014 Indiana Robotics Invitational Qualifying Match 067",
+      "url": "https://www.youtube.com/watch?v=3YZgHmII4zE&t=7s",
+      "publisher": "FIRSTINRobotics",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -64,6 +82,117 @@
           ],
           "reason": "A single image supports the visible layout. Motion and performance remain unverified."
         }
+      }
+    },
+    {
+      "name": "Line transit",
+      "type": "bumpered drive base",
+      "does": [
+        "drive"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The green-lit red 624 bumper travels right across the white stripe beside the red zone with two balls aboard.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.55 s of playback. At 0:03.19 the leading bumper edge reaches the line. At 0:03.74 the trailing edge clears the same line. Allow ±0.08 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 0.55,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-line-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Ball launch",
+      "type": "ball release from a cradle",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Red 624 fires the raised ball first while retaining the second outside the bumper.",
+          "basis": "observer",
+          "src": [
+            "timing2",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.13 s of playback. At 0:04.49 the ball begins moving relative to the cradle. At 0:04.62 the ball visibly separates from the frame. Allow ±0.06 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing2"
+          ],
+          "value": 0.13,
+          "unit": "s"
+        },
+        {
+          "text": "The second ball leaves the same green-lit red machine following a pause.",
+          "basis": "observer",
+          "src": [
+            "timing3",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.15 s of playback. At 0:09.61 the ball begins moving relative to the cradle. At 0:09.76 the ball visibly separates from the frame. Allow ±0.06 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing3"
+          ],
+          "value": 0.15,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
+            "fact": 1
+          },
+          {
+            "id": "playback-release-time",
+            "fact": 3
+          }
+        ]
       }
     }
   ],

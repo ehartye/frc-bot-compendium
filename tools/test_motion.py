@@ -177,6 +177,24 @@ class MotionTest(unittest.TestCase):
         self.assertTrue(sample["approximate"])
         self.assertIn("9rER1JJaBig&t=44s", sample["fact"]["sources"][0])
         self.assertNotIn("2018-1796/switch-release", pickup)
+        line = find("performance playback-line-time --target .56 --margin 0")
+        exit_hit = line["near"]["2019-254/platform-exit"]
+        sample, = exit_hit["reported"]["playback-line-time"]
+        self.assertTrue(sample["approximate"] and not sample["endpoint_or_bound"])
+        self.assertIn("&t=9s", sample["fact"]["sources"][0])
+        speed = find("performance drive-speed --target .56")
+        self.assertFalse(any(exit_hit["id"] in group for group in speed.values()))
+        for key, mechanism, expected in (
+            ("playback-release-time", "2023-5727/intake", [.24, .17]),
+            ("playback-lift-time", "2025-3005/elevator", [.77, .73]),
+            ("playback-shot-gap", "2026-6329/drum-shooter", [.07, .06, .10]),
+        ):
+            hit = find(f"performance {key} --target {expected[0]} --margin 0")["near"][mechanism]
+            samples = hit["reported"][key]
+            self.assertEqual([s["value_si_or_deg"] for s in samples], expected)
+            self.assertTrue(all(s["approximate"] and s["fact"]["sources"] for s in samples))
+            if mechanism == "2023-5727/intake":
+                self.assertEqual(len({s["fact"]["sources"][0] for s in samples}), 2)
         for metric, excluded, target, example in (
             ("ascent", "crossing", 1, "2016-1241/ramp-crossing"),
             ("retract", "deploy", .53, "2020-4911/intake-stow"),

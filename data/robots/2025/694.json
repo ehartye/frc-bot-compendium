@@ -293,6 +293,18 @@
       "title": "TunerConstants.java L86-L97 (Aunt-Mary)",
       "publisher": "StuyPulse",
       "read": "2026-12-29"
+    },
+    "timing66": {
+      "publisher": "StuyPulse",
+      "title": "2025 team 694 — 2025 FRC Robot Reveal | StuyPulse Team 694 · Arm",
+      "url": "https://www.youtube.com/watch?v=oewXodMP0-0&t=66s",
+      "read": "2026-12-30"
+    },
+    "timing71": {
+      "publisher": "StuyPulse",
+      "title": "2025 team 694 — 2025 FRC Robot Reveal | StuyPulse Team 694 · Arm",
+      "url": "https://www.youtube.com/watch?v=oewXodMP0-0&t=71s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -1424,6 +1436,24 @@
           "src": [
             "s46"
           ]
+        },
+        {
+          "text": "About 0.6 s of playback. The red arm pivots up from the wooden loading station at 1:07.93 and the roller head settles at its raised angle before the mast finishes rising at 1:08.53. Allow ±0.11 s for frame choice and edge visibility.",
+          "value": 0.6,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing66"
+          ]
+        },
+        {
+          "text": "About 0.57 s of playback. The arm starts swinging up on the next station exit at 1:12.87 and it holds the raised angle beside the upper crossbar at 1:13.44. Allow ±0.11 s for frame choice and edge visibility.",
+          "value": 0.57,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing71"
+          ]
         }
       ],
       "cost": [
@@ -1463,6 +1493,14 @@
           {
             "id": "gear-ratio",
             "fact": 0
+          },
+          {
+            "id": "playback-deploy-time",
+            "fact": 10
+          },
+          {
+            "id": "playback-deploy-time",
+            "fact": 11
           }
         ],
         "evidence": {
@@ -2404,6 +2442,20 @@
         "format": "video",
         "state": "listed",
         "src": "s12"
+      },
+      {
+        "what": "2025 team 694 — 2025 FRC Robot Reveal | StuyPulse Team 694 · Arm",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=oewXodMP0-0&t=66s",
+        "state": "opened",
+        "src": "timing66"
+      },
+      {
+        "what": "2025 team 694 — 2025 FRC Robot Reveal | StuyPulse Team 694 · Arm",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=oewXodMP0-0&t=71s",
+        "state": "opened",
+        "src": "timing71"
       }
     ],
     "documents": [

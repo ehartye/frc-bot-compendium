@@ -41,6 +41,12 @@
       "url": "https://www.youtube.com/watch?v=Lau18b6xAIs",
       "publisher": "NUTRONS",
       "read": "2026-12-28"
+    },
+    "timing17": {
+      "publisher": "NUTRONS",
+      "title": "2026 team 125 — FRC125 - The NUTRONs - 2026 Reveal · Shooter",
+      "url": "https://www.youtube.com/watch?v=Lau18b6xAIs&t=17s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -523,6 +529,33 @@
             "s6",
             "s1"
           ]
+        },
+        {
+          "text": "About 0.1 s of playback. A rising ball crosses the red wall stripe at its center at 0:18.72 and the next ball crosses at its center at 0:18.82. Allow ±0.07 s for frame choice and edge visibility.",
+          "value": 0.1,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing17"
+          ]
+        },
+        {
+          "text": "About 0.13 s of playback. A rising ball crosses the red wall stripe at its center at 0:18.82 and the next ball crosses at its center at 0:18.95. Allow ±0.07 s for frame choice and edge visibility.",
+          "value": 0.13,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing17"
+          ]
+        },
+        {
+          "text": "About 0.1 s of playback. A rising ball crosses the red wall stripe at its center at 0:18.95 and the next ball crosses at its center at 0:19.05. Allow ±0.07 s for frame choice and edge visibility.",
+          "value": 0.1,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing17"
+          ]
         }
       ],
       "design_types": [
@@ -540,7 +573,21 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-shot-gap",
+            "fact": 4
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 5
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 6
+          }
+        ]
       }
     },
     {
@@ -692,6 +739,13 @@
         "state": "opened",
         "src": "s3",
         "kind": "cad"
+      },
+      {
+        "what": "2026 team 125 — FRC125 - The NUTRONs - 2026 Reveal · Shooter",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=Lau18b6xAIs&t=17s",
+        "state": "opened",
+        "src": "timing17"
       }
     ],
     "documents": [],

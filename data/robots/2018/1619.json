@@ -29,6 +29,12 @@
       "url": "https://www.youtube.com/watch?v=k3w4hPvwMqI",
       "publisher": "Team 1619",
       "read": "2026-12-19"
+    },
+    "timing1": {
+      "title": "Final 2 - 2018 Hub City Regional",
+      "url": "https://www.youtube.com/watch?v=lCJSDaif2fM&t=26s",
+      "publisher": "FIRSTRoboticsCompetition",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -44,7 +50,54 @@
       }
     ]
   },
-  "functions": [],
+  "functions": [
+    {
+      "name": "Cube pickup",
+      "type": "cube gripper",
+      "does": [
+        "acquire"
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Follow the red 1619 bumper from 0:26. Blue 1817 contacts the back while the gripper raises a cube off the floor beside the switch. This is the first short stroke only.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.28 s of playback. At 0:28.23 the cube starts rising from the carpet. At 0:28.51 the cube pauses in the tilted gripper. Allow ±0.08 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 0.28,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 1
+          }
+        ]
+      }
+    }
+  ],
   "decisions": [],
   "assets": {
     "cad": [],

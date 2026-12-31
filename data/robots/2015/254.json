@@ -29,6 +29,12 @@
       "url": "https://www.team254.com/frc/2015/",
       "publisher": "Team 254",
       "read": "2026-12-30"
+    },
+    "timing1": {
+      "title": "[CC2015] Final 3",
+      "url": "https://www.youtube.com/watch?v=Wnvd6hD95hc&t=160s",
+      "publisher": "Chezy Champs",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -199,6 +205,52 @@
           ],
           "reason": "Team 254 describes the design in its season specifications. The page provides no measured performance trace."
         }
+      }
+    },
+    {
+      "name": "Tote intake deployment",
+      "type": "swinging roller arms",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "tote"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "In the split screen, the blue-framed three-tote autonomous robot on red spreads the small lower arms toward the next yellow tote. Follow the left roller tip.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.4 s of playback. At 2:42.50 the tip starts moving outward. At 2:42.90 the tip reaches its spread position. Allow ±0.1 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 0.4,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-deploy-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

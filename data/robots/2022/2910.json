@@ -269,6 +269,12 @@
       "url": "https://github.com/FRCTeam2910/2022CompetitionRobot/blob/151cb50dc6d2101a1a6226ce6500c4c1158f9e67/src/main/java/org/frcteam2910/c2022/subsystems/ClimberSubsystem.java",
       "publisher": "github.com",
       "read": "2026-12-29"
+    },
+    "timing29": {
+      "publisher": "FRC Team 2910: Jack in the Bot",
+      "title": "FRC 2910, 2022 Robot Testing 2_27_22 · Intake",
+      "url": "https://www.youtube.com/watch?v=G1mpWFiLv7M&t=29s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -572,6 +578,15 @@
           "src": [
             "s10"
           ]
+        },
+        {
+          "text": "About 0.33 s of playback. The practice pickup meets the red ball beside the wall at 0:30.20 and the last red edge disappears inside the roller as the chassis backs away at 0:30.53. Allow ±0.09 s for frame choice and edge visibility.",
+          "value": 0.33,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing29"
+          ]
         }
       ],
       "design_types": [
@@ -603,7 +618,13 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 4
+          }
+        ]
       }
     },
     {
@@ -1411,6 +1432,13 @@
         "state": "opened",
         "src": "s3",
         "kind": "robot-photo"
+      },
+      {
+        "what": "FRC 2910, 2022 Robot Testing 2_27_22 · Intake",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=G1mpWFiLv7M&t=29s",
+        "state": "opened",
+        "src": "timing29"
       }
     ],
     "documents": [],

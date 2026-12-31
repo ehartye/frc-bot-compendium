@@ -41,6 +41,12 @@
       "url": "https://www.chiefdelphi.com/t/434074/2",
       "publisher": "chiefdelphi.com",
       "read": "2026-11-25"
+    },
+    "timing6": {
+      "publisher": "New England FIRST",
+      "title": "QM73   2023 BattleCry@WPI 23 · Rocket withdrawal",
+      "url": "https://www.youtube.com/watch?v=Y-NB_TYNjgQ&t=6s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -370,6 +376,49 @@
           ]
         }
       }
+    },
+    {
+      "name": "Rocket withdrawal",
+      "type": "Drive base",
+      "does": [
+        "drive"
+      ],
+      "pieces": [],
+      "serves": [],
+      "facts": [
+        {
+          "text": "The far red 3314 backs off the grid after presenting a cone at BattleCry. The view does not establish which version of the scorer was fitted.",
+          "basis": "observer",
+          "src": [
+            "timing6"
+          ]
+        },
+        {
+          "text": "About 0.33 s of playback. The right end of the numbered bumper starts backing away at 0:07.41 and a clear carpet gap separates it from the sloping grid base at 0:07.74. Allow ±0.1 s for frame choice and edge visibility.",
+          "value": 0.33,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing6"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The uninterrupted view shows the action and its landmarks. It does not establish repeatability or operating speed."
+        },
+        "metrics": [
+          {
+            "id": "playback-clearance-time",
+            "fact": 1
+          }
+        ]
+      }
     }
   ],
   "decisions": [
@@ -441,6 +490,13 @@
         "format": "image",
         "state": "opened",
         "src": "s5"
+      },
+      {
+        "what": "QM73   2023 BattleCry@WPI 23 · Rocket withdrawal",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=Y-NB_TYNjgQ&t=6s",
+        "state": "opened",
+        "src": "timing6"
       }
     ],
     "documents": [],

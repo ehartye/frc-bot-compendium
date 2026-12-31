@@ -29,6 +29,12 @@
       "url": "https://www.youtube.com/watch?v=zaXGIL_q7R8",
       "publisher": "FRC Team 2910: Jack in the Bot",
       "read": "2026-12-28"
+    },
+    "timing7": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Qualification 22 - 2019 FIRST Championship - Houston - Newton Subdivision · Swerve drivetrain",
+      "url": "https://www.youtube.com/watch?v=QBMRJoMwO84&t=7s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -75,6 +81,15 @@
           "src": [
             "s4"
           ]
+        },
+        {
+          "text": "About 0.4 s of playback. The far blue robot with the green-lit ring, 2910, takes its leading bumper edge across the platform-to-carpet boundary at 0:08.33 and the trailing bumper clears the boundary before the chassis turns at 0:08.73. Allow ±0.1 s for frame choice and edge visibility.",
+          "value": 0.4,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing7"
+          ]
         }
       ],
       "design_types": [
@@ -109,7 +124,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-line-time",
+            "fact": 2
+          }
+        ]
       }
     },
     {
@@ -332,6 +353,13 @@
         "kind": "robot-photo",
         "img": "https://i.imgur.com/89Ow3mWm.jpg",
         "hero": true
+      },
+      {
+        "what": "Qualification 22 - 2019 FIRST Championship - Houston - Newton Subdivision · Swerve drivetrain",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=QBMRJoMwO84&t=7s",
+        "state": "opened",
+        "src": "timing7"
       }
     ],
     "documents": [],

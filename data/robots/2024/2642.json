@@ -29,6 +29,12 @@
       "url": "https://imgur.com/3ia8IzU",
       "publisher": "The Blue Alliance / Imgur",
       "read": "2026-11-25"
+    },
+    "timing8": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Qualification 123 - 2024 FIRST Championship - Johnson Division sponsored by Gene Haas Foundation · Opening pickup",
+      "url": "https://www.youtube.com/watch?v=5Up4wVfukVw&t=8s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -51,7 +57,53 @@
       }
     ]
   },
-  "functions": [],
+  "functions": [
+    {
+      "name": "Opening pickup",
+      "type": "Pivoting intake",
+      "does": [
+        "acquire"
+      ],
+      "pieces": [
+        "note"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "Green arms on red 2642 lower toward the carpet in the right inset. This view resolves deployment but not capture.",
+          "basis": "observer",
+          "src": [
+            "timing8"
+          ]
+        },
+        {
+          "text": "About 0.57 s of playback. The green pickup starts dropping beside 6017 at 0:09.41 and the outer roller levels at the carpet at 0:09.98. Allow ±0.08 s for frame choice and edge visibility.",
+          "value": 0.57,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing8"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The uninterrupted view shows the action and its landmarks. It does not establish repeatability or operating speed."
+        },
+        "metrics": [
+          {
+            "id": "playback-deploy-time",
+            "fact": 1
+          }
+        ]
+      }
+    }
+  ],
   "decisions": [],
   "assets": {
     "graphics": [
@@ -71,6 +123,13 @@
         "src": "s4",
         "kind": "robot-photo",
         "hero": true
+      },
+      {
+        "what": "Qualification 123 - 2024 FIRST Championship - Johnson Division sponsored by Gene Haas Foundation · Opening pickup",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=5Up4wVfukVw&t=8s",
+        "state": "opened",
+        "src": "timing8"
       }
     ],
     "code": [

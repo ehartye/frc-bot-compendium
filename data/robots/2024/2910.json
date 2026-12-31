@@ -341,6 +341,12 @@
       "title": "Loki.java L80-L82 (2024CompetitionRobot-Public)",
       "publisher": "FRCTeam2910",
       "read": "2026-12-29"
+    },
+    "timing5": {
+      "publisher": "YouTube",
+      "title": "2024 team 2910 — Video posted with the new shooter reply · Under-bumper intake",
+      "url": "https://www.youtube.com/watch?v=xP2E3VtpTvo&t=5s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -647,6 +653,15 @@
           "src": [
             "s31"
           ]
+        },
+        {
+          "text": "About 0.2 s of playback. The green bumper reaches the orange note beside the red tape at 0:06.21 and the trailing orange edge disappears inside the intake at 0:06.41. Allow ±0.07 s for frame choice and edge visibility.",
+          "value": 0.2,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing5"
+          ]
         }
       ],
       "cost": [
@@ -703,7 +718,13 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 7
+          }
+        ]
       }
     },
     {
@@ -1539,6 +1560,13 @@
         "format": "album",
         "state": "listed",
         "src": "s36"
+      },
+      {
+        "what": "2024 team 2910 — Video posted with the new shooter reply · Under-bumper intake",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=xP2E3VtpTvo&t=5s",
+        "state": "opened",
+        "src": "timing5"
       }
     ],
     "documents": [

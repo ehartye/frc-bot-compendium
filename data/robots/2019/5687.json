@@ -47,6 +47,18 @@
       "url": "https://www.youtube.com/watch?v=2vaVqdO8R_Q",
       "publisher": "FRC 5687 The Outliers",
       "read": "2026-12-28"
+    },
+    "timing22": {
+      "publisher": "FRC 5687 The Outliers",
+      "title": "2019 team 5687 — FRC Team 5687 2019 Condensed Recap Video · Climb sequence",
+      "url": "https://www.youtube.com/watch?v=2vaVqdO8R_Q&t=22s",
+      "read": "2026-12-30"
+    },
+    "timing23": {
+      "publisher": "FRC 5687 The Outliers",
+      "title": "2019 team 5687 — FRC Team 5687 2019 Condensed Recap Video · Drivebase",
+      "url": "https://www.youtube.com/watch?v=2vaVqdO8R_Q&t=23s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -84,6 +96,15 @@
           "src": [
             "s7"
           ]
+        },
+        {
+          "text": "About 0.48 s of playback. The loaded chassis pitches down off the step at 0:24.80 and the bumper levels on the carpet at 0:25.28. Allow ±0.12 s for frame choice and edge visibility.",
+          "value": 0.48,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing23"
+          ]
         }
       ],
       "design_types": [
@@ -115,7 +136,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-descent-time",
+            "fact": 2
+          }
+        ]
       }
     },
     {
@@ -196,6 +223,15 @@
           "src": [
             "s7"
           ]
+        },
+        {
+          "text": "About 0.72 s of playback. The red bumper starts rising on the extended supports at 0:23.08 and reaches the height of the platform lip at 0:23.80. Allow ±0.12 s for frame choice and edge visibility.",
+          "value": 0.72,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing22"
+          ]
         }
       ],
       "design_types": [
@@ -250,7 +286,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 2
+          }
+        ]
       }
     }
   ],
@@ -275,6 +317,20 @@
         "kind": "robot-photo",
         "img": "https://i.imgur.com/rJe0Xehm.jpg",
         "hero": true
+      },
+      {
+        "what": "2019 team 5687 — FRC Team 5687 2019 Condensed Recap Video · Climb sequence",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=2vaVqdO8R_Q&t=22s",
+        "state": "opened",
+        "src": "timing22"
+      },
+      {
+        "what": "2019 team 5687 — FRC Team 5687 2019 Condensed Recap Video · Drivebase",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=2vaVqdO8R_Q&t=23s",
+        "state": "opened",
+        "src": "timing23"
       }
     ],
     "documents": [],

@@ -23,6 +23,12 @@
       "title": "Team 341 in 2014, red ball between extended arms on the field",
       "url": "https://www.team341.com/history/2014-aerial-assist/",
       "read": "2026-12-30"
+    },
+    "timing1": {
+      "title": "2014 FRC Championship - Newton Division Semifinal Match 2-3",
+      "url": "https://www.youtube.com/watch?v=KNAYsoKdUSg&t=4s",
+      "publisher": "McKinley Robotics",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -73,6 +79,51 @@
           ],
           "reason": "A single image supports the visible layout. Motion and performance remain unverified."
         }
+      }
+    },
+    {
+      "name": "Line transit",
+      "type": "bumpered drive base",
+      "does": [
+        "drive"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The blue robot with the yellow flower on its rounded blue side panel matches the team photo. It drives right across the blue and white stripe following contact with a red robot.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1",
+            "photo"
+          ]
+        },
+        {
+          "text": "About 0.43 s of playback. At 0:06.11 the leading bumper edge reaches the line. At 0:06.54 the trailing edge clears the same line. Allow ±0.1 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 0.43,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-line-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

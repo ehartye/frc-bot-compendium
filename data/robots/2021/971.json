@@ -29,6 +29,18 @@
       "url": "https://www.youtube.com/watch?v=6sXj9MKbkVg",
       "publisher": "Team 971",
       "read": "2026-12-19"
+    },
+    "timing5": {
+      "publisher": "RoboSports Network",
+      "title": "Q42   Chezy Champs 2021 · Opening volley",
+      "url": "https://www.youtube.com/watch?v=-anN-TDVbgk&t=5s",
+      "read": "2026-12-30"
+    },
+    "timing6": {
+      "publisher": "RoboSports Network",
+      "title": "Q42   Chezy Champs 2021 · Opening volley",
+      "url": "https://www.youtube.com/watch?v=-anN-TDVbgk&t=6s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -206,6 +218,64 @@
           ]
         }
       }
+    },
+    {
+      "name": "Opening volley",
+      "type": "Ball launcher",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "power-cell"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "At Chezy Champs, the tall silver 971 at the back of the blue row fires past the flag judge. Track the high trajectory at the judge’s flags, separate from balls passing near the floor. The bumper is readable at 0:13. This is an offseason match.",
+          "basis": "observer",
+          "src": [
+            "timing5"
+          ]
+        },
+        {
+          "text": "About 0.71 s of playback. A yellow ball reaches the stated landmark at 0:06.36 and the next reaches it at 0:07.07. Allow ±0.05 s for frame choice and edge visibility.",
+          "value": 0.71,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing5"
+          ]
+        },
+        {
+          "text": "About 0.7 s of playback. A yellow ball reaches the stated landmark at 0:07.07 and the next reaches it at 0:07.77. Allow ±0.05 s for frame choice and edge visibility.",
+          "value": 0.7,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing6"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The uninterrupted view shows the action and its landmarks. It does not establish repeatability or operating speed."
+        },
+        "metrics": [
+          {
+            "id": "playback-shot-gap",
+            "fact": 1
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 2
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -228,6 +298,20 @@
         "kind": "robot-photo",
         "img": "https://www.chiefdelphi.com/uploads/default/optimized/3X/2/0/20f9e4a7555e88a24e22e8160ab88113fb8a11be_2_438x500.jpeg",
         "hero": true
+      },
+      {
+        "what": "Q42   Chezy Champs 2021 · Opening volley",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=-anN-TDVbgk&t=5s",
+        "state": "opened",
+        "src": "timing5"
+      },
+      {
+        "what": "Q42   Chezy Champs 2021 · Opening volley",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=-anN-TDVbgk&t=6s",
+        "state": "opened",
+        "src": "timing6"
       }
     ],
     "documents": [

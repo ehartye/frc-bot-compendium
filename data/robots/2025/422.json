@@ -137,6 +137,12 @@
       "title": "Constants.java L416-L419 (FRC-25)",
       "publisher": "team422",
       "read": "2026-12-29"
+    },
+    "timing7": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Qualification 18 - 2025 FIRST Championship - Newton Division · Opening coral lift",
+      "url": "https://www.youtube.com/watch?v=S_wzvfLN-_8&t=7s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -555,6 +561,51 @@
           ]
         }
       }
+    },
+    {
+      "name": "Opening coral lift",
+      "type": "Loaded elevator",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "coral"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "Follow the far red robot behind 5472. Its green wheels raise the white tube to the top of the reef. The later lowering stroke is excluded.",
+          "basis": "observer",
+          "src": [
+            "timing7"
+          ]
+        },
+        {
+          "text": "About 0.43 s of playback. The far tube rises past the top of the far frame at 0:08.84 and the green wheels pause beside the upper branch at 0:09.27. Allow ±0.09 s for frame choice and edge visibility.",
+          "value": 0.43,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing7"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The uninterrupted view shows the action and its landmarks. It does not establish repeatability or operating speed."
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 1
+          }
+        ]
+      }
     }
   ],
   "decisions": [
@@ -720,6 +771,13 @@
         "format": "video",
         "state": "listed",
         "src": "s20"
+      },
+      {
+        "what": "Qualification 18 - 2025 FIRST Championship - Newton Division · Opening coral lift",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=S_wzvfLN-_8&t=7s",
+        "state": "opened",
+        "src": "timing7"
       }
     ],
     "documents": [],

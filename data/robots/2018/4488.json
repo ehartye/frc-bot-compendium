@@ -35,6 +35,12 @@
       "url": "https://github.com/shockwave4488/FRC-2018-Public",
       "publisher": "Team 4488",
       "read": "2026-12-19"
+    },
+    "timing1": {
+      "title": "2018 PNW FRC Glacier Peak District Event - Qualification 36",
+      "url": "https://www.youtube.com/watch?v=gfVaj6xvAPE&t=36s",
+      "publisher": "FIRST Washington",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -113,6 +119,52 @@
             0
           ]
         }
+      }
+    },
+    {
+      "name": "Scale lift",
+      "type": "cube carrier",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Follow the black tower above the red 4488 bumper beside the red switch. The cube emerges on the right of the turning tower and rises to the scale.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 1.1 s of playback. At 0:38.69 the cube emerges to the right of the tower already rising. At 0:39.79 the cube reaches its high position. Allow ±0.18 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 1.1,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

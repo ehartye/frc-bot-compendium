@@ -23,6 +23,12 @@
       "title": "Team 3130 in 2015, six totes stacked under a green container",
       "url": "https://i.imgur.com/eXSFC4Fl.jpg",
       "read": "2026-12-30"
+    },
+    "timing1": {
+      "title": "2015 Minnesota North Star Regional Semifinals Match 06",
+      "url": "https://www.youtube.com/watch?v=ybCm6GeEyDo&t=79s",
+      "publisher": "MN FRC Archive",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -67,6 +73,53 @@
           ],
           "reason": "A single image supports the visible layout. Motion and performance remain unverified."
         }
+      }
+    },
+    {
+      "name": "Stack withdrawal",
+      "type": "drive base with stack supports",
+      "does": [
+        "drive"
+      ],
+      "pieces": [
+        "tote"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The single upright bin, curved upper carrier and white triangular side plate match the team photo. The silver robot backs left from the near stack. The other red stacker carries two horizontal bins.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1",
+            "photo"
+          ]
+        },
+        {
+          "text": "About 0.53 s of playback. At 1:21.07 the chassis begins backing away. At 1:21.60 the gap opens between the upright and the stationary stack. Allow ±0.16 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 0.53,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-clearance-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

@@ -59,6 +59,12 @@
       "url": "https://github.com/Team254/FRC-2018-Public/blob/2c06c1ea5c81b6ed970fa8bc2611f69467a08075/src/main/java/com/team254/frc2018/subsystems/Wrist.java",
       "publisher": "github.com",
       "read": "2026-12-29"
+    },
+    "timing1": {
+      "title": "Semifinal 1 - 2018 Arizona North Regional",
+      "url": "https://www.youtube.com/watch?v=jBldNzxTI3c&t=18s",
+      "publisher": "FIRSTRoboticsCompetition",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -456,6 +462,52 @@
             0
           ]
         }
+      }
+    },
+    {
+      "name": "Scale lift",
+      "type": "cube carrier",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The blue frame carries a red 254 bumper. Start after the pause beside the switch and follow the cube up until it stops rising relative to the frame, before the turn.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.57 s of playback. At 0:20.04 the cube starts rising. At 0:20.61 the cube reaches its high position. Allow ±0.11 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 0.57,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

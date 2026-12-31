@@ -29,6 +29,12 @@
       "url": "https://www.ktlo.com/2017/03/19/week-in-review-3-12-to-3-18/2/",
       "publisher": "KTLO",
       "read": "2026-12-19"
+    },
+    "timing1": {
+      "title": "Semifinal 3 - 2017 Arkansas Rock City Regional",
+      "url": "https://www.youtube.com/watch?v=qUrg0HXcsLk&t=135s",
+      "publisher": "FIRSTRoboticsCompetition",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -53,7 +59,52 @@
       }
     ]
   },
-  "functions": [],
+  "functions": [
+    {
+      "name": "Rope ascent",
+      "type": "rope climber",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The grid of pale squares rotates out of sight on the far right. Track the red 3310 bumper as the dark underside turns toward the camera.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 4.04 s of playback. At 2:17.84 the bumper starts rising. At 2:21.88 the upward motion stops. Allow ±0.24 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 4.04,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 1
+          }
+        ]
+      }
+    }
+  ],
   "decisions": [],
   "assets": {
     "cad": [],

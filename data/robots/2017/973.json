@@ -35,6 +35,12 @@
       "url": "https://www.chiefdelphi.com/t/frc-4481-team-rembrandts-2026-build-thread-open-alliance/507296/45",
       "publisher": "Team 4481",
       "read": "2026-12-19"
+    },
+    "timing1": {
+      "title": "Houston Championship - Einstein 4",
+      "url": "https://www.youtube.com/watch?v=YospWNCFqD8&t=138s",
+      "publisher": "StoneMoney",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -184,6 +190,50 @@
             0
           ]
         }
+      }
+    },
+    {
+      "name": "Rope lift-off",
+      "type": "rope climber",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The gear is visible inside the 973 frame. Measure only the initial tip to lift-off because the view cuts before the top.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.66 s of playback. At 2:20.65 the left bumper end starts rising. At 2:21.31 the entire base leaves the carpet. Allow ±0.13 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 0.66,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

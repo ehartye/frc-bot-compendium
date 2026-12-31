@@ -29,6 +29,12 @@
       "title": "Team 68 in 2014, orange frame and red bumpers beside the ball at upper left in Bedford",
       "url": "https://www.youtube.com/watch?v=SBRsgihbcEw",
       "read": "2026-12-30"
+    },
+    "timing1": {
+      "title": "10 FRC Team 3042 - Curie Match 155 - 2014 FIRST Championship St. Louis MO",
+      "url": "https://www.youtube.com/watch?v=oXR2J946tSw&t=6s",
+      "publisher": "Cobalt Catalysts",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -79,6 +85,53 @@
           ],
           "reason": "A single image supports the visible layout. Motion and performance remain unverified."
         }
+      }
+    },
+    {
+      "name": "Ball launch",
+      "type": "ball release from a cradle",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The distinctive orange panels in the team photo identify 68 at the far right. The red ball emerges from behind a panel toward the high goal.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1",
+            "photo"
+          ]
+        },
+        {
+          "text": "About 0.17 s of playback. At 0:08.53 the ball begins moving relative to the cradle. At 0:08.70 the ball visibly separates from the frame. Allow ±0.08 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 0.17,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

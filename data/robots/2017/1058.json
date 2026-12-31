@@ -23,6 +23,12 @@
       "url": "https://www.thebluealliance.com/event/2017cmpmo",
       "publisher": "The Blue Alliance",
       "read": "2026-12-19"
+    },
+    "timing1": {
+      "title": "QM20 - 2017 NE District - New England District Championship",
+      "url": "https://www.youtube.com/watch?v=h8DktUwzP_Y&t=147s",
+      "publisher": "New England FIRST",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -38,7 +44,52 @@
       }
     ]
   },
-  "functions": [],
+  "functions": [
+    {
+      "name": "Rope ascent",
+      "type": "rope climber",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The box frame containing yellow balls rotates at the right rope of the blue airship. Use the rise of the 1058 bumper until it comes to rest upside down.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 5.43 s of playback. At 2:29.05 the bumper starts rising. At 2:34.48 the upward motion stops. Allow ±0.33 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 5.43,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 1
+          }
+        ]
+      }
+    }
+  ],
   "decisions": [],
   "assets": {
     "cad": [],

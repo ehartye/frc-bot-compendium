@@ -23,6 +23,12 @@
       "url": "https://www.chiefdelphi.com/t/pic-2046-robot-2018/175245",
       "publisher": "Team 2046",
       "read": "2026-12-19"
+    },
+    "timing1": {
+      "title": "FRC Chezy Champs 2018 QM 70",
+      "url": "https://www.youtube.com/watch?v=8uT8nZ1oRKc&t=370s",
+      "publisher": "Tyler Chatow",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -142,6 +148,52 @@
             0
           ]
         }
+      }
+    },
+    {
+      "name": "Scale lift",
+      "type": "cube carrier",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The black tower on red 2046 crosses from the far lane to the near plate. Start from the pause at mid-height after the turn. Stop before the carriage swings the cube toward the plate.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 1.43 s of playback. At 6:12.78 the cube starts rising. At 6:14.21 the cube reaches its high position. Allow ±0.19 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 1.43,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

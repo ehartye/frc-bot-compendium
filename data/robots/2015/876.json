@@ -23,6 +23,12 @@
       "title": "Team 876 in 2015, container suspended beside a vertical mast",
       "url": "https://www.chiefdelphi.com/t/pic-876-robot-2015/178603",
       "read": "2026-12-30"
+    },
+    "timing1": {
+      "title": "Q78 Central IL Regional 2015",
+      "url": "https://www.youtube.com/watch?v=ivRUx-saqpg&t=81s",
+      "publisher": "Roboteers Team 2481",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -67,6 +73,53 @@
           ],
           "reason": "A single image supports the visible layout. Motion and performance remain unverified."
         }
+      }
+    },
+    {
+      "name": "Stack withdrawal",
+      "type": "drive base with stack supports",
+      "does": [
+        "drive"
+      ],
+      "pieces": [
+        "tote"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The illuminated vertical mast and low dark base match the team photo. Watch the blue light strip pull away from the capped stack on the near platform.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1",
+            "photo"
+          ]
+        },
+        {
+          "text": "About 0.6 s of playback. At 1:23.03 the chassis begins backing away. At 1:23.63 the gap opens between the upright and the stationary stack. Allow ±0.15 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 0.6,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-clearance-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

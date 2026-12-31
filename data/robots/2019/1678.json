@@ -41,6 +41,12 @@
       "url": "https://www.chiefdelphi.com/t/team-1678-2019-code-release/357185",
       "publisher": "Citrus Circuits on Chief Delphi",
       "read": "2026-12-19"
+    },
+    "timing8": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Einstein 1 - 2019 FIRST Championship - Houston · Hatch deployment",
+      "url": "https://www.youtube.com/watch?v=EvEmLI0Yz20&t=8s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -230,6 +236,51 @@
           ]
         }
       }
+    },
+    {
+      "name": "Hatch deployment",
+      "type": "Pivoting panel holder",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "hatch-panel"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "In Houston Einstein 1, red 1678 leaves the center with a green-lit hatch. The white rear bar stays upright as the panel pivots.",
+          "basis": "observer",
+          "src": [
+            "timing8"
+          ]
+        },
+        {
+          "text": "About 0.5 s of playback. The hatch starts swinging from its face-up position at 0:09.03 and the ring turns edge-on in front of the bumper at 0:09.53. Allow ±0.1 s for frame choice and edge visibility.",
+          "value": 0.5,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing8"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The uninterrupted view shows the action and its landmarks. It does not establish repeatability or operating speed."
+        },
+        "metrics": [
+          {
+            "id": "playback-deploy-time",
+            "fact": 1
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -260,6 +311,13 @@
         "kind": "robot-photo",
         "img": "https://i.imgur.com/LYYsTf1m.jpg",
         "hero": true
+      },
+      {
+        "what": "Einstein 1 - 2019 FIRST Championship - Houston · Hatch deployment",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=EvEmLI0Yz20&t=8s",
+        "state": "opened",
+        "src": "timing8"
       }
     ],
     "documents": [],

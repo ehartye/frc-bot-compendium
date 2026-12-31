@@ -173,6 +173,24 @@
       "url": "https://www.youtube.com/watch?v=63VciN6goR8",
       "publisher": "FRC3005 - RoboChargers",
       "read": "2026-12-28"
+    },
+    "timing42": {
+      "publisher": "FRC3005 - RoboChargers",
+      "title": "2023 team 3005 — 3005 RoboChargers 2023 Robot Reveal Video - \"AMP\" · Swerve drive",
+      "url": "https://www.youtube.com/watch?v=63VciN6goR8&t=42s",
+      "read": "2026-12-30"
+    },
+    "timing34": {
+      "publisher": "FRC3005 - RoboChargers",
+      "title": "2023 team 3005 — 3005 RoboChargers 2023 Robot Reveal Video - \"AMP\" · Pivoting telescoping arm",
+      "url": "https://www.youtube.com/watch?v=63VciN6goR8&t=34s",
+      "read": "2026-12-30"
+    },
+    "timing46": {
+      "publisher": "FRC3005 - RoboChargers",
+      "title": "2023 team 3005 — 3005 RoboChargers 2023 Robot Reveal Video - \"AMP\" · Pivoting telescoping arm",
+      "url": "https://www.youtube.com/watch?v=63VciN6goR8&t=46s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -249,6 +267,15 @@
             "s30",
             "s1"
           ]
+        },
+        {
+          "text": "About 3.0 s of playback. Red 3005 pitches up against the practice charge station with a cube at 0:43.93 and the chassis levels on the carpet toward the wooden grid at 0:46.93. Allow ±0.15 s for frame choice and edge visibility.",
+          "value": 3.0,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing42"
+          ]
         }
       ],
       "design_types": [
@@ -266,7 +293,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-crossing-time",
+            "fact": 2
+          }
+        ]
       }
     },
     {
@@ -374,6 +407,24 @@
             "s30",
             "s1"
           ]
+        },
+        {
+          "text": "About 0.86 s of playback. The cube starts moving upward beside the wooden grid at 0:35.97 and it reaches the peak of the arm sweep beside the yellow cones at 0:36.83. Allow ±0.12 s for frame choice and edge visibility.",
+          "value": 0.86,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing34"
+          ]
+        },
+        {
+          "text": "About 0.77 s of playback. The cube begins rising after the charge station crossing at 0:47.03 and it reaches the peak of the sweep before tipping toward the grid at 0:47.80. Allow ±0.12 s for frame choice and edge visibility.",
+          "value": 0.77,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing46"
+          ]
         }
       ],
       "cost": [
@@ -404,6 +455,14 @@
           {
             "id": "angle-travel",
             "fact": 0
+          },
+          {
+            "id": "playback-lift-time",
+            "fact": 11
+          },
+          {
+            "id": "playback-lift-time",
+            "fact": 12
           }
         ],
         "evidence": {
@@ -841,6 +900,27 @@
         "state": "opened",
         "src": "s4",
         "kind": "cad"
+      },
+      {
+        "what": "2023 team 3005 — 3005 RoboChargers 2023 Robot Reveal Video - \"AMP\" · Swerve drive",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=63VciN6goR8&t=42s",
+        "state": "opened",
+        "src": "timing42"
+      },
+      {
+        "what": "2023 team 3005 — 3005 RoboChargers 2023 Robot Reveal Video - \"AMP\" · Pivoting telescoping arm",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=63VciN6goR8&t=34s",
+        "state": "opened",
+        "src": "timing34"
+      },
+      {
+        "what": "2023 team 3005 — 3005 RoboChargers 2023 Robot Reveal Video - \"AMP\" · Pivoting telescoping arm",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=63VciN6goR8&t=46s",
+        "state": "opened",
+        "src": "timing46"
       }
     ],
     "documents": [],

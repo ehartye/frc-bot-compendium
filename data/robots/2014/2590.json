@@ -23,6 +23,18 @@
       "title": "Team 2590 in 2014, Bellerophon cradling a red ball",
       "url": "https://web.archive.org/web/0im_/https://www.chiefdelphi.com/media/img/57b/57ba6ab5b762ccdb4ecbaa6c45c1289c_m.jpg",
       "read": "2026-12-30"
+    },
+    "timing1": {
+      "title": "2014 MAR Champs - Finals 3",
+      "url": "https://www.youtube.com/watch?v=eumnKFaVZuA&t=22s",
+      "publisher": "FRC Team 1676",
+      "read": "2026-12-30"
+    },
+    "timing2": {
+      "title": "2014 MAR Champs - Finals 3",
+      "url": "https://www.youtube.com/watch?v=eumnKFaVZuA&t=24s",
+      "publisher": "FRC Team 1676",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -73,6 +85,98 @@
           ],
           "reason": "A single image supports the visible layout. Motion and performance remain unverified."
         }
+      }
+    },
+    {
+      "name": "Ball launch",
+      "type": "ball release from a cradle",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The middle blue robot with the long silver arm and green lights releases the elevated ball. Its four-digit bumper distinguishes it from 341 and 11.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.13 s of playback. At 0:24.06 the ball begins moving relative to the cradle. At 0:24.19 the ball visibly separates from the frame. Allow ±0.07 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 0.13,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Ball collection",
+      "type": "pivoting ball carrier",
+      "does": [
+        "acquire"
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The green-lit silver arm draws the loose ball at the white line up as the robot pivots.",
+          "basis": "observer",
+          "src": [
+            "timing2",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.5 s of playback. At 0:26.83 the ball starts rising from the carpet. At 0:27.33 the ball settles in the raised frame. Allow ±0.12 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing2"
+          ],
+          "value": 0.5,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

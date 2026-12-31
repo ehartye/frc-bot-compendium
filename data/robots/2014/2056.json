@@ -23,6 +23,12 @@
       "title": "Team 2056 in 2014, multiple balls secured above blue bumpers",
       "url": "https://www.chiefdelphi.com/t/pic-4-ball-auto/137755",
       "read": "2026-12-30"
+    },
+    "timing1": {
+      "title": "2014 Indiana Robotics Invitational Semi Final 2 Match 3 Replay",
+      "url": "https://www.youtube.com/watch?v=vyckOB3oYDY&t=82s",
+      "publisher": "FIRSTINRobotics",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -73,6 +79,50 @@
           ],
           "reason": "A single image supports the visible layout. Motion and performance remain unverified."
         }
+      }
+    },
+    {
+      "name": "Line transit",
+      "type": "bumpered drive base",
+      "does": [
+        "drive"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The red 2056 bumper under the triangular sign crosses the blue and white stripe toward the right. The camera follows the chassis.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.5 s of playback. At 1:24.12 the leading bumper edge reaches the line. At 1:24.62 the trailing edge clears the same line. Allow ±0.11 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 0.5,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-line-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

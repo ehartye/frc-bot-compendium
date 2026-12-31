@@ -41,6 +41,12 @@
       "url": "https://frc-events.firstinspires.org/2019/team/1323",
       "publisher": "FIRST",
       "read": "2026-12-19"
+    },
+    "timing11": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Qualification 38 - 2019 FIRST Championship - Houston - Newton Subdivision · Rocket withdrawal",
+      "url": "https://www.youtube.com/watch?v=FG_XEdBjD48&t=11s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -149,6 +155,49 @@
           ]
         }
       }
+    },
+    {
+      "name": "Rocket withdrawal",
+      "type": "Drive base",
+      "does": [
+        "drive"
+      ],
+      "pieces": [],
+      "serves": [],
+      "facts": [
+        {
+          "text": "The dark red-alliance machine with a bright blue strip and green-lit panel tool leaves the near rocket. The tower masks the tool, so this measures only chassis withdrawal.",
+          "basis": "observer",
+          "src": [
+            "timing11"
+          ]
+        },
+        {
+          "text": "About 0.56 s of playback. Red 1323 starts backing from the near rocket at 0:12.27 and a strip of carpet separates the bumper and the rocket outline at 0:12.83. Allow ±0.11 s for frame choice and edge visibility.",
+          "value": 0.56,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing11"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The uninterrupted view shows the action and its landmarks. It does not establish repeatability or operating speed."
+        },
+        "metrics": [
+          {
+            "id": "playback-clearance-time",
+            "fact": 1
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -171,6 +220,13 @@
         "kind": "robot-photo",
         "img": "https://i.imgur.com/YpDx7d5m.jpg",
         "hero": true
+      },
+      {
+        "what": "Qualification 38 - 2019 FIRST Championship - Houston - Newton Subdivision · Rocket withdrawal",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=FG_XEdBjD48&t=11s",
+        "state": "opened",
+        "src": "timing11"
       }
     ],
     "documents": [],

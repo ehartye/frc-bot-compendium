@@ -275,6 +275,12 @@
       "title": "TunerConstants.java L42-L53 (Skip-5.14-Nocturne)",
       "publisher": "WHS-FRC-3467",
       "read": "2026-12-29"
+    },
+    "timing1": {
+      "publisher": "YouTube",
+      "title": "2024 team 3467 — Harmony Hooks video · Arm",
+      "url": "https://www.youtube.com/watch?v=2M0SuMmesZM&t=1s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -708,6 +714,15 @@
             "s41",
             "s26"
           ]
+        },
+        {
+          "text": "About 0.44 s of playback. The near black bumper starts lifting beside the blue practice partner at 0:02.93 and it reaches the first peak of the swing as the green strip tilts at 0:03.37. Allow ±0.1 s for frame choice and edge visibility.",
+          "value": 0.44,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ]
         }
       ],
       "design_types": [
@@ -725,7 +740,13 @@
           "facts": [
             8
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 9
+          }
+        ]
       }
     },
     {
@@ -1812,6 +1833,13 @@
         "state": "opened",
         "src": "s31",
         "kind": "robot-photo"
+      },
+      {
+        "what": "2024 team 3467 — Harmony Hooks video · Arm",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=2M0SuMmesZM&t=1s",
+        "state": "opened",
+        "src": "timing1"
       }
     ],
     "documents": [

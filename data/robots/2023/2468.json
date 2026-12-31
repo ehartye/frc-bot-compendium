@@ -41,6 +41,12 @@
       "url": "https://www.youtube.com/watch?v=LvGNxp2PQ7I",
       "publisher": "FUN Robotics Network (YouTube)",
       "read": "2026-11-25"
+    },
+    "timing67": {
+      "publisher": "youtube.com",
+      "title": "2023 ARCHIMEDES Q65 / FRC 2468 TEAM APPRECIATE / CLEAN ROBOT VIDEO · Intake",
+      "url": "https://www.youtube.com/watch?v=RAFjZgB_72w&t=67s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -155,6 +161,15 @@
           "src": [
             "s7"
           ]
+        },
+        {
+          "text": "About 0.2 s of playback. The second cube moves out past the top of the sloping rails at 1:08.83 and a gap appears between the cube and the blue machine at 1:09.03. Allow ±0.1 s for frame choice and edge visibility.",
+          "value": 0.2,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing67"
+          ]
         }
       ],
       "cost": [
@@ -202,7 +217,13 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
+            "fact": 4
+          }
+        ]
       }
     },
     {
@@ -522,6 +543,13 @@
         "format": "video",
         "state": "listed",
         "src": "s8"
+      },
+      {
+        "what": "2023 ARCHIMEDES Q65 / FRC 2468 TEAM APPRECIATE / CLEAN ROBOT VIDEO · Intake",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=RAFjZgB_72w&t=67s",
+        "state": "opened",
+        "src": "timing67"
       }
     ],
     "documents": [],

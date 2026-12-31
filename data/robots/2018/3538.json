@@ -29,6 +29,12 @@
       "url": "https://www.youtube.com/watch?v=UiSh-nYHAug",
       "publisher": "RoboJackets 3538",
       "read": "2026-12-28"
+    },
+    "timing1": {
+      "title": "2018 Gull Lake Qualification Match 49",
+      "url": "https://www.youtube.com/watch?v=uWu1MIFc95w&t=50s",
+      "publisher": "FIRST in Michigan 5",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -104,6 +110,52 @@
             1
           ]
         }
+      }
+    },
+    {
+      "name": "Scale lift",
+      "type": "cube carrier",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Follow the offset elevator on the red machine backing away from 5152. It lifts from partway up the tower as it turns to face the near plate.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 1.43 s of playback. At 0:52.28 the cube starts rising. At 0:53.71 the cube reaches its high position. Allow ±0.21 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 1.43,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

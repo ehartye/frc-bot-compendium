@@ -23,6 +23,18 @@
       "title": "Team 195 in 2014, red ball held above the front bumper",
       "url": "https://team195.com/robots",
       "read": "2026-12-30"
+    },
+    "timing1": {
+      "title": "2014 Indiana Robotics Invitational Qualifying Match 067",
+      "url": "https://www.youtube.com/watch?v=3YZgHmII4zE&t=4s",
+      "publisher": "FIRSTINRobotics",
+      "read": "2026-12-30"
+    },
+    "timing2": {
+      "title": "2014 Indiana Robotics Invitational Qualifying Match 067",
+      "url": "https://www.youtube.com/watch?v=3YZgHmII4zE&t=4s",
+      "publisher": "FIRSTINRobotics",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -66,6 +78,98 @@
           ],
           "reason": "A single image supports the visible layout. Motion and performance remain unverified."
         }
+      }
+    },
+    {
+      "name": "Ball launch",
+      "type": "ball release from a cradle",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The purple plate on blue 195 is visible beside its bumper number at 0:27. Its elevated blue ball leaves toward the left goal.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.1 s of playback. At 0:06.34 the ball begins moving relative to the cradle. At 0:06.44 the ball visibly separates from the frame. Allow ±0.05 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 0.1,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Upper arm return",
+      "type": "pivoting upper plate",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "ball"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "After the shot, the purple upper plate on 195 folds down as the robot reverses.",
+          "basis": "observer",
+          "src": [
+            "timing2",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.23 s of playback. At 0:06.71 the plate begins rotating from upright. At 0:06.94 the plate becomes horizontal. Allow ±0.05 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing2"
+          ],
+          "value": 0.23,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-retract-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

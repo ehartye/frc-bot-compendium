@@ -509,6 +509,12 @@
       "url": "https://www.youtube.com/watch?v=1iyUdlndgBE",
       "publisher": "Orbit 1690",
       "read": "2026-12-29"
+    },
+    "timing2": {
+      "publisher": "YouTube",
+      "title": "Orbit 1690 seven-note auto · Intake",
+      "url": "https://www.youtube.com/watch?v=5Tr1hTOGwac&t=2s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -930,6 +936,15 @@
           "src": [
             "s36"
           ]
+        },
+        {
+          "text": "About 0.16 s of playback. The red bumper contacts the note beside the blue tape at 0:03.64 and the trailing edge clears the bumper into the practice robot at 0:03.80. Allow ±0.07 s for frame choice and edge visibility.",
+          "value": 0.16,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing2"
+          ]
         }
       ],
       "cost": [
@@ -992,6 +1007,10 @@
           {
             "id": "wheel-diameter",
             "fact": 0
+          },
+          {
+            "id": "playback-transfer-time",
+            "fact": 6
           }
         ],
         "patterns": [
@@ -2264,6 +2283,13 @@
         "format": "video",
         "state": "listed",
         "src": "s39"
+      },
+      {
+        "what": "Orbit 1690 seven-note auto · Intake",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=5Tr1hTOGwac&t=2s",
+        "state": "opened",
+        "src": "timing2"
       }
     ],
     "documents": [

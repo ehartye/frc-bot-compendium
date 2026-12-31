@@ -137,6 +137,12 @@
       "url": "https://www.youtube.com/watch?v=GA9Gb1CZZx4",
       "publisher": "YouTube",
       "read": "2026-12-28"
+    },
+    "timing32": {
+      "publisher": "YouTube",
+      "title": "2023 team 2767 — Reveal video · End effector",
+      "url": "https://www.youtube.com/watch?v=GA9Gb1CZZx4&t=32s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -456,6 +462,15 @@
             "s22",
             "s5"
           ]
+        },
+        {
+          "text": "About 1.96 s of playback. The yellow rollers contact the side of the tipped cone at 0:33.17 and the cone lifts clear of the gym floor at 0:35.13. Allow ±0.16 s for frame choice and edge visibility.",
+          "value": 1.96,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing32"
+          ]
         }
       ],
       "design_types": [
@@ -473,7 +488,13 @@
           "facts": [
             4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 5
+          }
+        ]
       }
     },
     {
@@ -1031,6 +1052,13 @@
         "format": "video",
         "state": "listed",
         "src": "s5"
+      },
+      {
+        "what": "2023 team 2767 — Reveal video · End effector",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=GA9Gb1CZZx4&t=32s",
+        "state": "opened",
+        "src": "timing32"
       }
     ],
     "documents": [],

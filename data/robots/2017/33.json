@@ -17,6 +17,12 @@
       "url": "https://www.thebluealliance.com/event/2017cars",
       "publisher": "The Blue Alliance",
       "read": "2026-12-19"
+    },
+    "timing1": {
+      "title": "Windsor-Essex 2017 - Qualification 53",
+      "url": "https://www.youtube.com/watch?v=q4RU3FJPgQ4&t=130s",
+      "publisher": "FRC Team 610",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -31,7 +37,52 @@
       }
     ]
   },
-  "functions": [],
+  "functions": [
+    {
+      "name": "Rope ascent",
+      "type": "rope climber",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Follow the yellow honeycomb on the near rope of the red airship. The short number on the red bumper distinguishes the machine from 610 and 4932. Use the light to mark the end of ascent.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 4.14 s of playback. At 2:12.19 the bumper starts rising. At 2:16.33 the upward motion stops. Allow ±0.34 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 4.14,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 1
+          }
+        ]
+      }
+    }
+  ],
   "decisions": [],
   "assets": {
     "cad": [],
