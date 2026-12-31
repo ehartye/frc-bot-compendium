@@ -35,6 +35,12 @@
       "title": "Qualification 17 - 2019 FIRST Championship - Houston - Carver Subdivision · Platform exit",
       "url": "https://www.youtube.com/watch?v=-tUxAt6jjYE&t=8s",
       "read": "2026-12-30"
+    },
+    "stroke1": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Qualification 17 - 2019 FIRST Championship - Houston - Carver Subdivision · Platform lift",
+      "url": "https://www.youtube.com/watch?v=-tUxAt6jjYE&t=153s",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -139,6 +145,50 @@
         "metrics": [
           {
             "id": "playback-descent-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Platform lift",
+      "type": "extending chassis supports",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "In the upper right inset, watch the lit tower and numbered 4911 bumper beside the orange balls. The supports emerge beneath the chassis. The interval excludes the approach and any subsequent drive onto the step.",
+          "basis": "observer",
+          "src": [
+            "stroke1",
+            "timing8"
+          ]
+        },
+        {
+          "text": "About 1.06 s of playback. The bumper starts rising from the blue strip at 2:35.87 and levels with the supports exposed at 2:36.93. Allow ±0.18 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke1"
+          ],
+          "value": 1.06,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The continuous view shows motion relative to the frame. Playback speed and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
             "fact": 1
           }
         ]

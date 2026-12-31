@@ -65,6 +65,12 @@
       "title": "Match 13 (R5) - 2023 FIRST Championship - Curie Division presented by Rockwell Automation · Drivetrain",
       "url": "https://www.youtube.com/watch?v=ntWNDah7gbI&t=6s",
       "read": "2026-12-30"
+    },
+    "stroke1": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Match 13 (R5) - 2023 FIRST Championship - Curie Division presented by Rockwell Automation · Cone presentation",
+      "url": "https://www.youtube.com/watch?v=ntWNDah7gbI&t=5s",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -625,6 +631,52 @@
             0
           ]
         }
+      }
+    },
+    {
+      "name": "Cone presentation",
+      "type": "rotating cone tool",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "cone"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "In the right inset, watch the yellow cone on the arm above the blue 1756 bumper. The cone turns from pointing left to pointing down. This measures presentation only.",
+          "basis": "observer",
+          "src": [
+            "stroke1",
+            "timing6"
+          ]
+        },
+        {
+          "text": "About 0.2 s of playback. The cone starts rotating upward at 0:07.21 and its tip points down beside the post at 0:07.41. Allow ±0.08 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke1"
+          ],
+          "value": 0.2,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The continuous view shows motion relative to the frame. Playback speed and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-deploy-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

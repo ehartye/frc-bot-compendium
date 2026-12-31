@@ -47,6 +47,12 @@
       "title": "QM73   2023 BattleCry@WPI 23 · Rocket withdrawal",
       "url": "https://www.youtube.com/watch?v=Y-NB_TYNjgQ&t=6s",
       "read": "2026-12-30"
+    },
+    "stroke1": {
+      "publisher": "New England FIRST",
+      "title": "QM73   2023 BattleCry@WPI 23 · Cone arm return",
+      "url": "https://www.youtube.com/watch?v=Y-NB_TYNjgQ&t=4s",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -415,6 +421,52 @@
         "metrics": [
           {
             "id": "playback-clearance-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Cone arm return",
+      "type": "folding cone arm",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "cone"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "At BattleCry the silver linkage of far red 3314 returns upright while the cone remains on the grid. Watch the diagonal link above the bumper before the drive starts.",
+          "basis": "observer",
+          "src": [
+            "stroke1",
+            "timing6"
+          ]
+        },
+        {
+          "text": "About 0.44 s of playback. The upper end starts swinging left at 0:06.67 and the link stands upright above the base at 0:07.11. Allow ±0.12 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke1"
+          ],
+          "value": 0.44,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The continuous view shows motion relative to the frame. Playback speed and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-retract-time",
             "fact": 1
           }
         ]

@@ -35,6 +35,12 @@
       "title": "Qualification 23 - 2024 FIRST Championship - Newton Division sponsored by Medtronic · Speaker withdrawal",
       "url": "https://www.youtube.com/watch?v=H8koPln3vg8&t=8s",
       "read": "2026-12-30"
+    },
+    "stroke1": {
+      "title": "3478 LamBot | Behind the Bumpers | FRC CRESCENDO Robot · Stage lift",
+      "url": "https://www.youtube.com/watch?v=cXPduxI0fCU&t=179s",
+      "publisher": "youtube.com",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -466,6 +472,50 @@
         "metrics": [
           {
             "id": "playback-clearance-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Stage lift",
+      "type": "suspended chassis",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "In the match insert in Behind the Bumpers, red 3478 rises beside the stage. Use the fixed rail and neighboring red bumper to distinguish lift from camera motion. The lower part of the stroke is hidden.",
+          "basis": "observer",
+          "src": [
+            "stroke1",
+            "s4"
+          ]
+        },
+        {
+          "text": "About 1.0 s of playback. The numbered bumper first rises into view above the foreground rail at 3:01.70 and reaches its first peak before swinging back at 3:02.70. Allow ±0.16 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke1"
+          ],
+          "value": 1.0,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The continuous view shows motion relative to the frame. Playback speed and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
             "fact": 1
           }
         ]

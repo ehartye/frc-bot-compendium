@@ -149,6 +149,12 @@
       "title": "Qualification 37 - 2024 FIRST Championship - Newton Division sponsored by Medtronic · Speaker withdrawal",
       "url": "https://www.youtube.com/watch?v=Fxur0juooxw&t=8s",
       "read": "2026-12-30"
+    },
+    "stroke1": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Qualification 37 - 2024 FIRST Championship - Newton Division sponsored by Medtronic · Shooter return",
+      "url": "https://www.youtube.com/watch?v=Fxur0juooxw&t=7s",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -718,6 +724,52 @@
         "metrics": [
           {
             "id": "playback-clearance-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Shooter return",
+      "type": "pivoting note launcher",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "note"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "In the upper view, follow the dark sloping top rail on blue 1323 beside the speaker. The shooter folds down toward the bumper after the opening shot.",
+          "basis": "observer",
+          "src": [
+            "stroke1",
+            "timing8"
+          ]
+        },
+        {
+          "text": "About 0.33 s of playback. The high end of the rail starts dropping at 0:09.68 and the rail lies nearly flat above the bumper at 0:10.01. Allow ±0.09 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke1"
+          ],
+          "value": 0.33,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The continuous view shows motion relative to the frame. Playback speed and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-retract-time",
             "fact": 1
           }
         ]

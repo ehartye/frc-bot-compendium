@@ -47,6 +47,12 @@
       "title": "Qualification 66 - 2019 FIRST Championship - Houston - Turing Subdivision · Platform exit",
       "url": "https://www.youtube.com/watch?v=FZx3LH8MkGo&t=9s",
       "read": "2026-12-30"
+    },
+    "stroke1": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Qualification 66 - 2019 FIRST Championship - Houston - Turing Subdivision · Hatch orientation",
+      "url": "https://www.youtube.com/watch?v=FZx3LH8MkGo&t=7s",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -476,6 +482,52 @@
         "metrics": [
           {
             "id": "playback-line-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Hatch orientation",
+      "type": "turning panel carrier",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "hatch-panel"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Watch the yellow ring on the near blue 254 chassis before it leaves the platform. The panel turns relative to the stationary bumper as the dark trailing link swings away from its partner.",
+          "basis": "observer",
+          "src": [
+            "stroke1",
+            "timing9"
+          ]
+        },
+        {
+          "text": "About 0.2 s of playback. The panel starts turning from its narrow profile at 0:09.93 and the broader face settles diagonally across the base at 0:10.13. Allow ±0.07 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke1"
+          ],
+          "value": 0.2,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The continuous view shows motion relative to the frame. Playback speed and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-deploy-time",
             "fact": 1
           }
         ]

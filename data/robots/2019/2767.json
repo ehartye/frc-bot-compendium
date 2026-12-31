@@ -41,6 +41,12 @@
       "title": "Qualification 23 - 2019 FIRST Championship - Detroit - Curie Subdivision · Drivetrain",
       "url": "https://www.youtube.com/watch?v=BE0jhOpeuOg&t=8s",
       "read": "2026-12-30"
+    },
+    "stroke1": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Qualification 23 - 2019 FIRST Championship - Detroit - Curie Subdivision · Hatch deployment",
+      "url": "https://www.youtube.com/watch?v=BE0jhOpeuOg&t=6s",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -164,6 +170,52 @@
             0
           ]
         }
+      }
+    },
+    {
+      "name": "Hatch deployment",
+      "type": "swinging panel carrier",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "hatch-panel"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The yellow frame in the far blue lane belongs to 2767. The hatch sweeps left across the chassis while the base stays on the step.",
+          "basis": "observer",
+          "src": [
+            "stroke1",
+            "timing8"
+          ]
+        },
+        {
+          "text": "About 0.4 s of playback. The ring begins moving across the top of the frame at 0:08.73 and holds at the left edge at 0:09.13. Allow ±0.1 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke1"
+          ],
+          "value": 0.4,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The continuous view shows motion relative to the frame. Playback speed and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-deploy-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

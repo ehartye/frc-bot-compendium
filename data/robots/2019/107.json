@@ -29,6 +29,12 @@
       "title": "Qualification 25 - 2019 FIRST Championship - Detroit - Curie Subdivision · Rocket withdrawal",
       "url": "https://www.youtube.com/watch?v=a-IT3ajpED8&t=143s",
       "read": "2026-12-30"
+    },
+    "stroke1": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Qualification 25 - 2019 FIRST Championship - Detroit - Curie Subdivision · Cargo lift",
+      "url": "https://www.youtube.com/watch?v=a-IT3ajpED8&t=137s",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -110,6 +116,52 @@
         "metrics": [
           {
             "id": "playback-clearance-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Cargo lift",
+      "type": "pivoting ball carrier",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "cargo"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "In the upper left view, follow the white rollers above the red 107 bumper as the loaded linkage swings up toward the cargo ship. The ball later falls away.",
+          "basis": "observer",
+          "src": [
+            "stroke1",
+            "timing143"
+          ]
+        },
+        {
+          "text": "About 0.5 s of playback. The orange ball starts rising relative to the bumper at 2:19.53 and pauses at the high end of the swing at 2:20.03. Allow ±0.13 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke1"
+          ],
+          "value": 0.5,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The continuous view shows motion relative to the frame. Playback speed and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
             "fact": 1
           }
         ]
