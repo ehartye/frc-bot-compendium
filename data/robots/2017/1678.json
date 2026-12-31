@@ -47,6 +47,18 @@
       "url": "https://www.youtube.com/watch?v=osXstUYz4Bc&t=342s",
       "publisher": "Christopher Buck",
       "read": "2026-12-30"
+    },
+    "control7": {
+      "title": "1678 · 2017 Champs Jetson startup.sh L21-L36",
+      "url": "https://github.com/frc1678/robot-code-public/blob/9b4cc1d61cada16be72697dcba614ee3c548d0b4/c2017/vision/coprocessor/startup.sh#L21-L36",
+      "publisher": "Citrus Circuits",
+      "read": "2026-12-31"
+    },
+    "control8": {
+      "title": "1678 · 2017 Champs Jetson jetson_setup/rc.local L1-L5",
+      "url": "https://github.com/frc1678/robot-code-public/blob/9b4cc1d61cada16be72697dcba614ee3c548d0b4/c2017/vision/coprocessor/jetson_setup/rc.local#L1-L5",
+      "publisher": "Citrus Circuits",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -383,6 +395,17 @@
           "src": [
             "s6"
           ]
+        },
+        {
+          "text": "The 2017 championship Jetson script waits at startup before discovering the cameras and launching its sole MJPEG stream. The team identifies the driver feed as the gear view. The script names USB_Camera without specifying its mount. First-frame timing and in-match delay remain unknown.",
+          "basis": "team",
+          "src": [
+            "control7",
+            "control8",
+            "s6"
+          ],
+          "value": 30,
+          "unit": "s"
         }
       ],
       "pieces": [
@@ -429,7 +452,13 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "camera-startup-wait",
+            "fact": 1
+          }
+        ]
       }
     },
     {

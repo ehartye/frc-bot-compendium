@@ -179,6 +179,42 @@
       "url": "https://www.youtube.com/watch?v=mPNj9xn-3dk&t=665s",
       "publisher": "FUN Robotics Network (auto-caption transcript)",
       "read": "2026-12-31"
+    },
+    "report": {
+      "title": "Valor VLogger · commit message, final test paragraph",
+      "url": "https://git.valor6800.com/valor6800/vlogger/-/commit/0a1b23b404cecdf67aa87bb1a9afc65a447bbd78",
+      "publisher": "Team 6800",
+      "read": "2026-12-31"
+    },
+    "shot": {
+      "title": "Valor VLogger · motor energy integration",
+      "url": "https://git.valor6800.com/valor6800/vlogger/-/blob/0a1b23b404cecdf67aa87bb1a9afc65a447bbd78/analysis/shot_analysis.py#L156-242",
+      "publisher": "Team 6800",
+      "read": "2026-12-31"
+    },
+    "mode": {
+      "title": "Valor VLogger · energy by aiming mode",
+      "url": "https://git.valor6800.com/valor6800/vlogger/-/blob/0a1b23b404cecdf67aa87bb1a9afc65a447bbd78/analysis/shot_analysis.py#L345-368",
+      "publisher": "Team 6800",
+      "read": "2026-12-31"
+    },
+    "cycle": {
+      "title": "Valor VLogger · window boundaries",
+      "url": "https://git.valor6800.com/valor6800/vlogger/-/blob/0a1b23b404cecdf67aa87bb1a9afc65a447bbd78/analysis/_cycles.py#L46-62",
+      "publisher": "Team 6800",
+      "read": "2026-12-31"
+    },
+    "fly": {
+      "title": "Valor VLogger · flywheel analysis settings",
+      "url": "https://git.valor6800.com/valor6800/vlogger/-/blob/0a1b23b404cecdf67aa87bb1a9afc65a447bbd78/analysis/flywheel_analysis.py#L75-170",
+      "publisher": "Team 6800",
+      "read": "2026-12-31"
+    },
+    "heading": {
+      "title": "Valor VLogger · time to align",
+      "url": "https://git.valor6800.com/valor6800/vlogger/-/blob/0a1b23b404cecdf67aa87bb1a9afc65a447bbd78/analysis/flywheel_analysis.py#L212-239",
+      "publisher": "Team 6800",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -1153,6 +1189,77 @@
           "src": [
             "s22"
           ]
+        },
+        {
+          "text": "VLogger reports 15 flywheel SHOOT windows in GF1/FRC_20260418_213237_TXCMP_E1.wpilog. Across all windows, the script integrates absolute output voltage times absolute stator current for seven motors. Missing channel pairs contribute zero. Total for this log",
+          "basis": "team",
+          "src": [
+            "report",
+            "shot"
+          ],
+          "value": 33.7,
+          "unit": "kJ"
+        },
+        {
+          "text": "VLogger reports 15 flywheel SHOOT windows in GF1/FRC_20260418_213237_TXCMP_E1.wpilog. Flywheel share of the reported 33.7 kJ across flywheel, feeder and hopper motors",
+          "basis": "team",
+          "src": [
+            "report",
+            "shot"
+          ],
+          "value": 51,
+          "unit": "%"
+        },
+        {
+          "text": "VLogger reports 15 flywheel SHOOT windows in GF1/FRC_20260418_213237_TXCMP_E1.wpilog. Feeder share of the reported 33.7 kJ across flywheel, feeder and hopper motors",
+          "basis": "team",
+          "src": [
+            "report",
+            "shot"
+          ],
+          "value": 36,
+          "unit": "%"
+        },
+        {
+          "text": "VLogger reports 15 flywheel SHOOT windows in GF1/FRC_20260418_213237_TXCMP_E1.wpilog. Hopper share of the reported 33.7 kJ across flywheel, feeder and hopper motors",
+          "basis": "team",
+          "src": [
+            "report",
+            "shot"
+          ],
+          "value": 13,
+          "unit": "%"
+        },
+        {
+          "text": "VLogger reports 15 flywheel SHOOT windows in GF1/FRC_20260418_213237_TXCMP_E1.wpilog. The mode at window start determines the group. Relative to scoring, mean combined motor energy per shuttling window rose by about",
+          "basis": "team",
+          "src": [
+            "report",
+            "shot",
+            "mode"
+          ],
+          "value": 14,
+          "unit": "%"
+        },
+        {
+          "text": "VLogger marks alignment at the first yaw sample in a flywheel window whose absolute wrapped error against the interpolated target is within this tolerance. Offline criterion only",
+          "basis": "team",
+          "src": [
+            "fly",
+            "heading"
+          ],
+          "value": 0.05,
+          "unit": "rad"
+        },
+        {
+          "text": "VLogger retains SHOOT to DISABLE windows lasting at least this long. An unfinished final window ends at the last state sample without this filter",
+          "basis": "team",
+          "src": [
+            "fly",
+            "cycle"
+          ],
+          "value": 0.2,
+          "unit": "s"
         }
       ],
       "design_types": [],
@@ -1163,7 +1270,37 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "shot-window-energy",
+            "fact": 5
+          },
+          {
+            "id": "shot-flywheel-share",
+            "fact": 6
+          },
+          {
+            "id": "shot-feeder-share",
+            "fact": 7
+          },
+          {
+            "id": "shot-hopper-share",
+            "fact": 8
+          },
+          {
+            "id": "shuttling-energy-increase",
+            "fact": 9
+          },
+          {
+            "id": "log-heading-tolerance",
+            "fact": 10
+          },
+          {
+            "id": "log-shoot-window-cutoff",
+            "fact": 11
+          }
+        ]
       }
     }
   ],

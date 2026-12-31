@@ -182,6 +182,9 @@ class Workbench(unittest.TestCase):
 
     def test_mechanism_timing_units_and_bounds_match_cli(self):
         cases = [
+            ("2026-6800/valkyrie-software-library", "shot-window-energy", 33.7, "Near"),
+            ("2026-6800/valkyrie-software-library", "log-shoot-window-cutoff", .2, "Endpoint near"),
+            ("2022-1690/shooting-simulation", "shot-simulation-step", .01, "Near"),
             ("2026-4414/software", "simulated-flight-time", 1.165, "Near"),
             ("2026-4414/software", "simulated-speed-margin", .31, "Endpoint near"),
             ("2026-4414/software", "simulated-angle-decrease", 13, "Endpoint near"),
