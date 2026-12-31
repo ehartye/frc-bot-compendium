@@ -35,6 +35,18 @@
       "url": "https://i.imgur.com/F57K55H.jpg",
       "publisher": "The Blue Alliance contributor",
       "read": "2026-12-19"
+    },
+    "timing13": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Qualification 36 - 2019 FIRST Championship - Detroit - Archimedes Subdivision · Hatch deployment",
+      "url": "https://www.youtube.com/watch?v=Je6dUeQuhNU&t=13s",
+      "read": "2026-12-30"
+    },
+    "timing6": {
+      "publisher": "Celt-X Robotics",
+      "title": "QM36 · Platform exit",
+      "url": "https://www.youtube.com/watch?v=t3w1vKjR9bs&t=6s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -125,6 +137,94 @@
           ]
         }
       }
+    },
+    {
+      "name": "Hatch deployment",
+      "type": "Pivoting panel holder",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "hatch-panel"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "The green-lit tower on blue 5460 comes off the near step and presents the hatch toward the right.",
+          "basis": "observer",
+          "src": [
+            "timing13"
+          ]
+        },
+        {
+          "text": "About 0.6 s of playback. The hatch moves away from the upper end of the green tower at 0:14.40 and the holder reaches its outward angle beside the bumper at 0:15.00. Allow ±0.1 s for frame choice and edge visibility.",
+          "value": 0.6,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing13"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The uninterrupted view shows the action and its landmarks. It does not establish repeatability or operating speed."
+        },
+        "metrics": [
+          {
+            "id": "playback-deploy-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Platform exit",
+      "type": "Drive base",
+      "does": [
+        "drive"
+      ],
+      "pieces": [],
+      "serves": [],
+      "facts": [
+        {
+          "text": "Blue 5460 tips away from the platform carrying a green-lit hatch. This is a separate match from the panel deployment.",
+          "basis": "observer",
+          "src": [
+            "timing6"
+          ]
+        },
+        {
+          "text": "About 0.63 s of playback. The bumper on the green-lit tower pitches down off the step at 0:07.24 and the tower returns upright on the blue strip at 0:07.87. Allow ±0.13 s for frame choice and edge visibility.",
+          "value": 0.63,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing6"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The uninterrupted view shows the action and its landmarks. It does not establish repeatability or operating speed."
+        },
+        "metrics": [
+          {
+            "id": "playback-descent-time",
+            "fact": 1
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -148,6 +248,20 @@
         "kind": "robot-photo",
         "img": "https://i.imgur.com/F57K55Hm.jpg",
         "hero": true
+      },
+      {
+        "what": "Qualification 36 - 2019 FIRST Championship - Detroit - Archimedes Subdivision · Hatch deployment",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=Je6dUeQuhNU&t=13s",
+        "state": "opened",
+        "src": "timing13"
+      },
+      {
+        "what": "QM36 · Platform exit",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=t3w1vKjR9bs&t=6s",
+        "state": "opened",
+        "src": "timing6"
       }
     ],
     "documents": [],

@@ -23,6 +23,12 @@
       "url": "https://i.imgur.com/TaGYiO1.jpg",
       "publisher": "The Blue Alliance contributor",
       "read": "2026-12-19"
+    },
+    "timing8": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Qualification 29 - 2019 FIRST Championship - Detroit - Curie Subdivision · Hatch deployment",
+      "url": "https://www.youtube.com/watch?v=8ZmxHMNZBSw&t=8s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -134,6 +140,51 @@
           ]
         }
       }
+    },
+    {
+      "name": "Hatch deployment",
+      "type": "Pivoting panel holder",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "hatch-panel"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "On the near side of the blue platform, 1023 swings the panel outward as the inclined tower travels toward the rocket.",
+          "basis": "observer",
+          "src": [
+            "timing8"
+          ]
+        },
+        {
+          "text": "About 0.23 s of playback. The panel starts tipping out of the inclined frame at 0:09.50 and its ring is fully presented beyond the bumper at 0:09.73. Allow ±0.1 s for frame choice and edge visibility.",
+          "value": 0.23,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing8"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The uninterrupted view shows the action and its landmarks. It does not establish repeatability or operating speed."
+        },
+        "metrics": [
+          {
+            "id": "playback-deploy-time",
+            "fact": 1
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -149,6 +200,13 @@
         "kind": "robot-photo",
         "img": "https://i.imgur.com/TaGYiO1m.jpg",
         "hero": true
+      },
+      {
+        "what": "Qualification 29 - 2019 FIRST Championship - Detroit - Curie Subdivision · Hatch deployment",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=8ZmxHMNZBSw&t=8s",
+        "state": "opened",
+        "src": "timing8"
       }
     ],
     "documents": [],

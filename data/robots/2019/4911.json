@@ -29,6 +29,12 @@
       "url": "https://www.youtube.com/watch?v=hGVAyfLvTcw",
       "publisher": "Team 4911",
       "read": "2026-12-19"
+    },
+    "timing8": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Qualification 17 - 2019 FIRST Championship - Houston - Carver Subdivision · Platform exit",
+      "url": "https://www.youtube.com/watch?v=-tUxAt6jjYE&t=8s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -94,6 +100,49 @@
           ]
         }
       }
+    },
+    {
+      "name": "Platform exit",
+      "type": "Drive base",
+      "does": [
+        "drive"
+      ],
+      "pieces": [],
+      "serves": [],
+      "facts": [
+        {
+          "text": "The blue 4911 machine with a flashing light bar comes down from the near step beside the row of orange balls. Use the bumper and tower together to track pitch.",
+          "basis": "observer",
+          "src": [
+            "timing8"
+          ]
+        },
+        {
+          "text": "About 0.47 s of playback. The left end of the bumper tips toward the blue strip at 0:09.10 and the tower settles as the chassis levels on the strip at 0:09.57. Allow ±0.13 s for frame choice and edge visibility.",
+          "value": 0.47,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing8"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The uninterrupted view shows the action and its landmarks. It does not establish repeatability or operating speed."
+        },
+        "metrics": [
+          {
+            "id": "playback-descent-time",
+            "fact": 1
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -116,6 +165,13 @@
         "format": "video",
         "state": "listed",
         "src": "s4"
+      },
+      {
+        "what": "Qualification 17 - 2019 FIRST Championship - Houston - Carver Subdivision · Platform exit",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=-tUxAt6jjYE&t=8s",
+        "state": "opened",
+        "src": "timing8"
       }
     ],
     "documents": [],

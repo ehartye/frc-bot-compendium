@@ -35,6 +35,12 @@
       "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java",
       "publisher": "WPILib",
       "read": "2026-12-29"
+    },
+    "timing0": {
+      "publisher": "FIRST in Michigan 3",
+      "title": "Bloomfield Hills All Girls Qualification Match 20 · Platform exit",
+      "url": "https://www.youtube.com/watch?v=BMziqo-dgyM&t=0s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -547,6 +553,49 @@
           ]
         }
       }
+    },
+    {
+      "name": "Platform exit",
+      "type": "Drive base",
+      "does": [
+        "drive"
+      ],
+      "pieces": [],
+      "serves": [],
+      "facts": [
+        {
+          "text": "In the offseason Bloomfield Hills match, the purple-lit red 33 tips down between 862 and 3538. The far camera puts the two partners in front of the lower wheels.",
+          "basis": "observer",
+          "src": [
+            "timing0"
+          ]
+        },
+        {
+          "text": "About 0.4 s of playback. The mast pitches off the step at 0:01.00 and the bumper settles level on the red strip at 0:01.40. Allow ±0.12 s for frame choice and edge visibility.",
+          "value": 0.4,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing0"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The uninterrupted view shows the action and its landmarks. It does not establish repeatability or operating speed."
+        },
+        "metrics": [
+          {
+            "id": "playback-descent-time",
+            "fact": 1
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -562,6 +611,13 @@
         "kind": "robot-photo",
         "img": "https://i.imgur.com/xlM7MkNm.jpg",
         "hero": true
+      },
+      {
+        "what": "Bloomfield Hills All Girls Qualification Match 20 · Platform exit",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=BMziqo-dgyM&t=0s",
+        "state": "opened",
+        "src": "timing0"
       }
     ],
     "documents": [

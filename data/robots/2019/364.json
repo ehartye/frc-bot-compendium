@@ -23,6 +23,12 @@
       "url": "https://i.imgur.com/8VfCrPG.jpg",
       "publisher": "The Blue Alliance contributor",
       "read": "2026-12-19"
+    },
+    "timing7": {
+      "publisher": "FIRSTRoboticsCompetition",
+      "title": "Qualification 67 - 2019 FIRST Championship - Houston - Carver Subdivision · Hatch deployment",
+      "url": "https://www.youtube.com/watch?v=CRI5VSA1ppI&t=7s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -88,6 +94,51 @@
           ]
         }
       }
+    },
+    {
+      "name": "Hatch deployment",
+      "type": "Pivoting panel holder",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "hatch-panel"
+      ],
+      "serves": [],
+      "facts": [
+        {
+          "text": "At the center of the blue platform, 364 extends a panel from the silver inclined frame after its near partner moves away.",
+          "basis": "observer",
+          "src": [
+            "timing7"
+          ]
+        },
+        {
+          "text": "About 0.57 s of playback. The panel starts turning out in front of the stationary chassis at 0:08.63 and the ring reaches its outermost position at 0:09.20. Allow ±0.1 s for frame choice and edge visibility.",
+          "value": 0.57,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing7"
+          ]
+        }
+      ],
+      "design_types": [],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "The uninterrupted view shows the action and its landmarks. It does not establish repeatability or operating speed."
+        },
+        "metrics": [
+          {
+            "id": "playback-deploy-time",
+            "fact": 1
+          }
+        ]
+      }
     }
   ],
   "decisions": [],
@@ -103,6 +154,13 @@
         "kind": "image",
         "img": "https://i.imgur.com/8VfCrPGm.jpg",
         "hero": true
+      },
+      {
+        "what": "Qualification 67 - 2019 FIRST Championship - Houston - Carver Subdivision · Hatch deployment",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=CRI5VSA1ppI&t=7s",
+        "state": "opened",
+        "src": "timing7"
       }
     ],
     "documents": [],
