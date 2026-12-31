@@ -239,6 +239,18 @@
       "url": "https://github.com/FIRST1778/2025-Robot-Code-Public/blob/217cfdb6589dd6054423131d7f218d7c9b74bc71/AdvantageScopeUserAssets/Robot_1778/model_2.glb",
       "publisher": "Team 1778",
       "read": "2026-12-29"
+    },
+    "action61": {
+      "url": "https://www.youtube.com/watch?v=6BC1oIhyX-A&t=4s",
+      "title": "Team 1778 autonomous practice · Arm and manipulator",
+      "publisher": "YouTube",
+      "read": "2026-12-31"
+    },
+    "action62": {
+      "url": "https://www.youtube.com/watch?v=6BC1oIhyX-A&t=9s",
+      "title": "Team 1778 autonomous practice · Arm and manipulator",
+      "publisher": "YouTube",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -913,6 +925,24 @@
           "src": [
             "s9"
           ]
+        },
+        {
+          "text": "About 0.7 s of playback. Between the loading station and the reef the loaded arm on blue 1778 starts swinging up from beside the mast at 0:06.87 and the tube holds at an incline facing the top branch at 0:07.57. Allow ±0.15 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action61"
+          ],
+          "value": 0.7,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.6 s of playback. On the next approach the tube starts swinging up beside the mast on blue 1778 at 0:11.20 and the loaded tool holds at the same incline facing the reef at 0:11.80. Allow ±0.13 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action62"
+          ],
+          "value": 0.6,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -938,6 +968,14 @@
           {
             "id": "gear-ratio",
             "fact": 1
+          },
+          {
+            "id": "playback-deploy-time",
+            "fact": 10
+          },
+          {
+            "id": "playback-deploy-time",
+            "fact": 11
           }
         ],
         "evidence": {

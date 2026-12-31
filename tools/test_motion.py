@@ -116,6 +116,7 @@ class MotionTest(unittest.TestCase):
         self.assertFalse(any(find(launch+" --before 2000").values()))
         lift = "lift --travel-m 1.05 --time-s 0.4 --time-tol-s 0"
         self.assertIn("2023-254/elevator", find(lift+" --travel-tol-m .05")["near"])
+        self.assertNotIn("2023-254/elevator", find("lift --travel-m 1.05 --time-s .41 --time-tol-s 0")["near"])
         self.assertIn("2023-254/elevator", find(lift+" --piece cube --shape cube")["near"])
         self.assertFalse(any(find(lift+" --piece cube --shape cone").values()))
         self.assertNotIn("2023-254/elevator", find(lift+" --travel-tol-m .001")["near"])

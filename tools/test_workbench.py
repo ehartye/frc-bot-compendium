@@ -180,6 +180,32 @@ class Workbench(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         return json.loads(result.stdout or "null")
 
+    def test_mechanism_timing_units_and_bounds_match_cli(self):
+        cases = [
+            ("2023-1690/handoff-to-the-arm", "playback-feed-time", .6, "Near"),
+            ("2024-1690/shooter", "playback-release-time", .24, "Near"),
+            ("2024-1690/trigger", "sensor-loop-period", .005, "Near"),
+            ("2024-254/amplifier", "extension-time", 1, "Endpoint near"),
+            ("2025-111/reef-localization", "localization-error", .00635, "Near"),
+            ("2026-7769/hopper", "hopper-capacity", 65, "Endpoint near"),
+            ("2026-7769/hopper", "hopper-capacity", 67, "Bound only"),
+            ("2026-1114/extending-hopper", "hopper-capacity", 78, "Outside"),
+        ]
+        actual = self.browser("const cases = " + json.dumps(cases) + """;
+            console.log(JSON.stringify(cases.map(([id,metric,target]) => {
+              const samples = db.rows.find(r => r.id === id).observations[metric];
+              return metricMatch(samples,{metric,target,margin:0}).status;
+            })));
+        """)
+        examples = {e["id"]: e for e in build_site.EXAMPLES}
+        for (key, metric, target, expected), status in zip(cases, actual, strict=True):
+            with self.subTest(key=key, target=target):
+                self.assertEqual(status, expected)
+                args = motion.parser().parse_args(["performance", metric, "--target", str(target), "--margin", "0"])
+                group = {"Endpoint near": "partial", "Bound only": "context"}.get(status, status.lower())
+                hit, = motion.search([examples[key]], args, motion.requirements(args)[0])[group]
+                self.assertEqual(hit["comparison"][metric]["status"], status.lower())
+
     def test_search_targets_follow_requirements_without_changing_the_model(self):
         self.browser("""
             import {searchTask} from "./site/workbench/state.mjs";
