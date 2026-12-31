@@ -41,6 +41,12 @@
       "url": "https://www.citruscircuits.org/2018-robot",
       "publisher": "Citrus Circuits",
       "read": "2026-12-19"
+    },
+    "timing1": {
+      "title": "Qual 63 - 2018 FIRST Championship - Houston - Newton Subdivision",
+      "url": "https://www.youtube.com/watch?v=rAy0k4jT36E&t=32s",
+      "publisher": "FIRSTRoboticsCompetition",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -425,6 +431,52 @@
             1
           ]
         }
+      }
+    },
+    {
+      "name": "Lift return",
+      "type": "telescoping cube elevator",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Watch the perforated silver side panel and white rear panel on the machine closest to the camera. The lower center view shows its red 1678 bumper at 0:36. Follow the top of the mast in the wide view.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.82 s of playback. At 0:34.71 the empty tower starts shortening. At 0:35.53 the top of the tower settles at the side panel. Allow ±0.13 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 0.82,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-retract-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

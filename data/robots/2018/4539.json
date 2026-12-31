@@ -17,6 +17,12 @@
       "url": "https://www.thebluealliance.com/event/2018dal",
       "publisher": "The Blue Alliance",
       "read": "2026-12-19"
+    },
+    "timing1": {
+      "title": "Quarterfinal 5 - 2018 FIRST Championship - Detroit - Daly Subdivision",
+      "url": "https://www.youtube.com/watch?v=kfMHhqCPY-o&t=6s",
+      "publisher": "FIRSTRoboticsCompetition",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -31,7 +37,54 @@
       }
     ]
   },
-  "functions": [],
+  "functions": [
+    {
+      "name": "Cube release",
+      "type": "cube gripper",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "power-cube"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The center red starter has a dark tower. The white panel on 3683 and the blue arm on 346 distinguish the partners. Follow the cube out of the tower toward the left switch.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.24 s of playback. At 0:08.35 the cube starts moving out of the raised gripper. At 0:08.59 the gap opens between cube and gripper. Allow ±0.1 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 0.24,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
+            "fact": 1
+          }
+        ]
+      }
+    }
+  ],
   "decisions": [],
   "assets": {
     "cad": [],
