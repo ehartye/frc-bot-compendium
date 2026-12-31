@@ -1619,6 +1619,15 @@
           "src": [
             "mech103"
           ]
+        },
+        {
+          "text": "Newton playoff 7, continuous match view near 30 fps. Red 2910 starts pulling its intake down from the placed coral at 1:43.30. A gap opens between the stationary tube and the descending frame at 1:43.47. Allow ±0.08 s for overlap. Includes arm withdrawal and says nothing about indexing voltage.",
+          "value": 0.17,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "s13"
+          ]
         }
       ],
       "cost": [
@@ -1678,6 +1687,10 @@
           {
             "id": "roller-voltage-command",
             "fact": 10
+          },
+          {
+            "id": "playback-clearance-time",
+            "fact": 11
           }
         ]
       }

@@ -1194,6 +1194,15 @@
             "mech50",
             "mech51"
           ]
+        },
+        {
+          "text": "Nocturne practice test near 30 fps. After the ring rolls upright and falls flat, the black bumper first overlaps it at 2:14.10. The trailing orange arc disappears at 2:14.50. Allow ±0.08 s for bumper occlusion and perspective. Continuous playback includes chassis motion and cannot verify roller duty.",
+          "value": 0.4,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "s40"
+          ]
         }
       ],
       "design_types": [
@@ -1236,6 +1245,10 @@
           {
             "id": "roller-duty-command",
             "fact": 8
+          },
+          {
+            "id": "playback-transfer-time",
+            "fact": 9
           }
         ]
       }

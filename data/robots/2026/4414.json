@@ -382,6 +382,15 @@
           "src": [
             "s16"
           ]
+        },
+        {
+          "text": "Edited 30 fps BYTER reveal. After descending the red bump, 4414 starts rotating near 0:11.47 with the numbered side toward the camera. By 0:11.87 the wide black panel faces the camera. Allow ±0.10 s for pan and blur. Retiming unknown. This is a partial turn.",
+          "value": 0.4,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "s30"
+          ]
         }
       ],
       "cost": [
@@ -408,7 +417,13 @@
           "facts": [
             7
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-turn-time",
+            "fact": 8
+          }
+        ]
       }
     },
     {

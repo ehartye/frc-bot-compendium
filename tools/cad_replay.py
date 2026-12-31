@@ -97,8 +97,15 @@ def check_teeth(row, count):
                   and math.hypot(*c["origin_mm"][1:]) < .005]
         if crests:
             diameter = max(c["diameter_mm"] for c in crests)
-            angles = sorted(math.atan2(*c["mid_mm"][1:]) for c in crests
-                            if abs(c["diameter_mm"] - diameter) < .001)
+            arcs = sorted((math.atan2(*c["mid_mm"][1:]), c["sweep_rad"]) for c in crests
+                          if abs(c["diameter_mm"] - diameter) < .001)
+            # A STEP seam at zero can divide a single crest into two half arcs.
+            if len(arcs) == count + 1:
+                for i, ((a, u), (b, v)) in enumerate(zip(arcs, arcs[1:])):
+                    if abs(a + u/2) < 1e-6 and abs(b - v/2) < 1e-6:
+                        arcs[i:i+2] = [((v-u)/2, u+v)]
+                        break
+            angles = [angle for angle, sweep in arcs]
             if len(angles) == count >= 6 and all(
                     abs((b - a) % math.tau - math.tau/count) < 5e-5
                     for a, b in zip(angles, angles[1:] + angles[:1])):

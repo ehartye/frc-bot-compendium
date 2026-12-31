@@ -899,6 +899,15 @@
           ],
           "value": 2000,
           "unit": "rpm"
+        },
+        {
+          "text": "Matterhorn reveal at 30 fps. Beside the plywood wall, consecutive single balls first show clear air above the outlet at 0:27.43 and 0:27.63. Allow ±0.07 s for blur and frame choice. Edited playback, one pair only. This cannot verify the requested motor speed.",
+          "value": 0.2,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "s54"
+          ]
         }
       ],
       "design_types": [
@@ -921,6 +930,10 @@
           {
             "id": "output-rpm-command",
             "fact": 9
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 10
           }
         ]
       }

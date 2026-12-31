@@ -378,6 +378,15 @@
           "src": [
             "mech29"
           ]
+        },
+        {
+          "text": "Edited practice footage near 30 fps. The left corner of the red 3005 bumper reaches the white stripe at 0:30.57, then its trailing corner clears at 0:30.83. Allow ±0.08 s for perspective and some yaw. Wheel revision and editing speed unknown.",
+          "value": 0.27,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "s28"
+          ]
         }
       ],
       "cost": [
@@ -409,6 +418,10 @@
           {
             "id": "linear-speed-limit",
             "fact": 8
+          },
+          {
+            "id": "playback-line-time",
+            "fact": 9
           }
         ]
       }
