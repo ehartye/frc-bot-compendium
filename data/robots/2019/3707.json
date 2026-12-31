@@ -41,6 +41,12 @@
       "url": "https://www.youtube.com/watch?v=cgKF0w3puug",
       "publisher": "BHS TechnoDogs",
       "read": "2026-12-28"
+    },
+    "timing47": {
+      "publisher": "BHS TechnoDogs",
+      "title": "2019 team 3707 — FRC Team 3707 Robot Reveal Video · Scoring elevator",
+      "url": "https://www.youtube.com/watch?v=cgKF0w3puug&t=47s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -121,6 +127,15 @@
           "src": [
             "s6"
           ]
+        },
+        {
+          "text": "About 0.42 s of playback. The orange ball starts rising behind the blue pad at 0:48.50 and settles between the raised green rollers at 0:48.92. Allow ±0.13 s for frame choice and edge visibility.",
+          "value": 0.42,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing47"
+          ]
         }
       ],
       "design_types": [
@@ -154,7 +169,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 2
+          }
+        ]
       }
     }
   ],
@@ -171,6 +192,13 @@
         "kind": "robot-photo",
         "img": "https://i.imgur.com/byxODxbm.jpg",
         "hero": true
+      },
+      {
+        "what": "2019 team 3707 — FRC Team 3707 Robot Reveal Video · Scoring elevator",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=cgKF0w3puug&t=47s",
+        "state": "opened",
+        "src": "timing47"
       }
     ],
     "documents": [],

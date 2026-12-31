@@ -83,6 +83,24 @@
       "url": "https://www.youtube.com/watch?v=0AOR5bi8PvY",
       "publisher": "FRC Team 6329 The Bucks' Wrath",
       "read": "2026-12-28"
+    },
+    "timing65": {
+      "publisher": "FRC Team 6329 The Bucks' Wrath",
+      "title": "2023 team 6329 — 6329 Robot Reveal: Shock · Tipping elevator",
+      "url": "https://www.youtube.com/watch?v=0AOR5bi8PvY&t=65s",
+      "read": "2026-12-30"
+    },
+    "timing62": {
+      "publisher": "FRC Team 6329 The Bucks' Wrath",
+      "title": "2023 team 6329 — 6329 Robot Reveal: Shock · Intake with a wrist",
+      "url": "https://www.youtube.com/watch?v=0AOR5bi8PvY&t=62s",
+      "read": "2026-12-30"
+    },
+    "timing66": {
+      "publisher": "FRC Team 6329 The Bucks' Wrath",
+      "title": "2023 team 6329 — 6329 Robot Reveal: Shock · Intake with a wrist",
+      "url": "https://www.youtube.com/watch?v=0AOR5bi8PvY&t=66s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -224,6 +242,15 @@
             "s15",
             "s1"
           ]
+        },
+        {
+          "text": "About 0.6 s of playback. The mast tips toward the practice grid with a cube at 1:06.30 and settles at its forward angle at 1:06.90. Allow ±0.14 s for frame choice and edge visibility.",
+          "value": 0.6,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing65"
+          ]
         }
       ],
       "design_types": [],
@@ -234,7 +261,13 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-deploy-time",
+            "fact": 3
+          }
+        ]
       }
     },
     {
@@ -278,6 +311,24 @@
             "s15",
             "s1"
           ]
+        },
+        {
+          "text": "About 0.4 s of playback. The green intake contacts the cube at 1:03.76 and lifts it clear of the floor at 1:04.16. Allow ±0.1 s for frame choice and edge visibility.",
+          "value": 0.4,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing62"
+          ]
+        },
+        {
+          "text": "About 0.34 s of playback. The cube starts moving away from the wrist at 1:07.60 and a gap opens at the green rollers beside the shelf at 1:07.94. Allow ±0.11 s for frame choice and edge visibility.",
+          "value": 0.34,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing66"
+          ]
         }
       ],
       "design_types": [],
@@ -288,7 +339,17 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 4
+          },
+          {
+            "id": "playback-release-time",
+            "fact": 5
+          }
+        ]
       }
     },
     {
@@ -461,6 +522,27 @@
         "state": "opened",
         "src": "s8",
         "kind": "robot-photo"
+      },
+      {
+        "what": "2023 team 6329 — 6329 Robot Reveal: Shock · Tipping elevator",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=0AOR5bi8PvY&t=65s",
+        "state": "opened",
+        "src": "timing65"
+      },
+      {
+        "what": "2023 team 6329 — 6329 Robot Reveal: Shock · Intake with a wrist",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=0AOR5bi8PvY&t=62s",
+        "state": "opened",
+        "src": "timing62"
+      },
+      {
+        "what": "2023 team 6329 — 6329 Robot Reveal: Shock · Intake with a wrist",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=0AOR5bi8PvY&t=66s",
+        "state": "opened",
+        "src": "timing66"
       }
     ],
     "documents": [],

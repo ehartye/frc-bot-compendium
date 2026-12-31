@@ -35,6 +35,12 @@
       "url": "https://www.youtube.com/watch?v=7EPv0gfnSEw",
       "publisher": "Team 1690",
       "read": "2026-12-19"
+    },
+    "timing24": {
+      "publisher": "Team 1690",
+      "title": "Orbit 2020 Chester reveal · Offset intake",
+      "url": "https://www.youtube.com/watch?v=7EPv0gfnSEw&t=24s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -130,6 +136,15 @@
           "src": [
             "s5"
           ]
+        },
+        {
+          "text": "About 0.26 s of playback. The hanging black wheels engage the yellow ball at 0:25.33 and the ball clears the blue bumper into the robot at 0:25.59. Allow ±0.07 s for frame choice and edge visibility.",
+          "value": 0.26,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing24"
+          ]
         }
       ],
       "pieces": [
@@ -172,7 +187,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 2
+          }
+        ]
       }
     }
   ],
@@ -205,6 +226,13 @@
         "kind": "robot-photo",
         "img": "https://i.imgur.com/7HZwALXm.jpg",
         "hero": true
+      },
+      {
+        "what": "Orbit 2020 Chester reveal · Offset intake",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=7EPv0gfnSEw&t=24s",
+        "state": "opened",
+        "src": "timing24"
       }
     ],
     "documents": [

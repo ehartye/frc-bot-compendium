@@ -47,6 +47,12 @@
       "url": "https://www.youtube.com/watch?v=2NLt-NnRgAo",
       "publisher": "youtube.com",
       "read": "2026-11-25"
+    },
+    "timing340": {
+      "publisher": "youtube.com",
+      "title": "Behind the Bumpers | 2046 Bear Metal | Side Climber | Charged Up Robot · Arm",
+      "url": "https://www.youtube.com/watch?v=2NLt-NnRgAo&t=340s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -345,6 +351,15 @@
           "src": [
             "s7"
           ]
+        },
+        {
+          "text": "About 1.4 s of playback. The long arm starts folding after the cone placement at 5:41.41 and the folded links line up upright as the robot turns at 5:42.81. Allow ±0.14 s for frame choice and edge visibility.",
+          "value": 1.4,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing340"
+          ]
         }
       ],
       "design_types": [
@@ -362,7 +377,13 @@
           "facts": [
             4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-retract-time",
+            "fact": 5
+          }
+        ]
       }
     },
     {
@@ -577,6 +598,13 @@
         "src": "s6",
         "kind": "robot-photo",
         "hero": true
+      },
+      {
+        "what": "Behind the Bumpers | 2046 Bear Metal | Side Climber | Charged Up Robot · Arm",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=2NLt-NnRgAo&t=340s",
+        "state": "opened",
+        "src": "timing340"
       }
     ],
     "documents": [],

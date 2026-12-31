@@ -233,6 +233,18 @@
       "url": "https://www.youtube.com/watch?v=yemH1sbKSQ4",
       "publisher": "YouTube",
       "read": "2026-12-28"
+    },
+    "timing2": {
+      "publisher": "YouTube",
+      "title": "2023 team 4414 — Reveal video, TSUNAMI · Virtual non-parallel four-bar arm",
+      "url": "https://www.youtube.com/watch?v=yemH1sbKSQ4&t=2s",
+      "read": "2026-12-30"
+    },
+    "timing3": {
+      "publisher": "YouTube",
+      "title": "2023 team 4414 — Reveal video, TSUNAMI · Virtual non-parallel four-bar arm",
+      "url": "https://www.youtube.com/watch?v=yemH1sbKSQ4&t=3s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -760,6 +772,24 @@
             "s38",
             "s1"
           ]
+        },
+        {
+          "text": "About 0.26 s of playback. The folded black arm swings up at 0:03.62 and the tool levels out to the left at 0:03.88. Allow ±0.09 s for frame choice and edge visibility.",
+          "value": 0.26,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing2"
+          ]
+        },
+        {
+          "text": "About 0.25 s of playback. The extended tool swings back up at 0:04.25 and the arm folds inside the red bumper footprint at 0:04.50. Allow ±0.09 s for frame choice and edge visibility.",
+          "value": 0.25,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing3"
+          ]
         }
       ],
       "design_types": [
@@ -777,7 +807,17 @@
           "facts": [
             6
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-deploy-time",
+            "fact": 7
+          },
+          {
+            "id": "playback-retract-time",
+            "fact": 8
+          }
+        ]
       }
     },
     {
@@ -1084,6 +1124,20 @@
         "format": "video",
         "state": "opened",
         "src": "s4"
+      },
+      {
+        "what": "2023 team 4414 — Reveal video, TSUNAMI · Virtual non-parallel four-bar arm",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=yemH1sbKSQ4&t=2s",
+        "state": "opened",
+        "src": "timing2"
+      },
+      {
+        "what": "2023 team 4414 — Reveal video, TSUNAMI · Virtual non-parallel four-bar arm",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=yemH1sbKSQ4&t=3s",
+        "state": "opened",
+        "src": "timing3"
       }
     ],
     "documents": [

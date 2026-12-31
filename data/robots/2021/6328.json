@@ -29,6 +29,12 @@
       "url": "https://www.chiefdelphi.com/t/frc-6328-mechanical-advantage-2020-2021-build-thread/370409?page=15",
       "publisher": "Team 6328",
       "read": "2026-12-19"
+    },
+    "timing3": {
+      "publisher": "Littleton Robotics",
+      "title": "FRC 6328 Power Port Auto Test · Four-position launcher · Four-position launcher · Four-position launcher",
+      "url": "https://www.youtube.com/watch?v=FUQem7N3r1I&t=3s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -197,6 +203,24 @@
           "src": [
             "s4"
           ]
+        },
+        {
+          "text": "About 0.67 s of playback. The first yellow ball clears the green hood at 0:04.00 and the next clears it at 0:04.67. Allow ±0.07 s for frame choice and edge visibility.",
+          "value": 0.67,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing3"
+          ]
+        },
+        {
+          "text": "About 0.36 s of playback. The second ball clears the green hood at 0:04.67 and the third clears it at 0:05.03. Allow ±0.07 s for frame choice and edge visibility.",
+          "value": 0.36,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing3"
+          ]
         }
       ],
       "pieces": [
@@ -323,7 +347,17 @@
             1,
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-shot-gap",
+            "fact": 4
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 5
+          }
+        ]
       }
     }
   ],
@@ -358,6 +392,13 @@
         "kind": "robot-photo",
         "img": "https://i.imgur.com/9Bj6OeTm.jpg",
         "hero": true
+      },
+      {
+        "what": "FRC 6328 Power Port Auto Test · Four-position launcher · Four-position launcher · Four-position launcher",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=FUQem7N3r1I&t=3s",
+        "state": "opened",
+        "src": "timing3"
       }
     ],
     "documents": [

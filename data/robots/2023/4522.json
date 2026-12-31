@@ -41,6 +41,12 @@
       "url": "https://www.youtube.com/watch?v=BCpUeEkbm6k",
       "publisher": "YouTube",
       "read": "2026-12-28"
+    },
+    "timing49": {
+      "publisher": "YouTube",
+      "title": "2023 team 4522 — Team SCREAM 4522 2023 Robot Reveal · Intake",
+      "url": "https://www.youtube.com/watch?v=BCpUeEkbm6k&t=49s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -115,6 +121,15 @@
             "s6",
             "s1"
           ]
+        },
+        {
+          "text": "About 0.34 s of playback. The lower cube starts moving out along the green roller at 0:50.08 and a gap opens between cube and rollers on the way to the middle shelf at 0:50.42. Allow ±0.07 s for frame choice and edge visibility.",
+          "value": 0.34,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing49"
+          ]
         }
       ],
       "design_types": [],
@@ -125,7 +140,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
+            "fact": 2
+          }
+        ]
       }
     },
     {
@@ -341,6 +362,13 @@
         "format": "video",
         "state": "opened",
         "src": "s1"
+      },
+      {
+        "what": "2023 team 4522 — Team SCREAM 4522 2023 Robot Reveal · Intake",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=BCpUeEkbm6k&t=49s",
+        "state": "opened",
+        "src": "timing49"
       }
     ],
     "documents": [],

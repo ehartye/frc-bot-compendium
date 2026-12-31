@@ -35,6 +35,12 @@
       "url": "https://github.com/frc1678/C2020/blob/dfb787767ca93b3e246a40a390af221f52412b39/src/main/java/com/team1678/frc2020/Constants.java",
       "publisher": "github.com",
       "read": "2026-12-29"
+    },
+    "timing15": {
+      "publisher": "Citrus Circuits",
+      "title": "2020 team 1678 — 1678 Premiere Night Uncensored 2020 · Ground intake",
+      "url": "https://www.youtube.com/watch?v=qoP7XocwR-M&t=15s",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -87,6 +93,15 @@
           "basis": "observer",
           "src": [
             "s4"
+          ]
+        },
+        {
+          "text": "About 0.27 s of playback. A yellow ball meets the blue front roller at 0:16.33 and passes inside the metal crossbar at 0:16.60. Allow ±0.07 s for frame choice and edge visibility.",
+          "value": 0.27,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "timing15"
           ]
         }
       ],
@@ -145,7 +160,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 2
+          }
+        ]
       }
     },
     {
@@ -342,6 +363,13 @@
         "kind": "robot-photo",
         "img": "https://static.wixstatic.com/media/146bfa_bc611fcc07e746f5888242343aa9e9ca~mv2.png/v1/fill/w_485,h_322,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/146bfa_bc611fcc07e746f5888242343aa9e9ca~mv2.png",
         "hero": true
+      },
+      {
+        "what": "2020 team 1678 — 1678 Premiere Night Uncensored 2020 · Ground intake",
+        "format": "video",
+        "url": "https://www.youtube.com/watch?v=qoP7XocwR-M&t=15s",
+        "state": "opened",
+        "src": "timing15"
       }
     ],
     "documents": [
