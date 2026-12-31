@@ -182,6 +182,13 @@ class Workbench(unittest.TestCase):
 
     def test_mechanism_timing_units_and_bounds_match_cli(self):
         cases = [
+            ("2026-4414/software", "simulated-flight-time", 1.165, "Near"),
+            ("2026-4414/software", "simulated-speed-margin", .31, "Endpoint near"),
+            ("2026-4414/software", "simulated-angle-decrease", 13, "Endpoint near"),
+            ("2026-4414/software", "simulated-angle-increase", 6, "Endpoint near"),
+            ("2021-971/localizer", "ekf-prediction-cutoff", .02, "Endpoint near"),
+            ("2026-2046/subsystem-commands-and-match-logs", "current-update-rate", 50, "Near"),
+            ("2026-2046/subsystem-commands-and-match-logs", "current-update-rate", 49, "Outside"),
             ("2023-6036/automatic-placement", "heading-tolerance", 1.1459155902616465, "Near"),
             ("2024-1706/vision-and-odometry", "vision-yaw-rate-limit", 720, "Endpoint near"),
             ("2024-3467/auto-note-pickup", "approach-time-saved", .75, "Interval overlap"),
@@ -216,7 +223,18 @@ class Workbench(unittest.TestCase):
                 hit, = motion.search([examples[key]], args, motion.requirements(args)[0])[group]
                 self.assertEqual(hit["comparison"][metric]["status"], status.lower())
 
+    def test_simulated_shot_is_separate_from_physical_launch(self):
+        row = next(r for r in self.db["rows"] if r["id"] == "2026-4414/software")
+        for field in ("launch-angle", "launch-speed"):
+            self.assertNotIn(field, row["observations"])
+            metric = "simulated-" + field
+            self.assertEqual(self.db["metrics"][metric]["category"], "Simulation")
+            sample, = row["observations"][metric]
+            self.assertTrue(any(url.endswith("/software.webp") for url in sample["fact"]["sources"]))
+
     def test_controller_settings_and_reports_keep_their_sources(self):
+        for metric in ("current-update-rate", "ekf-prediction-cutoff"):
+            self.assertEqual(self.db["metrics"][metric]["category"], "Setting")
         self.assertEqual(self.db["metrics"]["zeroing-window-half-angle"]["category"], "Allowance")
         row = next(r for r in self.db["rows"] if r["id"] == "2025-604/auto-scoring")
         self.assertEqual(row["grade"], "A")

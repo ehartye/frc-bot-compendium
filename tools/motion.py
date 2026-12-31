@@ -31,6 +31,13 @@ COMMANDS = {
 CONTROL_METRICS = {
     "ekf-prediction-cutoff": ("s", {"s": 1, "ms": .001}),
     "current-update-rate": ("Hz", {"Hz": 1}),
+    "simulated-launch-angle": ("deg", ANGLE),
+    "simulated-launch-speed": ("m/s", {"m/s": 1, "ft/s": 0.3048}),
+    "simulated-flight-time": ("s", {"s": 1, "ms": 0.001}),
+    "simulated-speed-margin": ("m/s", {"m/s": 1, "ft/s": 0.3048}),
+    "simulated-angle-decrease": ("deg", ANGLE),
+    "simulated-angle-increase": ("deg", ANGLE),
+    "shot-simulation-step": ("s", {"s": 1, "ms": .001}),
     "alignment-tolerance": ("m", LENGTH),
     "heading-tolerance": ("deg", {**ANGLE, "rad": 180/math.pi}),
     "alignment-dwell": ("s", {"s": 1, "ms": .001}),
@@ -62,9 +69,15 @@ CONTROL_METRICS = {
     "approach-time-saved": ("s", {"s": 1, "ms": .001}),
     "scoring-success": ("%", {"%": 1}),
 }
-CONTROL_BOUNDS = {key for key in CONTROL_METRICS if key.endswith(("-limit", "-cutoff")) or key.startswith("vision-calibration-")}
+CONTROL_BOUNDS = {
+    key for key in CONTROL_METRICS
+    if key.endswith(("-limit", "-cutoff")) or key.startswith(("vision-calibration-", "simulated-angle-"))
+    or key == "simulated-speed-margin"
+}
 CONTROL_LABELS = {
     **dict.fromkeys(CONTROL_METRICS, "Setting"),
+    "shot-simulation-step": "Simulation",
+    **{key: "Simulation" for key in CONTROL_METRICS if key.startswith("simulated-")},
     **dict.fromkeys(("sensor-loop-period", "linear-speed-limit"), "Setting"),
     **dict.fromkeys(("path-planning-time-saved", "approach-time-saved", "localization-error",
                      "scoring-success"), "Reported"),

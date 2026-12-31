@@ -185,6 +185,12 @@
       "title": "Brushless Motors, Kraken X60 and X44 trapezoidal free speeds",
       "publisher": "WestCoast Products",
       "read": "2026-12-29"
+    },
+    "controlMap": {
+      "title": "RIPCURRENT technical binder · Software 07 · Valid Shot Region, upper right panel",
+      "url": "https://2026.team4414.com/binder_assets/CadPhotos/software.webp",
+      "publisher": "Team 4414",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -1582,6 +1588,66 @@
             "s12",
             "s13"
           ]
+        },
+        {
+          "text": "Single simulated shot in the binder’s Valid Shot Region plot (55° at 8.20 m/s). Optimal ball launch angle in the model",
+          "basis": "team",
+          "src": [
+            "controlMap",
+            "s7"
+          ],
+          "value": 55,
+          "unit": "deg"
+        },
+        {
+          "text": "Single simulated shot in the binder’s Valid Shot Region plot (55° at 8.20 m/s). Optimal ball launch speed in the model",
+          "basis": "team",
+          "src": [
+            "controlMap",
+            "s7"
+          ],
+          "value": 8.2,
+          "unit": "m/s"
+        },
+        {
+          "text": "Single simulated shot in the binder’s Valid Shot Region plot (55° at 8.20 m/s). Ball flight time at the optimum in the model",
+          "basis": "team",
+          "src": [
+            "controlMap",
+            "s7"
+          ],
+          "value": 1.165,
+          "unit": "s"
+        },
+        {
+          "text": "Single simulated shot in the binder’s Valid Shot Region plot (55° at 8.20 m/s). Speed margin on either side at the optimal launch angle in the model",
+          "basis": "team",
+          "src": [
+            "controlMap",
+            "s7"
+          ],
+          "value": 0.31,
+          "unit": "m/s"
+        },
+        {
+          "text": "Single simulated shot in the binder’s Valid Shot Region plot (55° at 8.20 m/s). Permitted decrease in launch angle at the optimal speed in the model",
+          "basis": "team",
+          "src": [
+            "controlMap",
+            "s7"
+          ],
+          "value": 13,
+          "unit": "deg"
+        },
+        {
+          "text": "Single simulated shot in the binder’s Valid Shot Region plot (55° at 8.20 m/s). Permitted increase in launch angle at the optimal speed in the model",
+          "basis": "team",
+          "src": [
+            "controlMap",
+            "s7"
+          ],
+          "value": 6,
+          "unit": "deg"
         }
       ],
       "cost": [
@@ -1609,7 +1675,33 @@
           "facts": [
             8
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "simulated-launch-angle",
+            "fact": 13
+          },
+          {
+            "id": "simulated-launch-speed",
+            "fact": 14
+          },
+          {
+            "id": "simulated-flight-time",
+            "fact": 15
+          },
+          {
+            "id": "simulated-speed-margin",
+            "fact": 16
+          },
+          {
+            "id": "simulated-angle-decrease",
+            "fact": 17
+          },
+          {
+            "id": "simulated-angle-increase",
+            "fact": 18
+          }
+        ]
       }
     }
   ],
