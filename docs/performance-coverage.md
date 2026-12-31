@@ -1,5 +1,7 @@
 # Performance coverage from match footage and demonstrations
 
+This page records the review ending at `79a8789`. See [mechanism coverage](mechanism-coverage.md) for the subsequent review and updated totals.
+
 **All 14 robots that had only drivetrain measurements at `37b860d` now have a measured action beyond driving.** Frame review of 14 recordings added 36 playback intervals across 19 mechanism entries. Nine robots contributed multiple intervals. The 24 original drivetrain values remain searchable.
 
 | Scope | Robots | Beyond drive | Drive only | Measured entries | Eligible entries | Values |
@@ -9,7 +11,7 @@
 
 The table compares `37b860d` with this review using the default grade A–C performance search. **Beyond drive** counts robots with a measured mechanism whose function list differs from `[drive]`. **Measured entries** counts each mechanism once. **Eligible entries** includes unmeasured mechanisms. Ten newly observed entries qualify at grade C and nine existing entries gained measurements. All previous mechanism IDs and grades remain unchanged.
 
-[2021-691](../data/robots/2021/691.json) and [2021-1912](../data/robots/2021/1912.json) still have no eligible performance values. They fall outside the drive-only group. Across the site, 373 eligible mechanisms still lack a performance value.
+[2021-691](../data/robots/2021/691.json) and [2021-1912](../data/robots/2021/1912.json) still have no eligible performance values. They fall outside the drive-only group. At the end of that review, 373 eligible mechanisms lacked a performance value. The [mechanism follow-up](mechanism-coverage.md) tracks each one, including new measurements and remaining gaps.
 
 ## What the footage shows
 

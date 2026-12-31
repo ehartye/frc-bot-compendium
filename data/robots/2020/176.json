@@ -35,6 +35,12 @@
       "title": "Waterbury District qualification 3, climber deployment",
       "url": "https://www.youtube.com/watch?v=bhX0RWJl64I&t=135s",
       "read": "2026-12-30"
+    },
+    "review5": {
+      "publisher": "FirstTeam2168",
+      "title": "Waterbury district final 2 · Bar suspension",
+      "url": "https://www.youtube.com/watch?v=TMAY0d6kNLc&t=137s",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -92,6 +98,15 @@
           "src": [
             "film151"
           ]
+        },
+        {
+          "text": "About 1.3 s of playback. The red 176 bumper begins rising between the two black uprights just right of the lit truss at 2:19.60 and the chassis stops rising and hangs clear of the carpet at 2:20.90. Allow ±0.17 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review5"
+          ],
+          "value": 1.3,
+          "unit": "s"
         }
       ],
       "design_types": [],
@@ -102,7 +117,13 @@
             0
           ],
           "reason": "The side view shows suspension and the bumper number becomes clear at 2:34. The truss blocks the beginning of the lift."
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 1
+          }
+        ]
       }
     },
     {

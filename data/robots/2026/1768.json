@@ -589,6 +589,24 @@
             "s33",
             "s4"
           ]
+        },
+        {
+          "text": "Hopper capacity in the reveal, roughly",
+          "src": [
+            "s4"
+          ],
+          "basis": "team",
+          "value": 65,
+          "unit": "fuel"
+        },
+        {
+          "text": "Hopper capacity in the later technical slides, roughly",
+          "src": [
+            "s5"
+          ],
+          "basis": "team",
+          "value": 60,
+          "unit": "fuel"
         }
       ],
       "design_types": [],
@@ -615,7 +633,17 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "hopper-capacity",
+            "fact": 3
+          },
+          {
+            "id": "hopper-capacity",
+            "fact": 4
+          }
+        ]
       }
     },
     {

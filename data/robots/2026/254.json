@@ -541,6 +541,33 @@
           "src": [
             "s18"
           ]
+        },
+        {
+          "text": "Team site hopper capacity, at least",
+          "src": [
+            "s3"
+          ],
+          "basis": "team",
+          "value": 70,
+          "unit": "fuel"
+        },
+        {
+          "text": "Interview estimate with the net fitted, at least",
+          "src": [
+            "s10"
+          ],
+          "basis": "team",
+          "value": 75,
+          "unit": "fuel"
+        },
+        {
+          "text": "Interview estimate with the net fitted, at most",
+          "src": [
+            "s10"
+          ],
+          "basis": "team",
+          "value": 80,
+          "unit": "fuel"
         }
       ],
       "design_types": [],
@@ -566,7 +593,21 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "hopper-capacity",
+            "fact": 5
+          },
+          {
+            "id": "hopper-capacity",
+            "fact": 6
+          },
+          {
+            "id": "hopper-capacity",
+            "fact": 7
+          }
+        ]
       }
     },
     {

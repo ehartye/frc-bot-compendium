@@ -439,6 +439,33 @@
           "src": [
             "s6"
           ]
+        },
+        {
+          "text": "Approximate capacity with the net down, at least",
+          "src": [
+            "s6"
+          ],
+          "basis": "team",
+          "value": 50,
+          "unit": "fuel"
+        },
+        {
+          "text": "Approximate capacity with the net down, at most",
+          "src": [
+            "s6"
+          ],
+          "basis": "team",
+          "value": 55,
+          "unit": "fuel"
+        },
+        {
+          "text": "Capacity with the net raised, up to",
+          "src": [
+            "s6"
+          ],
+          "basis": "team",
+          "value": 78,
+          "unit": "fuel"
         }
       ],
       "design_types": [],
@@ -449,7 +476,21 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "hopper-capacity",
+            "fact": 3
+          },
+          {
+            "id": "hopper-capacity",
+            "fact": 4
+          },
+          {
+            "id": "hopper-capacity",
+            "fact": 5
+          }
+        ]
       }
     },
     {

@@ -137,6 +137,12 @@
       "title": "Luna reveal, hook lift · Climb demonstration",
       "url": "https://www.youtube.com/watch?v=iNo_8aDyXyc&t=41s",
       "read": "2026-12-31"
+    },
+    "review22": {
+      "publisher": "Team 1540 video linked by The Blue Alliance",
+      "title": "Luna reveal, firing · Cell firing demonstration",
+      "url": "https://www.youtube.com/watch?v=iNo_8aDyXyc&t=38s",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -774,6 +780,24 @@
           "src": [
             "film40"
           ]
+        },
+        {
+          "text": "About 0.13 s of playback. The leading edge of a blurred yellow cell crosses the dark vertical post behind the red rail beside 1540 at 0:40.65 and the next cell crosses that post before the pan at 0:40.78. Allow ±0.06 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review22"
+          ],
+          "value": 0.13,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.1 s of playback. The leading edge of a blurred yellow cell crosses the dark vertical post behind the red rail beside 1540 at 0:40.78 and the next cell crosses that post before the pan at 0:40.88. Allow ±0.06 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "review22"
+          ],
+          "value": 0.1,
+          "unit": "s"
         }
       ],
       "design_types": [],
@@ -784,7 +808,17 @@
             0
           ],
           "reason": "The demonstration shows firing. Motion blur obscures separation and the video does not identify the active RPM target."
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-shot-gap",
+            "fact": 1
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 2
+          }
+        ]
       }
     },
     {
