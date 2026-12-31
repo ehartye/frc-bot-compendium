@@ -61,6 +61,14 @@ CONTROL_METRICS = {
     "scoring-success": ("%", {"%": 1}),
 }
 CONTROL_BOUNDS = {key for key in CONTROL_METRICS if key.endswith("-limit") or key.startswith("vision-calibration-")}
+CONTROL_LABELS = {
+    **dict.fromkeys(CONTROL_METRICS, "Setting"),
+    **dict.fromkeys(("sensor-loop-period", "linear-speed-limit"), "Setting"),
+    **dict.fromkeys(("path-planning-time-saved", "approach-time-saved", "localization-error",
+                     "scoring-success"), "Reported"),
+    "pickup-position-allowance": "Allowance",
+    "zeroing-window-half-angle": "Allowance",
+}
 PERFORMANCE = {
     **CONTROL_METRICS,
     **{key: (unit, {unit: 1}) for key, unit in compendium.CAD_UNITS.items()},
@@ -108,7 +116,8 @@ PERFORMANCE = {
 FACTORS = {
     **{key: factors for key, (_, factors) in PERFORMANCE.items()},
     **{f"{key}-{end}": PERFORMANCE[key][1]
-       for key in ("climb-time", "vision-rate", "shot-rate", "shooter-speed") for end in ("min", "max")},
+       for key in ("climb-time", "vision-rate", "shot-rate", "shooter-speed", "approach-time-saved")
+       for end in ("min", "max")},
     "shot-distance": LENGTH, "shot-distance-min": LENGTH, "shot-distance-max": LENGTH,
     "lift-travel": LENGTH,
     "launch-speed": {"m/s": 1, "ft/s": .3048}, "launch-angle": ANGLE,
@@ -212,6 +221,8 @@ def requirements(args):
             "intake-peak-torque-current": "Largest positive torque current sample in the cited window. Check sample rate, load and motor identity. Excludes supply current.",
             "prespin-95-time": "A match means at least one paired first crossing falls in the band. Check all trials and goal RPM. This is not time to settle.",
         }.get(args.metric, "Check the timing window, mechanism revision and load.")
+        if args.metric in CONTROL_LABELS:
+            context = CONTROL_LABELS[args.metric] + " · " + context
         return {args.metric: (args.target, args.target)}, {
             "unit": PERFORMANCE[args.metric][0],
             "assumptions": context}

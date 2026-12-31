@@ -182,6 +182,15 @@ class Workbench(unittest.TestCase):
 
     def test_mechanism_timing_units_and_bounds_match_cli(self):
         cases = [
+            ("2023-6036/automatic-placement", "heading-tolerance", 1.1459155902616465, "Near"),
+            ("2024-1706/vision-and-odometry", "vision-yaw-rate-limit", 720, "Endpoint near"),
+            ("2024-3467/auto-note-pickup", "approach-time-saved", .75, "Interval overlap"),
+            ("2025-2231/autopilot", "localization-error", .02, "Endpoint near"),
+            ("2025-254/autonomous-and-auto-align-paths", "path-planning-time-saved", .1, "Endpoint near"),
+            ("2025-604/auto-scoring", "alignment-tolerance", .0254, "Near"),
+            ("2025-604/auto-scoring", "alignment-tolerance", .0381, "Near"),
+            ("2025-604/auto-scoring", "alignment-tolerance", .03, "Outside"),
+            ("2025-604/auto-scoring", "scoring-success", 99.6, "Near"),
             ("2023-1690/handoff-to-the-arm", "playback-feed-time", .6, "Near"),
             ("2024-1690/shooter", "playback-release-time", .24, "Near"),
             ("2024-1690/trigger", "sensor-loop-period", .005, "Near"),
@@ -202,9 +211,23 @@ class Workbench(unittest.TestCase):
             with self.subTest(key=key, target=target):
                 self.assertEqual(status, expected)
                 args = motion.parser().parse_args(["performance", metric, "--target", str(target), "--margin", "0"])
-                group = {"Endpoint near": "partial", "Bound only": "context"}.get(status, status.lower())
+                group = {"Endpoint near": "partial", "Interval overlap": "partial",
+                         "Bound only": "context"}.get(status, status.lower())
                 hit, = motion.search([examples[key]], args, motion.requirements(args)[0])[group]
                 self.assertEqual(hit["comparison"][metric]["status"], status.lower())
+
+    def test_controller_settings_and_reports_keep_their_sources(self):
+        self.assertEqual(self.db["metrics"]["zeroing-window-half-angle"]["category"], "Allowance")
+        row = next(r for r in self.db["rows"] if r["id"] == "2025-604/auto-scoring")
+        self.assertEqual(row["grade"], "A")
+        for metric, label, domain in [
+            ("alignment-tolerance", "Setting", "github.com/frc604/2025-public/blob/"),
+            ("scoring-success", "Reported", "chiefdelphi.com/t/502824"),
+        ]:
+            self.assertEqual(self.db["metrics"][metric]["category"], label)
+            for sample in row["observations"][metric]:
+                self.assertEqual(sample["fact"]["basis"], "team")
+                self.assertTrue(any(domain in url for url in sample["fact"]["sources"]))
 
     def test_search_targets_follow_requirements_without_changing_the_model(self):
         self.browser("""

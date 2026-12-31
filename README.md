@@ -41,6 +41,10 @@ Python 3.14 or newer, standard library only.
 
 ## Engineering workbench
 
+To compare [controller and sensor evidence](docs/controller-evidence.md), try **alignment tolerance** at **0.0254 m** with zero margin in Research. Team 604’s 2025 scoring command uses that setting for Y and 0.0381 m for X in the target frame. **Scoring success** shows a different result for the same mechanism. The team reported 547 successes in 549 attempts at levels two through four across two events. That count includes the entire scoring sequence.
+
+**Setting** labels a configured threshold, timing or limit. **Allowance** describes what the task permits. **Reported** identifies a result or estimate from the source. Read the cited conditions before comparing two rows. A controller can signal completion even when its position estimate is wrong.
+
 Open the [workbench on GitHub Pages](https://ehartye.github.io/frc-bot-compendium/workbench/) or serve the same files locally from the repository root.
 
 ```sh
@@ -430,7 +434,7 @@ Use the first ID in each row for `motion performance`. Additional `-min` and `-m
 | `vision-offset-tolerance` | deg | deg, degrees, rad | Controller tolerance on camera target offset. Check the image axis and camera mounting. |
 | `path-planning-time-saved` | s | s, ms | Team estimate of planning time saved per path. Check cache state. Driving time is separate. |
 | `pickup-position-allowance` | m | m, ft, in, cm, mm | Reported position error a pickup could tolerate. This describes the task, not achieved accuracy. |
-| `approach-time-saved` | s | s, ms | Team-reported approach time improvement. Match landmarks, path variant and baseline. Other changes may contribute. |
+| `approach-time-saved`, `approach-time-saved-min`, `approach-time-saved-max` | s | s, ms | Team-reported approach time improvement. Match landmarks, path variant and baseline. Other changes may contribute. |
 | `scoring-success` | % | % | Team-reported successful scores per hundred attempts. Match levels, events and denominator. Includes the full scoring system. |
 | `sensor-loop-period` | s | s, ms | Time between sensor processing iterations. Response latency requires a separate test. |
 | `vacuum-ready-time` | s | s, ms | From sensor trigger to sufficient vacuum for transport. |
