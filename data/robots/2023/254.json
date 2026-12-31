@@ -281,6 +281,42 @@
       "url": "https://drive.google.com/file/d/16xrq8Ut4CnQ5_g0Dg-lcrBiKjq3MAddC/view",
       "publisher": "Team 254",
       "read": "2026-12-29"
+    },
+    "mech47": {
+      "title": "Team254/FRC-2023-Public · GroundIntakeRoller.java lines 71-85",
+      "publisher": "Team 254 on GitHub",
+      "url": "https://github.com/Team254/FRC-2023-Public/blob/3856510c06ea67407be9bad08557ddba35b62c71/src/main/java/com/team254/frc2023/subsystems/GroundIntakeRoller.java#L71-L85",
+      "read": "2026-12-31"
+    },
+    "mech48": {
+      "title": "Team254/FRC-2023-Public · RollerClaw.java lines 21-31",
+      "publisher": "Team 254 on GitHub",
+      "url": "https://github.com/Team254/FRC-2023-Public/blob/3856510c06ea67407be9bad08557ddba35b62c71/src/main/java/com/team254/frc2023/subsystems/RollerClaw.java#L21-L31",
+      "read": "2026-12-31"
+    },
+    "mech49": {
+      "title": "Team254/FRC-2023-Public · RollerClaw.java lines 179-179",
+      "publisher": "Team 254 on GitHub",
+      "url": "https://github.com/Team254/FRC-2023-Public/blob/3856510c06ea67407be9bad08557ddba35b62c71/src/main/java/com/team254/frc2023/subsystems/RollerClaw.java#L179-L179",
+      "read": "2026-12-31"
+    },
+    "mech50": {
+      "title": "Team254/FRC-2023-Public · RollerClaw.java lines 230-236",
+      "publisher": "Team 254 on GitHub",
+      "url": "https://github.com/Team254/FRC-2023-Public/blob/3856510c06ea67407be9bad08557ddba35b62c71/src/main/java/com/team254/frc2023/subsystems/RollerClaw.java#L230-L236",
+      "read": "2026-12-31"
+    },
+    "mech51": {
+      "title": "Team254/FRC-2023-Public · VisionPoseAcceptor.java lines 9-21",
+      "publisher": "Team 254 on GitHub",
+      "url": "https://github.com/Team254/FRC-2023-Public/blob/3856510c06ea67407be9bad08557ddba35b62c71/src/main/java/com/team254/frc2023/limelight/VisionPoseAcceptor.java#L9-L21",
+      "read": "2026-12-31"
+    },
+    "mech52": {
+      "title": "Team254/FRC-2023-Public · RobotState.java lines 194-203",
+      "publisher": "Team 254 on GitHub",
+      "url": "https://github.com/Team254/FRC-2023-Public/blob/3856510c06ea67407be9bad08557ddba35b62c71/src/main/java/com/team254/frc2023/RobotState.java#L194-L203",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -657,6 +693,15 @@
           "src": [
             "s23"
           ]
+        },
+        {
+          "text": "Ground intake Talon INTAKE requests +0.5 duty. Actual roller speed depends on load and supply.",
+          "value": 50,
+          "unit": "%",
+          "basis": "team",
+          "src": [
+            "mech47"
+          ]
         }
       ],
       "cost": [
@@ -719,7 +764,13 @@
           "facts": [
             6
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-duty-command",
+            "fact": 7
+          }
+        ]
       }
     },
     {
@@ -802,6 +853,28 @@
           "src": [
             "s10"
           ]
+        },
+        {
+          "text": "Far cone fling requests +0.90 duty on the claw motor. Release speed is unknown.",
+          "value": 90,
+          "unit": "%",
+          "basis": "team",
+          "src": [
+            "mech48",
+            "mech49",
+            "mech50"
+          ]
+        },
+        {
+          "text": "Far cube fling requests +0.70 duty on the claw motor. Release speed is unknown.",
+          "value": 70,
+          "unit": "%",
+          "basis": "team",
+          "src": [
+            "mech48",
+            "mech49",
+            "mech50"
+          ]
         }
       ],
       "design_types": [
@@ -859,7 +932,17 @@
             1,
             4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-duty-command",
+            "fact": 6
+          },
+          {
+            "id": "roller-duty-command",
+            "fact": 7
+          }
+        ]
       }
     },
     {
@@ -1480,6 +1563,26 @@
           "src": [
             "s37"
           ]
+        },
+        {
+          "text": "Autonomous rejects tag translation norms greater than 4 m. This is the active pose gate. Detection range and localization error are unknown.",
+          "value": 4,
+          "unit": "m",
+          "basis": "team",
+          "src": [
+            "mech51",
+            "mech52"
+          ]
+        },
+        {
+          "text": "The pose gate rejects absolute measured yaw rates at or above this threshold in both modes. Check rate estimation before comparing.",
+          "value": 1,
+          "unit": "rad/s",
+          "basis": "team",
+          "src": [
+            "mech51",
+            "mech52"
+          ]
         }
       ],
       "design_types": [
@@ -1505,7 +1608,17 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "vision-range-limit",
+            "fact": 4
+          },
+          {
+            "id": "vision-yaw-rate-limit",
+            "fact": 5
+          }
+        ]
       }
     },
     {

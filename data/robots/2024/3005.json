@@ -173,6 +173,42 @@
       "title": "2024 team 3005 — 3005 RoboChargers 2024 Robot Reveal - \"SURGE\" · Intake",
       "url": "https://www.youtube.com/watch?v=8Q35zErAfHI&t=49s",
       "read": "2026-12-30"
+    },
+    "mech29": {
+      "title": "FRC3005/Crescendo-2024-Public · DrivetrainConstants.java lines 42-54",
+      "publisher": "Team 3005 on GitHub",
+      "url": "https://github.com/FRC3005/Crescendo-2024-Public/blob/31f58369779ac3f90076fb25776fb5cad5a45a0d/src/main/java/frc/robot/constants/DrivetrainConstants.java#L42-L54",
+      "read": "2026-12-31"
+    },
+    "mech30": {
+      "title": "FRC3005/Crescendo-2024-Public · AutoShootParameters.java lines 9-13",
+      "publisher": "Team 3005 on GitHub",
+      "url": "https://github.com/FRC3005/Crescendo-2024-Public/blob/31f58369779ac3f90076fb25776fb5cad5a45a0d/src/main/java/frc/robot/constants/AutoShootParameters.java#L9-L13",
+      "read": "2026-12-31"
+    },
+    "mech31": {
+      "title": "FRC3005/Crescendo-2024-Public · Sequencer.java lines 195-210",
+      "publisher": "Team 3005 on GitHub",
+      "url": "https://github.com/FRC3005/Crescendo-2024-Public/blob/31f58369779ac3f90076fb25776fb5cad5a45a0d/src/main/java/frc/robot/subsystems/Sequencer.java#L195-L210",
+      "read": "2026-12-31"
+    },
+    "mech32": {
+      "title": "FRC3005/Crescendo-2024-Public · Launcher.java lines 129-136",
+      "publisher": "Team 3005 on GitHub",
+      "url": "https://github.com/FRC3005/Crescendo-2024-Public/blob/31f58369779ac3f90076fb25776fb5cad5a45a0d/src/main/java/frc/robot/subsystems/launcher/Launcher.java#L129-L136",
+      "read": "2026-12-31"
+    },
+    "mech33": {
+      "title": "FRC3005/Crescendo-2024-Public · LauncherConstants.java lines 10-16",
+      "publisher": "Team 3005 on GitHub",
+      "url": "https://github.com/FRC3005/Crescendo-2024-Public/blob/31f58369779ac3f90076fb25776fb5cad5a45a0d/src/main/java/frc/robot/constants/LauncherConstants.java#L10-L16",
+      "read": "2026-12-31"
+    },
+    "mech34": {
+      "title": "FRC3005/Crescendo-2024-Public · Sequencer.java lines 113-120",
+      "publisher": "Team 3005 on GitHub",
+      "url": "https://github.com/FRC3005/Crescendo-2024-Public/blob/31f58369779ac3f90076fb25776fb5cad5a45a0d/src/main/java/frc/robot/subsystems/Sequencer.java#L113-L120",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -333,6 +369,15 @@
             "s28",
             "s1"
           ]
+        },
+        {
+          "text": "Drive module speed limit in the TPU wheel season. Check gearing and tire build before comparing with a loaded run.",
+          "value": 4.8,
+          "unit": "m/s",
+          "basis": "team",
+          "src": [
+            "mech29"
+          ]
         }
       ],
       "cost": [
@@ -359,7 +404,13 @@
           "facts": [
             7
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "linear-speed-limit",
+            "fact": 8
+          }
+        ]
       }
     },
     {
@@ -519,6 +570,16 @@
             "s28",
             "s1"
           ]
+        },
+        {
+          "text": "Tunable arm angle tolerance for the automatic shot readiness check. Actual pivot error is unknown.",
+          "value": 0.6,
+          "unit": "deg",
+          "basis": "team",
+          "src": [
+            "mech30",
+            "mech31"
+          ]
         }
       ],
       "design_types": [
@@ -552,7 +613,13 @@
           "facts": [
             4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "joint-tolerance",
+            "fact": 5
+          }
+        ]
       }
     },
     {
@@ -625,6 +692,27 @@
           "src": [
             "s21"
           ]
+        },
+        {
+          "text": "Tunable launcher readiness tolerance applied to each wheel during automatic shooting. Actual spin recovery is unknown.",
+          "value": 250,
+          "unit": "rpm",
+          "basis": "team",
+          "src": [
+            "mech30",
+            "mech31",
+            "mech32"
+          ]
+        },
+        {
+          "text": "Low pass fixed RPM setpoint. Loaded wheel speed is unknown.",
+          "value": 2200,
+          "unit": "rpm",
+          "basis": "team",
+          "src": [
+            "mech33",
+            "mech34"
+          ]
         }
       ],
       "cost": [
@@ -668,7 +756,17 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "shooter-tolerance",
+            "fact": 7
+          },
+          {
+            "id": "shooter-rpm-command",
+            "fact": 8
+          }
+        ]
       }
     },
     {

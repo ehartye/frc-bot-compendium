@@ -257,6 +257,24 @@
       "url": "https://www.youtube.com/watch?v=-HpeQnS88Is&t=61s",
       "publisher": "Choate Robotics",
       "read": "2026-12-31"
+    },
+    "mech43": {
+      "title": "Choate-Robotics/7407-DriveCode-ChargedUp · arm.py lines 115-125",
+      "publisher": "Team 7407 on GitHub",
+      "url": "https://github.com/Choate-Robotics/7407-DriveCode-ChargedUp/blob/5d28605b53e8ab4881cc513dcd221ccf01e91b37/subsystem/arm.py#L115-L125",
+      "read": "2026-12-31"
+    },
+    "mech44": {
+      "title": "Choate-Robotics/7407-DriveCode-ChargedUp · arm.py lines 194-196",
+      "publisher": "Team 7407 on GitHub",
+      "url": "https://github.com/Choate-Robotics/7407-DriveCode-ChargedUp/blob/5d28605b53e8ab4881cc513dcd221ccf01e91b37/subsystem/arm.py#L194-L196",
+      "read": "2026-12-31"
+    },
+    "mech45": {
+      "title": "Choate-Robotics/7407-DriveCode-ChargedUp · arm.py lines 188-193",
+      "publisher": "Team 7407 on GitHub",
+      "url": "https://github.com/Choate-Robotics/7407-DriveCode-ChargedUp/blob/5d28605b53e8ab4881cc513dcd221ccf01e91b37/subsystem/arm.py#L188-L193",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -539,6 +557,16 @@
           ],
           "value": 25.5,
           "unit": "lb"
+        },
+        {
+          "text": "Shoulder position check requires absolute error strictly inside this angle, converted to radians. Full pose also requires the length check.",
+          "value": 2,
+          "unit": "deg",
+          "basis": "team",
+          "src": [
+            "mech43",
+            "mech44"
+          ]
         }
       ],
       "cost": [
@@ -600,7 +628,13 @@
           "facts": [
             4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "joint-tolerance",
+            "fact": 6
+          }
+        ]
       }
     },
     {
@@ -694,6 +728,16 @@
           "src": [
             "s14"
           ]
+        },
+        {
+          "text": "Elevator extension check requires absolute length error strictly inside this threshold. Full pose also requires the shoulder check.",
+          "value": 0.05,
+          "unit": "m",
+          "basis": "team",
+          "src": [
+            "mech43",
+            "mech45"
+          ]
         }
       ],
       "cost": [
@@ -718,6 +762,10 @@
           {
             "id": "gear-ratio",
             "fact": 1
+          },
+          {
+            "id": "alignment-tolerance",
+            "fact": 9
           }
         ],
         "evidence": {

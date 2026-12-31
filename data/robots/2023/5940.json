@@ -203,6 +203,18 @@
       "title": "AutoPlaceCommand.java L187-197 (2023-Onseason, 2023-12-02)",
       "publisher": "BREAD5940",
       "read": "2026-12-31"
+    },
+    "mech34": {
+      "title": "BREAD5940/2023-Onseason · EndEffector.java lines 14-20",
+      "publisher": "Team 5940 on GitHub",
+      "url": "https://github.com/BREAD5940/2023-Onseason/blob/1c6cba97125d5bbbf5d3008c8d4385f8ec7a46c9/src/main/java/frc/robot/subsystems/endeffector/EndEffector.java#L14-L20",
+      "read": "2026-12-31"
+    },
+    "mech35": {
+      "title": "BREAD5940/2023-Onseason · EndEffector.java lines 35-52",
+      "publisher": "Team 5940 on GitHub",
+      "url": "https://github.com/BREAD5940/2023-Onseason/blob/1c6cba97125d5bbbf5d3008c8d4385f8ec7a46c9/src/main/java/frc/robot/subsystems/endeffector/EndEffector.java#L35-L52",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -649,6 +661,16 @@
             "s28",
             "s3"
           ]
+        },
+        {
+          "text": "Tunable end effector cube intake default requests +0.5 percent-output fraction. Loaded speed is unknown.",
+          "value": 50,
+          "unit": "%",
+          "basis": "team",
+          "src": [
+            "mech34",
+            "mech35"
+          ]
         }
       ],
       "design_types": [
@@ -666,7 +688,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-duty-command",
+            "fact": 2
+          }
+        ]
       }
     },
     {

@@ -24,6 +24,8 @@ COMMANDS = {
     "angular-speed-command": LIMITS["angular-speed-limit"],
     "drive-duty-command": ("%", {"%": 1}),
     "output-duty-command": ("%", {"%": 1}),
+    "joint-angle-command": ("deg", ANGLE),
+    "shooter-rpm-command": ("rpm", {"rpm": 1, "RPM": 1}),
     "roller-duty-command": ("%", {"%": 1}),
     "roller-voltage-command": ("V", {"V": 1}),
     "roller-motor-rpm-command": ("rpm", {"rpm": 1}),
@@ -56,6 +58,13 @@ CONTROL_METRICS = {
     "cycle-time-saved": ("s", {"s": 1, "ms": .001}),
     "auto-time-saved": ("s", {"s": 1, "ms": .001}),
     "brownouts-per-match-limit": ("events/match", {"events/match": 1}),
+    "motor-rpm-limit": ("rpm", {"rpm": 1, "RPM": 1}),
+    "current-trigger": ("A", {"A": 1}),
+    "sensor-debounce": ("s", {"s": 1, "ms": .001}),
+    "filter-reset-count": ("updates", {"updates": 1}),
+    "possession-clear-delay": ("s", {"s": 1, "ms": .001}),
+    "vision-speed-limit": LIMITS["linear-speed-limit"],
+    "pickups-per-match": ("pieces/match", {"pieces/match": 1}),
     "alignment-tolerance": ("m", LENGTH),
     "heading-tolerance": ("deg", {**ANGLE, "rad": 180/math.pi}),
     "alignment-dwell": ("s", {"s": 1, "ms": .001}),
@@ -90,13 +99,16 @@ CONTROL_METRICS = {
 CONTROL_BOUNDS = {
     key for key in CONTROL_METRICS
     if key.endswith(("-limit", "-cutoff")) or key.startswith(("vision-calibration-", "simulated-angle-"))
-    or key == "simulated-speed-margin"
+    or key in ("simulated-speed-margin", "filter-reset-count", "current-trigger")
 }
 CONTROL_LABELS = {
     **dict.fromkeys(CONTROL_METRICS, "Setting"),
     **dict.fromkeys(("log-heading-tolerance", "log-shoot-window-cutoff"), "Log criterion"),
     **dict.fromkeys(("shot-window-energy", "shot-flywheel-share", "shot-feeder-share",
                      "shot-hopper-share", "shuttling-energy-increase"), "Reported"),
+    "pickups-per-match": "Reported",
+    "shooter-rpm-command": "Command",
+    "joint-angle-command": "Command",
     "shot-simulation-step": "Simulation",
     **{key: "Simulation" for key in CONTROL_METRICS if key.startswith("simulated-")},
     **dict.fromkeys(("sensor-loop-period", "linear-speed-limit"), "Setting"),
@@ -218,6 +230,7 @@ def requirements(args):
             "playback-line-time": "Playback seconds only. Match line, heading and bumper dimensions. Perspective and retiming affect apparent transit.",
             "playback-clearance-time": "Playback seconds only. Match withdrawal and separation landmarks. Check perspective and retiming.",
             "playback-descent-time": "Playback seconds only. Match platform height, pitch and leveling landmarks. Check perspective and retiming.",
+            **{key: compendium.ENGINEERING["metrics"][key] for key in ("joint-angle-command", "shooter-rpm-command")},
             "lift-height-command": "Requested lift position only. Match the encoder zero and stage before comparing. Stroke and achieved height remain unknown.",
             **dict.fromkeys(ESTIMATES, "Ideal unloaded estimate only. Verify motor version, voltage and gearing. Measure speed under load."),
             **dict.fromkeys(LIMITS, "Software limit. Verify the selected mode and actual speed under load."),

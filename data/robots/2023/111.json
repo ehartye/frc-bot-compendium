@@ -299,6 +299,54 @@
       "url": "https://www.youtube.com/watch?v=Owx0vMR-j-A&t=3s",
       "publisher": "YouTube",
       "read": "2026-12-31"
+    },
+    "mech50": {
+      "title": "wildstang/2023_111_robot_software · DriveConstants.java lines 11-16",
+      "publisher": "Team 111 on GitHub",
+      "url": "https://github.com/wildstang/2023_111_robot_software/blob/00c84e36c797f1bf0819b752867ceb6de9ec553a/src/main/java/org/wildstang/year2023/subsystems/swerve/DriveConstants.java#L11-L16",
+      "read": "2026-12-31"
+    },
+    "mech51": {
+      "title": "wildstang/2023_111_robot_software · SwerveModule.java lines 68-69",
+      "publisher": "Team 111 on GitHub",
+      "url": "https://github.com/wildstang/2023_111_robot_software/blob/00c84e36c797f1bf0819b752867ceb6de9ec553a/src/main/java/org/wildstang/year2023/subsystems/swerve/SwerveModule.java#L68-L69",
+      "read": "2026-12-31"
+    },
+    "mech52": {
+      "title": "wildstang/2023_111_robot_software · SwerveModule.java lines 140-140",
+      "publisher": "Team 111 on GitHub",
+      "url": "https://github.com/wildstang/2023_111_robot_software/blob/00c84e36c797f1bf0819b752867ceb6de9ec553a/src/main/java/org/wildstang/year2023/subsystems/swerve/SwerveModule.java#L140-L140",
+      "read": "2026-12-31"
+    },
+    "mech53": {
+      "title": "WPILib v2024.3.2 DCMotor, getFalcon500 / getFalcon500Foc / getNEO / getNeo550 (L148–150, 218–241)",
+      "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java",
+      "publisher": "WPILib",
+      "read": "2026-12-29"
+    },
+    "mech54": {
+      "title": "wildstang/2023_111_robot_software · SuperPos.java lines 5-11",
+      "publisher": "Team 111 on GitHub",
+      "url": "https://github.com/wildstang/2023_111_robot_software/blob/00c84e36c797f1bf0819b752867ceb6de9ec553a/src/main/java/org/wildstang/year2023/subsystems/superstructure/SuperPos.java#L5-L11",
+      "read": "2026-12-31"
+    },
+    "mech55": {
+      "title": "wildstang/2023_111_robot_software · SuperPos.java lines 29-49",
+      "publisher": "Team 111 on GitHub",
+      "url": "https://github.com/wildstang/2023_111_robot_software/blob/00c84e36c797f1bf0819b752867ceb6de9ec553a/src/main/java/org/wildstang/year2023/subsystems/superstructure/SuperPos.java#L29-L49",
+      "read": "2026-12-31"
+    },
+    "mech56": {
+      "title": "wildstang/2023_111_robot_software · Superstructure.java lines 214-225",
+      "publisher": "Team 111 on GitHub",
+      "url": "https://github.com/wildstang/2023_111_robot_software/blob/00c84e36c797f1bf0819b752867ceb6de9ec553a/src/main/java/org/wildstang/year2023/subsystems/superstructure/Superstructure.java#L214-L225",
+      "read": "2026-12-31"
+    },
+    "mech57": {
+      "title": "wildstang/2023_111_robot_software · Wrist.java lines 17-30",
+      "publisher": "Team 111 on GitHub",
+      "url": "https://github.com/wildstang/2023_111_robot_software/blob/00c84e36c797f1bf0819b752867ceb6de9ec553a/src/main/java/org/wildstang/year2023/subsystems/superstructure/Wrist.java#L17-L30",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -578,6 +626,18 @@
             "s48",
             "s43"
           ]
+        },
+        {
+          "text": "Ideal unloaded estimate with the 12 V NEO model. The module code labels the drive NEO and uses 5676/60 × π × 0.0762 × (15×14)/(45×22). Check the pinion and tire under load.",
+          "value": 4.804,
+          "unit": "m/s",
+          "basis": "inference",
+          "src": [
+            "mech50",
+            "mech51",
+            "mech52",
+            "mech53"
+          ]
         }
       ],
       "design_types": [
@@ -595,7 +655,13 @@
           "facts": [
             6
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "free-speed",
+            "fact": 7
+          }
+        ]
       }
     },
     {
@@ -917,6 +983,18 @@
           "src": [
             "s36"
           ]
+        },
+        {
+          "text": "SCORE_HIGH wrist preset for either piece before wristMod and interlocks. The absolute encoder uses a 253.11° zero offset. Actual angle is unknown.",
+          "value": 117.2,
+          "unit": "deg",
+          "basis": "team",
+          "src": [
+            "mech54",
+            "mech55",
+            "mech56",
+            "mech57"
+          ]
         }
       ],
       "design_types": [],
@@ -927,7 +1005,13 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "joint-angle-command",
+            "fact": 3
+          }
+        ]
       }
     },
     {

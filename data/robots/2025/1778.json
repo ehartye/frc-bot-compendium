@@ -251,6 +251,24 @@
       "title": "Team 1778 autonomous practice · Arm and manipulator",
       "publisher": "YouTube",
       "read": "2026-12-31"
+    },
+    "mech42": {
+      "title": "FIRST1778/2025-Robot-Code-Public · Intake.kt lines 25-30",
+      "publisher": "Team 1778 on GitHub",
+      "url": "https://github.com/FIRST1778/2025-Robot-Code-Public/blob/217cfdb6589dd6054423131d7f218d7c9b74bc71/src/main/java/org/chillout1778/subsystems/Intake.kt#L25-L30",
+      "read": "2026-12-31"
+    },
+    "mech43": {
+      "title": "FIRST1778/2025-Robot-Code-Public · Intake.kt lines 84-95",
+      "publisher": "Team 1778 on GitHub",
+      "url": "https://github.com/FIRST1778/2025-Robot-Code-Public/blob/217cfdb6589dd6054423131d7f218d7c9b74bc71/src/main/java/org/chillout1778/subsystems/Intake.kt#L84-L95",
+      "read": "2026-12-31"
+    },
+    "mech44": {
+      "title": "FIRST1778/2025-Robot-Code-Public · Intake.kt lines 19-30",
+      "publisher": "Team 1778 on GitHub",
+      "url": "https://github.com/FIRST1778/2025-Robot-Code-Public/blob/217cfdb6589dd6054423131d7f218d7c9b74bc71/src/main/java/org/chillout1778/subsystems/Intake.kt#L19-L30",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -475,6 +493,36 @@
           "src": [
             "s22"
           ]
+        },
+        {
+          "text": "After zeroing, In requests −6 V from the intake roller. SlowIn and overrides differ. Supply and load affect speed.",
+          "value": 6,
+          "unit": "V",
+          "basis": "team",
+          "src": [
+            "mech42",
+            "mech43"
+          ]
+        },
+        {
+          "text": "After zeroing, In requests −8 V from the centering motor. Actual centering time is unknown.",
+          "value": 8,
+          "unit": "V",
+          "basis": "team",
+          "src": [
+            "mech42",
+            "mech43"
+          ]
+        },
+        {
+          "text": "Down pivot target referenced to the reset position. Motion Magic receives angle divided by 2π in rotations. Actual angle is unknown.",
+          "value": 126,
+          "unit": "deg",
+          "basis": "team",
+          "src": [
+            "mech44",
+            "mech43"
+          ]
         }
       ],
       "cost": [
@@ -517,7 +565,21 @@
             2,
             4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-voltage-command",
+            "fact": 8
+          },
+          {
+            "id": "roller-voltage-command",
+            "fact": 9
+          },
+          {
+            "id": "joint-angle-command",
+            "fact": 10
+          }
+        ]
       }
     },
     {

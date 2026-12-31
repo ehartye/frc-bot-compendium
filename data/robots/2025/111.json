@@ -377,6 +377,30 @@
       "title": "Team 111 championship auto practice · Algae gripper",
       "publisher": "YouTube",
       "read": "2026-12-31"
+    },
+    "mech63": {
+      "title": "wildstang/2025_111_robot_software · CoralPath.java lines 79-82",
+      "publisher": "Team 111 on GitHub",
+      "url": "https://github.com/wildstang/2025_111_robot_software/blob/4cb46cedf183a41e9f00d44f76bebf23d385d195/src/main/java/org/wildstang/sample/subsystems/CoralPath.java#L79-L82",
+      "read": "2026-12-31"
+    },
+    "mech64": {
+      "title": "wildstang/2025_111_robot_software · CoralPath.java lines 111-120",
+      "publisher": "Team 111 on GitHub",
+      "url": "https://github.com/wildstang/2025_111_robot_software/blob/4cb46cedf183a41e9f00d44f76bebf23d385d195/src/main/java/org/wildstang/sample/subsystems/CoralPath.java#L111-L120",
+      "read": "2026-12-31"
+    },
+    "mech65": {
+      "title": "wildstang/2025_111_robot_software · CoralPath.java lines 150-150",
+      "publisher": "Team 111 on GitHub",
+      "url": "https://github.com/wildstang/2025_111_robot_software/blob/4cb46cedf183a41e9f00d44f76bebf23d385d195/src/main/java/org/wildstang/sample/subsystems/CoralPath.java#L150-L150",
+      "read": "2026-12-31"
+    },
+    "mech66": {
+      "title": "wildstang/2025_111_robot_software · SwerveDrive.java lines 325-336",
+      "publisher": "Team 111 on GitHub",
+      "url": "https://github.com/wildstang/2025_111_robot_software/blob/4cb46cedf183a41e9f00d44f76bebf23d385d195/src/main/java/org/wildstang/sample/subsystems/swerve/SwerveDrive.java#L325-L336",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -821,6 +845,17 @@
           "src": [
             "s12"
           ]
+        },
+        {
+          "text": "L2 and L3 coral scoring requests −0.7 open loop from the coral Spark. Other scoring levels differ. Wheel speed is unknown.",
+          "value": 70,
+          "unit": "%",
+          "basis": "team",
+          "src": [
+            "mech63",
+            "mech64",
+            "mech65"
+          ]
         }
       ],
       "cost": [
@@ -862,7 +897,13 @@
           "facts": [
             9
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-duty-command",
+            "fact": 10
+          }
+        ]
       }
     },
     {
@@ -1452,6 +1493,15 @@
           "src": [
             "s12"
           ]
+        },
+        {
+          "text": "An existing coral point can be replaced when the new range minus the previous range is strictly less than 0.5 m. This is a one-sided range test, independent of lateral separation.",
+          "value": 0.5,
+          "unit": "m",
+          "basis": "team",
+          "src": [
+            "mech66"
+          ]
         }
       ],
       "cost": [
@@ -1471,7 +1521,13 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "track-association-limit",
+            "fact": 4
+          }
+        ]
       }
     },
     {

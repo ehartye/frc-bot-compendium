@@ -359,6 +359,24 @@
       "url": "https://github.com/LynkRobotics/RobotCode2026Public/blob/6f60fc922916c545dad909ee42fa715b992a41e5/src/main/java/frc/robot/subsystems/vision/Vision.java#L136-L144",
       "publisher": "Team 9496",
       "read": "2026-12-31"
+    },
+    "mech60": {
+      "title": "LynkRobotics/RobotCode2026Public · IntakeConstants.java lines 13-15",
+      "publisher": "Team 9496 on GitHub",
+      "url": "https://github.com/LynkRobotics/RobotCode2026Public/blob/6f60fc922916c545dad909ee42fa715b992a41e5/src/main/java/frc/robot/subsystems/intake/IntakeConstants.java#L13-L15",
+      "read": "2026-12-31"
+    },
+    "mech61": {
+      "title": "LynkRobotics/RobotCode2026Public · Intake.java lines 72-84",
+      "publisher": "Team 9496 on GitHub",
+      "url": "https://github.com/LynkRobotics/RobotCode2026Public/blob/6f60fc922916c545dad909ee42fa715b992a41e5/src/main/java/frc/robot/subsystems/intake/Intake.java#L72-L84",
+      "read": "2026-12-31"
+    },
+    "mech62": {
+      "title": "LynkRobotics/RobotCode2026Public · Feeder.java lines 43-52",
+      "publisher": "Team 9496 on GitHub",
+      "url": "https://github.com/LynkRobotics/RobotCode2026Public/blob/6f60fc922916c545dad909ee42fa715b992a41e5/src/main/java/frc/robot/subsystems/feeder/Feeder.java#L43-L52",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -538,6 +556,16 @@
           "src": [
             "s28"
           ]
+        },
+        {
+          "text": "Reverse intake phase requests −8 V with field oriented control. Positive pulses use +12 V. Actual speed under compression is unknown.",
+          "value": 8,
+          "unit": "V",
+          "basis": "team",
+          "src": [
+            "mech60",
+            "mech61"
+          ]
         }
       ],
       "cost": [
@@ -572,7 +600,13 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-voltage-command",
+            "fact": 5
+          }
+        ]
       }
     },
     {
@@ -685,6 +719,15 @@
             "s32",
             "s33"
           ]
+        },
+        {
+          "text": "Feed requests +12 V on both floor and feeder with field oriented control. The second floor motor follows in opposition. Check supply sag and load.",
+          "value": 12,
+          "unit": "V",
+          "basis": "team",
+          "src": [
+            "mech62"
+          ]
         }
       ],
       "cost": [
@@ -748,7 +791,13 @@
           "facts": [
             4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-voltage-command",
+            "fact": 5
+          }
+        ]
       }
     },
     {

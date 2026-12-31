@@ -455,6 +455,12 @@
       "title": "AutoAlignController.java L224-227 (RobotCode2024Public, 2025-04-27)",
       "publisher": "Mechanical-Advantage",
       "read": "2026-12-31"
+    },
+    "mech76": {
+      "title": "Mechanical-Advantage/RobotCode2024Public · DriveTrajectories.java lines 496-511",
+      "publisher": "Team 6328 on GitHub",
+      "url": "https://github.com/Mechanical-Advantage/RobotCode2024Public/blob/45144b3daefaca93a54de1d5c5e163c29d9ad378/src/main/java/org/littletonrobotics/frc2024/subsystems/drive/trajectory/DriveTrajectories.java#L496-L511",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -2835,6 +2841,15 @@
           "src": [
             "s17"
           ]
+        },
+        {
+          "text": "CA_startToCenterline first segment solver cap approaching the spike shooting pose. Actual tracking speed is unknown.",
+          "value": 1.3,
+          "unit": "m/s",
+          "basis": "team",
+          "src": [
+            "mech76"
+          ]
         }
       ],
       "design_types": [
@@ -2852,7 +2867,13 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "linear-speed-limit",
+            "fact": 4
+          }
+        ]
       }
     },
     {

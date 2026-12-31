@@ -605,6 +605,24 @@
       "title": "Superstructure.java L1109-1114 (2025CompetitionRobot-Public, 2025-06-27)",
       "publisher": "FRCTeam2910",
       "read": "2026-12-31"
+    },
+    "mech101": {
+      "title": "FRCTeam2910/2025CompetitionRobot-Public · SwerveSubsystem.java lines 41-41",
+      "publisher": "Team 2910 on GitHub",
+      "url": "https://github.com/FRCTeam2910/2025CompetitionRobot-Public/blob/1b9e161c7719da0522ec826e2a48d2afb63232a5/src/main/java/org/frc2910/robot/subsystems/drive/SwerveSubsystem.java#L41-L41",
+      "read": "2026-12-31"
+    },
+    "mech102": {
+      "title": "FRCTeam2910/2025CompetitionRobot-Public · SwerveSubsystem.java lines 299-308",
+      "publisher": "Team 2910 on GitHub",
+      "url": "https://github.com/FRCTeam2910/2025CompetitionRobot-Public/blob/1b9e161c7719da0522ec826e2a48d2afb63232a5/src/main/java/org/frc2910/robot/subsystems/drive/SwerveSubsystem.java#L299-L308",
+      "read": "2026-12-31"
+    },
+    "mech103": {
+      "title": "FRCTeam2910/2025CompetitionRobot-Public · IntakeSubsystem.java lines 290-303",
+      "publisher": "Team 2910 on GitHub",
+      "url": "https://github.com/FRCTeam2910/2025CompetitionRobot-Public/blob/1b9e161c7719da0522ec826e2a48d2afb63232a5/src/main/java/org/frc2910/robot/subsystems/intake/IntakeSubsystem.java#L290-L303",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -819,6 +837,16 @@
           "src": [
             "s13"
           ]
+        },
+        {
+          "text": "Default drive-to-point velocity cap in auto and teleop. The mutable setting can change. Loaded speed is unknown.",
+          "value": 10,
+          "unit": "ft/s",
+          "basis": "team",
+          "src": [
+            "mech101",
+            "mech102"
+          ]
         }
       ],
       "design_types": [
@@ -844,7 +872,13 @@
           "facts": [
             6
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "linear-speed-limit",
+            "fact": 7
+          }
+        ]
       }
     },
     {
@@ -1567,6 +1601,24 @@
           "src": [
             "s61"
           ]
+        },
+        {
+          "text": "Right indexing requests −5 V on the right vertical wheels and +5 V on the left. Speed and sensor latency are unknown.",
+          "value": 5,
+          "unit": "V",
+          "basis": "team",
+          "src": [
+            "mech103"
+          ]
+        },
+        {
+          "text": "Faster right indexing requests −10 V right and +10 V left on the vertical wheels. Check voltage sag.",
+          "value": 10,
+          "unit": "V",
+          "basis": "team",
+          "src": [
+            "mech103"
+          ]
         }
       ],
       "cost": [
@@ -1617,7 +1669,17 @@
           "facts": [
             8
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-voltage-command",
+            "fact": 9
+          },
+          {
+            "id": "roller-voltage-command",
+            "fact": 10
+          }
+        ]
       }
     },
     {

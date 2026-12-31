@@ -209,6 +209,18 @@
       "title": "Swerve.java L162-169 (Crescendo, 2024-10-18)",
       "publisher": "WaltonRobotics",
       "read": "2026-12-31"
+    },
+    "mech35": {
+      "title": "WaltonRobotics/Crescendo · Conveyor.java lines 20-27",
+      "publisher": "Team 2974 on GitHub",
+      "url": "https://github.com/WaltonRobotics/Crescendo/blob/7b2f42c7bf5fab413602c0ca564f5b18a32e20ce/src/main/java/frc/robot/subsystems/shooter/Conveyor.java#L20-L27",
+      "read": "2026-12-31"
+    },
+    "mech36": {
+      "title": "WaltonRobotics/Crescendo · Conveyor.java lines 40-49",
+      "publisher": "Team 2974 on GitHub",
+      "url": "https://github.com/WaltonRobotics/Crescendo/blob/7b2f42c7bf5fab413602c0ca564f5b18a32e20ce/src/main/java/frc/robot/subsystems/shooter/Conveyor.java#L40-L49",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -643,6 +655,33 @@
           "src": [
             "s3"
           ]
+        },
+        {
+          "text": "The conveyor current spike trigger tests output current at or above this level. It does not establish typical current.",
+          "value": 15,
+          "unit": "A",
+          "basis": "team",
+          "src": [
+            "mech35"
+          ]
+        },
+        {
+          "text": "Debounce on the conveyor 15 A output current trigger. Detection delay also depends on sampling.",
+          "value": 0.085,
+          "unit": "s",
+          "basis": "team",
+          "src": [
+            "mech35"
+          ]
+        },
+        {
+          "text": "ConveyorRun requests +0.4 from the motor. The separate slow routine uses +0.2. Belt speed is unknown.",
+          "value": 40,
+          "unit": "%",
+          "basis": "team",
+          "src": [
+            "mech36"
+          ]
         }
       ],
       "cost": [
@@ -682,6 +721,18 @@
           {
             "id": "gear-ratio",
             "fact": 0
+          },
+          {
+            "id": "current-trigger",
+            "fact": 6
+          },
+          {
+            "id": "sensor-debounce",
+            "fact": 7
+          },
+          {
+            "id": "roller-duty-command",
+            "fact": 8
           }
         ],
         "evidence": {

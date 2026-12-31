@@ -155,6 +155,18 @@
       "url": "https://www.youtube.com/watch?v=DgCb8kHfmTk&t=14s",
       "publisher": "FIRSTRoboticsCompetition",
       "read": "2026-12-31"
+    },
+    "mech26": {
+      "title": "frc5687/2026-robot · IndexCommand.h lines 26-29",
+      "publisher": "Team 5687 on GitHub",
+      "url": "https://github.com/frc5687/2026-robot/blob/24175fcff1778e98374fce46822fdb1726a28f9c/src/main/include/commands/intake/IndexCommand.h#L26-L29",
+      "read": "2026-12-31"
+    },
+    "mech27": {
+      "title": "frc5687/2026-robot · IndexCommand.cpp lines 12-22",
+      "publisher": "Team 5687 on GitHub",
+      "url": "https://github.com/frc5687/2026-robot/blob/24175fcff1778e98374fce46822fdb1726a28f9c/src/main/cpp/commands/intake/IndexCommand.cpp#L12-L22",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -453,6 +465,16 @@
           "src": [
             "s15"
           ]
+        },
+        {
+          "text": "IndexCommand requests +8 V on the floor drive while indexing and intaking together. This is the belt drive setting. Verify floor revision before comparing throughput.",
+          "value": 8,
+          "unit": "V",
+          "basis": "team",
+          "src": [
+            "mech26",
+            "mech27"
+          ]
         }
       ],
       "design_types": [
@@ -476,7 +498,13 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-voltage-command",
+            "fact": 3
+          }
+        ]
       }
     },
     {

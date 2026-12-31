@@ -47,6 +47,12 @@
       "title": "QM28 - Kettering AllStar Alliance Invitational 2024 · Shooter",
       "url": "https://www.youtube.com/watch?v=VWIdoYRSscY&t=72s",
       "read": "2026-12-30"
+    },
+    "mech8": {
+      "title": "QM28 - Kettering AllStar Alliance Invitational 2024",
+      "publisher": "Hemlock's Gray Matter",
+      "url": "https://www.youtube.com/watch?v=VWIdoYRSscY&t=70s",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -190,6 +196,15 @@
           "src": [
             "s5"
           ]
+        },
+        {
+          "text": "About 0.14 s of playback. In the Kettering practice 28 lower left panel, red 33 reaches the orange note beside the amp at 70.33 s. The trailing edge disappears beneath the bumper at 70.47 s. Allow ±0.05 s for occlusion and camera angle. Internal retention is unseen.",
+          "value": 0.14,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "mech8"
+          ]
         }
       ],
       "cost": [
@@ -224,7 +239,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 3
+          }
+        ]
       }
     },
     {

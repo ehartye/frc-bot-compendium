@@ -371,6 +371,18 @@
       "url": "https://github.com/frc1678/C2026-Public/blob/0f403dd8f3ad1f7d0dbe0c1bd23b24c210f41677/src/main/java/frc/robot/shooting/verification/ShotVerifier.java#L95-L120",
       "publisher": "Team 1678",
       "read": "2026-12-31"
+    },
+    "mech62": {
+      "title": "frc1678/C2026-Public · ClimberConstants.java lines 37-41",
+      "publisher": "Team 1678 on GitHub",
+      "url": "https://github.com/frc1678/C2026-Public/blob/0f403dd8f3ad1f7d0dbe0c1bd23b24c210f41677/src/main/java/frc/robot/subsystems/climber/ClimberConstants.java#L37-L41",
+      "read": "2026-12-31"
+    },
+    "mech63": {
+      "title": "frc1678/C2026-Public · Climber.java lines 17-22",
+      "publisher": "Team 1678 on GitHub",
+      "url": "https://github.com/frc1678/C2026-Public/blob/0f403dd8f3ad1f7d0dbe0c1bd23b24c210f41677/src/main/java/frc/robot/subsystems/climber/Climber.java#L17-L22",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -1841,6 +1853,16 @@
           "src": [
             "s19"
           ]
+        },
+        {
+          "text": "Non-Epsilon CLIMB target relative to the stowed zero. Epsilon uses 3 in. This is actuator position, independent of robot lift height.",
+          "value": 2,
+          "unit": "in",
+          "basis": "team",
+          "src": [
+            "mech62",
+            "mech63"
+          ]
         }
       ],
       "design_types": [],
@@ -1852,7 +1874,13 @@
             1,
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "lift-height-command",
+            "fact": 4
+          }
+        ]
       }
     },
     {
