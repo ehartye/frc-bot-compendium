@@ -51,9 +51,10 @@ PERFORMANCE = {
         "playback-shot-group-gap", "playback-crossing-time", "playback-ascent-time", "playback-line-time",
         "playback-lift-time", "playback-clearance-time", "playback-descent-time", "playback-release-time",
         "playback-transfer-time", "playback-feed-time", "playback-travel-time", "position-95-time", "climb-time",
-        "deploy-time", "rotation-time",
+        "deploy-time", "rotation-time", "extension-time", "sensor-loop-period", "vacuum-ready-time",
         "spinup-time", "trigger-delay")},
     "vision-rate": ("fps", {"fps": 1}),
+    "localization-error": ("m", LENGTH),
     "shooter-speed": ("rpm", {"rpm": 1}),
     "turret-speed": ("deg/s", {"deg/s": 1}),
     "shot-rate": ("pieces/s", {"balls/s": 1, "pieces/s": 1}),
@@ -69,7 +70,7 @@ FACTORS = {
     **{f"{key}-{end}": PERFORMANCE[key][1]
        for key in ("climb-time", "vision-rate", "shot-rate", "shooter-speed") for end in ("min", "max")},
     "shot-distance": LENGTH, "shot-distance-min": LENGTH, "shot-distance-max": LENGTH,
-    "lift-travel": LENGTH, "extension-time": {"s": 1, "ms": .001},
+    "lift-travel": LENGTH,
     "launch-speed": {"m/s": 1, "ft/s": .3048}, "launch-angle": ANGLE,
     "launch-angle-min": ANGLE, "launch-angle-max": ANGLE,
 }
@@ -149,6 +150,10 @@ def requirements(args):
             "playback-shot-group-gap": "Playback seconds only. Compare like landmarks and grouping rules. Overlap hides the ball count and precludes a throughput estimate.",
             "playback-shot-gap": "Playback seconds only. Check retiming, frame resolution and the landmark before comparing cadence.",
             "playback-feed-time": "Playback seconds only. Compare the same visible part of one piece along matching internal paths. Check endpoints, direction and editing speed.",
+            "extension-time": "Reported stroke time. Match travel, direction, payload and endpoints. Treat upper bounds separately.",
+            "localization-error": "Check reference position, motion, camera setup and error statistic. A stated accuracy may be approximate or a bound.",
+            "sensor-loop-period": "Reported polling interval only. Check the sensor, loop and controller. It does not establish response latency.",
+            "vacuum-ready-time": "Match trigger, seal, vacuum threshold and game piece. Excludes the subsequent transport stroke.",
             "playback-transfer-time": "Playback seconds only. Match direction and capture or release landmarks. Check retiming and frame uncertainty.",
             "position-95-time": "First crossing of 95% of the commanded change. Check stroke, direction, load and sampling. Settling may take longer.",
             "shot-rate": "Check burst length and whether the count covers makes or attempts.",
@@ -225,7 +230,8 @@ def measurements(example, motion):
 def tolerances(args, targets):
     keys = {"shot-distance": "range_tol_m", "lift-travel": "travel_tol_m",
             "extension-time": "time_tol_s", "launch-speed": "speed_tol_m_s"}
-    keys.update(dict.fromkeys(PERFORMANCE, "margin"))
+    if args.motion == "performance":
+        keys.update(dict.fromkeys(PERFORMANCE, "margin"))
     result = {}
     for field, (_, high) in targets.items():
         absolute = getattr(args, keys.get(field, ""), None)

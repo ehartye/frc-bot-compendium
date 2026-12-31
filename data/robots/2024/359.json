@@ -119,6 +119,30 @@
       "title": "DCMotor.java v2024.3.2, getFalcon500, getNEO and getNeoVortex",
       "publisher": "WPILib",
       "read": "2026-12-29"
+    },
+    "action36": {
+      "title": "2024 team 359 — Poi Pounder XXV - Team 359 2024 Robot Reveal · Shooter",
+      "url": "https://www.youtube.com/watch?v=_hxATpue968&t=39s",
+      "publisher": "Waialua Robotics",
+      "read": "2026-12-31"
+    },
+    "action37": {
+      "title": "2024 team 359 — Poi Pounder XXV - Team 359 2024 Robot Reveal · Shooter",
+      "url": "https://www.youtube.com/watch?v=_hxATpue968&t=41s",
+      "publisher": "Waialua Robotics",
+      "read": "2026-12-31"
+    },
+    "action38": {
+      "title": "2024 team 359 — Poi Pounder XXV - Team 359 2024 Robot Reveal · Shooter",
+      "url": "https://www.youtube.com/watch?v=_hxATpue968&t=44s",
+      "publisher": "Waialua Robotics",
+      "read": "2026-12-31"
+    },
+    "action39": {
+      "title": "2024 team 359 — Poi Pounder XXV - Team 359 2024 Robot Reveal · Shooter",
+      "url": "https://www.youtube.com/watch?v=_hxATpue968&t=46s",
+      "publisher": "Waialua Robotics",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -843,6 +867,42 @@
           "src": [
             "s8"
           ]
+        },
+        {
+          "text": "About 2.44 s of playback. In the wide shot of red 359 at the plywood speaker, one airborne note first clears the launcher at 0:41.27 and the next clears it after another pickup at 0:43.71. Allow ±0.09 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action36"
+          ],
+          "value": 2.44,
+          "unit": "s"
+        },
+        {
+          "text": "About 2.5 s of playback. In the wide shot of red 359 at the plywood speaker, one airborne note first clears the launcher at 0:43.71 and the next clears it after another pickup at 0:46.21. Allow ±0.09 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action37"
+          ],
+          "value": 2.5,
+          "unit": "s"
+        },
+        {
+          "text": "About 2.07 s of playback. In the wide shot of red 359 at the plywood speaker, one airborne note first clears the launcher at 0:46.21 and the next clears it after another pickup at 0:48.28. Allow ±0.09 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action38"
+          ],
+          "value": 2.07,
+          "unit": "s"
+        },
+        {
+          "text": "About 6.11 s of playback. In the wide shot of red 359 at the plywood speaker, one airborne note first clears the launcher at 0:48.28 and the next clears it after another pickup at 0:54.39. Allow ±0.09 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action39"
+          ],
+          "value": 6.11,
+          "unit": "s"
         }
       ],
       "design_types": [],
@@ -853,7 +913,25 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-shot-gap",
+            "fact": 4
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 5
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 6
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 7
+          }
+        ]
       }
     },
     {

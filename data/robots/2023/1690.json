@@ -77,6 +77,24 @@
       "url": "https://www.youtube.com/watch?v=9n5jAUfXYtI",
       "publisher": "Orbit 1690",
       "read": "2026-12-28"
+    },
+    "action5": {
+      "title": "2023 team 1690 — FRC team 1690 Orbit 2023 robot reveal - \"DEXTER\" · Handoff to the arm",
+      "url": "https://www.youtube.com/watch?v=9n5jAUfXYtI&t=38s",
+      "publisher": "Orbit 1690",
+      "read": "2026-12-31"
+    },
+    "action6": {
+      "title": "2023 team 1690 — FRC team 1690 Orbit 2023 robot reveal - \"DEXTER\" · Arm with differential wrist",
+      "url": "https://www.youtube.com/watch?v=9n5jAUfXYtI&t=75s",
+      "publisher": "Orbit 1690",
+      "read": "2026-12-31"
+    },
+    "action7": {
+      "title": "2023 team 1690 — FRC team 1690 Orbit 2023 robot reveal - \"DEXTER\" · Claw",
+      "url": "https://www.youtube.com/watch?v=9n5jAUfXYtI&t=122s",
+      "publisher": "Orbit 1690",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -376,6 +394,15 @@
             "s12",
             "s1"
           ]
+        },
+        {
+          "text": "About 0.6 s of playback. In the Dexter onboard handoff, the sideways cone base leaves the right guide at 0:40.92 and it clears the roller bed in the grasp of the arm at 0:41.52. Allow ±0.12 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action5"
+          ],
+          "value": 0.6,
+          "unit": "s"
         }
       ],
       "cost": [
@@ -411,7 +438,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-feed-time",
+            "fact": 2
+          }
+        ]
       }
     },
     {
@@ -455,6 +488,15 @@
             "s12",
             "s1"
           ]
+        },
+        {
+          "text": "About 1.2 s of playback. In the onboard side view, the cone base starts rolling upward from horizontal at 1:17.32 and the wrist holds the cone upright in front of the mast at 1:18.52. Allow ±0.14 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action6"
+          ],
+          "value": 1.2,
+          "unit": "s"
         }
       ],
       "cost": [
@@ -474,7 +516,13 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-deploy-time",
+            "fact": 3
+          }
+        ]
       }
     },
     {
@@ -508,6 +556,15 @@
             "s12",
             "s1"
           ]
+        },
+        {
+          "text": "About 0.16 s of playback. In the Dexter grid close-up, the cone starts dropping relative to the black jaws at 2:04.12 and it clears the lower jaw at 2:04.28. Allow ±0.07 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action7"
+          ],
+          "value": 0.16,
+          "unit": "s"
         }
       ],
       "cost": [
@@ -527,7 +584,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
+            "fact": 2
+          }
+        ]
       }
     },
     {

@@ -125,6 +125,12 @@
       "url": "https://www.118robonauts.org/_files/archives/209e0c_b22c659539774e9cb891321677887ee7.zip?dn=2023_Robonauts_Echo.zip",
       "publisher": "Team 118",
       "read": "2026-12-29"
+    },
+    "action2": {
+      "title": "2023 team 118 — Swiper on the practice field at Space City · Swiper",
+      "url": "https://www.youtube.com/watch?v=S5eLsYXQAIY&t=3s",
+      "publisher": "YouTube",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -1525,6 +1531,15 @@
           "src": [
             "s6"
           ]
+        },
+        {
+          "text": "About 0.14 s of playback. In the Swiper test, the cube starts rolling away from the cutout on blue 118 at 0:05.73 and a gap opens at the wooden grid lip at 0:05.87. Allow ±0.07 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action2"
+          ],
+          "value": 0.14,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -1542,7 +1557,13 @@
           "facts": [
             6
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
+            "fact": 7
+          }
+        ]
       }
     },
     {

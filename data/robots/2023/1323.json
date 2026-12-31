@@ -83,6 +83,12 @@
       "title": "2023 team 1323 — 2023 HOPPER M11 R4 / FRC 1323 MADTOWN ROBOTICS / CLEAN ROBOT VIDEO · Claw",
       "url": "https://www.youtube.com/watch?v=v9LpGpjBBas&t=15s",
       "read": "2026-12-30"
+    },
+    "action3": {
+      "title": "2023 team 1323 — 2023 HOPPER M11 R4 / FRC 1323 MADTOWN ROBOTICS / CLEAN ROBOT VIDEO · Horizontal and vertical elevators",
+      "url": "https://www.youtube.com/watch?v=v9LpGpjBBas&t=7s",
+      "publisher": "rzhov_xt4content",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -373,6 +379,15 @@
           "src": [
             "s13"
           ]
+        },
+        {
+          "text": "About 0.43 s of playback. After the first cube, the empty horizontal rails on red 1323 start shortening at 0:09.78 and the tool folds back to the vertical mast just before the green shirt obscures it at 0:10.21. Allow ±0.13 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action3"
+          ],
+          "value": 0.43,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -406,7 +421,13 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-retract-time",
+            "fact": 3
+          }
+        ]
       }
     },
     {

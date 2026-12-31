@@ -71,6 +71,12 @@
       "url": "https://github.com/FRC930/Robot2023/blob/406a3df0d0e95c9ded80583b88f8407c1b92e250/FRCData/Robot_Assembly_0.glb",
       "publisher": "Team 930",
       "read": "2026-12-29"
+    },
+    "action19": {
+      "title": "Behind the Bumpers: 930 Mukwonago BEARs, Charged Up · Belt manipulator",
+      "url": "https://www.youtube.com/watch?v=wzWFWZzy9C8&t=385s",
+      "publisher": "FUN Robotics Network",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -612,6 +618,15 @@
           "src": [
             "s5"
           ]
+        },
+        {
+          "text": "About 0.3 s of playback. The orange manipulator on blue 930 tips forward from its high position beside the pole at 6:27.32 and the roller face reaches its downward scoring angle at 6:27.62. Allow ±0.12 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action19"
+          ],
+          "value": 0.3,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -629,7 +644,13 @@
           "facts": [
             5
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-deploy-time",
+            "fact": 6
+          }
+        ]
       }
     },
     {

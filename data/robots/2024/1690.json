@@ -515,6 +515,30 @@
       "title": "Orbit 1690 seven-note auto · Intake",
       "url": "https://www.youtube.com/watch?v=5Tr1hTOGwac&t=2s",
       "read": "2026-12-30"
+    },
+    "action28": {
+      "title": "FRC team 1690 Orbit 2024 robot reveal - DOPPLER · Shooter",
+      "url": "https://www.youtube.com/watch?v=1iyUdlndgBE&t=21s",
+      "publisher": "Orbit 1690",
+      "read": "2026-12-31"
+    },
+    "action29": {
+      "title": "FRC team 1690 Orbit 2024 robot reveal - DOPPLER · Shooter",
+      "url": "https://www.youtube.com/watch?v=1iyUdlndgBE&t=51s",
+      "publisher": "Orbit 1690",
+      "read": "2026-12-31"
+    },
+    "action30": {
+      "title": "FRC team 1690 Orbit 2024 robot reveal - DOPPLER · Arm pivot",
+      "url": "https://www.youtube.com/watch?v=1iyUdlndgBE&t=50s",
+      "publisher": "Orbit 1690",
+      "read": "2026-12-31"
+    },
+    "action31": {
+      "title": "FRC team 1690 Orbit 2024 robot reveal - DOPPLER · Climb",
+      "url": "https://www.youtube.com/watch?v=1iyUdlndgBE&t=77s",
+      "publisher": "Orbit 1690",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -1149,7 +1173,13 @@
             2,
             5
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "sensor-loop-period",
+            "fact": 2
+          }
+        ]
       }
     },
     {
@@ -1259,6 +1289,24 @@
           "src": [
             "s40"
           ]
+        },
+        {
+          "text": "About 0.24 s of playback. At the wooden amp, an orange arc appears above the black shooter on blue 1690 at 0:23.76 and the trailing rim clears it at 0:24.00. Allow ±0.08 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action28"
+          ],
+          "value": 0.24,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.24 s of playback. At the blue panel, an orange arc emerges above the shooter on blue 1690 at 0:53.40 and the trailing rim clears the black roller at 0:53.64. Allow ±0.08 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action29"
+          ],
+          "value": 0.24,
+          "unit": "s"
         }
       ],
       "cost": [
@@ -1291,7 +1339,21 @@
           "facts": [
             7
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
+            "fact": 11
+          },
+          {
+            "id": "playback-release-time",
+            "fact": 12
+          },
+          {
+            "id": "shooter-speed-spec",
+            "fact": 4
+          }
+        ]
       }
     },
     {
@@ -1371,6 +1433,15 @@
           "src": [
             "s15"
           ]
+        },
+        {
+          "text": "About 0.36 s of playback. The low black assembly on blue 1690 starts swinging up beside the practice amp at 0:52.28 and it holds upright in front of the blue panel at 0:52.64. Allow ±0.11 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action30"
+          ],
+          "value": 0.36,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -1394,7 +1465,13 @@
           "facts": [
             7
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-deploy-time",
+            "fact": 8
+          }
+        ]
       }
     },
     {
@@ -1524,6 +1601,15 @@
           "src": [
             "s84"
           ]
+        },
+        {
+          "text": "About 0.44 s of playback. The right end of the blue 1690 bumper starts lifting beside the practice stage at 1:19.08 and it reaches its first high point before swinging back at 1:19.52. Allow ±0.12 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action31"
+          ],
+          "value": 0.44,
+          "unit": "s"
         }
       ],
       "cost": [
@@ -1570,7 +1656,13 @@
           "facts": [
             7
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 8
+          }
+        ]
       }
     },
     {

@@ -179,6 +179,18 @@
       "title": "2023 team 5940 — Three-piece auto video · Cube intake",
       "url": "https://www.youtube.com/watch?v=9lz-ed8U4ps&t=11s",
       "read": "2026-12-30"
+    },
+    "action14": {
+      "title": "2023 team 5940 — Three-piece auto video · Swerve",
+      "url": "https://www.youtube.com/watch?v=9lz-ed8U4ps&t=6s",
+      "publisher": "YouTube",
+      "read": "2026-12-31"
+    },
+    "action15": {
+      "title": "2023 team 5940 — Three-piece auto video · Swerve",
+      "url": "https://www.youtube.com/watch?v=9lz-ed8U4ps&t=12s",
+      "publisher": "YouTube",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -324,6 +336,24 @@
             "s28",
             "s3"
           ]
+        },
+        {
+          "text": "About 0.5 s of playback. On the first cube return, the leading blue bumper edge passes the corner of the red tape at 0:08.54 and the trailing edge clears that corner at 0:09.04. Allow ±0.14 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action14"
+          ],
+          "value": 0.5,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.46 s of playback. On the next cube return, the leading blue bumper edge passes the red tape corner at 0:14.62 and the trailing edge clears that corner at 0:15.08. Allow ±0.14 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action15"
+          ],
+          "value": 0.46,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -341,7 +371,17 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-line-time",
+            "fact": 3
+          },
+          {
+            "id": "playback-line-time",
+            "fact": 4
+          }
+        ]
       }
     },
     {

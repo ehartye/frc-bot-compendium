@@ -131,6 +131,24 @@
       "title": "ScorpionDrivetrainConstants.java L45-L46 (Crescendo2024-Public)",
       "publisher": "Team4613-BarkerRedbacks",
       "read": "2026-12-29"
+    },
+    "action40": {
+      "title": "2024 team 4613 — Barker Redbacks FRC Team 4613 - Robot Reveal 2024 · Fixed shooter (reveal and regional robot)",
+      "url": "https://www.youtube.com/watch?v=AaAfX_DwbJ0&t=27s",
+      "publisher": "FRC Team 4613 - Barker Redbacks",
+      "read": "2026-12-31"
+    },
+    "action41": {
+      "title": "2024 team 4613 — Barker Redbacks FRC Team 4613 - Robot Reveal 2024 · Fixed shooter (reveal and regional robot)",
+      "url": "https://www.youtube.com/watch?v=AaAfX_DwbJ0&t=29s",
+      "publisher": "FRC Team 4613 - Barker Redbacks",
+      "read": "2026-12-31"
+    },
+    "action42": {
+      "title": "2024 team 4613 — Barker Redbacks FRC Team 4613 - Robot Reveal 2024 · Fixed shooter (reveal and regional robot)",
+      "url": "https://www.youtube.com/watch?v=AaAfX_DwbJ0&t=33s",
+      "publisher": "FRC Team 4613 - Barker Redbacks",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -455,6 +473,33 @@
           "src": [
             "s19"
           ]
+        },
+        {
+          "text": "About 2.59 s of playback. In the wide shot of red 4613 at the black practice speaker, one airborne note first clears the launcher at 0:29.08 and the next clears it after another pickup at 0:31.67. Allow ±0.09 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action40"
+          ],
+          "value": 2.59,
+          "unit": "s"
+        },
+        {
+          "text": "About 3.33 s of playback. In the wide shot of red 4613 at the black practice speaker, one airborne note first clears the launcher at 0:31.67 and the next clears it after another pickup at 0:35.00. Allow ±0.09 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action41"
+          ],
+          "value": 3.33,
+          "unit": "s"
+        },
+        {
+          "text": "About 5.38 s of playback. In the wide shot of red 4613 at the black practice speaker, one airborne note first clears the launcher at 0:35.00 and the next clears it after another pickup at 0:40.38. Allow ±0.09 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action42"
+          ],
+          "value": 5.38,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -472,7 +517,21 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-shot-gap",
+            "fact": 3
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 4
+          },
+          {
+            "id": "playback-shot-gap",
+            "fact": 5
+          }
+        ]
       }
     },
     {

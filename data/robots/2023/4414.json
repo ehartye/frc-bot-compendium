@@ -610,6 +610,24 @@
           "src": [
             "s27"
           ]
+        },
+        {
+          "text": "About 0.59 s of playback. In the empty stroke beneath the 4414 wall logo, the folded tool starts sliding along the inclined rail at 0:04.83 and it stops near the upper shelf at 0:05.42. Allow ±0.12 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing2"
+          ],
+          "value": 0.59,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.42 s of playback. The folded tool starts down the same rail at 0:05.50 and it returns to the black triangular support at 0:05.92. Allow ±0.1 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing3"
+          ],
+          "value": 0.42,
+          "unit": "s"
         }
       ],
       "cost": [
@@ -669,6 +687,14 @@
           {
             "id": "gear-ratio",
             "fact": 0
+          },
+          {
+            "id": "playback-deploy-time",
+            "fact": 9
+          },
+          {
+            "id": "playback-retract-time",
+            "fact": 10
           }
         ],
         "patterns": [

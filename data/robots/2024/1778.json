@@ -101,6 +101,12 @@
       "title": "Constants.kt L48-L51 (2024-Robot-Code-Public)",
       "publisher": "FIRST1778",
       "read": "2026-12-29"
+    },
+    "action34": {
+      "title": "2024 team 1778 — FRC 1778 Chill Out Robot Reveal - 2024 \"Zappy Feet\" · Intake",
+      "url": "https://www.youtube.com/watch?v=A6M1BSTaMFw&t=9s",
+      "publisher": "Chill Out 1778",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -236,6 +242,15 @@
             "s15",
             "s1"
           ]
+        },
+        {
+          "text": "About 0.29 s of playback. The outer roller of blue 1778 meets the floor note beside the wooden amp at 0:11.50 and the note seats upright behind the bumper at 0:11.79. Allow ±0.08 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action34"
+          ],
+          "value": 0.29,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -261,7 +276,13 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 3
+          }
+        ]
       }
     },
     {

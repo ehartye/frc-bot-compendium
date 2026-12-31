@@ -47,6 +47,12 @@
       "url": "https://www.chiefdelphi.com/t/429960/3",
       "publisher": "chiefdelphi.com",
       "read": "2026-11-25"
+    },
+    "action4": {
+      "title": "Steampunk 1577: 2023 Season Recap (video) · Arm",
+      "url": "https://www.youtube.com/watch?v=5U5oW3GQX6w&t=93s",
+      "publisher": "youtube.com",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -274,6 +280,15 @@
           "src": [
             "s6"
           ]
+        },
+        {
+          "text": "About 0.96 s of playback. In the side view of blue 1577, the cone begins rising from beside the mast at 1:35.04 and the green arm levels out at the high pole at 1:36.00. Allow ±0.14 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action4"
+          ],
+          "value": 0.96,
+          "unit": "s"
         }
       ],
       "cost": [
@@ -293,7 +308,13 @@
           "facts": [
             4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 5
+          }
+        ]
       }
     },
     {

@@ -185,6 +185,12 @@
       "title": "TunerConstants.java L44-L55 (Crescendo)",
       "publisher": "WaltonRobotics",
       "read": "2026-12-29"
+    },
+    "action35": {
+      "title": "2024 team 2974 — Robot reveal video · Intake",
+      "url": "https://www.youtube.com/watch?v=ohGKEKJsuFs&t=19s",
+      "publisher": "YouTube",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -480,6 +486,15 @@
           "src": [
             "s18"
           ]
+        },
+        {
+          "text": "About 0.16 s of playback. The right bumper corner on red 2974 meets the note beside the red post at 0:21.17 and the outer orange edge disappears beneath the pickup at 0:21.33. Allow ±0.09 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action35"
+          ],
+          "value": 0.16,
+          "unit": "s"
         }
       ],
       "cost": [
@@ -535,7 +550,13 @@
           "facts": [
             0
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 6
+          }
+        ]
       }
     },
     {

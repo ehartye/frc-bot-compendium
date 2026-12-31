@@ -245,6 +245,18 @@
       "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java",
       "publisher": "WPILib",
       "read": "2026-12-29"
+    },
+    "action17": {
+      "title": "2023 team 7407 — FRC7407 Wired Boars 2023 Reveal · Drivetrain",
+      "url": "https://www.youtube.com/watch?v=-HpeQnS88Is&t=64s",
+      "publisher": "Choate Robotics",
+      "read": "2026-12-31"
+    },
+    "action18": {
+      "title": "2023 team 7407 — FRC7407 Wired Boars 2023 Reveal · Floor Intake",
+      "url": "https://www.youtube.com/watch?v=-HpeQnS88Is&t=61s",
+      "publisher": "Choate Robotics",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -407,6 +419,15 @@
             "s40",
             "s1"
           ]
+        },
+        {
+          "text": "About 1.4 s of playback. Blue 7407 first pitches up the wooden ramp at 1:06.00 and the numbered bumper levels with the platform near the middle at 1:07.40. Allow ±0.18 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action17"
+          ],
+          "value": 1.4,
+          "unit": "s"
         }
       ],
       "cost": [
@@ -440,7 +461,13 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-ascent-time",
+            "fact": 4
+          }
+        ]
       }
     },
     {
@@ -1052,6 +1079,15 @@
           "src": [
             "s29"
           ]
+        },
+        {
+          "text": "About 0.16 s of playback. Beside the row of cubes, the wide horizontal roller on blue 7407 starts dropping at 1:03.60 and it reaches pickup height in front of the bumper at 1:03.76. Allow ±0.07 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action18"
+          ],
+          "value": 0.16,
+          "unit": "s"
         }
       ],
       "cost": [
@@ -1115,7 +1151,13 @@
           "facts": [
             5
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-deploy-time",
+            "fact": 6
+          }
+        ]
       }
     },
     {
@@ -1412,7 +1454,13 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "localization-error",
+            "fact": 3
+          }
+        ]
       }
     },
     {

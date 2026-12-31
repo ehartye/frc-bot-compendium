@@ -293,6 +293,12 @@
       "title": "2023 team 111 — Full-link autonomous, called the reveal video · Carbon fiber arm",
       "url": "https://www.youtube.com/watch?v=Owx0vMR-j-A&t=11s",
       "read": "2026-12-30"
+    },
+    "action1": {
+      "title": "2023 team 111 — Full-link autonomous, called the reveal video · Gripper",
+      "url": "https://www.youtube.com/watch?v=Owx0vMR-j-A&t=3s",
+      "publisher": "YouTube",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -1023,6 +1029,15 @@
           "src": [
             "s45"
           ]
+        },
+        {
+          "text": "About 0.46 s of playback. In the gym run, the cone tip reaches the orange gripper on blue 111 at 0:05.28 and the base flips up flush with the gripper at 0:05.74. Allow ±0.12 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "action1"
+          ],
+          "value": 0.46,
+          "unit": "s"
         }
       ],
       "design_types": [
@@ -1048,7 +1063,13 @@
           "facts": [
             5
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-transfer-time",
+            "fact": 7
+          }
+        ]
       }
     },
     {
