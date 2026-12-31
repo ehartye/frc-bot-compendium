@@ -23,6 +23,12 @@
       "title": "Team 558 in 2016, yellow side rails and exposed rollers",
       "url": "https://i.imgur.com/1wzoBzKl.jpg",
       "read": "2026-12-30"
+    },
+    "timing1": {
+      "title": "QF4M2   FIRST Championship   Galileo Subdivision",
+      "url": "https://www.youtube.com/watch?v=DXS8h4Xynoc&t=93s",
+      "publisher": "FIRSTRoboticsCompetition",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -73,6 +79,50 @@
           ],
           "reason": "A single image supports the visible layout. Motion and performance remain unverified."
         }
+      }
+    },
+    {
+      "name": "Defense traversal",
+      "type": "drive base crossing a defense",
+      "does": [
+        "drive"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The blue frame with the inclined plate and ball crosses left before contacting its partner. Look for the 558 bumper near midfield just before the crossing.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 1.07 s of playback. At 1:35.71 the nose starts pitching up. At 1:36.78 the base levels on the far side. Allow ±0.19 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 1.07,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-crossing-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

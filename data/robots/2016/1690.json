@@ -35,6 +35,12 @@
       "url": "https://grabcad.com/library/design-practice-stronghold-robot-1",
       "publisher": "grabcad.com",
       "read": "2026-12-30"
+    },
+    "timing1": {
+      "title": "F1M3   FIRST Championship Einstein Field",
+      "url": "https://www.youtube.com/watch?v=i1repWTe0j0&t=7s",
+      "publisher": "FIRSTRoboticsCompetition",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -86,6 +92,50 @@
           ],
           "reason": "A single image supports the visible layout. Motion and performance remain unverified."
         }
+      }
+    },
+    {
+      "name": "Defense traversal",
+      "type": "drive base crossing a defense",
+      "does": [
+        "drive"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "In the lower left view follow the near blue robot with 1690 on its bumper under the hinged flap. The bumper is clear as it drives away.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.86 s of playback. At 0:09.04 the front rail reaches the flap. At 0:09.90 the rear of the frame emerges. Allow ±0.15 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 0.86,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-crossing-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

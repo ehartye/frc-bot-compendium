@@ -23,6 +23,12 @@
       "title": "Team 67 in 2016, blue bumpers lifted off the ground at the tower",
       "url": "https://www.chiefdelphi.com/t/pic-2016-hotbot-hang/150581",
       "read": "2026-12-30"
+    },
+    "timing1": {
+      "title": "SF2M1 - 2016 Indiana Robotics Invitational",
+      "url": "https://www.youtube.com/watch?v=rW_qtkGeaX4&t=6s",
+      "publisher": "FRC 5254: HYPE",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -66,6 +72,50 @@
           ],
           "reason": "A single image supports the visible layout. Motion and performance remain unverified."
         }
+      }
+    },
+    {
+      "name": "Defense traversal",
+      "type": "drive base crossing a defense",
+      "does": [
+        "drive"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Track the far blue robot through the low bar behind 5254. The other blue bumpers show 5254 and 3620 at setup.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 1.0 s of playback. At 0:08.31 the nose enters the low bar. At 0:09.31 the rear emerges to the right. Allow ±0.28 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 1.0,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-crossing-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

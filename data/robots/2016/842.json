@@ -23,6 +23,12 @@
       "title": "Team 842 in 2016, angled upper frame with yellow wheels beneath blue bumpers",
       "url": "https://i.imgur.com/LM8urUgl.jpg",
       "read": "2026-12-30"
+    },
+    "timing1": {
+      "title": "Q106   FIRST Championship   Carver Subdivision",
+      "url": "https://www.youtube.com/watch?v=H2-GEUc5uE0&t=5s",
+      "publisher": "FIRSTRoboticsCompetition",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -64,6 +70,50 @@
           ],
           "reason": "A single image supports the visible layout. Motion and performance remain unverified."
         }
+      }
+    },
+    {
+      "name": "Defense traversal",
+      "type": "drive base crossing a defense",
+      "does": [
+        "drive"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The 842 bumper appears in the far blue lane at setup. Follow it through the raised obstacle just in front of the blue panel.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 1.67 s of playback. At 0:07.03 the nose starts pitching up. At 0:08.70 the base levels on the far side. Allow ±0.21 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 1.67,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-crossing-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

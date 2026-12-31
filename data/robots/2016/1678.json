@@ -29,6 +29,12 @@
       "url": "https://grabcad.com/library/adrian-frc-team-1678-2016-1",
       "publisher": "grabcad.com",
       "read": "2026-12-30"
+    },
+    "timing1": {
+      "title": "F1M1   FIRST Championship   Hopper Subdivision",
+      "url": "https://www.youtube.com/watch?v=oXgF9xvqnXk&t=12s",
+      "publisher": "FIRSTRoboticsCompetition",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -70,6 +76,50 @@
           ],
           "reason": "A single image supports the visible layout. Motion and performance remain unverified."
         }
+      }
+    },
+    {
+      "name": "Defense traversal",
+      "type": "drive base crossing a defense",
+      "does": [
+        "drive"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The silver low frame in the near red lane crosses the blue recessed panel beside the black linkage of 148.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.9 s of playback. At 0:14.58 the nose starts pitching up. At 0:15.48 the base levels on the far side. Allow ±0.17 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 0.9,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-crossing-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

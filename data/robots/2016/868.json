@@ -23,6 +23,12 @@
       "title": "Team 868 in 2016, Hammerhead with yellow wheels and raised frame",
       "url": "https://i.imgur.com/LeADCe6l.jpg",
       "read": "2026-12-30"
+    },
+    "timing1": {
+      "title": "QM99 - 2016 Indiana Robotics Invitational",
+      "url": "https://www.youtube.com/watch?v=YKXZ2bRqEkk&t=5s",
+      "publisher": "FRC 5254: HYPE",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -71,6 +77,50 @@
           ],
           "reason": "A single image supports the visible layout. Motion and performance remain unverified."
         }
+      }
+    },
+    {
+      "name": "Defense approach",
+      "type": "drive base on a defense",
+      "does": [
+        "drive"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The blue 868 bumper climbs onto the defense and stays pitched up until the robot reverses back onto the center carpet. Time just the upward pitch.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.46 s of playback. At 0:07.38 the nose starts pitching up. At 0:07.84 the nose reaches its raised position. Allow ±0.16 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 0.46,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-ascent-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

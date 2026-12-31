@@ -23,6 +23,12 @@
       "title": "Team 1519 in 2016, raised mechanism holding a boulder",
       "url": "https://i.imgur.com/QbToqqXl.jpg",
       "read": "2026-12-30"
+    },
+    "timing1": {
+      "title": "2016 FRC NE District Championship Semifinal 2-2 (Replay Attempt #1)",
+      "url": "https://www.youtube.com/watch?v=0lwiy_eiUBc&t=2s",
+      "publisher": "FRC Team 1519 Mechanical Mayhem",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -67,6 +73,53 @@
           ],
           "reason": "A single image supports the visible layout. Motion and performance remain unverified."
         }
+      }
+    },
+    {
+      "name": "Loaded pivot",
+      "type": "articulated ball carrier",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "boulder"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "In this replay attempt the long arm visible in the team photo swings a ball toward the left tower. The robot has already cleared the gate.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1",
+            "photo"
+          ]
+        },
+        {
+          "text": "About 0.67 s of playback. At 0:04.56 the arm starts swinging left. At 0:05.23 the arm settles pointing toward the tower. Allow ±0.13 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 0.67,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-deploy-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

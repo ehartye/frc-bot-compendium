@@ -23,6 +23,12 @@
       "title": "Team 5172 in 2016, curved guides and paired orange hooks",
       "url": "https://i.imgur.com/UT9F3del.jpg",
       "read": "2026-12-30"
+    },
+    "timing1": {
+      "title": "Q111   FIRST Championship   Newton Subdivision",
+      "url": "https://www.youtube.com/watch?v=ERZoWFB3kK4&t=2s",
+      "publisher": "FIRSTRoboticsCompetition",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -73,6 +79,51 @@
           ],
           "reason": "A single image supports the visible layout. Motion and performance remain unverified."
         }
+      }
+    },
+    {
+      "name": "Defense approach",
+      "type": "drive base on a defense",
+      "does": [
+        "drive"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The blue robot with the upright guides and hooks seen in the photo rises in front of the long arm. Track only the upward pitch because the camera blocks the landing.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1",
+            "photo"
+          ]
+        },
+        {
+          "text": "About 0.67 s of playback. At 0:04.35 the nose begins pitching up. At 0:05.02 the nose reaches the crest. Allow ±0.19 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 0.67,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-ascent-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

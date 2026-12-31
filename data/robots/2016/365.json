@@ -23,6 +23,12 @@
       "title": "Team 365 in 2016, green arm raised above blue bumpers",
       "url": "https://i.imgur.com/SMFPUy6l.jpg",
       "read": "2026-12-30"
+    },
+    "timing1": {
+      "title": "QF4M2   FIRST Championship   Galileo Subdivision",
+      "url": "https://www.youtube.com/watch?v=DXS8h4Xynoc&t=4s",
+      "publisher": "FIRSTRoboticsCompetition",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -64,6 +70,51 @@
           ],
           "reason": "A single image supports the visible layout. Motion and performance remain unverified."
         }
+      }
+    },
+    {
+      "name": "Defense traversal",
+      "type": "drive base crossing a defense",
+      "does": [
+        "drive"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Follow the green belt assembly in the photo on the far red machine through the low bar.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1",
+            "photo"
+          ]
+        },
+        {
+          "text": "About 1.12 s of playback. At 0:06.04 the leading frame reaches the bar. At 0:07.16 the trailing frame emerges. Allow ±0.18 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 1.12,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-crossing-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],
