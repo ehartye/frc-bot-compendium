@@ -395,6 +395,24 @@
       "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpimath/src/main/java/edu/wpi/first/math/system/plant/DCMotor.java",
       "publisher": "WPILib",
       "read": "2026-12-29"
+    },
+    "stroke1": {
+      "title": "14 March auto test with cube and cone pickup · Cone lift",
+      "url": "https://youtube.com/watch?v=B4irVP8ofzM&t=0s",
+      "publisher": "Citrus Circuits via Chief Delphi post 161",
+      "read": "2026-12-31"
+    },
+    "stroke2": {
+      "title": "14 March auto test with cube and cone pickup · Intake",
+      "url": "https://youtube.com/watch?v=B4irVP8ofzM&t=4s",
+      "publisher": "Citrus Circuits via Chief Delphi post 161",
+      "read": "2026-12-31"
+    },
+    "stroke3": {
+      "title": "14 March auto test with cube and cone pickup · Intake",
+      "url": "https://youtube.com/watch?v=B4irVP8ofzM&t=11s",
+      "publisher": "Citrus Circuits via Chief Delphi post 161",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -1142,6 +1160,24 @@
             "s63",
             "s48"
           ]
+        },
+        {
+          "text": "About 0.6 s of playback. Follow the loaded white rollers relative to the red bumper as 1678 turns. At 0:06.20 the rollers start folding up around the purple cube. At 0:06.80 the cube sits above the chassis with the rollers folded in. Allow ±0.1 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke2"
+          ],
+          "value": 0.6,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.54 s of playback. Watch the white rollers on 1678 after the cone pickup. The foreground board masks the initial contact. At 0:13.73 the rollers start turning up past the bumper. At 0:14.27 the base of the cone faces the camera and the rollers settle across the frame. Allow ±0.1 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke3"
+          ],
+          "value": 0.54,
+          "unit": "s"
         }
       ],
       "cost": [
@@ -1215,7 +1251,17 @@
           "facts": [
             10
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-retract-time",
+            "fact": 11
+          },
+          {
+            "id": "playback-retract-time",
+            "fact": 12
+          }
+        ]
       }
     },
     {
@@ -1474,6 +1520,44 @@
             0
           ]
         }
+      }
+    },
+    {
+      "name": "Cone lift",
+      "type": "pivoting elevator",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "cone"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "About 1.4 s of playback. In the practice run, follow the cone above the red 1678 bumper. At 0:00.10 the white rollers begin rising out of the chassis. At 0:01.50 the rollers reach their first high plateau before tipping. Allow ±0.12 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke1"
+          ],
+          "value": 1.4,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Continuous footage shows relative motion. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 0
+          }
+        ]
       }
     }
   ],

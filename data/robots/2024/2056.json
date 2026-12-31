@@ -173,6 +173,12 @@
       "url": "https://docs.wcproducts.com/welcome/frc-build-system/electronics-and-pneumatics/brushless-motors",
       "publisher": "WestCoast Products",
       "read": "2026-12-29"
+    },
+    "stroke1": {
+      "title": "2024 team 2056 — FRC Team 2056 - 2024 Season Recap · Shooter",
+      "url": "https://www.youtube.com/watch?v=H5Jgxo5VBJE&t=116s",
+      "publisher": "frc2056",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -862,6 +868,15 @@
           "src": [
             "s19"
           ]
+        },
+        {
+          "text": "About 0.27 s of playback. Follow the perforated shooter side plates against the white triangular tower on red 2056. A Note is visible at the start. At 1:58.55 the plates start pivoting up. At 1:58.82 the upper edge levels near the tower apex. Allow ±0.07 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke1"
+          ],
+          "value": 0.27,
+          "unit": "s"
         }
       ],
       "cost": [
@@ -894,7 +909,13 @@
           "facts": [
             6
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-deploy-time",
+            "fact": 7
+          }
+        ]
       }
     },
     {
