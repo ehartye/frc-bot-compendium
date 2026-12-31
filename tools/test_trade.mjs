@@ -1,10 +1,37 @@
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {guidance,outputs} from '../site/workbench/help.mjs';
-import {restore} from '../site/workbench/state.mjs';
+import {restore,ranked,metricMatch,evidenceOf} from '../site/workbench/state.mjs';
 import {calculate} from '../site/physics.mjs';
 import {compareTrade,criteria} from '../site/workbench/trade.mjs';
 import {checkChoices,choiceName,parseSheet} from '../site/workbench/choices.mjs';
+
+{
+  const scenario={schema:'design-fit/v1',mechanism:'shooter',task:{distance_m:3}};
+  const sample=(value_si_or_deg,evidence,basis='team')=>({value_si_or_deg,evidence,fact:{basis,sources:['test']}});
+  const row={id:'2025-1/shooter',season:2025,grade:'A',observations:{
+    'shot-distance':[sample(3,'command'),sample(2,'observed','observer'),sample(5)],
+    'launch-angle':[sample(45,'estimate')]}};
+  const db={presets:{shooter:{}},numeric:['distance_m'],text:[],rows:[row],metrics:{'shot-distance':{}}};
+  const band={metric:'shot-distance',target:3,margin:0};
+  const load=filters=>restore({schema:'workbench/v1',scenario,pins:[row.id],filters},db);
+  const search=extra=>ranked(load({...band,...extra}),db);
+  assert.equal(search({})[0].nearest.evidence,'command');
+  assert.equal(search({evidence:'observed'})[0].status,'Outside');
+  assert.equal(search({evidence:'observed',basis:'team'}).length,0);
+  assert.equal(search({evidence:'unknown'})[0].nearest.value_si_or_deg,5);
+  assert.equal(evidenceOf(sample(3,'future')),'unknown');
+  const filters={...band,evidence:'command',extra:{'launch-angle':{target:45,margin:1}}};
+  const study=load(filters);
+  assert.deepEqual(restore(JSON.parse(JSON.stringify(study)),db),study);
+  assert.equal(search(filters)[0].status,'Partial');
+  assert.equal(search(filters)[0].trials[1].status,'Unknown');
+  assert.equal(search({})[0].rows.length,3);
+  for (const evidence of ['constructor','',null,['observed']]) assert.throws(()=>load({...band,evidence}));
+  assert.throws(()=>load({evidence:'observed'}));
+  const bounds=[{...sample(1,'observed'),metric:'shot-distance-min'},{...sample(5,'command'),metric:'shot-distance-max'}];
+  assert.equal(metricMatch(bounds,band).status,'Outside');
+}
 
 for (const text of ['6000/3, 5000/4','6000\t3\r\n5000\t4','6000,3\n5000,4'])
   assert.deepEqual(parseSheet('profiles',text),[[6000,3],[5000,4]]);

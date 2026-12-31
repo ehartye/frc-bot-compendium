@@ -54,6 +54,17 @@ export function validate(s, db) {
   return s;
 }
 
+export const evidenceLabels = {
+  observed:"Observed",
+  reported:"Reported result",
+  command:"Command or setting",
+  estimate:"Estimate",
+  unknown:"Unverified"
+};
+export function evidenceOf(obs) {
+  return typeof obs.evidence==="string" && Object.hasOwn(evidenceLabels,obs.evidence) ? obs.evidence : "unknown";
+}
+
 export function siblings(metric) {
   const groups = [["cad-x","cad-y","cad-z"],["shot-distance","launch-angle","launch-speed"],["lift-travel","extension-time"]];
   return groups.find(g=>g.includes(metric))?.filter(m=>m!==metric) ?? [];
@@ -100,7 +111,9 @@ export function restore(input, db) {
   }
   check(Array.isArray(pins) && pins.length <= 3 && new Set(pins).size === pins.length &&
     pins.every(id => db.rows.some(r => r.id === id)), "Choose up to three distinct references in this archive.");
-  keys(filters,["metric","target","margin","basis","piece","type","extra","targets"],"filters");
+  keys(filters,["metric","target","margin","basis","evidence","piece","type","extra","targets"],"filters");
+  if ("evidence" in filters) check(filters.metric && typeof filters.evidence === "string" &&
+    Object.hasOwn(evidenceLabels,filters.evidence),"Choose a metric and a valid value evidence filter.");
   if ("targets" in filters) {
     keys(filters.targets,db.numeric.filter(k=>k in scenario.task),"search targets");
     for (const [key,value] of Object.entries(filters.targets)) number(key,value);
@@ -197,7 +210,8 @@ export function compare(task, tolerances, fields) {
 
 export function metricMatch(rows,{metric,target,margin}) {
   const low = rows.find(r => r.metric === metric+"-min"), high = rows.find(r => r.metric === metric+"-max");
-  if (rows.length === 2 && low && high && JSON.stringify(low.fact.sources) === JSON.stringify(high.fact.sources) &&
+  if (rows.length === 2 && low && high && evidenceOf(low)===evidenceOf(high) &&
+      JSON.stringify(low.fact.sources) === JSON.stringify(high.fact.sources) &&
       low.value_si_or_deg <= target && target <= high.value_si_or_deg)
     return {status:"Interval overlap",order:1,gap:0,rows};
   const gap = Math.min(...rows.map(r => Math.abs(r.value_si_or_deg-target)));
@@ -237,6 +251,7 @@ export function matchMetrics(row,f) {
   for (const {metric} of criteria) {
     for (const obs of row.observations[metric] ?? []) {
       if (f.basis && obs.fact.basis!==f.basis) continue;
+      if (f.evidence && evidenceOf(obs)!==f.evidence) continue;
       const id = jointCAD ? cadSelection(obs.fact.cad) : "";
       if (!groups.has(id)) groups.set(id,new Map());
       const samples = groups.get(id);
