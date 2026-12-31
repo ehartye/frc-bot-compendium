@@ -50,6 +50,11 @@
 .wb-card dt { font-weight:700; }
 .bench section small { display:block; color:var(--sheet-soft); }
 .within { color:#04634d; }
+.wb-evidence { display:inline-block; margin:0 .45em .2em 0; padding:.15em .55em; border-radius:.35em; font-size:.87em; font-weight:700; color:#394254; background:#e6eaf0; }
+.wb-evidence.observed { color:#075746; background:#d1f5ea; }
+.wb-evidence.reported { color:#1d4776; background:#ddebff; }
+.wb-evidence.command { color:#75340c; background:#ffebc9; }
+.wb-evidence.estimate { color:#583293; background:#eee3ff; }
 .outside { color:#96330b; }
 #references table { table-layout:fixed; }
 #references table:has(thead th:nth-child(2)) { min-width:30rem; }

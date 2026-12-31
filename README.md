@@ -41,9 +41,13 @@ Python 3.14 or newer, standard library only.
 
 ## Engineering workbench
 
+**What did the robot actually do?** In **Research → Compare by**, choose a metric. Set **Value evidence** to **Observed** for a timed video interval or a reading from a robot log. Check what starts and ends the interval. **Reported result** shows outcomes described by a team. Keep **Command or setting**, **Estimate** and **Unverified** separate when deciding what to test. [Read the five labels](docs/workbench.md#read-the-evidence-for-a-number).
+
+The 334 robot seasons above count coverage of the performance search at grades A–C. A robot can qualify with a setting alone. The workbench labels individual values across all grades, including launch and lift metrics. A single mechanism can have several kinds of evidence.
+
 To compare [controller and sensor evidence](docs/controller-evidence.md), try **alignment tolerance** at **0.0254 m** with zero margin in Research. Team 604’s 2025 scoring command uses that setting for Y and 0.0381 m for X in the target frame. **Scoring success** shows a different result for the same mechanism. The team reported 547 successes in 549 attempts at levels two through four across two events. That count includes the entire scoring sequence.
 
-**Setting** labels a configured threshold, timing or limit. **Allowance** describes what the task permits. **Log criterion** marks an offline rule for analyzing telemetry. **Simulation** identifies a model input or output. **Reported** identifies a result or estimate from the source. Read the cited conditions before comparing two rows. A controller can signal completion even when its position estimate is wrong.
+**Source** tells you who supplied the fact. Choose **Team source** to see what a team published, including both settings and results. A controller can signal completion even when its position estimate is wrong. Check the source for the test conditions and the reference used to measure error.
 
 Open the [workbench on GitHub Pages](https://ehartye.github.io/frc-bot-compendium/workbench/) or serve the same files locally from the repository root.
 
@@ -441,7 +445,7 @@ Use the first ID in each row for `motion performance`. Additional `-min` and `-m
 | `joint-tolerance` | deg | deg, degrees | Allowed angular position error in a joint controller. Check reference axis and state. |
 | `joint-error-limit` | deg | deg, degrees | Reported upper edge of joint position error. Match test pose, load and sample scope. |
 | `climb-success` | % | % | Climb success reported by the team. Check event, attempts and scoring definition. |
-| `cycle-time-saved` | s | s, ms | Reported time saved per cycle. Check the previous mechanism and cycle endpoints. |
+| `cycle-time-saved` | s | s, ms | Estimated time saved per cycle. Check the previous mechanism and cycle endpoints. |
 | `auto-time-saved` | s | s, ms | Reported autonomous time saved after a change. Check route, setup and comparison run. |
 | `brownouts-per-match-limit` | events/match | events/match | Reported lower bound on brownouts per match. Check event and battery population. |
 | `motor-rpm-limit` | rpm | rpm, RPM | Motor controller velocity limit in RPM. Verify feedback source, scaling and overrides. |
@@ -452,7 +456,7 @@ Use the first ID in each row for `motion performance`. Additional `-min` and `-m
 | `vision-speed-limit` | m/s | m/s, ft/s, in/s | Robot translation speed cutoff for accepting vision updates. Check frame and startup exceptions. |
 | `pickups-per-match` | pieces/match | pieces/match | Reported average pieces picked up per match. Check sample and repeat handling. This does not establish throughput. |
 | `playback-turn-time` | s | s, ms | Playback time from the first visible chassis rotation to the stated orientation landmark. Check camera motion, retiming and turn arc. |
-| `retraction-force` | N | N, lbf | Reported actuator retraction force. Verify pressure and number of cylinders. Hook load depends on linkage geometry. |
+| `retraction-force` | N | N, lbf | Specified actuator retraction force. Verify pressure and number of cylinders. Hook load depends on linkage geometry. |
 | `alignment-tolerance` | m | m, ft, in, cm, mm | Controller position tolerance. Match the axis or radial distance, frame and stage. Actual error requires measurement. |
 | `heading-tolerance` | deg | deg, degrees, rad | Chassis heading tolerance setting. Check the sign convention and other release conditions. Actual yaw error is unknown. |
 | `alignment-dwell` | s | s, ms | Required time in the alignment window. Check which axes and mechanisms restart the timer. Approach time is excluded. |

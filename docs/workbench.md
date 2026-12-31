@@ -15,9 +15,27 @@ Choose **Projects → Create project** after naming a project and choosing its m
 
 ## Explore and compare
 
+### Read the evidence for a number
+
+In **Research**, choose a metric under **Compare by**. **Mechanism grade** describes the support for the whole mechanism. **Source** tells you who supplied a fact. **Value evidence** tells you what a particular number can support.
+
+| Value evidence | What to check |
+| --- | --- |
+| **Observed** | A video interval or robot log shows an event. Check playback speed, camera angle, sample spacing and timing landmarks. One crossing of 95% can precede settling. |
+| **Reported result** | A team describes an outcome. Look for the load, trial count, start and end conditions and unsuccessful attempts. |
+| **Command or setting** | A setpoint, limit, calibration or software rule describes what the controller requests or assumes. Look for feedback showing what happened. |
+| **Estimate** | A calculation, simulation, CAD measurement or stated estimate depends on assumptions. A free speed can fall under load. |
+| **Unverified** | A specification or unclear source leaves the performance question open. Use the citation to plan a check. |
+
+Try **Arm response** with **Observed**. Open the source and ask what happened between samples. Then try **Elevator base** with **Estimate**. Its three spans describe one CAD pose. They cannot show how quickly the loaded elevator rose.
+
+For a mixed example, search **Drive speed** at 4.8 m/s with zero tolerance and include all grades. Team 341 in 2025 gave a test speed at 10.9 V and a separate maximum of 19.4 ft/s. **Reported result** keeps the test speed. Switch to **Unverified** to inspect the maximum. The test comment leaves load and method open.
+
+**All values** is the default. The filter applies to each requested metric before ranking. A missing companion can leave a partial match. Pins keep their context in **Compare**. **Export study** saves the filter. An Agent FRC copy searches all value types, including commands and estimates.
+
 ### Inspect a historical layout
 
-Choose an intake project and open **Research**. Set **Compare by** to **Task similarity**, enable **E** under **Evidence filters → Evidence grade**, then expand **Grade E · Layout references**. For example, filter by the 2017 gear to inspect how a robot holds one. The visible holder may tell you where a gear fits even if no source shows the pickup. Select the robot name for the complete evidence or follow its source link.
+Choose an intake project and open **Research**. Set **Compare by** to **Task similarity**, enable **E** under **Evidence filters → Mechanism grade**, then expand **Grade E · Layout references**. For example, filter by the 2017 gear to inspect how a robot holds one. The visible holder may tell you where a gear fits even if no source shows the pickup. Select the robot name for the complete evidence or follow its source link.
 
 These references respect year, type and piece filters. They appear separately from scores and disappear in metric searches. The intake view can include guides, storage and transfer paths. Drive can include chassis packaging. These extra layouts supply no comparable task fields and cannot supply hardware values. A mechanism with a documented task can also appear in the usual comparison when it has a matching field. The default still selects grades A–C.
 
@@ -29,9 +47,9 @@ Hover over a field, tab to it or tap it for a short explanation. Press Escape to
 
 Each family button loads the corresponding [example request](fit/). Export before switching or resetting. The default cutoff of 2026 excludes 2026 itself. Clear the cutoff to include every season. Choose evidence grades explicitly to include D or E. The grade describes the mechanism's documented operation. Each number still needs its own source and interpretation.
 
-- **Task similarity** compares one handled piece at a time. Enter categories such as shape and material, dimensions in mm, mass in kg and motion targets. Open **More task fields** for fields outside the preset. Categories match exactly ignoring case. Require a shared category or one numeric value inside tolerance. A missing field scores zero. Ranges earn half credit. See [ranking and evidence caveats](fit/README.md). Evidence basis requires at least one comparable field from that basis.
-- **Metric search** spans families. Select a [metric](../README.md#search-dimensions-and-units), enter a target and an absolute tolerance in the displayed unit. Starting numbers illustrate available records. Change them to your requirement. The evidence basis restricts observations. Design type and game piece filter records. No results can mean no usable readings under those filters. Launch speed, for example, can be unknown even with cited range evidence.
-- **Joint requirements** use optional companion fields for launch distance, angle and speed or lift travel and time. Blank companions are ignored. A target of 50° ±5° represents 45–55°. Review near, partial, outside and context-only results. Each metric uses its nearest observation. An isolated bound only supports endpoint comparison. Overlapping a documented interval cannot verify interior performance. A missing companion can leave a partial lead. Joint rows need at least one observed criterion. They may combine separate trials, so check the revision and conditions. For explicit trajectory constraints such as release height and a speed cap, see the [motion CLI](motion.md).
+- **Task similarity** compares one handled piece at a time. Enter categories such as shape and material, dimensions in mm, mass in kg and motion targets. Open **More task fields** for fields outside the preset. Categories match exactly ignoring case. Require a shared category or one numeric value inside tolerance. A missing field scores zero. Ranges earn half credit. See [ranking and evidence caveats](fit/README.md). **Source** requires at least one comparable field from that source.
+- **Metric search** spans families. Select a [metric](../README.md#search-dimensions-and-units), enter a target and an absolute tolerance in the displayed unit. Starting numbers illustrate available records. Change them to your requirement. **Source** restricts observations. Design type and game piece filter records. No results can mean no usable readings under those filters. Launch speed, for example, can be unknown even with cited range evidence.
+- **Joint requirements** use optional companion fields for launch distance, angle and speed or lift travel and time. Blank companions are ignored. A target of 50° ±5° represents 45–55°. Review near, partial, outside and context-only results. Each metric uses its nearest observation. An isolated bound only supports endpoint comparison. Overlapping a documented interval cannot verify interior performance. A missing companion can leave a partial lead. Joint rows need a value for at least one criterion. They may combine separate trials, so check the revision and conditions. For explicit trajectory constraints such as release height and a speed cap, see the [motion CLI](motion.md).
 - **Compare** keeps up to three pins while filters change. Compare targets, selected-case calculations and cited readings with units and signed differences. Use **Adopt** to set a task target from a single known value. On drive and intake examples, **Try** applies a compatible wheel or roller diameter divided by two, or a motor-to-output ratio. A sweep edit changes all cases that share that input. Multiple candidate readings, isolated bounds and other shaft types are excluded from this action. Verify whether an effective calibration diameter represents the physical part.
 - **Prototype** the limiting case. Check repeatability, current limits, voltage, load, timing and required clearance. First-order predictions do not prove safety, performance, legality or suitability for competition.
 
@@ -109,7 +127,7 @@ Sensitivity ranks one factor at a time with others nominal. Failure status comes
 
 ## Historical checks
 
-**Check models** shows paired observations for the selected family. Roller angular speed and drive speed searches select their own family here. Before year, grades, evidence basis, piece and design type constrain the checks. The search result limit applies to ranked cards. A family without an eligible case shows its evidence gap.
+**Check models** shows paired observations for the selected family. Roller angular speed and drive speed searches select their own family here. Before year, grades, source, piece and design type constrain the checks. The search result limit applies to ranked cards. A family without an eligible case shows its evidence gap.
 
 Under **Help**, **Intake calibration** opens **Check models** and sets the roller angular speed band to 175 ± 5 rad/s and clears companion bands. It preserves the model, pins and other filters. Use **Try ±2.5** to halve the margin or **Edit target** to enter a new band. The matching search card links back to the historical check. Open **Trial values and model inputs** to see which observations crossed the threshold. Saved studies retain the search inputs and recompute counts on load.
 
@@ -117,7 +135,7 @@ A fit uses earlier windows only. The bars compare later observations with raw an
 
 ## CAD geometry
 
-Choose **CAD x**, **CAD y** or **CAD z** under **Compare by**. Add optional axes to compare one selected part in one pose. The best matching group shares a file hash, member, locator and frame. The comparison never rotates the part to fit a target. A missing axis stays unknown. Clear **Before year** for all seasons and include D and E for design leads. Set **Evidence basis** to **Inference** to isolate calculated and inferred readings.
+Choose **CAD x**, **CAD y** or **CAD z** under **Compare by**. Add optional axes to compare one selected part in one pose. The best matching group shares a file hash, member, locator and frame. The comparison never rotates the part to fit a target. A missing axis stays unknown. Clear **Before year** for all seasons and include D and E for design leads. Set **Source** to **Inference** to isolate calculated and inferred readings.
 
 The X × Y × Z line summarizes the selected geometry when all three axes are known. Expand **CAD source and method** to check whether the number comes from a solid, visualization mesh or nominal label. Match the file hash and selection before [replaying a measurement](cad-geometry.md). A static pose cannot establish travel, collision clearance through a sweep, loaded dimensions or manufacturing tolerances.
 

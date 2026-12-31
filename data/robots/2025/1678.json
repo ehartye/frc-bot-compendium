@@ -584,15 +584,18 @@
         "metrics": [
           {
             "id": "drive-gear-spec",
-            "fact": 4
+            "fact": 4,
+            "evidence": "command"
           },
           {
             "id": "wheel-diameter",
-            "fact": 5
+            "fact": 5,
+            "evidence": "command"
           },
           {
             "id": "output-reduction",
-            "fact": 6
+            "fact": 6,
+            "evidence": "command"
           },
           {
             "id": "cad-x",
@@ -2273,11 +2276,13 @@
         "metrics": [
           {
             "id": "climb-time",
-            "fact": 3
+            "fact": 3,
+            "evidence": "estimate"
           },
           {
             "id": "climb-time",
-            "fact": 4
+            "fact": 4,
+            "evidence": "estimate"
           },
           {
             "id": "gear-ratio",

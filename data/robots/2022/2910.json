@@ -886,7 +886,8 @@
           },
           {
             "id": "output-reduction",
-            "fact": 7
+            "fact": 7,
+            "evidence": "command"
           },
           {
             "id": "angular-free-speed",
@@ -894,7 +895,8 @@
           },
           {
             "id": "output-reduction",
-            "fact": 9
+            "fact": 9,
+            "evidence": "command"
           },
           {
             "id": "output-free-rpm",
@@ -1051,11 +1053,13 @@
         "metrics": [
           {
             "id": "climb-time",
-            "fact": 4
+            "fact": 4,
+            "evidence": "reported"
           },
           {
             "id": "output-reduction",
-            "fact": 5
+            "fact": 5,
+            "evidence": "command"
           },
           {
             "id": "cable-free-speed",

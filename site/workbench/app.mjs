@@ -10,7 +10,7 @@ import {exampleBounds,factors,exampleProject,synthesis,descending,rejectionGroup
 import {guidance,outputs,explain} from "./help.mjs";
 import {describe,fields,goals,installTips,tolerance} from "./tips.mjs";
 import {criteria,compareTrade} from "./trade.mjs";
-import {checks, bandCounts, restore, ranked, compare, matchMetrics, metricMatch, defaultTolerance, hardware, siblings, bands, spans, exampleQueries, exampleFilters} from "./state.mjs";
+import {checks, bandCounts, restore, ranked, compare, matchMetrics, metricMatch, defaultTolerance, hardware, siblings, bands, spans, exampleQueries, exampleFilters, evidenceLabels, evidenceOf} from "./state.mjs";
 import {calculate, mountPhysics} from "../physics.mjs";
 
 const $ = id => document.getElementById(id);
@@ -23,7 +23,9 @@ const names = {
   drive_m_s:"Drive (m/s)", travel_deg:"Travel (°)", climb_s:"Climb (s)", opening_mm:"Opening (mm)"
 };
 const label = key => names[key] ?? words(key).replace(/^./, c=>c.toUpperCase()).replace(/ mm$/, " (mm)");
-const basis = {team:"Team report", observer:"Observer report", inference:"Inference", record:"Record"};
+const basis = {team:"Team source", observer:"Observer", inference:"Inference", record:"Record"};
+// The archive's "Reported" category also includes specs and estimates.
+const metricNote = key => db.metrics[key].note.replace(/^Reported · (Reported )?/,"");
 const display = v => Array.isArray(v) ? v.map(display).join(typeof v[0] === "number" ? "–" : " / ") :
   typeof v === "number" ? fmt(v) : v;
 let db, state, robot, journalPanel, projects;
@@ -68,6 +70,7 @@ function saveStudy(primaryOnly) {
   const filters = {...state.filters};
   if (primaryOnly) {
     delete filters.targets;
+    delete filters.evidence;
     if (filters.metric?.startsWith("cad-")) delete filters.extra;
   }
   download({...state,filters,refs,results:calculate(state.scenario)},primaryOnly ? "workbench-primary" : "workbench");
@@ -348,7 +351,7 @@ function controls() {
   root.replaceChildren();
   const metric = f.metric;
   const opts = Object.entries(db.metrics).sort().map(([k,m])=>
-    [k,metricName(k)+" ("+m.unit+")"+(m.category ? " · "+m.category : "")]);
+    [k,metricName(k)+" ("+m.unit+")"+(m.category && m.category!=="Reported" ? " · "+m.category : "")]);
   select(root,"Compare by",[["","Task similarity · "+s.mechanism],...opts],metric,k=>{
     const f = state.filters;
     for (const key of ["metric","target","margin","extra"]) delete f[key];
@@ -356,7 +359,7 @@ function controls() {
       const first = db.rows.flatMap(r=>r.observations[k] ?? [])[0];
       const target = first?.value_si_or_deg ?? 1;
       Object.assign(f,{metric:k,target,margin:Number(fmt(defaultTolerance(target)))});
-    }
+    } else delete f.evidence;
     controls();
     results();
   });
@@ -367,7 +370,7 @@ function controls() {
     const unit = db.metrics[metric].unit;
     const pair = el(root,"div",null,"wb-pair");
     describe(field(pair,"Target ("+unit+")",f.target,(copy,v)=>copy.filters.target=v),
-      "The "+metricName(metric)+" you want to find in past robots. "+db.metrics[metric].note);
+      "The "+metricName(metric)+" you want to find in past robots. "+metricNote(metric));
     field(pair,"± ("+unit+")",f.margin,(copy,v)=>copy.filters.margin=v);
     for (const key of siblings(metric)) {
       const row = el(root,"div",null,"wb-pair");
@@ -380,18 +383,23 @@ function controls() {
       const margin = field(row,"± ("+unit+")",f.extra?.[key]?.margin ?? 0,({filters},v)=>{
         if (filters.extra?.[key]) filters.extra[key].margin = v;
       });
-      describe(target,"Also compare "+metricName(key)+". Leave blank to skip this measurement. "+db.metrics[key].note);
+      describe(target,"Also compare "+metricName(key)+". Leave blank to skip this measurement. "+metricNote(key));
       margin.disabled = !target.value;
       target.addEventListener("input",()=>{ margin.disabled = !target.value; });
     }
-    el(root,"p",metric+" · Across all families. Starting values use an archive example where available. "+db.metrics[metric].note);
-  } else taskSearch(root,s,f);
+    el(root,"p",metric+" · Across all families. Starting values use an archive example where available. "+metricNote(metric));
+  } else {
+    el(root,"p","Task similarity compares requirements. Choose a metric under Compare by to find observed results, commands or estimates.");
+    taskSearch(root,s,f);
+  }
   el(root,"h3","Evidence filters");
+  if (metric) select(root,"Value evidence",[["","All values"],...Object.entries(evidenceLabels)],f.evidence,
+    v=>update(null,copy=>put(copy.filters,"evidence",v)));
   const scope = el(root,"div",null,"wb-pair");
   field(scope,"Before year",s.before,(copy,v)=>put(copy.scenario,"before",v)).placeholder = "All";
   field(scope,"Show up to",s.limit,(copy,v)=>put(copy.scenario,"limit",v)).placeholder = "5";
   const grades = el(root,"fieldset");
-  el(grades,"legend","Evidence grade");
+  el(grades,"legend","Mechanism grade");
   for (const g of "ABCDE") {
     const wrap = el(grades,"label");
     const check = el(wrap,"input");
@@ -408,11 +416,12 @@ function controls() {
     };
   }
   const options = key => [...new Set(db.rows.flatMap(r=>r[key+"s"]))].sort().map(k=>[k,words(k)]);
-  for (const [key,title,choices] of [["basis","Evidence basis",Object.entries(basis)],["piece","Game piece",options("piece")],["type","Design type",options("type")]]) {
+  for (const [key,title,choices] of [["basis","Source",Object.entries(basis)],["piece","Game piece",options("piece")],["type","Design type",options("type")]]) {
     select(root,title,[["","Any"],...choices],f[key],v=>update(null,copy=>put(copy.filters,key,v)));
   }
-  link(root,"Edit requirements in Define","#define");
-  button(root,"Clear filters",()=>{
+  const actions=el(root,"div",null,"wb-row");
+  link(actions,"Edit requirements in Define","#define");
+  button(actions,"Clear filters",()=>{
     const next=structuredClone(state);
     next.filters={};
     delete next.scenario.tolerances;
@@ -489,7 +498,7 @@ function title(parent,row) {
   el(head,"span",row.team,"bumper");
   const info = el(head,"div");
   link(info,row.season+" · "+row.name,"../"+row.season+"/"+row.team+"/#"+row.id.split("/")[1]);
-  el(info,"div","Grade "+row.grade+" · "+(row.pieces.join(", ") || "No piece listed"),"muted");
+  el(info,"div","Mechanism grade "+row.grade+" · "+(row.pieces.join(", ") || "No piece listed"),"muted");
   return head;
 }
 function togglePin(row) {
@@ -503,16 +512,17 @@ function evidence(parent,row) {
   el(details,"summary","Grade "+row.grade+" · Check sources");
   cite(el(details,"p",row.reason),row.sources);
 }
+function valueLabel(parent,o) {
+  const key = evidenceOf(o);
+  el(parent,"span",evidenceLabels[key],"wb-evidence "+key);
+}
 function observation(parent,o,unit,band,row) {
-  const measured = /95-time|peak-torque-current/.test(o.metric);
   const cad = o.fact.cad;
   const kind = db.metrics[o.metric]?.category;
-  const category = cad ? "CAD inference" :
-    kind && kind !== "Reported" ? kind+" · "+basis[o.fact.basis] :
-    o.fact.basis === "inference" ? "Calculated or inferred" :
-    measured ? "Measured · "+basis[o.fact.basis] : basis[o.fact.basis];
+  const category = cad ? "CAD inference" : (kind && kind !== "Reported" ? kind+" · " : "")+basis[o.fact.basis];
   const line = el(parent,"p");
-  el(line,"strong",category+" · "+(o.approximate ? "≈ " : "")+fmt(o.value_si_or_deg)+" "+unit+
+  valueLabel(line,o);
+  el(line,"strong",(o.approximate ? "≈ " : "")+fmt(o.value_si_or_deg)+" "+unit+
     (o.endpoint_or_bound ? " · bound" : ""));
   if (band) {
     const delta = o.value_si_or_deg-band.target;
@@ -520,6 +530,7 @@ function observation(parent,o,unit,band,row) {
     el(line,"span"," · Δ "+(delta>0?"+":"")+fmt(delta)+" "+unit+" · "+(near?"inside":"outside"),near?"within":"outside");
   }
   el(line,"br");
+  el(line,"small",category);
   line.append(o.fact.text);
   cite(line,o.fact.sources);
   if (cad) {
@@ -551,7 +562,7 @@ function historicalChecks() {
   $("check-scope").textContent = "Design · "+s.mechanism+" / Archive check · "+label(kind)+" · Grades "+grades.join(", ")+
     (s.before ? " · Before "+s.before : " · All seasons")+" · "+gap;
   if (kind!==s.mechanism) button(root,"Return to "+s.mechanism+" task search",()=>{
-    for (const k of ["metric","target","margin","extra"]) delete f[k];
+    for (const k of ["metric","target","margin","extra","evidence"]) delete f[k];
     controls();
     results();
     jumpTo($("checks"));
@@ -643,8 +654,8 @@ function results() {
   const {scenario:s,filters:f,pins} = state;
   const combined = f.metric?.startsWith("cad-") && bands(f).length>1;
   const custom=Object.keys(f.targets??{}).length>0;
-  $("cad-handoff").hidden = !combined && !custom;
-  $("handoff-note").textContent="Export study keeps your full search. The Agent FRC copy uses "+[custom&&"the requirements from Define",combined&&"only the primary CAD axis"].filter(Boolean).join(" and ")+". Set Before year in Research for handoff.";
+  $("cad-handoff").hidden = !combined && !custom && !f.evidence;
+  $("handoff-note").textContent="Export study keeps your full search. The Agent FRC copy uses "+[custom&&"the requirements from Define",combined&&"only the primary CAD axis",f.evidence&&"all value evidence (including commands and estimates)"].filter(Boolean).join(" and ")+". Set Before year in Research for handoff.";
   const root = $("results");
   root.replaceChildren();
   const task=searchTask(s,f);
@@ -653,7 +664,10 @@ function results() {
   const references = layouts(state,db);
   $("summary").textContent = matches.length ? "Showing "+shown.length+" of "+matches.length+" references · "+pins.length+" pinned" :
     references.length ? "No ranked matches. Layout references are available below." :
-    "No matching evidence. Try all seasons, remove a filter or widen the tolerance.";
+    f.evidence ? "No matching values under “"+evidenceLabels[f.evidence]+"”. Try All values or change the metric." :
+    "No matching evidence. Try all seasons or remove a filter.";
+  if (f.evidence && matches.length) $("summary").textContent+=" · "+evidenceLabels[f.evidence];
+  if (f.metric) el(root,"p","Observed comes from logs or video. Reported results describe what a source says happened. Commands and estimates don’t prove performance. Grades cover the whole mechanism.");
   if (references.length) {
     const box = el(root,"details",null,"sheet");
     el(box,"summary","Grade E · Layout references ("+references.length+")");
@@ -668,7 +682,7 @@ function results() {
   if (matches.length) {
     el(root,"p",f.metric?.startsWith("cad-") ?
       "Geometry leads only. Axis targets use one component and pose per reference. Inspect the frame and scale before checking physical fit." :
-      f.metric ? "Each metric uses its nearest sample. More near values rank first in each group, then smaller gaps. Endpoints and intervals cannot verify performance between samples." :
+      f.metric ? "Near means within tolerance. More near values rank first, then smaller gaps. Bounds leave intermediate values unverified. Check load and video timing." :
       "Similarity rewards matching categories and small differences. Unknowns score zero. Ranges earn half credit. A similar rate may still fall short.","muted");
   }
   for (const hit of shown) {
@@ -691,7 +705,12 @@ function results() {
           (trial.rows.length ? " · gap "+fmt(trial.gap)+" "+unit : ""));
         const ordered = trial.nearest ? [trial.nearest,...trial.rows.filter(o=>o!==trial.nearest)] : trial.rows;
         const more = ordered.length>1 && trial.nearest ? el(card,"details") : null;
-        if (more) el(more,"summary","Other samples ("+(ordered.length-1)+")");
+        if (more) {
+          const kinds = new Set(ordered.slice(1).map(evidenceOf));
+          const hint = kinds.size===1 && kinds.has(evidenceOf(ordered[0])) ? "" :
+            " · "+[...kinds].map(k=>evidenceLabels[k]).join(", ");
+          el(more,"summary","Other samples ("+(ordered.length-1)+")"+hint);
+        }
         for (const [i,o] of ordered.entries()) observation(i && more ? more : card,o,unit,trial.band,trial.band.metric===f.metric ? row : null);
         if (more) card.append(more);
       }
@@ -822,7 +841,7 @@ function comparison() {
     }
   }
   const jointCAD = f.metric?.startsWith("cad-") && bands(f).length>1;
-  const pinned = jointCAD ? rows.map(row=>matchMetrics(row,{...f,basis:undefined})) : [];
+  const pinned = jointCAD ? rows.map(row=>matchMetrics(row,{...f,basis:undefined,evidence:undefined})) : [];
   for (const band of bands(f)) {
     const tr = el(body,"tr");
     const unit = db.metrics[band.metric].unit;
@@ -1469,7 +1488,9 @@ function precedents(host,row,lead) {
   el(host,"p","Task lead · "+hit.known+"/"+Object.keys(state.scenario.task).length+" fields known. Hardware and performance unverified.");
   title(host,hit.row);
   if (near) {
-    el(host,"small",metricName(key)+" · nearest observation "+fmt(near.o.value_si_or_deg)+" · calculated target "+fmt(target)+" "+db.metrics[key].unit+" · verify bounds and conditions");
+    const line=el(host,"small");
+    valueLabel(line,near.o);
+    line.append(metricName(key)+" · nearest value "+fmt(near.o.value_si_or_deg)+" · calculated target "+fmt(target)+" "+db.metrics[key].unit+" · verify bounds and conditions");
     el(host,"small",(near.o.endpoint_or_bound?"Bound · ":"")+basis[near.o.fact.basis]+" · "+near.o.fact.text);
     cite(host,near.o.fact.sources);
   }

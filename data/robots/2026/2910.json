@@ -717,7 +717,8 @@
           },
           {
             "id": "output-reduction",
-            "fact": 9
+            "fact": 9,
+            "evidence": "command"
           }
         ]
       }
@@ -1235,7 +1236,8 @@
         "metrics": [
           {
             "id": "feed-rate",
-            "fact": 13
+            "fact": 13,
+            "evidence": "reported"
           }
         ]
       }
@@ -1552,11 +1554,13 @@
         "metrics": [
           {
             "id": "shot-rate",
-            "fact": 2
+            "fact": 2,
+            "evidence": "reported"
           },
           {
             "id": "spinup-time",
-            "fact": 14
+            "fact": 14,
+            "evidence": "estimate"
           },
           {
             "id": "output-reduction",
@@ -1568,7 +1572,8 @@
           },
           {
             "id": "output-reduction",
-            "fact": 17
+            "fact": 17,
+            "evidence": "command"
           }
         ]
       }

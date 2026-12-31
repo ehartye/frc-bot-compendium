@@ -46,7 +46,7 @@ def catalog(examples, seasons):
         grade = evidence.get("grade")
         observations = {}
         for mode in motion.FIELDS:
-            for key, values in motion.measurements(e, mode).items():
+            for key, values in motion.measurements(e, mode, include_evidence=True).items():
                 if mode == "launch" and "deliver" not in e["functions"] and not (
                         "position" in e["functions"] and key == "shot-distance"):
                     continue

@@ -775,11 +775,13 @@
           },
           {
             "id": "output-reduction",
-            "fact": 8
+            "fact": 8,
+            "evidence": "command"
           },
           {
             "id": "wheel-diameter",
-            "fact": 9
+            "fact": 9,
+            "evidence": "command"
           },
           {
             "id": "free-speed",
@@ -1467,11 +1469,13 @@
         "metrics": [
           {
             "id": "shot-distance-min",
-            "fact": 13
+            "fact": 13,
+            "evidence": "command"
           },
           {
             "id": "shot-distance-max",
-            "fact": 14
+            "fact": 14,
+            "evidence": "command"
           },
           {
             "id": "angle-travel",
@@ -1479,11 +1483,13 @@
           },
           {
             "id": "shooter-speed-min",
-            "fact": 15
+            "fact": 15,
+            "evidence": "command"
           },
           {
             "id": "shooter-speed-max",
-            "fact": 16
+            "fact": 16,
+            "evidence": "command"
           }
         ]
       }
@@ -1813,7 +1819,8 @@
         "metrics": [
           {
             "id": "climb-time",
-            "fact": 9
+            "fact": 9,
+            "evidence": "reported"
           }
         ]
       }

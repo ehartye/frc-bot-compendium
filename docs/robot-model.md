@@ -111,6 +111,10 @@ These tags are editorial interpretations. Read the linked facts to distinguish a
 
 `metrics` entries such as `{"id":"pickup-rotation","fact":0}` point to one numeric fact with a unit. Read its text for bounds, test conditions, estimates and whether the number is theoretical. For all engineering fields, indexes start at zero within the same mechanism's `facts`. In exported examples use `[c for c in example["claims"] if c["part"] == "fact"]` to resolve them to statements, bases and source URLs. Check references after reordering or editing facts.
 
+For metrics with several possible origins, review the cited fact and add an optional `evidence` field to its metric entry. For example, Team 341’s 2025 drivebase has `{"id":"drive-speed","fact":6,"evidence":"reported"}` for a battery test. Its nominal maximum has no label and appears as Unverified. Use `reported` only for a team outcome, `command` for a setting or calibration, and `estimate` for an explicit estimate or model. Leave ambiguous claims untagged. Review both endpoints of a range. The allowed combinations live in `tools/compendium.py` under `REVIEWABLE_METRICS`.
+
+The workbench derives labels for dedicated command, setting, simulation, CAD and free-speed metrics. Only an observer fact from a playback or supported telemetry metric can receive `observed`. Recheck the [value evidence](workbench.md#read-the-evidence-for-a-number) when editing a fact. Run `python tools/compendium.py check` to validate the assignments.
+
 ### Evidence grades
 
 `evidence` records a `grade`, a nonempty `reason` and supporting `facts` indexes. Grade only the documented mechanism and version. Separate later experiments from competition results. A robot's ranking or an available CAD file cannot establish reliability.
