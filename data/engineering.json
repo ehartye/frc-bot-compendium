@@ -147,6 +147,8 @@
     "possession-clear-delay": "Sustained sensor condition required to clear possession. Verify reset logic and sample period.",
     "vision-speed-limit": "Robot translation speed cutoff for accepting vision updates. Check frame and startup exceptions.",
     "pickups-per-match": "Reported average pieces picked up per match. Check sample and repeat handling. This does not establish throughput.",
+    "playback-turn-time": "Playback time from the first visible chassis rotation to the stated orientation landmark. Check camera motion, retiming and turn arc.",
+    "retraction-force": "Reported actuator retraction force. Verify pressure and number of cylinders. Hook load depends on linkage geometry.",
     "alignment-tolerance": "Controller position tolerance. Match the axis or radial distance, frame and stage. Actual error requires measurement.",
     "heading-tolerance": "Chassis heading tolerance setting. Check the sign convention and other release conditions. Actual yaw error is unknown.",
     "alignment-dwell": "Required time in the alignment window. Check which axes and mechanisms restart the timer. Approach time is excluded.",

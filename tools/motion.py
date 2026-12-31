@@ -65,6 +65,8 @@ CONTROL_METRICS = {
     "possession-clear-delay": ("s", {"s": 1, "ms": .001}),
     "vision-speed-limit": LIMITS["linear-speed-limit"],
     "pickups-per-match": ("pieces/match", {"pieces/match": 1}),
+    "playback-turn-time": ("s", {"s": 1, "ms": .001}),
+    "retraction-force": ("N", {"N": 1, "lbf": 4.4482216152605}),
     "alignment-tolerance": ("m", LENGTH),
     "heading-tolerance": ("deg", {**ANGLE, "rad": 180/math.pi}),
     "alignment-dwell": ("s", {"s": 1, "ms": .001}),
@@ -107,8 +109,8 @@ CONTROL_LABELS = {
     **dict.fromkeys(("shot-window-energy", "shot-flywheel-share", "shot-feeder-share",
                      "shot-hopper-share", "shuttling-energy-increase"), "Reported"),
     "pickups-per-match": "Reported",
-    "shooter-rpm-command": "Command",
-    "joint-angle-command": "Command",
+    **dict.fromkeys(COMMANDS, "Command"),
+    "retraction-force": "Reported",
     "shot-simulation-step": "Simulation",
     **{key: "Simulation" for key in CONTROL_METRICS if key.startswith("simulated-")},
     **dict.fromkeys(("sensor-loop-period", "linear-speed-limit"), "Setting"),
@@ -163,6 +165,7 @@ PERFORMANCE = {
     "roller-speed": ("m/s", {"m/s": 1, "ft/s": .3048}),
     "angle-travel": ("deg", ANGLE),
 }
+CONTROL_LABELS.update({key: "Playback" for key in PERFORMANCE if key.startswith("playback-")})
 FACTORS = {
     **{key: factors for key, (_, factors) in PERFORMANCE.items()},
     **{f"{key}-{end}": PERFORMANCE[key][1]

@@ -504,13 +504,12 @@ function evidence(parent,row) {
   cite(el(details,"p",row.reason),row.sources);
 }
 function observation(parent,o,unit,band,row) {
-  const measured = /playback|95-time|peak-torque-current/.test(o.metric);
+  const measured = /95-time|peak-torque-current/.test(o.metric);
   const cad = o.fact.cad;
-  const category = cad ? "CAD inference" : o.fact.basis === "inference" ? "Calculated or inferred" :
-    db.metrics[o.metric]?.category === "Setting" ? "Setting · "+basis[o.fact.basis] :
-    db.metrics[o.metric]?.category === "Allowance" ? "Allowance · "+basis[o.fact.basis] :
-    db.metrics[o.metric]?.category === "Log criterion" ? "Log criterion · "+basis[o.fact.basis] :
-    db.metrics[o.metric]?.category === "Simulation" ? "Simulation · "+basis[o.fact.basis] :
+  const kind = db.metrics[o.metric]?.category;
+  const category = cad ? "CAD inference" :
+    kind && kind !== "Reported" ? kind+" · "+basis[o.fact.basis] :
+    o.fact.basis === "inference" ? "Calculated or inferred" :
     measured ? "Measured · "+basis[o.fact.basis] : basis[o.fact.basis];
   const line = el(parent,"p");
   el(line,"strong",category+" · "+(o.approximate ? "≈ " : "")+fmt(o.value_si_or_deg)+" "+unit+

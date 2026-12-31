@@ -442,6 +442,8 @@ Use the first ID in each row for `motion performance`. Additional `-min` and `-m
 | `possession-clear-delay` | s | s, ms | Sustained sensor condition required to clear possession. Verify reset logic and sample period. |
 | `vision-speed-limit` | m/s | m/s, ft/s, in/s | Robot translation speed cutoff for accepting vision updates. Check frame and startup exceptions. |
 | `pickups-per-match` | pieces/match | pieces/match | Reported average pieces picked up per match. Check sample and repeat handling. This does not establish throughput. |
+| `playback-turn-time` | s | s, ms | Playback time from the first visible chassis rotation to the stated orientation landmark. Check camera motion, retiming and turn arc. |
+| `retraction-force` | N | N, lbf | Reported actuator retraction force. Verify pressure and number of cylinders. Hook load depends on linkage geometry. |
 | `alignment-tolerance` | m | m, ft, in, cm, mm | Controller position tolerance. Match the axis or radial distance, frame and stage. Actual error requires measurement. |
 | `heading-tolerance` | deg | deg, degrees, rad | Chassis heading tolerance setting. Check the sign convention and other release conditions. Actual yaw error is unknown. |
 | `alignment-dwell` | s | s, ms | Required time in the alignment window. Check which axes and mechanisms restart the timer. Approach time is excluded. |

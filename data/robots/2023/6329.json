@@ -189,6 +189,15 @@
             "s15",
             "s1"
           ]
+        },
+        {
+          "text": "About 0.87 s of playback. In the Shock reveal with the yellow cone the mast pitches forward as the wooden deck tips near 98.90 s and returns upright off the deck around 99.77 s. Allow ±0.13 s for camera movement and leveling. Editing speed is unknown.",
+          "value": 0.87,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "s15"
+          ]
         }
       ],
       "design_types": [
@@ -206,7 +215,13 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-descent-time",
+            "fact": 4
+          }
+        ]
       }
     },
     {

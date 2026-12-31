@@ -268,6 +268,15 @@
           "src": [
             "s9"
           ]
+        },
+        {
+          "text": "About 0.40 s of playback. In Archimedes Q65 the cone starts swinging up from blue 2468’s bumper at 17.18 s and settles between the inclined uprights near 17.58 s. Allow ±0.08 s for rotation of the chassis and partial occlusion. This is the loaded wrist swing.",
+          "value": 0.4,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "s7"
+          ]
         }
       ],
       "design_types": [
@@ -285,7 +294,13 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 4
+          }
+        ]
       }
     },
     {
@@ -341,6 +356,15 @@
           "src": [
             "s7"
           ]
+        },
+        {
+          "text": "About 0.50 s of playback. In Archimedes Q65 blue 2468’s cone carriage starts up the inclined rails around 33.13 s and reaches its high pause near 33.63 s. Allow ±0.10 s for the moving camera and frame choice. Release is excluded.",
+          "value": 0.5,
+          "unit": "s",
+          "basis": "observer",
+          "src": [
+            "s7"
+          ]
         }
       ],
       "design_types": [
@@ -380,7 +404,13 @@
           "facts": [
             3
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-lift-time",
+            "fact": 4
+          }
+        ]
       }
     },
     {

@@ -333,6 +333,24 @@
           "src": [
             "s4"
           ]
+        },
+        {
+          "text": "The team describes the intake roller voltage rising linearly with chassis speed from a minimum of about 6.5 V. Breakpoints, actual terminal voltage and loaded speed are unknown.",
+          "value": 6.5,
+          "unit": "V",
+          "basis": "team",
+          "src": [
+            "s5"
+          ]
+        },
+        {
+          "text": "The team describes a maximum request of about 12 V at the high end of the intake ramp. Supply sag and roller load can alter the result.",
+          "value": 12,
+          "unit": "V",
+          "basis": "team",
+          "src": [
+            "s5"
+          ]
         }
       ],
       "design_types": [
@@ -384,7 +402,17 @@
           "facts": [
             4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "roller-voltage-command",
+            "fact": 5
+          },
+          {
+            "id": "roller-voltage-command",
+            "fact": 6
+          }
+        ]
       }
     },
     {
@@ -770,6 +798,15 @@
           "src": [
             "s5"
           ]
+        },
+        {
+          "text": "About 35° of hood travel from the reported endpoints of roughly 10° and 45° (45 − 10). This span does not establish shot exit angles or speed.",
+          "value": 35,
+          "unit": "deg",
+          "basis": "team",
+          "src": [
+            "s5"
+          ]
         }
       ],
       "design_types": [
@@ -787,7 +824,13 @@
           "facts": [
             5
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "angle-travel",
+            "fact": 6
+          }
+        ]
       }
     },
     {

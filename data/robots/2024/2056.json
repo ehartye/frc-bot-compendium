@@ -975,6 +975,15 @@
           "src": [
             "s6"
           ]
+        },
+        {
+          "text": "The technical binder’s climber section gives about 200 pounds of combined retraction force for the pair of cylinders, interpreted as pounds-force. Pressure, friction and force at the hooks remain unknown.",
+          "value": 200,
+          "unit": "lbf",
+          "basis": "team",
+          "src": [
+            "s3"
+          ]
         }
       ],
       "design_types": [
@@ -1014,7 +1023,13 @@
           "facts": [
             4
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "retraction-force",
+            "fact": 5
+          }
+        ]
       }
     },
     {
