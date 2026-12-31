@@ -12,7 +12,7 @@ The archive covers **336 robots from 161 teams**. Each ranked season starts with
 
 To compare layouts, open the [workbench](https://ehartye.github.io/frc-bot-compendium/workbench/), select a mechanism and go to **Research → Task similarity → Evidence filters**. Include grade E and open **Layout references**. Use the linked pictures to inspect the hardware. A still can show where a roller sits. It cannot establish pickup time or success rate. The workbench keeps these unscored references separate from ranked matches.
 
-The default evidence grades (A–C) return at least one performance value for **334 of 336 robot seasons**. All 334 now have a measurement beyond driving. That includes all 73 robots in the [historical evidence review](docs/historical-evidence.md) and 261 of the [remaining 263](docs/performance-coverage.md). The [latest frame review](docs/performance-coverage.md) added 36 playback intervals for the final 14 robots with only drivetrain measurements.
+The default evidence grades (A–C) return at least one performance value for **334 of 336 robot seasons**. All 334 now have a measurement beyond driving. That includes all 73 robots in the [historical evidence review](docs/historical-evidence.md) and 261 of the [remaining 263](docs/performance-coverage.md). The [review of 373 mechanisms](docs/mechanism-coverage.md) lists new frame timings, team reports and the evidence still missing for individual mechanisms.
 
 In **Research**, choose **playback retract time** and enter **0.60 ± 0.01 s**. Open **Other samples** on [Team 1678’s 2023 intake](data/robots/2023/1678.json) to compare the [cube](https://youtube.com/watch?v=B4irVP8ofzM&t=4s) and [cone](https://youtube.com/watch?v=B4irVP8ofzM&t=11s) folds. The 0.60 s and 0.54 s readings each have a ±0.10 s frame allowance. The difference is too small to establish which piece folds faster.
 
@@ -201,11 +201,12 @@ Start with a rough stroke and time budget, or a shot distance. Agent FRC prelimi
 ```sh
 python tools/discovery.py motion performance shot-rate --target 2 --margin 0.2 --piece cargo
 python tools/discovery.py motion performance position-95-time --target 0.30 --margin 0.03
+python tools/discovery.py motion performance playback-release-time --target 0.24 --margin 0.01
 python tools/discovery.py motion launch --range-m 4 --range-tol-m 0.5 --shape sphere --before 2026
 python tools/discovery.py motion lift --travel-m 1.05 --travel-tol-m 0.05 --time-s 0.4 --time-tol-s 0.05 --before 2026
 ```
 
-The position query finds two arm responses within the requested window and a third that took 0.583 s. See [how to measure motion](docs/measurements.md) for the log replay. Browse [2017–2022](docs/classic-motion.md) and [2023–2026](docs/modern-motion.md) for more examples. Video timing uses playback seconds. Launcher simulations stay outside measured performance search.
+The position query finds two arm responses within the requested window and a third that took 0.583 s. See [how to measure motion](docs/measurements.md) for the log replay. The release query finds two 0.24 s samples on 2024 team 1690’s shooter. The ±0.01 s search margin filters stored values. Each clip has ±0.08 s of frame and perspective uncertainty. Browse [2017–2022](docs/classic-motion.md) and [2023–2026](docs/modern-motion.md) for more examples. Video timing uses playback seconds. Launcher simulations stay outside measured performance search.
 
 Add `--json` for a structured report. See [preliminary design setup, trajectory constraints, lift and performance examples](docs/motion.md). The optional [private CAD and silhouette pilot](docs/similarity.md) retrieved fewer functionally relevant mechanisms than text. Treat shape matches as leads.
 
@@ -399,6 +400,17 @@ Use the first ID in each row for `motion performance`. Additional `-min` and `-m
 | Metric IDs | Query | Source | Reference and interpretation |
 |---|---|---|---|
 | `deploy-time` | s | s, ms | Time to deploy a mechanism to the stated position. |
+| `extension-time` | s | s, ms | Reported stroke time or upper bound. Use lift search to require travel too. |
+| `localization-error` | m | m, ft, in, cm, mm | Reported position error or accuracy allowance. Match pose, reference and error statistic. |
+| `sensor-loop-period` | s | s, ms | Time between sensor processing iterations. Response latency requires a separate test. |
+| `vacuum-ready-time` | s | s, ms | From sensor trigger to sufficient vacuum for transport. |
+| `hopper-capacity` | pieces | pieces, balls, fuel | Stored pieces. Check the configuration and whether the feed path counts. |
+| `odometry-rate` | Hz | Hz | Reported odometry update rate. Check configured versus achieved rate. |
+| `loop-runtime` | s | s, ms | Execution time for one control loop, excluding idle time. |
+| `feed-rate` | pieces/s | pieces/s, balls/s | Reported feed throughput. Scoring rate can differ. |
+| `feed-time` | s | s, ms | Reported transit time. Match the load and path. |
+| `piece-speed` | m/s | m/s, ft/s | Game piece speed at the specified location. |
+| `playback-feed-time` | s | s, ms | Playback seconds between two landmarks on an internal feed path. Track the same part of one piece. |
 | `rotation-time` | s | s, ms | Time to rotate through the stated arc. |
 | `climb-time`, `climb-time-min`, `climb-time-max` | s | s, ms | Reported duration of the climb. |
 | `spinup-time` | s | s, ms | Time to accelerate a wheel to the stated operating speed. |
