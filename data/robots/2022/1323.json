@@ -169,6 +169,15 @@
           "src": [
             "s5"
           ]
+        },
+        {
+          "text": "About 0.734 s of playback. 141.341–142.075 s at 29.97 fps. Red 1323 by the hangar, from first yaw beside the falling blue cargo until the next face after the blue uprights squares to camera. Roughly a third turn into a continuing spin. Allow ±0.1 s for landmark selection. Continuous match footage at apparent regular speed. No independent clock check.",
+          "basis": "observer",
+          "src": [
+            "s5"
+          ],
+          "unit": "s",
+          "value": 0.734
         }
       ],
       "design_types": [
@@ -186,7 +195,13 @@
           "facts": [
             1
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-turn-time",
+            "fact": 2
+          }
+        ]
       }
     },
     {
