@@ -23,6 +23,12 @@
       "url": "https://i.imgur.com/tmYLF9El.jpg",
       "publisher": "Photograph linked from The Blue Alliance",
       "read": "2026-12-19"
+    },
+    "timing1": {
+      "title": "SF2M1 2017 NTX Tournament of Robots",
+      "url": "https://www.youtube.com/watch?v=Z5TmbNvuh4U&t=130s",
+      "publisher": "Spectrum3847",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -66,6 +72,51 @@
             0
           ]
         }
+      }
+    },
+    {
+      "name": "Rope ascent",
+      "type": "rope climber",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The orange wedges and slanted clear panel match the team photo. In the top left view the chassis pitches upward and the light comes on. Use the visible top edge as the bumper starts to rise.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1",
+            "s3"
+          ]
+        },
+        {
+          "text": "About 2.09 s of playback. At 2:12.05 the top edge of the frame starts rising. At 2:14.14 the light comes on. Allow ±0.31 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 2.09,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],

@@ -35,6 +35,12 @@
       "url": "https://www.youtube.com/watch?v=6o6OLYcsFDE",
       "publisher": "Team Titanium Robotics",
       "read": "2026-12-19"
+    },
+    "timing1": {
+      "title": "Q42   FIRST Championship   St  Louis   Darwin Subdivision",
+      "url": "https://www.youtube.com/watch?v=1qYQWPyCoec&t=133s",
+      "publisher": "Darwin Division",
+      "read": "2026-12-30"
     }
   },
   "story": {
@@ -430,6 +436,50 @@
             0
           ]
         }
+      }
+    },
+    {
+      "name": "Rope ascent",
+      "type": "rope climber",
+      "does": [
+        "endgame"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The fuel-filled frame with green lights is last to rise on red. Watch the near bumper pitch up, then rotate around the rope.",
+          "basis": "observer",
+          "src": [
+            "timing1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 4.3 s of playback. At 2:15.52 the bumper starts rising. At 2:19.82 the upward motion stops. Allow ±0.33 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "timing1"
+          ],
+          "value": 4.3,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Footage shows the action in one continuous view. Playback rate and repeatability remain unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-climb-time",
+            "fact": 1
+          }
+        ]
       }
     }
   ],
