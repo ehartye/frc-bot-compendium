@@ -47,6 +47,12 @@
       "url": "https://www.youtube.com/watch?v=IWlHJCjMaaY&t=4s",
       "publisher": "FRC 5254: HYPE",
       "read": "2026-12-30"
+    },
+    "motion1": {
+      "title": "SF1M1 - 2016 Indiana Robotics Invitational",
+      "url": "https://www.youtube.com/watch?v=IWlHJCjMaaY&t=11s",
+      "publisher": "FRC 5254: HYPE",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -160,6 +166,52 @@
           {
             "id": "playback-crossing-time",
             "fact": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "Boulder launch",
+      "type": "swinging launcher",
+      "does": [
+        "deliver"
+      ],
+      "pieces": [
+        "boulder"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The nearer white and gold 118 machine fires beside the tower. Follow the boulder above the red bumper, distinct from the silver 2056 frame behind it.",
+          "basis": "observer",
+          "src": [
+            "motion1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.13 s of playback. At 0:13.25 the ball starts rising above the white body. At 0:13.38 the ball clears the throwing arm. Allow ±0.07 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "motion1"
+          ],
+          "value": 0.13,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match video shows the motion in a continuous view. Playback rate and repeatability are unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-release-time",
+            "fact": 1
           }
         ]
       }

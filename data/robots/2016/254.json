@@ -35,6 +35,12 @@
       "url": "https://www.youtube.com/watch?v=MdWC2Th7_hA&t=0s",
       "publisher": "FRC Team 1519 Mechanical Mayhem",
       "read": "2026-12-30"
+    },
+    "motion1": {
+      "title": "2016 FRC Championship, Newton Division, Qual 111",
+      "url": "https://www.youtube.com/watch?v=MdWC2Th7_hA&t=2s",
+      "publisher": "FRC Team 1519 Mechanical Mayhem",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -214,6 +220,50 @@
         "metrics": [
           {
             "id": "playback-crossing-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Upper assembly stow",
+      "type": "illuminated folding assembly",
+      "does": [
+        "position"
+      ],
+      "pieces": [],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "The green light above the red 254 bumper drops into the blue chassis as it reverses along the far wall. Use the light as a marker for the moving assembly.",
+          "basis": "observer",
+          "src": [
+            "motion1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.53 s of playback. At 0:04.34 the light begins dropping toward the bumper. At 0:04.87 the light settles at deck height. Allow ±0.11 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "motion1"
+          ],
+          "value": 0.53,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match video shows the motion in a continuous view. Playback rate and repeatability are unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-retract-time",
             "fact": 1
           }
         ]

@@ -29,6 +29,12 @@
       "url": "https://www.youtube.com/watch?v=Dbi-ustBNXA&t=4s",
       "publisher": "FRC 5254: HYPE",
       "read": "2026-12-30"
+    },
+    "motion1": {
+      "title": "QM77 - 2016 Indiana Robotics Invitational",
+      "url": "https://www.youtube.com/watch?v=Dbi-ustBNXA&t=3s",
+      "publisher": "FRC 5254: HYPE",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -120,6 +126,52 @@
         "metrics": [
           {
             "id": "playback-crossing-time",
+            "fact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Loaded arm stow",
+      "type": "loaded folding arm",
+      "does": [
+        "position"
+      ],
+      "pieces": [
+        "boulder"
+      ],
+      "serves": [],
+      "design_types": [],
+      "facts": [
+        {
+          "text": "Follow the green-lit linkage on the near red starter before it drives under the low bar. The boulder stays at its outer end.",
+          "basis": "observer",
+          "src": [
+            "motion1",
+            "s1"
+          ]
+        },
+        {
+          "text": "About 0.33 s of playback. At 0:05.34 the inclined link starts dropping. At 0:05.67 the link lies flat along the chassis. Allow ±0.08 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "motion1"
+          ],
+          "value": 0.33,
+          "unit": "s"
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "C",
+          "facts": [
+            0
+          ],
+          "reason": "Match video shows the motion in a continuous view. Playback rate and repeatability are unverified."
+        },
+        "metrics": [
+          {
+            "id": "playback-retract-time",
             "fact": 1
           }
         ]
