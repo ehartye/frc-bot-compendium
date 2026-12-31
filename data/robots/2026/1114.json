@@ -185,6 +185,18 @@
       "title": "TunerConstants.java L84-L95 (2026-Simbot-Tim)",
       "publisher": "Simbotics",
       "read": "2026-12-29"
+    },
+    "stroke1": {
+      "title": "1114 Simbotics | Behind the Bumpers | FRC REBUILT Robot · Roller elevator and drum shooter",
+      "url": "https://www.youtube.com/watch?v=ksvuenS2gGY&t=315s",
+      "publisher": "FUN Robotics Network",
+      "read": "2026-12-31"
+    },
+    "stroke2": {
+      "title": "1114 Simbotics | Behind the Bumpers | FRC REBUILT Robot · Roller elevator and drum shooter",
+      "url": "https://www.youtube.com/watch?v=ksvuenS2gGY&t=315s",
+      "publisher": "FUN Robotics Network",
+      "read": "2026-12-31"
     }
   },
   "story": {
@@ -581,6 +593,24 @@
           "src": [
             "s16"
           ]
+        },
+        {
+          "text": "About 0.24 s of playback. Watch the volley from red 1114 just right of the foreground display. Count side-by-side balls as one group. At 5:17.03 the center of a single rising ball crosses the horizontal field rail. At 5:17.27 the next visible pair crosses the same rail. Allow ±0.06 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke1"
+          ],
+          "value": 0.24,
+          "unit": "s"
+        },
+        {
+          "text": "About 0.06 s of playback. In the same red 1114 volley, overlapping balls limit the timing to visible groups. At 5:17.27 the side-by-side pair rises past the rail beside the display. At 5:17.33 the next visible ball center rises past that rail. Allow ±0.05 s for frame choice and perspective.",
+          "basis": "observer",
+          "src": [
+            "stroke2"
+          ],
+          "value": 0.06,
+          "unit": "s"
         }
       ],
       "cost": [
@@ -613,7 +643,17 @@
           "facts": [
             2
           ]
-        }
+        },
+        "metrics": [
+          {
+            "id": "playback-shot-group-gap",
+            "fact": 5
+          },
+          {
+            "id": "playback-shot-group-gap",
+            "fact": 6
+          }
+        ]
       }
     },
     {

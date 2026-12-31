@@ -120,6 +120,11 @@ class ArchetypeSearchTest(unittest.TestCase):
         gap_metrics = archetypes._extract_metrics(gap_rec, ["A", "B", "C"])
         self.assertTrue(any(e.get("source_metric") == "playback-shot-gap" for e in gap_metrics["throughput_per_s"]))
 
+    def test_group_spacing_cannot_establish_ball_throughput(self):
+        robot = next(r for r in compendium.robots().values() if r["id"] == "2026-1114")
+        metrics = archetypes._extract_metrics(robot, ["A", "B", "C"])
+        self.assertNotIn("throughput_per_s", metrics)
+
     def test_proposal_co_packaging_statuses(self):
         """Checks supported_single_robot, split_across_robots (Frankenstein), exceeds_historical_band, and unseen elements."""
         rep = archetypes.report({

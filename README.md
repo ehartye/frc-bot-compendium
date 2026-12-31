@@ -12,7 +12,9 @@ The archive covers **336 robots from 161 teams**. Each ranked season starts with
 
 To compare layouts, open the [workbench](https://ehartye.github.io/frc-bot-compendium/workbench/), select a mechanism and go to **Research → Task similarity → Evidence filters**. Include grade E and open **Layout references**. Use the linked pictures to inspect the hardware. A still can show where a roller sits. It cannot establish pickup time or success rate. The workbench keeps these unscored references separate from ranked matches.
 
-The default evidence grades (A–C) return at least one performance value for **334 of 336 robot seasons**. That includes all 73 robots in the [historical evidence review](docs/historical-evidence.md) and 261 of the [remaining 263](docs/performance-coverage.md). The [follow-up review](docs/performance-coverage.md) added 73 playback intervals for the 50 robots whose first measurements covered driving alone. All 50 now have a timed mechanism action alongside the drive measurement.
+The default evidence grades (A–C) return at least one performance value for **334 of 336 robot seasons**. All 334 now have a measurement beyond driving. That includes all 73 robots in the [historical evidence review](docs/historical-evidence.md) and 261 of the [remaining 263](docs/performance-coverage.md). The [latest frame review](docs/performance-coverage.md) added 36 playback intervals for the final 14 robots with only drivetrain measurements.
+
+In **Research**, choose **playback retract time** and enter **0.60 ± 0.01 s**. Open **Other samples** on [Team 1678’s 2023 intake](data/robots/2023/1678.json) to compare the [cube](https://youtube.com/watch?v=B4irVP8ofzM&t=4s) and [cone](https://youtube.com/watch?v=B4irVP8ofzM&t=11s) folds. The 0.60 s and 0.54 s readings each have a ±0.10 s frame allowance. The difference is too small to establish which piece folds faster.
 
 For a stacker example, choose **Research → playback lift time** and enter **0.80 ± 0.01 s**. Open **Other samples** for [Team 1678 in 2015](data/robots/2015/1678.json). With one, two and three totes beneath the container, the visible lifts took about 0.80, 0.80 and 0.81 seconds of playback. The search margin selects nearby samples. Each reading has a separate ±0.14 s frame allowance, so the footage cannot resolve a one-hundredth-second difference.
 
@@ -413,6 +415,7 @@ Use the first ID in each row for `motion performance`. Additional `-min` and `-m
 | `playback-crossing-time` | s | s, ms | Playback seconds from first visible chassis pitch on an obstacle through return to level beyond it in one shot. Match obstacle and direction. |
 | `playback-line-time` | s | s, ms | Playback seconds between leading and trailing bumper edges passing the same fixed line in one straight run. Match headings, line and bumper dimensions. |
 | `playback-clearance-time` | s | s, ms | Playback seconds from first visible chassis withdrawal at a scoring interface to stated separation in one shot. Match separation landmarks. |
+| `playback-shot-group-gap` | s | s, ms | Playback seconds between successive visible groups crossing one landmark. Side-by-side balls count together. Group size and individual throughput remain unknown. |
 | `playback-shot-gap` | s | s, ms | Playback seconds between successive visible projectiles at a common landmark. Editing or slow motion can change this interval. |
 | `playback-transfer-time` | s | s, ms | Playback seconds from first visible mechanism contact to full capture or release of one piece in a continuous shot. Compare like directions and endpoint landmarks only. |
 
