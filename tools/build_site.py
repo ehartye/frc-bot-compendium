@@ -554,6 +554,12 @@ def main():
          (bench / "layout.html").read_text(encoding="utf-8").replace("<!-- local-preview -->", local_preview("../")), 1,
          desc="Model seven FRC mechanisms and compare your targets with historical evidence.")
     (bench / "layout.html").unlink()
+    historical = bench / "historical"
+    page("workbench/historical/index.html", "Historical benchmark - FRC bot compendium",
+         (historical / "layout.html").read_text(encoding="utf-8"), 2,
+         desc="Try a past FRC challenge with earlier mechanisms and check the evidence.")
+    (historical / "layout.html").unlink()
+    shutil.copyfile(ROOT / "benchmarks/historical/report.json", historical / "report.json")
     for y, s in SS.items():
         season_page(y, s)
     for r in RS.values():

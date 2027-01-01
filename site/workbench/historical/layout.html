@@ -1,0 +1,58 @@
+<link rel="stylesheet" href="replay.css">
+<section class="replay">
+  <div class="eyebrow">Workbench / Historical benchmark</div>
+  <h1>What would you build?</h1>
+  <p>Try a past game with only earlier robots for guidance. Your choices stay in this tab and disappear on reload.</p>
+  <div id="load" role="status">Loading challenges…</div>
+  <div id="game" hidden>
+    <div class="switches">
+      <label>Challenge<select id="challenge"></select></label>
+      <label>Search method<select id="method"></select></label>
+      <a href="#results">Compare all methods ↓</a>
+    </div>
+    <div class="columns">
+      <section class="brief">
+        <div id="stamp" class="eyebrow"></div>
+        <h2 id="question"></h2>
+        <dl id="targets"></dl>
+        <p>Use these practice tolerances to compare leads. Check the <a id="manual">game manual</a> for rules.</p>
+        <label>Your mechanism family<select id="choice"></select></label>
+        <button id="reveal" disabled>Check my choice</button>
+        <div id="answer" aria-live="polite"></div>
+      </section>
+      <section class="leads">
+        <h2>Earlier designs</h2>
+        <p id="scope"></p>
+        <div id="rows"></div>
+        <p id="warning"></p>
+      </section>
+    </div>
+    <section id="results">
+      <h2>How often did search find the family?</h2>
+      <p>A hit means at least one design carries the same mechanism tag as the held-out example. Other solutions can work.</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Results by method">
+        <table>
+          <thead><tr><th>Method</th><th>First</th><th>Top five</th><th>Mean support</th><th>Brier ↓</th><th>Confident misses</th><th>Confident conflicts</th></tr></thead>
+          <tbody id="summary"></tbody>
+        </table>
+      </div>
+      <p>Support is the share of five leads sharing any tag with the first. It is a rough confidence estimate for a first-place family match. Lower Brier scores mean smaller squared errors. Common tags can inflate support.</p>
+      <p>The last two columns count first-place family misses and known task conflicts among cases with at least 80% support. A conflict means a different category or an out-of-band value. Missing data leaves fit unknown.</p>
+      <details><summary>Methods and limits</summary>
+        <p>Each search starts with earlier robots doing the same job. Keyword uses BM25. Hybrid combines keyword and embedding ranks with an evidence bonus. Numeric fit adds average tolerance scores for dimensions and available observations. Piece fit adds the same comparison over all fields, including shape, material and orientation. Missing fields earn zero. These are similarity scores, without a physical feasibility test.</p>
+        <p>Ten selected tasks over five seasons cannot establish a general advantage. The archive and language model are modern. The cutoff applies to robot seasons. A winning record cannot establish why the robot won.</p>
+        <a href="report.json" download>Download public evidence and scores (includes answers)</a>
+      </details>
+      <h2>How close was the motor model?</h2>
+      <p>Separate pre-2025 check · Team 6328’s 2024 intake. Compare shaft speed from voltage, torque current and gearing with the encoder. A correction fitted to three early windows is tested on three later windows from the same match.</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Shaft speeds in radians per second">
+        <table>
+          <thead><tr><th>Start (s)</th><th>Modeled (rad/s)</th><th>Corrected (rad/s)</th><th>Observed (rad/s)</th></tr></thead>
+          <tbody id="motor"></tbody>
+        </table>
+      </div>
+      <p id="motor-note"></p>
+    </section>
+  </div>
+</section>
+<script type="module" src="replay.mjs"></script>

@@ -41,6 +41,8 @@ Python 3.14 or newer, standard library only.
 
 ## Engineering workbench
 
+**[Replay a historical challenge](https://ehartye.github.io/frc-bot-compendium/workbench/historical/)** from 2022–26. In the workbench, open **Historical benchmark**, pick a case and inspect the earlier designs. Choose a mechanism family before revealing the team evidence. Try c03 to see how five similar leads can miss a working approach. The separate tab never loads or saves projects. See the [results and paired Agent FRC procedure](benchmarks/historical/README.md).
+
 **What did the robot actually do?** In **Research → Compare by**, choose a metric. Set **Value evidence** to **Observed** for a timed video interval or a reading from a robot log. Check what starts and ends the interval. **Reported result** shows outcomes described by a team. Keep **Command or setting**, **Estimate** and **Unverified** separate when deciding what to test. [Read the five labels](docs/workbench.md#read-the-evidence-for-a-number).
 
 The 334 robot seasons above count coverage of the performance search at grades A–C. A robot can qualify with a setting alone. The workbench labels individual values across all grades, including launch and lift metrics. A single mechanism can have several kinds of evidence.

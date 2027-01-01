@@ -1,0 +1,33 @@
+.replay { margin: 2rem auto 5rem; }
+.replay h1 { font-size: clamp(2rem,5vw,4.25rem); margin-top: .5rem; }
+.replay h2 { font-size: clamp(1.35rem,2vw,1.85rem); line-height: 1.12; margin-top: 0; }
+.replay p { margin: .75rem 0 1rem; }
+.eyebrow { font: 500 .83rem var(--mono); text-transform: uppercase; color: var(--gold); letter-spacing: .08em; margin-bottom: .85rem; }
+.switches { display: flex; gap: 1rem; align-items: end; flex-wrap: wrap; margin: 1.5rem 0; }
+.switches a { padding: .5rem 0; margin-left: auto; }
+.replay label { display: block; max-width: 100%; font-weight: 700; }
+.replay select, .replay button { display: block; font: inherit; padding: .6rem .9rem; border-radius: .5rem; border: 1px solid var(--line); margin-top: .25rem; max-width: 100%; cursor: pointer; color: var(--sheet-ink); background: white; }
+.replay button { background: var(--gold); margin: 1rem 0; font-weight: 800; }
+.replay button:disabled { opacity: .65; cursor: default; }
+.columns { display: grid; grid-template-columns: 2fr 3fr; gap: 1rem; align-items: start; }
+.columns section { min-width: 0; padding: clamp(1rem,2.5vw,2rem); border-radius: 1.2rem; overflow-wrap: anywhere; }
+.brief { background: var(--stage); border-top: .4rem solid var(--bumper); }
+.brief select { width: 100%; }
+.brief dl { display: grid; grid-template-columns: 1fr auto; margin: 1rem 0; }
+.brief dt, .brief dd { margin: 0; border-bottom: 1px solid var(--line); padding: .35rem 0; }
+.brief dd { text-align: right; font: 500 .95rem/1.6 var(--mono); }
+.leads { background: white; color: var(--sheet-ink); }
+.leads a { color: var(--sheet-link); }
+.leads details { border-top: 1px solid var(--sheet-line); padding: .8rem 0; }
+.replay summary { cursor: pointer; font-weight: 800; }
+.leads summary span { display: block; margin-left: 1.1rem; color: var(--sheet-soft); font-weight: 500; }
+#warning { background: #f1efff; padding: .85rem; border-radius: .5rem; margin-bottom: 0; }
+#results { margin: 3rem 0; }
+#results details + h2 { margin-top: 2rem; }
+.scroll { overflow: auto; }
+.replay table { width: 100%; border-collapse: collapse; text-align: right; }
+.replay th, .replay td { padding: .7rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.replay th { color: var(--gold); }
+.replay tr > :first-child { text-align: left; }
+.replay tr.active { background: var(--stage-high); }
+@media(max-width: 800px) { .columns { grid-template-columns: 100%; } .switches a { margin-left: 0; } }
