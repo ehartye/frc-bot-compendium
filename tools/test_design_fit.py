@@ -113,7 +113,11 @@ class CatalogTest(unittest.TestCase):
                 self.assertIn(hit["grade"], "ABC")
                 self.assertTrue(hit["sources"] and hit["grade_facts"])
             if kind == "shooter":
-                lead = r["matches"][0]
+                self.assertEqual(r["matches"][0]["id"], "2022-1678/shooter")
+                self.assertEqual(r["matches"][0]["outside"], ["diameter_mm"])
+                lead = next(r for r in fit.report(q | {"limit": 20})["matches"]
+                            if r["id"] == "2022-27/launcher-with-automatic-aim")
+                self.assertEqual(lead["recommendation"]["conflicts"], 2)
                 self.assertEqual(lead["id"], "2022-27/launcher-with-automatic-aim")
                 self.assertEqual(lead["coverage"], "5/7")
                 self.assertEqual(lead["missing"], ["approach_m_s", "rise_m"])
@@ -121,6 +125,26 @@ class CatalogTest(unittest.TestCase):
                 self.assertTrue(all(v["sources"] for v in lead["comparisons"].values()))
                 self.assertTrue(lead["comparisons"]["distance_m"]["interval_only"])
                 self.assertAlmostEqual(lead["score"], (1+30/118.9+.5+.5+.3/1.3)/7)
+
+    def test_diversity_with_compatibility_guard(self):
+        def row(key, family, score, outside=(), missing=()):
+            return dict(id=key, types=[family], score=score, comparisons={"shape": {}, "mass_kg": {}},
+                        outside=outside, missing=missing)
+
+        a = row("a", "roller-contact", 1)
+        b = row("b", "roller-contact", .9)
+        c = row("c", "jaw-gripper", .8)
+        d = row("d", "encoder-feedback", 1)
+        ranked = fit.recommend("intake", [d, b, a, c], 4)
+        self.assertEqual([r["id"] for r in ranked], list("acbd"))
+        self.assertEqual([r["recommendation"]["novelty"] for r in ranked], [0, 1, 0, 0])
+        self.assertEqual(ranked[-1]["recommendation"]["families"], [])
+        c["outside"] = ["shape"]
+        b["score"] = .6
+        self.assertEqual(fit.recommend("intake", [a, b, c], 2)[1]["id"], "b")
+        b["outside"] = ["shape"]
+        self.assertEqual(fit.recommend("intake", [a, b, c], 2)[1]["id"], "c")
+        self.assertLess(fit.compatibility(c), fit.compatibility(c | {"outside": [], "missing": ["x"]}))
 
     def test_grades_cutoff_and_no_evidence(self):
         q = dict(schema=fit.SCHEMA, mechanism="intake", task={"orientation": "tipped"}, grades=["B"])

@@ -66,6 +66,7 @@ def catalog(examples, seasons):
         if grade == "E":
             rows[-1]["layout"] = e["facts"][evidence["facts"][0]]
     return dict(rows=rows, metrics=metrics, tests=envelopes.TESTS,
+                families={k: sorted(v) for k, v in design_fit.FAMILIES.items()},
                 taskMetrics={kind: {field: key for field, (_, key) in fields.items()}
                              for kind, fields in design_fit.METRICS.items()},
                 calibration=calibration.report(grades="ABCDE")["families"],

@@ -331,6 +331,37 @@ function scopedFields(row,option,s,db) {
   return fields;
 }
 
+function assess(match,row,families,count) {
+  const conflicts = match.known-match.hits, unknowns = count-match.known;
+  const relevant = families.filter(t=>row.types.includes(t));
+  const score = match.score-(conflicts+.2*unknowns)/count-(relevant.length ? 0 : .5);
+  return {score,conflicts,unknowns,families:relevant,novelty:0};
+}
+
+function recommend(pool,tie) {
+  const seen = new Set(), ordered = [];
+  // The first remaining row is the leader before any variety bonus.
+  pool.sort((a,b)=>b.recommendation.score-a.recommendation.score || tie(a,b));
+  while (pool.length) {
+    let best = 0, score = -Infinity;
+    for (const [i,hit] of pool.entries()) {
+      const r = hit.recommendation;
+      r.novelty = Number(ordered.length>0 && r.conflicts<=pool[0].recommendation.conflicts &&
+        r.families.some(t=>!seen.has(t)));
+      const adjusted = r.score+.5*r.novelty;
+      if (adjusted>score || adjusted===score && tie(hit,pool[best])<0) {
+        best = i;
+        score = adjusted;
+      }
+    }
+    const [hit] = pool.splice(best,1);
+    hit.recommendation.score = score;
+    for (const type of hit.recommendation.families) seen.add(type);
+    ordered.push(hit);
+  }
+  return ordered;
+}
+
 export function ranked({scenario:s,filters:f}, db) {
   const task=searchTask(s,f);
   const results = [];
@@ -347,13 +378,16 @@ export function ranked({scenario:s,filters:f}, db) {
         if (option.layoutOnly || option.kind !== s.mechanism || f.piece && f.piece !== option.piece) continue;
         const match = compare(task,s.tolerances,scopedFields(row,option,s,db));
         if (f.basis && !Object.values(match.details).some(d => d.basis.includes(f.basis))) continue;
-        if (match.hits && (!best || match.score > best.score)) best = {row,option,...match};
+        if (!match.hits) continue;
+        const recommendation = assess(match,row,db.families[s.mechanism],Object.keys(task).length);
+        if (!best || recommendation.score > best.recommendation.score)
+          best = {row,option,...match,recommendation};
       }
       if (best) results.push(best);
     }
   }
-  return results.sort((a,b) => (f.metric ? compareMetrics(a,b) : b.score-a.score) ||
-    a.row.grade.localeCompare(b.row.grade) || (a.row.id < b.row.id ? -1 : 1));
+  const tie = (a,b)=>a.row.grade.localeCompare(b.row.grade) || (a.row.id < b.row.id ? -1 : 1);
+  return f.metric ? results.sort((a,b)=>compareMetrics(a,b) || tie(a,b)) : recommend(results,tie);
 }
 
 export function bandCounts(c,band) {

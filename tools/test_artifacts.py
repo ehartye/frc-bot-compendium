@@ -89,6 +89,9 @@ class ArtifactTest(unittest.TestCase):
         self.run_import([marker, marker, marker])
         dist = self.root / "dist"
         shutil.copytree(build_site.ROOT / "site", self.root / "site")
+        public = Path("benchmarks/historical/report.json")
+        (self.root / public.parent).mkdir(parents=True)
+        shutil.copy(build_site.ROOT / public, self.root / public)
         (self.root / "docs").mkdir()
         shutil.copy(build_site.ROOT / "docs/pickup-shot.json", self.root / "docs")
         with (patch.object(build_site, "ROOT", self.root), patch.object(build_site, "DIST", dist),

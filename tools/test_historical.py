@@ -40,7 +40,7 @@ class Historical(unittest.TestCase):
                     self.assertLess(int(key[:4]), case["before"])
                 self.assertTrue(all(v["evidence"] == "observed" for v in case["observations"]))
             replay = task | {k: case[k] for k in ("prediction", "rankings", "eligible")}
-            h.grade_case(replay, h.LABELS[i], self.seasons, self.robots)
+            h.grade_case(replay, h.LABELS[i], self.seasons, self.robots, self.cases)
             self.assertEqual(replay, case)
 
     def test_motor_holdout(self):
@@ -62,13 +62,27 @@ class Historical(unittest.TestCase):
     def test_paired_results(self):
         summary = h.summarize(self.cases)
         self.assertEqual(summary, self.report["summary"])
-        self.assertEqual([s["first"] for s in summary.values()], [7, 7, 6, 6])
-        self.assertEqual([s["topFive"] for s in summary.values()], [7]*4)
+        self.assertEqual([s["first"] for s in summary.values()], [7, 7, 6, 6, 7])
+        self.assertEqual([s["topFive"] for s in summary.values()], [7]*4 + [8])
         self.assertEqual(sum("absoluteError" in c for c in self.cases), 2)
-        self.assertEqual(summary["piece"]["confidentMisses"], 2)
+        self.assertEqual(summary["pieceBaseline"]["confidentMisses"], 2)
+        self.assertEqual(summary["piece"]["conflicts"], 7)
+        self.assertEqual(summary["piece"]["diversity"], 2.5)
+        self.assertEqual(summary["piece"]["brier"], .3091)
+        raw = [(c["scores"]["piece"]["agreement"] - (c["scores"]["piece"]["rank"] == 1))**2
+               for c in self.cases]
+        self.assertAlmostEqual(sum(raw) / len(raw), .268)
         overlap = 0
         for c in self.cases:
-            self.assertEqual(len({s["rank"] is None for s in c["scores"].values()}), 1)
+            self.assertEqual(len({c["scores"][m]["rank"] is None for m in h.MODES[:-1]}), 1)
             overlap += len({r["id"] for r in c["rankings"]["lexical"]}
-                           & {r["id"] for r in c["rankings"]["piece"]})
+                           & {r["id"] for r in c["rankings"]["pieceBaseline"]})
         self.assertEqual(overlap, 25)
+
+    def test_calibration_excludes_current_and_future_outcomes(self):
+        case = dict(before=2025)
+        hit = dict(season=2024, scores={"piece": dict(rank=1, calibration=dict(band="high"))})
+        unseen = [dict(season=y) for y in (2025, 2026)]
+        for agreement, probability, n in [(.8, 2/3, 1), (.6, .5, 0)]:
+            p, meta = h.calibrate(case, [hit, *unseen], agreement)
+            self.assertEqual((p, meta["samples"]), (probability, n))

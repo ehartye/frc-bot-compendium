@@ -72,6 +72,8 @@
       "first": 7,
       "topFive": 7,
       "confidence": 0.84,
+      "diversity": 1.3,
+      "conflicts": 9,
       "brier": 0.26,
       "high": 9,
       "confidentMisses": 3,
@@ -82,6 +84,8 @@
       "first": 7,
       "topFive": 7,
       "confidence": 0.92,
+      "diversity": 1.2,
+      "conflicts": 9,
       "brier": 0.276,
       "high": 10,
       "confidentMisses": 3,
@@ -92,20 +96,36 @@
       "first": 6,
       "topFive": 7,
       "confidence": 0.8,
+      "diversity": 1.4,
+      "conflicts": 8,
       "brier": 0.216,
       "high": 8,
       "confidentMisses": 2,
       "confidentConflicts": 6
     },
-    "piece": {
+    "pieceBaseline": {
       "count": 10,
       "first": 6,
       "topFive": 7,
       "confidence": 0.76,
+      "diversity": 1.2,
+      "conflicts": 9,
       "brier": 0.232,
       "high": 7,
       "confidentMisses": 2,
       "confidentConflicts": 6
+    },
+    "piece": {
+      "count": 10,
+      "first": 7,
+      "topFive": 8,
+      "confidence": 0.5607,
+      "diversity": 2.5,
+      "conflicts": 7,
+      "brier": 0.3091,
+      "high": 0,
+      "confidentMisses": 0,
+      "confidentConflicts": 0
     }
   },
   "cases": [
@@ -164,7 +184,7 @@
             "weights": {
               "hybrid": 0.46168421052631575,
               "physics": 0.6811749919134975,
-              "piece": 1.0714296012199067
+              "pieceBaseline": 1.0714296012199067
             }
           },
           {
@@ -206,7 +226,7 @@
             "weights": {
               "hybrid": 0.33448275862068966,
               "physics": 0.5539735400078715,
-              "piece": 0.9442281493142806
+              "pieceBaseline": 0.9442281493142806
             }
           },
           {
@@ -245,7 +265,7 @@
             "weights": {
               "hybrid": 0.26941176470588235,
               "physics": 0.551897640412097,
-              "piece": 0.9106547025589897
+              "pieceBaseline": 0.9106547025589897
             }
           },
           {
@@ -284,7 +304,7 @@
             "weights": {
               "hybrid": 0.14684684684684685,
               "physics": 0.8099768203216482,
-              "piece": 0.9784118335842475
+              "pieceBaseline": 0.9784118335842475
             }
           },
           {
@@ -323,7 +343,7 @@
             "weights": {
               "hybrid": 0.18,
               "physics": 0.4624858757062147,
-              "piece": 0.8212429378531074
+              "pieceBaseline": 0.8212429378531074
             }
           }
         ],
@@ -365,7 +385,7 @@
             "weights": {
               "hybrid": 0.46168421052631575,
               "physics": 0.6811749919134975,
-              "piece": 1.0714296012199067
+              "pieceBaseline": 1.0714296012199067
             }
           },
           {
@@ -407,7 +427,7 @@
             "weights": {
               "hybrid": 0.33448275862068966,
               "physics": 0.5539735400078715,
-              "piece": 0.9442281493142806
+              "pieceBaseline": 0.9442281493142806
             }
           },
           {
@@ -446,7 +466,7 @@
             "weights": {
               "hybrid": 0.26941176470588235,
               "physics": 0.551897640412097,
-              "piece": 0.9106547025589897
+              "pieceBaseline": 0.9106547025589897
             }
           },
           {
@@ -485,7 +505,7 @@
             "weights": {
               "hybrid": 0.20948387096774196,
               "physics": 0.49196974667395665,
-              "piece": 0.8507268088208493
+              "pieceBaseline": 0.8507268088208493
             }
           },
           {
@@ -524,7 +544,7 @@
             "weights": {
               "hybrid": 0.18,
               "physics": 0.4624858757062147,
-              "piece": 0.8212429378531074
+              "pieceBaseline": 0.8212429378531074
             }
           }
         ],
@@ -565,7 +585,7 @@
             "weights": {
               "hybrid": 0.14684684684684685,
               "physics": 0.8099768203216482,
-              "piece": 0.9784118335842475
+              "pieceBaseline": 0.9784118335842475
             }
           },
           {
@@ -604,7 +624,7 @@
             "weights": {
               "hybrid": 0.05529411764705883,
               "physics": 0.7184240911218601,
-              "piece": 0.8868591043844595
+              "pieceBaseline": 0.8868591043844595
             }
           },
           {
@@ -643,7 +663,7 @@
             "weights": {
               "hybrid": 0.05284059569773855,
               "physics": 0.7159705691725399,
-              "piece": 0.8844055824351392
+              "pieceBaseline": 0.8844055824351392
             }
           },
           {
@@ -682,7 +702,7 @@
             "weights": {
               "hybrid": 0.03646646916240237,
               "physics": 0.6995964426372037,
-              "piece": 0.868031455899803
+              "pieceBaseline": 0.868031455899803
             }
           },
           {
@@ -721,11 +741,11 @@
             "weights": {
               "hybrid": 0.03609226594301221,
               "physics": 0.6992222394178135,
-              "piece": 0.8676572526804128
+              "pieceBaseline": 0.8676572526804128
             }
           }
         ],
-        "piece": [
+        "pieceBaseline": [
           {
             "id": "2019-1114/floor-cargo-intake",
             "season": 2019,
@@ -763,7 +783,7 @@
             "weights": {
               "hybrid": 0.46168421052631575,
               "physics": 0.6811749919134975,
-              "piece": 1.0714296012199067
+              "pieceBaseline": 1.0714296012199067
             }
           },
           {
@@ -802,7 +822,7 @@
             "weights": {
               "hybrid": 0.14684684684684685,
               "physics": 0.8099768203216482,
-              "piece": 0.9784118335842475
+              "pieceBaseline": 0.9784118335842475
             }
           },
           {
@@ -844,7 +864,7 @@
             "weights": {
               "hybrid": 0.33448275862068966,
               "physics": 0.5539735400078715,
-              "piece": 0.9442281493142806
+              "pieceBaseline": 0.9442281493142806
             }
           },
           {
@@ -883,7 +903,7 @@
             "weights": {
               "hybrid": 0.26941176470588235,
               "physics": 0.551897640412097,
-              "piece": 0.9106547025589897
+              "pieceBaseline": 0.9106547025589897
             }
           },
           {
@@ -922,7 +942,274 @@
             "weights": {
               "hybrid": 0.05529411764705883,
               "physics": 0.7184240911218601,
-              "piece": 0.8868591043844595
+              "pieceBaseline": 0.8868591043844595
+            }
+          }
+        ],
+        "piece": [
+          {
+            "id": "2016-179/front-roller-assembly",
+            "season": 2016,
+            "types": [
+              "roller-contact"
+            ],
+            "name": "Front roller assembly",
+            "comparisons": {
+              "shape": {
+                "target": "sphere",
+                "actual": "sphere",
+                "score": 1.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2016manuals/GameManual/FRC-2016-game-manual.pdf"
+                ]
+              },
+              "diameter_mm": {
+                "tolerance": 25,
+                "delta": 12.699999999999989,
+                "within": true,
+                "target": 241.3,
+                "actual": 254,
+                "score": 0.6631299734748013,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2016manuals/GameManual/FRC-2016-game-manual.pdf"
+                ]
+              }
+            },
+            "sources": [
+              "https://www.youtube.com/watch?v=cvHnjYLO-HI"
+            ],
+            "weights": {
+              "hybrid": 0.14684684684684685,
+              "physics": 0.8099768203216482,
+              "pieceBaseline": 0.9784118335842475
+            },
+            "score": 0.8315649867374006,
+            "missing": [],
+            "outside": [],
+            "relevance": 0.14684684684684685,
+            "piece": "boulder",
+            "recommendation": {
+              "families": [
+                "roller-contact"
+              ],
+              "conflicts": 0,
+              "unknowns": 0,
+              "score": 0.9784118335842475,
+              "novelty": 0
+            }
+          },
+          {
+            "id": "2016-33/boulder-intake",
+            "season": 2016,
+            "types": [
+              "belt-conveyor"
+            ],
+            "name": "Boulder intake",
+            "comparisons": {
+              "shape": {
+                "target": "sphere",
+                "actual": "sphere",
+                "score": 1.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2016manuals/GameManual/FRC-2016-game-manual.pdf"
+                ]
+              },
+              "diameter_mm": {
+                "tolerance": 25,
+                "delta": 12.699999999999989,
+                "within": true,
+                "target": 241.3,
+                "actual": 254,
+                "score": 0.6631299734748013,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2016manuals/GameManual/FRC-2016-game-manual.pdf"
+                ]
+              }
+            },
+            "sources": [
+              "https://i.imgur.com/W4oiZlIl.jpg"
+            ],
+            "weights": {
+              "hybrid": 0.028343118069145464,
+              "physics": 0.6914730915439468,
+              "pieceBaseline": 0.8599081048065461
+            },
+            "score": 0.8315649867374006,
+            "missing": [],
+            "outside": [],
+            "relevance": 0.028343118069145464,
+            "piece": "boulder",
+            "recommendation": {
+              "families": [
+                "belt-conveyor"
+              ],
+              "conflicts": 0,
+              "unknowns": 0,
+              "score": 1.359908104806546,
+              "novelty": 1
+            }
+          },
+          {
+            "id": "2016-133/boulder-intake",
+            "season": 2016,
+            "types": [
+              "roller-contact"
+            ],
+            "name": "Boulder intake",
+            "comparisons": {
+              "shape": {
+                "target": "sphere",
+                "actual": "sphere",
+                "score": 1.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2016manuals/GameManual/FRC-2016-game-manual.pdf"
+                ]
+              },
+              "diameter_mm": {
+                "tolerance": 25,
+                "delta": 12.699999999999989,
+                "within": true,
+                "target": 241.3,
+                "actual": 254,
+                "score": 0.6631299734748013,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2016manuals/GameManual/FRC-2016-game-manual.pdf"
+                ]
+              }
+            },
+            "sources": [
+              "https://i.imgur.com/buu58bZl.jpg"
+            ],
+            "weights": {
+              "hybrid": 0.05529411764705883,
+              "physics": 0.7184240911218601,
+              "pieceBaseline": 0.8868591043844595
+            },
+            "score": 0.8315649867374006,
+            "missing": [],
+            "outside": [],
+            "relevance": 0.05529411764705883,
+            "piece": "boulder",
+            "recommendation": {
+              "families": [
+                "roller-contact"
+              ],
+              "conflicts": 0,
+              "unknowns": 0,
+              "score": 0.8868591043844595,
+              "novelty": 0
+            }
+          },
+          {
+            "id": "2016-118/front-roller",
+            "season": 2016,
+            "types": [
+              "roller-contact"
+            ],
+            "name": "Front roller",
+            "comparisons": {
+              "shape": {
+                "target": "sphere",
+                "actual": "sphere",
+                "score": 1.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2016manuals/GameManual/FRC-2016-game-manual.pdf"
+                ]
+              },
+              "diameter_mm": {
+                "tolerance": 25,
+                "delta": 12.699999999999989,
+                "within": true,
+                "target": 241.3,
+                "actual": 254,
+                "score": 0.6631299734748013,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2016manuals/GameManual/FRC-2016-game-manual.pdf"
+                ]
+              }
+            },
+            "sources": [
+              "https://i.imgur.com/YbhxiEPl.jpg"
+            ],
+            "weights": {
+              "hybrid": 0.05284059569773855,
+              "physics": 0.7159705691725399,
+              "pieceBaseline": 0.8844055824351392
+            },
+            "score": 0.8315649867374006,
+            "missing": [],
+            "outside": [],
+            "relevance": 0.05284059569773855,
+            "piece": "boulder",
+            "recommendation": {
+              "families": [
+                "roller-contact"
+              ],
+              "conflicts": 0,
+              "unknowns": 0,
+              "score": 0.8844055824351392,
+              "novelty": 0
+            }
+          },
+          {
+            "id": "2016-971/intake",
+            "season": 2016,
+            "types": [
+              "roller-contact"
+            ],
+            "name": "Intake",
+            "comparisons": {
+              "shape": {
+                "target": "sphere",
+                "actual": "sphere",
+                "score": 1.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2016manuals/GameManual/FRC-2016-game-manual.pdf"
+                ]
+              },
+              "diameter_mm": {
+                "tolerance": 25,
+                "delta": 12.699999999999989,
+                "within": true,
+                "target": 241.3,
+                "actual": 254,
+                "score": 0.6631299734748013,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2016manuals/GameManual/FRC-2016-game-manual.pdf"
+                ]
+              }
+            },
+            "sources": [
+              "https://i.imgur.com/zYtPwlyl.jpg"
+            ],
+            "weights": {
+              "hybrid": 0.03646646916240237,
+              "physics": 0.6995964426372037,
+              "pieceBaseline": 0.868031455899803
+            },
+            "score": 0.8315649867374006,
+            "missing": [],
+            "outside": [],
+            "relevance": 0.03646646916240237,
+            "piece": "boulder",
+            "recommendation": {
+              "families": [
+                "roller-contact"
+              ],
+              "conflicts": 0,
+              "unknowns": 0,
+              "score": 0.868031455899803,
+              "novelty": 0
             }
           }
         ]
@@ -945,28 +1232,48 @@
         "lexical": {
           "rank": 1,
           "confidence": 0.8,
+          "agreement": 0.8,
           "outside": [
             "diameter_mm"
-          ]
+          ],
+          "diversity": 1
         },
         "hybrid": {
           "rank": 1,
           "confidence": 0.8,
+          "agreement": 0.8,
           "outside": [
             "diameter_mm"
-          ]
+          ],
+          "diversity": 1
         },
         "physics": {
           "rank": 1,
           "confidence": 1.0,
-          "outside": []
+          "agreement": 1.0,
+          "outside": [],
+          "diversity": 1
+        },
+        "pieceBaseline": {
+          "rank": 1,
+          "confidence": 1.0,
+          "agreement": 1.0,
+          "outside": [
+            "diameter_mm"
+          ],
+          "diversity": 1
         },
         "piece": {
           "rank": 1,
-          "confidence": 1.0,
-          "outside": [
-            "diameter_mm"
-          ]
+          "confidence": 0.5,
+          "agreement": 0.8,
+          "outside": [],
+          "diversity": 2,
+          "calibration": {
+            "samples": 0,
+            "hits": 0,
+            "band": "high"
+          }
         }
       }
     },
@@ -1027,7 +1334,7 @@
             "weights": {
               "hybrid": 0.14843636363636364,
               "physics": 0.28967930148947096,
-              "piece": 0.5759316555384353
+              "pieceBaseline": 0.5759316555384353
             }
           },
           {
@@ -1080,7 +1387,7 @@
             "weights": {
               "hybrid": 0.12161538461538461,
               "physics": 0.4774505971466036,
-              "piece": 0.6921721929695306
+              "pieceBaseline": 0.6921721929695306
             }
           },
           {
@@ -1119,7 +1426,7 @@
             "weights": {
               "hybrid": 0.046153846153846156,
               "physics": 0.1873967840069535,
-              "piece": 0.47364913805591774
+              "pieceBaseline": 0.47364913805591774
             }
           },
           {
@@ -1173,7 +1480,7 @@
             "weights": {
               "hybrid": 0.08726666666666666,
               "physics": 0.39159332756157655,
-              "piece": 0.6234844405966067
+              "pieceBaseline": 0.6234844405966067
             }
           },
           {
@@ -1212,7 +1519,7 @@
             "weights": {
               "hybrid": 0.06628222996515679,
               "physics": 0.15601661618195506,
-              "piece": 0.4594384874430223
+              "pieceBaseline": 0.4594384874430223
             }
           }
         ],
@@ -1254,7 +1561,7 @@
             "weights": {
               "hybrid": 0.14843636363636364,
               "physics": 0.28967930148947096,
-              "piece": 0.5759316555384353
+              "pieceBaseline": 0.5759316555384353
             }
           },
           {
@@ -1307,7 +1614,7 @@
             "weights": {
               "hybrid": 0.12161538461538461,
               "physics": 0.4774505971466036,
-              "piece": 0.6921721929695306
+              "pieceBaseline": 0.6921721929695306
             }
           },
           {
@@ -1361,7 +1668,7 @@
             "weights": {
               "hybrid": 0.08726666666666666,
               "physics": 0.39159332756157655,
-              "piece": 0.6234844405966067
+              "pieceBaseline": 0.6234844405966067
             }
           },
           {
@@ -1401,7 +1708,7 @@
             "weights": {
               "hybrid": 0.07216600790513833,
               "physics": 0.21340894575824568,
-              "piece": 0.4996612998072099
+              "pieceBaseline": 0.4996612998072099
             }
           },
           {
@@ -1440,7 +1747,7 @@
             "weights": {
               "hybrid": 0.06628222996515679,
               "physics": 0.15601661618195506,
-              "piece": 0.4594384874430223
+              "pieceBaseline": 0.4594384874430223
             }
           }
         ],
@@ -1495,7 +1802,7 @@
             "weights": {
               "hybrid": 0.12161538461538461,
               "physics": 0.4774505971466036,
-              "piece": 0.6921721929695306
+              "pieceBaseline": 0.6921721929695306
             }
           },
           {
@@ -1549,7 +1856,7 @@
             "weights": {
               "hybrid": 0.08726666666666666,
               "physics": 0.39159332756157655,
-              "piece": 0.6234844405966067
+              "pieceBaseline": 0.6234844405966067
             }
           },
           {
@@ -1602,7 +1909,7 @@
             "weights": {
               "hybrid": 0.05963492063492063,
               "physics": 0.3881437760910243,
-              "piece": 0.6119741576056563
+              "pieceBaseline": 0.6119741576056563
             }
           },
           {
@@ -1641,7 +1948,7 @@
             "weights": {
               "hybrid": 0.040792838874680305,
               "physics": 0.372357825612081,
-              "piece": 0.595169496699614
+              "pieceBaseline": 0.595169496699614
             }
           },
           {
@@ -1681,11 +1988,11 @@
             "weights": {
               "hybrid": 0.030807217473884138,
               "physics": 0.3623722042112848,
-              "piece": 0.5851838752988179
+              "pieceBaseline": 0.5851838752988179
             }
           }
         ],
-        "piece": [
+        "pieceBaseline": [
           {
             "id": "2020-4414/shooter-hood",
             "season": 2020,
@@ -1736,7 +2043,7 @@
             "weights": {
               "hybrid": 0.12161538461538461,
               "physics": 0.4774505971466036,
-              "piece": 0.6921721929695306
+              "pieceBaseline": 0.6921721929695306
             }
           },
           {
@@ -1790,7 +2097,7 @@
             "weights": {
               "hybrid": 0.08726666666666666,
               "physics": 0.39159332756157655,
-              "piece": 0.6234844405966067
+              "pieceBaseline": 0.6234844405966067
             }
           },
           {
@@ -1843,7 +2150,7 @@
             "weights": {
               "hybrid": 0.05963492063492063,
               "physics": 0.3881437760910243,
-              "piece": 0.6119741576056563
+              "pieceBaseline": 0.6119741576056563
             }
           },
           {
@@ -1882,7 +2189,7 @@
             "weights": {
               "hybrid": 0.040792838874680305,
               "physics": 0.372357825612081,
-              "piece": 0.595169496699614
+              "pieceBaseline": 0.595169496699614
             }
           },
           {
@@ -1922,7 +2229,296 @@
             "weights": {
               "hybrid": 0.030807217473884138,
               "physics": 0.3623722042112848,
-              "piece": 0.5851838752988179
+              "pieceBaseline": 0.5851838752988179
+            }
+          }
+        ],
+        "piece": [
+          {
+            "id": "2016-254/shooter",
+            "season": 2016,
+            "types": [
+              "flywheel-launcher",
+              "adjustable-hood"
+            ],
+            "name": "Shooter",
+            "comparisons": {
+              "shape": {
+                "target": "sphere",
+                "actual": "sphere",
+                "score": 1.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2016manuals/GameManual/FRC-2016-game-manual.pdf"
+                ]
+              },
+              "diameter_mm": {
+                "tolerance": 25,
+                "delta": 12.699999999999989,
+                "within": true,
+                "target": 241.3,
+                "actual": 254,
+                "score": 0.6631299734748013,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2016manuals/GameManual/FRC-2016-game-manual.pdf"
+                ]
+              }
+            },
+            "sources": [
+              "https://www.team254.com/frc/2016/"
+            ],
+            "weights": {
+              "hybrid": 0.030807217473884138,
+              "physics": 0.3623722042112848,
+              "pieceBaseline": 0.5851838752988179
+            },
+            "score": 0.5543766578249337,
+            "missing": [
+              "cycle_s"
+            ],
+            "outside": [],
+            "relevance": 0.030807217473884138,
+            "piece": "boulder",
+            "recommendation": {
+              "families": [
+                "flywheel-launcher"
+              ],
+              "conflicts": 0,
+              "unknowns": 1,
+              "score": 0.5185172086321512,
+              "novelty": 0
+            }
+          },
+          {
+            "id": "2014-180/launcher",
+            "season": 2014,
+            "types": [
+              "catapult"
+            ],
+            "name": "Launcher",
+            "comparisons": {
+              "shape": {
+                "target": "sphere",
+                "actual": "sphere",
+                "score": 1.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frcarchive/2014/2014-game-manual.pdf"
+                ]
+              },
+              "diameter_mm": {
+                "tolerance": 25,
+                "delta": 368.3,
+                "within": false,
+                "target": 241.3,
+                "actual": 609.6,
+                "score": 0.06356470887363336,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frcarchive/2014/2014-game-manual.pdf"
+                ]
+              }
+            },
+            "sources": [
+              "https://www.chiefdelphi.com/t/pic-team-180-s-p-a-m-s-2014-robot/135110"
+            ],
+            "weights": {
+              "hybrid": 0.04191584852734923,
+              "physics": 0.0736982029641659,
+              "pieceBaseline": 0.3964374181518937
+            },
+            "score": 0.35452156962454445,
+            "missing": [
+              "cycle_s"
+            ],
+            "outside": [
+              "diameter_mm"
+            ],
+            "relevance": 0.04191584852734923,
+            "piece": "ball",
+            "recommendation": {
+              "families": [
+                "catapult"
+              ],
+              "conflicts": 1,
+              "unknowns": 1,
+              "score": 0.49643741815189374,
+              "novelty": 1
+            }
+          },
+          {
+            "id": "2021-1574/shooter",
+            "season": 2021,
+            "types": [
+              "rotary-turret",
+              "flywheel-launcher"
+            ],
+            "name": "Shooter",
+            "comparisons": {
+              "shape": {
+                "target": "sphere",
+                "actual": "sphere",
+                "score": 1.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2021/Manual/2021FRCGameManual.pdf"
+                ]
+              },
+              "diameter_mm": {
+                "tolerance": 25,
+                "delta": -63.5,
+                "within": false,
+                "target": 241.3,
+                "actual": 177.8,
+                "score": 0.2824858757062147,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2021/Manual/2021FRCGameManual.pdf"
+                ]
+              }
+            },
+            "sources": [
+              "https://www.chiefdelphi.com/t/team-1574-miscar-2021-full-robot-reveal/393190"
+            ],
+            "weights": {
+              "hybrid": 0.14843636363636364,
+              "physics": 0.28967930148947096,
+              "pieceBaseline": 0.5759316555384353
+            },
+            "score": 0.4274952919020716,
+            "missing": [
+              "cycle_s"
+            ],
+            "outside": [
+              "diameter_mm"
+            ],
+            "relevance": 0.14843636363636364,
+            "piece": "power-cell",
+            "recommendation": {
+              "families": [
+                "flywheel-launcher"
+              ],
+              "conflicts": 1,
+              "unknowns": 1,
+              "score": 0.17593165553843532,
+              "novelty": 0
+            }
+          },
+          {
+            "id": "2021-5813/two-position-shooter",
+            "season": 2021,
+            "types": [
+              "flywheel-launcher",
+              "adjustable-hood"
+            ],
+            "name": "Two-position shooter",
+            "comparisons": {
+              "shape": {
+                "target": "sphere",
+                "actual": "sphere",
+                "score": 1.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2021/Manual/2021FRCGameManual.pdf"
+                ]
+              },
+              "diameter_mm": {
+                "tolerance": 25,
+                "delta": -63.5,
+                "within": false,
+                "target": 241.3,
+                "actual": 177.8,
+                "score": 0.2824858757062147,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2021/Manual/2021FRCGameManual.pdf"
+                ]
+              }
+            },
+            "sources": [
+              "https://5813.frc.team/about/robots/"
+            ],
+            "weights": {
+              "hybrid": 0.07216600790513833,
+              "physics": 0.21340894575824568,
+              "pieceBaseline": 0.4996612998072099
+            },
+            "score": 0.4274952919020716,
+            "missing": [
+              "cycle_s"
+            ],
+            "outside": [
+              "diameter_mm"
+            ],
+            "relevance": 0.07216600790513833,
+            "piece": "power-cell",
+            "recommendation": {
+              "families": [
+                "flywheel-launcher"
+              ],
+              "conflicts": 1,
+              "unknowns": 1,
+              "score": 0.09966129980720995,
+              "novelty": 0
+            }
+          },
+          {
+            "id": "2020-1678/shooter-hood",
+            "season": 2020,
+            "types": [
+              "flywheel-launcher",
+              "adjustable-hood"
+            ],
+            "name": "Shooter hood",
+            "comparisons": {
+              "shape": {
+                "target": "sphere",
+                "actual": "sphere",
+                "score": 1.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2020/Manual/2020FRCGameSeasonManual.pdf"
+                ]
+              },
+              "diameter_mm": {
+                "tolerance": 25,
+                "delta": -63.5,
+                "within": false,
+                "target": 241.3,
+                "actual": 177.8,
+                "score": 0.2824858757062147,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2020/Manual/2020FRCGameSeasonManual.pdf"
+                ]
+              }
+            },
+            "sources": [
+              "https://www.citruscircuits.org/2020-robot"
+            ],
+            "weights": {
+              "hybrid": 0.044856129286558924,
+              "physics": 0.18609906713966629,
+              "pieceBaseline": 0.4723514211886305
+            },
+            "score": 0.4274952919020716,
+            "missing": [
+              "cycle_s"
+            ],
+            "outside": [
+              "diameter_mm"
+            ],
+            "relevance": 0.044856129286558924,
+            "piece": "power-cell",
+            "recommendation": {
+              "families": [
+                "flywheel-launcher"
+              ],
+              "conflicts": 1,
+              "unknowns": 1,
+              "score": 0.07235142118863053,
+              "novelty": 0
             }
           }
         ]
@@ -1975,32 +2571,52 @@
         "lexical": {
           "rank": 1,
           "confidence": 0.8,
+          "agreement": 0.8,
           "outside": [
             "diameter_mm"
-          ]
+          ],
+          "diversity": 1
         },
         "hybrid": {
           "rank": 1,
           "confidence": 0.8,
+          "agreement": 0.8,
           "outside": [
             "diameter_mm"
-          ]
+          ],
+          "diversity": 1
         },
         "physics": {
           "rank": 2,
           "confidence": 0.6,
+          "agreement": 0.6,
           "outside": [
             "diameter_mm",
             "cycle_s"
-          ]
+          ],
+          "diversity": 1
         },
-        "piece": {
+        "pieceBaseline": {
           "rank": 2,
           "confidence": 0.6,
+          "agreement": 0.6,
           "outside": [
             "diameter_mm",
             "cycle_s"
-          ]
+          ],
+          "diversity": 1
+        },
+        "piece": {
+          "rank": 1,
+          "confidence": 0.5,
+          "agreement": 0.8,
+          "outside": [],
+          "diversity": 2,
+          "calibration": {
+            "samples": 0,
+            "hits": 0,
+            "band": "high"
+          }
         }
       },
       "observedSeconds": 0.24,
@@ -2048,7 +2664,7 @@
             "weights": {
               "hybrid": 0.4769230769230769,
               "physics": 0.4769230769230769,
-              "piece": 0.4769230769230769
+              "pieceBaseline": 0.4769230769230769
             }
           },
           {
@@ -2075,7 +2691,7 @@
             "weights": {
               "hybrid": 0.2519047619047619,
               "physics": 0.2519047619047619,
-              "piece": 0.2519047619047619
+              "pieceBaseline": 0.2519047619047619
             }
           },
           {
@@ -2102,7 +2718,7 @@
             "weights": {
               "hybrid": 0.17866666666666667,
               "physics": 0.17866666666666667,
-              "piece": 0.17866666666666667
+              "pieceBaseline": 0.17866666666666667
             }
           },
           {
@@ -2131,7 +2747,7 @@
             "weights": {
               "hybrid": 0.13325106382978721,
               "physics": 0.13325106382978721,
-              "piece": 0.13325106382978721
+              "pieceBaseline": 0.13325106382978721
             }
           },
           {
@@ -2159,7 +2775,7 @@
             "weights": {
               "hybrid": 0.14515384615384616,
               "physics": 0.14515384615384616,
-              "piece": 0.14515384615384616
+              "pieceBaseline": 0.14515384615384616
             }
           }
         ],
@@ -2188,7 +2804,7 @@
             "weights": {
               "hybrid": 0.4769230769230769,
               "physics": 0.4769230769230769,
-              "piece": 0.4769230769230769
+              "pieceBaseline": 0.4769230769230769
             }
           },
           {
@@ -2227,7 +2843,7 @@
             "weights": {
               "hybrid": 0.28,
               "physics": 0.4970138888888889,
-              "piece": 0.38850694444444445
+              "pieceBaseline": 0.38850694444444445
             }
           },
           {
@@ -2254,7 +2870,7 @@
             "weights": {
               "hybrid": 0.2519047619047619,
               "physics": 0.2519047619047619,
-              "piece": 0.2519047619047619
+              "pieceBaseline": 0.2519047619047619
             }
           },
           {
@@ -2293,7 +2909,7 @@
             "weights": {
               "hybrid": 0.24166666666666664,
               "physics": 0.45868055555555554,
-              "piece": 0.3501736111111111
+              "pieceBaseline": 0.3501736111111111
             }
           },
           {
@@ -2320,7 +2936,7 @@
             "weights": {
               "hybrid": 0.17866666666666667,
               "physics": 0.17866666666666667,
-              "piece": 0.17866666666666667
+              "pieceBaseline": 0.17866666666666667
             }
           }
         ],
@@ -2361,7 +2977,7 @@
             "weights": {
               "hybrid": 0.28,
               "physics": 0.4970138888888889,
-              "piece": 0.38850694444444445
+              "pieceBaseline": 0.38850694444444445
             }
           },
           {
@@ -2388,7 +3004,7 @@
             "weights": {
               "hybrid": 0.4769230769230769,
               "physics": 0.4769230769230769,
-              "piece": 0.4769230769230769
+              "pieceBaseline": 0.4769230769230769
             }
           },
           {
@@ -2427,7 +3043,7 @@
             "weights": {
               "hybrid": 0.24166666666666664,
               "physics": 0.45868055555555554,
-              "piece": 0.3501736111111111
+              "pieceBaseline": 0.3501736111111111
             }
           },
           {
@@ -2466,7 +3082,7 @@
             "weights": {
               "hybrid": 0.17662337662337663,
               "physics": 0.3936372655122655,
-              "piece": 0.2851303210678211
+              "pieceBaseline": 0.2851303210678211
             }
           },
           {
@@ -2506,11 +3122,11 @@
             "weights": {
               "hybrid": 0.17417940199335546,
               "physics": 0.39119329088224436,
-              "piece": 0.2826863464377999
+              "pieceBaseline": 0.2826863464377999
             }
           }
         ],
-        "piece": [
+        "pieceBaseline": [
           {
             "id": "2016-133/boulder-intake",
             "season": 2016,
@@ -2535,7 +3151,7 @@
             "weights": {
               "hybrid": 0.4769230769230769,
               "physics": 0.4769230769230769,
-              "piece": 0.4769230769230769
+              "pieceBaseline": 0.4769230769230769
             }
           },
           {
@@ -2574,7 +3190,7 @@
             "weights": {
               "hybrid": 0.28,
               "physics": 0.4970138888888889,
-              "piece": 0.38850694444444445
+              "pieceBaseline": 0.38850694444444445
             }
           },
           {
@@ -2613,7 +3229,7 @@
             "weights": {
               "hybrid": 0.24166666666666664,
               "physics": 0.45868055555555554,
-              "piece": 0.3501736111111111
+              "pieceBaseline": 0.3501736111111111
             }
           },
           {
@@ -2652,7 +3268,7 @@
             "weights": {
               "hybrid": 0.17662337662337663,
               "physics": 0.3936372655122655,
-              "piece": 0.2851303210678211
+              "pieceBaseline": 0.2851303210678211
             }
           },
           {
@@ -2692,7 +3308,239 @@
             "weights": {
               "hybrid": 0.17417940199335546,
               "physics": 0.39119329088224436,
-              "piece": 0.2826863464377999
+              "pieceBaseline": 0.2826863464377999
+            }
+          }
+        ],
+        "piece": [
+          {
+            "id": "2016-133/boulder-intake",
+            "season": 2016,
+            "types": [
+              "roller-contact"
+            ],
+            "name": "Boulder intake",
+            "comparisons": {
+              "shape": {
+                "target": "cube",
+                "actual": "sphere",
+                "score": 0.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2016manuals/GameManual/FRC-2016-game-manual.pdf"
+                ]
+              }
+            },
+            "sources": [
+              "https://i.imgur.com/buu58bZl.jpg"
+            ],
+            "weights": {
+              "hybrid": 0.4769230769230769,
+              "physics": 0.4769230769230769,
+              "pieceBaseline": 0.4769230769230769
+            },
+            "score": 0.0,
+            "missing": [
+              "length_mm"
+            ],
+            "outside": [
+              "shape"
+            ],
+            "relevance": 0.4769230769230769,
+            "piece": "boulder",
+            "recommendation": {
+              "families": [
+                "roller-contact"
+              ],
+              "conflicts": 1,
+              "unknowns": 1,
+              "score": -0.12307692307692308,
+              "novelty": 0
+            }
+          },
+          {
+            "id": "2017-1678/fuel-magazine-and-feed",
+            "season": 2017,
+            "types": [
+              "belt-conveyor",
+              "roller-contact"
+            ],
+            "name": "Fuel magazine and feed",
+            "comparisons": {
+              "shape": {
+                "target": "cube",
+                "actual": "sphere",
+                "score": 0.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2017/Manual/2017FRCGameSeasonManual.pdf"
+                ]
+              }
+            },
+            "sources": [
+              "https://www.citruscircuits.org/2017-robot"
+            ],
+            "weights": {
+              "hybrid": 0.046623619371282926,
+              "physics": 0.046623619371282926,
+              "pieceBaseline": 0.046623619371282926
+            },
+            "score": 0.0,
+            "missing": [
+              "length_mm"
+            ],
+            "outside": [
+              "shape"
+            ],
+            "relevance": 0.046623619371282926,
+            "piece": "fuel",
+            "recommendation": {
+              "families": [
+                "belt-conveyor",
+                "roller-contact"
+              ],
+              "conflicts": 1,
+              "unknowns": 1,
+              "score": -0.05337638062871708,
+              "novelty": 1
+            }
+          },
+          {
+            "id": "2019-33/hatch-claws-and-slide",
+            "season": 2019,
+            "types": [
+              "jaw-gripper",
+              "linear-slide",
+              "pneumatic-cylinder",
+              "passive-guide"
+            ],
+            "name": "Hatch claws and slide",
+            "comparisons": {
+              "shape": {
+                "target": "cube",
+                "actual": "annulus",
+                "score": 0.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2019/Manual/2019FRCGameSeasonManual.pdf"
+                ]
+              }
+            },
+            "sources": [
+              "https://www.chiefdelphi.com/uploads/default/original/3X/c/4/c42425a92e455df2d1ca3f2b90c3f4cbd2711a23.pdf"
+            ],
+            "weights": {
+              "hybrid": 0.03851892788063001,
+              "physics": 0.03851892788063001,
+              "pieceBaseline": 0.03851892788063001
+            },
+            "score": 0.0,
+            "missing": [
+              "length_mm"
+            ],
+            "outside": [
+              "shape"
+            ],
+            "relevance": 0.03851892788063001,
+            "piece": "hatch-panel",
+            "recommendation": {
+              "families": [
+                "jaw-gripper"
+              ],
+              "conflicts": 1,
+              "unknowns": 1,
+              "score": -0.06148107211936993,
+              "novelty": 1
+            }
+          },
+          {
+            "id": "2017-1305/lower-front-roller-assembly",
+            "season": 2017,
+            "types": [
+              "roller-contact"
+            ],
+            "name": "Lower front roller assembly",
+            "comparisons": {
+              "shape": {
+                "target": "cube",
+                "actual": "sphere",
+                "score": 0.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2017/Manual/2017FRCGameSeasonManual.pdf"
+                ]
+              }
+            },
+            "sources": [
+              "https://i.imgur.com/7Ef8snVl.jpg"
+            ],
+            "weights": {
+              "hybrid": 0.2519047619047619,
+              "physics": 0.2519047619047619,
+              "pieceBaseline": 0.2519047619047619
+            },
+            "score": 0.0,
+            "missing": [
+              "length_mm"
+            ],
+            "outside": [
+              "shape"
+            ],
+            "relevance": 0.2519047619047619,
+            "piece": "fuel",
+            "recommendation": {
+              "families": [
+                "roller-contact"
+              ],
+              "conflicts": 1,
+              "unknowns": 1,
+              "score": -0.34809523809523807,
+              "novelty": 0
+            }
+          },
+          {
+            "id": "2020-1678/ground-intake",
+            "season": 2020,
+            "types": [
+              "roller-contact"
+            ],
+            "name": "Ground intake",
+            "comparisons": {
+              "shape": {
+                "target": "cube",
+                "actual": "sphere",
+                "score": 0.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2020/Manual/2020FRCGameSeasonManual.pdf"
+                ]
+              }
+            },
+            "sources": [
+              "https://www.citruscircuits.org/2020-robot"
+            ],
+            "weights": {
+              "hybrid": 0.17866666666666667,
+              "physics": 0.17866666666666667,
+              "pieceBaseline": 0.17866666666666667
+            },
+            "score": 0.0,
+            "missing": [
+              "length_mm"
+            ],
+            "outside": [
+              "shape"
+            ],
+            "relevance": 0.17866666666666667,
+            "piece": "power-cell",
+            "recommendation": {
+              "families": [
+                "roller-contact"
+              ],
+              "conflicts": 1,
+              "unknowns": 1,
+              "score": -0.42133333333333334,
+              "novelty": 0
             }
           }
         ]
@@ -2716,31 +3564,53 @@
         "lexical": {
           "rank": null,
           "confidence": 1.0,
+          "agreement": 1.0,
           "outside": [
             "shape"
-          ]
+          ],
+          "diversity": 1
         },
         "hybrid": {
           "rank": null,
           "confidence": 1.0,
+          "agreement": 1.0,
           "outside": [
             "shape"
-          ]
+          ],
+          "diversity": 1
         },
         "physics": {
           "rank": null,
           "confidence": 1.0,
+          "agreement": 1.0,
           "outside": [
             "shape",
             "length_mm"
-          ]
+          ],
+          "diversity": 2
+        },
+        "pieceBaseline": {
+          "rank": null,
+          "confidence": 1.0,
+          "agreement": 1.0,
+          "outside": [
+            "shape"
+          ],
+          "diversity": 2
         },
         "piece": {
           "rank": null,
-          "confidence": 1.0,
+          "confidence": 0.75,
+          "agreement": 0.8,
           "outside": [
             "shape"
-          ]
+          ],
+          "diversity": 3,
+          "calibration": {
+            "samples": 2,
+            "hits": 2,
+            "band": "high"
+          }
         }
       }
     },
@@ -2799,7 +3669,7 @@
             "weights": {
               "hybrid": 0.6,
               "physics": 0.9306878306878306,
-              "piece": 0.7102292768959435
+              "pieceBaseline": 0.7102292768959435
             }
           },
           {
@@ -2828,7 +3698,7 @@
             "weights": {
               "hybrid": 0.15925925925925927,
               "physics": 0.15925925925925927,
-              "piece": 0.15925925925925927
+              "pieceBaseline": 0.15925925925925927
             }
           },
           {
@@ -2855,7 +3725,7 @@
             "weights": {
               "hybrid": 0.23333333333333334,
               "physics": 0.23333333333333334,
-              "piece": 0.23333333333333334
+              "pieceBaseline": 0.23333333333333334
             }
           },
           {
@@ -2882,7 +3752,7 @@
             "weights": {
               "hybrid": 0.1311111111111111,
               "physics": 0.1311111111111111,
-              "piece": 0.1311111111111111
+              "pieceBaseline": 0.1311111111111111
             }
           },
           {
@@ -2910,7 +3780,7 @@
             "weights": {
               "hybrid": 0.10388018433179724,
               "physics": 0.10388018433179724,
-              "piece": 0.10388018433179724
+              "pieceBaseline": 0.10388018433179724
             }
           }
         ],
@@ -2951,7 +3821,7 @@
             "weights": {
               "hybrid": 0.6,
               "physics": 0.9306878306878306,
-              "piece": 0.7102292768959435
+              "pieceBaseline": 0.7102292768959435
             }
           },
           {
@@ -2979,7 +3849,7 @@
             "weights": {
               "hybrid": 0.33999999999999997,
               "physics": 0.33999999999999997,
-              "piece": 0.33999999999999997
+              "pieceBaseline": 0.33999999999999997
             }
           },
           {
@@ -3006,7 +3876,7 @@
             "weights": {
               "hybrid": 0.23333333333333334,
               "physics": 0.23333333333333334,
-              "piece": 0.23333333333333334
+              "pieceBaseline": 0.23333333333333334
             }
           },
           {
@@ -3035,7 +3905,7 @@
             "weights": {
               "hybrid": 0.15925925925925927,
               "physics": 0.15925925925925927,
-              "piece": 0.15925925925925927
+              "pieceBaseline": 0.15925925925925927
             }
           },
           {
@@ -3062,7 +3932,7 @@
             "weights": {
               "hybrid": 0.14285714285714285,
               "physics": 0.14285714285714285,
-              "piece": 0.14285714285714285
+              "pieceBaseline": 0.14285714285714285
             }
           }
         ],
@@ -3103,7 +3973,7 @@
             "weights": {
               "hybrid": 0.6,
               "physics": 0.9306878306878306,
-              "piece": 0.7102292768959435
+              "pieceBaseline": 0.7102292768959435
             }
           },
           {
@@ -3142,7 +4012,7 @@
             "weights": {
               "hybrid": 0.02040816326530612,
               "physics": 0.5449570512216634,
-              "piece": 0.19525779258409187
+              "pieceBaseline": 0.19525779258409187
             }
           },
           {
@@ -3181,7 +4051,7 @@
             "weights": {
               "hybrid": 0.008403361344537815,
               "physics": 0.532952249300895,
-              "piece": 0.18325299066332357
+              "pieceBaseline": 0.18325299066332357
             }
           },
           {
@@ -3221,7 +4091,7 @@
             "weights": {
               "hybrid": 0.125,
               "physics": 0.4556878306878306,
-              "piece": 0.23522927689594353
+              "pieceBaseline": 0.23522927689594353
             }
           },
           {
@@ -3260,7 +4130,182 @@
             "weights": {
               "hybrid": 0.08333333333333333,
               "physics": 0.4140211640211639,
-              "piece": 0.19356261022927684
+              "pieceBaseline": 0.19356261022927684
+            }
+          }
+        ],
+        "pieceBaseline": [
+          {
+            "id": "2018-6579/cube-handler",
+            "season": 2018,
+            "types": [
+              "roller-contact"
+            ],
+            "name": "Cube handler",
+            "comparisons": {
+              "shape": {
+                "target": "cone",
+                "actual": "box",
+                "score": 0.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2018/Manual/2018FRCGameSeasonManual.pdf"
+                ]
+              },
+              "height_mm": {
+                "tolerance": 25,
+                "delta": -50.60000000000002,
+                "within": false,
+                "target": 330,
+                "actual": 279.4,
+                "score": 0.3306878306878306,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2018/Manual/2018FRCGameSeasonManual.pdf"
+                ]
+              }
+            },
+            "sources": [
+              "https://www.youtube.com/watch?v=b59bem4UDpk"
+            ],
+            "weights": {
+              "hybrid": 0.6,
+              "physics": 0.9306878306878306,
+              "pieceBaseline": 0.7102292768959435
+            }
+          },
+          {
+            "id": "2022-6328/intake",
+            "season": 2022,
+            "types": [
+              "roller-contact"
+            ],
+            "name": "Intake",
+            "comparisons": {
+              "shape": {
+                "target": "cone",
+                "actual": "sphere",
+                "score": 0.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2022/Manual/2022FRCGameManual.pdf"
+                ]
+              }
+            },
+            "sources": [
+              "https://www.chiefdelphi.com/t/398645/38",
+              "https://www.chiefdelphi.com/t/398645/40"
+            ],
+            "weights": {
+              "hybrid": 0.33999999999999997,
+              "physics": 0.33999999999999997,
+              "pieceBaseline": 0.33999999999999997
+            }
+          },
+          {
+            "id": "2018-254/wristed-cube-intake",
+            "season": 2018,
+            "types": [
+              "rotating-wrist",
+              "pneumatic-cylinder"
+            ],
+            "name": "Wristed cube intake",
+            "comparisons": {
+              "shape": {
+                "target": "cone",
+                "actual": "box",
+                "score": 0.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2018/Manual/2018FRCGameSeasonManual.pdf"
+                ]
+              },
+              "height_mm": {
+                "tolerance": 25,
+                "delta": -50.60000000000002,
+                "within": false,
+                "target": 330,
+                "actual": 279.4,
+                "score": 0.3306878306878306,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2018/Manual/2018FRCGameSeasonManual.pdf"
+                ]
+              }
+            },
+            "sources": [
+              "https://www.chiefdelphi.com/t/frc-throwback-series-decoding-the-strategy-of-power-up-2018-top-3-robots-key-design-lessons/507677/3"
+            ],
+            "weights": {
+              "hybrid": 0.125,
+              "physics": 0.4556878306878306,
+              "pieceBaseline": 0.23522927689594353
+            }
+          },
+          {
+            "id": "2014-1678/two-sided-intake",
+            "season": 2014,
+            "types": [
+              "roller-contact"
+            ],
+            "name": "Two-sided intake",
+            "comparisons": {
+              "shape": {
+                "target": "cone",
+                "actual": "sphere",
+                "score": 0.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frcarchive/2014/2014-game-manual.pdf"
+                ]
+              }
+            },
+            "sources": [
+              "https://www.chiefdelphi.com/t/pic-1678s-2014-robot-beca/136561"
+            ],
+            "weights": {
+              "hybrid": 0.23333333333333334,
+              "physics": 0.23333333333333334,
+              "pieceBaseline": 0.23333333333333334
+            }
+          },
+          {
+            "id": "2015-254/tote-intake",
+            "season": 2015,
+            "types": [
+              "roller-contact"
+            ],
+            "name": "Tote intake",
+            "comparisons": {
+              "shape": {
+                "target": "cone",
+                "actual": "box",
+                "score": 0.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frcarchive/2015/2015-game-manual.pdf"
+                ]
+              },
+              "height_mm": {
+                "tolerance": 25,
+                "delta": -22.660000000000025,
+                "within": true,
+                "target": 330,
+                "actual": 307.34,
+                "score": 0.5245488879563572,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frcarchive/2015/2015-game-manual.pdf"
+                ]
+              }
+            },
+            "sources": [
+              "https://www.team254.com/frc/2015/"
+            ],
+            "weights": {
+              "hybrid": 0.02040816326530612,
+              "physics": 0.5449570512216634,
+              "pieceBaseline": 0.19525779258409187
             }
           }
         ],
@@ -3301,7 +4346,123 @@
             "weights": {
               "hybrid": 0.6,
               "physics": 0.9306878306878306,
-              "piece": 0.7102292768959435
+              "pieceBaseline": 0.7102292768959435
+            },
+            "score": 0.11022927689594353,
+            "missing": [
+              "orientation"
+            ],
+            "outside": [
+              "height_mm",
+              "shape"
+            ],
+            "relevance": 0.6,
+            "piece": "power-cube",
+            "recommendation": {
+              "families": [
+                "roller-contact"
+              ],
+              "conflicts": 2,
+              "unknowns": 1,
+              "score": -0.023104056437389886,
+              "novelty": 0
+            }
+          },
+          {
+            "id": "2017-1678/fuel-magazine-and-feed",
+            "season": 2017,
+            "types": [
+              "belt-conveyor",
+              "roller-contact"
+            ],
+            "name": "Fuel magazine and feed",
+            "comparisons": {
+              "shape": {
+                "target": "cone",
+                "actual": "sphere",
+                "score": 0.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2017/Manual/2017FRCGameSeasonManual.pdf"
+                ]
+              }
+            },
+            "sources": [
+              "https://www.citruscircuits.org/2017-robot"
+            ],
+            "weights": {
+              "hybrid": 0.07858771929824562,
+              "physics": 0.07858771929824562,
+              "pieceBaseline": 0.07858771929824562
+            },
+            "score": 0.0,
+            "missing": [
+              "height_mm",
+              "orientation"
+            ],
+            "outside": [
+              "shape"
+            ],
+            "relevance": 0.07858771929824562,
+            "piece": "fuel",
+            "recommendation": {
+              "families": [
+                "belt-conveyor",
+                "roller-contact"
+              ],
+              "conflicts": 1,
+              "unknowns": 2,
+              "score": 0.11192105263157903,
+              "novelty": 1
+            }
+          },
+          {
+            "id": "2019-33/hatch-claws-and-slide",
+            "season": 2019,
+            "types": [
+              "jaw-gripper",
+              "linear-slide",
+              "pneumatic-cylinder",
+              "passive-guide"
+            ],
+            "name": "Hatch claws and slide",
+            "comparisons": {
+              "shape": {
+                "target": "cone",
+                "actual": "annulus",
+                "score": 0.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2019/Manual/2019FRCGameSeasonManual.pdf"
+                ]
+              }
+            },
+            "sources": [
+              "https://www.chiefdelphi.com/uploads/default/original/3X/c/4/c42425a92e455df2d1ca3f2b90c3f4cbd2711a23.pdf"
+            ],
+            "weights": {
+              "hybrid": 0.02,
+              "physics": 0.02,
+              "pieceBaseline": 0.02
+            },
+            "score": 0.0,
+            "missing": [
+              "height_mm",
+              "orientation"
+            ],
+            "outside": [
+              "shape"
+            ],
+            "relevance": 0.02,
+            "piece": "hatch-panel",
+            "recommendation": {
+              "families": [
+                "jaw-gripper"
+              ],
+              "conflicts": 1,
+              "unknowns": 2,
+              "score": 0.0533333333333334,
+              "novelty": 1
             }
           },
           {
@@ -3329,74 +4490,26 @@
             "weights": {
               "hybrid": 0.33999999999999997,
               "physics": 0.33999999999999997,
-              "piece": 0.33999999999999997
-            }
-          },
-          {
-            "id": "2018-254/wristed-cube-intake",
-            "season": 2018,
-            "types": [
-              "rotating-wrist",
-              "pneumatic-cylinder"
-            ],
-            "name": "Wristed cube intake",
-            "comparisons": {
-              "shape": {
-                "target": "cone",
-                "actual": "box",
-                "score": 0.0,
-                "basis": "season context",
-                "sources": [
-                  "https://firstfrc.blob.core.windows.net/frc2018/Manual/2018FRCGameSeasonManual.pdf"
-                ]
-              },
-              "height_mm": {
-                "tolerance": 25,
-                "delta": -50.60000000000002,
-                "within": false,
-                "target": 330,
-                "actual": 279.4,
-                "score": 0.3306878306878306,
-                "basis": "season context",
-                "sources": [
-                  "https://firstfrc.blob.core.windows.net/frc2018/Manual/2018FRCGameSeasonManual.pdf"
-                ]
-              }
+              "pieceBaseline": 0.33999999999999997
             },
-            "sources": [
-              "https://www.chiefdelphi.com/t/frc-throwback-series-decoding-the-strategy-of-power-up-2018-top-3-robots-key-design-lessons/507677/3"
+            "score": 0.0,
+            "missing": [
+              "height_mm",
+              "orientation"
             ],
-            "weights": {
-              "hybrid": 0.125,
-              "physics": 0.4556878306878306,
-              "piece": 0.23522927689594353
-            }
-          },
-          {
-            "id": "2014-1678/two-sided-intake",
-            "season": 2014,
-            "types": [
-              "roller-contact"
+            "outside": [
+              "shape"
             ],
-            "name": "Two-sided intake",
-            "comparisons": {
-              "shape": {
-                "target": "cone",
-                "actual": "sphere",
-                "score": 0.0,
-                "basis": "season context",
-                "sources": [
-                  "https://firstfrc.blob.core.windows.net/frcarchive/2014/2014-game-manual.pdf"
-                ]
-              }
-            },
-            "sources": [
-              "https://www.chiefdelphi.com/t/pic-1678s-2014-robot-beca/136561"
-            ],
-            "weights": {
-              "hybrid": 0.23333333333333334,
-              "physics": 0.23333333333333334,
-              "piece": 0.23333333333333334
+            "relevance": 0.33999999999999997,
+            "piece": "cargo",
+            "recommendation": {
+              "families": [
+                "roller-contact"
+              ],
+              "conflicts": 1,
+              "unknowns": 2,
+              "score": -0.12666666666666665,
+              "novelty": 0
             }
           },
           {
@@ -3435,7 +4548,25 @@
             "weights": {
               "hybrid": 0.02040816326530612,
               "physics": 0.5449570512216634,
-              "piece": 0.19525779258409187
+              "pieceBaseline": 0.19525779258409187
+            },
+            "score": 0.17484962931878575,
+            "missing": [
+              "orientation"
+            ],
+            "outside": [
+              "shape"
+            ],
+            "relevance": 0.02040816326530612,
+            "piece": "tote",
+            "recommendation": {
+              "families": [
+                "roller-contact"
+              ],
+              "conflicts": 1,
+              "unknowns": 1,
+              "score": -0.2047422074159081,
+              "novelty": 0
             }
           }
         ]
@@ -3458,34 +4589,57 @@
         "lexical": {
           "rank": null,
           "confidence": 0.8,
+          "agreement": 0.8,
           "outside": [
             "shape",
             "height_mm"
-          ]
+          ],
+          "diversity": 1
         },
         "hybrid": {
           "rank": null,
           "confidence": 1.0,
+          "agreement": 1.0,
           "outside": [
             "shape",
             "height_mm"
-          ]
+          ],
+          "diversity": 1
         },
         "physics": {
           "rank": null,
           "confidence": 0.8,
+          "agreement": 0.8,
           "outside": [
             "shape",
             "height_mm"
-          ]
+          ],
+          "diversity": 1
         },
-        "piece": {
+        "pieceBaseline": {
           "rank": null,
           "confidence": 0.8,
+          "agreement": 0.8,
           "outside": [
             "shape",
             "height_mm"
-          ]
+          ],
+          "diversity": 1
+        },
+        "piece": {
+          "rank": 3,
+          "confidence": 0.75,
+          "agreement": 0.8,
+          "outside": [
+            "shape",
+            "height_mm"
+          ],
+          "diversity": 3,
+          "calibration": {
+            "samples": 2,
+            "hits": 2,
+            "band": "high"
+          }
         }
       }
     },
@@ -3536,7 +4690,7 @@
             "weights": {
               "hybrid": 0.5354999999999999,
               "physics": 0.5354999999999999,
-              "piece": 0.5354999999999999
+              "pieceBaseline": 0.5354999999999999
             }
           },
           {
@@ -3572,7 +4726,7 @@
             "weights": {
               "hybrid": 0.33412765957446805,
               "physics": 0.33412765957446805,
-              "piece": 0.5341276595744681
+              "pieceBaseline": 0.5341276595744681
             }
           },
           {
@@ -3600,7 +4754,7 @@
             "weights": {
               "hybrid": 0.21735714285714286,
               "physics": 0.21735714285714286,
-              "piece": 0.21735714285714286
+              "pieceBaseline": 0.21735714285714286
             }
           },
           {
@@ -3636,7 +4790,7 @@
             "weights": {
               "hybrid": 0.17083333333333334,
               "physics": 0.17083333333333334,
-              "piece": 0.37083333333333335
+              "pieceBaseline": 0.37083333333333335
             }
           },
           {
@@ -3663,7 +4817,7 @@
             "weights": {
               "hybrid": 0.17242857142857143,
               "physics": 0.17242857142857143,
-              "piece": 0.17242857142857143
+              "pieceBaseline": 0.17242857142857143
             }
           }
         ],
@@ -3692,7 +4846,7 @@
             "weights": {
               "hybrid": 0.5354999999999999,
               "physics": 0.5354999999999999,
-              "piece": 0.5354999999999999
+              "pieceBaseline": 0.5354999999999999
             }
           },
           {
@@ -3720,7 +4874,7 @@
             "weights": {
               "hybrid": 0.3853333333333333,
               "physics": 0.3853333333333333,
-              "piece": 0.3853333333333333
+              "pieceBaseline": 0.3853333333333333
             }
           },
           {
@@ -3756,7 +4910,7 @@
             "weights": {
               "hybrid": 0.33412765957446805,
               "physics": 0.33412765957446805,
-              "piece": 0.5341276595744681
+              "pieceBaseline": 0.5341276595744681
             }
           },
           {
@@ -3784,7 +4938,7 @@
             "weights": {
               "hybrid": 0.2516,
               "physics": 0.2516,
-              "piece": 0.2516
+              "pieceBaseline": 0.2516
             }
           },
           {
@@ -3811,7 +4965,7 @@
             "weights": {
               "hybrid": 0.22374193548387097,
               "physics": 0.22374193548387097,
-              "piece": 0.22374193548387097
+              "pieceBaseline": 0.22374193548387097
             }
           }
         ],
@@ -3840,7 +4994,7 @@
             "weights": {
               "hybrid": 0.5354999999999999,
               "physics": 0.5354999999999999,
-              "piece": 0.5354999999999999
+              "pieceBaseline": 0.5354999999999999
             }
           },
           {
@@ -3900,7 +5054,7 @@
             "weights": {
               "hybrid": 0.07500702576112411,
               "physics": 0.49068555013530063,
-              "piece": 0.32441414038563
+              "pieceBaseline": 0.32441414038563
             }
           },
           {
@@ -3960,7 +5114,7 @@
             "weights": {
               "hybrid": 0.022756756756756757,
               "physics": 0.4384352811309333,
-              "piece": 0.27216387138126263
+              "pieceBaseline": 0.27216387138126263
             }
           },
           {
@@ -4022,7 +5176,7 @@
             "weights": {
               "hybrid": 0.012195121951219513,
               "physics": 0.42787364632539604,
-              "piece": 0.2616022365757254
+              "pieceBaseline": 0.2616022365757254
             }
           },
           {
@@ -4050,11 +5204,11 @@
             "weights": {
               "hybrid": 0.3853333333333333,
               "physics": 0.3853333333333333,
-              "piece": 0.3853333333333333
+              "pieceBaseline": 0.3853333333333333
             }
           }
         ],
-        "piece": [
+        "pieceBaseline": [
           {
             "id": "2023-1731/intake",
             "season": 2023,
@@ -4079,7 +5233,7 @@
             "weights": {
               "hybrid": 0.5354999999999999,
               "physics": 0.5354999999999999,
-              "piece": 0.5354999999999999
+              "pieceBaseline": 0.5354999999999999
             }
           },
           {
@@ -4115,7 +5269,7 @@
             "weights": {
               "hybrid": 0.33412765957446805,
               "physics": 0.33412765957446805,
-              "piece": 0.5341276595744681
+              "pieceBaseline": 0.5341276595744681
             }
           },
           {
@@ -4143,7 +5297,7 @@
             "weights": {
               "hybrid": 0.3853333333333333,
               "physics": 0.3853333333333333,
-              "piece": 0.3853333333333333
+              "pieceBaseline": 0.3853333333333333
             }
           },
           {
@@ -4179,7 +5333,7 @@
             "weights": {
               "hybrid": 0.17083333333333334,
               "physics": 0.17083333333333334,
-              "piece": 0.37083333333333335
+              "pieceBaseline": 0.37083333333333335
             }
           },
           {
@@ -4239,7 +5393,266 @@
             "weights": {
               "hybrid": 0.07500702576112411,
               "physics": 0.49068555013530063,
-              "piece": 0.32441414038563
+              "pieceBaseline": 0.32441414038563
+            }
+          }
+        ],
+        "piece": [
+          {
+            "id": "2020-1678/ground-intake",
+            "season": 2020,
+            "types": [
+              "roller-contact"
+            ],
+            "name": "Ground intake",
+            "comparisons": {
+              "shape": {
+                "target": "torus",
+                "actual": "sphere",
+                "score": 0.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2020/Manual/2020FRCGameSeasonManual.pdf"
+                ]
+              },
+              "material": {
+                "target": "foam",
+                "actual": "foam",
+                "score": 1.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2020/Manual/2020FRCGameSeasonManual.pdf"
+                ]
+              }
+            },
+            "sources": [
+              "https://www.citruscircuits.org/2020-robot"
+            ],
+            "weights": {
+              "hybrid": 0.33412765957446805,
+              "physics": 0.33412765957446805,
+              "pieceBaseline": 0.5341276595744681
+            },
+            "score": 0.2,
+            "missing": [
+              "inner_diameter_mm",
+              "outer_diameter_mm",
+              "thickness_mm"
+            ],
+            "outside": [
+              "shape"
+            ],
+            "relevance": 0.33412765957446805,
+            "piece": "power-cell",
+            "recommendation": {
+              "families": [
+                "roller-contact"
+              ],
+              "conflicts": 1,
+              "unknowns": 3,
+              "score": 0.21412765957446805,
+              "novelty": 0
+            }
+          },
+          {
+            "id": "2016-33/boulder-intake",
+            "season": 2016,
+            "types": [
+              "belt-conveyor"
+            ],
+            "name": "Boulder intake",
+            "comparisons": {
+              "shape": {
+                "target": "torus",
+                "actual": "sphere",
+                "score": 0.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2016manuals/GameManual/FRC-2016-game-manual.pdf"
+                ]
+              },
+              "material": {
+                "target": "foam",
+                "actual": "foam",
+                "score": 1.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2016manuals/GameManual/FRC-2016-game-manual.pdf"
+                ]
+              }
+            },
+            "sources": [
+              "https://i.imgur.com/W4oiZlIl.jpg"
+            ],
+            "weights": {
+              "hybrid": 0.024130663856691253,
+              "physics": 0.024130663856691253,
+              "pieceBaseline": 0.22413066385669125
+            },
+            "score": 0.2,
+            "missing": [
+              "inner_diameter_mm",
+              "outer_diameter_mm",
+              "thickness_mm"
+            ],
+            "outside": [
+              "shape"
+            ],
+            "relevance": 0.024130663856691253,
+            "piece": "boulder",
+            "recommendation": {
+              "families": [
+                "belt-conveyor"
+              ],
+              "conflicts": 1,
+              "unknowns": 3,
+              "score": 0.4041306638566913,
+              "novelty": 1
+            }
+          },
+          {
+            "id": "2023-118/swiper",
+            "season": 2023,
+            "types": [
+              "vacuum-gripper"
+            ],
+            "name": "Swiper",
+            "comparisons": {
+              "shape": {
+                "target": "torus",
+                "actual": "cube",
+                "score": 0.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2023/Manual/HTML/2023FRCGameManual.htm"
+                ]
+              }
+            },
+            "sources": [
+              "https://www.118robonauts.org/_files/ugd/209e0c_40103d44bfcb4b2b877c4b14bb9d1563.pdf",
+              "https://www.chiefdelphi.com/t/429565/52"
+            ],
+            "weights": {
+              "hybrid": 0.06538461538461537,
+              "physics": 0.06538461538461537,
+              "pieceBaseline": 0.06538461538461537
+            },
+            "score": 0.0,
+            "missing": [
+              "inner_diameter_mm",
+              "material",
+              "outer_diameter_mm",
+              "thickness_mm"
+            ],
+            "outside": [
+              "shape"
+            ],
+            "relevance": 0.06538461538461537,
+            "piece": "cube",
+            "recommendation": {
+              "families": [
+                "vacuum-gripper"
+              ],
+              "conflicts": 1,
+              "unknowns": 4,
+              "score": 0.2053846153846154,
+              "novelty": 1
+            }
+          },
+          {
+            "id": "2023-1731/intake",
+            "season": 2023,
+            "types": [
+              "roller-contact"
+            ],
+            "name": "Intake",
+            "comparisons": {
+              "shape": {
+                "target": "torus",
+                "actual": "cone",
+                "score": 0.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2023/Manual/HTML/2023FRCGameManual.htm"
+                ]
+              }
+            },
+            "sources": [
+              "https://www.youtube.com/watch?v=Vnk96ijqEZw"
+            ],
+            "weights": {
+              "hybrid": 0.5354999999999999,
+              "physics": 0.5354999999999999,
+              "pieceBaseline": 0.5354999999999999
+            },
+            "score": 0.0,
+            "missing": [
+              "inner_diameter_mm",
+              "material",
+              "outer_diameter_mm",
+              "thickness_mm"
+            ],
+            "outside": [
+              "shape"
+            ],
+            "relevance": 0.5354999999999999,
+            "piece": "cone",
+            "recommendation": {
+              "families": [
+                "roller-contact"
+              ],
+              "conflicts": 1,
+              "unknowns": 4,
+              "score": 0.17549999999999988,
+              "novelty": 0
+            }
+          },
+          {
+            "id": "2023-2767/end-effector",
+            "season": 2023,
+            "types": [
+              "jaw-gripper"
+            ],
+            "name": "End effector",
+            "comparisons": {
+              "shape": {
+                "target": "torus",
+                "actual": "cone",
+                "score": 0.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2023/Manual/HTML/2023FRCGameManual.htm"
+                ]
+              }
+            },
+            "sources": [
+              "https://www.youtube.com/watch?v=ngHZf3pnI14"
+            ],
+            "weights": {
+              "hybrid": 0.018214285714285714,
+              "physics": 0.018214285714285714,
+              "pieceBaseline": 0.018214285714285714
+            },
+            "score": 0.0,
+            "missing": [
+              "inner_diameter_mm",
+              "material",
+              "outer_diameter_mm",
+              "thickness_mm"
+            ],
+            "outside": [
+              "shape"
+            ],
+            "relevance": 0.018214285714285714,
+            "piece": "cone",
+            "recommendation": {
+              "families": [
+                "jaw-gripper"
+              ],
+              "conflicts": 1,
+              "unknowns": 4,
+              "score": 0.15821428571428575,
+              "novelty": 1
             }
           }
         ]
@@ -4262,30 +5675,52 @@
         "lexical": {
           "rank": 1,
           "confidence": 0.6,
+          "agreement": 0.6,
           "outside": [
             "shape"
-          ]
+          ],
+          "diversity": 2
         },
         "hybrid": {
           "rank": 1,
           "confidence": 1.0,
+          "agreement": 1.0,
           "outside": [
             "shape"
-          ]
+          ],
+          "diversity": 1
         },
         "physics": {
           "rank": 1,
           "confidence": 0.8,
+          "agreement": 0.8,
           "outside": [
             "shape"
-          ]
+          ],
+          "diversity": 2
+        },
+        "pieceBaseline": {
+          "rank": 1,
+          "confidence": 0.8,
+          "agreement": 0.8,
+          "outside": [
+            "shape"
+          ],
+          "diversity": 1
         },
         "piece": {
           "rank": 1,
-          "confidence": 0.8,
+          "confidence": 0.5,
+          "agreement": 0.4,
           "outside": [
             "shape"
-          ]
+          ],
+          "diversity": 4,
+          "calibration": {
+            "samples": 0,
+            "hits": 0,
+            "band": "low"
+          }
         }
       }
     },
@@ -4321,7 +5756,7 @@
             "weights": {
               "hybrid": 0.44090322580645164,
               "physics": 0.44090322580645164,
-              "piece": 0.44090322580645164
+              "pieceBaseline": 0.44090322580645164
             }
           },
           {
@@ -4338,7 +5773,7 @@
             "weights": {
               "hybrid": 0.39099999999999996,
               "physics": 0.39099999999999996,
-              "piece": 0.39099999999999996
+              "pieceBaseline": 0.39099999999999996
             }
           },
           {
@@ -4356,7 +5791,7 @@
             "weights": {
               "hybrid": 0.30855,
               "physics": 0.30855,
-              "piece": 0.30855
+              "pieceBaseline": 0.30855
             }
           },
           {
@@ -4373,7 +5808,7 @@
             "weights": {
               "hybrid": 0.23025210084033615,
               "physics": 0.23025210084033615,
-              "piece": 0.23025210084033615
+              "pieceBaseline": 0.23025210084033615
             }
           },
           {
@@ -4390,7 +5825,7 @@
             "weights": {
               "hybrid": 0.1785,
               "physics": 0.1785,
-              "piece": 0.1785
+              "pieceBaseline": 0.1785
             }
           }
         ],
@@ -4410,7 +5845,7 @@
             "weights": {
               "hybrid": 0.44090322580645164,
               "physics": 0.44090322580645164,
-              "piece": 0.44090322580645164
+              "pieceBaseline": 0.44090322580645164
             }
           },
           {
@@ -4427,7 +5862,7 @@
             "weights": {
               "hybrid": 0.39099999999999996,
               "physics": 0.39099999999999996,
-              "piece": 0.39099999999999996
+              "pieceBaseline": 0.39099999999999996
             }
           },
           {
@@ -4445,7 +5880,7 @@
             "weights": {
               "hybrid": 0.30855,
               "physics": 0.30855,
-              "piece": 0.30855
+              "pieceBaseline": 0.30855
             }
           },
           {
@@ -4462,7 +5897,7 @@
             "weights": {
               "hybrid": 0.23025210084033615,
               "physics": 0.23025210084033615,
-              "piece": 0.23025210084033615
+              "pieceBaseline": 0.23025210084033615
             }
           },
           {
@@ -4479,7 +5914,7 @@
             "weights": {
               "hybrid": 0.1785,
               "physics": 0.1785,
-              "piece": 0.1785
+              "pieceBaseline": 0.1785
             }
           }
         ],
@@ -4499,7 +5934,7 @@
             "weights": {
               "hybrid": 0.44090322580645164,
               "physics": 0.44090322580645164,
-              "piece": 0.44090322580645164
+              "pieceBaseline": 0.44090322580645164
             }
           },
           {
@@ -4516,7 +5951,7 @@
             "weights": {
               "hybrid": 0.39099999999999996,
               "physics": 0.39099999999999996,
-              "piece": 0.39099999999999996
+              "pieceBaseline": 0.39099999999999996
             }
           },
           {
@@ -4534,7 +5969,7 @@
             "weights": {
               "hybrid": 0.30855,
               "physics": 0.30855,
-              "piece": 0.30855
+              "pieceBaseline": 0.30855
             }
           },
           {
@@ -4551,7 +5986,7 @@
             "weights": {
               "hybrid": 0.23025210084033615,
               "physics": 0.23025210084033615,
-              "piece": 0.23025210084033615
+              "pieceBaseline": 0.23025210084033615
             }
           },
           {
@@ -4568,7 +6003,96 @@
             "weights": {
               "hybrid": 0.1785,
               "physics": 0.1785,
-              "piece": 0.1785
+              "pieceBaseline": 0.1785
+            }
+          }
+        ],
+        "pieceBaseline": [
+          {
+            "id": "2023-2910/mk4i-swerve-drivetrain",
+            "season": 2023,
+            "types": [
+              "swerve-drive"
+            ],
+            "name": "MK4i swerve drivetrain",
+            "comparisons": {},
+            "sources": [
+              "https://www.chiefdelphi.com/t/428786",
+              "https://www.chiefdelphi.com/t/443663/6"
+            ],
+            "weights": {
+              "hybrid": 0.44090322580645164,
+              "physics": 0.44090322580645164,
+              "pieceBaseline": 0.44090322580645164
+            }
+          },
+          {
+            "id": "2022-5172/swerve-drive",
+            "season": 2022,
+            "types": [
+              "swerve-drive"
+            ],
+            "name": "Swerve drive",
+            "comparisons": {},
+            "sources": [
+              "https://www.youtube.com/watch?v=5pX6RHlKFR0"
+            ],
+            "weights": {
+              "hybrid": 0.39099999999999996,
+              "physics": 0.39099999999999996,
+              "pieceBaseline": 0.39099999999999996
+            }
+          },
+          {
+            "id": "2022-111/swerve-drive",
+            "season": 2022,
+            "types": [
+              "swerve-drive"
+            ],
+            "name": "Swerve drive",
+            "comparisons": {},
+            "sources": [
+              "https://www.chiefdelphi.com/t/420243/25",
+              "https://www.chiefdelphi.com/t/wildstang-robotics-program-team-111-and-112-build-blog-2023/420243"
+            ],
+            "weights": {
+              "hybrid": 0.30855,
+              "physics": 0.30855,
+              "pieceBaseline": 0.30855
+            }
+          },
+          {
+            "id": "2020-1540/drive",
+            "season": 2020,
+            "types": [
+              "differential-drive"
+            ],
+            "name": "Drive",
+            "comparisons": {},
+            "sources": [
+              "https://www.team1540.org/2020"
+            ],
+            "weights": {
+              "hybrid": 0.23025210084033615,
+              "physics": 0.23025210084033615,
+              "pieceBaseline": 0.23025210084033615
+            }
+          },
+          {
+            "id": "2022-254/drivebase",
+            "season": 2022,
+            "types": [
+              "swerve-drive"
+            ],
+            "name": "Drivebase",
+            "comparisons": {},
+            "sources": [
+              "https://media.team254.com/2022/10/8f2407a5-Team_254_Tech_Binder_2022.pdf"
+            ],
+            "weights": {
+              "hybrid": 0.1785,
+              "physics": 0.1785,
+              "pieceBaseline": 0.1785
             }
           }
         ],
@@ -4588,7 +6112,89 @@
             "weights": {
               "hybrid": 0.44090322580645164,
               "physics": 0.44090322580645164,
-              "piece": 0.44090322580645164
+              "pieceBaseline": 0.44090322580645164
+            },
+            "score": 0.0,
+            "missing": [
+              "drive_m_s"
+            ],
+            "outside": [],
+            "relevance": 0.44090322580645164,
+            "piece": null,
+            "recommendation": {
+              "families": [
+                "swerve-drive"
+              ],
+              "conflicts": 0,
+              "unknowns": 1,
+              "score": 0.24090322580645163,
+              "novelty": 0
+            }
+          },
+          {
+            "id": "2020-1540/drive",
+            "season": 2020,
+            "types": [
+              "differential-drive"
+            ],
+            "name": "Drive",
+            "comparisons": {},
+            "sources": [
+              "https://www.team1540.org/2020"
+            ],
+            "weights": {
+              "hybrid": 0.23025210084033615,
+              "physics": 0.23025210084033615,
+              "pieceBaseline": 0.23025210084033615
+            },
+            "score": 0.0,
+            "missing": [
+              "drive_m_s"
+            ],
+            "outside": [],
+            "relevance": 0.23025210084033615,
+            "piece": null,
+            "recommendation": {
+              "families": [
+                "differential-drive"
+              ],
+              "conflicts": 0,
+              "unknowns": 1,
+              "score": 0.5302521008403361,
+              "novelty": 1
+            }
+          },
+          {
+            "id": "2017-1986/mecanum-drive",
+            "season": 2017,
+            "types": [
+              "mecanum-drive"
+            ],
+            "name": "Mecanum drive",
+            "comparisons": {},
+            "sources": [
+              "https://www.frc-handbook.com/ref/19"
+            ],
+            "weights": {
+              "hybrid": 0.010303030303030303,
+              "physics": 0.010303030303030303,
+              "pieceBaseline": 0.010303030303030303
+            },
+            "score": 0.0,
+            "missing": [
+              "drive_m_s"
+            ],
+            "outside": [],
+            "relevance": 0.010303030303030303,
+            "piece": null,
+            "recommendation": {
+              "families": [
+                "mecanum-drive"
+              ],
+              "conflicts": 0,
+              "unknowns": 1,
+              "score": 0.3103030303030303,
+              "novelty": 1
             }
           },
           {
@@ -4605,7 +6211,23 @@
             "weights": {
               "hybrid": 0.39099999999999996,
               "physics": 0.39099999999999996,
-              "piece": 0.39099999999999996
+              "pieceBaseline": 0.39099999999999996
+            },
+            "score": 0.0,
+            "missing": [
+              "drive_m_s"
+            ],
+            "outside": [],
+            "relevance": 0.39099999999999996,
+            "piece": null,
+            "recommendation": {
+              "families": [
+                "swerve-drive"
+              ],
+              "conflicts": 0,
+              "unknowns": 1,
+              "score": 0.19099999999999995,
+              "novelty": 0
             }
           },
           {
@@ -4623,41 +6245,23 @@
             "weights": {
               "hybrid": 0.30855,
               "physics": 0.30855,
-              "piece": 0.30855
-            }
-          },
-          {
-            "id": "2020-1540/drive",
-            "season": 2020,
-            "types": [
-              "differential-drive"
+              "pieceBaseline": 0.30855
+            },
+            "score": 0.0,
+            "missing": [
+              "drive_m_s"
             ],
-            "name": "Drive",
-            "comparisons": {},
-            "sources": [
-              "https://www.team1540.org/2020"
-            ],
-            "weights": {
-              "hybrid": 0.23025210084033615,
-              "physics": 0.23025210084033615,
-              "piece": 0.23025210084033615
-            }
-          },
-          {
-            "id": "2022-254/drivebase",
-            "season": 2022,
-            "types": [
-              "swerve-drive"
-            ],
-            "name": "Drivebase",
-            "comparisons": {},
-            "sources": [
-              "https://media.team254.com/2022/10/8f2407a5-Team_254_Tech_Binder_2022.pdf"
-            ],
-            "weights": {
-              "hybrid": 0.1785,
-              "physics": 0.1785,
-              "piece": 0.1785
+            "outside": [],
+            "relevance": 0.30855,
+            "piece": null,
+            "recommendation": {
+              "families": [
+                "swerve-drive"
+              ],
+              "conflicts": 0,
+              "unknowns": 1,
+              "score": 0.10854999999999998,
+              "novelty": 0
             }
           }
         ]
@@ -4681,22 +6285,42 @@
         "lexical": {
           "rank": 1,
           "confidence": 0.8,
-          "outside": []
+          "agreement": 0.8,
+          "outside": [],
+          "diversity": 2
         },
         "hybrid": {
           "rank": 1,
           "confidence": 0.8,
-          "outside": []
+          "agreement": 0.8,
+          "outside": [],
+          "diversity": 2
         },
         "physics": {
           "rank": 1,
           "confidence": 0.8,
-          "outside": []
+          "agreement": 0.8,
+          "outside": [],
+          "diversity": 2
+        },
+        "pieceBaseline": {
+          "rank": 1,
+          "confidence": 0.8,
+          "agreement": 0.8,
+          "outside": [],
+          "diversity": 2
         },
         "piece": {
           "rank": 1,
-          "confidence": 0.8,
-          "outside": []
+          "confidence": 0.5,
+          "agreement": 0.6,
+          "outside": [],
+          "diversity": 3,
+          "calibration": {
+            "samples": 0,
+            "hits": 0,
+            "band": "low"
+          }
         }
       }
     },
@@ -4744,7 +6368,7 @@
             "weights": {
               "hybrid": 0.33125,
               "physics": 0.33125,
-              "piece": 0.33125
+              "pieceBaseline": 0.33125
             }
           },
           {
@@ -4771,7 +6395,7 @@
             "weights": {
               "hybrid": 0.2757142857142857,
               "physics": 0.2757142857142857,
-              "piece": 0.2757142857142857
+              "pieceBaseline": 0.2757142857142857
             }
           },
           {
@@ -4798,7 +6422,7 @@
             "weights": {
               "hybrid": 0.21333333333333332,
               "physics": 0.21333333333333332,
-              "piece": 0.21333333333333332
+              "pieceBaseline": 0.21333333333333332
             }
           },
           {
@@ -4828,7 +6452,7 @@
             "weights": {
               "hybrid": 0.17083333333333334,
               "physics": 0.17083333333333334,
-              "piece": 0.17083333333333334
+              "pieceBaseline": 0.17083333333333334
             }
           },
           {
@@ -4856,7 +6480,7 @@
             "weights": {
               "hybrid": 0.1394,
               "physics": 0.1394,
-              "piece": 0.1394
+              "pieceBaseline": 0.1394
             }
           }
         ],
@@ -4885,7 +6509,7 @@
             "weights": {
               "hybrid": 0.33125,
               "physics": 0.33125,
-              "piece": 0.33125
+              "pieceBaseline": 0.33125
             }
           },
           {
@@ -4912,7 +6536,7 @@
             "weights": {
               "hybrid": 0.2757142857142857,
               "physics": 0.2757142857142857,
-              "piece": 0.2757142857142857
+              "pieceBaseline": 0.2757142857142857
             }
           },
           {
@@ -4939,7 +6563,7 @@
             "weights": {
               "hybrid": 0.21333333333333332,
               "physics": 0.21333333333333332,
-              "piece": 0.21333333333333332
+              "pieceBaseline": 0.21333333333333332
             }
           },
           {
@@ -4966,7 +6590,7 @@
             "weights": {
               "hybrid": 0.19493333333333335,
               "physics": 0.19493333333333335,
-              "piece": 0.19493333333333335
+              "pieceBaseline": 0.19493333333333335
             }
           },
           {
@@ -5005,7 +6629,7 @@
             "weights": {
               "hybrid": 0.191156462585034,
               "physics": 0.23809600445510534,
-              "piece": 0.2224494904984149
+              "pieceBaseline": 0.2224494904984149
             }
           }
         ],
@@ -5034,7 +6658,7 @@
             "weights": {
               "hybrid": 0.33125,
               "physics": 0.33125,
-              "piece": 0.33125
+              "pieceBaseline": 0.33125
             }
           },
           {
@@ -5061,7 +6685,7 @@
             "weights": {
               "hybrid": 0.2757142857142857,
               "physics": 0.2757142857142857,
-              "piece": 0.2757142857142857
+              "pieceBaseline": 0.2757142857142857
             }
           },
           {
@@ -5103,7 +6727,7 @@
             "weights": {
               "hybrid": 0.025860323886639676,
               "physics": 0.2591781027013854,
-              "piece": 0.18140550976313682
+              "pieceBaseline": 0.18140550976313682
             }
           },
           {
@@ -5143,7 +6767,7 @@
             "weights": {
               "hybrid": 0.025474344167629105,
               "physics": 0.2587921229823748,
-              "piece": 0.18101953004412627
+              "pieceBaseline": 0.18101953004412627
             }
           },
           {
@@ -5183,11 +6807,11 @@
             "weights": {
               "hybrid": 0.022597553873034363,
               "physics": 0.2559153326877801,
-              "piece": 0.17814273974953151
+              "pieceBaseline": 0.17814273974953151
             }
           }
         ],
-        "piece": [
+        "pieceBaseline": [
           {
             "id": "2014-33/roller-assembly",
             "season": 2014,
@@ -5212,7 +6836,7 @@
             "weights": {
               "hybrid": 0.33125,
               "physics": 0.33125,
-              "piece": 0.33125
+              "pieceBaseline": 0.33125
             }
           },
           {
@@ -5239,7 +6863,7 @@
             "weights": {
               "hybrid": 0.2757142857142857,
               "physics": 0.2757142857142857,
-              "piece": 0.2757142857142857
+              "pieceBaseline": 0.2757142857142857
             }
           },
           {
@@ -5278,7 +6902,7 @@
             "weights": {
               "hybrid": 0.191156462585034,
               "physics": 0.23809600445510534,
-              "piece": 0.2224494904984149
+              "pieceBaseline": 0.2224494904984149
             }
           },
           {
@@ -5305,7 +6929,7 @@
             "weights": {
               "hybrid": 0.21333333333333332,
               "physics": 0.21333333333333332,
-              "piece": 0.21333333333333332
+              "pieceBaseline": 0.21333333333333332
             }
           },
           {
@@ -5344,7 +6968,242 @@
             "weights": {
               "hybrid": 0.1025974025974026,
               "physics": 0.24689754689754692,
-              "piece": 0.1987974987974988
+              "pieceBaseline": 0.1987974987974988
+            }
+          }
+        ],
+        "piece": [
+          {
+            "id": "2014-33/roller-assembly",
+            "season": 2014,
+            "types": [
+              "roller-contact"
+            ],
+            "name": "Roller assembly",
+            "comparisons": {
+              "shape": {
+                "target": "tube",
+                "actual": "sphere",
+                "score": 0.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frcarchive/2014/2014-game-manual.pdf"
+                ]
+              }
+            },
+            "sources": [
+              "https://www.chiefdelphi.com/t/pic-killer-bees-buzz19/137262"
+            ],
+            "weights": {
+              "hybrid": 0.33125,
+              "physics": 0.33125,
+              "pieceBaseline": 0.33125
+            },
+            "score": 0.0,
+            "missing": [
+              "length_mm",
+              "outer_diameter_mm"
+            ],
+            "outside": [
+              "shape"
+            ],
+            "relevance": 0.33125,
+            "piece": "ball",
+            "recommendation": {
+              "families": [
+                "roller-contact"
+              ],
+              "conflicts": 1,
+              "unknowns": 2,
+              "score": -0.13541666666666663,
+              "novelty": 0
+            }
+          },
+          {
+            "id": "2023-930/belt-manipulator",
+            "season": 2023,
+            "types": [
+              "belt-conveyor"
+            ],
+            "name": "Belt manipulator",
+            "comparisons": {
+              "shape": {
+                "target": "tube",
+                "actual": "cone",
+                "score": 0.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2023/Manual/HTML/2023FRCGameManual.htm"
+                ]
+              }
+            },
+            "sources": [
+              "https://www.youtube.com/watch?v=wzWFWZzy9C8"
+            ],
+            "weights": {
+              "hybrid": 0.07748076923076924,
+              "physics": 0.22178091353091356,
+              "pieceBaseline": 0.17368086543086547
+            },
+            "score": 0.0,
+            "missing": [
+              "length_mm",
+              "outer_diameter_mm"
+            ],
+            "outside": [
+              "shape"
+            ],
+            "relevance": 0.07748076923076924,
+            "piece": "cone",
+            "recommendation": {
+              "families": [
+                "belt-conveyor"
+              ],
+              "conflicts": 1,
+              "unknowns": 2,
+              "score": 0.11081410256410262,
+              "novelty": 1
+            }
+          },
+          {
+            "id": "2023-7407/claw",
+            "season": 2023,
+            "types": [
+              "belt-conveyor",
+              "jaw-gripper"
+            ],
+            "name": "Claw",
+            "comparisons": {
+              "shape": {
+                "target": "tube",
+                "actual": "cone",
+                "score": 0.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2023/Manual/HTML/2023FRCGameManual.htm"
+                ]
+              }
+            },
+            "sources": [
+              "https://drive.google.com/file/d/11biMlG-46t7_wTHimFI70R8YOEPH9r11/view",
+              "https://www.youtube.com/watch?v=1TtIvbGLx_o"
+            ],
+            "weights": {
+              "hybrid": 0.0367891156462585,
+              "physics": 0.18108925994640282,
+              "pieceBaseline": 0.1329892118463547
+            },
+            "score": 0.0,
+            "missing": [
+              "length_mm",
+              "outer_diameter_mm"
+            ],
+            "outside": [
+              "shape"
+            ],
+            "relevance": 0.0367891156462585,
+            "piece": "cone",
+            "recommendation": {
+              "families": [
+                "belt-conveyor",
+                "jaw-gripper"
+              ],
+              "conflicts": 1,
+              "unknowns": 2,
+              "score": 0.07012244897959186,
+              "novelty": 1
+            }
+          },
+          {
+            "id": "2020-67/cell-intake",
+            "season": 2020,
+            "types": [
+              "roller-contact"
+            ],
+            "name": "Cell intake",
+            "comparisons": {
+              "shape": {
+                "target": "tube",
+                "actual": "sphere",
+                "score": 0.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2020/Manual/2020FRCGameSeasonManual.pdf"
+                ]
+              }
+            },
+            "sources": [
+              "https://i.imgur.com/PCintwMl.jpg"
+            ],
+            "weights": {
+              "hybrid": 0.2757142857142857,
+              "physics": 0.2757142857142857,
+              "pieceBaseline": 0.2757142857142857
+            },
+            "score": 0.0,
+            "missing": [
+              "length_mm",
+              "outer_diameter_mm"
+            ],
+            "outside": [
+              "shape"
+            ],
+            "relevance": 0.2757142857142857,
+            "piece": "power-cell",
+            "recommendation": {
+              "families": [
+                "roller-contact"
+              ],
+              "conflicts": 1,
+              "unknowns": 2,
+              "score": -0.19095238095238093,
+              "novelty": 0
+            }
+          },
+          {
+            "id": "2016-133/boulder-intake",
+            "season": 2016,
+            "types": [
+              "roller-contact"
+            ],
+            "name": "Boulder intake",
+            "comparisons": {
+              "shape": {
+                "target": "tube",
+                "actual": "sphere",
+                "score": 0.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2016manuals/GameManual/FRC-2016-game-manual.pdf"
+                ]
+              }
+            },
+            "sources": [
+              "https://i.imgur.com/buu58bZl.jpg"
+            ],
+            "weights": {
+              "hybrid": 0.21333333333333332,
+              "physics": 0.21333333333333332,
+              "pieceBaseline": 0.21333333333333332
+            },
+            "score": 0.0,
+            "missing": [
+              "length_mm",
+              "outer_diameter_mm"
+            ],
+            "outside": [
+              "shape"
+            ],
+            "relevance": 0.21333333333333332,
+            "piece": "boulder",
+            "recommendation": {
+              "families": [
+                "roller-contact"
+              ],
+              "conflicts": 1,
+              "unknowns": 2,
+              "score": -0.2533333333333333,
+              "novelty": 0
             }
           }
         ]
@@ -5367,30 +7226,52 @@
         "lexical": {
           "rank": 1,
           "confidence": 1.0,
+          "agreement": 1.0,
           "outside": [
             "shape"
-          ]
+          ],
+          "diversity": 1
         },
         "hybrid": {
           "rank": 1,
           "confidence": 1.0,
+          "agreement": 1.0,
           "outside": [
             "shape"
-          ]
+          ],
+          "diversity": 1
         },
         "physics": {
           "rank": 1,
           "confidence": 1.0,
+          "agreement": 1.0,
           "outside": [
             "shape"
-          ]
+          ],
+          "diversity": 1
+        },
+        "pieceBaseline": {
+          "rank": 1,
+          "confidence": 1.0,
+          "agreement": 1.0,
+          "outside": [
+            "shape"
+          ],
+          "diversity": 1
         },
         "piece": {
           "rank": 1,
-          "confidence": 1.0,
+          "confidence": 0.75,
+          "agreement": 0.6,
           "outside": [
             "shape"
-          ]
+          ],
+          "diversity": 3,
+          "calibration": {
+            "samples": 2,
+            "hits": 2,
+            "band": "low"
+          }
         }
       }
     },
@@ -5436,7 +7317,7 @@
             "weights": {
               "hybrid": 0.4269473684210526,
               "physics": 0.4269473684210526,
-              "piece": 0.4269473684210526
+              "pieceBaseline": 0.4269473684210526
             }
           },
           {
@@ -5477,7 +7358,7 @@
             "weights": {
               "hybrid": 0.37142857142857144,
               "physics": 0.4986874159182635,
-              "piece": 0.9350579936734175
+              "pieceBaseline": 0.9350579936734175
             }
           },
           {
@@ -5516,7 +7397,7 @@
             "weights": {
               "hybrid": 0.276675,
               "physics": 0.40393384448969205,
-              "piece": 0.840304422244846
+              "pieceBaseline": 0.840304422244846
             }
           },
           {
@@ -5555,7 +7436,7 @@
             "weights": {
               "hybrid": 0.20714285714285713,
               "physics": 0.3198316108052416,
-              "piece": 0.7634872339740493
+              "pieceBaseline": 0.7634872339740493
             }
           },
           {
@@ -5595,7 +7476,7 @@
             "weights": {
               "hybrid": 0.13030927835051545,
               "physics": 0.22648161918529136,
-              "piece": 0.6783954487679034
+              "pieceBaseline": 0.6783954487679034
             }
           }
         ],
@@ -5624,7 +7505,7 @@
             "weights": {
               "hybrid": 0.4269473684210526,
               "physics": 0.4269473684210526,
-              "piece": 0.4269473684210526
+              "pieceBaseline": 0.4269473684210526
             }
           },
           {
@@ -5665,7 +7546,7 @@
             "weights": {
               "hybrid": 0.37142857142857144,
               "physics": 0.4986874159182635,
-              "piece": 0.9350579936734175
+              "pieceBaseline": 0.9350579936734175
             }
           },
           {
@@ -5704,7 +7585,7 @@
             "weights": {
               "hybrid": 0.276675,
               "physics": 0.40393384448969205,
-              "piece": 0.840304422244846
+              "pieceBaseline": 0.840304422244846
             }
           },
           {
@@ -5731,7 +7612,7 @@
             "weights": {
               "hybrid": 0.27110526315789474,
               "physics": 0.27110526315789474,
-              "piece": 0.27110526315789474
+              "pieceBaseline": 0.27110526315789474
             }
           },
           {
@@ -5770,7 +7651,7 @@
             "weights": {
               "hybrid": 0.20714285714285713,
               "physics": 0.3198316108052416,
-              "piece": 0.7634872339740493
+              "pieceBaseline": 0.7634872339740493
             }
           }
         ],
@@ -5813,7 +7694,7 @@
             "weights": {
               "hybrid": 0.37142857142857144,
               "physics": 0.4986874159182635,
-              "piece": 0.9350579936734175
+              "pieceBaseline": 0.9350579936734175
             }
           },
           {
@@ -5840,7 +7721,7 @@
             "weights": {
               "hybrid": 0.4269473684210526,
               "physics": 0.4269473684210526,
-              "piece": 0.4269473684210526
+              "pieceBaseline": 0.4269473684210526
             }
           },
           {
@@ -5879,7 +7760,7 @@
             "weights": {
               "hybrid": 0.276675,
               "physics": 0.40393384448969205,
-              "piece": 0.840304422244846
+              "pieceBaseline": 0.840304422244846
             }
           },
           {
@@ -5918,7 +7799,7 @@
             "weights": {
               "hybrid": 0.20714285714285713,
               "physics": 0.3198316108052416,
-              "piece": 0.7634872339740493
+              "pieceBaseline": 0.7634872339740493
             }
           },
           {
@@ -5958,11 +7839,11 @@
             "weights": {
               "hybrid": 0.07598260869565217,
               "physics": 0.30843263194065446,
-              "piece": 0.6922076203181534
+              "pieceBaseline": 0.6922076203181534
             }
           }
         ],
-        "piece": [
+        "pieceBaseline": [
           {
             "id": "2022-4499/intake",
             "season": 2022,
@@ -6001,7 +7882,7 @@
             "weights": {
               "hybrid": 0.37142857142857144,
               "physics": 0.4986874159182635,
-              "piece": 0.9350579936734175
+              "pieceBaseline": 0.9350579936734175
             }
           },
           {
@@ -6040,7 +7921,7 @@
             "weights": {
               "hybrid": 0.276675,
               "physics": 0.40393384448969205,
-              "piece": 0.840304422244846
+              "pieceBaseline": 0.840304422244846
             }
           },
           {
@@ -6079,7 +7960,7 @@
             "weights": {
               "hybrid": 0.20714285714285713,
               "physics": 0.3198316108052416,
-              "piece": 0.7634872339740493
+              "pieceBaseline": 0.7634872339740493
             }
           },
           {
@@ -6118,7 +7999,7 @@
             "weights": {
               "hybrid": 0.18169934640522875,
               "physics": 0.29438810006761323,
-              "piece": 0.738043723236421
+              "pieceBaseline": 0.738043723236421
             }
           },
           {
@@ -6158,7 +8039,285 @@
             "weights": {
               "hybrid": 0.07598260869565217,
               "physics": 0.30843263194065446,
-              "piece": 0.6922076203181534
+              "pieceBaseline": 0.6922076203181534
+            }
+          }
+        ],
+        "piece": [
+          {
+            "id": "2022-118/intake",
+            "season": 2022,
+            "types": [
+              "roller-contact"
+            ],
+            "name": "Intake",
+            "comparisons": {
+              "shape": {
+                "target": "sphere",
+                "actual": "sphere",
+                "score": 1.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2022/Manual/2022FRCGameManual.pdf"
+                ]
+              },
+              "diameter_mm": {
+                "tolerance": 25,
+                "delta": -171.45,
+                "within": false,
+                "target": 412.75,
+                "actual": 241.3,
+                "score": 0.12725884448969205,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2022/Manual/2022FRCGameManual.pdf"
+                ]
+              }
+            },
+            "sources": [
+              "https://www.chiefdelphi.com/t/413580/4"
+            ],
+            "weights": {
+              "hybrid": 0.276675,
+              "physics": 0.40393384448969205,
+              "pieceBaseline": 0.840304422244846
+            },
+            "score": 0.563629422244846,
+            "missing": [],
+            "outside": [
+              "diameter_mm"
+            ],
+            "relevance": 0.276675,
+            "piece": "cargo",
+            "recommendation": {
+              "families": [
+                "roller-contact"
+              ],
+              "conflicts": 1,
+              "unknowns": 0,
+              "score": 0.340304422244846,
+              "novelty": 0
+            }
+          },
+          {
+            "id": "2016-33/boulder-intake",
+            "season": 2016,
+            "types": [
+              "belt-conveyor"
+            ],
+            "name": "Boulder intake",
+            "comparisons": {
+              "shape": {
+                "target": "sphere",
+                "actual": "sphere",
+                "score": 1.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2016manuals/GameManual/FRC-2016-game-manual.pdf"
+                ]
+              },
+              "diameter_mm": {
+                "tolerance": 25,
+                "delta": -158.75,
+                "within": false,
+                "target": 412.75,
+                "actual": 254,
+                "score": 0.1360544217687075,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2016manuals/GameManual/FRC-2016-game-manual.pdf"
+                ]
+              }
+            },
+            "sources": [
+              "https://i.imgur.com/W4oiZlIl.jpg"
+            ],
+            "weights": {
+              "hybrid": 0.019941444372153547,
+              "physics": 0.15599586614086103,
+              "pieceBaseline": 0.5879686552565072
+            },
+            "score": 0.5680272108843537,
+            "missing": [],
+            "outside": [
+              "diameter_mm"
+            ],
+            "relevance": 0.019941444372153547,
+            "piece": "boulder",
+            "recommendation": {
+              "families": [
+                "belt-conveyor"
+              ],
+              "conflicts": 1,
+              "unknowns": 0,
+              "score": 0.5879686552565072,
+              "novelty": 1
+            }
+          },
+          {
+            "id": "2014-1619/ball-intake",
+            "season": 2014,
+            "types": [
+              "roller-contact"
+            ],
+            "name": "Ball intake",
+            "comparisons": {
+              "shape": {
+                "target": "sphere",
+                "actual": "sphere",
+                "score": 1.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frcarchive/2014/2014-game-manual.pdf"
+                ]
+              },
+              "diameter_mm": {
+                "tolerance": 25,
+                "delta": 196.85000000000002,
+                "within": false,
+                "target": 412.75,
+                "actual": 609.6,
+                "score": 0.11268875366238448,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frcarchive/2014/2014-game-manual.pdf"
+                ]
+              }
+            },
+            "sources": [
+              "https://www.chiefdelphi.com/t/pic-team-1619-presents-compositron/135965"
+            ],
+            "weights": {
+              "hybrid": 0.20714285714285713,
+              "physics": 0.3198316108052416,
+              "pieceBaseline": 0.7634872339740493
+            },
+            "score": 0.5563443768311922,
+            "missing": [],
+            "outside": [
+              "diameter_mm"
+            ],
+            "relevance": 0.20714285714285713,
+            "piece": "ball",
+            "recommendation": {
+              "families": [
+                "roller-contact"
+              ],
+              "conflicts": 1,
+              "unknowns": 0,
+              "score": 0.2634872339740493,
+              "novelty": 0
+            }
+          },
+          {
+            "id": "2014-27/ball-intake",
+            "season": 2014,
+            "types": [
+              "roller-contact"
+            ],
+            "name": "Ball intake",
+            "comparisons": {
+              "shape": {
+                "target": "sphere",
+                "actual": "sphere",
+                "score": 1.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frcarchive/2014/2014-game-manual.pdf"
+                ]
+              },
+              "diameter_mm": {
+                "tolerance": 25,
+                "delta": 196.85000000000002,
+                "within": false,
+                "target": 412.75,
+                "actual": 609.6,
+                "score": 0.11268875366238448,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frcarchive/2014/2014-game-manual.pdf"
+                ]
+              }
+            },
+            "sources": [
+              "https://www.chiefdelphi.com/t/pic-team-rush-27-2014-robot/168120"
+            ],
+            "weights": {
+              "hybrid": 0.18169934640522875,
+              "physics": 0.29438810006761323,
+              "pieceBaseline": 0.738043723236421
+            },
+            "score": 0.5563443768311922,
+            "missing": [],
+            "outside": [
+              "diameter_mm"
+            ],
+            "relevance": 0.18169934640522875,
+            "piece": "ball",
+            "recommendation": {
+              "families": [
+                "roller-contact"
+              ],
+              "conflicts": 1,
+              "unknowns": 0,
+              "score": 0.23804372323642098,
+              "novelty": 0
+            }
+          },
+          {
+            "id": "2019-2910/cargo-rollers",
+            "season": 2019,
+            "types": [
+              "roller-contact",
+              "beam-break"
+            ],
+            "name": "Cargo rollers",
+            "comparisons": {
+              "shape": {
+                "target": "sphere",
+                "actual": "sphere",
+                "score": 1.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2019/Manual/2019FRCGameSeasonManual.pdf"
+                ]
+              },
+              "diameter_mm": {
+                "tolerance": 25,
+                "delta": -82.55000000000001,
+                "within": false,
+                "target": 412.75,
+                "actual": 330.2,
+                "score": 0.2324500232450023,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2019/Manual/2019FRCGameSeasonManual.pdf"
+                ]
+              }
+            },
+            "sources": [
+              "https://www.chiefdelphi.com/t/2910-cad-release-2019/357461"
+            ],
+            "weights": {
+              "hybrid": 0.07598260869565217,
+              "physics": 0.30843263194065446,
+              "pieceBaseline": 0.6922076203181534
+            },
+            "score": 0.6162250116225012,
+            "missing": [],
+            "outside": [
+              "diameter_mm"
+            ],
+            "relevance": 0.07598260869565217,
+            "piece": "cargo",
+            "recommendation": {
+              "families": [
+                "roller-contact"
+              ],
+              "conflicts": 1,
+              "unknowns": 0,
+              "score": 0.19220762031815342,
+              "novelty": 0
             }
           }
         ]
@@ -6181,30 +8340,52 @@
         "lexical": {
           "rank": null,
           "confidence": 0.8,
+          "agreement": 0.8,
           "outside": [
             "shape"
-          ]
+          ],
+          "diversity": 1
         },
         "hybrid": {
           "rank": null,
           "confidence": 0.8,
+          "agreement": 0.8,
           "outside": [
             "shape"
-          ]
+          ],
+          "diversity": 1
         },
         "physics": {
           "rank": null,
           "confidence": 0.2,
+          "agreement": 0.2,
           "outside": [
             "diameter_mm"
-          ]
+          ],
+          "diversity": 1
+        },
+        "pieceBaseline": {
+          "rank": null,
+          "confidence": 0.2,
+          "agreement": 0.2,
+          "outside": [
+            "diameter_mm"
+          ],
+          "diversity": 1
         },
         "piece": {
           "rank": null,
-          "confidence": 0.2,
+          "confidence": 0.5,
+          "agreement": 0.8,
           "outside": [
             "diameter_mm"
-          ]
+          ],
+          "diversity": 2,
+          "calibration": {
+            "samples": 4,
+            "hits": 2,
+            "band": "high"
+          }
         }
       }
     },
@@ -6273,7 +8454,7 @@
             "weights": {
               "hybrid": 0.31746067415730334,
               "physics": 0.8370599591886871,
-              "piece": 0.8239937691677646
+              "pieceBaseline": 0.8239937691677646
             }
           },
           {
@@ -6300,7 +8481,7 @@
             "weights": {
               "hybrid": 0.26040816326530614,
               "physics": 0.26040816326530614,
-              "piece": 0.26040816326530614
+              "pieceBaseline": 0.26040816326530614
             }
           },
           {
@@ -6340,7 +8521,7 @@
             "weights": {
               "hybrid": 0.23399999999999999,
               "physics": 0.44917222384796784,
-              "piece": 0.6390574079493225
+              "pieceBaseline": 0.6390574079493225
             }
           },
           {
@@ -6379,7 +8560,7 @@
             "weights": {
               "hybrid": 0.2302857142857143,
               "physics": 0.4454579381336822,
-              "piece": 0.6353431222350369
+              "pieceBaseline": 0.6353431222350369
             }
           },
           {
@@ -6418,7 +8599,7 @@
             "weights": {
               "hybrid": 0.49299999999999994,
               "physics": 0.7081722238479679,
-              "piece": 0.8980574079493225
+              "pieceBaseline": 0.8980574079493225
             }
           }
         ],
@@ -6459,7 +8640,7 @@
             "weights": {
               "hybrid": 0.49299999999999994,
               "physics": 0.7081722238479679,
-              "piece": 0.8980574079493225
+              "pieceBaseline": 0.8980574079493225
             }
           },
           {
@@ -6508,7 +8689,7 @@
             "weights": {
               "hybrid": 0.31746067415730334,
               "physics": 0.8370599591886871,
-              "piece": 0.8239937691677646
+              "pieceBaseline": 0.8239937691677646
             }
           },
           {
@@ -6535,7 +8716,7 @@
             "weights": {
               "hybrid": 0.26040816326530614,
               "physics": 0.26040816326530614,
-              "piece": 0.26040816326530614
+              "pieceBaseline": 0.26040816326530614
             }
           },
           {
@@ -6575,7 +8756,7 @@
             "weights": {
               "hybrid": 0.23399999999999999,
               "physics": 0.44917222384796784,
-              "piece": 0.6390574079493225
+              "pieceBaseline": 0.6390574079493225
             }
           },
           {
@@ -6614,7 +8795,7 @@
             "weights": {
               "hybrid": 0.2302857142857143,
               "physics": 0.4454579381336822,
-              "piece": 0.6353431222350369
+              "pieceBaseline": 0.6353431222350369
             }
           }
         ],
@@ -6665,7 +8846,7 @@
             "weights": {
               "hybrid": 0.31746067415730334,
               "physics": 0.8370599591886871,
-              "piece": 0.8239937691677646
+              "pieceBaseline": 0.8239937691677646
             }
           },
           {
@@ -6704,7 +8885,7 @@
             "weights": {
               "hybrid": 0.49299999999999994,
               "physics": 0.7081722238479679,
-              "piece": 0.8980574079493225
+              "pieceBaseline": 0.8980574079493225
             }
           },
           {
@@ -6752,7 +8933,7 @@
             "weights": {
               "hybrid": 0.06136226642555756,
               "physics": 0.5809615514569413,
-              "piece": 0.5678953614360188
+              "pieceBaseline": 0.5678953614360188
             }
           },
           {
@@ -6800,7 +8981,7 @@
             "weights": {
               "hybrid": 0.05950780952380952,
               "physics": 0.5340171668483359,
-              "piece": 0.8843442619653182
+              "pieceBaseline": 0.8843442619653182
             }
           },
           {
@@ -6848,11 +9029,11 @@
             "weights": {
               "hybrid": 0.013992869875222816,
               "physics": 0.5335921549066066,
-              "piece": 0.5205259648856841
+              "pieceBaseline": 0.5205259648856841
             }
           }
         ],
-        "piece": [
+        "pieceBaseline": [
           {
             "id": "2022-148/intake",
             "season": 2022,
@@ -6889,7 +9070,7 @@
             "weights": {
               "hybrid": 0.49299999999999994,
               "physics": 0.7081722238479679,
-              "piece": 0.8980574079493225
+              "pieceBaseline": 0.8980574079493225
             }
           },
           {
@@ -6937,7 +9118,7 @@
             "weights": {
               "hybrid": 0.05950780952380952,
               "physics": 0.5340171668483359,
-              "piece": 0.8843442619653182
+              "pieceBaseline": 0.8843442619653182
             }
           },
           {
@@ -6985,7 +9166,7 @@
             "weights": {
               "hybrid": 0.05199782608695652,
               "physics": 0.526507183411483,
-              "piece": 0.8768342785284653
+              "pieceBaseline": 0.8768342785284653
             }
           },
           {
@@ -7034,7 +9215,7 @@
             "weights": {
               "hybrid": 0.0416931216931217,
               "physics": 0.516202479017648,
-              "piece": 0.8665295741346304
+              "pieceBaseline": 0.8665295741346304
             }
           },
           {
@@ -7082,7 +9263,332 @@
             "weights": {
               "hybrid": 0.03642857142857143,
               "physics": 0.5109379287530978,
-              "piece": 0.8612650238700802
+              "pieceBaseline": 0.8612650238700802
+            }
+          }
+        ],
+        "piece": [
+          {
+            "id": "2020-1678/ground-intake",
+            "season": 2020,
+            "types": [
+              "roller-contact"
+            ],
+            "name": "Ground intake",
+            "comparisons": {
+              "shape": {
+                "target": "sphere",
+                "actual": "sphere",
+                "score": 1.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2020/Manual/2020FRCGameSeasonManual.pdf"
+                ]
+              },
+              "material": {
+                "target": "foam",
+                "actual": "foam",
+                "score": 1.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2020/Manual/2020FRCGameSeasonManual.pdf"
+                ]
+              },
+              "diameter_mm": {
+                "tolerance": 25,
+                "delta": 27.686000000000007,
+                "within": false,
+                "target": 150.114,
+                "actual": 177.8,
+                "score": 0.47450935732452637,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2020/Manual/2020FRCGameSeasonManual.pdf"
+                ]
+              }
+            },
+            "sources": [
+              "https://www.citruscircuits.org/2020-robot"
+            ],
+            "weights": {
+              "hybrid": 0.05950780952380952,
+              "physics": 0.5340171668483359,
+              "pieceBaseline": 0.8843442619653182
+            },
+            "score": 0.8248364524415087,
+            "missing": [],
+            "outside": [
+              "diameter_mm"
+            ],
+            "relevance": 0.05950780952380952,
+            "piece": "power-cell",
+            "recommendation": {
+              "families": [
+                "roller-contact"
+              ],
+              "conflicts": 1,
+              "unknowns": 0,
+              "score": 0.5510109286319849,
+              "novelty": 0
+            }
+          },
+          {
+            "id": "2017-1678/fuel-magazine-and-feed",
+            "season": 2017,
+            "types": [
+              "belt-conveyor",
+              "roller-contact"
+            ],
+            "name": "Fuel magazine and feed",
+            "comparisons": {
+              "shape": {
+                "target": "sphere",
+                "actual": "sphere",
+                "score": 1.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2017/Manual/2017FRCGameSeasonManual.pdf"
+                ]
+              },
+              "material": {
+                "target": "foam",
+                "actual": "polyethylene",
+                "score": 0.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2017/Manual/2017FRCGameSeasonManual.pdf"
+                ]
+              },
+              "diameter_mm": {
+                "tolerance": 25,
+                "delta": -23.114000000000004,
+                "within": true,
+                "target": 150.114,
+                "actual": 127,
+                "score": 0.5195992850313838,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2017/Manual/2017FRCGameSeasonManual.pdf"
+                ]
+              }
+            },
+            "sources": [
+              "https://www.citruscircuits.org/2017-robot"
+            ],
+            "weights": {
+              "hybrid": 0.31746067415730334,
+              "physics": 0.8370599591886871,
+              "pieceBaseline": 0.8239937691677646
+            },
+            "score": 0.5065330950104613,
+            "missing": [],
+            "outside": [
+              "material"
+            ],
+            "relevance": 0.31746067415730334,
+            "piece": "fuel",
+            "recommendation": {
+              "families": [
+                "belt-conveyor",
+                "roller-contact"
+              ],
+              "conflicts": 1,
+              "unknowns": 0,
+              "score": 0.9906604358344313,
+              "novelty": 1
+            }
+          },
+          {
+            "id": "2020-7457/approach-and-pickup",
+            "season": 2020,
+            "types": [
+              "roller-contact"
+            ],
+            "name": "Approach and pickup",
+            "comparisons": {
+              "shape": {
+                "target": "sphere",
+                "actual": "sphere",
+                "score": 1.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2020/Manual/2020FRCGameSeasonManual.pdf"
+                ]
+              },
+              "material": {
+                "target": "foam",
+                "actual": "foam",
+                "score": 1.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2020/Manual/2020FRCGameSeasonManual.pdf"
+                ]
+              },
+              "diameter_mm": {
+                "tolerance": 25,
+                "delta": 27.686000000000007,
+                "within": false,
+                "target": 150.114,
+                "actual": 177.8,
+                "score": 0.47450935732452637,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2020/Manual/2020FRCGameSeasonManual.pdf"
+                ]
+              }
+            },
+            "sources": [
+              "https://www.youtube.com/watch?v=7d_nuHwmD1o&t=51s"
+            ],
+            "weights": {
+              "hybrid": 0.05199782608695652,
+              "physics": 0.526507183411483,
+              "pieceBaseline": 0.8768342785284653
+            },
+            "score": 0.8248364524415087,
+            "missing": [],
+            "outside": [
+              "diameter_mm"
+            ],
+            "relevance": 0.05199782608695652,
+            "piece": "power-cell",
+            "recommendation": {
+              "families": [
+                "roller-contact"
+              ],
+              "conflicts": 1,
+              "unknowns": 0,
+              "score": 0.543500945195132,
+              "novelty": 0
+            }
+          },
+          {
+            "id": "2021-691/intake-assembly",
+            "season": 2021,
+            "types": [
+              "pivoting-arm",
+              "roller-contact"
+            ],
+            "name": "Intake assembly",
+            "comparisons": {
+              "shape": {
+                "target": "sphere",
+                "actual": "sphere",
+                "score": 1.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2021/Manual/2021FRCGameManual.pdf"
+                ]
+              },
+              "material": {
+                "target": "foam",
+                "actual": "foam",
+                "score": 1.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2021/Manual/2021FRCGameManual.pdf"
+                ]
+              },
+              "diameter_mm": {
+                "tolerance": 25,
+                "delta": 27.686000000000007,
+                "within": false,
+                "target": 150.114,
+                "actual": 177.8,
+                "score": 0.47450935732452637,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2021/Manual/2021FRCGameManual.pdf"
+                ]
+              }
+            },
+            "sources": [
+              "https://team691.org/project/2021/"
+            ],
+            "weights": {
+              "hybrid": 0.0416931216931217,
+              "physics": 0.516202479017648,
+              "pieceBaseline": 0.8665295741346304
+            },
+            "score": 0.8248364524415087,
+            "missing": [],
+            "outside": [
+              "diameter_mm"
+            ],
+            "relevance": 0.0416931216931217,
+            "piece": "power-cell",
+            "recommendation": {
+              "families": [
+                "roller-contact"
+              ],
+              "conflicts": 1,
+              "unknowns": 0,
+              "score": 0.5331962408012971,
+              "novelty": 0
+            }
+          },
+          {
+            "id": "2020-1619/cell-intake",
+            "season": 2020,
+            "types": [
+              "roller-contact"
+            ],
+            "name": "Cell intake",
+            "comparisons": {
+              "shape": {
+                "target": "sphere",
+                "actual": "sphere",
+                "score": 1.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2020/Manual/2020FRCGameSeasonManual.pdf"
+                ]
+              },
+              "material": {
+                "target": "foam",
+                "actual": "foam",
+                "score": 1.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2020/Manual/2020FRCGameSeasonManual.pdf"
+                ]
+              },
+              "diameter_mm": {
+                "tolerance": 25,
+                "delta": 27.686000000000007,
+                "within": false,
+                "target": 150.114,
+                "actual": 177.8,
+                "score": 0.47450935732452637,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2020/Manual/2020FRCGameSeasonManual.pdf"
+                ]
+              }
+            },
+            "sources": [
+              "https://www.youtube.com/watch?v=9TeZc5jDEdE"
+            ],
+            "weights": {
+              "hybrid": 0.033542976939203356,
+              "physics": 0.5080523342637298,
+              "pieceBaseline": 0.8583794293807121
+            },
+            "score": 0.8248364524415087,
+            "missing": [],
+            "outside": [
+              "diameter_mm"
+            ],
+            "relevance": 0.033542976939203356,
+            "piece": "power-cell",
+            "recommendation": {
+              "families": [
+                "roller-contact"
+              ],
+              "conflicts": 1,
+              "unknowns": 0,
+              "score": 0.5250460960473788,
+              "novelty": 0
             }
           }
         ]
@@ -7105,30 +9611,52 @@
         "lexical": {
           "rank": 1,
           "confidence": 1.0,
+          "agreement": 1.0,
           "outside": [
             "material"
-          ]
+          ],
+          "diversity": 2
         },
         "hybrid": {
           "rank": 1,
           "confidence": 1.0,
+          "agreement": 1.0,
           "outside": [
             "diameter_mm"
-          ]
+          ],
+          "diversity": 2
         },
         "physics": {
           "rank": 1,
           "confidence": 1.0,
+          "agreement": 1.0,
           "outside": [
             "material"
-          ]
+          ],
+          "diversity": 2
+        },
+        "pieceBaseline": {
+          "rank": 1,
+          "confidence": 0.8,
+          "agreement": 0.8,
+          "outside": [
+            "diameter_mm"
+          ],
+          "diversity": 1
         },
         "piece": {
           "rank": 1,
-          "confidence": 0.8,
+          "confidence": 0.42857142857142855,
+          "agreement": 1.0,
           "outside": [
             "diameter_mm"
-          ]
+          ],
+          "diversity": 2,
+          "calibration": {
+            "samples": 5,
+            "hits": 2,
+            "band": "high"
+          }
         }
       }
     },
@@ -7190,7 +9718,7 @@
             "weights": {
               "hybrid": 0.2891478260869565,
               "physics": 0.3967339380109404,
-              "piece": 0.5929408820489485
+              "pieceBaseline": 0.5929408820489485
             }
           },
           {
@@ -7244,7 +9772,7 @@
             "weights": {
               "hybrid": 0.2824615384615385,
               "physics": 0.7025476503855224,
-              "piece": 0.7425045944235305
+              "pieceBaseline": 0.7425045944235305
             }
           },
           {
@@ -7297,7 +9825,7 @@
             "weights": {
               "hybrid": 0.20739999999999997,
               "physics": 0.3499511468890189,
-              "piece": 0.5286755734445094
+              "pieceBaseline": 0.5286755734445094
             }
           },
           {
@@ -7338,7 +9866,7 @@
             "weights": {
               "hybrid": 0.06144312026002167,
               "physics": 0.16902923218400562,
-              "piece": 0.36523617622201365
+              "pieceBaseline": 0.36523617622201365
             }
           },
           {
@@ -7377,7 +9905,7 @@
             "weights": {
               "hybrid": 0.07248484848484849,
               "physics": 0.18007096040883241,
-              "piece": 0.37627790444684045
+              "pieceBaseline": 0.37627790444684045
             }
           }
         ],
@@ -7420,7 +9948,7 @@
             "weights": {
               "hybrid": 0.37599999999999995,
               "physics": 0.4835861119239839,
-              "piece": 0.6797930559619919
+              "pieceBaseline": 0.6797930559619919
             }
           },
           {
@@ -7460,7 +9988,7 @@
             "weights": {
               "hybrid": 0.2891478260869565,
               "physics": 0.3967339380109404,
-              "piece": 0.5929408820489485
+              "pieceBaseline": 0.5929408820489485
             }
           },
           {
@@ -7514,7 +10042,7 @@
             "weights": {
               "hybrid": 0.2824615384615385,
               "physics": 0.7025476503855224,
-              "piece": 0.7425045944235305
+              "pieceBaseline": 0.7425045944235305
             }
           },
           {
@@ -7567,7 +10095,7 @@
             "weights": {
               "hybrid": 0.20739999999999997,
               "physics": 0.3499511468890189,
-              "piece": 0.5286755734445094
+              "pieceBaseline": 0.5286755734445094
             }
           },
           {
@@ -7607,7 +10135,7 @@
             "weights": {
               "hybrid": 0.11155804195804196,
               "physics": 0.2191441538820259,
-              "piece": 0.41535109792003394
+              "pieceBaseline": 0.41535109792003394
             }
           }
         ],
@@ -7663,7 +10191,7 @@
             "weights": {
               "hybrid": 0.2824615384615385,
               "physics": 0.7025476503855224,
-              "piece": 0.7425045944235305
+              "pieceBaseline": 0.7425045944235305
             }
           },
           {
@@ -7726,7 +10254,7 @@
             "weights": {
               "hybrid": 0.08887719298245614,
               "physics": 0.5632691101762596,
-              "piece": 0.5760731515793579
+              "pieceBaseline": 0.5760731515793579
             }
           },
           {
@@ -7779,7 +10307,7 @@
             "weights": {
               "hybrid": 0.041433198380566805,
               "physics": 0.530698699617528,
-              "piece": 0.5360659489990474
+              "pieceBaseline": 0.5360659489990474
             }
           },
           {
@@ -7841,7 +10369,7 @@
             "weights": {
               "hybrid": 0.08875324675324675,
               "physics": 0.5132738430185062,
-              "piece": 0.8010135448858764
+              "pieceBaseline": 0.8010135448858764
             }
           },
           {
@@ -7903,11 +10431,11 @@
             "weights": {
               "hybrid": 0.04979051383399209,
               "physics": 0.5016374671743669,
-              "piece": 0.7757139905041796
+              "pieceBaseline": 0.7757139905041796
             }
           }
         ],
-        "piece": [
+        "pieceBaseline": [
           {
             "id": "2021-2910/launcher",
             "season": 2021,
@@ -7967,7 +10495,7 @@
             "weights": {
               "hybrid": 0.08875324675324675,
               "physics": 0.5132738430185062,
-              "piece": 0.8010135448858764
+              "pieceBaseline": 0.8010135448858764
             }
           },
           {
@@ -8029,7 +10557,7 @@
             "weights": {
               "hybrid": 0.04979051383399209,
               "physics": 0.5016374671743669,
-              "piece": 0.7757139905041796
+              "pieceBaseline": 0.7757139905041796
             }
           },
           {
@@ -8083,7 +10611,7 @@
             "weights": {
               "hybrid": 0.2824615384615385,
               "physics": 0.7025476503855224,
-              "piece": 0.7425045944235305
+              "pieceBaseline": 0.7425045944235305
             }
           },
           {
@@ -8146,7 +10674,7 @@
             "weights": {
               "hybrid": 0.0322835288118307,
               "physics": 0.3850116485826389,
-              "piece": 0.7086475886972349
+              "pieceBaseline": 0.7086475886972349
             }
           },
           {
@@ -8187,7 +10715,351 @@
             "weights": {
               "hybrid": 0.37599999999999995,
               "physics": 0.4835861119239839,
-              "piece": 0.6797930559619919
+              "pieceBaseline": 0.6797930559619919
+            }
+          }
+        ],
+        "piece": [
+          {
+            "id": "2022-1577/shooter",
+            "season": 2022,
+            "types": [
+              "flywheel-launcher",
+              "adjustable-hood"
+            ],
+            "name": "Shooter",
+            "comparisons": {
+              "shape": {
+                "target": "sphere",
+                "actual": "sphere",
+                "score": 1.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2022/Manual/2022FRCGameManual.pdf"
+                ]
+              },
+              "diameter_mm": {
+                "tolerance": 25,
+                "delta": 91.186,
+                "within": false,
+                "target": 150.114,
+                "actual": 241.3,
+                "score": 0.2151722238479679,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2022/Manual/2022FRCGameManual.pdf"
+                ]
+              },
+              "cycle_s": {
+                "tolerance": 0.1,
+                "delta": -0.06,
+                "within": true,
+                "target": 0.3,
+                "actual": 0.24,
+                "score": 0.625,
+                "basis": [
+                  "observer"
+                ],
+                "sources": [
+                  "https://www.youtube.com/watch?v=-61gXj3da-o"
+                ]
+              }
+            },
+            "sources": [
+              "https://www.youtube.com/watch?v=WrTNg9g2tJ4"
+            ],
+            "weights": {
+              "hybrid": 0.2824615384615385,
+              "physics": 0.7025476503855224,
+              "pieceBaseline": 0.7425045944235305
+            },
+            "score": 0.46004305596199196,
+            "missing": [
+              "material"
+            ],
+            "outside": [
+              "diameter_mm"
+            ],
+            "relevance": 0.2824615384615385,
+            "piece": "cargo",
+            "recommendation": {
+              "families": [
+                "flywheel-launcher"
+              ],
+              "conflicts": 1,
+              "unknowns": 1,
+              "score": 0.44250459442353046,
+              "novelty": 0
+            }
+          },
+          {
+            "id": "2021-5813/two-position-shooter",
+            "season": 2021,
+            "types": [
+              "flywheel-launcher",
+              "adjustable-hood"
+            ],
+            "name": "Two-position shooter",
+            "comparisons": {
+              "shape": {
+                "target": "sphere",
+                "actual": "sphere",
+                "score": 1.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2021/Manual/2021FRCGameManual.pdf"
+                ]
+              },
+              "material": {
+                "target": "foam",
+                "actual": "foam",
+                "score": 1.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2021/Manual/2021FRCGameManual.pdf"
+                ]
+              },
+              "diameter_mm": {
+                "tolerance": 25,
+                "delta": 27.686000000000007,
+                "within": false,
+                "target": 150.114,
+                "actual": 177.8,
+                "score": 0.47450935732452637,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2021/Manual/2021FRCGameManual.pdf"
+                ]
+              }
+            },
+            "sources": [
+              "https://5813.frc.team/about/robots/"
+            ],
+            "weights": {
+              "hybrid": 0.05437588652482269,
+              "physics": 0.29163056518708586,
+              "pieceBaseline": 0.6730032258559543
+            },
+            "score": 0.6186273393311316,
+            "missing": [
+              "cycle_s"
+            ],
+            "outside": [
+              "diameter_mm"
+            ],
+            "relevance": 0.05437588652482269,
+            "piece": "power-cell",
+            "recommendation": {
+              "families": [
+                "flywheel-launcher"
+              ],
+              "conflicts": 1,
+              "unknowns": 1,
+              "score": 0.3730032258559543,
+              "novelty": 0
+            }
+          },
+          {
+            "id": "2021-1574/shooter",
+            "season": 2021,
+            "types": [
+              "rotary-turret",
+              "flywheel-launcher"
+            ],
+            "name": "Shooter",
+            "comparisons": {
+              "shape": {
+                "target": "sphere",
+                "actual": "sphere",
+                "score": 1.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2021/Manual/2021FRCGameManual.pdf"
+                ]
+              },
+              "material": {
+                "target": "foam",
+                "actual": "foam",
+                "score": 1.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2021/Manual/2021FRCGameManual.pdf"
+                ]
+              },
+              "diameter_mm": {
+                "tolerance": 25,
+                "delta": 27.686000000000007,
+                "within": false,
+                "target": 150.114,
+                "actual": 177.8,
+                "score": 0.47450935732452637,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2021/Manual/2021FRCGameManual.pdf"
+                ]
+              }
+            },
+            "sources": [
+              "https://www.chiefdelphi.com/t/team-1574-miscar-2021-full-robot-reveal/393190"
+            ],
+            "weights": {
+              "hybrid": 0.03968735632183908,
+              "physics": 0.27694203498410225,
+              "pieceBaseline": 0.6583146956529706
+            },
+            "score": 0.6186273393311316,
+            "missing": [
+              "cycle_s"
+            ],
+            "outside": [
+              "diameter_mm"
+            ],
+            "relevance": 0.03968735632183908,
+            "piece": "power-cell",
+            "recommendation": {
+              "families": [
+                "flywheel-launcher"
+              ],
+              "conflicts": 1,
+              "unknowns": 1,
+              "score": 0.35831469565297064,
+              "novelty": 0
+            }
+          },
+          {
+            "id": "2020-1678/shooter-hood",
+            "season": 2020,
+            "types": [
+              "flywheel-launcher",
+              "adjustable-hood"
+            ],
+            "name": "Shooter hood",
+            "comparisons": {
+              "shape": {
+                "target": "sphere",
+                "actual": "sphere",
+                "score": 1.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2020/Manual/2020FRCGameSeasonManual.pdf"
+                ]
+              },
+              "material": {
+                "target": "foam",
+                "actual": "foam",
+                "score": 1.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2020/Manual/2020FRCGameSeasonManual.pdf"
+                ]
+              },
+              "diameter_mm": {
+                "tolerance": 25,
+                "delta": 27.686000000000007,
+                "within": false,
+                "target": 150.114,
+                "actual": 177.8,
+                "score": 0.47450935732452637,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2020/Manual/2020FRCGameSeasonManual.pdf"
+                ]
+              }
+            },
+            "sources": [
+              "https://www.citruscircuits.org/2020-robot"
+            ],
+            "weights": {
+              "hybrid": 0.037987012987012986,
+              "physics": 0.27524169164927614,
+              "pieceBaseline": 0.6566143523181446
+            },
+            "score": 0.6186273393311316,
+            "missing": [
+              "cycle_s"
+            ],
+            "outside": [
+              "diameter_mm"
+            ],
+            "relevance": 0.037987012987012986,
+            "piece": "power-cell",
+            "recommendation": {
+              "families": [
+                "flywheel-launcher"
+              ],
+              "conflicts": 1,
+              "unknowns": 1,
+              "score": 0.3566143523181446,
+              "novelty": 0
+            }
+          },
+          {
+            "id": "2021-6328/four-position-launcher",
+            "season": 2021,
+            "types": [
+              "adjustable-hood",
+              "pneumatic-cylinder",
+              "state-machine",
+              "flywheel-launcher"
+            ],
+            "name": "Four-position launcher",
+            "comparisons": {
+              "shape": {
+                "target": "sphere",
+                "actual": "sphere",
+                "score": 1.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2021/Manual/2021FRCGameManual.pdf"
+                ]
+              },
+              "material": {
+                "target": "foam",
+                "actual": "foam",
+                "score": 1.0,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2021/Manual/2021FRCGameManual.pdf"
+                ]
+              },
+              "diameter_mm": {
+                "tolerance": 25,
+                "delta": 27.686000000000007,
+                "within": false,
+                "target": 150.114,
+                "actual": 177.8,
+                "score": 0.47450935732452637,
+                "basis": "season context",
+                "sources": [
+                  "https://firstfrc.blob.core.windows.net/frc2021/Manual/2021FRCGameManual.pdf"
+                ]
+              }
+            },
+            "sources": [
+              "https://www.chiefdelphi.com/t/frc-6328-mechanical-advantage-2020-2021-build-thread/370409?page=15"
+            ],
+            "weights": {
+              "hybrid": 0.033341935483870974,
+              "physics": 0.2705966141461342,
+              "pieceBaseline": 0.6519692748150026
+            },
+            "score": 0.6186273393311316,
+            "missing": [
+              "cycle_s"
+            ],
+            "outside": [
+              "diameter_mm"
+            ],
+            "relevance": 0.033341935483870974,
+            "piece": "power-cell",
+            "recommendation": {
+              "families": [
+                "flywheel-launcher"
+              ],
+              "conflicts": 1,
+              "unknowns": 1,
+              "score": 0.35196927481500256,
+              "novelty": 0
             }
           }
         ]
@@ -8264,31 +11136,53 @@
         "lexical": {
           "rank": 1,
           "confidence": 0.8,
+          "agreement": 0.8,
           "outside": [
             "diameter_mm"
-          ]
+          ],
+          "diversity": 1
         },
         "hybrid": {
           "rank": 1,
           "confidence": 1.0,
+          "agreement": 1.0,
           "outside": [
             "diameter_mm"
-          ]
+          ],
+          "diversity": 1
         },
         "physics": {
           "rank": 1,
           "confidence": 0.8,
+          "agreement": 0.8,
           "outside": [
             "diameter_mm"
-          ]
+          ],
+          "diversity": 1
         },
-        "piece": {
+        "pieceBaseline": {
           "rank": 1,
           "confidence": 0.6,
+          "agreement": 0.6,
           "outside": [
             "diameter_mm",
             "cycle_s"
-          ]
+          ],
+          "diversity": 1
+        },
+        "piece": {
+          "rank": 1,
+          "confidence": 0.42857142857142855,
+          "agreement": 1.0,
+          "outside": [
+            "diameter_mm"
+          ],
+          "diversity": 1,
+          "calibration": {
+            "samples": 5,
+            "hits": 2,
+            "band": "high"
+          }
         }
       },
       "observedSeconds": 0.10500000000000001,

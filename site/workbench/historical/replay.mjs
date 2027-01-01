@@ -1,5 +1,6 @@
 const $ = id => document.getElementById(id);
-const labels = {lexical: 'Keyword', hybrid: 'Hybrid', physics: 'Hybrid + numeric fit', piece: 'Hybrid + piece fit'};
+const labels = {lexical: 'Keyword', hybrid: 'Hybrid', physics: 'Hybrid + numeric fit',
+  pieceBaseline: 'Hybrid + piece fit', piece: 'Compatibility + variety'};
 const pretty = key => key.replaceAll(/[-_]/g, ' ');
 const pct = x => Math.round(100*x) + '%';
 const links = urls => urls.map((url, i) => {
@@ -34,10 +35,16 @@ function start({cases, mechanismTypes, summary, motorCheck}) {
     method.add(new Option(name, key));
     const s = summary[key], tr = add($('summary'), 'tr');
     tr.id = 'stat-' + key;
-    for (const value of [name, s.first+'/'+s.count, s.topFive+'/'+s.count, pct(s.confidence),
-      s.brier.toFixed(3), s.confidentMisses+'/'+s.high, s.confidentConflicts+'/'+s.high]) add(tr, 'td', value);
+    for (const value of [name, s.first+'/'+s.count, s.topFive+'/'+s.count, s.diversity.toFixed(1),
+      s.conflicts+'/'+s.count, pct(s.confidence), s.brier.toFixed(3),
+      s.high ? s.confidentMisses+'/'+s.high : '—', s.high ? s.confidentConflicts+'/'+s.high : '—']) add(tr, 'td', value);
   }
   method.value = 'piece';
+  const raw = cases.reduce((sum,{scores:{piece}}) =>
+    sum + (piece.agreement - Number(piece.rank === 1))**2, 0) / cases.length;
+  $('calibration').textContent = 'For the same Compatibility + variety picks, the Brier score was ' +
+    raw.toFixed(3) + ' using raw family agreement and ' + summary.piece.brier.toFixed(3) +
+    ' using earlier results. Lower scores mean smaller squared errors. The small groups make these estimates uncertain. They say nothing about whether a mechanism will work.';
   choice.add(new Option('Choose a family…', ''));
   for (const type of mechanismTypes) choice.add(new Option(pretty(type), type));
   choice.onchange = () => { $('reveal').disabled = !choice.value; };
@@ -58,6 +65,11 @@ function start({cases, mechanismTypes, summary, motorCheck}) {
       const row = add($('rows'), 'details');
       const heading = add(row, 'summary', (index+1) + '. ' + lead.name + ' · ' + lead.id.split('/')[0]);
       add(heading, 'span', lead.types.map(pretty).join(' / '));
+      if (mode === 'piece') {
+        const r = lead.recommendation;
+        add(row, 'p', 'Rank score ' + r.score.toFixed(2) + ' · ' + r.conflicts + ' conflicts · ' +
+          r.unknowns + ' unknown' + (r.novelty ? ' · +0.5 for a new family' : r.families.length ? '' : ' · −0.5 for no job family'));
+      }
       for (const key of Object.keys(c.task)) {
         const v = lead.comparisons[key];
         add(row, 'p', pretty(key) + ' · ' + (v ? [v.actual].flat().join(' or ') +
@@ -66,7 +78,13 @@ function start({cases, mechanismTypes, summary, motorCheck}) {
       add(row, 'p', 'Mechanism evidence', ...links(lead.sources));
     });
     const score = c.scores[mode];
-    $('warning').textContent = pct(score.confidence) + ' share a tag with the first design. ' +
+    const prior = score.calibration;
+    const basis = prior ? pct(score.agreement) + ' share a job family with the first design. ' +
+      (prior.samples ? 'Experimental family match estimate ' + pct(score.confidence) + ' (' + prior.hits +
+        '/' + prior.samples + ' hits in earlier seasons with similar agreement). Verify physical fit separately. ' :
+        'No prior cases in this agreement band. No estimate available. ') :
+      pct(score.confidence) + ' share a tag with the first design. ';
+    $('warning').textContent = basis +
       (score.outside.length ? 'Check conflicts in ' + score.outside.map(pretty).join(', ') + '.' :
         'No known conflict. Check missing values before choosing.');
     for (const key of Object.keys(labels)) $('stat-'+key).classList.toggle('active', key === mode);
