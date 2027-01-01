@@ -1,0 +1,2901 @@
+{
+  "profiles": {
+    "c01": {
+      "cases": [
+        "c01",
+        "c34"
+      ],
+      "reference": {
+        "design": {
+          "motor": "S",
+          "count": 1,
+          "radius": 20,
+          "pct": 54,
+          "aux": "P"
+        },
+        "utility": 0.8666922290176853,
+        "screens": [
+          {
+            "load": 38.331,
+            "resources": [
+              5,
+              8,
+              8
+            ],
+            "amps": 10.268555101157228,
+            "total": 41.12175510115723,
+            "voltage": 11.432190805563222,
+            "speedFactor": 1.6073154460230994,
+            "failures": [],
+            "reserve": 1.0,
+            "economy": 0.49810458511707933,
+            "utility": 0.8745261462792698
+          },
+          {
+            "load": 56.989000000000004,
+            "resources": [
+              5,
+              8,
+              8
+            ],
+            "amps": 17.187026968465506,
+            "total": 60.75782696846551,
+            "voltage": 11.136090534118086,
+            "speedFactor": 1.443099660422133,
+            "failures": [],
+            "reserve": 1.0,
+            "economy": 0.4447456941733068,
+            "utility": 0.8611864235433266
+          },
+          {
+            "load": 53.7932,
+            "resources": [
+              5,
+              8,
+              8
+            ],
+            "amps": 12.303661861006592,
+            "total": 56.08026186100659,
+            "voltage": 10.892958806785172,
+            "speedFactor": 1.2807550617186434,
+            "failures": [],
+            "reserve": 1.0,
+            "economy": 0.45745646892183656,
+            "utility": 0.8643641172304591
+          }
+        ]
+      },
+      "feasible": 172,
+      "midpoint": {
+        "motor": "S",
+        "count": 1,
+        "radius": 20,
+        "pct": 54,
+        "aux": "P"
+      },
+      "midpointScore": 1.0,
+      "midpointPass": true
+    },
+    "c02": {
+      "cases": [
+        "c02"
+      ],
+      "reference": {
+        "design": {
+          "motor": "L",
+          "count": 1,
+          "radius": 45,
+          "pct": 68,
+          "aux": "P"
+        },
+        "utility": 0.6136124492322357,
+        "screens": [
+          {
+            "load": 0.24887199999999998,
+            "resources": [
+              7,
+              10,
+              9
+            ],
+            "amps": 18.108061340629664,
+            "total": 50.87226134062966,
+            "voltage": 11.36129367164226,
+            "speedFactor": 1.2650087865159807,
+            "failures": [],
+            "reserve": 0.36363636363636376,
+            "economy": 0.3771957654610689,
+            "utility": 0.6215716686379946
+          },
+          {
+            "load": 0.313778,
+            "resources": [
+              7,
+              10,
+              9
+            ],
+            "amps": 25.310606566288282,
+            "total": 66.20180656628828,
+            "voltage": 10.91767328462841,
+            "speedFactor": 1.163360564697932,
+            "failures": [],
+            "reserve": 0.36363636363636376,
+            "economy": 0.33553939256525744,
+            "utility": 0.6111575754140417
+          },
+          {
+            "load": 0.304785,
+            "resources": [
+              7,
+              10,
+              9
+            ],
+            "amps": 24.04122901080233,
+            "total": 70.69062901080233,
+            "voltage": 10.765989034672929,
+            "speedFactor": 1.0942916801442206,
+            "failures": [],
+            "reserve": 0.36363636363636376,
+            "economy": 0.32334150548777363,
+            "utility": 0.6081081036446707
+          }
+        ]
+      },
+      "feasible": 49,
+      "midpoint": {
+        "motor": "S",
+        "count": 1,
+        "radius": 45,
+        "pct": 46,
+        "aux": "P"
+      },
+      "midpointScore": 0.4681781084013194,
+      "midpointPass": false
+    },
+    "c03": {
+      "cases": [
+        "c03",
+        "c35",
+        "c36"
+      ],
+      "reference": {
+        "design": {
+          "motor": "S",
+          "count": 1,
+          "radius": 55,
+          "pct": 54,
+          "aux": "E"
+        },
+        "utility": 0.8371743150366453,
+        "screens": [
+          {
+            "load": 41.6218,
+            "resources": [
+              9,
+              11,
+              12
+            ],
+            "amps": 13.909435586360281,
+            "total": 32.52563558636028,
+            "voltage": 11.63369954458997,
+            "speedFactor": 1.4927230243226977,
+            "failures": [],
+            "reserve": 1.0,
+            "economy": 0.3822396762849023,
+            "utility": 0.8455599190712255
+          },
+          {
+            "load": 58.5584,
+            "resources": [
+              9,
+              11,
+              12
+            ],
+            "amps": 22.678069587779827,
+            "total": 44.96506958777982,
+            "voltage": 11.194014617159922,
+            "speedFactor": 1.2620285242841136,
+            "failures": [],
+            "reserve": 1.0,
+            "economy": 0.3304087012789876,
+            "utility": 0.8326021753197469
+          },
+          {
+            "load": 57.388,
+            "resources": [
+              9,
+              11,
+              12
+            ],
+            "amps": 19.665841204531873,
+            "total": 44.236741204531874,
+            "voltage": 11.119007604215266,
+            "speedFactor": 1.2600145613137625,
+            "failures": [],
+            "reserve": 1.0,
+            "economy": 0.33344340287585406,
+            "utility": 0.8333608507189635
+          }
+        ]
+      },
+      "feasible": 228,
+      "midpoint": {
+        "motor": "L",
+        "count": 1,
+        "radius": 20,
+        "pct": 62,
+        "aux": "E"
+      },
+      "midpointScore": 0.9979709187867666,
+      "midpointPass": true
+    },
+    "c04": {
+      "cases": [
+        "c04"
+      ],
+      "reference": {
+        "design": {
+          "motor": "S",
+          "count": 1,
+          "radius": 55,
+          "pct": 46,
+          "aux": "P"
+        },
+        "utility": 0.8032725584118566,
+        "screens": [
+          {
+            "load": 47.997,
+            "resources": [
+              6,
+              9,
+              10
+            ],
+            "amps": 19.88941024677471,
+            "total": 53.75401024677471,
+            "voltage": 11.29509678662892,
+            "speedFactor": 1.5393357234449578,
+            "failures": [],
+            "reserve": 1.0,
+            "economy": 0.3917582673500115,
+            "utility": 0.8479395668375029
+          },
+          {
+            "load": 65.406,
+            "resources": [
+              6,
+              9,
+              10
+            ],
+            "amps": 29.192536522830174,
+            "total": 73.82173652283018,
+            "voltage": 10.75696745390763,
+            "speedFactor": 1.231259596256441,
+            "failures": [],
+            "reserve": 0.7903592816160794,
+            "economy": 0.33722640246942603,
+            "utility": 0.7609323491829842
+          },
+          {
+            "load": 61.5252,
+            "resources": [
+              6,
+              9,
+              10
+            ],
+            "amps": 25.83823031414741,
+            "total": 69.9046303141474,
+            "voltage": 10.618558676657882,
+            "speedFactor": 1.224270057864504,
+            "failures": [],
+            "reserve": 0.8970802314580162,
+            "economy": 0.34787071281910753,
+            "utility": 0.8009457592150826
+          }
+        ]
+      },
+      "feasible": 106,
+      "midpoint": {
+        "motor": "S",
+        "count": 1,
+        "radius": 55,
+        "pct": 46,
+        "aux": "P"
+      },
+      "midpointScore": 1.0,
+      "midpointPass": true
+    },
+    "c05": {
+      "cases": [
+        "c05"
+      ],
+      "reference": {
+        "design": {
+          "motor": "L",
+          "count": 1,
+          "radius": 20,
+          "pct": 62,
+          "aux": "E"
+        },
+        "utility": 0.7559368193333119,
+        "screens": [
+          {
+            "load": 51.3746,
+            "resources": [
+              10,
+              12,
+              11
+            ],
+            "amps": 17.122850706702078,
+            "total": 34.31765070670208,
+            "voltage": 11.565360090269477,
+            "speedFactor": 1.4716449795605082,
+            "failures": [],
+            "reserve": 1.0,
+            "economy": 0.36057338521330273,
+            "utility": 0.8401433463033257
+          },
+          {
+            "load": 67.2842,
+            "resources": [
+              10,
+              12,
+              11
+            ],
+            "amps": 26.37346835034113,
+            "total": 50.820168350341135,
+            "voltage": 11.248852501697783,
+            "speedFactor": 1.380203622873771,
+            "failures": [],
+            "reserve": 0.6119887766439245,
+            "economy": 0.29181289503147334,
+            "utility": 0.6871492955832419
+          },
+          {
+            "load": 70.577,
+            "resources": [
+              10,
+              12,
+              11
+            ],
+            "amps": 21.849419366465856,
+            "total": 47.61861936646586,
+            "voltage": 11.163355143317006,
+            "speedFactor": 1.1887354610694973,
+            "failures": [],
+            "reserve": 0.7549418442779894,
+            "economy": 0.30515268246428695,
+            "utility": 0.740517816113368
+          }
+        ]
+      },
+      "feasible": 120,
+      "midpoint": {
+        "motor": "L",
+        "count": 1,
+        "radius": 20,
+        "pct": 62,
+        "aux": "E"
+      },
+      "midpointScore": 1.0,
+      "midpointPass": true
+    },
+    "c06": {
+      "cases": [
+        "c06",
+        "c24",
+        "c33",
+        "c50",
+        "c52",
+        "c55",
+        "c57",
+        "c61"
+      ],
+      "reference": {
+        "design": {
+          "motor": "L",
+          "count": 4,
+          "radius": 50,
+          "pct": 56,
+          "aux": "E"
+        },
+        "utility": 0.6856089998083351,
+        "screens": [
+          {
+            "load": 112.47399999999999,
+            "resources": [
+              25,
+              30,
+              23
+            ],
+            "amps": 22.2241202467878,
+            "total": 106.24998098715119,
+            "voltage": 10.779591468385384,
+            "speedFactor": 1.3851378794144766,
+            "failures": [],
+            "reserve": 1.0,
+            "economy": 0.3128893548774796,
+            "utility": 0.8282223387193699
+          },
+          {
+            "load": 142.324,
+            "resources": [
+              25,
+              30,
+              23
+            ],
+            "amps": 32.49509177194787,
+            "total": 150.96326708779148,
+            "voltage": 9.544793809390994,
+            "speedFactor": 1.1504292746687874,
+            "failures": [],
+            "reserve": 0.4892263467955469,
+            "economy": 0.24789911345213034,
+            "utility": 0.633203999741474
+          },
+          {
+            "load": 133.48000000000002,
+            "resources": [
+              25,
+              30,
+              23
+            ],
+            "amps": 28.597141393610524,
+            "total": 140.7304655744421,
+            "voltage": 9.45336964105801,
+            "speedFactor": 1.0926482629269512,
+            "failures": [],
+            "reserve": 0.37059305170780465,
+            "economy": 0.2627723714657195,
+            "utility": 0.5954006609641616
+          }
+        ]
+      },
+      "feasible": 88,
+      "midpoint": {
+        "motor": "L",
+        "count": 4,
+        "radius": 50,
+        "pct": 56,
+        "aux": "E"
+      },
+      "midpointScore": 1.0,
+      "midpointPass": true
+    },
+    "c07": {
+      "cases": [
+        "c07",
+        "c46",
+        "c47"
+      ],
+      "reference": {
+        "design": {
+          "motor": "S",
+          "count": 1,
+          "radius": 55,
+          "pct": 46,
+          "aux": "P"
+        },
+        "utility": 0.7995695046635513,
+        "screens": [
+          {
+            "load": 45.448,
+            "resources": [
+              6,
+              9,
+              10
+            ],
+            "amps": 19.585688891583807,
+            "total": 54.79008889158381,
+            "voltage": 11.334908589953953,
+            "speedFactor": 1.547925740449092,
+            "failures": [],
+            "reserve": 1.0,
+            "economy": 0.3889428362499868,
+            "utility": 0.8472357090624967
+          },
+          {
+            "load": 66.124,
+            "resources": [
+              6,
+              9,
+              10
+            ],
+            "amps": 32.07048913303568,
+            "total": 72.00408913303568,
+            "voltage": 10.958676862958038,
+            "speedFactor": 1.1885357327416282,
+            "failures": [],
+            "reserve": 0.7541429309665126,
+            "economy": 0.3421656616808241,
+            "utility": 0.7494914412584854
+          },
+          {
+            "load": 59.099999999999994,
+            "resources": [
+              6,
+              9,
+              10
+            ],
+            "amps": 26.574989711365227,
+            "total": 70.70438971136522,
+            "voltage": 10.706116738720988,
+            "speedFactor": 1.2253978573377053,
+            "failures": [],
+            "reserve": 0.9015914293508214,
+            "economy": 0.34569745358753734,
+            "utility": 0.8019813636696718
+          }
+        ]
+      },
+      "feasible": 104,
+      "midpoint": {
+        "motor": "S",
+        "count": 1,
+        "radius": 55,
+        "pct": 44,
+        "aux": "P"
+      },
+      "midpointScore": 0.9792682652306534,
+      "midpointPass": true
+    },
+    "c08": {
+      "cases": [
+        "c08"
+      ],
+      "reference": {
+        "design": {
+          "motor": "L",
+          "count": 1,
+          "radius": 20,
+          "pct": 62,
+          "aux": "E"
+        },
+        "utility": 0.8278773703400869,
+        "screens": [
+          {
+            "load": 52.9267,
+            "resources": [
+              10,
+              12,
+              11
+            ],
+            "amps": 14.131202979331004,
+            "total": 34.272302979331,
+            "voltage": 11.52598320472317,
+            "speedFactor": 1.4727266880296292,
+            "failures": [],
+            "reserve": 1.0,
+            "economy": 0.3607623340773489,
+            "utility": 0.8401905835193373
+          },
+          {
+            "load": 74.1687,
+            "resources": [
+              10,
+              12,
+              11
+            ],
+            "amps": 23.193226568153108,
+            "total": 45.04782656815311,
+            "voltage": 11.349806700011218,
+            "speedFactor": 1.4392319640175677,
+            "failures": [],
+            "reserve": 0.9968115621231259,
+            "economy": 0.31586431912392343,
+            "utility": 0.827850126524075
+          },
+          {
+            "load": 66.3943,
+            "resources": [
+              10,
+              12,
+              11
+            ],
+            "amps": 17.097326668733434,
+            "total": 42.30302666873344,
+            "voltage": 11.241062550049588,
+            "speedFactor": 1.238404396167123,
+            "failures": [],
+            "reserve": 0.9536175846684918,
+            "economy": 0.3273009853715054,
+            "utility": 0.8155914009768485
+          }
+        ]
+      },
+      "feasible": 182,
+      "midpoint": {
+        "motor": "L",
+        "count": 1,
+        "radius": 20,
+        "pct": 62,
+        "aux": "E"
+      },
+      "midpointScore": 1.0,
+      "midpointPass": true
+    },
+    "c09": {
+      "cases": [
+        "c09"
+      ],
+      "reference": {
+        "design": {
+          "motor": "S",
+          "count": 1,
+          "radius": 20,
+          "pct": 56,
+          "aux": "P"
+        },
+        "utility": 0.8684839287766204,
+        "screens": [
+          {
+            "load": 33.137,
+            "resources": [
+              5,
+              8,
+              8
+            ],
+            "amps": 6.592498628279274,
+            "total": 41.981698628279275,
+            "voltage": 11.562983111789201,
+            "speedFactor": 1.521467823955333,
+            "failures": [],
+            "reserve": 1.0,
+            "economy": 0.49940613931102595,
+            "utility": 0.8748515348277565
+          },
+          {
+            "load": 50.0595,
+            "resources": [
+              5,
+              8,
+              8
+            ],
+            "amps": 11.747034731529036,
+            "total": 55.76303473152904,
+            "voltage": 11.185608759263385,
+            "speedFactor": 1.5248488254923573,
+            "failures": [],
+            "reserve": 1.0,
+            "economy": 0.4619568564217603,
+            "utility": 0.8654892141054401
+          },
+          {
+            "load": 52.29600000000001,
+            "resources": [
+              5,
+              8,
+              8
+            ],
+            "amps": 10.64471084684641,
+            "total": 56.319710846846405,
+            "voltage": 10.956632300793492,
+            "speedFactor": 1.2688557386038042,
+            "failures": [],
+            "reserve": 1.0,
+            "economy": 0.4604441495866588,
+            "utility": 0.8651110373966647
+          }
+        ]
+      },
+      "feasible": 189,
+      "midpoint": {
+        "motor": "S",
+        "count": 1,
+        "radius": 20,
+        "pct": 58,
+        "aux": "P"
+      },
+      "midpointScore": 0.9909639222175919,
+      "midpointPass": true
+    },
+    "c10": {
+      "cases": [
+        "c10"
+      ],
+      "reference": {
+        "design": {
+          "motor": "L",
+          "count": 1,
+          "radius": 45,
+          "pct": 66,
+          "aux": "P"
+        },
+        "utility": 0.6279234129203713,
+        "screens": [
+          {
+            "load": 0.24837900000000002,
+            "resources": [
+              7,
+              10,
+              9
+            ],
+            "amps": 21.116776608412557,
+            "total": 54.80077660841256,
+            "voltage": 11.295705899106343,
+            "speedFactor": 1.259659501171481,
+            "failures": [],
+            "reserve": 0.3999999999999999,
+            "economy": 0.3778392321377042,
+            "utility": 0.6344598080344261
+          },
+          {
+            "load": 0.30160600000000004,
+            "resources": [
+              7,
+              10,
+              9
+            ],
+            "amps": 29.095823626762577,
+            "total": 70.68422362676257,
+            "voltage": 10.939984040381255,
+            "speedFactor": 1.1754015380798615,
+            "failures": [],
+            "reserve": 0.3999999999999999,
+            "economy": 0.33467769132697045,
+            "utility": 0.6236694228317426
+          },
+          {
+            "load": 0.287938,
+            "resources": [
+              7,
+              10,
+              9
+            ],
+            "amps": 25.336850413728097,
+            "total": 67.7820504137281,
+            "voltage": 10.84157086740418,
+            "speedFactor": 1.1233114480305644,
+            "failures": [],
+            "reserve": 0.3999999999999999,
+            "economy": 0.34256403157978155,
+            "utility": 0.6256410078949455
+          }
+        ]
+      },
+      "feasible": 14,
+      "midpoint": {
+        "motor": "L",
+        "count": 1,
+        "radius": 45,
+        "pct": 66,
+        "aux": "P"
+      },
+      "midpointScore": 1.0,
+      "midpointPass": true
+    },
+    "c11": {
+      "cases": [
+        "c11"
+      ],
+      "reference": {
+        "design": {
+          "motor": "S",
+          "count": 1,
+          "radius": 20,
+          "pct": 56,
+          "aux": "P"
+        },
+        "utility": 0.8669872726148179,
+        "screens": [
+          {
+            "load": 35.337,
+            "resources": [
+              5,
+              8,
+              8
+            ],
+            "amps": 8.582822620228514,
+            "total": 46.34922262022851,
+            "voltage": 11.37262619245711,
+            "speedFactor": 1.5390639092935279,
+            "failures": [],
+            "reserve": 1.0,
+            "economy": 0.4875378675937727,
+            "utility": 0.8718844668984431
+          },
+          {
+            "load": 49.9845,
+            "resources": [
+              5,
+              8,
+              8
+            ],
+            "amps": 13.655022387693423,
+            "total": 56.717622387693424,
+            "voltage": 11.008933281684161,
+            "speedFactor": 1.4400133729795366,
+            "failures": [],
+            "reserve": 1.0,
+            "economy": 0.4593628682256614,
+            "utility": 0.8648407170564154
+          },
+          {
+            "load": 47.727000000000004,
+            "resources": [
+              5,
+              8,
+              8
+            ],
+            "amps": 10.80203280925266,
+            "total": 57.60683280925266,
+            "voltage": 10.87533604238168,
+            "speedFactor": 1.2631172665191244,
+            "failures": [],
+            "reserve": 1.0,
+            "economy": 0.45694653555838094,
+            "utility": 0.8642366338895953
+          }
+        ]
+      },
+      "feasible": 179,
+      "midpoint": {
+        "motor": "S",
+        "count": 1,
+        "radius": 20,
+        "pct": 56,
+        "aux": "P"
+      },
+      "midpointScore": 1.0,
+      "midpointPass": true
+    },
+    "c12": {
+      "cases": [
+        "c12",
+        "c13"
+      ],
+      "reference": {
+        "design": {
+          "motor": "L",
+          "count": 1,
+          "radius": 20,
+          "pct": 62,
+          "aux": "E"
+        },
+        "utility": 0.8318237149109136,
+        "screens": [
+          {
+            "load": 49.8712,
+            "resources": [
+              10,
+              12,
+              11
+            ],
+            "amps": 16.94675353138363,
+            "total": 33.35035353138363,
+            "voltage": 11.571621378960083,
+            "speedFactor": 1.4647034595714907,
+            "failures": [],
+            "reserve": 1.0,
+            "economy": 0.36460379011046296,
+            "utility": 0.8411509475276158
+          },
+          {
+            "load": 60.4753,
+            "resources": [
+              10,
+              12,
+              11
+            ],
+            "amps": 22.06460019928207,
+            "total": 45.30610019928207,
+            "voltage": 11.229225439749694,
+            "speedFactor": 1.4403335337718515,
+            "failures": [],
+            "reserve": 0.9795933200478619,
+            "economy": 0.3147881789942195,
+            "utility": 0.8215547067653066
+          },
+          {
+            "load": 57.8506,
+            "resources": [
+              10,
+              12,
+              11
+            ],
+            "amps": 17.08939233566893,
+            "total": 41.400392335668926,
+            "voltage": 11.182963257255574,
+            "speedFactor": 1.2649001763566599,
+            "failures": [],
+            "reserve": 1.0,
+            "economy": 0.33106196175927427,
+            "utility": 0.8327654904398185
+          }
+        ]
+      },
+      "feasible": 204,
+      "midpoint": {
+        "motor": "L",
+        "count": 1,
+        "radius": 20,
+        "pct": 62,
+        "aux": "E"
+      },
+      "midpointScore": 1.0,
+      "midpointPass": true
+    },
+    "c14": {
+      "cases": [
+        "c14",
+        "c15",
+        "c16",
+        "c17"
+      ],
+      "reference": {
+        "design": {
+          "motor": "S",
+          "count": 1,
+          "radius": 55,
+          "pct": 56,
+          "aux": "E"
+        },
+        "utility": 0.8380174019977691,
+        "screens": [
+          {
+            "load": 44.8744,
+            "resources": [
+              9,
+              11,
+              12
+            ],
+            "amps": 12.072921459872868,
+            "total": 32.57512145987287,
+            "voltage": 11.559486632498139,
+            "speedFactor": 1.4622892957639395,
+            "failures": [],
+            "reserve": 1.0,
+            "economy": 0.3820334851452666,
+            "utility": 0.8455083712863166
+          },
+          {
+            "load": 67.8672,
+            "resources": [
+              9,
+              11,
+              12
+            ],
+            "amps": 21.68815199323189,
+            "total": 43.94295199323189,
+            "voltage": 11.3026868720002,
+            "speedFactor": 1.2689317621542056,
+            "failures": [],
+            "reserve": 1.0,
+            "economy": 0.334667524589604,
+            "utility": 0.8336668811474011
+          },
+          {
+            "load": 64.5298,
+            "resources": [
+              9,
+              11,
+              12
+            ],
+            "amps": 18.065482477530864,
+            "total": 42.781282477530866,
+            "voltage": 11.27092138401792,
+            "speedFactor": 1.2546313119882468,
+            "failures": [],
+            "reserve": 1.0,
+            "economy": 0.3395078142383583,
+            "utility": 0.8348769535595896
+          }
+        ]
+      },
+      "feasible": 236,
+      "midpoint": {
+        "motor": "S",
+        "count": 1,
+        "radius": 55,
+        "pct": 54,
+        "aux": "E"
+      },
+      "midpointScore": 0.9992046778822979,
+      "midpointPass": true
+    },
+    "c18": {
+      "cases": [
+        "c18"
+      ],
+      "reference": {
+        "design": {
+          "motor": "L",
+          "count": 2,
+          "radius": 20,
+          "pct": 60,
+          "aux": "E"
+        },
+        "utility": 0.7990518894533502,
+        "screens": [
+          {
+            "load": 13.401,
+            "resources": [
+              15,
+              18,
+              15
+            ],
+            "amps": 14.707118749914772,
+            "total": 47.13343749982954,
+            "voltage": 11.347762778533609,
+            "speedFactor": 1.453397953239596,
+            "failures": [],
+            "reserve": 1.0,
+            "economy": 0.31109818892093877,
+            "utility": 0.8277745472302347
+          },
+          {
+            "load": 18.086,
+            "resources": [
+              15,
+              18,
+              15
+            ],
+            "amps": 24.07446056013588,
+            "total": 69.94832112027176,
+            "voltage": 10.892221443586145,
+            "speedFactor": 1.4206604259098397,
+            "failures": [],
+            "reserve": 0.8205308581694655,
+            "economy": 0.24628317863559157,
+            "utility": 0.7487565950182109
+          },
+          {
+            "load": 16.223,
+            "resources": [
+              15,
+              18,
+              15
+            ],
+            "amps": 17.01753361743025,
+            "total": 57.200667234860504,
+            "voltage": 10.965869137060956,
+            "speedFactor": 1.263586178087524,
+            "failures": [],
+            "reserve": 1.0,
+            "economy": 0.282498104446419,
+            "utility": 0.8206245261116047
+          }
+        ]
+      },
+      "feasible": 225,
+      "midpoint": {
+        "motor": "L",
+        "count": 2,
+        "radius": 20,
+        "pct": 60,
+        "aux": "E"
+      },
+      "midpointScore": 1.0,
+      "midpointPass": true
+    },
+    "c19": {
+      "cases": [
+        "c19"
+      ],
+      "reference": {
+        "design": {
+          "motor": "L",
+          "count": 1,
+          "radius": 20,
+          "pct": 64,
+          "aux": "E"
+        },
+        "utility": 0.7502392533090205,
+        "screens": [
+          {
+            "load": 51.9978,
+            "resources": [
+              10,
+              12,
+              11
+            ],
+            "amps": 15.36042567342239,
+            "total": 35.94772567342239,
+            "voltage": 11.528473682341719,
+            "speedFactor": 1.3823684066637314,
+            "failures": [],
+            "reserve": 1.0,
+            "economy": 0.3537814061853015,
+            "utility": 0.8384453515463254
+          },
+          {
+            "load": 81.16640000000001,
+            "resources": [
+              10,
+              12,
+              11
+            ],
+            "amps": 28.76212398146449,
+            "total": 52.11172398146449,
+            "voltage": 11.247386848742496,
+            "speedFactor": 1.3390717304624655,
+            "failures": [],
+            "reserve": 0.525885067902367,
+            "economy": 0.286431413235126,
+            "utility": 0.6556676270746099
+          },
+          {
+            "load": 74.59299999999999,
+            "resources": [
+              10,
+              12,
+              11
+            ],
+            "amps": 22.43907521862028,
+            "total": 47.80807521862028,
+            "voltage": 11.171084468629473,
+            "speedFactor": 1.2003671146686063,
+            "failures": [],
+            "reserve": 0.8014684586744254,
+            "economy": 0.30436328308031024,
+            "utility": 0.7566047813061264
+          }
+        ]
+      },
+      "feasible": 114,
+      "midpoint": {
+        "motor": "L",
+        "count": 1,
+        "radius": 20,
+        "pct": 62,
+        "aux": "E"
+      },
+      "midpointScore": 0.9836448323001936,
+      "midpointPass": true
+    },
+    "c20": {
+      "cases": [
+        "c20"
+      ],
+      "reference": {
+        "design": {
+          "motor": "L",
+          "count": 1,
+          "radius": 20,
+          "pct": 62,
+          "aux": "P"
+        },
+        "utility": 0.6113365345813916,
+        "screens": [
+          {
+            "load": 45.591899999999995,
+            "resources": [
+              7,
+              10,
+              9
+            ],
+            "amps": 16.88161107630632,
+            "total": 52.01461107630632,
+            "voltage": 11.371205769620747,
+            "speedFactor": 1.4293769096582387,
+            "failures": [],
+            "reserve": 0.36363636363636376,
+            "economy": 0.37409155422281715,
+            "utility": 0.6207956158284316
+          },
+          {
+            "load": 69.33500000000001,
+            "resources": [
+              7,
+              10,
+              9
+            ],
+            "amps": 30.677870645285626,
+            "total": 70.14107064528562,
+            "voltage": 11.009811491593439,
+            "speedFactor": 1.3196628512295494,
+            "failures": [],
+            "reserve": 0.36363636363636376,
+            "economy": 0.3248348706114603,
+            "utility": 0.6084814449255924
+          },
+          {
+            "load": 68.00659999999999,
+            "resources": [
+              7,
+              10,
+              9
+            ],
+            "amps": 25.713054294255674,
+            "total": 75.65945429425568,
+            "voltage": 10.639900253933883,
+            "speedFactor": 1.107255392055891,
+            "failures": [],
+            "reserve": 0.36363636363636376,
+            "economy": 0.3098392628696939,
+            "utility": 0.6047325429901508
+          }
+        ]
+      },
+      "feasible": 34,
+      "midpoint": {
+        "motor": "S",
+        "count": 1,
+        "radius": 55,
+        "pct": 46,
+        "aux": "P"
+      },
+      "midpointScore": 0.6978471455188691,
+      "midpointPass": false
+    },
+    "c21": {
+      "cases": [
+        "c21"
+      ],
+      "reference": {
+        "design": {
+          "motor": "S",
+          "count": 2,
+          "radius": 20,
+          "pct": 46,
+          "aux": "P"
+        },
+        "utility": 0.7663676190161862,
+        "screens": [
+          {
+            "load": 13.902000000000001,
+            "resources": [
+              8,
+              12,
+              11
+            ],
+            "amps": 17.40042784828364,
+            "total": 71.37025569656728,
+            "voltage": 11.17416049728388,
+            "speedFactor": 1.5072497146968324,
+            "failures": [],
+            "reserve": 0.8571428571428572,
+            "economy": 0.4348833958702467,
+            "utility": 0.8087208489675617
+          },
+          {
+            "load": 18.652,
+            "resources": [
+              8,
+              12,
+              11
+            ],
+            "amps": 30.659189999195235,
+            "total": 102.97817999839046,
+            "voltage": 10.243284929589457,
+            "speedFactor": 1.1426367098984629,
+            "failures": [],
+            "reserve": 0.5673940000536515,
+            "economy": 0.36903355357478174,
+            "utility": 0.6908462884124735
+          },
+          {
+            "load": 17.981,
+            "resources": [
+              8,
+              12,
+              11
+            ],
+            "amps": 23.393651975360306,
+            "total": 89.00570395072062,
+            "voltage": 10.539727918132503,
+            "speedFactor": 1.2387165991246376,
+            "failures": [],
+            "reserve": 0.8571428571428572,
+            "economy": 0.3981428786740939,
+            "utility": 0.7995357196685234
+          }
+        ]
+      },
+      "feasible": 98,
+      "midpoint": {
+        "motor": "S",
+        "count": 2,
+        "radius": 20,
+        "pct": 48,
+        "aux": "P"
+      },
+      "midpointScore": 0.9980819295441898,
+      "midpointPass": true
+    },
+    "c22": {
+      "cases": [
+        "c22"
+      ],
+      "reference": {
+        "design": {
+          "motor": "S",
+          "count": 1,
+          "radius": 515,
+          "pct": 44,
+          "aux": "P"
+        },
+        "utility": 0.7072575166036654,
+        "screens": [
+          {
+            "load": 6.8014,
+            "resources": [
+              5,
+              8,
+              8
+            ],
+            "amps": 23.081348498566598,
+            "total": 60.1169484985666,
+            "voltage": 11.221064698304072,
+            "speedFactor": 1.5080532918294274,
+            "failures": [],
+            "reserve": 1.0,
+            "economy": 0.44648721175455386,
+            "utility": 0.8616218029386384
+          },
+          {
+            "load": 9.5602,
+            "resources": [
+              5,
+              8,
+              8
+            ],
+            "amps": 35.672304407833344,
+            "total": 77.11370440783335,
+            "voltage": 10.877687146048393,
+            "speedFactor": 1.1063630893941916,
+            "failures": [],
+            "reserve": 0.42545235757676636,
+            "economy": 0.4003003750445898,
+            "utility": 0.6489834189130157
+          },
+          {
+            "load": 9.9082,
+            "resources": [
+              5,
+              8,
+              8
+            ],
+            "amps": 34.685567189007266,
+            "total": 79.49116718900726,
+            "voltage": 10.601853707662709,
+            "speedFactor": 1.0805052559787056,
+            "failures": [],
+            "reserve": 0.32202102391482246,
+            "economy": 0.39383987835661727,
+            "utility": 0.6111673279593421
+          }
+        ]
+      },
+      "feasible": 57,
+      "midpoint": {
+        "motor": "S",
+        "count": 1,
+        "radius": 515,
+        "pct": 44,
+        "aux": "P"
+      },
+      "midpointScore": 1.0,
+      "midpointPass": true
+    },
+    "c23": {
+      "cases": [
+        "c23",
+        "c29",
+        "c30",
+        "c31",
+        "c32",
+        "c44",
+        "c45",
+        "c49",
+        "c63"
+      ],
+      "reference": {
+        "design": {
+          "motor": "S",
+          "count": 1,
+          "radius": 15,
+          "pct": 46,
+          "aux": "P"
+        },
+        "utility": 0.7406000094496717,
+        "screens": [
+          {
+            "load": 59.8975,
+            "resources": [
+              5,
+              8,
+              8
+            ],
+            "amps": 22.79474123998352,
+            "total": 54.82394123998351,
+            "voltage": 11.380993844247595,
+            "speedFactor": 1.521417081930108,
+            "failures": [],
+            "reserve": 0.7999999999999998,
+            "economy": 0.46242540757632244,
+            "utility": 0.7956063518940806
+          },
+          {
+            "load": 71.3825,
+            "resources": [
+              5,
+              8,
+              8
+            ],
+            "amps": 31.608312003466715,
+            "total": 71.88211200346672,
+            "voltage": 10.81541873523887,
+            "speedFactor": 1.2905476653625458,
+            "failures": [],
+            "reserve": 0.7999999999999998,
+            "economy": 0.41607168267555283,
+            "utility": 0.7840179206688882
+          },
+          {
+            "load": 73.7425,
+            "resources": [
+              5,
+              8,
+              8
+            ],
+            "amps": 25.975488638529797,
+            "total": 71.0834886385298,
+            "voltage": 10.621030078854568,
+            "speedFactor": 1.09829663719309,
+            "failures": [],
+            "reserve": 0.39318654877236003,
+            "economy": 0.41824185486288146,
+            "utility": 0.6421757557860464
+          }
+        ]
+      },
+      "feasible": 53,
+      "midpoint": {
+        "motor": "S",
+        "count": 1,
+        "radius": 15,
+        "pct": 44,
+        "aux": "P"
+      },
+      "midpointScore": 0.9941512860440687,
+      "midpointPass": true
+    },
+    "c25": {
+      "cases": [
+        "c25",
+        "c26"
+      ],
+      "reference": {
+        "design": {
+          "motor": "S",
+          "count": 1,
+          "radius": 20,
+          "pct": 56,
+          "aux": "E"
+        },
+        "utility": 0.8560328769126245,
+        "screens": [
+          {
+            "load": 44.063599999999994,
+            "resources": [
+              8,
+              10,
+              10
+            ],
+            "amps": 11.816988313759449,
+            "total": 30.87478831375945,
+            "voltage": 11.62704181960628,
+            "speedFactor": 1.4199978146141317,
+            "failures": [],
+            "reserve": 1.0,
+            "economy": 0.45019276799091457,
+            "utility": 0.8625481919977287
+          },
+          {
+            "load": 51.821600000000004,
+            "resources": [
+              8,
+              10,
+              10
+            ],
+            "amps": 17.934802604120847,
+            "total": 40.67260260412085,
+            "voltage": 11.362420348838063,
+            "speedFactor": 1.4168730114867525,
+            "failures": [],
+            "reserve": 1.0,
+            "economy": 0.4093685417810754,
+            "utility": 0.8523421354452688
+          },
+          {
+            "load": 51.0908,
+            "resources": [
+              8,
+              10,
+              10
+            ],
+            "amps": 15.6266814684979,
+            "total": 39.8410814684979,
+            "voltage": 11.360176136264805,
+            "speedFactor": 1.2738169166324134,
+            "failures": [],
+            "reserve": 1.0,
+            "economy": 0.4128332131795044,
+            "utility": 0.8532083032948761
+          }
+        ]
+      },
+      "feasible": 367,
+      "midpoint": {
+        "motor": "S",
+        "count": 1,
+        "radius": 20,
+        "pct": 54,
+        "aux": "E"
+      },
+      "midpointScore": 0.9993182844894379,
+      "midpointPass": true
+    },
+    "c27": {
+      "cases": [
+        "c27",
+        "c28"
+      ],
+      "reference": {
+        "design": {
+          "motor": "S",
+          "count": 1,
+          "radius": 45,
+          "pct": 46,
+          "aux": "P"
+        },
+        "utility": 0.8134377947897984,
+        "screens": [
+          {
+            "load": 0.227095,
+            "resources": [
+              5,
+              8,
+              8
+            ],
+            "amps": 19.762615411793483,
+            "total": 50.83001541179348,
+            "voltage": 11.297691843058331,
+            "speedFactor": 1.5186200856087162,
+            "failures": [],
+            "reserve": 1.0,
+            "economy": 0.47536180022538954,
+            "utility": 0.8688404500563474
+          },
+          {
+            "load": 0.314866,
+            "resources": [
+              5,
+              8,
+              8
+            ],
+            "amps": 31.2788873646876,
+            "total": 72.5186873646876,
+            "voltage": 10.856358544652668,
+            "speedFactor": 1.213191942000706,
+            "failures": [],
+            "reserve": 0.8470135928396698,
+            "economy": 0.4164251916577425,
+            "utility": 0.80056105540832
+          },
+          {
+            "load": 0.279404,
+            "resources": [
+              5,
+              8,
+              8
+            ],
+            "amps": 27.85646735871041,
+            "total": 71.00306735871041,
+            "voltage": 10.710697901673592,
+            "speedFactor": 1.1898399627386127,
+            "failures": [],
+            "reserve": 0.7593598509544508,
+            "economy": 0.4205437242826805,
+            "utility": 0.7709118789047279
+          }
+        ]
+      },
+      "feasible": 118,
+      "midpoint": {
+        "motor": "S",
+        "count": 1,
+        "radius": 45,
+        "pct": 46,
+        "aux": "P"
+      },
+      "midpointScore": 1.0,
+      "midpointPass": true
+    },
+    "c37": {
+      "cases": [
+        "c37"
+      ],
+      "reference": {
+        "design": {
+          "motor": "L",
+          "count": 1,
+          "radius": 470,
+          "pct": 66,
+          "aux": "E"
+        },
+        "utility": 0.8355581647787678,
+        "screens": [
+          {
+            "load": 5.8552,
+            "resources": [
+              10,
+              12,
+              11
+            ],
+            "amps": 10.833578876310595,
+            "total": 30.790678876310594,
+            "voltage": 11.613737091632458,
+            "speedFactor": 1.3776538461891055,
+            "failures": [],
+            "reserve": 1.0,
+            "economy": 0.3752691011732673,
+            "utility": 0.8438172752933168
+          },
+          {
+            "load": 9.4036,
+            "resources": [
+              10,
+              12,
+              11
+            ],
+            "amps": 18.23647777935838,
+            "total": 42.21397777935838,
+            "voltage": 11.31853553531004,
+            "speedFactor": 1.2797511197652585,
+            "failures": [],
+            "reserve": 1.0,
+            "economy": 0.32767202241056814,
+            "utility": 0.8319180056026421
+          },
+          {
+            "load": 8.4088,
+            "resources": [
+              10,
+              12,
+              11
+            ],
+            "amps": 15.919318255164278,
+            "total": 43.153618255164275,
+            "voltage": 11.178605399407552,
+            "speedFactor": 1.281060728793629,
+            "failures": [],
+            "reserve": 1.0,
+            "economy": 0.323756853761377,
+            "utility": 0.8309392134403443
+          }
+        ]
+      },
+      "feasible": 173,
+      "midpoint": {
+        "motor": "L",
+        "count": 1,
+        "radius": 470,
+        "pct": 66,
+        "aux": "E"
+      },
+      "midpointScore": 1.0,
+      "midpointPass": true
+    },
+    "c38": {
+      "cases": [
+        "c38"
+      ],
+      "reference": {
+        "design": {
+          "motor": "L",
+          "count": 1,
+          "radius": 515,
+          "pct": 66,
+          "aux": "E"
+        },
+        "utility": 0.8120902714688004,
+        "screens": [
+          {
+            "load": 5.8876,
+            "resources": [
+              10,
+              12,
+              11
+            ],
+            "amps": 12.216583571328163,
+            "total": 28.859383571328166,
+            "voltage": 11.66264823574296,
+            "speedFactor": 1.3725026759189936,
+            "failures": [],
+            "reserve": 1.0,
+            "economy": 0.3833161649440274,
+            "utility": 0.8458290412360069
+          },
+          {
+            "load": 9.1654,
+            "resources": [
+              10,
+              12,
+              11
+            ],
+            "amps": 20.62528901785767,
+            "total": 43.37228901785767,
+            "voltage": 11.343655824750563,
+            "speedFactor": 1.2633584898748034,
+            "failures": [],
+            "reserve": 1.0,
+            "economy": 0.3228457255834878,
+            "utility": 0.8307114313958719
+          },
+          {
+            "load": 9.8842,
+            "resources": [
+              10,
+              12,
+              11
+            ],
+            "amps": 22.305584404032167,
+            "total": 47.84248440403217,
+            "voltage": 11.107871624821131,
+            "speedFactor": 1.219826124586079,
+            "failures": [],
+            "reserve": 0.8105010397311885,
+            "economy": 0.3042199114744274,
+            "utility": 0.7597303417745228
+          }
+        ]
+      },
+      "feasible": 120,
+      "midpoint": {
+        "motor": "L",
+        "count": 1,
+        "radius": 515,
+        "pct": 66,
+        "aux": "E"
+      },
+      "midpointScore": 1.0,
+      "midpointPass": true
+    },
+    "c39": {
+      "cases": [
+        "c39"
+      ],
+      "reference": {
+        "design": {
+          "motor": "S",
+          "count": 2,
+          "radius": 20,
+          "pct": 44,
+          "aux": "E"
+        },
+        "utility": 0.6629602133771962,
+        "screens": [
+          {
+            "load": 14.927,
+            "resources": [
+              11,
+              14,
+              13
+            ],
+            "amps": 26.861711685572978,
+            "total": 70.50882337114595,
+            "voltage": 11.229317407906363,
+            "speedFactor": 1.4611529778646153,
+            "failures": [],
+            "reserve": 0.7058823529411766,
+            "economy": 0.3472242650356028,
+            "utility": 0.7338648897883124
+          },
+          {
+            "load": 17.393,
+            "resources": [
+              11,
+              14,
+              13
+            ],
+            "amps": 34.540621181066115,
+            "total": 91.87884236213223,
+            "voltage": 10.397614613435941,
+            "speedFactor": 1.1141401818000214,
+            "failures": [],
+            "reserve": 0.45656072720008556,
+            "economy": 0.3027033921377147,
+            "utility": 0.6354721025544585
+          },
+          {
+            "load": 16.123,
+            "resources": [
+              11,
+              14,
+              13
+            ],
+            "amps": 29.869174711570423,
+            "total": 83.54334942314085,
+            "voltage": 10.358431664179879,
+            "speedFactor": 1.0996617122728556,
+            "failures": [],
+            "reserve": 0.39864684909142234,
+            "economy": 0.3200690024272801,
+            "utility": 0.6195436477888179
+          }
+        ]
+      },
+      "feasible": 105,
+      "midpoint": {
+        "motor": "S",
+        "count": 2,
+        "radius": 20,
+        "pct": 44,
+        "aux": "E"
+      },
+      "midpointScore": 1.0,
+      "midpointPass": true
+    },
+    "c40": {
+      "cases": [
+        "c40"
+      ],
+      "reference": {
+        "design": {
+          "motor": "L",
+          "count": 2,
+          "radius": 20,
+          "pct": 62,
+          "aux": "P"
+        },
+        "utility": 0.571480599505828,
+        "screens": [
+          {
+            "load": 13.238,
+            "resources": [
+              12,
+              16,
+              13
+            ],
+            "amps": 19.41986745221592,
+            "total": 70.75553490443184,
+            "voltage": 11.018061762149784,
+            "speedFactor": 1.308064277761766,
+            "failures": [],
+            "reserve": 0.3076923076923075,
+            "economy": 0.2993234048465362,
+            "utility": 0.5825231589039417
+          },
+          {
+            "load": 18.232,
+            "resources": [
+              12,
+              16,
+              13
+            ],
+            "amps": 31.804541108042503,
+            "total": 108.79688221608501,
+            "voltage": 10.249055616678993,
+            "speedFactor": 1.20782870428472,
+            "failures": [],
+            "reserve": 0.3076923076923075,
+            "economy": 0.2200705979472588,
+            "utility": 0.5627099571791223
+          },
+          {
+            "load": 17.076,
+            "resources": [
+              12,
+              16,
+              13
+            ],
+            "amps": 26.059264862956848,
+            "total": 96.31932972591369,
+            "voltage": 10.234091040738072,
+            "speedFactor": 1.0873370485068299,
+            "failures": [],
+            "reserve": 0.3076923076923075,
+            "economy": 0.24606549896844898,
+            "utility": 0.5692086824344199
+          }
+        ]
+      },
+      "feasible": 29,
+      "midpoint": {
+        "motor": "L",
+        "count": 2,
+        "radius": 20,
+        "pct": 60,
+        "aux": "P"
+      },
+      "midpointScore": 0.9974279715573986,
+      "midpointPass": true
+    },
+    "c41": {
+      "cases": [
+        "c41"
+      ],
+      "reference": {
+        "design": {
+          "motor": "S",
+          "count": 1,
+          "radius": 528,
+          "pct": 52,
+          "aux": "P"
+        },
+        "utility": 0.8621722316744017,
+        "screens": [
+          {
+            "load": 6.9436,
+            "resources": [
+              5,
+              8,
+              8
+            ],
+            "amps": 14.377526430337369,
+            "total": 52.00532643033737,
+            "voltage": 11.359273576247672,
+            "speedFactor": 1.4951130030486495,
+            "failures": [],
+            "reserve": 1.0,
+            "economy": 0.4685296630269159,
+            "utility": 0.867132415756729
+          },
+          {
+            "load": 9.2044,
+            "resources": [
+              5,
+              8,
+              8
+            ],
+            "amps": 20.248920573465153,
+            "total": 60.069120573465156,
+            "voltage": 11.04642673854447,
+            "speedFactor": 1.3121403203142876,
+            "failures": [],
+            "reserve": 1.0,
+            "economy": 0.44661717894232955,
+            "utility": 0.8616542947355824
+          },
+          {
+            "load": 9.7324,
+            "resources": [
+              5,
+              8,
+              8
+            ],
+            "amps": 21.52730519476664,
+            "total": 65.84570519476664,
+            "voltage": 10.859519463174045,
+            "speedFactor": 1.2532645023238953,
+            "failures": [],
+            "reserve": 1.0,
+            "economy": 0.43091993812357554,
+            "utility": 0.8577299845308939
+          }
+        ]
+      },
+      "feasible": 134,
+      "midpoint": {
+        "motor": "S",
+        "count": 1,
+        "radius": 528,
+        "pct": 52,
+        "aux": "P"
+      },
+      "midpointScore": 1.0,
+      "midpointPass": true
+    },
+    "c42": {
+      "cases": [
+        "c42",
+        "c43"
+      ],
+      "reference": {
+        "design": {
+          "motor": "L",
+          "count": 1,
+          "radius": 45,
+          "pct": 62,
+          "aux": "P"
+        },
+        "utility": 0.6087342806133319,
+        "screens": [
+          {
+            "load": 0.247087,
+            "resources": [
+              7,
+              10,
+              9
+            ],
+            "amps": 22.007489641639815,
+            "total": 58.95068964163982,
+            "voltage": 11.345912623081185,
+            "speedFactor": 1.341350996012625,
+            "failures": [],
+            "reserve": 0.36363636363636376,
+            "economy": 0.35524351464310655,
+            "utility": 0.616083605933504
+          },
+          {
+            "load": 0.288754,
+            "resources": [
+              7,
+              10,
+              9
+            ],
+            "amps": 30.104162628522563,
+            "total": 73.86396262852256,
+            "voltage": 10.758265537855644,
+            "speedFactor": 1.2320082153163057,
+            "failures": [],
+            "reserve": 0.36363636363636376,
+            "economy": 0.314718316309186,
+            "utility": 0.6059523063500238
+          },
+          {
+            "load": 0.31777299999999997,
+            "resources": [
+              7,
+              10,
+              9
+            ],
+            "amps": 29.01523726863659,
+            "total": 76.4920372686366,
+            "voltage": 10.524874008885524,
+            "speedFactor": 1.1110289126819335,
+            "failures": [],
+            "reserve": 0.36363636363636376,
+            "economy": 0.3075768091349631,
+            "utility": 0.6041669295564681
+          }
+        ]
+      },
+      "feasible": 26,
+      "midpoint": {
+        "motor": "L",
+        "count": 1,
+        "radius": 45,
+        "pct": 66,
+        "aux": "P"
+      },
+      "midpointScore": 0.9793320547906214,
+      "midpointPass": true
+    },
+    "c48": {
+      "cases": [
+        "c48"
+      ],
+      "reference": {
+        "design": {
+          "motor": "S",
+          "count": 1,
+          "radius": 556,
+          "pct": 60,
+          "aux": "P"
+        },
+        "utility": 0.7941999310107949,
+        "screens": [
+          {
+            "load": 7.336,
+            "resources": [
+              5,
+              8,
+              8
+            ],
+            "amps": 11.690716885468857,
+            "total": 49.41511688546886,
+            "voltage": 11.409237336122532,
+            "speedFactor": 1.3553865538313543,
+            "failures": [],
+            "reserve": 0.7999999999999998,
+            "economy": 0.47712329984402535,
+            "utility": 0.7992808249610063
+          },
+          {
+            "load": 9.0052,
+            "resources": [
+              5,
+              8,
+              8
+            ],
+            "amps": 16.836163114879838,
+            "total": 61.81816311487984,
+            "voltage": 11.109639178472698,
+            "speedFactor": 1.2128845960647405,
+            "failures": [],
+            "reserve": 0.7999999999999998,
+            "economy": 0.44341936987279984,
+            "utility": 0.7908548424681999
+          },
+          {
+            "load": 9.6694,
+            "resources": [
+              5,
+              8,
+              8
+            ],
+            "amps": 16.00029834019181,
+            "total": 59.44929834019181,
+            "voltage": 11.00893263723033,
+            "speedFactor": 1.2152870818337849,
+            "failures": [],
+            "reserve": 0.7999999999999998,
+            "economy": 0.4498565024127129,
+            "utility": 0.7924641256031781
+          }
+        ]
+      },
+      "feasible": 106,
+      "midpoint": {
+        "motor": "S",
+        "count": 1,
+        "radius": 556,
+        "pct": 60,
+        "aux": "P"
+      },
+      "midpointScore": 1.0,
+      "midpointPass": true
+    },
+    "c51": {
+      "cases": [
+        "c51"
+      ],
+      "reference": {
+        "design": {
+          "motor": "S",
+          "count": 1,
+          "radius": 20,
+          "pct": 56,
+          "aux": "P"
+        },
+        "utility": 0.7967440055686684,
+        "screens": [
+          {
+            "load": 46.1064,
+            "resources": [
+              5,
+              8,
+              8
+            ],
+            "amps": 10.218989673832606,
+            "total": 41.7987896738326,
+            "voltage": 11.494376760831516,
+            "speedFactor": 1.4493064608148079,
+            "failures": [],
+            "reserve": 0.7999999999999998,
+            "economy": 0.49781984117999345,
+            "utility": 0.8044549602949983
+          },
+          {
+            "load": 60.4172,
+            "resources": [
+              5,
+              8,
+              8
+            ],
+            "amps": 16.971416249385637,
+            "total": 61.117616249385634,
+            "voltage": 10.979885867181505,
+            "speedFactor": 1.3981381029723376,
+            "failures": [],
+            "reserve": 0.7999999999999998,
+            "economy": 0.4453230298333819,
+            "utility": 0.7913307574583455
+          },
+          {
+            "load": 59.0682,
+            "resources": [
+              5,
+              8,
+              8
+            ],
+            "amps": 14.132539169752627,
+            "total": 56.53153916975263,
+            "voltage": 10.91665219596653,
+            "speedFactor": 1.2051352942476368,
+            "failures": [],
+            "reserve": 0.7999999999999998,
+            "economy": 0.4577851958106455,
+            "utility": 0.7944462989526613
+          }
+        ]
+      },
+      "feasible": 106,
+      "midpoint": {
+        "motor": "S",
+        "count": 1,
+        "radius": 20,
+        "pct": 58,
+        "aux": "P"
+      },
+      "midpointScore": 0.9850416676951812,
+      "midpointPass": true
+    },
+    "c53": {
+      "cases": [
+        "c53"
+      ],
+      "reference": {
+        "design": {
+          "motor": "L",
+          "count": 1,
+          "radius": 515,
+          "pct": 66,
+          "aux": "E"
+        },
+        "utility": 0.7982168143104146,
+        "screens": [
+          {
+            "load": 7.4644,
+            "resources": [
+              10,
+              12,
+              11
+            ],
+            "amps": 15.289985696570675,
+            "total": 33.01378569657067,
+            "voltage": 11.63678232976633,
+            "speedFactor": 1.3440655901227974,
+            "failures": [],
+            "reserve": 1.0,
+            "economy": 0.36600615608885034,
+            "utility": 0.8415015390222126
+          },
+          {
+            "load": 9.6826,
+            "resources": [
+              10,
+              12,
+              11
+            ],
+            "amps": 22.50730073682572,
+            "total": 45.35090073682572,
+            "voltage": 11.217365900714377,
+            "speedFactor": 1.231999101003447,
+            "failures": [],
+            "reserve": 0.927996404013788,
+            "economy": 0.3146015100877876,
+            "utility": 0.8034491189267727
+          },
+          {
+            "load": 9.6796,
+            "resources": [
+              10,
+              12,
+              11
+            ],
+            "amps": 21.300294426278928,
+            "total": 48.25399442627892,
+            "voltage": 11.050346913492502,
+            "speedFactor": 1.2207962366098593,
+            "failures": [],
+            "reserve": 0.7830670382480718,
+            "economy": 0.3025052863817326,
+            "utility": 0.7496997849822582
+          }
+        ]
+      },
+      "feasible": 121,
+      "midpoint": {
+        "motor": "L",
+        "count": 1,
+        "radius": 515,
+        "pct": 66,
+        "aux": "E"
+      },
+      "midpointScore": 1.0,
+      "midpointPass": true
+    },
+    "c54": {
+      "cases": [
+        "c54"
+      ],
+      "reference": {
+        "design": {
+          "motor": "S",
+          "count": 2,
+          "radius": 20,
+          "pct": 48,
+          "aux": "P"
+        },
+        "utility": 0.6827733590449725,
+        "screens": [
+          {
+            "load": 14.356,
+            "resources": [
+              8,
+              12,
+              11
+            ],
+            "amps": 22.862735671715885,
+            "total": 77.32207134343177,
+            "voltage": 11.141485309666743,
+            "speedFactor": 1.4240246316182552,
+            "failures": [],
+            "reserve": 0.8571428571428572,
+            "economy": 0.4224837799392791,
+            "utility": 0.8056209449848197
+          },
+          {
+            "load": 18.746000000000002,
+            "resources": [
+              8,
+              12,
+              11
+            ],
+            "amps": 32.20799757087357,
+            "total": 103.75319514174714,
+            "voltage": 10.547258136944771,
+            "speedFactor": 1.1397551972233677,
+            "failures": [],
+            "reserve": 0.5415601619417618,
+            "economy": 0.36741893869278863,
+            "utility": 0.6814007913528138
+          },
+          {
+            "load": 17.338,
+            "resources": [
+              8,
+              12,
+              11
+            ],
+            "amps": 25.20070803486391,
+            "total": 94.85001606972781,
+            "voltage": 10.20606370606681,
+            "speedFactor": 1.0462903812076738,
+            "failures": [],
+            "reserve": 0.18516152483069526,
+            "economy": 0.38596722842616227,
+            "utility": 0.5612983407972839
+          }
+        ]
+      },
+      "feasible": 59,
+      "midpoint": {
+        "motor": "S",
+        "count": 2,
+        "radius": 20,
+        "pct": 46,
+        "aux": "P"
+      },
+      "midpointScore": 0.9913515224620911,
+      "midpointPass": true
+    },
+    "c56": {
+      "cases": [
+        "c56"
+      ],
+      "reference": {
+        "design": {
+          "motor": "S",
+          "count": 1,
+          "radius": 90,
+          "pct": 74,
+          "aux": "P"
+        },
+        "utility": 0.6358549206376544,
+        "screens": [
+          {
+            "load": 87.17699999999999,
+            "resources": [
+              5,
+              8,
+              8
+            ],
+            "amps": 5.7456219006344655,
+            "total": 39.24482190063447,
+            "voltage": 11.552043904897397,
+            "speedFactor": 1.2095605049134408,
+            "failures": [],
+            "reserve": 0.44444444444444464,
+            "economy": 0.34563153838227056,
+            "utility": 0.6419634401511232
+          },
+          {
+            "load": 113.392,
+            "resources": [
+              5,
+              8,
+              8
+            ],
+            "amps": 8.296965867869268,
+            "total": 46.12216586786926,
+            "voltage": 11.342805258548731,
+            "speedFactor": 1.1454356870193576,
+            "failures": [],
+            "reserve": 0.44444444444444464,
+            "economy": 0.31876691351025965,
+            "utility": 0.6352472839331205
+          },
+          {
+            "load": 108.842,
+            "resources": [
+              5,
+              8,
+              8
+            ],
+            "amps": 7.839249878775733,
+            "total": 51.13284987877573,
+            "voltage": 11.074986292552996,
+            "speedFactor": 1.1225527773207418,
+            "failures": [],
+            "reserve": 0.44444444444444464,
+            "economy": 0.2991939290926562,
+            "utility": 0.6303540378287196
+          }
+        ]
+      },
+      "feasible": 59,
+      "midpoint": {
+        "motor": "S",
+        "count": 1,
+        "radius": 90,
+        "pct": 74,
+        "aux": "P"
+      },
+      "midpointScore": 1.0,
+      "midpointPass": true
+    },
+    "c58": {
+      "cases": [
+        "c58"
+      ],
+      "reference": {
+        "design": {
+          "motor": "S",
+          "count": 2,
+          "radius": 20,
+          "pct": 46,
+          "aux": "P"
+        },
+        "utility": 0.700349303491005,
+        "screens": [
+          {
+            "load": 12.414,
+            "resources": [
+              8,
+              12,
+              11
+            ],
+            "amps": 21.11000300762683,
+            "total": 77.58820601525366,
+            "voltage": 10.959169733946576,
+            "speedFactor": 1.5075126182058514,
+            "failures": [],
+            "reserve": 0.8571428571428572,
+            "economy": 0.4219293327063167,
+            "utility": 0.8054823331765791
+          },
+          {
+            "load": 17.229,
+            "resources": [
+              8,
+              12,
+              11
+            ],
+            "amps": 30.213380570399753,
+            "total": 102.21256114079951,
+            "voltage": 10.35656511444154,
+            "speedFactor": 1.1619855415698108,
+            "failures": [],
+            "reserve": 0.5929146286400164,
+            "economy": 0.3706285928614296,
+            "utility": 0.7001772682393632
+          },
+          {
+            "load": 16.898,
+            "resources": [
+              8,
+              12,
+              11
+            ],
+            "amps": 25.356152742491982,
+            "total": 97.20630548498397,
+            "voltage": 10.111203719382374,
+            "speedFactor": 1.0715169543006986,
+            "failures": [],
+            "reserve": 0.2860678172027944,
+            "economy": 0.3810582921443786,
+            "utility": 0.5953883090570726
+          }
+        ]
+      },
+      "feasible": 70,
+      "midpoint": {
+        "motor": "S",
+        "count": 2,
+        "radius": 20,
+        "pct": 46,
+        "aux": "P"
+      },
+      "midpointScore": 1.0,
+      "midpointPass": true
+    },
+    "c59": {
+      "cases": [
+        "c59"
+      ],
+      "reference": {
+        "design": {
+          "motor": "S",
+          "count": 1,
+          "radius": 90,
+          "pct": 76,
+          "aux": "E"
+        },
+        "utility": 0.7011370289888474,
+        "screens": [
+          {
+            "load": 74.381,
+            "resources": [
+              8,
+              10,
+              10
+            ],
+            "amps": 3.527342676439195,
+            "total": 19.990742676439194,
+            "voltage": 11.745467868872238,
+            "speedFactor": 1.2332774209711943,
+            "failures": [],
+            "reserve": 0.6666666666666665,
+            "economy": 0.3013651377097626,
+            "utility": 0.7086746177607739
+          },
+          {
+            "load": 112.783,
+            "resources": [
+              8,
+              10,
+              10
+            ],
+            "amps": 5.527871249868033,
+            "total": 27.58487124986803,
+            "voltage": 11.580045161604884,
+            "speedFactor": 1.184171031653765,
+            "failures": [],
+            "reserve": 0.6666666666666665,
+            "economy": 0.26413901725177813,
+            "utility": 0.6993680876462778
+          },
+          {
+            "load": 118.425,
+            "resources": [
+              8,
+              10,
+              10
+            ],
+            "amps": 5.626831416686394,
+            "total": 30.848631416686395,
+            "voltage": 11.462968515119472,
+            "speedFactor": 1.1698017889382333,
+            "failures": [],
+            "reserve": 0.6666666666666665,
+            "economy": 0.2481401929046292,
+            "utility": 0.6953683815594907
+          }
+        ]
+      },
+      "feasible": 104,
+      "midpoint": {
+        "motor": "S",
+        "count": 1,
+        "radius": 90,
+        "pct": 76,
+        "aux": "E"
+      },
+      "midpointScore": 1.0,
+      "midpointPass": true
+    },
+    "c60": {
+      "cases": [
+        "c60"
+      ],
+      "reference": {
+        "design": {
+          "motor": "L",
+          "count": 2,
+          "radius": 20,
+          "pct": 56,
+          "aux": "P"
+        },
+        "utility": 0.5447542925326706,
+        "screens": [
+          {
+            "load": 12.263,
+            "resources": [
+              12,
+              16,
+              13
+            ],
+            "amps": 19.402323952379966,
+            "total": 73.47564790475994,
+            "voltage": 11.150775809081575,
+            "speedFactor": 1.408180452801642,
+            "failures": [],
+            "reserve": 0.23529411764705888,
+            "economy": 0.2991316158846913,
+            "utility": 0.5571358451476435
+          },
+          {
+            "load": 17.628999999999998,
+            "resources": [
+              12,
+              16,
+              13
+            ],
+            "amps": 35.776296786698914,
+            "total": 110.57899357339784,
+            "voltage": 10.443766533944785,
+            "speedFactor": 1.2889564606261854,
+            "failures": [],
+            "reserve": 0.23529411764705888,
+            "economy": 0.22183297907502908,
+            "utility": 0.5378111859452279
+          },
+          {
+            "load": 17.729,
+            "resources": [
+              12,
+              16,
+              13
+            ],
+            "amps": 30.26412264918301,
+            "total": 107.69004529836602,
+            "voltage": 9.919482169858217,
+            "speedFactor": 1.071764314901267,
+            "failures": [],
+            "reserve": 0.23529411764705888,
+            "economy": 0.22785162131467862,
+            "utility": 0.5393158465051403
+          }
+        ]
+      },
+      "feasible": 18,
+      "midpoint": {
+        "motor": "L",
+        "count": 2,
+        "radius": 20,
+        "pct": 60,
+        "aux": "P"
+      },
+      "midpointScore": 0.9759991732761094,
+      "midpointPass": true
+    },
+    "c62": {
+      "cases": [
+        "c62"
+      ],
+      "reference": {
+        "design": {
+          "motor": "S",
+          "count": 1,
+          "radius": 90,
+          "pct": 72,
+          "aux": "E"
+        },
+        "utility": 0.6961708856236051,
+        "screens": [
+          {
+            "load": 79.708,
+            "resources": [
+              8,
+              10,
+              10
+            ],
+            "amps": 5.6698925648194685,
+            "total": 24.808192564819464,
+            "voltage": 11.684320711251186,
+            "speedFactor": 1.2597066308258675,
+            "failures": [],
+            "reserve": 0.6666666666666665,
+            "economy": 0.277750187276526,
+            "utility": 0.7027708801524648
+          },
+          {
+            "load": 118.936,
+            "resources": [
+              8,
+              10,
+              10
+            ],
+            "amps": 9.823474984982058,
+            "total": 34.001074984982054,
+            "voltage": 11.51778315413299,
+            "speedFactor": 1.1725624568103479,
+            "failures": [],
+            "reserve": 0.6666666666666665,
+            "economy": 0.2326870381580819,
+            "utility": 0.6915050928728538
+          },
+          {
+            "load": 106.504,
+            "resources": [
+              8,
+              10,
+              10
+            ],
+            "amps": 8.157996751305609,
+            "total": 31.77209675130561,
+            "voltage": 11.398293677304425,
+            "speedFactor": 1.1859463528801863,
+            "failures": [],
+            "reserve": 0.6666666666666665,
+            "economy": 0.24361340204865267,
+            "utility": 0.6942366838454965
+          }
+        ]
+      },
+      "feasible": 76,
+      "midpoint": {
+        "motor": "S",
+        "count": 1,
+        "radius": 90,
+        "pct": 72,
+        "aux": "E"
+      },
+      "midpointScore": 1.0,
+      "midpointPass": true
+    },
+    "c64": {
+      "cases": [
+        "c64"
+      ],
+      "reference": {
+        "design": {
+          "motor": "L",
+          "count": 1,
+          "radius": 20,
+          "pct": 62,
+          "aux": "E"
+        },
+        "utility": 0.7624270541852961,
+        "screens": [
+          {
+            "load": 43.4106,
+            "resources": [
+              10,
+              12,
+              11
+            ],
+            "amps": 14.428635988365404,
+            "total": 33.5416359883654,
+            "voltage": 11.547972788439195,
+            "speedFactor": 1.4319222263587175,
+            "failures": [],
+            "reserve": 1.0,
+            "economy": 0.3638067798730389,
+            "utility": 0.8409516949682597
+          },
+          {
+            "load": 70.7652,
+            "resources": [
+              10,
+              12,
+              11
+            ],
+            "amps": 28.08402902788105,
+            "total": 49.72242902788105,
+            "voltage": 11.217458467473403,
+            "speedFactor": 1.3401253090341616,
+            "failures": [],
+            "reserve": 0.6851713981412635,
+            "economy": 0.2963868088750571,
+            "utility": 0.7139066915682065
+          },
+          {
+            "load": 70.1226,
+            "resources": [
+              10,
+              12,
+              11
+            ],
+            "amps": 22.425988882634865,
+            "total": 47.48908888263486,
+            "voltage": 11.14908575649206,
+            "speedFactor": 1.1828569127257331,
+            "failures": [],
+            "reserve": 0.7314276509029325,
+            "economy": 0.30569239281358285,
+            "utility": 0.7324227760194222
+          }
+        ]
+      },
+      "feasible": 121,
+      "midpoint": {
+        "motor": "L",
+        "count": 1,
+        "radius": 20,
+        "pct": 62,
+        "aux": "E"
+      },
+      "midpointScore": 1.0,
+      "midpointPass": true
+    },
+    "c65": {
+      "cases": [
+        "c65"
+      ],
+      "reference": {
+        "design": {
+          "motor": "S",
+          "count": 1,
+          "radius": 501,
+          "pct": 46,
+          "aux": "P"
+        },
+        "utility": 0.7320140287963625,
+        "screens": [
+          {
+            "load": 6.3622,
+            "resources": [
+              5,
+              8,
+              8
+            ],
+            "amps": 18.97791414666201,
+            "total": 55.89591414666201,
+            "voltage": 11.257372474238863,
+            "speedFactor": 1.5540104231678586,
+            "failures": [],
+            "reserve": 1.0,
+            "economy": 0.4615957710545512,
+            "utility": 0.8653989427636378
+          },
+          {
+            "load": 9.641200000000001,
+            "resources": [
+              5,
+              8,
+              8
+            ],
+            "amps": 31.07119231188346,
+            "total": 74.15479231188347,
+            "voltage": 10.950464977972219,
+            "speedFactor": 1.1891202373935146,
+            "failures": [],
+            "reserve": 0.7564809495740583,
+            "economy": 0.41197925430123195,
+            "utility": 0.7677631459262284
+          },
+          {
+            "load": 9.5854,
+            "resources": [
+              5,
+              8,
+              8
+            ],
+            "amps": 32.80632709298113,
+            "total": 81.25332709298112,
+            "voltage": 10.406614130373931,
+            "speedFactor": 1.0462196844970388,
+            "failures": [],
+            "reserve": 0.18487873798815535,
+            "economy": 0.3926897576134667,
+            "utility": 0.5628799976992211
+          }
+        ]
+      },
+      "feasible": 77,
+      "midpoint": {
+        "motor": "S",
+        "count": 1,
+        "radius": 501,
+        "pct": 46,
+        "aux": "P"
+      },
+      "midpointScore": 1.0,
+      "midpointPass": true
+    }
+  },
+  "bestFixedMean": [
+    [
+      "S",
+      1,
+      0,
+      52,
+      "E"
+    ],
+    0.6062139061905847
+  ],
+  "mostFixedPass": [
+    [
+      "S",
+      1,
+      0,
+      52,
+      "E"
+    ],
+    26
+  ]
+}
