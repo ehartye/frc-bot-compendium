@@ -6,7 +6,9 @@
   <div id="load" role="status">Loading challenges…</div>
   <div id="game" hidden>
     <div class="switches">
-      <label>Challenge<select id="challenge"></select></label>
+      <label>Season<select id="season"><option value="">All seasons</option></select></label>
+      <label>Job<select id="job"></select></label>
+      <label>Challenge <span id="count" role="status"></span><select id="challenge"></select></label>
       <label>Search method<select id="method"></select></label>
       <a href="#results">Compare all methods ↓</a>
     </div>
@@ -30,6 +32,8 @@
     <section id="results">
       <h2>How often did search find the family?</h2>
       <p>A hit means at least one design carries the same mechanism tag as the held-out example. Other solutions can work.</p>
+      <label>Results by challenge set<select id="cohort"></select></label>
+      <p>Season and job filters only affect practice. Compatibility + variety uses earlier seasons from both sets to estimate confidence.</p>
       <div class="scroll" tabindex="0" role="region" aria-label="Results by method">
         <table>
           <thead><tr><th>Method</th><th>First</th><th>Top five</th><th>Families</th><th>Conflicts</th><th>Confidence</th><th>Brier ↓</th><th>Confident misses</th><th>Confident conflicts</th></tr></thead>
@@ -43,7 +47,7 @@
         <p>Each search starts with earlier robots doing the same job. Keyword uses BM25. Hybrid combines keyword and embedding ranks with an evidence bonus. Numeric fit adds average tolerance scores for dimensions and available observations. Piece fit adds the same comparison over all fields, including shape, material and orientation. Missing fields earn zero. These are similarity scores, without a physical feasibility test.</p>
         <p>Compatibility + variety subtracts one point per conflict and 0.2 per unknown from the sum of piece comparisons before averaging. A missing job family costs another 0.5. After the first pick, a new job family earns 0.5 if it has no more conflicts than the current leader before the bonus.</p>
         <p>The first four methods use the share of leads with any tag in common with the first pick as confidence. Compatibility + variety checks only job families. It groups challenges by agreement (at least 80% or below) and counts first-place hits in that group from earlier seasons. Adding one hit and one miss to each group keeps small samples from implying certainty. With no earlier cases, scoring uses a neutral 50% prior.</p>
-        <p>We refined the ranking on these ten tasks across five seasons. Testing it again on the same tasks cannot establish a general advantage. The archive and language model are modern. The cutoff applies to robot seasons. A winning record cannot establish why the robot won.</p>
+        <p>We refined the ranking on the original ten challenges (c01–c10). The added challenges share the same archive. Some use the same game or earlier designs, so results are related. The archive and language model are modern. The cutoff applies to robot seasons. A winning record cannot establish why the robot won.</p>
         <a href="report.json" download>Download public evidence and scores (includes answers)</a>
       </details>
       <h2>How close was the motor model?</h2>

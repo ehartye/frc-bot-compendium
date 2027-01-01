@@ -18,7 +18,7 @@ function add(root, tag, ...children) {
   return el;
 }
 
-function start({cases, mechanismTypes, summary, motorCheck}) {
+function start({cases, mechanismTypes, summary, cohorts, motorCheck}) {
   for (const trial of motorCheck.trials.filter(t => t.split === 'test')) {
     const row = add($('motor'), 'tr');
     for (const value of [trial.start_us / 1e6, trial.modeled, trial.corrected, trial.observed])
@@ -30,21 +30,58 @@ function start({cases, mechanismTypes, summary, motorCheck}) {
     test.passes + '/' + test.n + ' and the correction passed ' + test.corrected_passes + '/' + test.n +
     '. ' + motorCheck.limitation, ...links(motorCheck.sources));
   const challenge = $('challenge'), method = $('method'), choice = $('choice');
-  cases.forEach((c, i) => challenge.add(new Option([c.id, c.season, c.job, c.piece].filter(x => x !== 'none').join(' · '), i)));
-  for (const [key, name] of Object.entries(labels)) {
-    method.add(new Option(name, key));
-    const s = summary[key], tr = add($('summary'), 'tr');
-    tr.id = 'stat-' + key;
-    for (const value of [name, s.first+'/'+s.count, s.topFive+'/'+s.count, s.diversity.toFixed(1),
-      s.conflicts+'/'+s.count, pct(s.confidence), s.brier.toFixed(3),
-      s.high ? s.confidentMisses+'/'+s.high : '—', s.high ? s.confidentConflicts+'/'+s.high : '—']) add(tr, 'td', value);
+  const season = $('season'), job = $('job');
+  for (const year of [...new Set(cases.map(c => c.season))].sort()) season.add(new Option(year, year));
+
+  function filterChallenges() {
+    const previous = challenge.value;
+    challenge.replaceChildren();
+    cases.forEach((c, i) => {
+      if (season.value && String(c.season) !== season.value || job.value && c.job !== job.value) return;
+      const title = [c.id, c.season, pretty(c.job), c.piece].filter(x => x !== 'none').join(' · ');
+      challenge.add(new Option(title, i));
+    });
+    $('count').textContent = '(' + challenge.length + ' of ' + cases.length + ')';
+    if ([...challenge.options].some(o => o.value === previous)) challenge.value = previous;
+    else challenge.onchange();
   }
+  season.onchange = () => {
+    const previous = job.value;
+    const selection = cases.filter(c => !season.value || String(c.season) === season.value);
+    const jobs = [...new Set(selection.map(c => c.job))].sort();
+    job.replaceChildren(new Option('All jobs', ''));
+    for (const value of jobs) job.add(new Option(pretty(value), value));
+    if (jobs.includes(previous)) job.value = previous;
+    filterChallenges();
+  };
+  job.onchange = filterChallenges;
+  for (const [key, name] of Object.entries(labels)) method.add(new Option(name, key));
   method.value = 'piece';
-  const raw = cases.reduce((sum,{scores:{piece}}) =>
-    sum + (piece.agreement - Number(piece.rank === 1))**2, 0) / cases.length;
-  $('calibration').textContent = 'For the same Compatibility + variety picks, the Brier score was ' +
-    raw.toFixed(3) + ' using raw family agreement and ' + summary.piece.brier.toFixed(3) +
-    ' using earlier results. Lower scores mean smaller squared errors. The small groups make these estimates uncertain. They say nothing about whether a mechanism will work.';
+  const cohort = $('cohort');
+  const sets = {all: summary, ...cohorts};
+  for (const [key, title] of Object.entries({all: 'All challenges', original: 'Original', added: 'Added'})) {
+    if (sets[key]) cohort.add(new Option(title + ' (' + sets[key].piece.count + ')', key));
+  }
+  cohort.onchange = () => {
+    const stats = sets[cohort.value];
+    $('summary').replaceChildren();
+    for (const [key, name] of Object.entries(labels)) {
+      const s = stats[key], tr = add($('summary'), 'tr');
+      tr.id = 'stat-' + key;
+      tr.classList.toggle('active', key === method.value);
+      for (const value of [name, s.first+'/'+s.count, s.topFive+'/'+s.count, s.diversity.toFixed(1),
+        s.conflicts+'/'+s.count, pct(s.confidence), s.brier.toFixed(3),
+        s.high ? s.confidentMisses+'/'+s.high : '—', s.high ? s.confidentConflicts+'/'+s.high : '—']) add(tr, 'td', value);
+    }
+    const subset = cases.filter(c => cohort.value === 'all' ||
+      (Number(c.id.slice(1)) <= 10) === (cohort.value === 'original'));
+    const raw = subset.reduce((sum,{scores:{piece}}) =>
+      sum + (piece.agreement - Number(piece.rank === 1))**2, 0) / subset.length;
+    $('calibration').textContent = 'For the same Compatibility + variety picks, the Brier score was ' +
+      raw.toFixed(3) + ' using raw family agreement and ' + stats.piece.brier.toFixed(3) +
+      ' using earlier results. Lower scores mean smaller squared errors. The small groups make these estimates uncertain. They say nothing about whether a mechanism will work.';
+  };
+  cohort.onchange();
   choice.add(new Option('Choose a family…', ''));
   for (const type of mechanismTypes) choice.add(new Option(pretty(type), type));
   choice.onchange = () => { $('reveal').disabled = !choice.value; };
@@ -120,7 +157,7 @@ function start({cases, mechanismTypes, summary, motorCheck}) {
   };
   method.onchange = render;
   $('reveal').onclick = reveal;
-  render();
+  season.onchange();
   $('load').hidden = true;
   $('game').hidden = false;
 }

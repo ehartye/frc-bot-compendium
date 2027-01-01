@@ -25,6 +25,61 @@ CHALLENGES = [
     (2025, "intake", "algae", "Hold a large ball on a tool that also handles pipe."),
     (2026, "intake", "fuel", "Gather small foam balls and move them into storage."),
     (2026, "shooter", "fuel", "Launch a rapid sequence of small balls into the hub."),
+    (2017, "intake", "fuel", "Collect loose balls from the floor and carry them over the bumper."),
+    (2017, "intake", "gear", "Use the intake to lift a gear from the floor and retain it for the airship."),
+    (2017, "intake", "gear", "Draw a gear through a narrow front opening below a bin."),
+    (2018, "intake", "power-cube", "Secure a cube during travel after drawing it into the robot."),
+    (2018, "intake", "power-cube", "Free a jammed cube without ejecting it from the intake."),
+    (2018, "intake", "power-cube", "Bring a cube against the wall into the center of the robot for lifting."),
+    (2018, "intake", "power-cube", "Accept a hand-fed cube and hold it after both hands withdraw."),
+    (2025, "elevator", "algae", "Raise a large ball for scoring from a low pickup with limited frame height."),
+    (2019, "intake", "hatch-panel", "Center a hatch panel on its opening during pickup at the portal."),
+    (2019, "intake", "cargo", "Center a ball off the floor and limit force when the intake stalls."),
+    (2019, "elevator", "hatch-panel", "Position a panel at all three rocket levels and the cargo ship."),
+    (2019, "arm", "cargo", "Reach out to place cargo from a carriage without driving closer."),
+    (2019, "climber", "none", "Lift the robot onto a platform and clear the edge as it drives forward."),
+    (2019, "drive", "none", "Drive along the cargo ship while keeping the robot facing the ports."),
+    (2020, "intake", "power-cell", "Collect a line of balls off the floor without stopping between pickups."),
+    (2020, "intake", "power-cell", "Stop collecting automatically once the robot holds five balls."),
+    (2020, "shooter", "power-cell", "Send a stored volley of balls into the high goal before leaving the firing zone."),
+    (2020, "shooter", "power-cell", "Shoot balls at different ranges while controlling the exit angle."),
+    (2020, "climber", "none", "Engage the overhead switch bar with a detachable connection for the climb."),
+    (2022, "climber", "none", "Keep the robot attached at the corners while transferring between bars."),
+    (2022, "climber", "none", "Reach the next rung from a short stowed height with spring assistance."),
+    (2022, "climber", "none", "Lift the robot without tangling the line under repeated climb cycles."),
+    (2022, "drive", "none", "Drive through defense with traction across the full wheelbase."),
+    (2022, "intake", "cargo", "Pull cargo into the robot with a deployable pickup that tolerates impacts."),
+    (2023, "intake", "cube", "Center a cube before sending it through a tunnel."),
+    (2023, "intake", "cube", "Prevent a cube bouncing out when the robot hits it at speed."),
+    (2023, "arm", "cube", "Place a cube on a high shelf and fold the tool inside the frame."),
+    (2023, "arm", "cone", "Raise an upright cone and delay outward reach until clear of the bumper."),
+    (2023, "elevator", "cone", "Lift an upright cone to a high node from a compact starting height."),
+    (2024, "elevator", "note", "Move a ring to different heights for both amp and trap scoring."),
+    (2024, "arm", "note", "Turn the ring path downward to deposit a note from above."),
+    (2024, "shooter", "note", "Launch a ring into the speaker with deliberate spin."),
+    (2024, "shooter", "note", "Fire a ring forward but allow reverse feeding for trap scoring."),
+    (2024, "climber", "none", "Level the suspended robot when one side lifts faster on the chain."),
+    (2024, "climber", "none", "Hang from the chain alone or share it with a partner."),
+    (2025, "intake", "coral", "Accept pipe at mixed angles and turn it sideways before transfer."),
+    (2025, "intake", "coral", "Catch a pipe sliding down the station ramp without changing tool angle."),
+    (2025, "arm", "algae", "Reach up for a large ball while keeping the stowed mass low."),
+    (2025, "climber", "none", "Pull the robot up inside a swinging cage and steady the chain."),
+    (2026, "drive", "none", "Cross the bump without exposing drive motors to ground strikes."),
+    (2016, "intake", "boulder", "Hold a boulder in the intake opening between the bumpers as the robot crosses a defense."),
+    (2018, "drive", "none", "Drive quickly between zones and shift for pushing power near a cube pile."),
+    (2018, "arm", "power-cube", "Position the arm to reach a low cube in front of the robot from a high mounting point."),
+    (2019, "elevator", "cargo", "Raise cargo while controlling the wrist independently of the vertical motion."),
+    (2020, "drive", "none", "Drive an autonomous pickup path while compensating for errors in wheel distance."),
+    (2022, "turret", "cargo", "Track the hub through most of a turn without winding up the wiring."),
+    (2023, "drive", "none", "Align sideways at the grid and allow a damaged wheel assembly to swap quickly."),
+    (2023, "elevator", "cube", "Carry a cube above the top of the extended support frame for placement."),
+    (2024, "turret", "note", "Support the ring launcher on a compact mount and aim independently of chassis heading."),
+    (2025, "elevator", "coral", "Extend the vertical reach for high pipe placement without excessive flex."),
+    (2025, "drive", "none", "Support the lift frame at the wheel mounts while maneuvering around the reef."),
+    (2026, "turret", "fuel", "Aim at the hub through a full turn while protecting the moving cable path."),
+    (2026, "climber", "none", "Catch a tower rung and stow the climbing tool clear of the ball path."),
+    (2023, "intake", "cone", "Take a fallen cone from the floor by its base and center it for transfer."),
+    (2025, "arm", "coral", "Rotate the pipe tool into scoring position and retain the pipe until release."),
 ]
 LABELS = [
     ("2022-254/dual-intakes", "roller-contact"),
@@ -37,8 +92,65 @@ LABELS = [
     ("2025-1690/suction-cup", "vacuum-gripper"),
     ("2026-1114/intake-and-kicker-bar", "roller-contact"),
     ("2026-7769/shooter", "flywheel-launcher"),
+    ("2017-254/fuel-intake", "roller-contact"),
+    ("2017-1678/gear-pickup", "roller-contact"),
+    ("2017-3238/gear-intake", "belt-conveyor"),
+    ("2018-1678/cube-intake", "jaw-gripper"),
+    ("2018-1114/intake-controls", "roller-contact"),
+    ("2018-2590/cube-pickup", "roller-contact"),
+    ("2018-2791/hand-fed-cube-capture", "roller-contact"),
+    ("2025-1771/elevator", "continuous-elevator"),
+    ("2019-33/hatch-claws-and-slide", "jaw-gripper"),
+    ("2019-971/cargo-floor-intake", "roller-contact"),
+    ("2019-1114/cascade-elevator", "cascade-elevator"),
+    ("2019-254/elevator-and-arm", "articulated-arm"),
+    ("2019-5687/climb-sequence", "climbing-stilt"),
+    ("2019-3707/drivetrain", "swerve-drive"),
+    ("2020-7457/approach-and-pickup", "roller-contact"),
+    ("2020-4201/intake-controls", "roller-contact"),
+    ("2020-1540/shooter", "flywheel-launcher"),
+    ("2020-1678/shooter-hood", "flywheel-launcher"),
+    ("2020-3255/climber", "hook-engagement"),
+    ("2022-27/monkey-bar-climber", "jaw-gripper"),
+    ("2022-6328/climber", "telescoping-slide"),
+    ("2022-2910/climber", "winch"),
+    ("2022-2056/drive-train", "differential-drive"),
+    ("2022-1678/intake", "roller-contact"),
+    ("2023-1323/cube-intake", "roller-contact"),
+    ("2023-1690/intake", "roller-contact"),
+    ("2023-2046/arm", "articulated-arm"),
+    ("2023-2910/telescoping-arm", "pivoting-arm"),
+    ("2023-2468/cascade", "cascade-elevator"),
+    ("2024-3478/elevator", "guided-elevator"),
+    ("2024-2590/shoulder", "pivoting-arm"),
+    ("2024-3467/shooter", "flywheel-launcher"),
+    ("2024-1756/launcher", "flywheel-launcher"),
+    ("2024-1690/climb", "winch"),
+    ("2024-2056/after-buzzer-climber", "hook-engagement"),
+    ("2025-118/coral-intake", "belt-conveyor"),
+    ("2025-3683/gantry", "roller-contact"),
+    ("2025-2910/pivot", "pivoting-arm"),
+    ("2025-3005/climber", "hook-engagement"),
+    ("2026-27/swerve-chassis", "swerve-drive"),
+    ("2016-1690/boulder-rollers", "roller-contact"),
+    ("2018-2056/drivetrain", "differential-drive"),
+    ("2018-4911/cube-arm", "pivoting-arm"),
+    ("2019-1678/elevator-and-wrist", "guided-elevator"),
+    ("2020-4911/drive", "swerve-drive"),
+    ("2022-1706/turret", "rotary-turret"),
+    ("2023-111/maxswerve-base", "swerve-drive"),
+    ("2023-5940/angled-elevator", "guided-elevator"),
+    ("2024-2910/turret", "rotary-turret"),
+    ("2025-1796/elevator", "guided-elevator"),
+    ("2025-1323/drivetrain", "swerve-drive"),
+    ("2026-2056/turret", "rotary-turret"),
+    ("2026-6800/climber", "hook-engagement"),
+    ("2023-1577/floor-intake", "roller-contact"),
+    ("2025-1778/arm-and-manipulator", "pivoting-arm"),
 ]
-FUNCTION = {"intake": "acquire", "drive": "drive", "shooter": "deliver"}
+ORIGINAL = 10
+FUNCTION = {"intake": "acquire", "drive": "drive", "shooter": "deliver",
+            "climber": "endgame", "arm": "position", "elevator": "position", "turret": "position"}
 MODES = ("lexical", "hybrid", "physics", "pieceBaseline", "piece")
 
 
@@ -51,14 +163,24 @@ def brief(i, seasons):
         if "material" in physical:
             task["material"] = physical["material"]
         for field, number in physical["dimensions_mm"].items():
+            if field.endswith("_tolerance"):
+                continue  # Manufacturing variation is not a separate design target.
             task[field + "_mm"] = number
             tolerances[field + "_mm"] = 25
     if job == "drive":
         task["drive_m_s"], tolerances["drive_m_s"] = 4, 0.5
     if job == "shooter":
         task["cycle_s"], tolerances["cycle_s"] = 0.3, 0.1
+    if job == "climber":
+        task["climb_s"], tolerances["climb_s"] = 8, 2
+    if job == "arm":
+        task["travel_deg"], tolerances["travel_deg"] = 90, 15
+    if job == "elevator":
+        task["lift_m"], tolerances["lift_m"] = 1.2, 0.2
+    if job == "turret":
+        task["travel_deg"], tolerances["travel_deg"] = 360, 30
     if piece == "cone":
-        task["orientation"] = "upright"
+        task["orientation"] = "fallen" if "fallen cone" in question else "upright"
     return dict(id=f"c{i+1:02}", season=year, before=year, job=job, piece=piece,
                 constraint=question, task=task, tolerances=tolerances,
                 manual=seasons[year]["manual"]["url"])
@@ -201,7 +323,8 @@ def report():
         raise RuntimeError("Model changed during benchmark")
     for case, label in sorted(zip(cases, LABELS, strict=True), key=lambda pair: pair[0]["season"]):
         grade_case(case, label, seasons, robots, cases)
-    return dict(schema="historical-benchmark/v1", mechanismTypes=sorted(json.loads(
+    cohorts = dict(original=summarize(cases[:ORIGINAL]), added=summarize(cases[ORIGINAL:]))
+    return dict(schema="historical-benchmark/v1", cohorts=cohorts, mechanismTypes=sorted(json.loads(
         (compendium.ROOT / "data/mechanism-types.json").read_text(encoding="utf-8"))),
         model=semantic.MODEL, digest=digest, summary=summarize(cases), cases=cases, motorCheck=motor_check())
 
