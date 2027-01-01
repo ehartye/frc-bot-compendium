@@ -1,0 +1,116 @@
+const $ = id => document.getElementById(id);
+const labels = {lexical: 'Keyword', hybrid: 'Hybrid', physics: 'Hybrid + numeric fit', piece: 'Hybrid + piece fit'};
+const pretty = key => key.replaceAll(/[-_]/g, ' ');
+const pct = x => Math.round(100*x) + '%';
+const links = urls => urls.map((url, i) => {
+  const a = document.createElement('a');
+  a.href = url;
+  a.textContent = ' Source ' + (i + 1);
+  a.target = '_blank';
+  a.rel = 'noopener';
+  return a;
+});
+function add(root, tag, ...children) {
+  const el = document.createElement(tag);
+  el.append(...children);
+  root.append(el);
+  return el;
+}
+
+function start({cases, mechanismTypes, summary, motorCheck}) {
+  for (const trial of motorCheck.trials.filter(t => t.split === 'test')) {
+    const row = add($('motor'), 'tr');
+    for (const value of [trial.start_us / 1e6, trial.modeled, trial.corrected, trial.observed])
+      add(row, 'td', value.toFixed(2));
+  }
+  const test = motorCheck.summary.test;
+  $('motor-note').append('Mean absolute error changed from ' + test.mae.toFixed(2) + ' to ' +
+    test.corrected_mae.toFixed(2) + ' rad/s. Within ±' + motorCheck.tolerance + ' rad/s, the raw model passed ' +
+    test.passes + '/' + test.n + ' and the correction passed ' + test.corrected_passes + '/' + test.n +
+    '. ' + motorCheck.limitation, ...links(motorCheck.sources));
+  const challenge = $('challenge'), method = $('method'), choice = $('choice');
+  cases.forEach((c, i) => challenge.add(new Option([c.id, c.season, c.job, c.piece].filter(x => x !== 'none').join(' · '), i)));
+  for (const [key, name] of Object.entries(labels)) {
+    method.add(new Option(name, key));
+    const s = summary[key], tr = add($('summary'), 'tr');
+    tr.id = 'stat-' + key;
+    for (const value of [name, s.first+'/'+s.count, s.topFive+'/'+s.count, pct(s.confidence),
+      s.brier.toFixed(3), s.confidentMisses+'/'+s.high, s.confidentConflicts+'/'+s.high]) add(tr, 'td', value);
+  }
+  method.value = 'piece';
+  choice.add(new Option('Choose a family…', ''));
+  for (const type of mechanismTypes) choice.add(new Option(pretty(type), type));
+  choice.onchange = () => { $('reveal').disabled = !choice.value; };
+
+  function render() {
+    const c = cases[challenge.value], mode = method.value;
+    $('stamp').textContent = c.season + ' / ' + c.job;
+    $('question').textContent = c.constraint;
+    $('manual').href = c.manual;
+    $('targets').replaceChildren();
+    for (const [key, value] of Object.entries(c.task)) {
+      add($('targets'), 'dt', pretty(key));
+      add($('targets'), 'dd', String(value) + (key in c.tolerances ? ' ± ' + c.tolerances[key] : ''));
+    }
+    $('scope').textContent = c.eligible + ' tagged mechanisms before ' + c.before + '. Open a row to inspect its evidence.';
+    $('rows').replaceChildren();
+    c.rankings[mode].forEach((lead, index) => {
+      const row = add($('rows'), 'details');
+      const heading = add(row, 'summary', (index+1) + '. ' + lead.name + ' · ' + lead.id.split('/')[0]);
+      add(heading, 'span', lead.types.map(pretty).join(' / '));
+      for (const key of Object.keys(c.task)) {
+        const v = lead.comparisons[key];
+        add(row, 'p', pretty(key) + ' · ' + (v ? [v.actual].flat().join(' or ') +
+          ((v.within ?? v.score) ? ' · matches' : ' · conflicts') : 'unknown'), ...links(v?.sources || []));
+      }
+      add(row, 'p', 'Mechanism evidence', ...links(lead.sources));
+    });
+    const score = c.scores[mode];
+    $('warning').textContent = pct(score.confidence) + ' share a tag with the first design. ' +
+      (score.outside.length ? 'Check conflicts in ' + score.outside.map(pretty).join(', ') + '.' :
+        'No known conflict. Check missing values before choosing.');
+    for (const key of Object.keys(labels)) $('stat-'+key).classList.toggle('active', key === mode);
+    if (choice.disabled) reveal();
+  }
+
+  function reveal() {
+    const c = cases[challenge.value], result = c.outcome, rank = c.scores[method.value].rank;
+    const answer = $('answer');
+    choice.disabled = true;
+    $('reveal').hidden = true;
+    answer.replaceChildren();
+    add(answer, 'h3', result.types.includes(choice.value) ? 'Family match' : 'Different approach');
+    add(answer, 'p', result.id + ' used ' + result.types.map(pretty).join(', ') + '. ' +
+      (rank ? 'Search found it at rank ' + rank + '.' : 'No match in the first five.'));
+    add(answer, 'p', result.evidence, ...links(result.sources));
+    add(answer, 'p', 'Team record ' + result.record, ...links([result.recordSource]));
+    if (c.observedSeconds != null) {
+      add(answer, 'p', 'Median shot gap in video playback · prior prediction ' +
+        c.prediction.seconds.toFixed(3) + ' s, observed ' + c.observedSeconds.toFixed(3) +
+        ' s, absolute error ' + c.absoluteError.toFixed(3) + ' s. Video edits and feed timing can change this interval.');
+      for (const obs of c.observations) add(answer, 'p', obs.fact.text, ...links(obs.fact.sources));
+    } else add(answer, 'p', 'Performance unknown. No comparable observation scored.');
+    add(answer, 'p', 'What trial would separate your choice from the alternatives?');
+  }
+  challenge.onchange = () => {
+    choice.value = '';
+    choice.disabled = false;
+    $('reveal').hidden = false;
+    $('reveal').disabled = true;
+    $('answer').replaceChildren();
+    render();
+  };
+  method.onchange = render;
+  $('reveal').onclick = reveal;
+  render();
+  $('load').hidden = true;
+  $('game').hidden = false;
+}
+
+try {
+  const response = await fetch('./report.json');
+  if (!response.ok) throw Error(response.status);
+  start(await response.json());
+} catch {
+  $('load').textContent = 'Cannot load the benchmark. Check the site build and reload over HTTP.';
+}
