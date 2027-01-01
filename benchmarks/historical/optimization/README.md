@@ -31,7 +31,7 @@ at 25% minimum headroom. Economy rewards lower average budget use.
 | Attainment change, percentage points | Mean | 95% interval | Equal profile weights | Omit one reviewer | Higher / tied / lower tasks |
 |---|---:|---:|---:|---:|---:|
 | C − B, primary | −0.14 | −0.94 to +0.81 | −0.04 | −0.60 to +0.41 | 30 / 2 / 33 |
-| D − C | +0.12 | −0.53 to +0.77 | −0.002 | −0.17 to +0.77 | 26 / 8 / 31 |
+| D − C | +0.12 | −0.53 to +0.77 | −0.002 | −0.12 to +0.77 | 26 / 8 / 31 |
 | B − A | −0.82 | −1.69 to −0.19 | −0.99 | −1.07 to −0.43 | 31 / 1 / 33 |
 
 The B − A difference remained negative when dropping any one reviewer.
