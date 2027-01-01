@@ -20,6 +20,30 @@ def calculate(kind, **changes):
 
 
 class CandidateTest(unittest.TestCase):
+    def test_rigging_is_not_a_second_vote_for_guidance(self):
+        rows = [{"types": ["guided-elevator", "cascade-elevator"]},
+                {"types": ["guided-elevator", "continuous-elevator"]},
+                {"types": ["guided-elevator"]}]
+        self.assertEqual(fit.guidance_only(rows), 1)
+        self.assertEqual(fit.family_coverage("elevator", rows)["guided-elevator"], 3)
+        self.assertEqual(fit.families_for("elevator", rows[0]["types"]), {"cascade-elevator"})
+        self.assertEqual(fit.families_for("elevator", rows[1]["types"]), {"continuous-elevator"})
+
+    def test_earlier_pickups_keep_evidence_limits(self):
+        request = dict(schema="design-fit/v1", mechanism="intake", task=dict(contact="jaw-gripper"),
+                       before=2018, limit=1)
+        result = fit.report(request)
+        self.assertEqual(result["matches"][0]["id"], "2015-4488/container-pickup")
+        self.assertEqual(result["comparable"], 1)
+        suction = request | dict(task=dict(contact="vacuum-gripper"), before=2020, grades=["D"])
+        self.assertEqual(fit.report(suction)["family_examples"]["vacuum-gripper"]["id"],
+                         "2019-971/suction-pickup")
+        self.assertFalse(fit.report(suction | {"before": 2019})["matches"])
+        dims = next(p["physical"] for p in compendium.seasons()[2015]["pieces"] if p["id"] == "container")
+        self.assertEqual(dims["shape"], "bin")
+        self.assertAlmostEqual(dims["dimensions_mm"]["diameter"], 21.9 * 25.4)
+        self.assertAlmostEqual(dims["dimensions_mm"]["height"], 28.8 * 25.4)
+
     def test_projectile_energy_and_recovery(self):
         row = calculate("shooter")
         out = row["outputs"]

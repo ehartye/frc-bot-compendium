@@ -43,9 +43,11 @@ Python 3.14 or newer, standard library only.
 
 **[Replay a historical challenge](https://ehartye.github.io/frc-bot-compendium/workbench/historical/)**. Choose among 65 practice problems across ten seasons and seven jobs. Filter by season or job, inspect earlier designs and choose a family before revealing the cited evidence. Try c04 to see why a closer height still leaves a shape conflict, or c39 to compare elevator rigging. The separate tab never loads or saves projects.
 
-The [recommendation audit](benchmarks/historical/audit.md) traces seven confident misses and 41 conflicting first choices. Preserving each known field and resolving conflicts where possible reduced conflicting first choices to **40 of 65**. Family hits held at 45 first and 58 in five. Another 21 first choices had no comparable values. Two had partial matches and two matched all requested fields on geometry alone. Use earlier designs for ideas. Compare alternatives on the same loaded test before choosing.
+The [recommendation audit](benchmarks/historical/audit.md) found earlier examples for 205 of 258 requested family and task combinations, up from 188. Open **Earlier family counts and confidence** to find the 2015 closing jaws or the 2019 suction pickup, including conflicts. A guided lift can use different cable paths. Check the axis, source and loaded stage motion before choosing rigging. **Team reports outside the fit score** keeps specifications separate from observations.
 
-In a [fresh paired AI review](benchmarks/historical/README.md), assistance raised preliminary hits from 45 to 50 but confident misses rose from 2 of 26 to 8 of 40 high-confidence decisions. The Agent FRC briefs expose names, IDs, seasons, tags and sources. They omit the workbench fit warnings. The revised examples changed on only two tasks, neither a gain nor a loss. A single reviewer cannot isolate the effect of ranking.
+On the same 65 tasks, the cited family appeared **44 times first and 61 times in five**, previously 45 and 58. First choices now include 41 conflicts and 20 with every field unknown. Only four match any field without a conflict. No ranking establishes loaded performance.
+
+In a [three-stage AI review](benchmarks/historical/README.md#three-stage-review), preliminary hits went from 43 unaided to 52 with examples and 48 with warnings and extra references. Confident misses fell from 4 of 26 to 0 of 15 in the last step. The reviewer made fewer confident choices. Correcting bin dimensions after decisions changed 28 final briefs. Among the 37 unchanged tasks, hits were 28, 33 and 30. This single review cannot isolate the effect of warnings.
 
 **What did the robot actually do?** In **Research → Compare by**, choose a metric. Set **Value evidence** to **Observed** for a timed video interval or a reading from a robot log. Check what starts and ends the interval. **Reported result** shows outcomes described by a team. Keep **Command or setting**, **Estimate** and **Unverified** separate when deciding what to test. [Read the five labels](docs/workbench.md#read-the-evidence-for-a-number).
 
@@ -355,6 +357,7 @@ Use `discovery.py find` with `--kind` (mechanism or decision), `--season`, `--be
 | Physical shape | Allowed dimension names |
 |---|---|
 | `sphere` | `diameter`, `diameter_tolerance` |
+| `bin` | `diameter`, `height` |
 | `gear` | `outer_diameter`, `thickness` |
 | `box` | `height`, `length`, `width` |
 | `annulus` | `inner_diameter`, `outer_diameter`, `thickness` |

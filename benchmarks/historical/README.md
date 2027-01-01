@@ -8,31 +8,29 @@ The benchmark covers **65 challenges** from 2016–20 and 2022–26. Each uses a
 
 | Search order | First | In five | Families per five | First choices with conflicts | Brier ↓ |
 |---|---:|---:|---:|---:|---:|
-| Keyword | 36/65 | 48/65 | 1.54 | 47 | .2111 |
-| Hybrid | 36/65 | 47/65 | 1.55 | 46 | .2498 |
-| Hybrid + numeric fit | 34/65 | 47/65 | 1.58 | 46 | .2474 |
-| Previous piece fit | 37/65 | 47/65 | 1.49 | 47 | .2406 |
-| Earlier compatibility fit (`pieceV32`) | 45/65 | 58/65 | 2.58 | 41 | .2340 |
-| Current fit (`piece`) | 45/65 | 58/65 | 2.58 | 40 | .2340 |
+| Keyword | 36/65 | 51/65 | 1.65 | 47 | .2012 |
+| Hybrid | 36/65 | 49/65 | 1.65 | 46 | .2320 |
+| Hybrid + numeric fit | 35/65 | 50/65 | 1.66 | 46 | .2320 |
+| Previous piece fit | 37/65 | 50/65 | 1.55 | 47 | .2240 |
+| Earlier compatibility fit (`pieceV32`) | 44/65 | 61/65 | 2.83 | 42 | .2180 |
+| Current fit (`piece`) | 44/65 | 61/65 | 2.83 | 41 | .2125 |
 
-[Audit all 41 conflicts and seven confident review misses](audit.md). The current order improves two first choices without trading evidence for unknowns. All 65 cited-family ranks, diversity counts and confidence estimates held steady. Of the 65 current first choices, 40 conflict and 21 have no known values. Only two have partial matches without conflicts and two match the complete task on geometry alone. None establishes performance under load.
+All methods use the corrected archive. [Compare the preceding release and pilot](audit.md). The current rule changes the first leads in c04 and c56 while preserving every cited-family rank against the earlier compatibility method. Do not credit the ranking rule for the additional shortlist hits from archive changes.
 
-Against the previous piece order, the revised order gained eight first hits without losses. It gained 12 shortlist hits and lost one. In c39 the cited cascade elevator fell out of the five. Count each design once and average the number of distinct job families among five designs. A design may document multiple families. Count a first choice once if any category differs or a number falls outside tolerance. Missing values remain unknown.
-
-| Challenges | Previous first → revised | Previous in five → revised | Families per five | Conflicts |
+| Challenges | Previous piece first → current | Previous in five → current | Families per five | Conflicts |
 |---|---:|---:|---:|---:|
-| Original ten, c01–10 | 6 → 7 | 7 → 8 | 1.20 → 2.50 | 9 → 7 |
-| Added 55, c11–65 | 31 → 38 | 40 → 50 | 1.55 → 2.60 | 38 → 33 |
+| Original ten, c01–10 | 6 → 7 | 8 → 10 | 1.30 → 2.90 | 9 → 7 |
+| Added 55, c11–65 | 31 → 37 | 42 → 51 | 1.60 → 2.82 | 38 → 34 |
 
 **Coverage and dependence.** The 40 teams contribute 17 reference families across 25 intake, nine climber, eight drive, seven elevator, seven arm, six shooter and three turret cases. Six come from the shortened 2020 season (c25–29 and c55). Both piece orders matched five first and all six in five there. Three turret cases have only one job-specific family in the vocabulary.
 
-There are 50 distinct combinations of season, job, piece, task and tolerances, ignoring IDs and wording. The 38 distinct task and tolerance profiles repeat under different constraints. For example, c14–17 ask about retention, clearing a jam, wall pickup and hand feeding with the same cube geometry. Averaging hit rates within each profile and then giving the 38 profiles equal weight, first hits rise from 54.8% to 72.8% and shortlist hits from 72.4% to 90.0%. Shared teams, seasons and designs still limit independence.
+There are 50 distinct combinations of season, job, piece, task and tolerances, ignoring IDs and wording. The 38 distinct task and tolerance profiles repeat under different constraints. For example, c14–17 ask about retention, clearing a jam, wall pickup and hand feeding with the same cube geometry. Averaging hit rates within each profile and then giving the 38 profiles equal weight, first hits rise from 54.8% to 71.5% and shortlist hits from 80.3% to 94.2%. Shared teams, seasons and designs still limit independence.
 
 **How we selected cases.** We reviewed public archive passages for a cited job-related family, checked function, piece, season and team record, and required five earlier examples per method. Practice prompts describe a design problem. Some details are hypothetical, such as impact resistance in c34. The source supports the family, with no guarantee the robot met the full brief. A photo can establish visible hardware and code can show intended behavior without demonstrating performance. We froze the five ranking rules before expanding. After scoring 50 cases we added 15 to reach 50 distinct structured briefs. This curated retrospective sample cannot measure field success.
 
-**Experimental confidence.** Brier error averages the squared difference between confidence and a first-place family hit. Lower is better. The first four methods use the fraction of leads sharing any tag with the first. For both compatibility orders count only shared job families. On identical revised first choices, raw agreement scored .2431 and calibrated confidence scored .2340. Keyword scored lower still. The previous piece order had 41 estimates of at least 80%, with 13 misses and 29 conflicts. The revised order had none, so confident error rates cannot be compared.
+**Experimental confidence.** Brier error averages the squared difference between confidence and a first-place family hit. Lower is better. The first four methods use the fraction of leads sharing any tag with the first. For both compatibility orders count only shared job families. Current family agreement excludes a redundant guidance tag on mechanisms with specific rigging. Raw agreement scored .2209 and calibrated confidence scored .2125. Among 11 current estimates at least 80%, c31 and c39 missed. Four had a field conflict.
 
-For each case split agreement into at least four of five versus fewer. In that band use `(prior first hits + 1) / (prior cases + 2)` from strictly earlier seasons across both cohorts. Two cases lacked history and used .5 for scoring. All 250 original ranking positions reproduced. Added earlier seasons changed the original ten's revised Brier from .3091 in the [ten-only run](https://github.com/ehartye/frc-bot-compendium/tree/54e69b1/benchmarks/historical) to .2418. The report's `cohorts.original` and `cohorts.added` group scores after calibration.
+For each case split agreement into at least four of five versus fewer. In that band use `(prior first hits + 1) / (prior cases + 2)` from strictly earlier seasons across both cohorts. Four cases lacked history and used .5 for scoring. The original ten scored .2750 alone and .1437 with earlier seasons from both cohorts.
 
 **Performance check.** For shooters predict the median of prior tagged delivery mechanisms’ median observed video shot gaps. Compare with the median held-out playback gap. c02 predicted 0.474 s versus 0.240 s observed. c10 predicted 0.500 s versus 0.105 s. These intervals include feed timing and possible edits. They cannot establish recovery under load. The other 63 lack a scored comparison.
 
@@ -42,25 +40,25 @@ For each case split agreement into at least four of five versus fewer. In that b
 
 From a checkout of [Agent FRC](https://github.com/ehartye/agent-frc), run `node scripts/historical-benchmark.mjs /absolute/path/to/benchmarks/historical/report.json`. A facilitator holds the answers. Pass only the emitted briefs to reviewers. Submit one JSON line per round following the [runner contract](https://github.com/ehartye/agent-frc/blob/main/scripts/historical-benchmark.mjs). Commit to conceptual alternatives and a preliminary selection with confidence, risk and a test before opening assistance. Repeat with earlier evidence. Keep any transcripts in a temporary benchmark directory outside robot projects.
 
-**Earlier pilot.** One AI reviewer completed each pair in order. The first 50 outcomes became visible after both choices were locked and before the extra 15. We verified that both sets of briefs and choices for the first 50 stayed unchanged. This is a sequential demonstration with potential recall, archive familiarity and order effects.
+### Three-stage review
 
-| Stage | Unaided → assisted hits | Changed | Gained / lost | Brier ↓ | Misses at ≥80% confidence |
-|---|---:|---:|---:|---:|---:|
-| Conceptual shortlist | 60 → 61 | 49 | 1 / 0 | .070706 → .058211 | 5 → 4 |
-| Preliminary selection | 47 → 54 | 10 | 8 / 1 | .166271 → .157323 | 0 → 7 |
+One AI reviewer locked all 65 unaided responses, then all examples-only responses, then all responses with compatibility warnings and additional references before scoring. Each conceptual list contained three families with the preferred choice first. The last stage included off-list family examples on 13 tasks and team specifications on 13. The reviewer saw summaries without opening links. See [prior reviews](https://github.com/ehartye/frc-bot-compendium/tree/91e4e45/benchmarks/historical) for the different earlier protocols.
 
-Conceptual change includes reordering. Mean list length rose from 3.05 to 3.46, making coverage easier. The original ten stayed at eight hits at each stage. The added 55 rose from 52 to 53 conceptual and 39 to 46 preliminary hits. Within the last 15, coverage stayed at 14 and selections rose from 12 to 14. Preliminary Brier worsened on the first 50 (.179642 → .186984) even though it improved overall. These are reviewer estimates, separate from search confidence. A single reviewer cannot establish causal impact.
+| Stage | Hits | Brier ↓ | Confident choices (≥80%) | Confident misses |
+|---|---:|---:|---:|---:|
+| Conceptual | 60 → 61 → 61 | .06823 → .05846 → .06000 | 65 → 64 → 63 | 5 → 4 → 4 |
+| Preliminary | 43 → 52 → 48 | .18408 → .15795 → .16715 | 22 → 26 → 15 | 2 → 4 → 0 |
 
-### Fresh paired review
+Nine preliminary picks changed at the last step. Two became hits and six lost a hit. Of the seven original confident misses, only c39 recovered the cited family at the final step, at 45% confidence. Zero confident errors coincided with 11 fewer confident choices and lower overall accuracy than examples alone. The extra references, fixed order and single reviewer prevent a causal claim.
 
-One AI reviewer locked all unaided decisions before receiving examples, then locked the assisted decisions before scoring. Each conceptual list has three families. Both arms used the same 65 tasks. The reviewer estimated agreement with a cited family, using at least 90% for a near-direct implication and 80–89% for a strong match. Criteria were recorded after the unaided choices and before opening assistance.
+**Release correction.** After locking, [bin geometry](audit.md) changed zero unaided briefs, 20 examples-only briefs and 28 full briefs. Rescoring the same answers reproduced all scores because the labels stayed fixed. No fresh reviewer saw those revised inputs.
 
-| Stage | Hits | Changed | Gained / lost | Brier ↓ | At least 80% | Misses among those |
-|---|---:|---:|---:|---:|---:|---:|
-| Conceptual | 58 → 61 | 47 | 3 / 0 | .093683 → .057209 | 65 → 64 | 7 → 4 |
-| Preliminary | 45 → 50 | 11 | 7 / 2 | .185843 → .167255 | 26 → 40 | 2 → 8 |
+| Identical inputs in all three stages (37/65) | Hits | Brier ↓ | Confident choices | Confident misses |
+|---|---:|---:|---:|---:|
+| Conceptual | 35 → 36 → 36 | .05108 → .03030 → .03400 | 37 → 36 → 36 | 2 → 1 → 1 |
+| Preliminary | 28 → 33 → 30 | .16257 → .12274 → .14554 | 14 → 16 → 11 | 1 → 2 → 0 |
 
-Preliminary gains were c12, c41, c47, c49, c50, c58 and c65. Losses were c14 and c39. The runner shows only names, IDs, seasons, types and sources. It omits physical comparisons, coverage and warnings. The two updated example lists (c04 and c56) explain none of these gains or losses. All seven original confident errors repeated, six still confident. Different reviewers or choices, fixed order and prior familiarity can affect results. This exercise cannot establish whether the new workbench guidance helps students.
+This selected subset covers 56.9% of the tasks. It excludes every changed brief and cannot stand in for an independent trial.
 
 ## Reproduce
 

@@ -44,7 +44,7 @@ REVIEWABLE_METRICS = {
                  "extension-time", "hopper-capacity", "rotation-time", "trigger-delay",
                  "localization-error", "path-planning-time-saved", "pickup-position-allowance",
                  "roller-spec-rpm", "shot-rate", "spinup-time", "turret-speed"},
-    "reported": {"auto-time-saved", "brownouts-per-match-limit", "climb-success", "climb-time",
+    "reported": {"angle-travel", "lift-travel", "auto-time-saved", "brownouts-per-match-limit", "climb-success", "climb-time",
                  "cycle-time-saved", "deploy-time", "drive-speed", "extension-time", "feed-rate",
                  "feed-time", "joint-error-limit", "localization-error", "loop-runtime",
                  "pickups-per-match", "rotation-time", "scoring-success",
@@ -53,6 +53,7 @@ REVIEWABLE_METRICS = {
                  "trigger-delay", "vacuum-ready-time", "vision-rate", "zeroing-window-half-angle"},
 }
 DIMENSIONS = {
+    "bin": {"diameter", "height"},
     "sphere": {"diameter", "diameter_tolerance"},
     "gear": {"outer_diameter", "thickness"},
     "box": {"length", "width", "height"},

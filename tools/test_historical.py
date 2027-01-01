@@ -70,7 +70,10 @@ class Historical(unittest.TestCase):
                     self.assertLess(int(key[:4]), case["before"])
                 self.assertTrue(all(v["evidence"] == "observed" for v in case["observations"]))
             replay = task | {k: case[k] for k in ("prediction", "rankings", "eligible", "familyCoverage",
-                                                 "rigging", "alternatives", "comparable")}
+                                                 "rigging", "alternatives", "comparable", "references",
+                                                 "familyExamples")}
+            if task["job"] == "elevator":
+                replay["guidanceOnly"] = case["guidanceOnly"]
             h.grade_case(replay, h.LABELS[i], self.seasons, self.robots, self.cases)
             self.assertEqual(replay, case)
 
@@ -88,14 +91,35 @@ class Historical(unittest.TestCase):
             self.assertEqual(counts, case["familyCoverage"])
             self.assertEqual(set(case["rigging"]), {tag for tag in ("continuous-elevator", "cascade-elevator")
                                                   if counts.get(tag)})
-            for tag, row in case["rigging"].items():
+            self.assertEqual(set(case["familyExamples"]), {k for k, n in counts.items() if n})
+            self.assertEqual(case["rigging"], {k: r for k, r in case["familyExamples"].items()
+                                               if k in design_fit.RIGGING})
+            if job == "elevator":
+                self.assertEqual(case["guidanceOnly"], sum("guided-elevator" in e["type_ids"] and
+                    not set(e["type_ids"]).intersection(design_fit.RIGGING) for e in eligible.values()))
+            else:
+                self.assertNotIn("guidanceOnly", case)
+            for ref in case["references"]:
+                e = eligible[ref["id"]]
+                self.assertEqual(ref["season"], e["season"])
+                self.assertTrue(set(e["type_ids"]).intersection(counts))
+                facts = [claim for claim in e["claims"] if claim["part"] == "fact"]
+                self.assertTrue(any(tag.get("evidence") == "reported" and
+                    tag["id"].removesuffix("-min").removesuffix("-max") == ref["metric"] and
+                    all(facts[tag["fact"]][k] == ref[k] for k in ("value","unit","text","sources"))
+                    for tag in e["engineering"]["metrics"]))
+            for tag, row in case["familyExamples"].items():
+                self.assertEqual(row["season"], eligible[row["id"]]["season"])
+                self.assertEqual(set(row["comparisons"]) | set(row["missing"]), set(case["task"]))
+                self.assertEqual(set(row["outside"]), {k for k,v in row["comparisons"].items()
+                                                       if not v.get("within", v["score"])})
                 e = eligible[row["id"]]
                 self.assertIn(tag, e["type_ids"])
                 self.assertEqual(row["sources"], sorted({url for t in e["design_types"] if t["id"] == tag
                                                          for claim in t["evidence"] for url in claim["sources"]}))
         conflicts = [c["alternatives"] for c in self.cases if c["scores"]["piece"]["outside"]]
         self.assertEqual([sum(bool(c[k]) for c in conflicts)
-                          for k in ("fewer", "job", "jobWithMatch", "cleanWithMatch")], [13, 7, 0, 0])
+                          for k in ("fewer", "job", "jobWithMatch", "cleanWithMatch")], [12, 8, 0, 0])
 
     def test_shared_profiles(self):
         profiles = {}
@@ -108,8 +132,8 @@ class Historical(unittest.TestCase):
             return mean(mean(c["scores"][mode]["rank"] is not None for c in group)
                         for group in profiles.values())
 
-        self.assertEqual(round(balanced("piece"), 4), .8999)
-        self.assertEqual(round(balanced("pieceBaseline"), 4), .7240)
+        self.assertEqual(round(balanced("piece"), 4), .9415)
+        self.assertEqual(round(balanced("pieceBaseline"), 4), .8030)
 
     def test_motor_holdout(self):
         check = h.motor_check()
@@ -130,9 +154,9 @@ class Historical(unittest.TestCase):
     def test_paired_results(self):
         summary = h.summarize(self.cases)
         self.assertEqual(summary, self.report["summary"])
-        self.assertEqual([s["first"] for s in summary.values()], [36, 36, 34, 37, 45, 45])
-        self.assertEqual([s["topFive"] for s in summary.values()], [48, 47, 47, 47, 58, 58])
-        self.assertEqual(summary["piece"]["brier"], .2340)
+        self.assertEqual([s["first"] for s in summary.values()], [36, 36, 35, 37, 44, 44])
+        self.assertEqual([s["topFive"] for s in summary.values()], [51, 49, 50, 50, 61, 61])
+        self.assertEqual(summary["piece"]["brier"], .2125)
         self.assertEqual(sum("absoluteError" in c for c in self.cases), 2)
         for cohort, cases in (("original", self.cases[:10]), ("added", self.cases[10:])):
             self.assertEqual(h.summarize(cases), self.report["cohorts"][cohort])
@@ -145,28 +169,30 @@ class Historical(unittest.TestCase):
             self.assertEqual(score["calibration"]["samples"], len(prior))
             self.assertEqual(score["confidence"], (hits + 1) / (len(prior) + 2))
 
-    def test_phase_33_regression(self):
-        # Preserve every previous ranking, comparison, source and score from 2e5baec.
-        old = [[{("piece" if mode == "pieceV32" else mode): v for mode, v in c[k].items()
-                 if mode != "piece"} for k in ("rankings", "scores")] for c in self.cases]
-        self.assertEqual(hashlib.sha256(json.dumps(old, sort_keys=True).encode()).hexdigest(),
-                         "34c81abcd4bcf888c8897af1bddf1b4fd2aab50f987f8b11e54d7895c14c77e9")
-        self.assertEqual(self.report["summary"]["piece"]["conflicts"], 40)
+    def test_frozen_tasks_and_enriched_replay(self):
+        # Phase 34 tasks and labels persist. Re-indexing changes all six methods.
+        fixed = [[c[k] for k in ("id","season","job","task","tolerances","constraint","outcome")]
+                 for c in self.cases]
+        self.assertEqual(hashlib.sha256(json.dumps(fixed, sort_keys=True).encode()).hexdigest(),
+                         "8ac475eff00d0991df3631618412dbf0fe68cfaec2faebbdc891b4f77c8f7762")
+        replay = [[c["rankings"], c["scores"]] for c in self.cases]
+        self.assertEqual(hashlib.sha256(json.dumps(replay, sort_keys=True).encode()).hexdigest(),
+                         "6907c96e349fa880884705f1d1e162565c91b0cb82d8205738f1680d283e662a")
+        self.assertEqual(self.report["summary"]["piece"]["conflicts"], 41)
         for case in self.cases:
-            first, revised = (case["rankings"][m][0] for m in ("pieceV32", "piece"))
-            if first != revised:
+            current = case["rankings"]["piece"]
+            for row in current:
+                tags = set(row["recommendation"]["families"])
+                if tags.intersection(design_fit.RIGGING):
+                    self.assertNotIn("guided-elevator", tags)
+            first, revised = case["rankings"]["pieceV32"][0], current[0]
+            if first["id"] != revised["id"]:
                 self.assertLess(set(revised["outside"]), set(first["outside"]))
                 self.assertLessEqual(set(revised["missing"]), set(first["missing"]))
                 self.assertTrue(revised["recommendation"]["families"])
-            for key in ("rank", "diversity", "confidence"):
-                self.assertEqual(case["scores"]["piece"][key], case["scores"]["pieceV32"][key])
 
-    def test_phase_32_regression(self):
+    def test_original_ten_without_added_calibration(self):
         original = self.cases[:10]
-        # All 250 ordered IDs from 54e69b1. Replay confidence with only the old history.
-        rankings = [[[r["id"] for r in c["rankings"][m]] for m in h.MODES[:-1]] for c in original]
-        self.assertEqual(hashlib.sha256(json.dumps(rankings).encode()).hexdigest(),
-                         "bc626ce9367ab703ba4a00f4a40fbe784899ded438258583f82fcc01c0bc1bea")
         replay = []
         for i in range(10):
             case = original[i].copy()
@@ -174,21 +200,20 @@ class Historical(unittest.TestCase):
             replay.append(case)
         summary = h.summarize(replay)
         self.assertEqual([s["first"] for s in summary.values()], [7, 7, 6, 6, 7, 7])
-        self.assertEqual([s["topFive"] for s in summary.values()], [7]*4 + [8, 8])
+        self.assertEqual([s["topFive"] for s in summary.values()], [9, 8, 8, 8, 10, 10])
         self.assertEqual(sum("absoluteError" in c for c in replay), 2)
         self.assertEqual(summary["pieceBaseline"]["confidentMisses"], 2)
         self.assertEqual(summary["piece"]["conflicts"], 7)
-        self.assertEqual(summary["piece"]["diversity"], 2.5)
-        self.assertEqual(summary["piece"]["brier"], .3091)
+        self.assertEqual(summary["piece"]["diversity"], 2.9)
+        self.assertEqual(summary["piece"]["brier"], .275)
         raw = [(c["scores"]["piece"]["agreement"] - (c["scores"]["piece"]["rank"] == 1))**2
                for c in replay]
-        self.assertAlmostEqual(sum(raw) / len(raw), .268)
+        self.assertAlmostEqual(sum(raw) / len(raw), .204)
         overlap = 0
         for c in replay:
-            self.assertEqual(len({c["scores"][m]["rank"] is None for m in h.MODES[:-2]}), 1)
             overlap += len({r["id"] for r in c["rankings"]["lexical"]}
                            & {r["id"] for r in c["rankings"]["pieceBaseline"]})
-        self.assertEqual(overlap, 25)
+        self.assertEqual(overlap, 26)
 
     def test_calibration_excludes_current_and_future_outcomes(self):
         case = dict(before=2025)

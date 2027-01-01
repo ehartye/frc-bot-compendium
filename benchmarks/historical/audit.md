@@ -1,6 +1,37 @@
 # Recommendation audit
 
-Each [report](report.json) case includes the practice task, earlier robot IDs, field values and citations. Compare `pieceV32` (previous compatibility ranking) with `piece` (current). We used the same 65 cases, model digest, source pool, labels, exclusive cutoffs, confidence threshold and tolerances. All earlier rankings and scores reproduced. This audit uses the same cases that informed the change.
+## Phase 35 evidence and taxonomy
+
+Compare the [prior release](https://github.com/ehartye/frc-bot-compendium/tree/91e4e45/benchmarks/historical) with the [corrected report](report.json). The 65 tasks, thresholds, cited answers, model digest and exclusive robot-season cutoffs stayed fixed. Every search method reran on the updated archive. Earlier accounts can be retrospective. The pilot used the new evidence before a geometry correction.
+
+| Current method across snapshots | First / in five | Conflicting leads | All unknown | Conflict / unknown fields | Brier |
+|---|---:|---:|---:|---:|---:|
+| Phase 34 | 45 / 58 | 40 | 21 | 57 / 108 | .2340 |
+| Locked pilot | 42 / 61 | 33 | 28 | 42 / 124 | .2127 |
+| Corrected release | 44 / 61 | 41 | 20 | 57 / 108 | .2125 |
+
+In every snapshot just four first leads matched at least one field without a conflict. Two matched all requested fields on geometry alone. The pilot exchanged seven conflicts for unknowns. Its lower count did not improve fit. The previous leads stayed in the pilot five at positions 2, 2, 2, 2, 2, 4 and 2 for c12, c13, c14, c16, c17, c19 and c36. They finish at 2, 1, 1, 1, 1, 4 and 1 after the correction.
+
+### What changed in the evidence
+
+* [Team 4488’s reveal at 0:41](https://www.youtube.com/watch?v=VpZazV3wP1s&t=41s) documents closing jaws. Its existing playback lift interval is about 1.7 ± 0.2 s. The bin dimensions had only appeared in prose. [FIRST 2015 §2.3.2](https://firstfrc.blob.core.windows.net/frcarchive/2015/2015-game-manual.pdf#page=14) gives 21.9 in diameter and 28.8 in lidded height. Multiplying by 25.4 gives 556.26 and 731.52 mm. The bin label avoids assuming a uniform circular cross section. Material and combined mass stay out of physical fit. This correction changed 20 ordered shortlists and 28 warning briefs after the [review](README.md#three-stage-review).
+* A new [Team 971 mechanism](../../data/robots/2019/971.json) links its [suction controls](https://github.com/frc971/971-Robot-Code/blob/fce615bd7ce3134e532799449e22402f45492dcf/y2019/joystick_reader.cc), [vacuum interface](https://github.com/frc971/971-Robot-Code/blob/fce615bd7ce3134e532799449e22402f45492dcf/y2019/wpilib_interface.cc) and an existing account of unreliable cargo pickup. The calibration endpoints document sensor scaling only. The original binder link has previously failed. Grade D marks documentation. No new test or external URL was added.
+* Nine existing mechanisms gained cited tags. These include the jaws, 2015 Team 624 rollers, 2014 Teams 27 and 1023 and 2016 Team 1519 pivots, 2023 Team 254 and 2025 Teams 604 and 694 guided lifts, and [2023 Team 1323’s horizontal cascade](https://www.chiefdelphi.com/t/436042/4). The vertical belt loop does not settle stage sequencing. A swinging arm alone cannot establish two driven joints.
+* The archive now identifies 32 existing team angle or lift travel figures as reported. Thirteen challenges show earlier team specifications across 30 mechanisms, including climb times. Check limits, axes and observation conditions. A lateral extension, one-sided arc or best time cannot establish loaded vertical travel, total sweep or repeatability. Only observed performance enters historical fit.
+
+### Family coverage and ranking
+
+Across 258 task and job-family combinations, 205 have an eligible earlier example, up from 188. Count each represented family once per task before selecting five. New shortlist hits were c03 and c08 (vacuum) and c14 (jaws), each second. The 2019 suction mechanism cannot establish a cube seal. A bin jaw cannot establish covered cube retention. The c12 lead changed from a roller to jaws, moving the cited family to second. Other first-place hit statuses held.
+
+The earlier arm and climbing jaw gaps remain for c22 and c30. In c39, 39 of 44 guided examples have no specific rigging tag. The three cascade examples remain outside five but accessible through a cited family reference. Continuous ranks second in c18 and cascade third in c21. In the locked three-stage pilot only c39 recovered a correct answer from examples alone to the warning stage. The reviewer changed from guided at 80% to cascade at 45%. The other six final answers missed.
+
+Raw coverage retains overlapping tags. Current novelty and agreement omit a redundant guided tag where rigging is documented. No change to weights or the first-lead conflict check. With identical release evidence, earlier compatibility and current fit have the same cited-family ranks. Only c04 and c56 change first examples. Twelve of 41 conflicts have a lower-conflict candidate, eight within the job. None of those job alternatives preserves even one match. No conflict-free positive alternative exists. Current calibrated estimates missed c31 and c39 among 11 at or above 80%. These exploratory results measure historical family retrieval, separate from reviewer judgment and loaded suitability.
+
+## Phase 34 archive
+
+The remainder describes the [Phase 34 report](https://github.com/ehartye/frc-bot-compendium/blob/91e4e45/benchmarks/historical/report.json) before the new evidence.
+
+Each earlier case includes the practice task, earlier robot IDs, field values and citations. Compare `pieceV32` (previous compatibility ranking) with `piece` (current). We used the same 65 cases, model digest, source pool, labels, exclusive cutoffs, confidence threshold and tolerances. All earlier rankings and scores reproduced. This audit uses the same cases that informed the change.
 
 ## Seven confident preliminary misses
 

@@ -235,11 +235,26 @@ def improves_fit(lead, other):
             and set(other["missing"]) <= set(lead["missing"]))
 
 
+RIGGING = ("continuous-elevator", "cascade-elevator")
+
+
+def families_for(kind, types):
+    """Count a documented transmission once, without a second vote for its guides."""
+    families = FAMILIES[kind].intersection(types)
+    if kind == "elevator" and not families.isdisjoint(RIGGING):
+        families.discard("guided-elevator")
+    return families
+
+
+def guidance_only(rows):
+    return sum("guided-elevator" in families_for("elevator", row["types"]) for row in rows)
+
+
 def recommend(kind, rows, limit, *, legacy=False):
     """Select incrementally, keeping raw fit separate from ranking utility."""
     pool = []
     for row in rows:
-        families = sorted(FAMILIES[kind].intersection(row["types"]))
+        families = sorted(FAMILIES[kind].intersection(row["types"]) if legacy else families_for(kind, row["types"]))
         base = compatibility(row, row.get("relevance", 0))
         pool.append((row, families, base if families else base - .5))
     pool.sort(key=lambda item: (-item[2], item[0].get("grade", ""), item[0]["id"]))
@@ -304,11 +319,10 @@ def family_coverage(kind, rows):
     return {tag: sum(tag in r["types"] for r in rows) for tag in sorted(FAMILIES[kind])}
 
 
-def rigging(kind, rows):
-    if kind != "elevator":
-        return {}
+def family_examples(kind, rows):
+    """One reference per documented tag from the same pool, independent of shortlist novelty."""
     results = {}
-    for tag in ("continuous-elevator", "cascade-elevator"):
+    for tag in sorted(FAMILIES[kind]):
         candidates = [r for r in rows if tag in r["types"]]
         if candidates:
             best = recommend(kind, candidates, 1)[0]
@@ -317,12 +331,17 @@ def rigging(kind, rows):
     return results
 
 
+def rigging(kind, rows):
+    return {tag: row for tag, row in family_examples(kind, rows).items() if tag in RIGGING}
+
+
 def report(request):
     kind, task, grades, tolerances = validate(request)
     envelope = envelopes.envelope(kind, task, request["model"]) if "model" in request else None
     hits = list(search(kind, task, grades, tolerances, request.get("before", 10000),
                        evidence=request.get("evidence"), evidence_metrics=request.get("evidence_metrics", ())))
     coverage = family_coverage(kind, hits)
+    examples = family_examples(kind, hits)
     matches = recommend(kind, hits, request.get("limit", 5))
     gaps = []
     if not matches:
@@ -335,7 +354,8 @@ def report(request):
     if matches and all(row["outside"] for row in hits):
         gaps.append("All eligible examples conflict. Use them for ideas only and prototype the disputed fit.")
     if matches and kind == "elevator":
-        gaps.append("Guided travel alone cannot distinguish continuous from cascade rigging. "
+        gaps.append(f"{guidance_only(hits)} guided examples lack a specific rigging tag. "
+                    "Guided travel alone cannot distinguish continuous from cascade rigging. "
                     "Trace the cable path and compare stage motion on the same loaded stroke.")
     absent = [tag for tag, count in coverage.items() if not count]
     if absent:
@@ -346,6 +366,10 @@ def report(request):
     elif any(row["gaps"] for row in envelope["samples"]):
         gaps.append("Some sweep cases have gaps. Check individual samples.")
     return dict(schema=SCHEMA, request=request, mechanism=kind, matches=matches, envelope=envelope,
-                family_coverage=coverage, rigging=rigging(kind, hits), tests=[envelopes.TESTS[kind]], gaps=gaps,
+                comparable=sum(not row["outside"] for row in hits),
+                **({"guidance_only": guidance_only(hits)} if kind == "elevator" else {}),
+                family_coverage=coverage, family_examples=examples,
+                rigging={tag: row for tag, row in examples.items() if tag in RIGGING},
+                tests=[envelopes.TESTS[kind]], gaps=gaps,
                 caution="Similarity to nominal tasks only. Rates are not minimum checks. "
                         "Season specifications and calculated samples do not establish robot performance.")

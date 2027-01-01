@@ -49,7 +49,7 @@
       "read": "2026-12-28"
     },
     "s8": {
-      "title": "frc971/971-Robot-Code joystick_reader.cc (L498–506)",
+      "title": "Team 971 joystick_reader.cc · suction buttons, grab request and game piece mode",
       "url": "https://github.com/frc971/971-Robot-Code/blob/fce615bd7ce3134e532799449e22402f45492dcf/y2019/joystick_reader.cc",
       "publisher": "github.com",
       "read": "2026-12-29"
@@ -61,7 +61,7 @@
       "read": "2026-12-29"
     },
     "s10": {
-      "title": "frc971/971-Robot-Code wpilib_interface.cc (L72, 590–594, 612–616)",
+      "title": "Team 971 wpilib_interface.cc · intake, vacuum sensing and cup solenoids",
       "url": "https://github.com/frc971/971-Robot-Code/blob/fce615bd7ce3134e532799449e22402f45492dcf/y2019/wpilib_interface.cc",
       "publisher": "github.com",
       "read": "2026-12-29"
@@ -949,6 +949,65 @@
             "fact": 6
           }
         ]
+      }
+    },
+    {
+      "name": "Suction pickup",
+      "type": "vacuum cups with separate ball and hatch commands",
+      "does": [
+        "acquire",
+        "retain"
+      ],
+      "pieces": [
+        "cargo",
+        "hatch-panel"
+      ],
+      "serves": [
+        "hatch",
+        "cargo-score"
+      ],
+      "facts": [
+        {
+          "text": "The ball and hatch suction buttons request a grab. The interface reads a vacuum sensor and drives separate solenoids for the large and small cups.",
+          "basis": "team",
+          "src": [
+            "s8",
+            "s10"
+          ]
+        },
+        {
+          "text": "The team added a separate floor intake after the suction cup proved unreliable for cargo at the depot.",
+          "basis": "team",
+          "src": [
+            "s4"
+          ]
+        },
+        {
+          "text": "The interface scales the vacuum sensor signal from 0.5 to 2.1 V. These calibration endpoints give no measured holding force or seal time.",
+          "basis": "team",
+          "src": [
+            "s10"
+          ]
+        }
+      ],
+      "design_types": [
+        {
+          "id": "vacuum-gripper",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "engineering": {
+        "evidence": {
+          "grade": "D",
+          "facts": [
+            0,
+            1
+          ],
+          "reason": "The code documents the grip command. The team reports a pickup limitation without a success rate."
+        }
       }
     }
   ],
