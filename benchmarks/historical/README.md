@@ -40,6 +40,10 @@ For each case split agreement into at least four of five versus fewer. In that b
 
 From a checkout of [Agent FRC](https://github.com/ehartye/agent-frc), run `node scripts/historical-benchmark.mjs /absolute/path/to/benchmarks/historical/report.json`. A facilitator holds the answers. Pass only the emitted briefs to reviewers. Submit one JSON line per round following the [runner contract](https://github.com/ehartye/agent-frc/blob/main/scripts/historical-benchmark.mjs). Commit to conceptual alternatives and a preliminary selection with confidence, risk and a test before opening assistance. Repeat with earlier evidence. Keep any transcripts in a temporary benchmark directory outside robot projects.
 
+### Controlled review
+
+[Eight reviewers completed 520 judgments](controlled/) on the corrected evidence. Examples alone matched 104/130 first choices. Adding warnings and family counts matched 100/130, with ten confident misses versus eight. Both included the cited family in 128/130 three-choice lists. See the [frozen protocol](controlled/protocol.md) and [paired comparisons](controlled/#first-choice).
+
 ### Three-stage review
 
 One AI reviewer locked all 65 unaided responses, then all examples-only responses, then all responses with compatibility warnings and additional references before scoring. Each conceptual list contained three families with the preferred choice first. The last stage included off-list family examples on 13 tasks and team specifications on 13. The reviewer saw summaries without opening links. See [prior reviews](https://github.com/ehartye/frc-bot-compendium/tree/91e4e45/benchmarks/historical) for the different earlier protocols.
@@ -51,7 +55,7 @@ One AI reviewer locked all 65 unaided responses, then all examples-only response
 
 Nine preliminary picks changed at the last step. Two became hits and six lost a hit. Of the seven original confident misses, only c39 recovered the cited family at the final step, at 45% confidence. Zero confident errors coincided with 11 fewer confident choices and lower overall accuracy than examples alone. The extra references, fixed order and single reviewer prevent a causal claim.
 
-**Release correction.** After locking, [bin geometry](audit.md) changed zero unaided briefs, 20 examples-only briefs and 28 full briefs. Rescoring the same answers reproduced all scores because the labels stayed fixed. No fresh reviewer saw those revised inputs.
+**Release correction.** After locking, [bin geometry](audit.md) changed zero unaided briefs, 20 examples-only briefs and 28 full briefs. Rescoring the same answers reproduced all scores because the labels stayed fixed. No fresh reviewer saw those revised inputs during this pilot.
 
 | Identical inputs in all three stages (37/65) | Hits | Brier ↓ | Confident choices | Confident misses |
 |---|---:|---:|---:|---:|
