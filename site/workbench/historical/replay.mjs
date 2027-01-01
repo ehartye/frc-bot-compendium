@@ -129,7 +129,7 @@ function start({cases, mechanismTypes, summary, cohorts, motorCheck}) {
         'No prior cases in this agreement band. No estimate available. ') :
       pct(score.confidence) + ' share a tag with the first design. ';
     const gaps = fitGaps(c.task,c.rankings[mode][0].comparisons);
-    const warning = $('warning'), check = familyCheck(c.job,c.familyCoverage);
+    const warning = $('warning'), check = familyCheck(c.job,c.familyCoverage,c.guidanceOnly);
     $('check-link').textContent = 'Review first lead · ' + gapCount(gaps.outside.length,gaps.unknown.length) + ' ↓';
     warning.replaceChildren();
     add(warning,'strong',gaps.outside.length + gaps.unknown.length === Object.keys(c.task).length
@@ -144,7 +144,19 @@ function start({cases, mechanismTypes, summary, cohorts, motorCheck}) {
     const coverage = add(warning,'details');
     add(coverage,'summary','Earlier family counts and confidence');
     add(coverage,'p',check.counts);
+    for (const [type,example] of Object.entries(c.familyExamples)) {
+      if (type in c.rigging) continue;
+      add(coverage,'p',pretty(type) + ' · ' + example.id.split('/')[0] + ' · ' + example.name +
+        ' · ' + gapCount(example.outside.length,example.missing.length), ...links(example.sources));
+    }
     add(coverage,'p',basis + 'Several tags can describe one mechanism. Tag agreement cannot verify physical fit.');
+    if (c.references.length) {
+      const reports = add(warning,'details');
+      add(reports,'summary','Team reports outside the fit score (' + c.references.length + ')');
+      add(reports,'p','Check the axis, endpoints and load. These figures cannot fill a missing observation.');
+      for (const r of c.references)
+        add(reports,'p',pretty(r.id) + ' · ' + r.text, ...links(r.sources));
+    }
     for (const key of Object.keys(labels)) $('stat-'+key).classList.toggle('active', key === mode);
     if (choice.disabled) reveal();
   }

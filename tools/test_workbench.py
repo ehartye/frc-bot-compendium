@@ -536,12 +536,16 @@ class Workbench(unittest.TestCase):
             const hits=ranked(restore(request,db),db), families=db.families.elevator;
             console.log(JSON.stringify({
               counts:Object.fromEntries(families.map(t=>[t,hits.filter(h=>h.row.types.includes(t)).length])),
-              refs:Object.fromEntries(["cascade-elevator","continuous-elevator"].map(t=>
+              only:hits.filter(h=>h.recommendation.families.includes("guided-elevator")).length,
+              comparable:hits.filter(h=>!h.recommendation.conflicts).length,
+              refs:Object.fromEntries(families.map(t=>
                 [t,riggingExample(hits,t,families,request.task)?.row.id]))
             }));
         """)
         self.assertEqual(actual["counts"], result["family_coverage"])
-        self.assertEqual(actual["refs"], {k: v["id"] for k, v in result["rigging"].items()})
+        self.assertEqual(actual["only"], result["guidance_only"])
+        self.assertEqual(actual["comparable"], result["comparable"])
+        self.assertEqual(actual["refs"], {k: v["id"] for k, v in result["family_examples"].items()})
 
     def test_all_presets_match_design_fit(self):
         results = self.browser("""

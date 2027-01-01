@@ -333,7 +333,8 @@ function scopedFields(row,option,s,db) {
 
 function assess(match,row,families,count) {
   const conflicts = match.known-match.hits, unknowns = count-match.known;
-  const relevant = families.filter(t=>row.types.includes(t));
+  const rigged = row.types.some(t=>t==="continuous-elevator" || t==="cascade-elevator");
+  const relevant = families.filter(t=>row.types.includes(t) && !(rigged && t==="guided-elevator"));
   const score = match.score-(conflicts+.2*unknowns)/count-(relevant.length ? 0 : .5);
   return {score,conflicts,unknowns,families:relevant,novelty:0};
 }

@@ -215,6 +215,8 @@ def grade_case(case, label, seasons, robots, prior):
     for mode, leads in case["rankings"].items():
         hit = next((i for i, row in enumerate(leads, 1) if family in row["types"]), None)
         families = [design_fit.FAMILIES[case["job"]].intersection(r["types"]) for r in leads]
+        if mode == "piece":
+            families = [design_fit.families_for(case["job"], r["types"]) for r in leads]
         tags = families if mode in ("pieceV32", "piece") else [set(r["types"]) for r in leads]
         agreement = sum(bool(tags[0] & t) for t in tags) / len(tags)
         outside = [k for k, v in leads[0]["comparisons"].items() if not v.get("within", v["score"])]
@@ -264,6 +266,22 @@ def alternatives(kind, pool, lead):
                 cleanWithMatch=sum(not r["outside"] and bool(r["comparisons"]) for r in fewer))
 
 
+def reported_references(job, examples):
+    """Keep team statements and their original qualifiers separate from observed fit."""
+    if job not in {"elevator", "arm", "turret", "climber"}:
+        return []
+    mode, metric = next(iter(design_fit.METRICS[job].values()))
+    references = []
+    for e in examples:
+        if not design_fit.families_for(job, e["type_ids"]):
+            continue
+        for sample in motion.measurements(e, mode, evidence="reported").get(metric, []):
+            fact = sample["fact"]
+            references.append(dict(id=e["id"], season=e["season"], metric=metric,
+                                   **{k: fact[k] for k in ("text", "value", "unit", "sources")}))
+    return references
+
+
 def rank(case, db, index, seasons):
     query = dict(kind="mechanism", function=FUNCTION[case["job"]], text=case["constraint"], limit=sys.maxsize)
     lexical = list(discovery.find(db, **query))
@@ -294,13 +312,17 @@ def rank(case, db, index, seasons):
     case["rankings"]["pieceV32"] = design_fit.recommend(case["job"], pool, 5, legacy=True)
     case["rankings"]["piece"] = design_fit.recommend(case["job"], pool, 5)
     case["familyCoverage"] = design_fit.family_coverage(case["job"], pool)
+    if case["job"] == "elevator":
+        case["guidanceOnly"] = design_fit.guidance_only(pool)
     case["comparable"] = sum(not r["outside"] and bool(r["comparisons"]) for r in pool)
-    case["rigging"] = design_fit.rigging(case["job"], pool)
-    for tag, row in case["rigging"].items():
+    case["references"] = reported_references(case["job"], (e for e in hybrid if e["id"] in candidates))
+    case["familyExamples"] = design_fit.family_examples(case["job"], pool)
+    for tag, row in case["familyExamples"].items():
         e = next(e for e in hybrid if e["id"] == row["id"])
         row["name"] = e["name"]
         row["sources"] = sorted({u for t in e["design_types"] if t["id"] == tag
                                  for claim in t["evidence"] for u in claim["sources"]})
+    case["rigging"] = {tag: row for tag, row in case["familyExamples"].items() if tag in design_fit.RIGGING}
     case["alternatives"] = alternatives(case["job"], pool, case["rankings"]["piece"][0])
     case["prediction"] = None
     if case["job"] == "shooter":

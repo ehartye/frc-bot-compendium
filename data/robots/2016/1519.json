@@ -77,7 +77,7 @@
     },
     {
       "name": "Loaded pivot",
-      "type": "articulated ball carrier",
+      "type": "swinging ball carrier",
       "does": [
         "position"
       ],
@@ -85,7 +85,15 @@
         "boulder"
       ],
       "serves": [],
-      "design_types": [],
+      "design_types": [
+        {
+          "id": "pivoting-arm",
+          "facts": [
+            0,
+            1
+          ]
+        }
+      ],
       "facts": [
         {
           "text": "In this replay attempt the long arm visible in the team photo swings a ball toward the left tower. The robot has already cleared the gate.",

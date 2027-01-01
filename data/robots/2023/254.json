@@ -1077,7 +1077,16 @@
           "unit": "rpm"
         }
       ],
-      "design_types": [],
+      "design_types": [
+        {
+          "id": "guided-elevator",
+          "facts": [
+            0,
+            3,
+            5
+          ]
+        }
+      ],
       "engineering": {
         "evidence": {
           "grade": "C",
@@ -1090,7 +1099,8 @@
         "metrics": [
           {
             "id": "lift-travel",
-            "fact": 0
+            "fact": 0,
+            "evidence": "reported"
           },
           {
             "id": "extension-time",
@@ -1261,7 +1271,8 @@
         "metrics": [
           {
             "id": "lift-travel",
-            "fact": 1
+            "fact": 1,
+            "evidence": "reported"
           },
           {
             "id": "extension-time",

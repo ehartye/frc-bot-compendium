@@ -706,7 +706,8 @@ function results() {
   if (!f.metric) {
     const counts = Object.fromEntries(db.families[s.mechanism].map(type=>
       [type,matches.filter(hit=>hit.row.types.includes(type)).length]));
-    const check = familyCheck(s.mechanism,counts);
+    const check = familyCheck(s.mechanism,counts,
+      matches.filter(hit=>hit.recommendation.families.includes("guided-elevator")).length);
     const advice = el(root,"div",null,"sheet fit-advice");
     const clean = matches.find(hit=>!hit.recommendation.conflicts);
     if (!clean) el(advice,"strong","Research only. No filtered lead matches a field without a conflict.","outside");
@@ -715,18 +716,17 @@ function results() {
       title(advice,clean.row);
     }
     el(advice,"p",check.advice);
-    if (s.mechanism==="elevator") {
-      for (const type of ["cascade-elevator","continuous-elevator"]) {
-        const example = riggingExample(matches,type,db.families[s.mechanism],task);
-        if (!example) continue;
-        const {row,recommendation:r} = example;
-        const line = el(advice,"p",words(type)+" · "+r.conflicts+" conflicts · "+r.unknowns+" unknown · ");
-        link(line,row.season+" "+row.team+" "+row.name,"../"+row.season+"/"+row.team+"/#"+row.id.split("/")[1]);
-      }
-    }
     const coverage = el(advice,"details");
     el(coverage,"summary","Family counts across all filtered matches");
     el(coverage,"p",check.counts);
+    for (const type of Object.keys(counts)) {
+        const example = riggingExample(matches,type,db.families[s.mechanism],task);
+        if (!example) continue;
+        const {row,recommendation:r} = example;
+        const parent = ["cascade-elevator","continuous-elevator"].includes(type) ? advice : coverage;
+        const line = el(parent,"p",words(type)+" · "+r.conflicts+" conflicts · "+r.unknowns+" unknown · ");
+        link(line,row.season+" "+row.team+" "+row.name,"../"+row.season+"/"+row.team+"/#"+row.id.split("/")[1]);
+    }
   }
   if (matches.length) {
     el(root,"p",f.metric?.startsWith("cad-") ?

@@ -122,7 +122,14 @@
       "serves": [
         "stacked-set"
       ],
-      "design_types": [],
+      "design_types": [
+        {
+          "id": "roller-contact",
+          "facts": [
+            0
+          ]
+        }
+      ],
       "facts": [
         {
           "text": "The three-tote script closes the rollers, aligns right, then opens them to push the first container. It later waits for the elevator sensor before requesting the two-tote position. The dashboard file lists opposite signs for forward and reverse. Its scale is unspecified.",

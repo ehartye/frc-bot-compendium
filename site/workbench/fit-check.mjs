@@ -36,14 +36,16 @@ const counterTest = {
   shooter: "Compare two launch paths at the same feed rate. Measure spread and recovery time."
 };
 
-export function familyCheck(job, counts) {
+export function familyCheck(job, counts, guidanceOnly) {
   const entries = Object.entries(counts);
   const missing = entries.filter(([,n])=>!n).map(([type])=>type.replaceAll("-"," "));
   const caution = missing.length
     ? "No examples here for " + missing.join(", ") + ". Those designs may still work. "
     : "A family tag alone cannot establish fit. ";
   return {
-    advice: caution + counterTest[job],
+    advice: caution + (job==="elevator" && Number.isInteger(guidanceOnly)
+      ? "Of " + counts["guided-elevator"] + " guided examples, " + guidanceOnly +
+        " lack a cascade or continuous tag. Check which axis each source describes. " : "") + counterTest[job],
     counts: entries.map(([type,n])=>type.replaceAll("-"," ") + " (" + n + ")").join(" · ")
   };
 }
