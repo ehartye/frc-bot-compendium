@@ -36,7 +36,8 @@ def revision():
 
 
 def encode(inputs):
-    response = request("/api/embed", dict(model=MODEL, input=inputs, truncate=False))
+    # Pin the model context. Short server defaults reject longer public mechanisms.
+    response = request("/api/embed", dict(model=MODEL, input=inputs, truncate=False, options={"num_ctx": 8192}))
     vectors = response.get("embeddings", [])
     if len(vectors) != len(inputs):
         raise Unavailable("incomplete embedding batch")

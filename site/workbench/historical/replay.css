@@ -24,11 +24,16 @@
 .brief dt, .brief dd { margin: 0; border-bottom: 1px solid var(--line); padding: .35rem 0; }
 .brief dd { text-align: right; font: 500 .95rem/1.6 var(--mono); }
 .leads { background: white; color: var(--sheet-ink); }
-.leads a { color: var(--sheet-link); }
+.leads a { color: var(--sheet-link); white-space: nowrap; }
+.mobile-check { display: none; }
+@media(max-width: 800px) { .mobile-check { display: block; } }
 .leads details { border-top: 1px solid var(--sheet-line); padding: .8rem 0; }
 .replay summary { cursor: pointer; font-weight: 800; }
 .leads summary span { display: block; margin-left: 1.1rem; color: var(--sheet-soft); font-weight: 500; }
-#warning { background: #f1efff; padding: .85rem; border-radius: .5rem; margin-bottom: 0; }
+.leads summary .gaps { color: #96330b; font-size: .9rem; font-weight: 700; }
+#warning { background: #f1efff; padding: .85rem; border-radius: .5rem; margin-bottom: .85rem; }
+#warning p { margin: .45rem 0; }
+#warning details { margin-top: .6rem; padding-bottom: 0; }
 #results { margin: 3rem 0; }
 #results details + h2 { margin-top: 2rem; }
 .scroll { overflow: auto; }

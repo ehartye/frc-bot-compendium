@@ -1,11 +1,12 @@
 import {projectBrowser} from "./projects.mjs";
+import {fitGaps,nextCheck,familyCheck} from "./fit-check.mjs";
 import {same} from "./engineering.mjs";
 import {investigation,lessonRequest} from "./learn.mjs";
 import {choices,choiceName} from "./choices.mjs";
 import {journal} from "./journal.mjs";
 import {assembly} from "./assembly.mjs";
 import {notebook} from "./notebook.mjs";
-import {validate,searchTask,layouts} from "./state.mjs";
+import {validate,searchTask,layouts,riggingExample} from "./state.mjs";
 import {exampleBounds,factors,exampleProject,synthesis,descending,rejectionGroups} from "./project.mjs";
 import {guidance,outputs,explain} from "./help.mjs";
 import {describe,fields,goals,installTips,tolerance} from "./tips.mjs";
@@ -702,11 +703,36 @@ function results() {
       cite(el(item,"p",row.layout),row.sources);
     }
   }
+  if (!f.metric) {
+    const counts = Object.fromEntries(db.families[s.mechanism].map(type=>
+      [type,matches.filter(hit=>hit.row.types.includes(type)).length]));
+    const check = familyCheck(s.mechanism,counts);
+    const advice = el(root,"div",null,"sheet fit-advice");
+    const clean = matches.find(hit=>!hit.recommendation.conflicts);
+    if (!clean) el(advice,"strong","Research only. No filtered lead matches a field without a conflict.","outside");
+    else if (matches[0]!==clean) {
+      el(advice,"strong","The first pick has conflicts. Compare this alternative with "+clean.recommendation.unknowns+" unknown fields.");
+      title(advice,clean.row);
+    }
+    el(advice,"p",check.advice);
+    if (s.mechanism==="elevator") {
+      for (const type of ["cascade-elevator","continuous-elevator"]) {
+        const example = riggingExample(matches,type,db.families[s.mechanism],task);
+        if (!example) continue;
+        const {row,recommendation:r} = example;
+        const line = el(advice,"p",words(type)+" · "+r.conflicts+" conflicts · "+r.unknowns+" unknown · ");
+        link(line,row.season+" "+row.team+" "+row.name,"../"+row.season+"/"+row.team+"/#"+row.id.split("/")[1]);
+      }
+    }
+    const coverage = el(advice,"details");
+    el(coverage,"summary","Family counts across all filtered matches");
+    el(coverage,"p",check.counts);
+  }
   if (matches.length) {
     el(root,"p",f.metric?.startsWith("cad-") ?
       "Geometry leads only. Axis targets use one component and pose per reference. Inspect the frame and scale before checking physical fit." :
       f.metric ? "Near means within tolerance. More near values rank first, then smaller gaps. Bounds leave intermediate values unverified. Check load and video timing." :
-      "Similarity rewards matching categories and small differences. Ranges earn half credit. Ranking subtracts one point per conflict and 0.2 per unknown, divided by the field count. A missing job family costs 0.5. After the first pick, a new family earns 0.5 if it has no more conflicts than the current leader. Check fit before building.","muted");
+      "Ranges earn half credit. Base scores deduct one point per conflict and 0.2 per unknown before averaging, then 0.5 for no job family. A lead can move up by resolving conflicts without losing evidence or job coverage. Later picks get 0.5 for a new job family if they have no more conflicts than the remaining leader. A shared tag can hide different designs. Test two alternatives under the same load.","muted");
   }
   for (const hit of shown) {
     const row = hit.row;
@@ -738,7 +764,7 @@ function results() {
         if (more) card.append(more);
       }
     } else {
-      const keys = Object.keys(s.task);
+      const keys = Object.keys(task);
       el(card,"h3",(hit.score*100).toFixed(1)+"% similar · "+hit.known+"/"+keys.length+" known"+(hit.known < keys.length ? " · partial" : "")+(hit.option.piece ? " · "+hit.option.piece : ""));
       const bar = el(card,"meter");
       bar.value = hit.score;
@@ -747,6 +773,7 @@ function results() {
       el(card,"p","Rank score "+r.score.toFixed(2)+" · "+r.conflicts+" outside · "+r.unknowns+" unknown"+
         (r.novelty ? " · +0.5 for variety" : "")+
         (r.families.length ? " · "+r.families.join(" / ").replaceAll("-"," ") : " · −0.5 for no job family"));
+      el(card,"p",nextCheck(fitGaps(task,hit.details),label),r.conflicts ? "outside" : "");
       const list = el(card,"dl");
       for (const key of keys) {
         el(list,"dt",label(key)+" · "+display(task[key]));

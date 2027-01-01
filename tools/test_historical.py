@@ -69,9 +69,33 @@ class Historical(unittest.TestCase):
                 for key in case["prediction"]["examples"]:
                     self.assertLess(int(key[:4]), case["before"])
                 self.assertTrue(all(v["evidence"] == "observed" for v in case["observations"]))
-            replay = task | {k: case[k] for k in ("prediction", "rankings", "eligible")}
+            replay = task | {k: case[k] for k in ("prediction", "rankings", "eligible", "familyCoverage",
+                                                 "rigging", "alternatives", "comparable")}
             h.grade_case(replay, h.LABELS[i], self.seasons, self.robots, self.cases)
             self.assertEqual(replay, case)
+
+    def test_prior_evidence_and_tradeoffs(self):
+        examples = [e for robot in self.robots.values()
+                    for e in compendium.examples(robot, self.seasons[robot["season"]])
+                    if e["kind"] == "mechanism" and e["type_ids"] and e["engineering"].get("evidence")]
+        for case in self.cases:
+            job = case["job"]
+            eligible = {e["id"]: e for e in examples if e["season"] < case["before"]
+                        and h.FUNCTION[job] in e["functions"]}
+            self.assertEqual(len(eligible), case["eligible"])
+            counts = {tag: sum(tag in e["type_ids"] for e in eligible.values())
+                      for tag in design_fit.FAMILIES[job]}
+            self.assertEqual(counts, case["familyCoverage"])
+            self.assertEqual(set(case["rigging"]), {tag for tag in ("continuous-elevator", "cascade-elevator")
+                                                  if counts.get(tag)})
+            for tag, row in case["rigging"].items():
+                e = eligible[row["id"]]
+                self.assertIn(tag, e["type_ids"])
+                self.assertEqual(row["sources"], sorted({url for t in e["design_types"] if t["id"] == tag
+                                                         for claim in t["evidence"] for url in claim["sources"]}))
+        conflicts = [c["alternatives"] for c in self.cases if c["scores"]["piece"]["outside"]]
+        self.assertEqual([sum(bool(c[k]) for c in conflicts)
+                          for k in ("fewer", "job", "jobWithMatch", "cleanWithMatch")], [13, 7, 0, 0])
 
     def test_shared_profiles(self):
         profiles = {}
@@ -106,8 +130,8 @@ class Historical(unittest.TestCase):
     def test_paired_results(self):
         summary = h.summarize(self.cases)
         self.assertEqual(summary, self.report["summary"])
-        self.assertEqual([s["first"] for s in summary.values()], [36, 36, 34, 37, 45])
-        self.assertEqual([s["topFive"] for s in summary.values()], [48, 47, 47, 47, 58])
+        self.assertEqual([s["first"] for s in summary.values()], [36, 36, 34, 37, 45, 45])
+        self.assertEqual([s["topFive"] for s in summary.values()], [48, 47, 47, 47, 58, 58])
         self.assertEqual(summary["piece"]["brier"], .2340)
         self.assertEqual(sum("absoluteError" in c for c in self.cases), 2)
         for cohort, cases in (("original", self.cases[:10]), ("added", self.cases[10:])):
@@ -121,10 +145,26 @@ class Historical(unittest.TestCase):
             self.assertEqual(score["calibration"]["samples"], len(prior))
             self.assertEqual(score["confidence"], (hits + 1) / (len(prior) + 2))
 
+    def test_phase_33_regression(self):
+        # Preserve every previous ranking, comparison, source and score from 2e5baec.
+        old = [[{("piece" if mode == "pieceV32" else mode): v for mode, v in c[k].items()
+                 if mode != "piece"} for k in ("rankings", "scores")] for c in self.cases]
+        self.assertEqual(hashlib.sha256(json.dumps(old, sort_keys=True).encode()).hexdigest(),
+                         "34c81abcd4bcf888c8897af1bddf1b4fd2aab50f987f8b11e54d7895c14c77e9")
+        self.assertEqual(self.report["summary"]["piece"]["conflicts"], 40)
+        for case in self.cases:
+            first, revised = (case["rankings"][m][0] for m in ("pieceV32", "piece"))
+            if first != revised:
+                self.assertLess(set(revised["outside"]), set(first["outside"]))
+                self.assertLessEqual(set(revised["missing"]), set(first["missing"]))
+                self.assertTrue(revised["recommendation"]["families"])
+            for key in ("rank", "diversity", "confidence"):
+                self.assertEqual(case["scores"]["piece"][key], case["scores"]["pieceV32"][key])
+
     def test_phase_32_regression(self):
         original = self.cases[:10]
         # All 250 ordered IDs from 54e69b1. Replay confidence with only the old history.
-        rankings = [[[r["id"] for r in c["rankings"][m]] for m in h.MODES] for c in original]
+        rankings = [[[r["id"] for r in c["rankings"][m]] for m in h.MODES[:-1]] for c in original]
         self.assertEqual(hashlib.sha256(json.dumps(rankings).encode()).hexdigest(),
                          "bc626ce9367ab703ba4a00f4a40fbe784899ded438258583f82fcc01c0bc1bea")
         replay = []
@@ -133,8 +173,8 @@ class Historical(unittest.TestCase):
             h.grade_case(case, h.LABELS[i], self.seasons, self.robots, replay)
             replay.append(case)
         summary = h.summarize(replay)
-        self.assertEqual([s["first"] for s in summary.values()], [7, 7, 6, 6, 7])
-        self.assertEqual([s["topFive"] for s in summary.values()], [7]*4 + [8])
+        self.assertEqual([s["first"] for s in summary.values()], [7, 7, 6, 6, 7, 7])
+        self.assertEqual([s["topFive"] for s in summary.values()], [7]*4 + [8, 8])
         self.assertEqual(sum("absoluteError" in c for c in replay), 2)
         self.assertEqual(summary["pieceBaseline"]["confidentMisses"], 2)
         self.assertEqual(summary["piece"]["conflicts"], 7)
@@ -145,7 +185,7 @@ class Historical(unittest.TestCase):
         self.assertAlmostEqual(sum(raw) / len(raw), .268)
         overlap = 0
         for c in replay:
-            self.assertEqual(len({c["scores"][m]["rank"] is None for m in h.MODES[:-1]}), 1)
+            self.assertEqual(len({c["scores"][m]["rank"] is None for m in h.MODES[:-2]}), 1)
             overlap += len({r["id"] for r in c["rankings"]["lexical"]}
                            & {r["id"] for r in c["rankings"]["pieceBaseline"]})
         self.assertEqual(overlap, 25)

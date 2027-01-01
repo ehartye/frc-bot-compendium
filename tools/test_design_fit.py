@@ -126,6 +126,21 @@ class CatalogTest(unittest.TestCase):
                 self.assertTrue(lead["comparisons"]["distance_m"]["interval_only"])
                 self.assertAlmostEqual(lead["score"], (1+30/118.9+.5+.5+.3/1.3)/7)
 
+    def test_coverage_precedes_limit_and_preserves_filters(self):
+        q = dict(schema="design-fit/v1", mechanism="elevator", task=dict(shape="sphere"),
+                 before=2025, limit=1)
+        result = fit.report(q)
+        self.assertEqual(result["family_coverage"], fit.report(q | {"limit": 20})["family_coverage"])
+        self.assertTrue(result["rigging"])
+        self.assertTrue(any("rigging" in gap for gap in result["gaps"]))
+        for tag, row in result["rigging"].items():
+            self.assertIn(tag, row["types"])
+            self.assertLess(row["season"], 2025)
+        empty = fit.report(q | {"before": 2014})
+        self.assertFalse(any(empty["family_coverage"].values()))
+        self.assertFalse(empty["rigging"])
+        self.assertTrue(any("alternatives" in gap for gap in empty["gaps"]))
+
     def test_diversity_with_compatibility_guard(self):
         def row(key, family, score, outside=(), missing=()):
             return dict(id=key, types=[family], score=score, comparisons={"shape": {}, "mass_kg": {}},

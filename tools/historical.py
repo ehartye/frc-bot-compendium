@@ -151,7 +151,7 @@ LABELS = [
 ORIGINAL = 10
 FUNCTION = {"intake": "acquire", "drive": "drive", "shooter": "deliver",
             "climber": "endgame", "arm": "position", "elevator": "position", "turret": "position"}
-MODES = ("lexical", "hybrid", "physics", "pieceBaseline", "piece")
+MODES = ("lexical", "hybrid", "physics", "pieceBaseline", "pieceV32", "piece")
 
 
 def brief(i, seasons):
@@ -191,9 +191,9 @@ def observed(e):
             if not v["endpoint_or_bound"]]
 
 
-def calibrate(case, prior, agreement):
+def calibrate(case, prior, agreement, mode="piece"):
     band = "high" if agreement >= .8 else "low"
-    history = [c["scores"]["piece"] for c in prior if c["season"] < case["before"]]
+    history = [c["scores"][mode] for c in prior if c["season"] < case["before"]]
     peers = [s for s in history if s["calibration"]["band"] == band]
     hits = sum(s["rank"] == 1 for s in peers)
     return (hits + 1) / (len(peers) + 2), dict(samples=len(peers), hits=hits, band=band)
@@ -215,13 +215,13 @@ def grade_case(case, label, seasons, robots, prior):
     for mode, leads in case["rankings"].items():
         hit = next((i for i, row in enumerate(leads, 1) if family in row["types"]), None)
         families = [design_fit.FAMILIES[case["job"]].intersection(r["types"]) for r in leads]
-        tags = families if mode == "piece" else [set(r["types"]) for r in leads]
+        tags = families if mode in ("pieceV32", "piece") else [set(r["types"]) for r in leads]
         agreement = sum(bool(tags[0] & t) for t in tags) / len(tags)
         outside = [k for k, v in leads[0]["comparisons"].items() if not v.get("within", v["score"])]
         score = dict(rank=hit, confidence=agreement, agreement=agreement, outside=outside,
                      diversity=len(set.union(*families)))
-        if mode == "piece":
-            score["confidence"], score["calibration"] = calibrate(case, prior, agreement)
+        if mode in ("pieceV32", "piece"):
+            score["confidence"], score["calibration"] = calibrate(case, prior, agreement, mode)
         case["scores"][mode] = score
     if case["prediction"] and case["observations"]:
         actual = median(v["value_si_or_deg"] for v in case["observations"])
@@ -255,6 +255,15 @@ def fit(case, e, seasons):
     return max(rows, key=lambda row: row["score"])["comparisons"], max(rows, key=design_fit.compatibility)
 
 
+def alternatives(kind, pool, lead):
+    """Count lower conflict totals before truncation, separating missing evidence."""
+    fewer = [r for r in pool if len(r["outside"]) < len(lead["outside"])]
+    related = [r for r in fewer if design_fit.FAMILIES[kind].intersection(r["types"])]
+    return dict(fewer=len(fewer), job=len(related),
+                jobWithMatch=sum(len(r["comparisons"]) > len(r["outside"]) for r in related),
+                cleanWithMatch=sum(not r["outside"] and bool(r["comparisons"]) for r in fewer))
+
+
 def rank(case, db, index, seasons):
     query = dict(kind="mechanism", function=FUNCTION[case["job"]], text=case["constraint"], limit=sys.maxsize)
     lexical = list(discovery.find(db, **query))
@@ -280,9 +289,19 @@ def rank(case, db, index, seasons):
                     piece=option["piece"]))
     case["eligible"] = len(candidates)
     case["rankings"] = {"lexical": [candidates[e["id"]] for e in lexical if e["id"] in candidates][:5]}
-    for mode in MODES[1:-1]:
+    for mode in MODES[1:-2]:
         case["rankings"][mode] = sorted(candidates.values(), key=lambda r: (-r["weights"][mode], r["id"]))[:5]
+    case["rankings"]["pieceV32"] = design_fit.recommend(case["job"], pool, 5, legacy=True)
     case["rankings"]["piece"] = design_fit.recommend(case["job"], pool, 5)
+    case["familyCoverage"] = design_fit.family_coverage(case["job"], pool)
+    case["comparable"] = sum(not r["outside"] and bool(r["comparisons"]) for r in pool)
+    case["rigging"] = design_fit.rigging(case["job"], pool)
+    for tag, row in case["rigging"].items():
+        e = next(e for e in hybrid if e["id"] == row["id"])
+        row["name"] = e["name"]
+        row["sources"] = sorted({u for t in e["design_types"] if t["id"] == tag
+                                 for claim in t["evidence"] for u in claim["sources"]})
+    case["alternatives"] = alternatives(case["job"], pool, case["rankings"]["piece"][0])
     case["prediction"] = None
     if case["job"] == "shooter":
         gaps = [(e["id"], rows) for e in hybrid if e["id"] in candidates and (rows := observed(e))]
