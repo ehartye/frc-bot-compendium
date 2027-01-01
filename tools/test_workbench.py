@@ -502,6 +502,47 @@ class Workbench(unittest.TestCase):
             assert.equal(ranked(s,db).find(h=>h.row.id==="2018-3310/drive").status,"Endpoint near");
         """)
 
+    def test_first_pick_preserves_fields_and_family(self):
+        task = dict.fromkeys(("length_mm", "width_mm", "height_mm", "mass_kg"), 10)
+        samples, pool = [], []
+        for key, values, tag in [
+            ("lead", task | {"height_mm": 12}, "roller-contact"),
+            ("unknown", dict(length_mm=11, width_mm=11, mass_kg=11), "roller-contact"),
+            ("unrelated", task, "encoder-feedback"),
+            ("resolved", dict.fromkeys(task, 11), "jaw-gripper"),
+        ]:
+            option = dict(kind="intake", fields={k: dict(actual=v) for k, v in values.items()})
+            row = dict(id=key, grade="A", season=2020, types=[tag], tasks=[option])
+            samples.append(row)
+            data = design_fit.compare(task, {}, values)
+            pool.append(row | dict(score=sum(d["score"] for d in data.values())/len(task),
+                                   outside=[k for k in data if not data[k]["within"]],
+                                   missing=list(task.keys()-values.keys()), comparisons=data))
+        orders = self.browser("db.rows=" + json.dumps(samples) + "; const task=" + json.dumps(task) + """;
+            const state={scenario:{mechanism:"intake",task},filters:{}};
+            console.log(JSON.stringify([3,4].map(n=>
+              ranked(state,{...db,rows:db.rows.slice(0,n)}).map(h=>h.row.id))));
+        """)
+        for order, n, leader in zip(orders, (3, 4), ("lead", "resolved"), strict=True):
+            self.assertEqual(order, [r["id"] for r in design_fit.recommend("intake", pool[:n], n)])
+            self.assertEqual(order[0], leader)
+
+    def test_rigging_examples_precede_display_limit(self):
+        request = dict(schema="design-fit/v1", mechanism="elevator", task=dict(shape="sphere"),
+                       before=2025, limit=1)
+        result = design_fit.report(request)
+        actual = self.browser("const request=" + json.dumps(request) + """;
+            import {riggingExample} from "./site/workbench/state.mjs";
+            const hits=ranked(restore(request,db),db), families=db.families.elevator;
+            console.log(JSON.stringify({
+              counts:Object.fromEntries(families.map(t=>[t,hits.filter(h=>h.row.types.includes(t)).length])),
+              refs:Object.fromEntries(["cascade-elevator","continuous-elevator"].map(t=>
+                [t,riggingExample(hits,t,families,request.task)?.row.id]))
+            }));
+        """)
+        self.assertEqual(actual["counts"], result["family_coverage"])
+        self.assertEqual(actual["refs"], {k: v["id"] for k, v in result["rigging"].items()})
+
     def test_all_presets_match_design_fit(self):
         results = self.browser("""
             console.log(JSON.stringify(Object.values(db.presets).map(s =>

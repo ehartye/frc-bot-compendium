@@ -41,9 +41,11 @@ Python 3.14 or newer, standard library only.
 
 ## Engineering workbench
 
-**[Replay a historical challenge](https://ehartye.github.io/frc-bot-compendium/workbench/historical/)**. Choose among 65 practice problems across ten seasons and seven jobs. Filter by season or job, inspect earlier designs and choose a family before revealing the cited evidence. Try c04 for a shortlist gain or c39 for a loss. The separate tab never loads or saves projects.
+**[Replay a historical challenge](https://ehartye.github.io/frc-bot-compendium/workbench/historical/)**. Choose among 65 practice problems across ten seasons and seven jobs. Filter by season or job, inspect earlier designs and choose a family before revealing the cited evidence. Try c04 to see why a closer height still leaves a shape conflict, or c39 to compare elevator rigging. The separate tab never loads or saves projects.
 
-The revised order found the cited family in **58 of 65 shortlists**, up from 47. On the 55 added challenges alone it rose from 40 to 50. First choices still had 41 known conflicts. In a paired AI review, assisted preliminary hits rose from 47 to 54 while confident misses rose from zero to seven. Shared task profiles and one reviewer limit interpretation. See the [results and paired Agent FRC procedure](benchmarks/historical/README.md).
+The [recommendation audit](benchmarks/historical/audit.md) traces seven confident misses and 41 conflicting first choices. Preserving each known field and resolving conflicts where possible reduced conflicting first choices to **40 of 65**. Family hits held at 45 first and 58 in five. Another 21 first choices had no comparable values. Two had partial matches and two matched all requested fields on geometry alone. Use earlier designs for ideas. Compare alternatives on the same loaded test before choosing.
+
+In a [fresh paired AI review](benchmarks/historical/README.md), assistance raised preliminary hits from 45 to 50 but confident misses rose from 2 of 26 to 8 of 40 high-confidence decisions. The Agent FRC briefs expose names, IDs, seasons, tags and sources. They omit the workbench fit warnings. The revised examples changed on only two tasks, neither a gain nor a loss. A single reviewer cannot isolate the effect of ranking.
 
 **What did the robot actually do?** In **Research → Compare by**, choose a metric. Set **Value evidence** to **Observed** for a timed video interval or a reading from a robot log. Check what starts and ends the interval. **Reported result** shows outcomes described by a team. Keep **Command or setting**, **Estimate** and **Unverified** separate when deciding what to test. [Read the five labels](docs/workbench.md#read-the-evidence-for-a-number).
 
@@ -205,7 +207,7 @@ The evaluation command rebuilds an in-memory index for each cutoff in [the histo
 
 ### Optional semantic search
 
-Use Python 3.14 or newer and a running local Ollama with `nomic-embed-text:latest` already installed. The tools never pull a model. Rebuild after editing records or changing models. A failed build leaves your last index in place.
+Use Python 3.14 or newer and a running local Ollama with `nomic-embed-text:latest` already installed. Embedding requests specify an 8,192-token context and disable truncation to accommodate long examples. The tools never pull a model. Rebuild after editing records or changing models. A failed build leaves your last index in place.
 
 ```sh
 python tools/discovery.py build --semantic

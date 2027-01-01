@@ -229,7 +229,13 @@ def compatibility(row, relevance=0):
     return relevance + row["score"] - penalty
 
 
-def recommend(kind, rows, limit):
+def improves_fit(lead, other):
+    """Resolve a conflict without losing any known field or moving the mismatch."""
+    return (set(other["outside"]) < set(lead["outside"])
+            and set(other["missing"]) <= set(lead["missing"]))
+
+
+def recommend(kind, rows, limit, *, legacy=False):
     """Select incrementally, keeping raw fit separate from ranking utility."""
     pool = []
     for row in rows:
@@ -249,6 +255,10 @@ def recommend(kind, rows, limit):
             return base + .5 * novel, novel
 
         best = min(pool, key=lambda item: (-utility(item)[0], item[0].get("grade", ""), item[0]["id"]))
+        if not selected and not legacy and best[0]["outside"]:
+            lead, tags, _ = best
+            better = (item for item in pool if (item[1] or not tags) and improves_fit(lead, item[0]))
+            best = min(better, key=lambda item: len(item[0]["outside"]), default=best)
         row, families, base = best
         score, novelty = utility(best)
         reason = dict(families=families, conflicts=len(row["outside"]), unknowns=len(row["missing"]),
@@ -290,22 +300,52 @@ def search(kind, task, grades, tolerances, before, *, evidence=None, evidence_me
                 yield best
 
 
+def family_coverage(kind, rows):
+    return {tag: sum(tag in r["types"] for r in rows) for tag in sorted(FAMILIES[kind])}
+
+
+def rigging(kind, rows):
+    if kind != "elevator":
+        return {}
+    results = {}
+    for tag in ("continuous-elevator", "cascade-elevator"):
+        candidates = [r for r in rows if tag in r["types"]]
+        if candidates:
+            best = recommend(kind, candidates, 1)[0]
+            results[tag] = {k: best[k] for k in ("id", "season", "types", "piece", "comparisons",
+                                                  "outside", "missing", "sources")}
+    return results
+
+
 def report(request):
     kind, task, grades, tolerances = validate(request)
     envelope = envelopes.envelope(kind, task, request["model"]) if "model" in request else None
-    hits = search(kind, task, grades, tolerances, request.get("before", 10000),
-                  evidence=request.get("evidence"), evidence_metrics=request.get("evidence_metrics", ()))
+    hits = list(search(kind, task, grades, tolerances, request.get("before", 10000),
+                       evidence=request.get("evidence"), evidence_metrics=request.get("evidence_metrics", ())))
+    coverage = family_coverage(kind, hits)
     matches = recommend(kind, hits, request.get("limit", 5))
     gaps = []
     if not matches:
         gaps.append("No eligible historical example with a shared category or value within tolerance.")
     elif any(row["missing"] for row in matches):
         gaps.append("Incomplete historical evidence. Check missing fields and revision before transfer.")
+    if matches and matches[0]["outside"]:
+        gaps.append("First lead conflicts on " + ", ".join(matches[0]["outside"]) +
+                    ". Test those conditions against another design before choosing.")
+    if matches and all(row["outside"] for row in hits):
+        gaps.append("All eligible examples conflict. Use them for ideas only and prototype the disputed fit.")
+    if matches and kind == "elevator":
+        gaps.append("Guided travel alone cannot distinguish continuous from cascade rigging. "
+                    "Trace the cable path and compare stage motion on the same loaded stroke.")
+    absent = [tag for tag, count in coverage.items() if not count]
+    if absent:
+        gaps.append("No eligible examples for " + ", ".join(absent) +
+                    ". Keep plausible alternatives open and repeat the same test on each.")
     if envelope is None:
         gaps.append("No candidate model supplied.")
     elif any(row["gaps"] for row in envelope["samples"]):
         gaps.append("Some sweep cases have gaps. Check individual samples.")
     return dict(schema=SCHEMA, request=request, mechanism=kind, matches=matches, envelope=envelope,
-                tests=[envelopes.TESTS[kind]], gaps=gaps,
+                family_coverage=coverage, rigging=rigging(kind, hits), tests=[envelopes.TESTS[kind]], gaps=gaps,
                 caution="Similarity to nominal tasks only. Rates are not minimum checks. "
                         "Season specifications and calculated samples do not establish robot performance.")

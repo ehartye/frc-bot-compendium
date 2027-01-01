@@ -79,6 +79,12 @@ class SemanticSearch(unittest.TestCase):
         with patch.object(discovery, "hybrid", side_effect=inspect):
             self.assertTrue(list(discovery.historical(self.db, before=2022, text="floor")))
 
+    def test_context_does_not_depend_on_server_default(self):
+        with patch.object(semantic, "request", return_value={"embeddings": [[1]]}) as call:
+            semantic.encode(["sample"])
+        call.assert_called_once_with("/api/embed", dict(model=semantic.MODEL, input=["sample"],
+                                                        truncate=False, options={"num_ctx": 8192}))
+
     def test_stale_projection_and_invalid_embeddings(self):
         with patch.object(semantic, "revision", return_value="stub"), patch.object(
                 semantic, "request", return_value={"embeddings": [[1, 0]]}):
