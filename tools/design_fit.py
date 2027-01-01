@@ -14,6 +14,13 @@ TYPES = {
     "turret": {"rotary-turret"},
 }
 FUNCTIONS = {"intake": "acquire", "climber": "endgame"}
+# A new sensor or transmission on the same tool is not another handling strategy.
+FAMILIES = TYPES | {
+    "shooter": {"flywheel-launcher", "catapult"},
+    "intake": {"roller-contact", "jaw-gripper", "vacuum-gripper", "hook-and-loop-gripper", "belt-conveyor"},
+    "climber": {"hook-engagement", "winch", "climbing-stilt", "jaw-gripper", "telescoping-slide"},
+    "elevator": TYPES["elevator"] | {"telescoping-slide"},
+}
 TEXT = {"shape", "compliance", "material", "orientation", "contact"}
 NUMERIC = {"mass_kg", "distance_m", "rise_m", "throughput_per_s", "approach_m_s", "cycle_s",
            "drive_m_s", "travel_deg", "lift_m", "climb_s", "compression_mm", "opening_mm", "diameter_mm", "outer_diameter_mm", "inner_diameter_mm",
@@ -215,6 +222,43 @@ def matching_values(example, origin, metrics):
     return values
 
 
+def compatibility(row, relevance=0):
+    conflicts, unknowns = len(row["outside"]), len(row["missing"])
+    fields = len(row["comparisons"]) + unknowns
+    penalty = (conflicts + .2 * unknowns) / max(1, fields)
+    return relevance + row["score"] - penalty
+
+
+def recommend(kind, rows, limit):
+    """Select incrementally, keeping raw fit separate from ranking utility."""
+    pool = []
+    for row in rows:
+        families = sorted(FAMILIES[kind].intersection(row["types"]))
+        base = compatibility(row, row.get("relevance", 0))
+        pool.append((row, families, base if families else base - .5))
+    pool.sort(key=lambda item: (-item[2], item[0].get("grade", ""), item[0]["id"]))
+    seen, selected = set(), []
+    while pool and len(selected) < limit:
+        # Compare with the best remaining unboosted option even when all conflict.
+        budget = len(pool[0][0]["outside"])
+
+        def utility(item):
+            row, families, base = item
+            novel = int(bool(selected and len(row["outside"]) <= budget
+                             and not seen.issuperset(families)))
+            return base + .5 * novel, novel
+
+        best = min(pool, key=lambda item: (-utility(item)[0], item[0].get("grade", ""), item[0]["id"]))
+        row, families, base = best
+        score, novelty = utility(best)
+        reason = dict(families=families, conflicts=len(row["outside"]), unknowns=len(row["missing"]),
+                      score=score, novelty=novelty)
+        selected.append(row | {"recommendation": reason})
+        seen.update(families)
+        pool.remove(best)
+    return selected
+
+
 def search(kind, task, grades, tolerances, before, *, evidence=None, evidence_metrics=()):
     seasons = compendium.seasons()
     for robot in compendium.robots().values():
@@ -239,7 +283,8 @@ def search(kind, task, grades, tolerances, before, *, evidence=None, evidence_me
                        for p in pieces or [{}]]
             eligible = [row for row in options if len(row["comparisons"]) > len(row["outside"])]
             if eligible:
-                best = max(eligible, key=lambda row: row["score"])
+                best = max(eligible, key=compatibility)
+                best["types"] = e["type_ids"]
                 if evidence is not None:
                     best["value_evidence"] = values
                 yield best
@@ -250,7 +295,7 @@ def report(request):
     envelope = envelopes.envelope(kind, task, request["model"]) if "model" in request else None
     hits = search(kind, task, grades, tolerances, request.get("before", 10000),
                   evidence=request.get("evidence"), evidence_metrics=request.get("evidence_metrics", ()))
-    matches = sorted(hits, key=lambda row: (-row["score"], row["grade"], row["id"]))[:request.get("limit", 5)]
+    matches = recommend(kind, hits, request.get("limit", 5))
     gaps = []
     if not matches:
         gaps.append("No eligible historical example with a shared category or value within tolerance.")

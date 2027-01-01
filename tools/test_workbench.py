@@ -505,13 +505,18 @@ class Workbench(unittest.TestCase):
     def test_all_presets_match_design_fit(self):
         results = self.browser("""
             console.log(JSON.stringify(Object.values(db.presets).map(s =>
-              ranked(restore(s,db),db).slice(0,s.limit).map(h=>[h.row.id,h.score,h.known,h.option.piece]))));
+              ranked(restore(s,db),db).slice(0,s.limit).map(h=>
+                [h.row.id,h.score,h.known,h.option.piece,h.recommendation]))));
         """)
         for s, actual in zip(self.db["presets"].values(), results, strict=True):
             expected = design_fit.report(s)["matches"]
-            for row, (key, score, count, piece) in zip(expected, actual, strict=True):
+            for row, (key, score, count, piece, reason) in zip(expected, actual, strict=True):
                 self.assertEqual((key, count, piece), (row["id"], len(row["comparisons"]), row["piece"]))
                 self.assertAlmostEqual(score, row["score"])
+                self.assertAlmostEqual(reason["score"], row["recommendation"]["score"])
+                self.assertEqual(sorted(reason["families"]), row["recommendation"]["families"])
+                for field in ("conflicts", "unknowns", "novelty"):
+                    self.assertEqual(reason[field], row["recommendation"][field])
 
     def test_joint_geometry_and_safe_radius_conversion(self):
         self.browser("""

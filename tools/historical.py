@@ -39,7 +39,7 @@ LABELS = [
     ("2026-7769/shooter", "flywheel-launcher"),
 ]
 FUNCTION = {"intake": "acquire", "drive": "drive", "shooter": "deliver"}
-MODES = ("lexical", "hybrid", "physics", "piece")
+MODES = ("lexical", "hybrid", "physics", "pieceBaseline", "piece")
 
 
 def brief(i, seasons):
@@ -69,7 +69,15 @@ def observed(e):
             if not v["endpoint_or_bound"]]
 
 
-def grade_case(case, label, seasons, robots):
+def calibrate(case, prior, agreement):
+    band = "high" if agreement >= .8 else "low"
+    history = [c["scores"]["piece"] for c in prior if c["season"] < case["before"]]
+    peers = [s for s in history if s["calibration"]["band"] == band]
+    hits = sum(s["rank"] == 1 for s in peers)
+    return (hits + 1) / (len(peers) + 2), dict(samples=len(peers), hits=hits, band=band)
+
+
+def grade_case(case, label, seasons, robots, prior):
     key, family = label
     robot = robots[key.split("/")[0]]
     assert robot["season"] == case["before"]
@@ -84,9 +92,15 @@ def grade_case(case, label, seasons, robots):
     case["scores"] = {}
     for mode, leads in case["rankings"].items():
         hit = next((i for i, row in enumerate(leads, 1) if family in row["types"]), None)
-        confidence = sum(bool(set(leads[0]["types"]) & set(row["types"])) for row in leads) / 5
+        families = [design_fit.FAMILIES[case["job"]].intersection(r["types"]) for r in leads]
+        tags = families if mode == "piece" else [set(r["types"]) for r in leads]
+        agreement = sum(bool(tags[0] & t) for t in tags) / len(tags)
         outside = [k for k, v in leads[0]["comparisons"].items() if not v.get("within", v["score"])]
-        case["scores"][mode] = dict(rank=hit, confidence=confidence, outside=outside)
+        score = dict(rank=hit, confidence=agreement, agreement=agreement, outside=outside,
+                     diversity=len(set.union(*families)))
+        if mode == "piece":
+            score["confidence"], score["calibration"] = calibrate(case, prior, agreement)
+        case["scores"][mode] = score
     if case["prediction"] and case["observations"]:
         actual = median(v["value_si_or_deg"] for v in case["observations"])
         case["observedSeconds"] = actual
@@ -102,6 +116,8 @@ def summarize(cases):
             count=len(scores), first=sum(s["rank"] == 1 for s in scores),
             topFive=sum(s["rank"] is not None for s in scores),
             confidence=round(mean(s["confidence"] for s in scores), 4),
+            diversity=mean(s["diversity"] for s in scores),
+            conflicts=sum(bool(s["outside"]) for s in scores),
             brier=round(mean((s["confidence"] - (s["rank"] == 1))**2 for s in scores), 4),
             high=len(high), confidentMisses=sum(s["rank"] != 1 for s in high),
             confidentConflicts=sum(bool(s["outside"]) for s in high),
@@ -114,7 +130,7 @@ def fit(case, e, seasons):
     rows = [design_fit.candidate(case["job"], e, p, seasons[e["season"]], case["task"],
                                  case["tolerances"], grade, origin="observed")
             for p in e["pieces"] or [{}]]
-    return max(rows, key=lambda row: row["score"])["comparisons"]
+    return max(rows, key=lambda row: row["score"])["comparisons"], max(rows, key=design_fit.compatibility)
 
 
 def rank(case, db, index, seasons):
@@ -124,22 +140,27 @@ def rank(case, db, index, seasons):
     if not hybrid or hybrid[0]["match"]["mode"] != "hybrid":
         raise RuntimeError("Semantic search required. Rebuild the isolated embeddings.")
     candidates = {}
+    pool = []
     for e in hybrid:
         if not e["type_ids"] or not e["engineering"].get("evidence"):
             continue
         assert e["season"] < case["before"]
-        comparisons = fit(case, e, seasons)
+        comparisons, option = fit(case, e, seasons)
         scores = {"hybrid": e["match"]["score"]}
-        for mode, fields in [("physics", case["tolerances"]), ("piece", case["task"])]:
+        for mode, fields in [("physics", case["tolerances"]), ("pieceBaseline", case["task"])]:
             similarity = sum(comparisons[k]["score"] for k in fields if k in comparisons)
             scores[mode] = scores["hybrid"] + similarity / max(1, len(fields))
         sources = sorted({u for t in e["design_types"] for c in t["evidence"] for u in c["sources"]})
         candidates[e["id"]] = dict(id=e["id"], season=e["season"], types=e["type_ids"], name=e["name"],
                                    comparisons=comparisons, sources=sources, weights=scores)
+        pool.append(candidates[e["id"]] | dict(comparisons=option["comparisons"], score=option["score"],
+                    missing=option["missing"], outside=option["outside"], relevance=scores["hybrid"],
+                    piece=option["piece"]))
     case["eligible"] = len(candidates)
     case["rankings"] = {"lexical": [candidates[e["id"]] for e in lexical if e["id"] in candidates][:5]}
-    for mode in MODES[1:]:
+    for mode in MODES[1:-1]:
         case["rankings"][mode] = sorted(candidates.values(), key=lambda r: (-r["weights"][mode], r["id"]))[:5]
+    case["rankings"]["piece"] = design_fit.recommend(case["job"], pool, 5)
     case["prediction"] = None
     if case["job"] == "shooter":
         gaps = [(e["id"], rows) for e in hybrid if e["id"] in candidates and (rows := observed(e))]
@@ -178,8 +199,8 @@ def report():
                     rank(case, db, index, seasons)
     if semantic.revision() != digest:
         raise RuntimeError("Model changed during benchmark")
-    for case, label in zip(cases, LABELS, strict=True):
-        grade_case(case, label, seasons, robots)
+    for case, label in sorted(zip(cases, LABELS, strict=True), key=lambda pair: pair[0]["season"]):
+        grade_case(case, label, seasons, robots, cases)
     return dict(schema="historical-benchmark/v1", mechanismTypes=sorted(json.loads(
         (compendium.ROOT / "data/mechanism-types.json").read_text(encoding="utf-8"))),
         model=semantic.MODEL, digest=digest, summary=summarize(cases), cases=cases, motorCheck=motor_check())
