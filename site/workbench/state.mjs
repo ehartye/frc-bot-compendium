@@ -338,20 +338,46 @@ function assess(match,row,families,count) {
   return {score,conflicts,unknowns,families:relevant,novelty:0};
 }
 
-function recommend(pool,tie) {
+function firstPick(pool) {
+  const leader = pool[0];
+  let best = 0;
+  for (const [i,hit] of pool.entries()) {
+    if (hit.recommendation.conflicts >= pool[best].recommendation.conflicts) continue;
+    if (leader.recommendation.families.length && !hit.recommendation.families.length) continue;
+    // Preserve each known field and each match, even if other fields improve.
+    if (Object.keys(leader.details).every(key=>hit.details[key]) &&
+        Object.entries(hit.details).every(([key,d])=>d.within || leader.details[key]?.within===false)) best = i;
+  }
+  return best;
+}
+
+const tie = (a,b)=>a.row.grade.localeCompare(b.row.grade) || (a.row.id < b.row.id ? -1 : 1);
+const byScore = (a,b)=>b.recommendation.score-a.recommendation.score || tie(a,b);
+
+// Re-score only filtered matches so a shortlist variety bonus cannot select the rigging example.
+export function riggingExample(matches,type,families,task) {
+  const pool = matches.filter(hit=>hit.row.types.includes(type)).map(hit=>({
+    ...hit,recommendation:assess(hit,hit.row,families,Object.keys(task).length)
+  })).sort(byScore);
+  return pool[firstPick(pool)];
+}
+
+function recommend(pool) {
   const seen = new Set(), ordered = [];
   // The first remaining row is the leader before any variety bonus.
-  pool.sort((a,b)=>b.recommendation.score-a.recommendation.score || tie(a,b));
+  pool.sort(byScore);
   while (pool.length) {
-    let best = 0, score = -Infinity;
-    for (const [i,hit] of pool.entries()) {
-      const r = hit.recommendation;
-      r.novelty = Number(ordered.length>0 && r.conflicts<=pool[0].recommendation.conflicts &&
-        r.families.some(t=>!seen.has(t)));
-      const adjusted = r.score+.5*r.novelty;
-      if (adjusted>score || adjusted===score && tie(hit,pool[best])<0) {
-        best = i;
-        score = adjusted;
+    let best = ordered.length ? 0 : firstPick(pool), score = pool[best].recommendation.score;
+    if (ordered.length) {
+      for (const [i,hit] of pool.entries()) {
+        const r = hit.recommendation;
+        r.novelty = Number(r.conflicts<=pool[0].recommendation.conflicts &&
+          r.families.some(t=>!seen.has(t)));
+        const adjusted = r.score+.5*r.novelty;
+        if (adjusted>score || adjusted===score && tie(hit,pool[best])<0) {
+          best = i;
+          score = adjusted;
+        }
       }
     }
     const [hit] = pool.splice(best,1);
@@ -386,8 +412,7 @@ export function ranked({scenario:s,filters:f}, db) {
       if (best) results.push(best);
     }
   }
-  const tie = (a,b)=>a.row.grade.localeCompare(b.row.grade) || (a.row.id < b.row.id ? -1 : 1);
-  return f.metric ? results.sort((a,b)=>compareMetrics(a,b) || tie(a,b)) : recommend(results,tie);
+  return f.metric ? results.sort((a,b)=>compareMetrics(a,b) || tie(a,b)) : recommend(results);
 }
 
 export function bandCounts(c,band) {

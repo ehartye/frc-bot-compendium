@@ -1,8 +1,11 @@
+import {fitGaps, nextCheck, familyCheck} from '../fit-check.mjs';
 const $ = id => document.getElementById(id);
 const labels = {lexical: 'Keyword', hybrid: 'Hybrid', physics: 'Hybrid + numeric fit',
-  pieceBaseline: 'Hybrid + piece fit', piece: 'Compatibility + variety'};
+  pieceBaseline: 'Hybrid + piece fit', pieceV32: 'Compatibility + variety (prior)', piece: 'Compatibility + variety'};
 const pretty = key => key.replaceAll(/[-_]/g, ' ');
 const pct = x => Math.round(100*x) + '%';
+const gapCount = (conflicts,unknowns) =>
+  conflicts + (conflicts === 1 ? ' conflict' : ' conflicts') + ' · ' + unknowns + ' unknown';
 const links = urls => urls.map((url, i) => {
   const a = document.createElement('a');
   a.href = url;
@@ -64,17 +67,18 @@ function start({cases, mechanismTypes, summary, cohorts, motorCheck}) {
   }
   cohort.onchange = () => {
     const stats = sets[cohort.value];
+    const subset = cases.filter(c => cohort.value === 'all' ||
+      (Number(c.id.slice(1)) <= 10) === (cohort.value === 'original'));
     $('summary').replaceChildren();
     for (const [key, name] of Object.entries(labels)) {
       const s = stats[key], tr = add($('summary'), 'tr');
       tr.id = 'stat-' + key;
       tr.classList.toggle('active', key === method.value);
+      const partial = subset.filter(c => fitGaps(c.task,c.rankings[key][0].comparisons).unknown.length).length;
       for (const value of [name, s.first+'/'+s.count, s.topFive+'/'+s.count, s.diversity.toFixed(1),
-        s.conflicts+'/'+s.count, pct(s.confidence), s.brier.toFixed(3),
+        s.conflicts+'/'+s.count, partial+'/'+s.count, pct(s.confidence), s.brier.toFixed(3),
         s.high ? s.confidentMisses+'/'+s.high : '—', s.high ? s.confidentConflicts+'/'+s.high : '—']) add(tr, 'td', value);
     }
-    const subset = cases.filter(c => cohort.value === 'all' ||
-      (Number(c.id.slice(1)) <= 10) === (cohort.value === 'original'));
     const raw = subset.reduce((sum,{scores:{piece}}) =>
       sum + (piece.agreement - Number(piece.rank === 1))**2, 0) / subset.length;
     $('calibration').textContent = 'For the same Compatibility + variety picks, the Brier score was ' +
@@ -102,10 +106,13 @@ function start({cases, mechanismTypes, summary, cohorts, motorCheck}) {
       const row = add($('rows'), 'details');
       const heading = add(row, 'summary', (index+1) + '. ' + lead.name + ' · ' + lead.id.split('/')[0]);
       add(heading, 'span', lead.types.map(pretty).join(' / '));
-      if (mode === 'piece') {
+      const gaps = fitGaps(c.task,lead.comparisons);
+      if (gaps.outside.length || gaps.unknown.length)
+        add(heading,'span',gapCount(gaps.outside.length,gaps.unknown.length)).className = 'gaps';
+      if (mode === 'piece' || mode === 'pieceV32') {
         const r = lead.recommendation;
-        add(row, 'p', 'Rank score ' + r.score.toFixed(2) + ' · ' + r.conflicts + ' conflicts · ' +
-          r.unknowns + ' unknown' + (r.novelty ? ' · +0.5 for a new family' : r.families.length ? '' : ' · −0.5 for no job family'));
+        add(row, 'p', 'Rank score ' + r.score.toFixed(2) +
+          (r.novelty ? ' · +0.5 for a new family' : r.families.length ? '' : ' · −0.5 for no job family'));
       }
       for (const key of Object.keys(c.task)) {
         const v = lead.comparisons[key];
@@ -121,9 +128,23 @@ function start({cases, mechanismTypes, summary, cohorts, motorCheck}) {
         '/' + prior.samples + ' hits in earlier seasons with similar agreement). Verify physical fit separately. ' :
         'No prior cases in this agreement band. No estimate available. ') :
       pct(score.confidence) + ' share a tag with the first design. ';
-    $('warning').textContent = basis +
-      (score.outside.length ? 'Check conflicts in ' + score.outside.map(pretty).join(', ') + '.' :
-        'No known conflict. Check missing values before choosing.');
+    const gaps = fitGaps(c.task,c.rankings[mode][0].comparisons);
+    const warning = $('warning'), check = familyCheck(c.job,c.familyCoverage);
+    $('check-link').textContent = 'Review first lead · ' + gapCount(gaps.outside.length,gaps.unknown.length) + ' ↓';
+    warning.replaceChildren();
+    add(warning,'strong',gaps.outside.length + gaps.unknown.length === Object.keys(c.task).length
+      ? 'First lead · no matching field' : 'Check the first lead');
+    add(warning,'p',nextCheck(gaps,pretty));
+    if (c.comparable === 0) add(warning,'strong','Research only. No earlier lead matches even one field without a conflict.');
+    add(warning,'p',check.advice);
+    for (const [type,example] of Object.entries(c.rigging)) {
+      add(warning,'p',pretty(type) + ' · ' + example.id.split('/')[0] + ' · ' + example.name +
+        ' · ' + gapCount(example.outside.length,example.missing.length), ...links(example.sources));
+    }
+    const coverage = add(warning,'details');
+    add(coverage,'summary','Earlier family counts and confidence');
+    add(coverage,'p',check.counts);
+    add(coverage,'p',basis + 'Several tags can describe one mechanism. Tag agreement cannot verify physical fit.');
     for (const key of Object.keys(labels)) $('stat-'+key).classList.toggle('active', key === mode);
     if (choice.disabled) reveal();
   }
