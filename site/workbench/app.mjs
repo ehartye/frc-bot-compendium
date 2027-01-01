@@ -706,7 +706,7 @@ function results() {
     el(root,"p",f.metric?.startsWith("cad-") ?
       "Geometry leads only. Axis targets use one component and pose per reference. Inspect the frame and scale before checking physical fit." :
       f.metric ? "Near means within tolerance. More near values rank first, then smaller gaps. Bounds leave intermediate values unverified. Check load and video timing." :
-      "Similarity rewards matching categories and small differences. Unknowns score zero. Ranges earn half credit. A similar rate may still fall short.","muted");
+      "Similarity rewards matching categories and small differences. Ranges earn half credit. Ranking subtracts one point per conflict and 0.2 per unknown, divided by the field count. A missing job family costs 0.5. After the first pick, a new family earns 0.5 if it has no more conflicts than the current leader. Check fit before building.","muted");
   }
   for (const hit of shown) {
     const row = hit.row;
@@ -743,6 +743,10 @@ function results() {
       const bar = el(card,"meter");
       bar.value = hit.score;
       bar.setAttribute("aria-label","Task similarity");
+      const r = hit.recommendation;
+      el(card,"p","Rank score "+r.score.toFixed(2)+" · "+r.conflicts+" outside · "+r.unknowns+" unknown"+
+        (r.novelty ? " · +0.5 for variety" : "")+
+        (r.families.length ? " · "+r.families.join(" / ").replaceAll("-"," ") : " · −0.5 for no job family"));
       const list = el(card,"dl");
       for (const key of keys) {
         el(list,"dt",label(key)+" · "+display(task[key]));
