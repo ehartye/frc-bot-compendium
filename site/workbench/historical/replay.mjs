@@ -18,7 +18,7 @@ function add(root, tag, ...children) {
   return el;
 }
 
-function start({cases, mechanismTypes, summary, motorCheck}) {
+function start({cases, mechanismTypes, summary, cohorts, motorCheck}) {
   for (const trial of motorCheck.trials.filter(t => t.split === 'test')) {
     const row = add($('motor'), 'tr');
     for (const value of [trial.start_us / 1e6, trial.modeled, trial.corrected, trial.observed])
@@ -55,20 +55,33 @@ function start({cases, mechanismTypes, summary, motorCheck}) {
     filterChallenges();
   };
   job.onchange = filterChallenges;
-  for (const [key, name] of Object.entries(labels)) {
-    method.add(new Option(name, key));
-    const s = summary[key], tr = add($('summary'), 'tr');
-    tr.id = 'stat-' + key;
-    for (const value of [name, s.first+'/'+s.count, s.topFive+'/'+s.count, s.diversity.toFixed(1),
-      s.conflicts+'/'+s.count, pct(s.confidence), s.brier.toFixed(3),
-      s.high ? s.confidentMisses+'/'+s.high : '—', s.high ? s.confidentConflicts+'/'+s.high : '—']) add(tr, 'td', value);
-  }
+  for (const [key, name] of Object.entries(labels)) method.add(new Option(name, key));
   method.value = 'piece';
-  const raw = cases.reduce((sum,{scores:{piece}}) =>
-    sum + (piece.agreement - Number(piece.rank === 1))**2, 0) / cases.length;
-  $('calibration').textContent = 'For the same Compatibility + variety picks, the Brier score was ' +
-    raw.toFixed(3) + ' using raw family agreement and ' + summary.piece.brier.toFixed(3) +
-    ' using earlier results. Lower scores mean smaller squared errors. The small groups make these estimates uncertain. They say nothing about whether a mechanism will work.';
+  const cohort = $('cohort');
+  const sets = {all: summary, ...cohorts};
+  for (const [key, title] of Object.entries({all: 'All challenges', original: 'Original', added: 'Added'})) {
+    if (sets[key]) cohort.add(new Option(title + ' (' + sets[key].piece.count + ')', key));
+  }
+  cohort.onchange = () => {
+    const stats = sets[cohort.value];
+    $('summary').replaceChildren();
+    for (const [key, name] of Object.entries(labels)) {
+      const s = stats[key], tr = add($('summary'), 'tr');
+      tr.id = 'stat-' + key;
+      tr.classList.toggle('active', key === method.value);
+      for (const value of [name, s.first+'/'+s.count, s.topFive+'/'+s.count, s.diversity.toFixed(1),
+        s.conflicts+'/'+s.count, pct(s.confidence), s.brier.toFixed(3),
+        s.high ? s.confidentMisses+'/'+s.high : '—', s.high ? s.confidentConflicts+'/'+s.high : '—']) add(tr, 'td', value);
+    }
+    const subset = cases.filter(c => cohort.value === 'all' ||
+      (Number(c.id.slice(1)) <= 10) === (cohort.value === 'original'));
+    const raw = subset.reduce((sum,{scores:{piece}}) =>
+      sum + (piece.agreement - Number(piece.rank === 1))**2, 0) / subset.length;
+    $('calibration').textContent = 'For the same Compatibility + variety picks, the Brier score was ' +
+      raw.toFixed(3) + ' using raw family agreement and ' + stats.piece.brier.toFixed(3) +
+      ' using earlier results. Lower scores mean smaller squared errors. The small groups make these estimates uncertain. They say nothing about whether a mechanism will work.';
+  };
+  cohort.onchange();
   choice.add(new Option('Choose a family…', ''));
   for (const type of mechanismTypes) choice.add(new Option(pretty(type), type));
   choice.onchange = () => { $('reveal').disabled = !choice.value; };
