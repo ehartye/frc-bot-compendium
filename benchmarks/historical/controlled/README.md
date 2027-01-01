@@ -38,7 +38,7 @@ All lists had three distinct choices and ≥80% confidence. C versus B gained on
 
 ## Limits and checks
 
-All eight reviewers picked the same first family on 58 tasks. All 56 elevator choices were guided-elevator, missing the more specific labels on c18, c21 and c39. Exact vocabulary IDs get no synonym or parent-tag credit. The result measures agreement with a cited design among many plausible solutions. It cannot establish mechanical success, student benefit or a causal effect of warnings alone.
+The two reviewers assigned to each task and condition agreed on the first pick in 61/65 tasks for A, 63/65 for B, 63/65 for C and 64/65 for D (251/260 overall). Shared model biases can produce agreement even on wrong answers. All eight reviewers picked the same first family on 58 tasks. All 56 elevator choices were guided-elevator, missing the more specific labels on c18, c21 and c39. Exact vocabulary IDs get no synonym or parent-tag credit. The result measures agreement with a cited design among many plausible solutions. It cannot establish mechanical success, student benefit or a causal effect of warnings alone.
 
 First-choice totals ranged from 49 to 53 per reviewer out of 65. Omitting each reviewer in turn left C − B accuracy between −3.85 and −1.54 points. Weighting each physical profile equally as an exploratory check gave −2.92 points. Reviewers may share model knowledge and biases. Seeing mixed assistance in one packet permits transfer across tasks even with independent-brief instructions. Precedents satisfy each task's cutoff, though a later task can cite an earlier held-out design. Intervals describe this panel only.
 
