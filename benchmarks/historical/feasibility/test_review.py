@@ -2,6 +2,9 @@ import json
 import unittest
 from collections import Counter
 
+from unittest.mock import patch
+
+import replication
 import packets
 import score
 
@@ -42,6 +45,37 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(set(keys), {f"c{i:02}" for i in range(1, 66)})
         for column, labels in zip(zip(*keys.values()), ["XYZD", "PFU", "12", "1234", "PFU"]):
             self.assertEqual(set(column), set(labels))
+
+
+    def test_both_locks_and_scores(self):
+        for folder, analyze in ((packets.HERE, score.analyze), (replication.FULL, replication.analyze)):
+            self.assertEqual(analyze(), json.loads((folder / "scores.json").read_text()))
+
+    def test_negative_controls(self):
+        # Mutate validated decisions in memory only. All engineering fields
+        # should now miss. Force every historical choice outside its tag set.
+        data = packets.report()
+        rows = score.load(data)
+        outside = {c["id"]: next(i for i, t in enumerate(data["mechanismTypes"], 1)
+                                 if t not in c["outcome"]["types"]) for c in data["cases"]}
+        altered = []
+        for r, case, arm, answers, _, _, _ in rows:
+            pick, audit, risk, test, analog = answers
+            wrong = ["X" if pick == "D" else "D", "F" if audit == "P" else "P",
+                     str(3-int(risk)), str(5-int(test)), "F" if analog == "P" else "P"]
+            altered.append((r, case, arm, wrong, 80, outside[case], 79))
+        with patch.object(score, "load", return_value=altered):
+            result = score.analyze()
+        for arm in "ABCD":
+            self.assertEqual(result["screen"]["arms"][arm]["confidentErrors"], 130)
+            self.assertEqual(result["historical"]["arms"][arm]["hits"], 0)
+            self.assertEqual(result["historical"]["arms"][arm]["confidentErrors"], 0)
+            counts = result["components"]["arms"][arm]
+            self.assertEqual(counts["falseApproval"], 46)
+            self.assertEqual(counts["falseDeferral"], 84)
+            self.assertEqual(counts["unsupportedPass"], 96)
+            for field in ("audit", "risk", "test", "analog", "allFive", "unknownRecognized"):
+                self.assertEqual(counts[field], 0)
 
 
 if __name__ == "__main__":
