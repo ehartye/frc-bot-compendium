@@ -1,0 +1,317 @@
+{
+  "common": "Design for expected marginal alliance match points in playoffs with two average partners. Use only this simplified ruleset. Historical points and nominal dimensions follow FIRST manuals §§5–9, with staging, routes, defense, possession and scoring conditions simplified for this study. Ignore ranking points, human scoring and unlisted bonuses. Common model: 3v3 on 16.5 × 8.2 m carpet, 15 s auto (stay on own half including centerline), 135 s driver control including last 30 s for end tasks. Start home side near scoring area with one primary piece unless specified. Values auto/driver unless marked. Bumper defense allowed in transit only, no pinning, descore or contact in loading, scoring or end zones. Max perimeter 120 in excluding bumpers, start stowed inside it. Extension horizontal beyond perimeter, height measured in normal floor pose. Weight excludes battery and bumpers, include both in dynamics. One 12 V FRC battery, 120 A main breaker. 16 students, 3 mentors, 6 weeks × 15 shop hours, $8,000 parts including drive beyond stocked controls, batteries and tools. Saw, drill press, hand tools, FDM, one CNC router day/week, half field and mock goals. No existing robot.",
+  "games": [
+    {
+      "id": "2022",
+      "year": 2022,
+      "brief": "RAPID REACT. 125 lb, 52 in tall except 66 in in home hangar, extend 16 in. Start on tarmac around central shared hub. Taxi fully out for 2. Soft 241 mm 270 g inflated cargo in two colors on 3.89 m radius circle, redistributed to floor from hub exits, more at corner terminals. Control two total. Each ball credits its color regardless of scorer. Lower circular opening 1.53 m diameter at 1.04 m, 2/1. Upper 1.22 m diameter at 2.64 m, 4/2, reflective target. Allow launches anywhere. Finish suspended at home from 2.13 m wide rungs with tops at 1.24/1.53/1.92/2.31 m for 4/6/10/15 respectively, lowest rung touched counts, no floor support. Horizontal gaps 1.07/0.61/0.61 m.",
+      "piece": {
+        "shape": "sphere",
+        "diameter_mm": 241.3,
+        "mass_kg": 0.27
+      },
+      "jobs": [
+        {
+          "job": "acquire",
+          "task": "collect loose inflated balls",
+          "piece": "cargo"
+        },
+        {
+          "job": "retain",
+          "task": "control two and distinguish colors",
+          "piece": "cargo"
+        },
+        {
+          "job": "deliver",
+          "task": "score elevated circular goal",
+          "piece": "cargo"
+        },
+        {
+          "job": "endgame",
+          "task": "suspend from horizontal rungs",
+          "piece": "robot"
+        }
+      ],
+      "sources": [
+        "https://firstfrc.blob.core.windows.net/frc2022/Manual/2022FRCGameManual.pdf"
+      ],
+      "outcome": "254 (50-5-1, Galileo first pick on Einstein) took cargo from both ends, sorted by color and aimed a flywheel on a turret while moving. An elevator and reaction arm served the climb.",
+      "outcome_sources": [
+        "https://www.thebluealliance.com/team/254/2022",
+        "https://www.thebluealliance.com/event/2022gal",
+        "https://media.team254.com/2022/10/8f2407a5-Team_254_Tech_Binder_2022.pdf"
+      ]
+    },
+    {
+      "id": "2023",
+      "year": 2023,
+      "brief": "CHARGED UP. 125 lb, 54 in start, 78 in play, extend 48 in. Start in home community with cone or cube. Exit fully for 3. Floor pieces near midfield, replenishment at far end 0.95 m shelves or chute to floor. Control one. Rubber cone 330 mm tall, 210 mm square base, 653 g, may tip. Inflatable rounded cube 240 mm, 71 g. Home grid has nine columns, one piece per node. Bottom accepts either for 3/2. Middle 4/3 and high 6/5 each repeat cone-cube-cone three times. Cone over 42 mm vertical pole, tip heights 0.87/1.17 m and setbacks 0.58/1.01 m from grid face. Cube into 0.46 × 0.43 m shelf with wall tops 0.60/0.90 m. Each disjoint horizontal triple adds 5 once. Shared home platform 2.44 × 1.22 m, pivots ±15° across travel, ramps, level deck 0.23 m up. Dock fully for 8/6 or 12/10 if level (one robot credited in auto). End parked in community instead for 2.",
+      "piece": {
+        "shape": "cone",
+        "height_mm": 330,
+        "mass_kg": 0.653
+      },
+      "jobs": [
+        {
+          "job": "acquire",
+          "task": "collect cone at shelf",
+          "piece": "cone"
+        },
+        {
+          "job": "acquire",
+          "task": "collect soft cube from carpet",
+          "piece": "cube"
+        },
+        {
+          "job": "position",
+          "task": "reach recessed poles",
+          "piece": "cone"
+        },
+        {
+          "job": "deliver",
+          "task": "place cube on shelf",
+          "piece": "cube"
+        }
+      ],
+      "sources": [
+        "https://firstfrc.blob.core.windows.net/frc2023/Manual/2023FRCGameManual.pdf"
+      ],
+      "outcome": "6036 (49-18-1, Archimedes division OPR 81.6) paired a double-jointed arm and rollers with camera alignment. It took cones from the double substation and reserved a wide floor intake for cubes.",
+      "outcome_sources": [
+        "https://www.thebluealliance.com/team/6036/2023",
+        "https://www.thebluealliance.com/event/2023arc",
+        "https://www.youtube.com/watch?v=eQnNk1OwPT0"
+      ]
+    },
+    {
+      "id": "2024",
+      "year": 2024,
+      "brief": "CRESCENDO. 125.5 lb, 48 in tall, extend 12 in. One foam ring note at a time, 356 mm OD, 254 mm ID, 51 mm thick, 235 ± 6 g. Leave start zone for 2. Three near loose notes plus five along midfield, then distant source feeds to carpet. Home speaker opening 1.05 m wide projecting 0.46 m, slopes up 14° from 1.98 to 2.11 m. Launch from home half, score 5/2. Wall amp near home, vertical pocket 0.61 m wide × 0.46 m high × 0.10 m deep, bottom 0.66 m, earns 2/1. Spend two amp notes to boost alliance driver speaker to 5 each for 10 s or four notes, whichever first. Three sagging stage chains 0.72 m low point, ends 1.22 m, central structure blocks direct transit. Finish parked there for 1 or suspended on chain for 3. Stage trap behind each chain accepts one note through flap with sill 1.44 m high for 5 in driver period.",
+      "piece": {
+        "shape": "ring",
+        "outer_diameter_mm": 355.6,
+        "inner_diameter_mm": 254,
+        "thickness_mm": 50.8,
+        "mass_kg": 0.2353
+      },
+      "jobs": [
+        {
+          "job": "acquire",
+          "task": "pick up flat foam ring",
+          "piece": "note"
+        },
+        {
+          "job": "deliver",
+          "task": "score at angled opening",
+          "piece": "note"
+        },
+        {
+          "job": "position",
+          "task": "reach wall pocket",
+          "piece": "note"
+        },
+        {
+          "job": "endgame",
+          "task": "hang from flexible chain",
+          "piece": "robot"
+        }
+      ],
+      "sources": [
+        "https://firstfrc.blob.core.windows.net/frc2024/Manual/2024GameManual.pdf"
+      ],
+      "outcome": "6328 (57-12-0, Hopper captain on Einstein) centered floor notes under the bumper. A two-exit indexer fed the flywheels or sliding amp carriage. Two hooks on an elevator engaged the chain.",
+      "outcome_sources": [
+        "https://www.thebluealliance.com/team/6328/2024",
+        "https://www.thebluealliance.com/event/2024hop",
+        "https://www.youtube.com/watch?v=4BlE5zDQwBE"
+      ]
+    },
+    {
+      "id": "2025",
+      "year": 2025,
+      "brief": "REEFSCAPE. 115 lb, 42 in start, extend 18 in, study height cap 96 in after start. Leave line for 3. One coral and one algae simultaneously. Coral is rigid tube 302 mm long × 114 mm OD, 0.50–0.82 kg, from corner chutes with 0.95 m sill or floor. Home hex reef 3.66 m from home wall. Low trough 3/2. Each face has two columns 330 mm apart with one tube per branch. L2/L3 point up 35°, tips 0.81/1.21 m high, 4/3 and 6/4. Vertical L4 tips 1.83 m high, 7/5. Six 413 mm rubber algae balls block access on faces at alternating middle heights until removed, others loose. Processor opening 0.71 × 0.51 m with 0.18 m sill scores 6 either phase but gives opponent the ball. Midfield net over 2.57 m barge scores 4 either phase. End parked there for 2 or off floor via suspended square cage (0.19 m wide × 0.61 m high, grip external bars only). Choose bottom height before play, shallow 0.77 m scores 6 or deep 0.079 m scores 12.",
+      "piece": {
+        "shape": "tube",
+        "outer_diameter_mm": 114.3,
+        "length_mm": 301.625,
+        "mass_kg": 0.66
+      },
+      "jobs": [
+        {
+          "job": "acquire",
+          "task": "collect rigid tubes",
+          "piece": "coral"
+        },
+        {
+          "job": "position",
+          "task": "reach upper branches",
+          "piece": "coral"
+        },
+        {
+          "job": "deliver",
+          "task": "score large ball",
+          "piece": "algae"
+        },
+        {
+          "job": "endgame",
+          "task": "suspend from cage",
+          "piece": "robot"
+        }
+      ],
+      "sources": [
+        "https://firstfrc.blob.core.windows.net/frc2025/Manual/2025GameManual.pdf"
+      ],
+      "outcome": "118 (110-12-0, Milstein captain on Einstein) combined a reorienting coral intake and separate algae rollers with an elevator-mounted arm, dual-purpose end effector and latched winch climb.",
+      "outcome_sources": [
+        "https://www.thebluealliance.com/team/118/2025",
+        "https://www.thebluealliance.com/event/2025mil",
+        "https://www.118robonauts.org/_files/ugd/209e0c_ff6a7ed55a25483eb584cfd9978bceeb.pdf"
+      ]
+    },
+    {
+      "id": "S1",
+      "year": 2027,
+      "brief": "GRANARY. 115 lb, 44 in start, 68 in play, extend 14 in. Up to six soft 150 mm diameter 140 g balls, start with two. Cross line 2 m ahead for 3. Thirty loose balls per home half in clusters 3–7 m from home wall. Scored balls return at midfield after 5 s. Home wall has unlimited capacity grain bins. Deposit through low vertical opening (0.95 m wide, 0.30 m tall, sill 0.12 m) for 2/1 each or upward-facing circle diameter 0.75 m at height 1.8 m for 5/3 each. Release only within 2 m of bins. Each driver delivery of exactly six to the same bin within 3 s adds 4, no reuse. One access lane per bin 1.4 m wide. In last 30 s choose continued cycling or hold spring gate open at midfield for final 5 s, 12 points per gate, two per alliance. Push horizontal plate at 0.55 m through 0.6 m travel to 220 N peak, no latching.",
+      "piece": {
+        "shape": "sphere",
+        "diameter_mm": 150,
+        "mass_kg": 0.14
+      },
+      "jobs": [
+        {
+          "job": "acquire",
+          "task": "collect scattered balls",
+          "piece": "grain"
+        },
+        {
+          "job": "retain",
+          "task": "carry six soft balls",
+          "piece": "grain"
+        },
+        {
+          "job": "deliver",
+          "task": "empty into two bin heights",
+          "piece": "grain"
+        },
+        {
+          "job": "endgame",
+          "task": "hold against spring force",
+          "piece": "robot"
+        }
+      ],
+      "sources": [],
+      "outcome": "",
+      "outcome_sources": []
+    },
+    {
+      "id": "S2",
+      "year": 2027,
+      "brief": "MOSAIC. 120 lb, 46 in start, 76 in play, extend 24 in. Control one rigid square tile 315 × 315 × 35 mm, 1.1 kg, rounded corners, colored face on one side. Start with tile face up, move 2 m for 2. Six scattered per half, either face up, then endless face-up supply on horizontal shelf 0.78 m high at far wall. Return to home wall, release in contact with goal only. Horizontal slots 365 mm wide × 75 mm high × 330 mm deep, flush face, twelve each at 0.45 and 1.52 m, one fully seated tile each. Low 4/3, high 8/6, colored face must be up. Driver period only, either orientation into 1 m open floor tray scores 2 unlimited. Filled vertical pairs add 4 once. Central passage cuts 5 m off round trip but has 0.90 m headroom over 3 m length. End parked in home bay for 3 or entirely on one of two level 1.10 m square, 0.16 m tall platforms there for 10, vertical edges, no ramps.",
+      "piece": {
+        "shape": "plate",
+        "length_mm": 315,
+        "width_mm": 315,
+        "thickness_mm": 35,
+        "mass_kg": 1.1
+      },
+      "jobs": [
+        {
+          "job": "acquire",
+          "task": "collect flat rigid tile",
+          "piece": "tile"
+        },
+        {
+          "job": "position",
+          "task": "orient marked face upward",
+          "piece": "tile"
+        },
+        {
+          "job": "deliver",
+          "task": "insert into horizontal slot",
+          "piece": "tile"
+        },
+        {
+          "job": "endgame",
+          "task": "mount raised platform",
+          "piece": "robot"
+        }
+      ],
+      "sources": [],
+      "outcome": "",
+      "outcome_sources": []
+    },
+    {
+      "id": "S3",
+      "year": 2027,
+      "brief": "TIDE CLOCK. 115 lb, 48 in start, 66 in play, extend 16 in. Up to two compressible cylinders 240 mm diameter × 300 mm long, 0.45 kg. Four on sides in each half and six at midfield, replenished on sides from midfield every 3 s per alliance in driver control. Home wall has three adjacent vertical openings 0.65 m square with sills 1.35 m high. All open in auto, 7 per piece. In driver control just one lit and open for 5 s, then all closed for 2 s, repeat left-center-right. Score 5 on entry during window, closed shots rebound into play. Release from 2–4 m away. Alternatively deposit near wall through permanent 0.8 m wide, 0.4 m high ground opening for 3/2 each. Depart 2 m start area for 2. Finish on home side for 1 or score 9 per robot touching separate wall pads at height 1 m continuously for final 8 s, only two pads, 50 N force required, no attachment.",
+      "piece": {
+        "shape": "cylinder",
+        "diameter_mm": 240,
+        "length_mm": 300,
+        "mass_kg": 0.45
+      },
+      "jobs": [
+        {
+          "job": "acquire",
+          "task": "collect sideways cylinder",
+          "piece": "drum"
+        },
+        {
+          "job": "retain",
+          "task": "stage two soft cylinders",
+          "piece": "drum"
+        },
+        {
+          "job": "deliver",
+          "task": "time entry into elevated windows",
+          "piece": "drum"
+        },
+        {
+          "job": "endgame",
+          "task": "maintain pad force",
+          "piece": "robot"
+        }
+      ],
+      "sources": [],
+      "outcome": "",
+      "outcome_sources": []
+    },
+    {
+      "id": "S4",
+      "year": 2027,
+      "brief": "SWITCHYARD. 120 lb, 42 in start, 84 in play, extend 20 in. Carry one item total. Start with flexible rectangular pouch 380 × 220 × 90 mm, 0.9 kg shifting bead fill. Six loose per home half, more dropped at midfield. Drive out of home 2 m zone for 3. Home open bins, mouths 0.8 m square, near rim 0.15 m behind barrier. Low rim at 0.50 m earns 4/2, high rim at 1.65 m earns 8/5, no throwing. High bin accepts only three pouches alliance-wide before closing. To reset for another three, insert one rigid key (50 mm diameter × 400 mm rod, 0.65 kg) vertically at least 150 mm into a 90 mm round socket at height 1.10 m beside high bin. Key drops through for 3 either phase, only accepted while closed. Six keys available upright in 100 mm deep holders on far wall shelf at 0.60 m. During last 30 s one final key per alliance can instead unlock a shared home parking bay via identical socket for 7 per robot fully inside at finish, capacity three.",
+      "piece": {
+        "shape": "pouch",
+        "length_mm": 380,
+        "width_mm": 220,
+        "thickness_mm": 90,
+        "mass_kg": 0.9
+      },
+      "jobs": [
+        {
+          "job": "acquire",
+          "task": "pick up deformable bag",
+          "piece": "pouch"
+        },
+        {
+          "job": "retain",
+          "task": "secure shifting load",
+          "piece": "pouch"
+        },
+        {
+          "job": "deliver",
+          "task": "place at high rim",
+          "piece": "pouch"
+        },
+        {
+          "job": "position",
+          "task": "align vertical rod to socket",
+          "piece": "key"
+        }
+      ],
+      "sources": [],
+      "outcome": "",
+      "outcome_sources": []
+    }
+  ]
+}
