@@ -30,7 +30,31 @@ function start({cases, mechanismTypes, summary, motorCheck}) {
     test.passes + '/' + test.n + ' and the correction passed ' + test.corrected_passes + '/' + test.n +
     '. ' + motorCheck.limitation, ...links(motorCheck.sources));
   const challenge = $('challenge'), method = $('method'), choice = $('choice');
-  cases.forEach((c, i) => challenge.add(new Option([c.id, c.season, c.job, c.piece].filter(x => x !== 'none').join(' · '), i)));
+  const season = $('season'), job = $('job');
+  for (const year of [...new Set(cases.map(c => c.season))].sort()) season.add(new Option(year, year));
+
+  function filterChallenges() {
+    const previous = challenge.value;
+    challenge.replaceChildren();
+    cases.forEach((c, i) => {
+      if (season.value && String(c.season) !== season.value || job.value && c.job !== job.value) return;
+      const title = [c.id, c.season, pretty(c.job), c.piece].filter(x => x !== 'none').join(' · ');
+      challenge.add(new Option(title, i));
+    });
+    $('count').textContent = '(' + challenge.length + ' of ' + cases.length + ')';
+    if ([...challenge.options].some(o => o.value === previous)) challenge.value = previous;
+    else challenge.onchange();
+  }
+  season.onchange = () => {
+    const previous = job.value;
+    const selection = cases.filter(c => !season.value || String(c.season) === season.value);
+    const jobs = [...new Set(selection.map(c => c.job))].sort();
+    job.replaceChildren(new Option('All jobs', ''));
+    for (const value of jobs) job.add(new Option(pretty(value), value));
+    if (jobs.includes(previous)) job.value = previous;
+    filterChallenges();
+  };
+  job.onchange = filterChallenges;
   for (const [key, name] of Object.entries(labels)) {
     method.add(new Option(name, key));
     const s = summary[key], tr = add($('summary'), 'tr');
@@ -120,7 +144,7 @@ function start({cases, mechanismTypes, summary, motorCheck}) {
   };
   method.onchange = render;
   $('reveal').onclick = reveal;
-  render();
+  season.onchange();
   $('load').hidden = true;
   $('game').hidden = false;
 }
