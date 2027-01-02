@@ -1,0 +1,126 @@
+{
+  "arm": "D",
+  "runs": [
+    {
+      "action": "wiki",
+      "args": [
+        "flywheel compression intake"
+      ],
+      "family": "wiki",
+      "started": "2027-01-02T02:57:43.386372+00:00",
+      "exit": 0,
+      "ok": true,
+      "elapsed_ms": 454,
+      "output": "27b2e0e711e11d1beec099a28d5abb0a3ceda080cbce97aee9b800cc148d2f69",
+      "result": {
+        "tier": "lexical",
+        "hits": [
+          {
+            "page": "intakes-launchers",
+            "start": 19,
+            "end": 27
+          },
+          {
+            "page": "mechanism-state-machines",
+            "start": 20,
+            "end": 29
+          },
+          {
+            "page": "compliant-contact-evidence",
+            "start": 21,
+            "end": 27
+          },
+          {
+            "page": "drivetrain",
+            "start": 44,
+            "end": 44
+          }
+        ]
+      }
+    },
+    {
+      "action": "guide",
+      "args": [
+        "doc-game-to-robot-strategy"
+      ],
+      "family": "plugin",
+      "started": "2027-01-02T02:57:44.064285+00:00",
+      "ok": true,
+      "elapsed_ms": 0,
+      "output": "c9554268c5a6179749a78ed6666e976205be96199884fbae52e36766a5172daa",
+      "result": {
+        "characters": 1535
+      }
+    },
+    {
+      "action": "lookup",
+      "args": [
+        "launcher",
+        "shoot precisely",
+        "compressible cylinder",
+        "2-4 m"
+      ],
+      "family": "compendium",
+      "started": "2027-01-02T02:57:44.146325+00:00",
+      "exit": 2,
+      "ok": false,
+      "elapsed_ms": 60,
+      "output": "5e5d554da0c2e5d7cbf327e876af071b84d86d33fb096f3965ccf6f23ca89577",
+      "result": {
+        "error": "Supply --before YYYY --job (drive|acquire|retain|transfer|position|deliver|endgame|sense|structure) --task TEXT --piece TEXT --constraint TEXT"
+      }
+    },
+    {
+      "action": "lookup",
+      "args": [
+        "deliver",
+        "shoot precisely",
+        "compressible cylinder",
+        "2-4 m"
+      ],
+      "family": "compendium",
+      "started": "2027-01-02T02:57:48.666978+00:00",
+      "exit": 0,
+      "ok": true,
+      "elapsed_ms": 21965,
+      "output": "3f0ef63a371800e18c5d62766ed52cd7fba1a75de88cd0202767a23b1ed1c9c6",
+      "result": {
+        "query": {
+          "before": 2027,
+          "job": "deliver",
+          "task": "shoot precisely",
+          "piece": "compressible cylinder",
+          "constraint": "2-4 m"
+        },
+        "status": "review",
+        "hits": [
+          {
+            "season": 2017,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2024,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2016,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2014,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2022,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          }
+        ]
+      }
+    }
+  ]
+}

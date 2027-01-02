@@ -1,0 +1,105 @@
+{
+  "arm": "D",
+  "runs": [
+    {
+      "action": "guide",
+      "args": [
+        "conceptual-design"
+      ],
+      "family": "plugin",
+      "started": "2027-01-02T02:58:55.500532+00:00",
+      "ok": true,
+      "elapsed_ms": 0,
+      "output": "080c8debd699fdf94691ec7a6b66e057a3ac4f71377021c1fec185f59e599f4b",
+      "result": {
+        "characters": 14596
+      }
+    },
+    {
+      "action": "lookup",
+      "args": [
+        "vertical",
+        "retrieve upright rod and insert",
+        "rigid rod",
+        "20 inch extension"
+      ],
+      "family": "compendium",
+      "started": "2027-01-02T02:58:55.596944+00:00",
+      "exit": 2,
+      "ok": false,
+      "elapsed_ms": 45,
+      "output": "5e5d554da0c2e5d7cbf327e876af071b84d86d33fb096f3965ccf6f23ca89577",
+      "result": {
+        "error": "Supply --before YYYY --job (drive|acquire|retain|transfer|position|deliver|endgame|sense|structure) --task TEXT --piece TEXT --constraint TEXT"
+      }
+    },
+    {
+      "action": "lookup",
+      "args": [
+        "position",
+        "insert vertically into socket",
+        "rigid rod",
+        "20 inch extension"
+      ],
+      "family": "compendium",
+      "started": "2027-01-02T02:58:59.275748+00:00",
+      "exit": 0,
+      "ok": true,
+      "elapsed_ms": 22014,
+      "output": "69d30a1bec98a35a8f43548355418757da1c6b5003d719aab71e300bcedf3ee3",
+      "result": {
+        "query": {
+          "before": 2027,
+          "job": "position",
+          "task": "insert vertically into socket",
+          "piece": "rigid rod",
+          "constraint": "20 inch extension"
+        },
+        "status": "review",
+        "hits": [
+          {
+            "season": 2025,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2016,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2023,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2023,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2025,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          }
+        ]
+      }
+    },
+    {
+      "action": "wiki",
+      "args": [
+        "elevator"
+      ],
+      "family": "wiki",
+      "started": "2027-01-02T02:59:21.381316+00:00",
+      "exit": 0,
+      "ok": true,
+      "elapsed_ms": 447,
+      "output": "7e5ea30df0b14ceecc5bb9afea9189fac850f9f6292cb741cf99b03f2f39459e",
+      "result": {
+        "tier": "lexical",
+        "hits": []
+      }
+    }
+  ]
+}

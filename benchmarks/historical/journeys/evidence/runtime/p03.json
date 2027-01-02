@@ -1,0 +1,75 @@
+{
+  "arm": "C",
+  "runs": [
+    {
+      "action": "lookup",
+      "args": [
+        "scoring",
+        "insert horizontal tile into tight slot",
+        "flat rigid square tile",
+        "compact elevator"
+      ],
+      "family": "compendium",
+      "started": "2027-01-02T02:50:26.885297+00:00",
+      "exit": 2,
+      "ok": false,
+      "elapsed_ms": 44,
+      "output": "5e5d554da0c2e5d7cbf327e876af071b84d86d33fb096f3965ccf6f23ca89577",
+      "result": {
+        "error": "Supply --before YYYY --job (drive|acquire|retain|transfer|position|deliver|endgame|sense|structure) --task TEXT --piece TEXT --constraint TEXT"
+      }
+    },
+    {
+      "action": "lookup",
+      "args": [
+        "deliver",
+        "insert horizontal tile into tight slot",
+        "flat rigid square tile",
+        "compact elevator"
+      ],
+      "family": "compendium",
+      "started": "2027-01-02T02:50:30.129718+00:00",
+      "exit": 0,
+      "ok": true,
+      "elapsed_ms": 21977,
+      "output": "7a943a2823fe9117070bb0523c359dae6f5d5a0190d7e9a719821b0d2f0852ff",
+      "result": {
+        "query": {
+          "before": 2027,
+          "job": "deliver",
+          "task": "insert horizontal tile into tight slot",
+          "piece": "flat rigid square tile",
+          "constraint": "compact elevator"
+        },
+        "status": "review",
+        "hits": [
+          {
+            "season": 2026,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2026,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2017,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2024,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2023,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          }
+        ]
+      }
+    }
+  ]
+}
