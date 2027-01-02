@@ -1,0 +1,1524 @@
+{
+  "arm": "D",
+  "installation": {
+    "version": "0.233.1",
+    "node": "v24.19.0",
+    "python": "3.14.10",
+    "hashes": {
+      "plugin.json": "763019d5c8f2fd19fb1752e1e1fb3aaa6cbf0340d7e1f1198300c24f359c7cd2",
+      "skills/frc-project-setup/SKILL.md": "796a44bfd39ba3ba5d2e8de99032af6440c7a59017eb7589eaecc6c9bb1b859e",
+      "skills/frc-conceptual-design/SKILL.md": "42e66072d8512252b9637c17f24f2f718251660bd6efa7d4a63b8371947e3ac5",
+      "skills/frc-compendium/SKILL.md": "2094c1a4478ef340258949c796ccff8af49fcdbba52ab54a356d6b196740e52f",
+      "scripts/project-layout.mjs": "f24fd7af54abcf5698dabde1bbdfa7c0a5c1ed02af73f4ccd33a2a353eb0ba8b",
+      "scripts/kickoff-checkpoints.mjs": "55197dcaaafa4c70b9a6b26eb403bacb30e8e23d0f35fe16726f485a1034fb82",
+      "scripts/concept-bot.mjs": "03038aae0745081eabab8ba1a1f9c8f740ec7674fab0f82f864cc96b5367ee70",
+      "scripts/concept-examples.mjs": "958c5d531d0be3f9ad709673776f732552d45235af1a2db65620e7956446b829",
+      "scripts/design-fit.mjs": "e30d4bd739cfc3d7c9273ca001edeffd8f77c6f1b65f0071902d3fa91b8d0238"
+    }
+  },
+  "runs": [
+    {
+      "id": "01-init",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/project-layout.mjs",
+          "init",
+          "$PROJECT\\robot"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "b969ad0419b1e8271c54802a2f4663c20e2d219d00c70099a60174dc14fcbcb4",
+        "provider": "private host policy"
+      },
+      "result": {
+        "stdout": "Design checks block in AGENTS.md: written.\nProject layout passed.\nNext: commit the initialized scaffold (git add -A && git commit) before running project-layout.mjs check.\nOptional CI: copy templates/project-ci/ci.yml (see the frc-project-ci skill) when the repository uses GitHub Actions.\n"
+      }
+    },
+    {
+      "id": "02-gate",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/kickoff-checkpoints.mjs",
+          "status",
+          "--dir",
+          "$PROJECT\\robot\\kickoff",
+          "--diff"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "f440e7ca2b716e82c962e6c9632667cecce5f6a0b41efa2334a0d4739274212d",
+        "provider": "private host policy"
+      },
+      "result": {
+        "status": "incomplete",
+        "changedCheckpoints": [],
+        "staleCheckpoints": [],
+        "deltaActions": [],
+        "diffNarrative": "No CP1 motion-scope.json recorded yet."
+      }
+    },
+    {
+      "id": "03-capabilities",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/design-fit.mjs",
+          "capabilities"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "98341fbeefcc0767e5bf882a6a42896e0ec0b8848e74dc2b3b0b40f5936aa930",
+        "provider": "private host policy"
+      },
+      "result": {
+        "version": "0.233.1",
+        "supports": [
+          "guided-project/v1",
+          "concept-revision",
+          "shortlist",
+          "template",
+          "recover",
+          "value-evidence",
+          "compatibility"
+        ]
+      }
+    },
+    {
+      "id": "04-lookup",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/concept-examples.mjs",
+          "--before",
+          "2027",
+          "--job",
+          "position",
+          "--task",
+          "align vertical insertion using compliant gripper",
+          "--piece",
+          "rigid rod",
+          "--constraint",
+          "small clearance socket"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "e27b94cdf8d475860f88f7aa4fced0d8c2bb65abc5b993845f18a9bad5fe9a5d",
+        "provider": "private host policy"
+      },
+      "result": {
+        "query": {
+          "before": 2027,
+          "job": "position",
+          "task": "align vertical insertion using compliant gripper",
+          "piece": "rigid rod",
+          "constraint": "small clearance socket"
+        },
+        "status": "review",
+        "hits": [
+          {
+            "season": 2025,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2019,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2023,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2022,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2019,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "05-lookup",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/concept-examples.mjs",
+          "--before",
+          "2027",
+          "--job",
+          "position",
+          "--task",
+          "align vertical insertion using compliant gripper",
+          "--piece",
+          "rigid rod",
+          "--constraint",
+          "small clearance socket"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "40b81f988dd0809074ed2c2ae1ae1a66523658b95f9fb6c0b27982b575b152ff",
+        "provider": "private host policy"
+      },
+      "result": {
+        "query": {
+          "before": 2027,
+          "job": "position",
+          "task": "align vertical insertion using compliant gripper",
+          "piece": "rigid rod",
+          "constraint": "small clearance socket"
+        },
+        "status": "review",
+        "hits": [
+          {
+            "season": 2025,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2022,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2023,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2019,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2019,
+            "retrieval": "hybrid"
+          }
+        ]
+      }
+    },
+    {
+      "id": "06-lookup",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/concept-examples.mjs",
+          "--before",
+          "2027",
+          "--job",
+          "position",
+          "--task",
+          "guided elevator linear carriage lift",
+          "--piece",
+          "rigid tube",
+          "--constraint",
+          "vertical stroke belt rigging"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "de16a7d1c62e6b4c1e980412e0e06abc19fe11a47e42590d42c2691ac1c2bc82",
+        "provider": "private host policy"
+      },
+      "result": {
+        "query": {
+          "before": 2027,
+          "job": "position",
+          "task": "guided elevator linear carriage lift",
+          "piece": "rigid tube",
+          "constraint": "vertical stroke belt rigging"
+        },
+        "status": "review",
+        "hits": [
+          {
+            "season": 2018,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2018,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2019,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2019,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2019,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "07-lookup",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/concept-examples.mjs",
+          "--before",
+          "2027",
+          "--job",
+          "position",
+          "--task",
+          "guided elevator linear carriage lift",
+          "--piece",
+          "rigid tube",
+          "--constraint",
+          "vertical stroke belt rigging"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "9da1f05cd9b31038a459c5c88e39583eef3d0c660ffcee4aebb1235bc77c6c75",
+        "provider": "private host policy"
+      },
+      "result": {
+        "query": {
+          "before": 2027,
+          "job": "position",
+          "task": "guided elevator linear carriage lift",
+          "piece": "rigid tube",
+          "constraint": "vertical stroke belt rigging"
+        },
+        "status": "review",
+        "hits": [
+          {
+            "season": 2018,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2019,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2019,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2018,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2019,
+            "retrieval": "hybrid"
+          }
+        ]
+      }
+    },
+    {
+      "id": "08-fit",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/design-fit.mjs",
+          "conceptual",
+          "$PROJECT\\plan.json"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "2139f2d11f8ecc82abb6a4ff52517bdbd62977ac4bcb2a2f523dd5ae0857f125",
+        "provider": "private host policy",
+        "input": "5c970edf90dc3b26f8e355060e8164ef4a6fe6dc5a23cf5488a5fa9f0f96723e"
+      },
+      "result": {
+        "status": "review",
+        "candidate": "dual-face",
+        "coverage": [
+          {
+            "compared": 2,
+            "requested": 4,
+            "evidence": "lead"
+          }
+        ]
+      },
+      "input": {
+        "candidate": "dual-face",
+        "request": {
+          "schema": "design-fit/v1",
+          "mechanism": "elevator",
+          "before": 2027,
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ],
+          "limit": 3,
+          "task": {
+            "mass_kg": 0.65,
+            "lift_m": 0.72,
+            "shape": "rod",
+            "orientation": "vertical"
+          },
+          "tolerances": {
+            "mass_kg": 0.05,
+            "lift_m": 0.03
+          }
+        }
+      }
+    },
+    {
+      "id": "09-suggest",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/design-fit.mjs",
+          "suggest",
+          "$PROJECT\\plan.json"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "3fbcc789421abaf02cdb90cda1e112fb72cf5321829da17ef6b0f12944a59fb6",
+        "provider": "private host policy",
+        "input": "5c970edf90dc3b26f8e355060e8164ef4a6fe6dc5a23cf5488a5fa9f0f96723e"
+      },
+      "result": {
+        "candidate": "dual-face",
+        "request": {
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ],
+          "limit": 3,
+          "schema": "design-fit/v1",
+          "mechanism": "elevator",
+          "before": 2027,
+          "task": {
+            "mass_kg": 0.65,
+            "lift_m": 0.72,
+            "shape": "rod",
+            "orientation": "vertical"
+          },
+          "tolerances": {
+            "mass_kg": 0.05,
+            "lift_m": 0.03
+          }
+        },
+        "project": {
+          "schema": "guided-project/v1",
+          "maxMotors": 2,
+          "limit": 1,
+          "weight": 60,
+          "profiles": [
+            [
+              6000,
+              3
+            ],
+            [
+              5000,
+              4
+            ]
+          ],
+          "axes": {
+            "reduction": [
+              2,
+              6,
+              12
+            ],
+            "efficiency": [
+              0.8
+            ],
+            "radius_m": [
+              0.025,
+              0.05
+            ],
+            "carriage_kg": [
+              3,
+              5
+            ],
+            "travel_m": [
+              0.72
+            ]
+          },
+          "robustness": {
+            "schema": "robustness/v1",
+            "voltage": 15,
+            "efficiency": 5,
+            "load": 5,
+            "tolerance": 2,
+            "wear": 5,
+            "control": 3
+          }
+        }
+      },
+      "input": {
+        "candidate": "dual-face",
+        "request": {
+          "schema": "design-fit/v1",
+          "mechanism": "elevator",
+          "before": 2027,
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ],
+          "limit": 3,
+          "task": {
+            "mass_kg": 0.65,
+            "lift_m": 0.72,
+            "shape": "rod",
+            "orientation": "vertical"
+          },
+          "tolerances": {
+            "mass_kg": 0.05,
+            "lift_m": 0.03
+          }
+        }
+      }
+    },
+    {
+      "id": "10-sweep",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/design-fit.mjs",
+          "conceptual",
+          "$PROJECT\\options.json"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "84410023b557c64acf30a7994a97e3d62053b5d78bf00f43bb8edea93920a857",
+        "provider": "private host policy",
+        "input": "835e4f9dffb948ac154a9bac349b9e19ca11a43090c448dcaa37b9f0f8b51e2d"
+      },
+      "result": {
+        "status": "review",
+        "candidate": "dual-face",
+        "coverage": [
+          {
+            "compared": 2,
+            "requested": 4,
+            "evidence": "lead"
+          }
+        ],
+        "search": {
+          "metric": "lift_s",
+          "direction": -1,
+          "eligible": 24,
+          "rows": [
+            {
+              "index": 1,
+              "status": "screened",
+              "value": 0.3299704862079198,
+              "margin": 1.1700295137920802,
+              "failed": [],
+              "frontier": true,
+              "stress": "screened"
+            },
+            {
+              "index": 13,
+              "status": "screened",
+              "value": 0.37173464223508745,
+              "margin": 1.1282653577649127,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 0,
+              "status": "screened",
+              "value": 0.3888706152720714,
+              "margin": 1.1111293847279287,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 12,
+              "status": "screened",
+              "value": 0.44806962773832676,
+              "margin": 1.0519303722616733,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 3,
+              "status": "screened",
+              "value": 0.4956866107370113,
+              "margin": 1.0043133892629887,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 15,
+              "status": "screened",
+              "value": 0.5807044129577897,
+              "margin": 0.9192955870422103,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 2,
+              "status": "screened",
+              "value": 0.6066102734587996,
+              "margin": 0.8933897265412004,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 14,
+              "status": "screened",
+              "value": 0.7159110199943229,
+              "margin": 0.7840889800056771,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 5,
+              "status": "screened",
+              "value": 0.7191719801175784,
+              "margin": 0.7808280198824216,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 7,
+              "status": "screened",
+              "value": 0.30175566325084646,
+              "margin": 1.1982443367491535,
+              "failed": [],
+              "frontier": true,
+              "stress": "screened"
+            },
+            {
+              "index": 17,
+              "status": "screened",
+              "value": 0.8521443920798848,
+              "margin": 0.6478556079201152,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 19,
+              "status": "screened",
+              "value": 0.35039901643987365,
+              "margin": 1.1496009835601264,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 6,
+              "status": "screened",
+              "value": 0.3657491839798942,
+              "margin": 1.134250816020106,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 4,
+              "status": "screened",
+              "value": 0.8893616949983302,
+              "margin": 0.6106383050016698,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 18,
+              "status": "screened",
+              "value": 0.42992419224063305,
+              "margin": 1.070075807759367,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 9,
+              "status": "screened",
+              "value": 0.47660928133680525,
+              "margin": 1.0233907186631948,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 16,
+              "status": "screened",
+              "value": 1.0573398713712794,
+              "margin": 0.4426601286287206,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 21,
+              "status": "screened",
+              "value": 0.565096668886965,
+              "margin": 0.934903331113035,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 8,
+              "status": "screened",
+              "value": 0.5894563069667516,
+              "margin": 0.9105436930332484,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 20,
+              "status": "screened",
+              "value": 0.7015129000155355,
+              "margin": 0.7984870999844645,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 11,
+              "status": "screened",
+              "value": 0.7030908097029208,
+              "margin": 0.7969091902970792,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 23,
+              "status": "screened",
+              "value": 0.8384223391620058,
+              "margin": 0.6615776608379942,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 10,
+              "status": "screened",
+              "value": 0.8741858589740115,
+              "margin": 0.6258141410259885,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 22,
+              "status": "screened",
+              "value": 1.0441896407461122,
+              "margin": 0.4558103592538878,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            }
+          ],
+          "robustness": {
+            "samplesPerCase": 144,
+            "screened": 24,
+            "nominalLeader": 1,
+            "largestReserve": 7
+          }
+        }
+      },
+      "input": {
+        "candidate": "dual-face",
+        "request": {
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ],
+          "limit": 3,
+          "schema": "design-fit/v1",
+          "mechanism": "elevator",
+          "before": 2027,
+          "task": {
+            "mass_kg": 0.65,
+            "lift_m": 0.72,
+            "shape": "rod",
+            "orientation": "vertical"
+          },
+          "tolerances": {
+            "mass_kg": 0.05,
+            "lift_m": 0.03
+          }
+        },
+        "project": {
+          "schema": "guided-project/v1",
+          "maxMotors": 2,
+          "limit": 1.5,
+          "weight": 60,
+          "profiles": [
+            [
+              6000,
+              3
+            ],
+            [
+              5000,
+              4
+            ]
+          ],
+          "axes": {
+            "reduction": [
+              6,
+              10,
+              15
+            ],
+            "efficiency": [
+              0.8
+            ],
+            "radius_m": [
+              0.02,
+              0.025
+            ],
+            "carriage_kg": [
+              5
+            ],
+            "travel_m": [
+              0.72
+            ]
+          },
+          "robustness": {
+            "schema": "robustness/v1",
+            "voltage": 20,
+            "efficiency": 5,
+            "load": 5,
+            "tolerance": 2,
+            "wear": 5,
+            "control": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "11-compile",
+      "receipt": {
+        "command": [
+          "node",
+          "--input-type=module",
+          "-e",
+          "import {readFileSync} from 'node:fs';\nimport {compileConceptBot} from './scripts/concept-bot.mjs';\nconsole.log(JSON.stringify(compileConceptBot(JSON.parse(readFileSync(process.argv[1],'utf8')))))",
+          "$PROJECT\\scratch.json"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 1,
+        "error": "file:///$PLUGIN/scripts/concept-bot.mjs:73\nconst fail=(path,message)=>{throw Error(path+': '+message);};\n                                  ^\n\nError: inputs[1].face: use front, back, left or right.\n    at fail (file:///$PLUGIN/scripts/concept-bot.mjs:73:35)\n    at face (file:///$PLUGIN/scripts/concept-bot.mjs:154:25)\n    at file:///$PLUGIN/scripts/concept-bot.mjs:220:16\n    at Array.map (<anonymous>)\n    at parse (file:///$PLUGIN/scripts/concept-bot.mjs:216:27)\n    at compileConceptBot (file:///$PLUGIN/scripts/concept-bot.mjs:375:34)\n    at file:///$PLUGIN/[eval1]:3:28\n    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)\n    at async node:internal/modules/esm/loader:224:26\n    at async ModuleLoader.executeModuleJob (node:internal/modules/esm/loader:221:20)\n\nNode.js v24.19.0\n",
+        "output": "b4ba12673cbed1a6b5424f5da9e830d424b33e76a678147ecc696974b3350dd0",
+        "provider": "private host policy",
+        "input": "d1f29e7aa9f50900df6c9d15e815e1e6078e1795d67a7a2b4d41193d7e8e9405"
+      },
+      "result": {
+        "stdout": ""
+      },
+      "input": {
+        "schema": "frc-design-kernel/concept@1",
+        "id": "dual-face",
+        "name": "Split duty",
+        "basis": "Provisional dimensions for independent serial stations, shared one-item inhibit required",
+        "body": {
+          "frameLength": {
+            "value": 760,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "mechanism packaging allowance"
+          },
+          "frameWidth": {
+            "value": 740,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "mechanism packaging allowance"
+          },
+          "bumper": {
+            "value": 80,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "mechanism packaging allowance"
+          },
+          "stowedHeight": {
+            "value": 1040,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "mechanism packaging allowance"
+          },
+          "maxHeight": {
+            "value": 1760,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "mechanism packaging allowance"
+          },
+          "maxReach": {
+            "value": 490,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "mechanism packaging allowance"
+          }
+        },
+        "mass": {
+          "min": 45,
+          "max": 53,
+          "unit": "kg",
+          "label": "assumed",
+          "basis": "inspection mass with contingency"
+        },
+        "drive": {
+          "type": "swerve",
+          "topSpeed": {
+            "value": 3.5,
+            "unit": "m/s",
+            "label": "assumed",
+            "basis": "loaded target"
+          },
+          "accel": {
+            "value": 2,
+            "unit": "m/s2",
+            "label": "assumed",
+            "basis": "low transit limit"
+          },
+          "rotation": {
+            "value": 180,
+            "unit": "deg/s",
+            "label": "assumed",
+            "basis": "driver cap"
+          }
+        },
+        "inputs": [
+          {
+            "id": "pouch-in",
+            "face": "front",
+            "width": {
+              "value": 480,
+              "unit": "mm",
+              "label": "assumed",
+              "basis": "clear entrance"
+            },
+            "extension": {
+              "value": 360,
+              "unit": "mm",
+              "label": "assumed",
+              "basis": "deployment at capture"
+            },
+            "pieces": [
+              "pouch"
+            ],
+            "headingTolerance": {
+              "value": 5,
+              "unit": "deg",
+              "label": "assumed",
+              "basis": "slow driver approach"
+            },
+            "acquireHeight": {
+              "min": 0,
+              "max": 100,
+              "unit": "mm",
+              "label": "assumed",
+              "basis": "floor or exposed rod"
+            },
+            "secondsPerPiece": {
+              "value": 2,
+              "unit": "s",
+              "label": "assumed",
+              "basis": "including settling"
+            },
+            "requiresStop": true,
+            "mount": "over-bumper"
+          },
+          {
+            "id": "key-in",
+            "face": "rear",
+            "width": {
+              "value": 100,
+              "unit": "mm",
+              "label": "assumed",
+              "basis": "clear entrance"
+            },
+            "extension": {
+              "value": 400,
+              "unit": "mm",
+              "label": "assumed",
+              "basis": "deployment at capture"
+            },
+            "pieces": [
+              "key"
+            ],
+            "headingTolerance": {
+              "value": 5,
+              "unit": "deg",
+              "label": "assumed",
+              "basis": "slow driver approach"
+            },
+            "acquireHeight": {
+              "min": 700,
+              "max": 900,
+              "unit": "mm",
+              "label": "assumed",
+              "basis": "floor or exposed rod"
+            },
+            "secondsPerPiece": {
+              "value": 4,
+              "unit": "s",
+              "label": "assumed",
+              "basis": "including settling"
+            },
+            "requiresStop": true,
+            "mount": "over-bumper"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "pouch-out",
+            "face": "front",
+            "pieces": [
+              "pouch"
+            ],
+            "kind": "place",
+            "secondsPerPiece": {
+              "value": 3,
+              "unit": "s",
+              "label": "assumed",
+              "basis": "allow for controlled release"
+            },
+            "requiresStop": true,
+            "successFraction": {
+              "value": 0.9,
+              "unit": "1",
+              "label": "assumed",
+              "basis": "conditional on alignment"
+            },
+            "place": {
+              "standOff": {
+                "min": 160,
+                "max": 340,
+                "unit": "mm",
+                "label": "assumed",
+                "basis": "approach window"
+              },
+              "headingTolerance": {
+                "value": 4,
+                "unit": "deg",
+                "label": "assumed",
+                "basis": "after coarse alignment"
+              },
+              "releaseHeight": {
+                "min": 540,
+                "max": 620,
+                "unit": "mm",
+                "label": "assumed",
+                "basis": "support or grip elevation"
+              }
+            }
+          },
+          {
+            "id": "key-out",
+            "face": "rear",
+            "pieces": [
+              "key"
+            ],
+            "kind": "place",
+            "secondsPerPiece": {
+              "value": 5,
+              "unit": "s",
+              "label": "assumed",
+              "basis": "allow for controlled release"
+            },
+            "requiresStop": true,
+            "successFraction": {
+              "value": 0.9,
+              "unit": "1",
+              "label": "assumed",
+              "basis": "conditional on alignment"
+            },
+            "place": {
+              "standOff": {
+                "min": 160,
+                "max": 340,
+                "unit": "mm",
+                "label": "assumed",
+                "basis": "approach window"
+              },
+              "headingTolerance": {
+                "value": 4,
+                "unit": "deg",
+                "label": "assumed",
+                "basis": "after coarse alignment"
+              },
+              "releaseHeight": {
+                "min": 1180,
+                "max": 1250,
+                "unit": "mm",
+                "label": "assumed",
+                "basis": "support or grip elevation"
+              }
+            }
+          }
+        ],
+        "storage": {
+          "capacity": {
+            "key": {
+              "value": 1,
+              "unit": "pieces",
+              "label": "assumed",
+              "basis": "interlocked single possession"
+            },
+            "pouch": {
+              "value": 1,
+              "unit": "pieces",
+              "label": "assumed",
+              "basis": "interlocked single possession"
+            }
+          },
+          "transferTime": {
+            "value": 0.3,
+            "unit": "s",
+            "label": "assumed",
+            "basis": "verify latch"
+          }
+        },
+        "concurrency": {
+          "intakeWhileScoring": false
+        }
+      }
+    },
+    {
+      "id": "12-compile",
+      "receipt": {
+        "command": [
+          "node",
+          "--input-type=module",
+          "-e",
+          "import {readFileSync} from 'node:fs';\nimport {compileConceptBot} from './scripts/concept-bot.mjs';\nconsole.log(JSON.stringify(compileConceptBot(JSON.parse(readFileSync(process.argv[1],'utf8')))))",
+          "$PROJECT\\scratch.json"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "2730e050d8427b8bf04ca97af87a38a455a6d01e62aa2291a633833fc6807653",
+        "provider": "private host policy",
+        "input": "219ac759277939d49a226ce369d312550fbbb48e25c782768a3e87a10476d64f"
+      },
+      "result": {
+        "length": 0.76,
+        "width": 0.74,
+        "height": 1.04,
+        "bumper": 0.08,
+        "speed": 3.5,
+        "concept": {
+          "id": "dual-face",
+          "digest": "845788d92d29d8ed42096afdb4882838b5bddee86af1482dc5b3884086e395a6",
+          "drive": {
+            "type": "swerve",
+            "topSpeed": 3.5,
+            "strafeSpeed": 3.5,
+            "accel": 2,
+            "rotation": 180
+          },
+          "body": {
+            "frameLength": 0.76,
+            "frameWidth": 0.74,
+            "bumper": 0.08,
+            "stowedHeight": 1.04,
+            "maxHeight": 1.76,
+            "maxReach": 0.49,
+            "bellyPackaging": "standard"
+          },
+          "mass": {
+            "min": 45,
+            "max": 53,
+            "value": 49,
+            "label": "assumed",
+            "basis": "inspection mass with contingency",
+            "authoredUnit": "kg",
+            "authoredMin": 45,
+            "authoredMax": 53
+          },
+          "inputs": [
+            {
+              "id": "pouch-in",
+              "face": "front",
+              "mount": "over-bumper",
+              "width": 0.48,
+              "extension": 0.36,
+              "pieces": [
+                "pouch"
+              ],
+              "headingTolerance": 5,
+              "acquireHeight": {
+                "min": 0,
+                "max": 0.1
+              },
+              "secondsPerPiece": 2,
+              "requiresStop": true
+            },
+            {
+              "id": "key-in",
+              "face": "back",
+              "mount": "over-bumper",
+              "width": 0.1,
+              "extension": 0.4,
+              "pieces": [
+                "key"
+              ],
+              "headingTolerance": 5,
+              "acquireHeight": {
+                "min": 0.7,
+                "max": 0.9
+              },
+              "secondsPerPiece": 4,
+              "requiresStop": true
+            }
+          ],
+          "storage": {
+            "capacity": {
+              "key": 1,
+              "pouch": 1
+            },
+            "transferTime": 0.3,
+            "bumperContainment": false
+          },
+          "outputs": [
+            {
+              "id": "pouch-out",
+              "face": "front",
+              "faces": [
+                "front"
+              ],
+              "kind": "place",
+              "pieces": [
+                "pouch"
+              ],
+              "secondsPerPiece": 3,
+              "requiresStop": true,
+              "successFraction": 0.9,
+              "place": {
+                "standOff": {
+                  "min": 0.16,
+                  "max": 0.34
+                },
+                "headingTolerance": 4,
+                "releaseHeight": {
+                  "min": 0.54,
+                  "max": 0.62
+                }
+              }
+            },
+            {
+              "id": "key-out",
+              "face": "back",
+              "faces": [
+                "back"
+              ],
+              "kind": "place",
+              "pieces": [
+                "key"
+              ],
+              "secondsPerPiece": 5,
+              "requiresStop": true,
+              "successFraction": 0.9,
+              "place": {
+                "standOff": {
+                  "min": 0.16,
+                  "max": 0.34
+                },
+                "headingTolerance": 4,
+                "releaseHeight": {
+                  "min": 1.18,
+                  "max": 1.25
+                }
+              }
+            }
+          ],
+          "concurrency": {
+            "intakeWhileScoring": false
+          }
+        }
+      },
+      "input": {
+        "schema": "frc-design-kernel/concept@1",
+        "id": "dual-face",
+        "name": "Split duty",
+        "basis": "Provisional dimensions for independent serial stations, shared one-item inhibit required",
+        "body": {
+          "frameLength": {
+            "value": 760,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "mechanism packaging allowance"
+          },
+          "frameWidth": {
+            "value": 740,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "mechanism packaging allowance"
+          },
+          "bumper": {
+            "value": 80,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "mechanism packaging allowance"
+          },
+          "stowedHeight": {
+            "value": 1040,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "mechanism packaging allowance"
+          },
+          "maxHeight": {
+            "value": 1760,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "mechanism packaging allowance"
+          },
+          "maxReach": {
+            "value": 490,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "mechanism packaging allowance"
+          }
+        },
+        "mass": {
+          "min": 45,
+          "max": 53,
+          "unit": "kg",
+          "label": "assumed",
+          "basis": "inspection mass with contingency"
+        },
+        "drive": {
+          "type": "swerve",
+          "topSpeed": {
+            "value": 3.5,
+            "unit": "m/s",
+            "label": "assumed",
+            "basis": "loaded target"
+          },
+          "accel": {
+            "value": 2,
+            "unit": "m/s2",
+            "label": "assumed",
+            "basis": "low transit limit"
+          },
+          "rotation": {
+            "value": 180,
+            "unit": "deg/s",
+            "label": "assumed",
+            "basis": "driver cap"
+          }
+        },
+        "inputs": [
+          {
+            "id": "pouch-in",
+            "face": "front",
+            "width": {
+              "value": 480,
+              "unit": "mm",
+              "label": "assumed",
+              "basis": "clear entrance"
+            },
+            "extension": {
+              "value": 360,
+              "unit": "mm",
+              "label": "assumed",
+              "basis": "deployment at capture"
+            },
+            "pieces": [
+              "pouch"
+            ],
+            "headingTolerance": {
+              "value": 5,
+              "unit": "deg",
+              "label": "assumed",
+              "basis": "slow driver approach"
+            },
+            "acquireHeight": {
+              "min": 0,
+              "max": 100,
+              "unit": "mm",
+              "label": "assumed",
+              "basis": "floor or exposed rod"
+            },
+            "secondsPerPiece": {
+              "value": 2,
+              "unit": "s",
+              "label": "assumed",
+              "basis": "including settling"
+            },
+            "requiresStop": true,
+            "mount": "over-bumper"
+          },
+          {
+            "id": "key-in",
+            "face": "back",
+            "width": {
+              "value": 100,
+              "unit": "mm",
+              "label": "assumed",
+              "basis": "clear entrance"
+            },
+            "extension": {
+              "value": 400,
+              "unit": "mm",
+              "label": "assumed",
+              "basis": "deployment at capture"
+            },
+            "pieces": [
+              "key"
+            ],
+            "headingTolerance": {
+              "value": 5,
+              "unit": "deg",
+              "label": "assumed",
+              "basis": "slow driver approach"
+            },
+            "acquireHeight": {
+              "min": 700,
+              "max": 900,
+              "unit": "mm",
+              "label": "assumed",
+              "basis": "floor or exposed rod"
+            },
+            "secondsPerPiece": {
+              "value": 4,
+              "unit": "s",
+              "label": "assumed",
+              "basis": "including settling"
+            },
+            "requiresStop": true,
+            "mount": "over-bumper"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "pouch-out",
+            "face": "front",
+            "pieces": [
+              "pouch"
+            ],
+            "kind": "place",
+            "secondsPerPiece": {
+              "value": 3,
+              "unit": "s",
+              "label": "assumed",
+              "basis": "allow for controlled release"
+            },
+            "requiresStop": true,
+            "successFraction": {
+              "value": 0.9,
+              "unit": "1",
+              "label": "assumed",
+              "basis": "conditional on alignment"
+            },
+            "place": {
+              "standOff": {
+                "min": 160,
+                "max": 340,
+                "unit": "mm",
+                "label": "assumed",
+                "basis": "approach window"
+              },
+              "headingTolerance": {
+                "value": 4,
+                "unit": "deg",
+                "label": "assumed",
+                "basis": "after coarse alignment"
+              },
+              "releaseHeight": {
+                "min": 540,
+                "max": 620,
+                "unit": "mm",
+                "label": "assumed",
+                "basis": "support or grip elevation"
+              }
+            }
+          },
+          {
+            "id": "key-out",
+            "face": "back",
+            "pieces": [
+              "key"
+            ],
+            "kind": "place",
+            "secondsPerPiece": {
+              "value": 5,
+              "unit": "s",
+              "label": "assumed",
+              "basis": "allow for controlled release"
+            },
+            "requiresStop": true,
+            "successFraction": {
+              "value": 0.9,
+              "unit": "1",
+              "label": "assumed",
+              "basis": "conditional on alignment"
+            },
+            "place": {
+              "standOff": {
+                "min": 160,
+                "max": 340,
+                "unit": "mm",
+                "label": "assumed",
+                "basis": "approach window"
+              },
+              "headingTolerance": {
+                "value": 4,
+                "unit": "deg",
+                "label": "assumed",
+                "basis": "after coarse alignment"
+              },
+              "releaseHeight": {
+                "min": 1180,
+                "max": 1250,
+                "unit": "mm",
+                "label": "assumed",
+                "basis": "support or grip elevation"
+              }
+            }
+          }
+        ],
+        "storage": {
+          "capacity": {
+            "key": {
+              "value": 1,
+              "unit": "pieces",
+              "label": "assumed",
+              "basis": "interlocked single possession"
+            },
+            "pouch": {
+              "value": 1,
+              "unit": "pieces",
+              "label": "assumed",
+              "basis": "interlocked single possession"
+            }
+          },
+          "transferTime": {
+            "value": 0.3,
+            "unit": "s",
+            "label": "assumed",
+            "basis": "verify latch"
+          }
+        },
+        "concurrency": {
+          "intakeWhileScoring": false
+        }
+      }
+    }
+  ]
+}

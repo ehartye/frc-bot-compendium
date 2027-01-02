@@ -1,0 +1,655 @@
+{
+  "arm": "C",
+  "installation": {
+    "version": "0.233.1",
+    "node": "v24.19.0",
+    "python": "3.14.10",
+    "hashes": {
+      "plugin.json": "763019d5c8f2fd19fb1752e1e1fb3aaa6cbf0340d7e1f1198300c24f359c7cd2",
+      "skills/frc-project-setup/SKILL.md": "796a44bfd39ba3ba5d2e8de99032af6440c7a59017eb7589eaecc6c9bb1b859e",
+      "skills/frc-conceptual-design/SKILL.md": "42e66072d8512252b9637c17f24f2f718251660bd6efa7d4a63b8371947e3ac5",
+      "skills/frc-compendium/SKILL.md": "2094c1a4478ef340258949c796ccff8af49fcdbba52ab54a356d6b196740e52f",
+      "scripts/project-layout.mjs": "f24fd7af54abcf5698dabde1bbdfa7c0a5c1ed02af73f4ccd33a2a353eb0ba8b",
+      "scripts/kickoff-checkpoints.mjs": "55197dcaaafa4c70b9a6b26eb403bacb30e8e23d0f35fe16726f485a1034fb82",
+      "scripts/concept-bot.mjs": "03038aae0745081eabab8ba1a1f9c8f740ec7674fab0f82f864cc96b5367ee70",
+      "scripts/concept-examples.mjs": "958c5d531d0be3f9ad709673776f732552d45235af1a2db65620e7956446b829",
+      "scripts/design-fit.mjs": "e30d4bd739cfc3d7c9273ca001edeffd8f77c6f1b65f0071902d3fa91b8d0238"
+    }
+  },
+  "runs": [
+    {
+      "id": "01-init",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/project-layout.mjs",
+          "init",
+          "$PROJECT\\robot"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "b969ad0419b1e8271c54802a2f4663c20e2d219d00c70099a60174dc14fcbcb4",
+        "provider": "private host policy"
+      },
+      "result": {
+        "stdout": "Design checks block in AGENTS.md: written.\nProject layout passed.\nNext: commit the initialized scaffold (git add -A && git commit) before running project-layout.mjs check.\nOptional CI: copy templates/project-ci/ci.yml (see the frc-project-ci skill) when the repository uses GitHub Actions.\n"
+      }
+    },
+    {
+      "id": "02-gate",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/kickoff-checkpoints.mjs",
+          "status",
+          "--dir",
+          "$PROJECT\\robot\\kickoff",
+          "--diff"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "f440e7ca2b716e82c962e6c9632667cecce5f6a0b41efa2334a0d4739274212d",
+        "provider": "private host policy"
+      },
+      "result": {
+        "status": "incomplete",
+        "changedCheckpoints": [],
+        "staleCheckpoints": [],
+        "deltaActions": [],
+        "diffNarrative": "No CP1 motion-scope.json recorded yet."
+      }
+    },
+    {
+      "id": "03-lookup",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/concept-examples.mjs",
+          "--before",
+          "2027",
+          "--job",
+          "acquire",
+          "--task",
+          "collect clustered balls over bumper",
+          "--piece",
+          "soft ball",
+          "--constraint",
+          "avoid double feeding"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "823cb625b4a2b41d0c65b7d50739432aea79738307d2df72a4112f8f16c26d00",
+        "provider": "private host policy"
+      },
+      "result": {
+        "query": {
+          "before": 2027,
+          "job": "acquire",
+          "task": "collect clustered balls over bumper",
+          "piece": "soft ball",
+          "constraint": "avoid double feeding"
+        },
+        "status": "review",
+        "hits": [
+          {
+            "season": 2017,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2026,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2026,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2022,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2021,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "04-lookup",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/concept-examples.mjs",
+          "--before",
+          "2027",
+          "--job",
+          "acquire",
+          "--task",
+          "collect clustered balls over bumper",
+          "--piece",
+          "soft ball",
+          "--constraint",
+          "avoid double feeding"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "a45c610e236347616d7727b76240d75e7922e53a4ee2fd690d49d0f0e1c85e9f",
+        "provider": "private host policy"
+      },
+      "result": {
+        "query": {
+          "before": 2027,
+          "job": "acquire",
+          "task": "collect clustered balls over bumper",
+          "piece": "soft ball",
+          "constraint": "avoid double feeding"
+        },
+        "status": "review",
+        "hits": [
+          {
+            "season": 2022,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2026,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2017,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2022,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2026,
+            "retrieval": "hybrid"
+          }
+        ]
+      }
+    },
+    {
+      "id": "05-lookup",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/concept-examples.mjs",
+          "--before",
+          "2027",
+          "--job",
+          "transfer",
+          "--task",
+          "index balls from hopper into shooter",
+          "--piece",
+          "soft ball",
+          "--constraint",
+          "prevent jams from two balls side by side"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "369c8c7ce8711619e7ee50836e908f1eddc5a81218ce1706b62d14f53091d7e8",
+        "provider": "private host policy"
+      },
+      "result": {
+        "query": {
+          "before": 2027,
+          "job": "transfer",
+          "task": "index balls from hopper into shooter",
+          "piece": "soft ball",
+          "constraint": "prevent jams from two balls side by side"
+        },
+        "status": "review",
+        "hits": [
+          {
+            "season": 2026,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2017,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2022,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2022,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2026,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "06-lookup",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/concept-examples.mjs",
+          "--before",
+          "2027",
+          "--job",
+          "transfer",
+          "--task",
+          "index balls from hopper into shooter",
+          "--piece",
+          "soft ball",
+          "--constraint",
+          "prevent jams from two balls side by side"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "c45b3f83fe01edd3ebaee18cdf90480d3da0a7192b4e7e345cffff4e3cf12d73",
+        "provider": "private host policy"
+      },
+      "result": {
+        "query": {
+          "before": 2027,
+          "job": "transfer",
+          "task": "index balls from hopper into shooter",
+          "piece": "soft ball",
+          "constraint": "prevent jams from two balls side by side"
+        },
+        "status": "review",
+        "hits": [
+          {
+            "season": 2022,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2026,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2017,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2022,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2022,
+            "retrieval": "hybrid"
+          }
+        ]
+      }
+    },
+    {
+      "id": "07-fit",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/design-fit.mjs",
+          "conceptual",
+          "$PROJECT\\plan.json"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "afbe61a08a0bb047ab2567ba8911d2875ad98520b1186d286b3824af7e501e92",
+        "provider": "private host policy",
+        "input": "3ba24cb23b4e0569eec1f4464dfa8c05dcd21611cc7cd9097d1d34dfa3886272"
+      },
+      "result": {
+        "status": "review",
+        "candidate": "single-file",
+        "coverage": [
+          {
+            "compared": 3,
+            "requested": 4,
+            "evidence": "lead"
+          },
+          {
+            "compared": 2,
+            "requested": 4,
+            "evidence": "lead"
+          },
+          {
+            "compared": 3,
+            "requested": 4,
+            "evidence": "lead"
+          }
+        ]
+      },
+      "input": {
+        "candidate": "single-file",
+        "request": {
+          "schema": "design-fit/v1",
+          "mechanism": "intake",
+          "before": 2027,
+          "limit": 3,
+          "task": {
+            "shape": "sphere",
+            "diameter_mm": 150,
+            "approach_m_s": 1.2,
+            "mass_kg": 0.14
+          },
+          "tolerances": {
+            "diameter_mm": 5,
+            "approach_m_s": 0.2,
+            "mass_kg": 0.015
+          }
+        }
+      }
+    },
+    {
+      "id": "08-compile",
+      "receipt": {
+        "command": [
+          "node",
+          "--input-type=module",
+          "-e",
+          "import {readFileSync} from 'node:fs';\nimport {compileConceptBot} from './scripts/concept-bot.mjs';\nconsole.log(JSON.stringify(compileConceptBot(JSON.parse(readFileSync(process.argv[1],'utf8')))))",
+          "$PROJECT\\scratch.json"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "b16e6d71b9c08d94df201296d3fb79138293beec448d54454a9804859aae8d35",
+        "provider": "private host policy",
+        "input": "06bd9c10c8a6714c8ca0cd46c6ee1ae7af2ec0cd29137d32364efa5f626be635"
+      },
+      "result": {
+        "length": 0.76,
+        "width": 0.74,
+        "height": 1.08,
+        "bumper": 0.08,
+        "speed": 3.2,
+        "concept": {
+          "id": "single-file",
+          "digest": "2cdfbe4ceef8e8804e38f8335ce3688749a92e580e9d35f7b34439995fcf0154",
+          "drive": {
+            "type": "differential",
+            "topSpeed": 3.2,
+            "strafeSpeed": 0,
+            "accel": 2.5,
+            "rotation": 180
+          },
+          "body": {
+            "frameLength": 0.76,
+            "frameWidth": 0.74,
+            "bumper": 0.08,
+            "stowedHeight": 1.08,
+            "maxHeight": 1.08,
+            "maxReach": 0.32,
+            "bellyPackaging": "standard"
+          },
+          "mass": {
+            "min": 46,
+            "max": 46,
+            "value": 46,
+            "label": "assumed",
+            "basis": "dry allocation excluding battery and bumpers",
+            "authoredUnit": "kg",
+            "authoredMin": 46,
+            "authoredMax": 46
+          },
+          "inputs": [
+            {
+              "id": "drum",
+              "face": "front",
+              "mount": "over-bumper",
+              "width": 0.56,
+              "extension": 0.24,
+              "pieces": [
+                "ball"
+              ],
+              "headingTolerance": 15,
+              "acquireHeight": {
+                "min": 0,
+                "max": 0.155
+              },
+              "secondsPerPiece": 0.75,
+              "requiresStop": false
+            }
+          ],
+          "storage": {
+            "capacity": {
+              "ball": 6
+            },
+            "transferTime": 0.35,
+            "bumperContainment": false
+          },
+          "outputs": [
+            {
+              "id": "launcher",
+              "face": "back",
+              "faces": [
+                "back"
+              ],
+              "kind": "ranged",
+              "pieces": [
+                "ball"
+              ],
+              "secondsPerPiece": 0.45,
+              "requiresStop": true,
+              "successFraction": 0.82,
+              "ranged": {
+                "releaseHeight": 0.95,
+                "launchSpeed": {
+                  "min": 5.11,
+                  "max": 5.11
+                },
+                "elevation": {
+                  "min": 65,
+                  "max": 65,
+                  "slewDegS": null
+                },
+                "turret": null,
+                "aimTolerance": 3,
+                "firesWhileMoving": false
+              }
+            }
+          ],
+          "concurrency": {
+            "intakeWhileScoring": false
+          }
+        }
+      },
+      "input": {
+        "schema": "frc-design-kernel/concept@1",
+        "id": "single-file",
+        "name": "Pocket wheel",
+        "basis": "Provisional stationary shooting from one distance with indexed batch loading.",
+        "body": {
+          "frameLength": {
+            "value": 760,
+            "unit": "mm",
+            "basis": "room for lift behind pockets",
+            "label": "assumed"
+          },
+          "frameWidth": {
+            "value": 740,
+            "unit": "mm",
+            "basis": "room for intake arms",
+            "label": "assumed"
+          },
+          "bumper": {
+            "value": 80,
+            "unit": "mm",
+            "basis": "cover and backing",
+            "label": "assumed"
+          },
+          "stowedHeight": {
+            "value": 1080,
+            "unit": "mm",
+            "basis": "fixed launch head",
+            "label": "assumed"
+          },
+          "maxHeight": {
+            "value": 1080,
+            "unit": "mm",
+            "basis": "pivot stays below exit",
+            "label": "assumed"
+          },
+          "maxReach": {
+            "value": 320,
+            "unit": "mm",
+            "basis": "front floor pickup",
+            "label": "assumed"
+          }
+        },
+        "mass": {
+          "value": 46,
+          "unit": "kg",
+          "basis": "dry allocation excluding battery and bumpers",
+          "label": "assumed"
+        },
+        "drive": {
+          "type": "differential",
+          "topSpeed": {
+            "value": 3.2,
+            "unit": "m/s",
+            "basis": "geared for straight transit",
+            "label": "assumed"
+          },
+          "accel": {
+            "value": 2.5,
+            "unit": "m/s2",
+            "basis": "limited supply",
+            "label": "assumed"
+          },
+          "rotation": {
+            "value": 180,
+            "unit": "deg/s",
+            "basis": "controlled yaw",
+            "label": "assumed"
+          }
+        },
+        "inputs": [
+          {
+            "id": "drum",
+            "face": "front",
+            "mount": "over-bumper",
+            "width": {
+              "value": 560,
+              "unit": "mm",
+              "basis": "between pivot arms",
+              "label": "assumed"
+            },
+            "extension": {
+              "value": 240,
+              "unit": "mm",
+              "basis": "reach less bumper",
+              "label": "assumed"
+            },
+            "pieces": [
+              "ball"
+            ],
+            "headingTolerance": {
+              "value": 15,
+              "unit": "deg",
+              "basis": "guide flare",
+              "label": "assumed"
+            },
+            "acquireHeight": {
+              "min": 0,
+              "max": 155,
+              "unit": "mm",
+              "basis": "floor contact",
+              "label": "assumed"
+            },
+            "secondsPerPiece": {
+              "value": 0.75,
+              "unit": "s",
+              "basis": "escapement and pocket turn",
+              "label": "assumed"
+            },
+            "requiresStop": false
+          }
+        ],
+        "storage": {
+          "capacity": {
+            "ball": {
+              "value": 6,
+              "unit": "pieces",
+              "basis": "one per pocket",
+              "label": "assumed"
+            }
+          },
+          "transferTime": {
+            "value": 0.35,
+            "unit": "s",
+            "basis": "rear lift to opposed wheels",
+            "label": "assumed"
+          }
+        },
+        "outputs": [
+          {
+            "id": "launcher",
+            "face": "back",
+            "kind": "ranged",
+            "pieces": [
+              "ball"
+            ],
+            "secondsPerPiece": {
+              "value": 0.45,
+              "unit": "s",
+              "basis": "index and speed recovery",
+              "label": "assumed"
+            },
+            "requiresStop": true,
+            "successFraction": {
+              "value": 0.82,
+              "unit": "1",
+              "basis": "stationary accuracy target",
+              "label": "assumed"
+            },
+            "ranged": {
+              "releaseHeight": {
+                "value": 950,
+                "unit": "mm",
+                "basis": "under starting envelope",
+                "label": "assumed"
+              },
+              "launchSpeed": {
+                "min": 5.11,
+                "max": 5.11,
+                "unit": "m/s",
+                "basis": "vacuum trajectory",
+                "label": "assumed"
+              },
+              "elevation": {
+                "min": 65,
+                "max": 65,
+                "unit": "deg",
+                "basis": "descending entry",
+                "label": "assumed"
+              },
+              "aimTolerance": {
+                "value": 3,
+                "unit": "deg",
+                "basis": "allowance for yaw",
+                "label": "assumed"
+              }
+            }
+          }
+        ],
+        "concurrency": {
+          "intakeWhileScoring": false
+        }
+      }
+    }
+  ]
+}

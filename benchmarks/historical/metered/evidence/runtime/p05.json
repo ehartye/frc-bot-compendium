@@ -1,0 +1,397 @@
+{
+  "arm": "B",
+  "installation": {
+    "version": "0.233.1",
+    "node": "v24.19.0",
+    "python": "3.14.10",
+    "hashes": {
+      "plugin.json": "763019d5c8f2fd19fb1752e1e1fb3aaa6cbf0340d7e1f1198300c24f359c7cd2",
+      "skills/frc-project-setup/SKILL.md": "796a44bfd39ba3ba5d2e8de99032af6440c7a59017eb7589eaecc6c9bb1b859e",
+      "skills/frc-conceptual-design/SKILL.md": "42e66072d8512252b9637c17f24f2f718251660bd6efa7d4a63b8371947e3ac5",
+      "scripts/project-layout.mjs": "f24fd7af54abcf5698dabde1bbdfa7c0a5c1ed02af73f4ccd33a2a353eb0ba8b",
+      "scripts/kickoff-checkpoints.mjs": "55197dcaaafa4c70b9a6b26eb403bacb30e8e23d0f35fe16726f485a1034fb82",
+      "scripts/concept-bot.mjs": "03038aae0745081eabab8ba1a1f9c8f740ec7674fab0f82f864cc96b5367ee70",
+      "scripts/concept-examples.mjs": "958c5d531d0be3f9ad709673776f732552d45235af1a2db65620e7956446b829"
+    }
+  },
+  "runs": [
+    {
+      "id": "01-init",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/project-layout.mjs",
+          "init",
+          "$PROJECT\\robot"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "b969ad0419b1e8271c54802a2f4663c20e2d219d00c70099a60174dc14fcbcb4",
+        "provider": "unset"
+      },
+      "result": {
+        "stdout": "Design checks block in AGENTS.md: written.\nProject layout passed.\nNext: commit the initialized scaffold (git add -A && git commit) before running project-layout.mjs check.\nOptional CI: copy templates/project-ci/ci.yml (see the frc-project-ci skill) when the repository uses GitHub Actions.\n"
+      }
+    },
+    {
+      "id": "02-gate",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/kickoff-checkpoints.mjs",
+          "status",
+          "--dir",
+          "$PROJECT\\robot\\kickoff",
+          "--diff"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "f440e7ca2b716e82c962e6c9632667cecce5f6a0b41efa2334a0d4739274212d",
+        "provider": "unset"
+      },
+      "result": {
+        "status": "incomplete",
+        "changedCheckpoints": [],
+        "staleCheckpoints": [],
+        "deltaActions": [],
+        "diffNarrative": "No CP1 motion-scope.json recorded yet."
+      }
+    },
+    {
+      "id": "03-control",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/concept-examples.mjs",
+          "--before",
+          "2027",
+          "--job",
+          "acquire",
+          "--task",
+          "intake loose pieces",
+          "--piece",
+          "foam ball",
+          "--constraint",
+          "floor pickup"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "6ea080ca25163e5c597ffaceb669204c078acbbf69899a4aea0eea3fd173ce40",
+        "provider": "unset"
+      },
+      "result": {
+        "query": {
+          "before": 2027,
+          "job": "acquire",
+          "task": "intake loose pieces",
+          "piece": "foam ball",
+          "constraint": "floor pickup"
+        },
+        "status": "gap",
+        "reason": "No FRC_EXAMPLE_PROVIDER configured",
+        "examples": []
+      }
+    },
+    {
+      "id": "04-compile",
+      "receipt": {
+        "command": [
+          "node",
+          "--input-type=module",
+          "-e",
+          "import {readFileSync} from 'node:fs';\nimport {compileConceptBot} from './scripts/concept-bot.mjs';\nconsole.log(JSON.stringify(compileConceptBot(JSON.parse(readFileSync(process.argv[1],'utf8')))))",
+          "$PROJECT\\scratch.json"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "d60b011c4dae0840fddb127ed8ebe7f9aae3734695b471bc28176775d0f8d15c",
+        "provider": "unset",
+        "input": "28453a8f7b7c9d2b9dbab33fbce17d1edefffc4ab14253671cca42168d273a16"
+      },
+      "result": {
+        "length": 0.76,
+        "width": 0.72,
+        "height": 1.16,
+        "bumper": 0.08,
+        "speed": 3.5,
+        "concept": {
+          "id": "return-loop",
+          "digest": "29476f65982560574593c91226d0a32d5bb6824841d1b55dfaf698e95acf1159",
+          "drive": {
+            "type": "swerve",
+            "topSpeed": 3.5,
+            "strafeSpeed": 3.5,
+            "accel": 3,
+            "rotation": 210
+          },
+          "body": {
+            "frameLength": 0.76,
+            "frameWidth": 0.72,
+            "bumper": 0.08,
+            "stowedHeight": 1.16,
+            "maxHeight": 1.16,
+            "maxReach": 0.37,
+            "bellyPackaging": "standard"
+          },
+          "mass": {
+            "min": 47.62719885,
+            "max": 47.62719885,
+            "value": 47.62719885,
+            "label": "assumed",
+            "basis": "Subsystem allowance before battery and bumpers",
+            "authoredUnit": "lb",
+            "authoredMin": 105,
+            "authoredMax": 105
+          },
+          "inputs": [
+            {
+              "id": "pickup",
+              "face": "front",
+              "mount": "over-bumper",
+              "width": 0.54,
+              "extension": 0.29,
+              "pieces": [
+                "cylinder"
+              ],
+              "headingTolerance": 15,
+              "acquireHeight": {
+                "min": 0,
+                "max": 0.24
+              },
+              "secondsPerPiece": 1.3,
+              "requiresStop": false
+            }
+          ],
+          "storage": {
+            "capacity": {
+              "cylinder": 2
+            },
+            "transferTime": 0.65,
+            "bumperContainment": false
+          },
+          "outputs": [
+            {
+              "id": "launch",
+              "face": "front",
+              "faces": [
+                "front"
+              ],
+              "kind": "ranged",
+              "pieces": [
+                "cylinder"
+              ],
+              "secondsPerPiece": 1,
+              "requiresStop": true,
+              "successFraction": 0.74,
+              "ranged": {
+                "releaseHeight": 0.94,
+                "launchSpeed": {
+                  "min": 5.9,
+                  "max": 7
+                },
+                "elevation": {
+                  "min": 40,
+                  "max": 40,
+                  "slewDegS": null
+                },
+                "turret": null,
+                "aimTolerance": 2,
+                "firesWhileMoving": false
+              }
+            }
+          ],
+          "concurrency": {
+            "intakeWhileScoring": false
+          }
+        }
+      },
+      "input": {
+        "schema": "frc-design-kernel/concept@1",
+        "id": "return-loop",
+        "name": "Return loop",
+        "basis": "Provisional two shot magazine for timed windows. Pad pressure and clock gating outside model.",
+        "body": {
+          "frameLength": {
+            "value": 760,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "Queue and belt bend"
+          },
+          "frameWidth": {
+            "value": 720,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "Funnel with side utilities"
+          },
+          "bumper": {
+            "value": 80,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "Padded rail"
+          },
+          "stowedHeight": {
+            "value": 1160,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "Upper wheel guard"
+          },
+          "maxHeight": {
+            "value": 1160,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "Fixed tower"
+          },
+          "maxReach": {
+            "value": 370,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "Floor capture stroke"
+          }
+        },
+        "mass": {
+          "value": 105,
+          "unit": "lb",
+          "label": "assumed",
+          "basis": "Subsystem allowance before battery and bumpers"
+        },
+        "drive": {
+          "type": "swerve",
+          "topSpeed": {
+            "value": 3.5,
+            "unit": "m/s",
+            "label": "assumed",
+            "basis": "100 mm wheel at 669 loaded rpm"
+          },
+          "accel": {
+            "value": 3,
+            "unit": "m/s2",
+            "label": "assumed",
+            "basis": "Current limited for sag"
+          },
+          "rotation": {
+            "value": 210,
+            "unit": "deg/s",
+            "label": "assumed",
+            "basis": "Limit cargo disturbances"
+          }
+        },
+        "inputs": [
+          {
+            "id": "pickup",
+            "face": "front",
+            "mount": "over-bumper",
+            "width": {
+              "value": 540,
+              "unit": "mm",
+              "label": "assumed",
+              "basis": "Funnel entry"
+            },
+            "extension": {
+              "value": 290,
+              "unit": "mm",
+              "label": "assumed",
+              "basis": "Beyond bumper to lip"
+            },
+            "pieces": [
+              "cylinder"
+            ],
+            "headingTolerance": {
+              "value": 15,
+              "unit": "deg",
+              "label": "assumed",
+              "basis": "Broadside alignment"
+            },
+            "acquireHeight": {
+              "min": 0,
+              "max": 240,
+              "unit": "mm",
+              "label": "assumed",
+              "basis": "Side resting"
+            },
+            "secondsPerPiece": {
+              "value": 1.3,
+              "unit": "s",
+              "label": "assumed",
+              "basis": "Capture and settle"
+            },
+            "requiresStop": false
+          }
+        ],
+        "storage": {
+          "capacity": {
+            "cylinder": {
+              "value": 2,
+              "unit": "pieces",
+              "label": "assumed",
+              "basis": "Two gate stations"
+            }
+          },
+          "transferTime": {
+            "value": 0.65,
+            "unit": "s",
+            "label": "assumed",
+            "basis": "Rear rise during return"
+          }
+        },
+        "outputs": [
+          {
+            "id": "launch",
+            "face": "front",
+            "kind": "ranged",
+            "pieces": [
+              "cylinder"
+            ],
+            "secondsPerPiece": {
+              "value": 1,
+              "unit": "s",
+              "label": "assumed",
+              "basis": "Reload and recover"
+            },
+            "requiresStop": true,
+            "successFraction": {
+              "value": 0.74,
+              "unit": "1",
+              "label": "assumed",
+              "basis": "Conditional stationary target including window"
+            },
+            "ranged": {
+              "releaseHeight": {
+                "value": 940,
+                "unit": "mm",
+                "label": "assumed",
+                "basis": "Guard reserve"
+              },
+              "launchSpeed": {
+                "min": 5.9,
+                "max": 7,
+                "unit": "m/s",
+                "label": "assumed",
+                "basis": "Drag tuning around 6.19"
+              },
+              "elevation": {
+                "min": 40,
+                "max": 40,
+                "unit": "deg",
+                "label": "assumed",
+                "basis": "Fixed rails"
+              },
+              "aimTolerance": {
+                "value": 2,
+                "unit": "deg",
+                "label": "assumed",
+                "basis": "Allow lateral drift"
+              }
+            }
+          }
+        ],
+        "concurrency": {
+          "intakeWhileScoring": false
+        }
+      }
+    }
+  ]
+}

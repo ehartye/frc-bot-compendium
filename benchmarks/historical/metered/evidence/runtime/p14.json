@@ -1,0 +1,962 @@
+{
+  "arm": "C",
+  "installation": {
+    "version": "0.233.1",
+    "node": "v24.19.0",
+    "python": "3.14.10",
+    "hashes": {
+      "plugin.json": "763019d5c8f2fd19fb1752e1e1fb3aaa6cbf0340d7e1f1198300c24f359c7cd2",
+      "skills/frc-project-setup/SKILL.md": "796a44bfd39ba3ba5d2e8de99032af6440c7a59017eb7589eaecc6c9bb1b859e",
+      "skills/frc-conceptual-design/SKILL.md": "42e66072d8512252b9637c17f24f2f718251660bd6efa7d4a63b8371947e3ac5",
+      "skills/frc-compendium/SKILL.md": "2094c1a4478ef340258949c796ccff8af49fcdbba52ab54a356d6b196740e52f",
+      "scripts/project-layout.mjs": "f24fd7af54abcf5698dabde1bbdfa7c0a5c1ed02af73f4ccd33a2a353eb0ba8b",
+      "scripts/kickoff-checkpoints.mjs": "55197dcaaafa4c70b9a6b26eb403bacb30e8e23d0f35fe16726f485a1034fb82",
+      "scripts/concept-bot.mjs": "03038aae0745081eabab8ba1a1f9c8f740ec7674fab0f82f864cc96b5367ee70",
+      "scripts/concept-examples.mjs": "958c5d531d0be3f9ad709673776f732552d45235af1a2db65620e7956446b829",
+      "scripts/design-fit.mjs": "e30d4bd739cfc3d7c9273ca001edeffd8f77c6f1b65f0071902d3fa91b8d0238"
+    }
+  },
+  "runs": [
+    {
+      "id": "01-init",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/project-layout.mjs",
+          "init",
+          "$PROJECT\\robot"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "b969ad0419b1e8271c54802a2f4663c20e2d219d00c70099a60174dc14fcbcb4",
+        "provider": "private host policy"
+      },
+      "result": {
+        "stdout": "Design checks block in AGENTS.md: written.\nProject layout passed.\nNext: commit the initialized scaffold (git add -A && git commit) before running project-layout.mjs check.\nOptional CI: copy templates/project-ci/ci.yml (see the frc-project-ci skill) when the repository uses GitHub Actions.\n"
+      }
+    },
+    {
+      "id": "02-gate",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/kickoff-checkpoints.mjs",
+          "status",
+          "--dir",
+          "$PROJECT\\robot\\kickoff",
+          "--diff"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "f440e7ca2b716e82c962e6c9632667cecce5f6a0b41efa2334a0d4739274212d",
+        "provider": "private host policy"
+      },
+      "result": {
+        "status": "incomplete",
+        "changedCheckpoints": [],
+        "staleCheckpoints": [],
+        "deltaActions": [],
+        "diffNarrative": "No CP1 motion-scope.json recorded yet."
+      }
+    },
+    {
+      "id": "03-lookup",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/concept-examples.mjs",
+          "--before",
+          "2027",
+          "--job",
+          "acquire",
+          "--task",
+          "lift upright cylinder off shelf with compliant gripper",
+          "--piece",
+          "rigid rod",
+          "--constraint",
+          "retain vertical alignment"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "9f402af18472de24c78037e27f4f875457622314f765ce987bec87ee0f445551",
+        "provider": "private host policy"
+      },
+      "result": {
+        "query": {
+          "before": 2027,
+          "job": "acquire",
+          "task": "lift upright cylinder off shelf with compliant gripper",
+          "piece": "rigid rod",
+          "constraint": "retain vertical alignment"
+        },
+        "status": "review",
+        "hits": [
+          {
+            "season": 2019,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2023,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2017,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2023,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2019,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "04-lookup",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/concept-examples.mjs",
+          "--before",
+          "2027",
+          "--job",
+          "acquire",
+          "--task",
+          "lift upright cylinder off shelf with compliant gripper",
+          "--piece",
+          "rigid rod",
+          "--constraint",
+          "retain vertical alignment"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "f4ca07207694e6a2abee15eb369a9586182153f03e0fc5a8f1bed598c49db665",
+        "provider": "private host policy"
+      },
+      "result": {
+        "query": {
+          "before": 2027,
+          "job": "acquire",
+          "task": "lift upright cylinder off shelf with compliant gripper",
+          "piece": "rigid rod",
+          "constraint": "retain vertical alignment"
+        },
+        "status": "review",
+        "hits": [
+          {
+            "season": 2023,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2025,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2019,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2022,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2019,
+            "retrieval": "hybrid"
+          }
+        ]
+      }
+    },
+    {
+      "id": "05-lookup",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/concept-examples.mjs",
+          "--before",
+          "2027",
+          "--job",
+          "deliver",
+          "--task",
+          "center and place pipe using linear slide",
+          "--piece",
+          "rigid tube",
+          "--constraint",
+          "precise alignment without jamming"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "ae1d8fcd31df5996cb99f28d7deb33bab4c52f878224c573f600bd90be2c04ef",
+        "provider": "private host policy"
+      },
+      "result": {
+        "query": {
+          "before": 2027,
+          "job": "deliver",
+          "task": "center and place pipe using linear slide",
+          "piece": "rigid tube",
+          "constraint": "precise alignment without jamming"
+        },
+        "status": "review",
+        "hits": [
+          {
+            "season": 2019,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2025,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2025,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2025,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2017,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "06-lookup",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/concept-examples.mjs",
+          "--before",
+          "2027",
+          "--job",
+          "deliver",
+          "--task",
+          "center and place pipe using linear slide",
+          "--piece",
+          "rigid tube",
+          "--constraint",
+          "precise alignment without jamming"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "4a18b87bbd94d434c98439fefa184076b86e95de6f3356b8083fc68ea49ee5b4",
+        "provider": "private host policy"
+      },
+      "result": {
+        "query": {
+          "before": 2027,
+          "job": "deliver",
+          "task": "center and place pipe using linear slide",
+          "piece": "rigid tube",
+          "constraint": "precise alignment without jamming"
+        },
+        "status": "review",
+        "hits": [
+          {
+            "season": 2025,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2025,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2017,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2019,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2025,
+            "retrieval": "hybrid"
+          }
+        ]
+      }
+    },
+    {
+      "id": "07-fit",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/design-fit.mjs",
+          "conceptual",
+          "$PROJECT\\plan.json"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "fb0fc51f529398ee08801f4995a1228ca29ac3ccef54f61e5bfecc61403cdc25",
+        "provider": "private host policy",
+        "input": "8119b1e06a68b2f25b06dfe2be3b679c491cd32e4f09f77b5b27cc10c17c6cee"
+      },
+      "result": {
+        "status": "review",
+        "candidate": "shuttle",
+        "coverage": []
+      },
+      "input": {
+        "candidate": "shuttle",
+        "request": {
+          "schema": "design-fit/v1",
+          "mechanism": "elevator",
+          "before": 2027,
+          "limit": 3,
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ],
+          "task": {
+            "shape": "cylinder",
+            "mass_kg": 0.65,
+            "diameter_mm": 50,
+            "length_mm": 400,
+            "lift_m": 0.65,
+            "opening_mm": 90
+          },
+          "tolerances": {
+            "mass_kg": 0.05,
+            "diameter_mm": 2,
+            "length_mm": 5,
+            "lift_m": 0.02,
+            "opening_mm": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "08-compile",
+      "receipt": {
+        "command": [
+          "node",
+          "--input-type=module",
+          "-e",
+          "import {readFileSync} from 'node:fs';\nimport {compileConceptBot} from './scripts/concept-bot.mjs';\nconsole.log(JSON.stringify(compileConceptBot(JSON.parse(readFileSync(process.argv[1],'utf8')))))",
+          "$PROJECT\\scratch.json"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 1,
+        "error": "file:///$PLUGIN/scripts/concept-bot.mjs:73\nconst fail=(path,message)=>{throw Error(path+': '+message);};\n                                  ^\n\nError: outputs[1].face: use front, back, left or right.\n    at fail (file:///$PLUGIN/scripts/concept-bot.mjs:73:35)\n    at face (file:///$PLUGIN/scripts/concept-bot.mjs:154:25)\n    at file:///$PLUGIN/scripts/concept-bot.mjs:272:19\n    at Array.map (<anonymous>)\n    at parse (file:///$PLUGIN/scripts/concept-bot.mjs:255:29)\n    at compileConceptBot (file:///$PLUGIN/scripts/concept-bot.mjs:375:34)\n    at file:///$PLUGIN/[eval1]:3:28\n    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)\n    at async node:internal/modules/esm/loader:224:26\n    at async ModuleLoader.executeModuleJob (node:internal/modules/esm/loader:221:20)\n\nNode.js v24.19.0\n",
+        "output": "b4ba12673cbed1a6b5424f5da9e830d424b33e76a678147ecc696974b3350dd0",
+        "provider": "private host policy",
+        "input": "b3a1667445c530c894cfdfe088f73546c492172def02add27352d585dadd17fe"
+      },
+      "result": {
+        "stdout": ""
+      },
+      "input": {
+        "schema": "frc-design-kernel/concept@1",
+        "id": "shuttle",
+        "name": "Shuttle",
+        "basis": "Provisional key shuttle with rear low preload drawer. Separate capacity keys indicate mutually exclusive modes. Never load both.",
+        "body": {
+          "frameLength": {
+            "value": 740,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "Square chassis"
+          },
+          "frameWidth": {
+            "value": 740,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "Square chassis"
+          },
+          "bumper": {
+            "value": 75,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "Padding and backing"
+          },
+          "stowedHeight": {
+            "value": 1040,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "Mast"
+          },
+          "maxHeight": {
+            "value": 1690,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "Lift sweep bound"
+          },
+          "maxReach": {
+            "value": 470,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "Rear drawer travel limit"
+          }
+        },
+        "mass": {
+          "min": 46,
+          "max": 53,
+          "unit": "kg",
+          "label": "assumed",
+          "basis": "Bare robot target range excluding battery and bumpers"
+        },
+        "drive": {
+          "type": "swerve",
+          "topSpeed": {
+            "value": 3.5,
+            "unit": "m/s",
+            "label": "assumed",
+            "basis": "Transit cap"
+          },
+          "accel": {
+            "value": 2.5,
+            "unit": "m/s2",
+            "label": "assumed",
+            "basis": "Current limited"
+          },
+          "rotation": {
+            "value": 180,
+            "unit": "deg/s",
+            "label": "assumed",
+            "basis": "Driver control target"
+          }
+        },
+        "inputs": [
+          {
+            "id": "jaw",
+            "face": "front",
+            "width": {
+              "value": 110,
+              "unit": "mm",
+              "label": "assumed",
+              "basis": "Jaw throat"
+            },
+            "extension": {
+              "value": 410,
+              "unit": "mm",
+              "label": "assumed",
+              "basis": "Extended clamp envelope"
+            },
+            "mount": "over-bumper",
+            "pieces": [
+              "key"
+            ],
+            "headingTolerance": {
+              "value": 5,
+              "unit": "deg",
+              "label": "assumed",
+              "basis": "Target approach window"
+            },
+            "acquireHeight": {
+              "min": 700,
+              "max": 900,
+              "unit": "mm",
+              "label": "assumed",
+              "basis": "Clamp near upper end"
+            },
+            "secondsPerPiece": {
+              "value": 4,
+              "unit": "s",
+              "label": "assumed",
+              "basis": "Capture and retract"
+            },
+            "requiresStop": true
+          }
+        ],
+        "storage": {
+          "capacity": {
+            "key": {
+              "value": 1,
+              "unit": "pieces",
+              "label": "assumed",
+              "basis": "Jaw alone"
+            },
+            "pouch": {
+              "value": 1,
+              "unit": "pieces",
+              "label": "assumed",
+              "basis": "Preload only when jaw empty"
+            }
+          },
+          "transferTime": {
+            "value": 0.1,
+            "unit": "s",
+            "label": "assumed",
+            "basis": "Sensor confirmation"
+          }
+        },
+        "outputs": [
+          {
+            "id": "socket",
+            "face": "front",
+            "kind": "place",
+            "pieces": [
+              "key"
+            ],
+            "secondsPerPiece": {
+              "value": 6,
+              "unit": "s",
+              "label": "assumed",
+              "basis": "Dock place and reset"
+            },
+            "requiresStop": true,
+            "successFraction": {
+              "value": 0.9,
+              "unit": "1",
+              "label": "assumed",
+              "basis": "Conditional on presented piece"
+            },
+            "place": {
+              "standOff": {
+                "min": 100,
+                "max": 265,
+                "unit": "mm",
+                "label": "assumed",
+                "basis": "Target relative to bumper"
+              },
+              "headingTolerance": {
+                "value": 2,
+                "unit": "deg",
+                "label": "assumed",
+                "basis": "Target approach window"
+              },
+              "releaseHeight": {
+                "min": 1120,
+                "max": 1140,
+                "unit": "mm",
+                "label": "assumed",
+                "basis": "Piece center at release"
+              }
+            }
+          },
+          {
+            "id": "drawer",
+            "face": "rear",
+            "kind": "place",
+            "pieces": [
+              "pouch"
+            ],
+            "secondsPerPiece": {
+              "value": 5,
+              "unit": "s",
+              "label": "assumed",
+              "basis": "Dock place and reset"
+            },
+            "requiresStop": true,
+            "successFraction": {
+              "value": 0.9,
+              "unit": "1",
+              "label": "assumed",
+              "basis": "Conditional on presented piece"
+            },
+            "place": {
+              "standOff": {
+                "min": 150,
+                "max": 400,
+                "unit": "mm",
+                "label": "assumed",
+                "basis": "Target relative to bumper"
+              },
+              "headingTolerance": {
+                "value": 5,
+                "unit": "deg",
+                "label": "assumed",
+                "basis": "Target approach window"
+              },
+              "releaseHeight": {
+                "min": 630,
+                "max": 710,
+                "unit": "mm",
+                "label": "assumed",
+                "basis": "Piece center at release"
+              }
+            }
+          }
+        ],
+        "concurrency": {
+          "intakeWhileScoring": false
+        }
+      }
+    },
+    {
+      "id": "09-compile",
+      "receipt": {
+        "command": [
+          "node",
+          "--input-type=module",
+          "-e",
+          "import {readFileSync} from 'node:fs';\nimport {compileConceptBot} from './scripts/concept-bot.mjs';\nconsole.log(JSON.stringify(compileConceptBot(JSON.parse(readFileSync(process.argv[1],'utf8')))))",
+          "$PROJECT\\scratch.json"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "e0484e34bbcdc7101a20e7fa227b18452e06c7de3dfcd1d87f6aafca52ea052f",
+        "provider": "private host policy",
+        "input": "6fb14a66c13e333b1ab4d167865b91ba2087029231d5da249fc9282cdbc9213c"
+      },
+      "result": {
+        "length": 0.74,
+        "width": 0.74,
+        "height": 1.04,
+        "bumper": 0.075,
+        "speed": 3.5,
+        "concept": {
+          "id": "shuttle",
+          "digest": "cd2ed3251576699f1249a0205dab3e6b78514fa654a3b273c88e05633c921667",
+          "drive": {
+            "type": "swerve",
+            "topSpeed": 3.5,
+            "strafeSpeed": 3.5,
+            "accel": 2.5,
+            "rotation": 180
+          },
+          "body": {
+            "frameLength": 0.74,
+            "frameWidth": 0.74,
+            "bumper": 0.075,
+            "stowedHeight": 1.04,
+            "maxHeight": 1.69,
+            "maxReach": 0.47,
+            "bellyPackaging": "standard"
+          },
+          "mass": {
+            "min": 46,
+            "max": 53,
+            "value": 49.5,
+            "label": "assumed",
+            "basis": "Bare robot target range excluding battery and bumpers",
+            "authoredUnit": "kg",
+            "authoredMin": 46,
+            "authoredMax": 53
+          },
+          "inputs": [
+            {
+              "id": "jaw",
+              "face": "front",
+              "mount": "over-bumper",
+              "width": 0.11,
+              "extension": 0.41,
+              "pieces": [
+                "key"
+              ],
+              "headingTolerance": 5,
+              "acquireHeight": {
+                "min": 0.7,
+                "max": 0.9
+              },
+              "secondsPerPiece": 4,
+              "requiresStop": true
+            }
+          ],
+          "storage": {
+            "capacity": {
+              "key": 1,
+              "pouch": 1
+            },
+            "transferTime": 0.1,
+            "bumperContainment": false
+          },
+          "outputs": [
+            {
+              "id": "socket",
+              "face": "front",
+              "faces": [
+                "front"
+              ],
+              "kind": "place",
+              "pieces": [
+                "key"
+              ],
+              "secondsPerPiece": 6,
+              "requiresStop": true,
+              "successFraction": 0.9,
+              "place": {
+                "standOff": {
+                  "min": 0.1,
+                  "max": 0.265
+                },
+                "headingTolerance": 2,
+                "releaseHeight": {
+                  "min": 1.12,
+                  "max": 1.14
+                }
+              }
+            },
+            {
+              "id": "drawer",
+              "face": "back",
+              "faces": [
+                "back"
+              ],
+              "kind": "place",
+              "pieces": [
+                "pouch"
+              ],
+              "secondsPerPiece": 5,
+              "requiresStop": true,
+              "successFraction": 0.9,
+              "place": {
+                "standOff": {
+                  "min": 0.15,
+                  "max": 0.4
+                },
+                "headingTolerance": 5,
+                "releaseHeight": {
+                  "min": 0.63,
+                  "max": 0.71
+                }
+              }
+            }
+          ],
+          "concurrency": {
+            "intakeWhileScoring": false
+          }
+        }
+      },
+      "input": {
+        "schema": "frc-design-kernel/concept@1",
+        "id": "shuttle",
+        "name": "Shuttle",
+        "basis": "Provisional key shuttle with rear low preload drawer. Separate capacity keys indicate mutually exclusive modes. Never load both.",
+        "body": {
+          "frameLength": {
+            "value": 740,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "Square chassis"
+          },
+          "frameWidth": {
+            "value": 740,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "Square chassis"
+          },
+          "bumper": {
+            "value": 75,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "Padding and backing"
+          },
+          "stowedHeight": {
+            "value": 1040,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "Mast"
+          },
+          "maxHeight": {
+            "value": 1690,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "Lift sweep bound"
+          },
+          "maxReach": {
+            "value": 470,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "Rear drawer travel limit"
+          }
+        },
+        "mass": {
+          "min": 46,
+          "max": 53,
+          "unit": "kg",
+          "label": "assumed",
+          "basis": "Bare robot target range excluding battery and bumpers"
+        },
+        "drive": {
+          "type": "swerve",
+          "topSpeed": {
+            "value": 3.5,
+            "unit": "m/s",
+            "label": "assumed",
+            "basis": "Transit cap"
+          },
+          "accel": {
+            "value": 2.5,
+            "unit": "m/s2",
+            "label": "assumed",
+            "basis": "Current limited"
+          },
+          "rotation": {
+            "value": 180,
+            "unit": "deg/s",
+            "label": "assumed",
+            "basis": "Driver control target"
+          }
+        },
+        "inputs": [
+          {
+            "id": "jaw",
+            "face": "front",
+            "width": {
+              "value": 110,
+              "unit": "mm",
+              "label": "assumed",
+              "basis": "Jaw throat"
+            },
+            "extension": {
+              "value": 410,
+              "unit": "mm",
+              "label": "assumed",
+              "basis": "Extended clamp envelope"
+            },
+            "mount": "over-bumper",
+            "pieces": [
+              "key"
+            ],
+            "headingTolerance": {
+              "value": 5,
+              "unit": "deg",
+              "label": "assumed",
+              "basis": "Target approach window"
+            },
+            "acquireHeight": {
+              "min": 700,
+              "max": 900,
+              "unit": "mm",
+              "label": "assumed",
+              "basis": "Clamp near upper end"
+            },
+            "secondsPerPiece": {
+              "value": 4,
+              "unit": "s",
+              "label": "assumed",
+              "basis": "Capture and retract"
+            },
+            "requiresStop": true
+          }
+        ],
+        "storage": {
+          "capacity": {
+            "key": {
+              "value": 1,
+              "unit": "pieces",
+              "label": "assumed",
+              "basis": "Jaw alone"
+            },
+            "pouch": {
+              "value": 1,
+              "unit": "pieces",
+              "label": "assumed",
+              "basis": "Preload only when jaw empty"
+            }
+          },
+          "transferTime": {
+            "value": 0.1,
+            "unit": "s",
+            "label": "assumed",
+            "basis": "Sensor confirmation"
+          }
+        },
+        "outputs": [
+          {
+            "id": "socket",
+            "face": "front",
+            "kind": "place",
+            "pieces": [
+              "key"
+            ],
+            "secondsPerPiece": {
+              "value": 6,
+              "unit": "s",
+              "label": "assumed",
+              "basis": "Dock place and reset"
+            },
+            "requiresStop": true,
+            "successFraction": {
+              "value": 0.9,
+              "unit": "1",
+              "label": "assumed",
+              "basis": "Conditional on presented piece"
+            },
+            "place": {
+              "standOff": {
+                "min": 100,
+                "max": 265,
+                "unit": "mm",
+                "label": "assumed",
+                "basis": "Target relative to bumper"
+              },
+              "headingTolerance": {
+                "value": 2,
+                "unit": "deg",
+                "label": "assumed",
+                "basis": "Target approach window"
+              },
+              "releaseHeight": {
+                "min": 1120,
+                "max": 1140,
+                "unit": "mm",
+                "label": "assumed",
+                "basis": "Piece center at release"
+              }
+            }
+          },
+          {
+            "id": "drawer",
+            "face": "back",
+            "kind": "place",
+            "pieces": [
+              "pouch"
+            ],
+            "secondsPerPiece": {
+              "value": 5,
+              "unit": "s",
+              "label": "assumed",
+              "basis": "Dock place and reset"
+            },
+            "requiresStop": true,
+            "successFraction": {
+              "value": 0.9,
+              "unit": "1",
+              "label": "assumed",
+              "basis": "Conditional on presented piece"
+            },
+            "place": {
+              "standOff": {
+                "min": 150,
+                "max": 400,
+                "unit": "mm",
+                "label": "assumed",
+                "basis": "Target relative to bumper"
+              },
+              "headingTolerance": {
+                "value": 5,
+                "unit": "deg",
+                "label": "assumed",
+                "basis": "Target approach window"
+              },
+              "releaseHeight": {
+                "min": 630,
+                "max": 710,
+                "unit": "mm",
+                "label": "assumed",
+                "basis": "Piece center at release"
+              }
+            }
+          }
+        ],
+        "concurrency": {
+          "intakeWhileScoring": false
+        }
+      }
+    }
+  ]
+}
