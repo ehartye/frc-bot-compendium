@@ -70,6 +70,8 @@ The [metered Phase 42 repeat](benchmarks/historical/metered/) used 16 fresh desi
 | With compendium research | 89.48 | 1,287,325 | 236.80 |
 | With research and workbench | 87.40 | 1,372,818 | 246.51 |
 
+The [Phase 43 student kickoff benchmark](benchmarks/historical/journeys/) let 16 AI designers choose how to answer a student's question in disposable projects. Of those with access, **11 of 12 opened guidance, 4 of 8 searched examples, 0 of 8 used the workbench and 4 of 4 searched the restricted wiki**. Full access averaged 85.42 versus 81.56 points for general AI, with two wins and two losses. It added 18.55 seconds and about 79,470 tokens per design including cached input. Actual student behavior remains untested.
+
 **What did the robot actually do?** In **Research → Compare by**, choose a metric. Set **Value evidence** to **Observed** for a timed video interval or a reading from a robot log. Check what starts and ends the interval. **Reported result** shows outcomes described by a team. Keep **Command or setting**, **Estimate** and **Unverified** separate when deciding what to test. [Read the five labels](docs/workbench.md#read-the-evidence-for-a-number).
 
 The 334 robot seasons above count coverage of the performance search at grades A–C. A robot can qualify with a setting alone. The workbench labels individual values across all grades, including launch and lift metrics. A single mechanism can have several kinds of evidence.

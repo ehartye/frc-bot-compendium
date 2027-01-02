@@ -1,0 +1,121 @@
+{
+  "arm": "D",
+  "runs": [
+    {
+      "action": "guide",
+      "args": [
+        "conceptual-design"
+      ],
+      "family": "plugin",
+      "started": "2027-01-02T02:57:14.139027+00:00",
+      "ok": true,
+      "elapsed_ms": 0,
+      "output": "080c8debd699fdf94691ec7a6b66e057a3ac4f71377021c1fec185f59e599f4b",
+      "result": {
+        "characters": 14596
+      }
+    },
+    {
+      "action": "wiki",
+      "args": [
+        "flywheel shooter"
+      ],
+      "family": "wiki",
+      "started": "2027-01-02T02:57:14.229729+00:00",
+      "exit": 0,
+      "ok": true,
+      "elapsed_ms": 458,
+      "output": "8205ebd1b2adef60161580a97746a22a9b0225f03cb5e95fbe987716a1e2828e",
+      "result": {
+        "tier": "lexical",
+        "hits": [
+          {
+            "page": "mechanism-state-machines",
+            "start": 27,
+            "end": 36
+          },
+          {
+            "page": "compliant-contact-evidence",
+            "start": 21,
+            "end": 27
+          },
+          {
+            "page": "intakes-launchers",
+            "start": 19,
+            "end": 27
+          }
+        ]
+      }
+    },
+    {
+      "action": "lookup",
+      "args": [
+        "balls",
+        "collect and shoot",
+        "soft balls",
+        "fixed hood"
+      ],
+      "family": "compendium",
+      "started": "2027-01-02T02:57:14.782743+00:00",
+      "exit": 2,
+      "ok": false,
+      "elapsed_ms": 48,
+      "output": "5e5d554da0c2e5d7cbf327e876af071b84d86d33fb096f3965ccf6f23ca89577",
+      "result": {
+        "error": "Supply --before YYYY --job (drive|acquire|retain|transfer|position|deliver|endgame|sense|structure) --task TEXT --piece TEXT --constraint TEXT"
+      }
+    },
+    {
+      "action": "lookup",
+      "args": [
+        "transfer",
+        "index six balls",
+        "ball",
+        "rapid feed"
+      ],
+      "family": "compendium",
+      "started": "2027-01-02T02:57:18.583637+00:00",
+      "exit": 0,
+      "ok": true,
+      "elapsed_ms": 21981,
+      "output": "4c7c23a55d216bac9d0572f8031e0905140a2a7b9d2068d4ebf30f6d8a4a099d",
+      "result": {
+        "query": {
+          "before": 2027,
+          "job": "transfer",
+          "task": "index six balls",
+          "piece": "ball",
+          "constraint": "rapid feed"
+        },
+        "status": "review",
+        "hits": [
+          {
+            "season": 2017,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2020,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2026,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2022,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2021,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          }
+        ]
+      }
+    }
+  ]
+}
