@@ -1,0 +1,945 @@
+{
+  "arm": "D",
+  "installation": {
+    "version": "0.233.1",
+    "node": "v24.19.0",
+    "python": "3.14.10",
+    "hashes": {
+      "plugin.json": "763019d5c8f2fd19fb1752e1e1fb3aaa6cbf0340d7e1f1198300c24f359c7cd2",
+      "skills/frc-project-setup/SKILL.md": "796a44bfd39ba3ba5d2e8de99032af6440c7a59017eb7589eaecc6c9bb1b859e",
+      "skills/frc-conceptual-design/SKILL.md": "42e66072d8512252b9637c17f24f2f718251660bd6efa7d4a63b8371947e3ac5",
+      "skills/frc-compendium/SKILL.md": "2094c1a4478ef340258949c796ccff8af49fcdbba52ab54a356d6b196740e52f",
+      "scripts/project-layout.mjs": "f24fd7af54abcf5698dabde1bbdfa7c0a5c1ed02af73f4ccd33a2a353eb0ba8b",
+      "scripts/kickoff-checkpoints.mjs": "55197dcaaafa4c70b9a6b26eb403bacb30e8e23d0f35fe16726f485a1034fb82",
+      "scripts/concept-bot.mjs": "03038aae0745081eabab8ba1a1f9c8f740ec7674fab0f82f864cc96b5367ee70",
+      "scripts/concept-examples.mjs": "958c5d531d0be3f9ad709673776f732552d45235af1a2db65620e7956446b829",
+      "scripts/design-fit.mjs": "e30d4bd739cfc3d7c9273ca001edeffd8f77c6f1b65f0071902d3fa91b8d0238"
+    }
+  },
+  "runs": [
+    {
+      "id": "01-init",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/project-layout.mjs",
+          "init",
+          "$PROJECT\\robot"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "b969ad0419b1e8271c54802a2f4663c20e2d219d00c70099a60174dc14fcbcb4",
+        "provider": "private host policy"
+      },
+      "result": {
+        "stdout": "Design checks block in AGENTS.md: written.\nProject layout passed.\nNext: commit the initialized scaffold (git add -A && git commit) before running project-layout.mjs check.\nOptional CI: copy templates/project-ci/ci.yml (see the frc-project-ci skill) when the repository uses GitHub Actions.\n"
+      }
+    },
+    {
+      "id": "02-gate",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/kickoff-checkpoints.mjs",
+          "status",
+          "--dir",
+          "$PROJECT\\robot\\kickoff",
+          "--diff"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "f440e7ca2b716e82c962e6c9632667cecce5f6a0b41efa2334a0d4739274212d",
+        "provider": "private host policy"
+      },
+      "result": {
+        "status": "incomplete",
+        "changedCheckpoints": [],
+        "staleCheckpoints": [],
+        "deltaActions": [],
+        "diffNarrative": "No CP1 motion-scope.json recorded yet."
+      }
+    },
+    {
+      "id": "03-capabilities",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/design-fit.mjs",
+          "capabilities"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "98341fbeefcc0767e5bf882a6a42896e0ec0b8848e74dc2b3b0b40f5936aa930",
+        "provider": "private host policy"
+      },
+      "result": {
+        "version": "0.233.1",
+        "supports": [
+          "guided-project/v1",
+          "concept-revision",
+          "shortlist",
+          "template",
+          "recover",
+          "value-evidence",
+          "compatibility"
+        ]
+      }
+    },
+    {
+      "id": "04-lookup",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/concept-examples.mjs",
+          "--before",
+          "2027",
+          "--job",
+          "position",
+          "--task",
+          "raise and align elevator at high shelf",
+          "--piece",
+          "rigid panel",
+          "--constraint",
+          "low stowed height"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "c687ee014a12b47257aaa5b4d8efeabc5d0760035e013daecd960438f154db5d",
+        "provider": "private host policy"
+      },
+      "result": {
+        "query": {
+          "before": 2027,
+          "job": "position",
+          "task": "raise and align elevator at high shelf",
+          "piece": "rigid panel",
+          "constraint": "low stowed height"
+        },
+        "status": "review",
+        "hits": [
+          {
+            "season": 2018,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2019,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2018,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2019,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2024,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "05-lookup",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/concept-examples.mjs",
+          "--before",
+          "2027",
+          "--job",
+          "position",
+          "--task",
+          "raise and align elevator at high shelf",
+          "--piece",
+          "rigid panel",
+          "--constraint",
+          "low stowed height"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "a11c770e50a35ab11464ec8e7dbce2852347b9c05eff5383a863674d374652be",
+        "provider": "private host policy"
+      },
+      "result": {
+        "query": {
+          "before": 2027,
+          "job": "position",
+          "task": "raise and align elevator at high shelf",
+          "piece": "rigid panel",
+          "constraint": "low stowed height"
+        },
+        "status": "review",
+        "hits": [
+          {
+            "season": 2018,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2018,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2018,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2018,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2019,
+            "retrieval": "hybrid"
+          }
+        ]
+      }
+    },
+    {
+      "id": "06-lookup",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/concept-examples.mjs",
+          "--before",
+          "2027",
+          "--job",
+          "position",
+          "--task",
+          "cascade chain cable elevator counterbalance",
+          "--piece",
+          "box",
+          "--constraint",
+          "synchronized stages under load"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "80731a096cddaac8a8ba2894bb10a558dd81268cfc91e8ace0edc29852f7e489",
+        "provider": "private host policy"
+      },
+      "result": {
+        "query": {
+          "before": 2027,
+          "job": "position",
+          "task": "cascade chain cable elevator counterbalance",
+          "piece": "box",
+          "constraint": "synchronized stages under load"
+        },
+        "status": "review",
+        "hits": [
+          {
+            "season": 2018,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2019,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2025,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2025,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2025,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "07-lookup",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/concept-examples.mjs",
+          "--before",
+          "2027",
+          "--job",
+          "position",
+          "--task",
+          "cascade chain cable elevator counterbalance",
+          "--piece",
+          "box",
+          "--constraint",
+          "synchronized stages under load"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "1d7487dc4f4e978f23497cce03f5f14c36e5ceefbedd8b84703ef981438843fe",
+        "provider": "private host policy"
+      },
+      "result": {
+        "query": {
+          "before": 2027,
+          "job": "position",
+          "task": "cascade chain cable elevator counterbalance",
+          "piece": "box",
+          "constraint": "synchronized stages under load"
+        },
+        "status": "review",
+        "hits": [
+          {
+            "season": 2018,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2019,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2025,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2025,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2025,
+            "retrieval": "hybrid"
+          }
+        ]
+      }
+    },
+    {
+      "id": "08-fit",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/design-fit.mjs",
+          "conceptual",
+          "$PROJECT\\plan.json"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "473850001f757fb8d256982c0da1770bf33dd9273d767595600a593b64fa860c",
+        "provider": "private host policy",
+        "input": "cd3476d86e979a6417f1718bb0a073167a44253930401459e44b95b195cdd1ae"
+      },
+      "result": {
+        "status": "review",
+        "candidate": "shelf-lift",
+        "coverage": [
+          {
+            "compared": 1,
+            "requested": 4,
+            "evidence": "lead"
+          },
+          {
+            "compared": 2,
+            "requested": 4,
+            "evidence": "lead"
+          }
+        ]
+      },
+      "input": {
+        "candidate": "shelf-lift",
+        "request": {
+          "schema": "design-fit/v1",
+          "mechanism": "elevator",
+          "before": 2027,
+          "limit": 2,
+          "task": {
+            "mass_kg": 1.1,
+            "lift_m": 1.07,
+            "width_mm": 315,
+            "height_mm": 35
+          },
+          "tolerances": {
+            "mass_kg": 0.15,
+            "lift_m": 0.05,
+            "width_mm": 20,
+            "height_mm": 8
+          }
+        }
+      }
+    },
+    {
+      "id": "09-suggest",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/design-fit.mjs",
+          "suggest",
+          "$PROJECT\\plan.json"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "87c003cf11d170ef412b389f04d0e6f93bf237778846ca4c600f12bca6fb93d7",
+        "provider": "private host policy",
+        "input": "cd3476d86e979a6417f1718bb0a073167a44253930401459e44b95b195cdd1ae"
+      },
+      "result": {
+        "candidate": "shelf-lift",
+        "request": {
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ],
+          "limit": 2,
+          "schema": "design-fit/v1",
+          "mechanism": "elevator",
+          "before": 2027,
+          "task": {
+            "mass_kg": 1.1,
+            "lift_m": 1.07,
+            "width_mm": 315,
+            "height_mm": 35
+          },
+          "tolerances": {
+            "mass_kg": 0.15,
+            "lift_m": 0.05,
+            "width_mm": 20,
+            "height_mm": 8
+          }
+        },
+        "project": {
+          "schema": "guided-project/v1",
+          "maxMotors": 2,
+          "limit": 1,
+          "weight": 60,
+          "profiles": [
+            [
+              6000,
+              3
+            ],
+            [
+              5000,
+              4
+            ]
+          ],
+          "axes": {
+            "reduction": [
+              2,
+              6,
+              12
+            ],
+            "efficiency": [
+              0.8
+            ],
+            "radius_m": [
+              0.025,
+              0.05
+            ],
+            "carriage_kg": [
+              3,
+              5
+            ],
+            "travel_m": [
+              1.07
+            ]
+          },
+          "robustness": {
+            "schema": "robustness/v1",
+            "voltage": 15,
+            "efficiency": 5,
+            "load": 5,
+            "tolerance": 2,
+            "wear": 5,
+            "control": 3
+          }
+        }
+      },
+      "input": {
+        "candidate": "shelf-lift",
+        "request": {
+          "schema": "design-fit/v1",
+          "mechanism": "elevator",
+          "before": 2027,
+          "limit": 2,
+          "task": {
+            "mass_kg": 1.1,
+            "lift_m": 1.07,
+            "width_mm": 315,
+            "height_mm": 35
+          },
+          "tolerances": {
+            "mass_kg": 0.15,
+            "lift_m": 0.05,
+            "width_mm": 20,
+            "height_mm": 8
+          }
+        }
+      }
+    },
+    {
+      "id": "10-sweep",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/design-fit.mjs",
+          "conceptual",
+          "$PROJECT\\guided.json"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "b9228c357104d22f2220a07d6185f54988192daff348bd9388572af15a935bc1",
+        "provider": "private host policy",
+        "input": "363167447b78761a319b74768e16592349e1073fbbaf0567972c50d97c3a750a"
+      },
+      "result": {
+        "status": "review",
+        "candidate": "shelf-lift",
+        "coverage": [
+          {
+            "compared": 1,
+            "requested": 4,
+            "evidence": "lead"
+          },
+          {
+            "compared": 2,
+            "requested": 4,
+            "evidence": "lead"
+          }
+        ],
+        "search": {
+          "metric": "lift_s",
+          "direction": -1,
+          "eligible": 6,
+          "rows": [
+            {
+              "index": 0,
+              "status": "screened",
+              "value": 0.6096390760912108,
+              "margin": 0.9903609239087893,
+              "failed": [],
+              "frontier": true,
+              "stress": "screened"
+            },
+            {
+              "index": 1,
+              "status": "screened",
+              "value": 0.7658846228287554,
+              "margin": 0.8341153771712447,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 3,
+              "status": "screened",
+              "value": 0.5578755341949619,
+              "margin": 1.0421244658050381,
+              "failed": [],
+              "frontier": true,
+              "stress": "screened"
+            },
+            {
+              "index": 2,
+              "status": "screened",
+              "value": 0.9294178699947611,
+              "margin": 0.670582130005239,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 4,
+              "status": "screened",
+              "value": 0.7218324030274131,
+              "margin": 0.878167596972587,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 5,
+              "status": "screened",
+              "value": 0.88912743678171,
+              "margin": 0.7108725632182901,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            }
+          ],
+          "robustness": {
+            "samplesPerCase": 144,
+            "screened": 6,
+            "nominalLeader": 0,
+            "largestReserve": 3
+          }
+        }
+      },
+      "input": {
+        "candidate": "shelf-lift",
+        "request": {
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ],
+          "limit": 2,
+          "schema": "design-fit/v1",
+          "mechanism": "elevator",
+          "before": 2027,
+          "task": {
+            "mass_kg": 1.1,
+            "lift_m": 1.07,
+            "width_mm": 315,
+            "height_mm": 35
+          },
+          "tolerances": {
+            "mass_kg": 0.15,
+            "lift_m": 0.05,
+            "width_mm": 20,
+            "height_mm": 8
+          }
+        },
+        "project": {
+          "schema": "guided-project/v1",
+          "maxMotors": 2,
+          "limit": 1.6,
+          "weight": 60,
+          "profiles": [
+            [
+              6000,
+              3
+            ]
+          ],
+          "axes": {
+            "reduction": [
+              12,
+              16,
+              20
+            ],
+            "efficiency": [
+              0.8
+            ],
+            "radius_m": [
+              0.04
+            ],
+            "carriage_kg": [
+              8
+            ],
+            "travel_m": [
+              1.07
+            ]
+          },
+          "robustness": {
+            "schema": "robustness/v1",
+            "voltage": 20,
+            "efficiency": 5,
+            "load": 5,
+            "tolerance": 2,
+            "wear": 5,
+            "control": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "11-compile",
+      "receipt": {
+        "command": [
+          "node",
+          "--input-type=module",
+          "-e",
+          "import {readFileSync} from 'node:fs';\nimport {compileConceptBot} from './scripts/concept-bot.mjs';\nconsole.log(JSON.stringify(compileConceptBot(JSON.parse(readFileSync(process.argv[1],'utf8')))))",
+          "$PROJECT\\scratch.json"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "c77faefb68eca578557ea0621a1b9605a6564966dfb2eace721e4e5e5248f3dc",
+        "provider": "private host policy",
+        "input": "84c11edd6397cb20922a48f98a2df8f575decb0b6866f44d2c771fedb03166ac"
+      },
+      "result": {
+        "length": 0.75,
+        "width": 0.74,
+        "height": 0.84,
+        "bumper": 0.08,
+        "speed": 3.6,
+        "concept": {
+          "id": "shelf-lift",
+          "digest": "d892c29b537056085d83da3d3cb6b88cfbe19f3cbc807f23d7af2f369c90d29d",
+          "drive": {
+            "type": "swerve",
+            "topSpeed": 3.6,
+            "strafeSpeed": 3.6,
+            "accel": 2.5,
+            "rotation": 180
+          },
+          "body": {
+            "frameLength": 0.75,
+            "frameWidth": 0.74,
+            "bumper": 0.08,
+            "stowedHeight": 0.84,
+            "maxHeight": 1.65,
+            "maxReach": 0.35,
+            "bellyPackaging": "standard"
+          },
+          "mass": {
+            "min": 48,
+            "max": 53,
+            "value": 50.5,
+            "label": "assumed",
+            "basis": "Inspection budget",
+            "authoredUnit": "kg",
+            "authoredMin": 48,
+            "authoredMax": 53
+          },
+          "inputs": [
+            {
+              "id": "shelf",
+              "face": "front",
+              "mount": "over-bumper",
+              "width": 0.365,
+              "extension": 0.27,
+              "pieces": [
+                "tile"
+              ],
+              "headingTolerance": 3,
+              "acquireHeight": {
+                "min": 0.775,
+                "max": 0.785
+              },
+              "secondsPerPiece": 3,
+              "requiresStop": true
+            }
+          ],
+          "storage": {
+            "capacity": {
+              "tile": 1
+            },
+            "transferTime": 0.5,
+            "bumperContainment": false
+          },
+          "outputs": [
+            {
+              "id": "slot",
+              "face": "front",
+              "faces": [
+                "front"
+              ],
+              "kind": "place",
+              "pieces": [
+                "tile"
+              ],
+              "secondsPerPiece": 4,
+              "requiresStop": true,
+              "successFraction": 0.85,
+              "place": {
+                "standOff": {
+                  "min": 0,
+                  "max": 0
+                },
+                "headingTolerance": 1,
+                "releaseHeight": {
+                  "min": 0.45,
+                  "max": 1.52
+                }
+              }
+            }
+          ],
+          "concurrency": {
+            "intakeWhileScoring": false
+          }
+        }
+      },
+      "input": {
+        "schema": "frc-design-kernel/concept@1",
+        "id": "shelf-lift",
+        "name": "Shelf lift",
+        "basis": "Single flat tile through horizontal front port. Planning estimates only.",
+        "body": {
+          "frameLength": {
+            "value": 750,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "Drive packaging"
+          },
+          "frameWidth": {
+            "value": 740,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "Allows paired guides"
+          },
+          "bumper": {
+            "value": 80,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "Foam and backing"
+          },
+          "stowedHeight": {
+            "value": 840,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "Tunnel clearance"
+          },
+          "maxHeight": {
+            "value": 1650,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "High dock guard"
+          },
+          "maxReach": {
+            "value": 350,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "Extended shelf nose"
+          }
+        },
+        "mass": {
+          "min": 48,
+          "max": 53,
+          "unit": "kg",
+          "label": "assumed",
+          "basis": "Inspection budget"
+        },
+        "drive": {
+          "type": "swerve",
+          "topSpeed": {
+            "value": 3.6,
+            "unit": "m/s",
+            "label": "assumed",
+            "basis": "50 mm radius and 6:1 gearing"
+          },
+          "accel": {
+            "value": 2.5,
+            "unit": "m/s2",
+            "label": "assumed",
+            "basis": "Supply power bound"
+          },
+          "rotation": {
+            "value": 180,
+            "unit": "deg/s",
+            "label": "assumed",
+            "basis": "Allow turn during travel"
+          }
+        },
+        "inputs": [
+          {
+            "id": "shelf",
+            "face": "front",
+            "mount": "over-bumper",
+            "width": {
+              "value": 365,
+              "unit": "mm",
+              "label": "assumed",
+              "basis": "Funnel"
+            },
+            "extension": {
+              "value": 270,
+              "unit": "mm",
+              "label": "assumed",
+              "basis": "Shelf overlap"
+            },
+            "pieces": [
+              "tile"
+            ],
+            "headingTolerance": {
+              "value": 3,
+              "unit": "deg",
+              "label": "assumed",
+              "basis": "Capture guide budget"
+            },
+            "acquireHeight": {
+              "min": 775,
+              "max": 785,
+              "unit": "mm",
+              "label": "assumed",
+              "basis": "Shelf tolerance"
+            },
+            "secondsPerPiece": {
+              "value": 3,
+              "unit": "s",
+              "label": "assumed",
+              "basis": "Dock and pull"
+            },
+            "requiresStop": true
+          }
+        ],
+        "storage": {
+          "capacity": {
+            "tile": {
+              "value": 1,
+              "unit": "pieces",
+              "label": "assumed",
+              "basis": "Single tile cradle"
+            }
+          },
+          "transferTime": {
+            "value": 0.5,
+            "unit": "s",
+            "label": "assumed",
+            "basis": "Clamp confirmation"
+          }
+        },
+        "outputs": [
+          {
+            "id": "slot",
+            "face": "front",
+            "kind": "place",
+            "pieces": [
+              "tile"
+            ],
+            "secondsPerPiece": {
+              "value": 4,
+              "unit": "s",
+              "label": "assumed",
+              "basis": "Raise and seat"
+            },
+            "requiresStop": true,
+            "successFraction": {
+              "value": 0.85,
+              "unit": "1",
+              "label": "assumed",
+              "basis": "Conditional insertion estimate"
+            },
+            "place": {
+              "standOff": {
+                "min": 0,
+                "max": 0,
+                "unit": "mm",
+                "label": "assumed",
+                "basis": "Contact required"
+              },
+              "headingTolerance": {
+                "value": 1,
+                "unit": "deg",
+                "label": "assumed",
+                "basis": "Slot fit"
+              },
+              "releaseHeight": {
+                "min": 450,
+                "max": 1520,
+                "unit": "mm",
+                "label": "assumed",
+                "basis": "Slot centers"
+              }
+            }
+          }
+        ],
+        "concurrency": {
+          "intakeWhileScoring": false
+        }
+      }
+    }
+  ]
+}

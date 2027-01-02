@@ -1,0 +1,1161 @@
+{
+  "arm": "D",
+  "installation": {
+    "version": "0.233.1",
+    "node": "v24.19.0",
+    "python": "3.14.10",
+    "hashes": {
+      "plugin.json": "763019d5c8f2fd19fb1752e1e1fb3aaa6cbf0340d7e1f1198300c24f359c7cd2",
+      "skills/frc-project-setup/SKILL.md": "796a44bfd39ba3ba5d2e8de99032af6440c7a59017eb7589eaecc6c9bb1b859e",
+      "skills/frc-conceptual-design/SKILL.md": "42e66072d8512252b9637c17f24f2f718251660bd6efa7d4a63b8371947e3ac5",
+      "skills/frc-compendium/SKILL.md": "2094c1a4478ef340258949c796ccff8af49fcdbba52ab54a356d6b196740e52f",
+      "scripts/project-layout.mjs": "f24fd7af54abcf5698dabde1bbdfa7c0a5c1ed02af73f4ccd33a2a353eb0ba8b",
+      "scripts/kickoff-checkpoints.mjs": "55197dcaaafa4c70b9a6b26eb403bacb30e8e23d0f35fe16726f485a1034fb82",
+      "scripts/concept-bot.mjs": "03038aae0745081eabab8ba1a1f9c8f740ec7674fab0f82f864cc96b5367ee70",
+      "scripts/concept-examples.mjs": "958c5d531d0be3f9ad709673776f732552d45235af1a2db65620e7956446b829",
+      "scripts/design-fit.mjs": "e30d4bd739cfc3d7c9273ca001edeffd8f77c6f1b65f0071902d3fa91b8d0238"
+    }
+  },
+  "runs": [
+    {
+      "id": "01-init",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/project-layout.mjs",
+          "init",
+          "$PROJECT\\robot"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "b969ad0419b1e8271c54802a2f4663c20e2d219d00c70099a60174dc14fcbcb4",
+        "provider": "private host policy"
+      },
+      "result": {
+        "stdout": "Design checks block in AGENTS.md: written.\nProject layout passed.\nNext: commit the initialized scaffold (git add -A && git commit) before running project-layout.mjs check.\nOptional CI: copy templates/project-ci/ci.yml (see the frc-project-ci skill) when the repository uses GitHub Actions.\n"
+      }
+    },
+    {
+      "id": "02-gate",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/kickoff-checkpoints.mjs",
+          "status",
+          "--dir",
+          "$PROJECT\\robot\\kickoff",
+          "--diff"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "f440e7ca2b716e82c962e6c9632667cecce5f6a0b41efa2334a0d4739274212d",
+        "provider": "private host policy"
+      },
+      "result": {
+        "status": "incomplete",
+        "changedCheckpoints": [],
+        "staleCheckpoints": [],
+        "deltaActions": [],
+        "diffNarrative": "No CP1 motion-scope.json recorded yet."
+      }
+    },
+    {
+      "id": "03-capabilities",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/design-fit.mjs",
+          "capabilities"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "98341fbeefcc0767e5bf882a6a42896e0ec0b8848e74dc2b3b0b40f5936aa930",
+        "provider": "private host policy"
+      },
+      "result": {
+        "version": "0.233.1",
+        "supports": [
+          "guided-project/v1",
+          "concept-revision",
+          "shortlist",
+          "template",
+          "recover",
+          "value-evidence",
+          "compatibility"
+        ]
+      }
+    },
+    {
+      "id": "04-lookup",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/concept-examples.mjs",
+          "--before",
+          "2027",
+          "--job",
+          "position",
+          "--task",
+          "raise and align for vertical insertion",
+          "--piece",
+          "rigid rod",
+          "--constraint",
+          "tight socket"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "b1be84e8bdf1f8d8ef783fd12edf02bdc0465563c340cffebc654da6bb431a8e",
+        "provider": "private host policy"
+      },
+      "result": {
+        "query": {
+          "before": 2027,
+          "job": "position",
+          "task": "raise and align for vertical insertion",
+          "piece": "rigid rod",
+          "constraint": "tight socket"
+        },
+        "status": "review",
+        "hits": [
+          {
+            "season": 2019,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2018,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2019,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2019,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2019,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "05-lookup",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/concept-examples.mjs",
+          "--before",
+          "2027",
+          "--job",
+          "position",
+          "--task",
+          "raise and align for vertical insertion",
+          "--piece",
+          "rigid rod",
+          "--constraint",
+          "tight socket"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "2eb7416cebd3af95973e5c1de1bec35cfd3049bfa7850afcf76b56551d8abb17",
+        "provider": "private host policy"
+      },
+      "result": {
+        "query": {
+          "before": 2027,
+          "job": "position",
+          "task": "raise and align for vertical insertion",
+          "piece": "rigid rod",
+          "constraint": "tight socket"
+        },
+        "status": "review",
+        "hits": [
+          {
+            "season": 2019,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2015,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2018,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2018,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2022,
+            "retrieval": "hybrid"
+          }
+        ]
+      }
+    },
+    {
+      "id": "06-lookup",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/concept-examples.mjs",
+          "--before",
+          "2027",
+          "--job",
+          "retain",
+          "--task",
+          "center with compliant gripper",
+          "--piece",
+          "upright cylinder",
+          "--constraint",
+          "prevent tilt during lift"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "f58bf0b4b3b8c1156b51ab8e16fcf78f72bc397d780b1055911f7c3270469766",
+        "provider": "private host policy"
+      },
+      "result": {
+        "query": {
+          "before": 2027,
+          "job": "retain",
+          "task": "center with compliant gripper",
+          "piece": "upright cylinder",
+          "constraint": "prevent tilt during lift"
+        },
+        "status": "review",
+        "hits": [
+          {
+            "season": 2017,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2017,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2023,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2019,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2019,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "07-lookup",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/concept-examples.mjs",
+          "--before",
+          "2027",
+          "--job",
+          "retain",
+          "--task",
+          "center with compliant gripper",
+          "--piece",
+          "upright cylinder",
+          "--constraint",
+          "prevent tilt during lift"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "e4b3b7cbd030686ab3751cc6688c741d4562eff9b46a9a59a3c52eea0466e1ce",
+        "provider": "private host policy"
+      },
+      "result": {
+        "query": {
+          "before": 2027,
+          "job": "retain",
+          "task": "center with compliant gripper",
+          "piece": "upright cylinder",
+          "constraint": "prevent tilt during lift"
+        },
+        "status": "review",
+        "hits": [
+          {
+            "season": 2018,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2017,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2025,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2017,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2023,
+            "retrieval": "hybrid"
+          }
+        ]
+      }
+    },
+    {
+      "id": "08-fit",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/design-fit.mjs",
+          "conceptual",
+          "$PROJECT\\plan.json"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "a0cabd7b35655adb97980a6c4383fa6ca8c17df3d3ca166babd898fd471252b7",
+        "provider": "private host policy",
+        "input": "8e98f13b08d7a8faaee1479c8bbc1494fdbd1aae969b187f4f6852cc406f1bed"
+      },
+      "result": {
+        "status": "review",
+        "candidate": "key-shuttle",
+        "coverage": []
+      },
+      "input": {
+        "candidate": "key-shuttle",
+        "request": {
+          "schema": "design-fit/v1",
+          "mechanism": "elevator",
+          "before": 2027,
+          "limit": 3,
+          "task": {
+            "mass_kg": 0.65,
+            "lift_m": 0.68,
+            "shape": "cylinder",
+            "diameter_mm": 50
+          },
+          "tolerances": {
+            "mass_kg": 0.1,
+            "lift_m": 0.03,
+            "diameter_mm": 4
+          }
+        }
+      }
+    },
+    {
+      "id": "09-suggest",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/design-fit.mjs",
+          "suggest",
+          "$PROJECT\\plan.json"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "67a5da72949a4378d4e1a1820aaa7feb2c733a6497b787193995c9154d665104",
+        "provider": "private host policy",
+        "input": "8e98f13b08d7a8faaee1479c8bbc1494fdbd1aae969b187f4f6852cc406f1bed"
+      },
+      "result": {
+        "candidate": "key-shuttle",
+        "request": {
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ],
+          "limit": 3,
+          "schema": "design-fit/v1",
+          "mechanism": "elevator",
+          "before": 2027,
+          "task": {
+            "mass_kg": 0.65,
+            "lift_m": 0.68,
+            "shape": "cylinder",
+            "diameter_mm": 50
+          },
+          "tolerances": {
+            "mass_kg": 0.1,
+            "lift_m": 0.03,
+            "diameter_mm": 4
+          }
+        },
+        "project": {
+          "schema": "guided-project/v1",
+          "maxMotors": 2,
+          "limit": 1,
+          "weight": 60,
+          "profiles": [
+            [
+              6000,
+              3
+            ],
+            [
+              5000,
+              4
+            ]
+          ],
+          "axes": {
+            "reduction": [
+              2,
+              6,
+              12
+            ],
+            "efficiency": [
+              0.8
+            ],
+            "radius_m": [
+              0.025,
+              0.05
+            ],
+            "carriage_kg": [
+              3,
+              5
+            ],
+            "travel_m": [
+              0.68
+            ]
+          },
+          "robustness": {
+            "schema": "robustness/v1",
+            "voltage": 15,
+            "efficiency": 5,
+            "load": 5,
+            "tolerance": 2,
+            "wear": 5,
+            "control": 3
+          }
+        }
+      },
+      "input": {
+        "candidate": "key-shuttle",
+        "request": {
+          "schema": "design-fit/v1",
+          "mechanism": "elevator",
+          "before": 2027,
+          "limit": 3,
+          "task": {
+            "mass_kg": 0.65,
+            "lift_m": 0.68,
+            "shape": "cylinder",
+            "diameter_mm": 50
+          },
+          "tolerances": {
+            "mass_kg": 0.1,
+            "lift_m": 0.03,
+            "diameter_mm": 4
+          }
+        }
+      }
+    },
+    {
+      "id": "10-sweep",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/design-fit.mjs",
+          "conceptual",
+          "$PROJECT\\grid.json"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "31ad4293a7d7c478d2c036c7aaa0ec7aa7a9c59cef498434fc1721152184d223",
+        "provider": "private host policy",
+        "input": "d6fa259ae2fdce4b58c1304113e59d910551c5e5c63a5b8ba5ceb5bc866eaacd"
+      },
+      "result": {
+        "status": "review",
+        "candidate": "key-shuttle",
+        "coverage": [],
+        "search": {
+          "metric": "lift_s",
+          "direction": -1,
+          "eligible": 24,
+          "rows": [
+            {
+              "index": 1,
+              "status": "screened",
+              "value": 0.41143772773226933,
+              "margin": 1.0885622722677306,
+              "failed": [],
+              "frontier": true,
+              "stress": "screened"
+            },
+            {
+              "index": 13,
+              "status": "screened",
+              "value": 0.4669435136186173,
+              "margin": 1.0330564863813827,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 0,
+              "status": "screened",
+              "value": 0.4890146545935624,
+              "margin": 1.0109853454064375,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 12,
+              "status": "screened",
+              "value": 0.5651979739833247,
+              "margin": 0.9348020260166753,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 3,
+              "status": "screened",
+              "value": 0.5706031949703442,
+              "margin": 0.9293968050296558,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 15,
+              "status": "screened",
+              "value": 0.6659603432684544,
+              "margin": 0.8340396567315456,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 2,
+              "status": "screened",
+              "value": 0.6962890644635202,
+              "margin": 0.8037109355364798,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 5,
+              "status": "screened",
+              "value": 0.7386590761496767,
+              "margin": 0.7613409238503233,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 14,
+              "status": "screened",
+              "value": 0.8191722901460231,
+              "margin": 0.6808277098539769,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 7,
+              "status": "screened",
+              "value": 0.3776226217093451,
+              "margin": 1.122377378290655,
+              "failed": [],
+              "frontier": true,
+              "stress": "screened"
+            },
+            {
+              "index": 17,
+              "status": "screened",
+              "value": 0.8705406242672532,
+              "margin": 0.6294593757327468,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 19,
+              "status": "screened",
+              "value": 0.44045348940519335,
+              "margin": 1.0595465105948065,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 4,
+              "status": "screened",
+              "value": 0.9093614425738068,
+              "margin": 0.5906385574261932,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 6,
+              "status": "screened",
+              "value": 0.4599882948129877,
+              "margin": 1.0400117051870124,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 18,
+              "status": "screened",
+              "value": 0.5417080567657974,
+              "margin": 0.9582919432342026,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 9,
+              "status": "screened",
+              "value": 0.5442532626090028,
+              "margin": 0.9557467373909972,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 16,
+              "status": "screened",
+              "value": 1.0767816466239892,
+              "margin": 0.42321835337601077,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 21,
+              "status": "screened",
+              "value": 0.644151824883334,
+              "margin": 0.855848175116666,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 8,
+              "status": "screened",
+              "value": 0.672203849775411,
+              "margin": 0.827796150224589,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 11,
+              "status": "screened",
+              "value": 0.7150758194627348,
+              "margin": 0.7849241805372652,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 20,
+              "status": "screened",
+              "value": 0.7987906294722675,
+              "margin": 0.7012093705277325,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 23,
+              "status": "screened",
+              "value": 0.8504759440625325,
+              "margin": 0.6495240559374675,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 10,
+              "status": "screened",
+              "value": 0.8871301483971878,
+              "margin": 0.6128698516028122,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 22,
+              "status": "screened",
+              "value": 1.0575726247176886,
+              "margin": 0.44242737528231135,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            }
+          ],
+          "robustness": {
+            "samplesPerCase": 144,
+            "screened": 24,
+            "nominalLeader": 1,
+            "largestReserve": 7
+          }
+        }
+      },
+      "input": {
+        "candidate": "key-shuttle",
+        "request": {
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ],
+          "limit": 3,
+          "schema": "design-fit/v1",
+          "mechanism": "elevator",
+          "before": 2027,
+          "task": {
+            "mass_kg": 0.65,
+            "lift_m": 0.68,
+            "shape": "cylinder",
+            "diameter_mm": 50
+          },
+          "tolerances": {
+            "mass_kg": 0.1,
+            "lift_m": 0.03,
+            "diameter_mm": 4
+          }
+        },
+        "project": {
+          "schema": "guided-project/v1",
+          "maxMotors": 2,
+          "limit": 1.5,
+          "weight": 60,
+          "profiles": [
+            [
+              6000,
+              3
+            ],
+            [
+              5000,
+              4
+            ]
+          ],
+          "axes": {
+            "reduction": [
+              8,
+              12,
+              16
+            ],
+            "efficiency": [
+              0.8
+            ],
+            "radius_m": [
+              0.02,
+              0.025
+            ],
+            "carriage_kg": [
+              8
+            ],
+            "travel_m": [
+              0.68
+            ]
+          },
+          "robustness": {
+            "schema": "robustness/v1",
+            "voltage": 20,
+            "efficiency": 5,
+            "load": 5,
+            "tolerance": 2,
+            "wear": 5,
+            "control": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "11-compile",
+      "receipt": {
+        "command": [
+          "node",
+          "--input-type=module",
+          "-e",
+          "import {readFileSync} from 'node:fs';\nimport {compileConceptBot} from './scripts/concept-bot.mjs';\nconsole.log(JSON.stringify(compileConceptBot(JSON.parse(readFileSync(process.argv[1],'utf8')))))",
+          "$PROJECT\\scratch.json"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "ee0525ec43345d032eaa59cb2f50dd0728c852e28c625c204fdfe5edb6008414",
+        "provider": "private host policy",
+        "input": "2200529ac92880e3c7f43bb8ed500be6b1eaf82902ca9d7004d460504ac552fe"
+      },
+      "result": {
+        "length": 0.75,
+        "width": 0.74,
+        "height": 1.02,
+        "bumper": 0.08,
+        "speed": 3.2,
+        "concept": {
+          "id": "key-shuttle",
+          "digest": "d45c811119679fa7ddcaa5ccdcf5512f182cdf388fd308107de64903e8a26de5",
+          "drive": {
+            "type": "swerve",
+            "topSpeed": 3.2,
+            "strafeSpeed": 3.2,
+            "accel": 2,
+            "rotation": 180
+          },
+          "body": {
+            "frameLength": 0.75,
+            "frameWidth": 0.74,
+            "bumper": 0.08,
+            "stowedHeight": 1.02,
+            "maxHeight": 1.7,
+            "maxReach": 0.48,
+            "bellyPackaging": "standard"
+          },
+          "mass": {
+            "min": 46,
+            "max": 53,
+            "value": 49.5,
+            "label": "assumed",
+            "basis": "Inspection allocation",
+            "authoredUnit": "kg",
+            "authoredMin": 46,
+            "authoredMax": 53
+          },
+          "inputs": [
+            {
+              "id": "clamp",
+              "face": "front",
+              "mount": "over-bumper",
+              "width": 0.11,
+              "extension": 0.32,
+              "pieces": [
+                "key"
+              ],
+              "headingTolerance": 3,
+              "acquireHeight": {
+                "min": 0.78,
+                "max": 0.88
+              },
+              "secondsPerPiece": 5,
+              "requiresStop": true
+            }
+          ],
+          "storage": {
+            "capacity": {
+              "key": 1,
+              "pouch": 1
+            },
+            "transferTime": 0,
+            "bumperContainment": false
+          },
+          "outputs": [
+            {
+              "id": "insert",
+              "face": "front",
+              "faces": [
+                "front"
+              ],
+              "kind": "place",
+              "pieces": [
+                "key"
+              ],
+              "secondsPerPiece": 6,
+              "requiresStop": true,
+              "successFraction": 0.9,
+              "place": {
+                "standOff": {
+                  "min": 0.15,
+                  "max": 0.26
+                },
+                "headingTolerance": 2,
+                "releaseHeight": {
+                  "min": 1.21,
+                  "max": 1.23
+                }
+              }
+            },
+            {
+              "id": "tray",
+              "face": "back",
+              "faces": [
+                "back"
+              ],
+              "kind": "place",
+              "pieces": [
+                "pouch"
+              ],
+              "secondsPerPiece": 5,
+              "requiresStop": true,
+              "successFraction": 0.9,
+              "place": {
+                "standOff": {
+                  "min": 0.34,
+                  "max": 0.4
+                },
+                "headingTolerance": 2,
+                "releaseHeight": {
+                  "min": 0.59,
+                  "max": 0.61
+                }
+              }
+            }
+          ],
+          "concurrency": {
+            "intakeWhileScoring": false
+          }
+        }
+      },
+      "input": {
+        "schema": "frc-design-kernel/concept@1",
+        "id": "key-shuttle",
+        "name": "Key shuttle",
+        "basis": "Key shuttle with rear low preload. Combined possession externally locked to one.",
+        "body": {
+          "frameLength": {
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "Stowed envelope and slide stops",
+            "value": 750
+          },
+          "frameWidth": {
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "Stowed envelope and slide stops",
+            "value": 740
+          },
+          "bumper": {
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "Stowed envelope and slide stops",
+            "value": 80
+          },
+          "stowedHeight": {
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "Stowed envelope and slide stops",
+            "value": 1020
+          },
+          "maxHeight": {
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "Stowed envelope and slide stops",
+            "value": 1700
+          },
+          "maxReach": {
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "Stowed envelope and slide stops",
+            "value": 480
+          }
+        },
+        "mass": {
+          "unit": "kg",
+          "label": "assumed",
+          "basis": "Inspection allocation",
+          "min": 46,
+          "max": 53
+        },
+        "drive": {
+          "type": "swerve",
+          "topSpeed": {
+            "unit": "m/s",
+            "label": "assumed",
+            "basis": "Loaded cruise limit",
+            "value": 3.2
+          },
+          "accel": {
+            "unit": "m/s2",
+            "label": "assumed",
+            "basis": "Stability limit",
+            "value": 2
+          },
+          "rotation": {
+            "unit": "deg/s",
+            "label": "assumed",
+            "basis": "Controlled turnaround",
+            "value": 180
+          }
+        },
+        "inputs": [
+          {
+            "id": "clamp",
+            "face": "front",
+            "mount": "over-bumper",
+            "width": {
+              "unit": "mm",
+              "label": "assumed",
+              "basis": "Open V jaws",
+              "value": 110
+            },
+            "extension": {
+              "unit": "mm",
+              "label": "assumed",
+              "basis": "Slide beyond bumper",
+              "value": 320
+            },
+            "pieces": [
+              "key"
+            ],
+            "headingTolerance": {
+              "unit": "deg",
+              "label": "assumed",
+              "basis": "Shelf approach",
+              "value": 3
+            },
+            "acquireHeight": {
+              "unit": "mm",
+              "label": "assumed",
+              "basis": "Grip center",
+              "min": 780,
+              "max": 880
+            },
+            "secondsPerPiece": {
+              "unit": "s",
+              "label": "assumed",
+              "basis": "Clamp and lift",
+              "value": 5
+            },
+            "requiresStop": true
+          }
+        ],
+        "storage": {
+          "capacity": {
+            "key": {
+              "unit": "pieces",
+              "label": "assumed",
+              "basis": "Single item interlock shared",
+              "value": 1
+            },
+            "pouch": {
+              "unit": "pieces",
+              "label": "assumed",
+              "basis": "Single item interlock shared",
+              "value": 1
+            }
+          },
+          "transferTime": {
+            "unit": "s",
+            "label": "assumed",
+            "basis": "No handoff",
+            "value": 0
+          }
+        },
+        "outputs": [
+          {
+            "id": "insert",
+            "face": "front",
+            "pieces": [
+              "key"
+            ],
+            "kind": "place",
+            "requiresStop": true,
+            "secondsPerPiece": {
+              "unit": "s",
+              "label": "assumed",
+              "basis": "Dock and place budget",
+              "value": 6
+            },
+            "successFraction": {
+              "unit": "1",
+              "label": "assumed",
+              "basis": "Target conditional completion",
+              "value": 0.9
+            },
+            "place": {
+              "standOff": {
+                "unit": "mm",
+                "label": "assumed",
+                "basis": "Reach from bumper",
+                "min": 150,
+                "max": 260
+              },
+              "releaseHeight": {
+                "unit": "mm",
+                "label": "assumed",
+                "basis": "Release at jaw or tray",
+                "min": 1210,
+                "max": 1230
+              },
+              "headingTolerance": {
+                "unit": "deg",
+                "label": "assumed",
+                "basis": "Closed loop approach",
+                "value": 2
+              }
+            }
+          },
+          {
+            "id": "tray",
+            "face": "back",
+            "pieces": [
+              "pouch"
+            ],
+            "kind": "place",
+            "requiresStop": true,
+            "secondsPerPiece": {
+              "unit": "s",
+              "label": "assumed",
+              "basis": "Dock and place budget",
+              "value": 5
+            },
+            "successFraction": {
+              "unit": "1",
+              "label": "assumed",
+              "basis": "Target conditional completion",
+              "value": 0.9
+            },
+            "place": {
+              "standOff": {
+                "unit": "mm",
+                "label": "assumed",
+                "basis": "Reach from bumper",
+                "min": 340,
+                "max": 400
+              },
+              "releaseHeight": {
+                "unit": "mm",
+                "label": "assumed",
+                "basis": "Release at jaw or tray",
+                "min": 590,
+                "max": 610
+              },
+              "headingTolerance": {
+                "unit": "deg",
+                "label": "assumed",
+                "basis": "Closed loop approach",
+                "value": 2
+              }
+            }
+          }
+        ],
+        "concurrency": {
+          "intakeWhileScoring": false
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1076 @@
+{
+  "arm": "C",
+  "installation": {
+    "version": "0.233.1",
+    "node": "v24.19.0",
+    "python": "3.14.10",
+    "hashes": {
+      "plugin.json": "763019d5c8f2fd19fb1752e1e1fb3aaa6cbf0340d7e1f1198300c24f359c7cd2",
+      "skills/frc-project-setup/SKILL.md": "796a44bfd39ba3ba5d2e8de99032af6440c7a59017eb7589eaecc6c9bb1b859e",
+      "skills/frc-conceptual-design/SKILL.md": "42e66072d8512252b9637c17f24f2f718251660bd6efa7d4a63b8371947e3ac5",
+      "skills/frc-compendium/SKILL.md": "2094c1a4478ef340258949c796ccff8af49fcdbba52ab54a356d6b196740e52f",
+      "scripts/project-layout.mjs": "f24fd7af54abcf5698dabde1bbdfa7c0a5c1ed02af73f4ccd33a2a353eb0ba8b",
+      "scripts/kickoff-checkpoints.mjs": "55197dcaaafa4c70b9a6b26eb403bacb30e8e23d0f35fe16726f485a1034fb82",
+      "scripts/concept-bot.mjs": "03038aae0745081eabab8ba1a1f9c8f740ec7674fab0f82f864cc96b5367ee70",
+      "scripts/concept-examples.mjs": "958c5d531d0be3f9ad709673776f732552d45235af1a2db65620e7956446b829",
+      "scripts/design-fit.mjs": "e30d4bd739cfc3d7c9273ca001edeffd8f77c6f1b65f0071902d3fa91b8d0238"
+    }
+  },
+  "runs": [
+    {
+      "id": "01-init",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/project-layout.mjs",
+          "init",
+          "$PROJECT\\robot"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "b969ad0419b1e8271c54802a2f4663c20e2d219d00c70099a60174dc14fcbcb4",
+        "provider": "private host policy"
+      },
+      "result": {
+        "stdout": "Design checks block in AGENTS.md: written.\nProject layout passed.\nNext: commit the initialized scaffold (git add -A && git commit) before running project-layout.mjs check.\nOptional CI: copy templates/project-ci/ci.yml (see the frc-project-ci skill) when the repository uses GitHub Actions.\n"
+      }
+    },
+    {
+      "id": "02-gate",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/kickoff-checkpoints.mjs",
+          "status",
+          "--dir",
+          "$PROJECT\\robot\\kickoff",
+          "--diff"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "f440e7ca2b716e82c962e6c9632667cecce5f6a0b41efa2334a0d4739274212d",
+        "provider": "private host policy"
+      },
+      "result": {
+        "status": "incomplete",
+        "changedCheckpoints": [],
+        "staleCheckpoints": [],
+        "deltaActions": [],
+        "diffNarrative": "No CP1 motion-scope.json recorded yet."
+      }
+    },
+    {
+      "id": "03-lookup",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/concept-examples.mjs",
+          "--before",
+          "2027",
+          "--job",
+          "acquire",
+          "--task",
+          "collect bags from floor",
+          "--piece",
+          "flexible pouch",
+          "--constraint",
+          "shifting fill"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "eacd5683289d5aad650860ab35acfa8a6f0429f23b40d3c1d8403825253116b6",
+        "provider": "private host policy"
+      },
+      "result": {
+        "query": {
+          "before": 2027,
+          "job": "acquire",
+          "task": "collect bags from floor",
+          "piece": "flexible pouch",
+          "constraint": "shifting fill"
+        },
+        "status": "review",
+        "hits": [
+          {
+            "season": 2025,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2019,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2017,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2022,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2023,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "04-lookup",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/concept-examples.mjs",
+          "--before",
+          "2027",
+          "--job",
+          "acquire",
+          "--task",
+          "collect bags from floor",
+          "--piece",
+          "flexible pouch",
+          "--constraint",
+          "shifting fill"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "6722951f83e746d8ab4336c8762f0e21d41b72f4760dbef74e8eaf37fc819fb2",
+        "provider": "private host policy"
+      },
+      "result": {
+        "query": {
+          "before": 2027,
+          "job": "acquire",
+          "task": "collect bags from floor",
+          "piece": "flexible pouch",
+          "constraint": "shifting fill"
+        },
+        "status": "review",
+        "hits": [
+          {
+            "season": 2019,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2025,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2017,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2017,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2019,
+            "retrieval": "hybrid"
+          }
+        ]
+      }
+    },
+    {
+      "id": "05-lookup",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/concept-examples.mjs",
+          "--before",
+          "2027",
+          "--job",
+          "acquire",
+          "--task",
+          "sprung floor plate conforming rollers",
+          "--piece",
+          "flat gear",
+          "--constraint",
+          "follow ground"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "17e8037f786f8e693317a9ac09d9154ae50c1dcf4d5542e33c13c373f4e65ec2",
+        "provider": "private host policy"
+      },
+      "result": {
+        "query": {
+          "before": 2027,
+          "job": "acquire",
+          "task": "sprung floor plate conforming rollers",
+          "piece": "flat gear",
+          "constraint": "follow ground"
+        },
+        "status": "review",
+        "hits": [
+          {
+            "season": 2017,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2025,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2017,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2023,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2023,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "06-lookup",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/concept-examples.mjs",
+          "--before",
+          "2027",
+          "--job",
+          "acquire",
+          "--task",
+          "sprung floor plate conforming rollers",
+          "--piece",
+          "flat gear",
+          "--constraint",
+          "follow ground"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "5a1c1951f497ae1e7e336d733e72879bec271963429aa09c5ecfc8f8702f9bfb",
+        "provider": "private host policy"
+      },
+      "result": {
+        "query": {
+          "before": 2027,
+          "job": "acquire",
+          "task": "sprung floor plate conforming rollers",
+          "piece": "flat gear",
+          "constraint": "follow ground"
+        },
+        "status": "review",
+        "hits": [
+          {
+            "season": 2017,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2023,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2025,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2017,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2017,
+            "retrieval": "hybrid"
+          }
+        ]
+      }
+    },
+    {
+      "id": "07-fit",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/design-fit.mjs",
+          "conceptual",
+          "$PROJECT\\plan.json"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "54a1d16297d44cf872215da2a14f74fcc514884b3ca2893231efb8ba255801eb",
+        "provider": "private host policy",
+        "input": "fa0fa91c280cfaedae6563ac8f12cb8b806465aaefde9f54bddf2bb5c3711364"
+      },
+      "result": {
+        "status": "review",
+        "candidate": "dual-ended",
+        "coverage": [
+          {
+            "compared": 3,
+            "requested": 7,
+            "evidence": "lead"
+          },
+          {
+            "compared": 3,
+            "requested": 7,
+            "evidence": "lead"
+          },
+          {
+            "compared": 3,
+            "requested": 7,
+            "evidence": "lead"
+          }
+        ]
+      },
+      "input": {
+        "candidate": "dual-ended",
+        "request": {
+          "schema": "design-fit/v1",
+          "mechanism": "intake",
+          "before": 2027,
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ],
+          "limit": 3,
+          "task": {
+            "shape": "rectangular pouch",
+            "compliance": "flexible shifting fill",
+            "mass_kg": 0.9,
+            "width_mm": 380,
+            "height_mm": 90,
+            "length_mm": 220,
+            "approach_m_s": 0.5
+          },
+          "tolerances": {
+            "mass_kg": 0.1,
+            "width_mm": 20,
+            "height_mm": 15,
+            "length_mm": 20,
+            "approach_m_s": 0.1
+          }
+        }
+      }
+    },
+    {
+      "id": "08-compile",
+      "receipt": {
+        "command": [
+          "node",
+          "--input-type=module",
+          "-e",
+          "import {readFileSync} from 'node:fs';\nimport {compileConceptBot} from './scripts/concept-bot.mjs';\nconsole.log(JSON.stringify(compileConceptBot(JSON.parse(readFileSync(process.argv[1],'utf8')))))",
+          "$PROJECT\\scratch.json"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 1,
+        "error": "file:///$PLUGIN/scripts/concept-bot.mjs:73\nconst fail=(path,message)=>{throw Error(path+': '+message);};\n                                  ^\n\nError: inputs[1].face: use front, back, left or right.\n    at fail (file:///$PLUGIN/scripts/concept-bot.mjs:73:35)\n    at face (file:///$PLUGIN/scripts/concept-bot.mjs:154:25)\n    at file:///$PLUGIN/scripts/concept-bot.mjs:220:16\n    at Array.map (<anonymous>)\n    at parse (file:///$PLUGIN/scripts/concept-bot.mjs:216:27)\n    at compileConceptBot (file:///$PLUGIN/scripts/concept-bot.mjs:375:34)\n    at file:///$PLUGIN/[eval1]:3:28\n    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)\n    at async node:internal/modules/esm/loader:224:26\n    at async ModuleLoader.executeModuleJob (node:internal/modules/esm/loader:221:20)\n\nNode.js v24.19.0\n",
+        "output": "b4ba12673cbed1a6b5424f5da9e830d424b33e76a678147ecc696974b3350dd0",
+        "provider": "private host policy",
+        "input": "63c550a1aafa661089d51b00608f85059ab98218151f28243440cf39de29d422"
+      },
+      "result": {
+        "stdout": ""
+      },
+      "input": {
+        "schema": "frc-design-kernel/concept@1",
+        "id": "dual-ended",
+        "name": "Dual ended low placer",
+        "basis": "Planning only. Front tray and rear vertical jaw use exclusive occupancy interlock across nominal port capacities.",
+        "body": {
+          "frameLength": {
+            "value": 740,
+            "unit": "mm",
+            "basis": "Estimated from planned mechanism envelope.",
+            "label": "assumed"
+          },
+          "frameWidth": {
+            "value": 760,
+            "unit": "mm",
+            "basis": "Estimated from planned mechanism envelope.",
+            "label": "assumed"
+          },
+          "bumper": {
+            "value": 80,
+            "unit": "mm",
+            "basis": "Estimated from planned mechanism envelope.",
+            "label": "assumed"
+          },
+          "stowedHeight": {
+            "value": 1030,
+            "unit": "mm",
+            "basis": "Estimated from planned mechanism envelope.",
+            "label": "assumed"
+          },
+          "maxHeight": {
+            "value": 1700,
+            "unit": "mm",
+            "basis": "Estimated from planned mechanism envelope.",
+            "label": "assumed"
+          },
+          "maxReach": {
+            "value": 470,
+            "unit": "mm",
+            "basis": "Estimated from planned mechanism envelope.",
+            "label": "assumed"
+          }
+        },
+        "mass": {
+          "min": 46,
+          "max": 53,
+          "unit": "kg",
+          "label": "assumed",
+          "basis": "Proposed operating band."
+        },
+        "drive": {
+          "type": "swerve",
+          "topSpeed": {
+            "value": 3.5,
+            "unit": "m/s",
+            "basis": "Travel target",
+            "label": "assumed"
+          },
+          "accel": {
+            "value": 100,
+            "unit": "in/s2",
+            "basis": "Current limited",
+            "label": "assumed"
+          },
+          "rotation": {
+            "value": 180,
+            "unit": "deg/s",
+            "basis": "Turn budget",
+            "label": "assumed"
+          }
+        },
+        "inputs": [
+          {
+            "face": "front",
+            "pieces": [
+              "pouch"
+            ],
+            "id": "pouch-in",
+            "width": {
+              "value": 460,
+              "unit": "mm",
+              "basis": "Estimated from planned mechanism envelope.",
+              "label": "assumed"
+            },
+            "extension": {
+              "value": 150,
+              "unit": "mm",
+              "basis": "Estimated from planned mechanism envelope.",
+              "label": "assumed"
+            },
+            "mount": "over-bumper",
+            "headingTolerance": {
+              "value": 8,
+              "unit": "deg",
+              "basis": "Estimated from planned mechanism envelope.",
+              "label": "assumed"
+            },
+            "acquireHeight": {
+              "min": 0,
+              "max": 120,
+              "unit": "mm",
+              "label": "assumed",
+              "basis": "Proposed operating band."
+            },
+            "secondsPerPiece": {
+              "value": 2,
+              "unit": "s",
+              "basis": "Proposed motion time budget.",
+              "label": "assumed"
+            },
+            "requiresStop": true
+          },
+          {
+            "face": "rear",
+            "pieces": [
+              "key"
+            ],
+            "id": "key-in",
+            "width": {
+              "value": 100,
+              "unit": "mm",
+              "basis": "Estimated from planned mechanism envelope.",
+              "label": "assumed"
+            },
+            "extension": {
+              "value": 350,
+              "unit": "mm",
+              "basis": "Estimated from planned mechanism envelope.",
+              "label": "assumed"
+            },
+            "mount": "over-bumper",
+            "headingTolerance": {
+              "value": 3,
+              "unit": "deg",
+              "basis": "Estimated from planned mechanism envelope.",
+              "label": "assumed"
+            },
+            "acquireHeight": {
+              "min": 740,
+              "max": 860,
+              "unit": "mm",
+              "label": "assumed",
+              "basis": "Proposed operating band."
+            },
+            "secondsPerPiece": {
+              "value": 4,
+              "unit": "s",
+              "basis": "Proposed motion time budget.",
+              "label": "assumed"
+            },
+            "requiresStop": true
+          }
+        ],
+        "storage": {
+          "capacity": {
+            "pouch": {
+              "value": 1,
+              "unit": "pieces",
+              "basis": "Single tray.",
+              "label": "assumed"
+            },
+            "key": {
+              "value": 1,
+              "unit": "pieces",
+              "basis": "Exclusive with tray.",
+              "label": "assumed"
+            }
+          },
+          "transferTime": {
+            "value": 0.3,
+            "unit": "s",
+            "basis": "Proposed motion time budget.",
+            "label": "assumed"
+          }
+        },
+        "outputs": [
+          {
+            "face": "front",
+            "pieces": [
+              "pouch"
+            ],
+            "id": "pouch-out",
+            "kind": "place",
+            "secondsPerPiece": {
+              "value": 4,
+              "unit": "s",
+              "basis": "Proposed motion time budget.",
+              "label": "assumed"
+            },
+            "requiresStop": true,
+            "successFraction": {
+              "value": 0.9,
+              "unit": "1",
+              "basis": "Unmeasured target per placement.",
+              "label": "assumed"
+            },
+            "place": {
+              "standOff": {
+                "min": 150,
+                "max": 370,
+                "unit": "mm",
+                "label": "assumed",
+                "basis": "Proposed operating band."
+              },
+              "headingTolerance": {
+                "value": 5,
+                "unit": "deg",
+                "basis": "Estimated from planned mechanism envelope.",
+                "label": "assumed"
+              },
+              "releaseHeight": {
+                "min": 570,
+                "max": 600,
+                "unit": "mm",
+                "label": "assumed",
+                "basis": "Proposed operating band."
+              }
+            }
+          },
+          {
+            "face": "rear",
+            "pieces": [
+              "key"
+            ],
+            "id": "key-out",
+            "kind": "place",
+            "secondsPerPiece": {
+              "value": 6,
+              "unit": "s",
+              "basis": "Proposed motion time budget.",
+              "label": "assumed"
+            },
+            "requiresStop": true,
+            "successFraction": {
+              "value": 0.9,
+              "unit": "1",
+              "basis": "Unmeasured target per placement.",
+              "label": "assumed"
+            },
+            "place": {
+              "standOff": {
+                "min": 150,
+                "max": 370,
+                "unit": "mm",
+                "label": "assumed",
+                "basis": "Proposed operating band."
+              },
+              "headingTolerance": {
+                "value": 2,
+                "unit": "deg",
+                "basis": "Estimated from planned mechanism envelope.",
+                "label": "assumed"
+              },
+              "releaseHeight": {
+                "min": 1170,
+                "max": 1200,
+                "unit": "mm",
+                "label": "assumed",
+                "basis": "Proposed operating band."
+              }
+            }
+          }
+        ],
+        "concurrency": {
+          "intakeWhileScoring": false
+        }
+      }
+    },
+    {
+      "id": "09-compile",
+      "receipt": {
+        "command": [
+          "node",
+          "--input-type=module",
+          "-e",
+          "import {readFileSync} from 'node:fs';\nimport {compileConceptBot} from './scripts/concept-bot.mjs';\nconsole.log(JSON.stringify(compileConceptBot(JSON.parse(readFileSync(process.argv[1],'utf8')))))",
+          "$PROJECT\\scratch.json"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "aecb39a7963007659198a87431a795b2fdd32d3d4549bc666b6dbbaf9c8badba",
+        "provider": "private host policy",
+        "input": "94fd04ba599dda3c0328fadcf722f6e305e5eed5ad43328d948b16078729ebc1"
+      },
+      "result": {
+        "length": 0.74,
+        "width": 0.76,
+        "height": 1.03,
+        "bumper": 0.08,
+        "speed": 3.5,
+        "concept": {
+          "id": "dual-ended",
+          "digest": "dbf0eb221cb22bf193911229a3627a2a2a0838b266ad4a0e003ee22d67337665",
+          "drive": {
+            "type": "swerve",
+            "topSpeed": 3.5,
+            "strafeSpeed": 3.5,
+            "accel": 2.54,
+            "rotation": 180
+          },
+          "body": {
+            "frameLength": 0.74,
+            "frameWidth": 0.76,
+            "bumper": 0.08,
+            "stowedHeight": 1.03,
+            "maxHeight": 1.7,
+            "maxReach": 0.47,
+            "bellyPackaging": "standard"
+          },
+          "mass": {
+            "min": 46,
+            "max": 53,
+            "value": 49.5,
+            "label": "assumed",
+            "basis": "Proposed operating band.",
+            "authoredUnit": "kg",
+            "authoredMin": 46,
+            "authoredMax": 53
+          },
+          "inputs": [
+            {
+              "id": "pouch-in",
+              "face": "front",
+              "mount": "over-bumper",
+              "width": 0.46,
+              "extension": 0.15,
+              "pieces": [
+                "pouch"
+              ],
+              "headingTolerance": 8,
+              "acquireHeight": {
+                "min": 0,
+                "max": 0.12
+              },
+              "secondsPerPiece": 2,
+              "requiresStop": true
+            },
+            {
+              "id": "key-in",
+              "face": "back",
+              "mount": "over-bumper",
+              "width": 0.1,
+              "extension": 0.35,
+              "pieces": [
+                "key"
+              ],
+              "headingTolerance": 3,
+              "acquireHeight": {
+                "min": 0.74,
+                "max": 0.86
+              },
+              "secondsPerPiece": 4,
+              "requiresStop": true
+            }
+          ],
+          "storage": {
+            "capacity": {
+              "pouch": 1,
+              "key": 1
+            },
+            "transferTime": 0.3,
+            "bumperContainment": false
+          },
+          "outputs": [
+            {
+              "id": "pouch-out",
+              "face": "front",
+              "faces": [
+                "front"
+              ],
+              "kind": "place",
+              "pieces": [
+                "pouch"
+              ],
+              "secondsPerPiece": 4,
+              "requiresStop": true,
+              "successFraction": 0.9,
+              "place": {
+                "standOff": {
+                  "min": 0.15,
+                  "max": 0.37
+                },
+                "headingTolerance": 5,
+                "releaseHeight": {
+                  "min": 0.57,
+                  "max": 0.6
+                }
+              }
+            },
+            {
+              "id": "key-out",
+              "face": "back",
+              "faces": [
+                "back"
+              ],
+              "kind": "place",
+              "pieces": [
+                "key"
+              ],
+              "secondsPerPiece": 6,
+              "requiresStop": true,
+              "successFraction": 0.9,
+              "place": {
+                "standOff": {
+                  "min": 0.15,
+                  "max": 0.37
+                },
+                "headingTolerance": 2,
+                "releaseHeight": {
+                  "min": 1.17,
+                  "max": 1.2
+                }
+              }
+            }
+          ],
+          "concurrency": {
+            "intakeWhileScoring": false
+          }
+        }
+      },
+      "input": {
+        "schema": "frc-design-kernel/concept@1",
+        "id": "dual-ended",
+        "name": "Dual ended low placer",
+        "basis": "Planning only. Front tray and rear vertical jaw use exclusive occupancy interlock across nominal port capacities.",
+        "body": {
+          "frameLength": {
+            "value": 740,
+            "unit": "mm",
+            "basis": "Estimated from planned mechanism envelope.",
+            "label": "assumed"
+          },
+          "frameWidth": {
+            "value": 760,
+            "unit": "mm",
+            "basis": "Estimated from planned mechanism envelope.",
+            "label": "assumed"
+          },
+          "bumper": {
+            "value": 80,
+            "unit": "mm",
+            "basis": "Estimated from planned mechanism envelope.",
+            "label": "assumed"
+          },
+          "stowedHeight": {
+            "value": 1030,
+            "unit": "mm",
+            "basis": "Estimated from planned mechanism envelope.",
+            "label": "assumed"
+          },
+          "maxHeight": {
+            "value": 1700,
+            "unit": "mm",
+            "basis": "Estimated from planned mechanism envelope.",
+            "label": "assumed"
+          },
+          "maxReach": {
+            "value": 470,
+            "unit": "mm",
+            "basis": "Estimated from planned mechanism envelope.",
+            "label": "assumed"
+          }
+        },
+        "mass": {
+          "min": 46,
+          "max": 53,
+          "unit": "kg",
+          "label": "assumed",
+          "basis": "Proposed operating band."
+        },
+        "drive": {
+          "type": "swerve",
+          "topSpeed": {
+            "value": 3.5,
+            "unit": "m/s",
+            "basis": "Travel target",
+            "label": "assumed"
+          },
+          "accel": {
+            "value": 100,
+            "unit": "in/s2",
+            "basis": "Current limited",
+            "label": "assumed"
+          },
+          "rotation": {
+            "value": 180,
+            "unit": "deg/s",
+            "basis": "Turn budget",
+            "label": "assumed"
+          }
+        },
+        "inputs": [
+          {
+            "face": "front",
+            "pieces": [
+              "pouch"
+            ],
+            "id": "pouch-in",
+            "width": {
+              "value": 460,
+              "unit": "mm",
+              "basis": "Estimated from planned mechanism envelope.",
+              "label": "assumed"
+            },
+            "extension": {
+              "value": 150,
+              "unit": "mm",
+              "basis": "Estimated from planned mechanism envelope.",
+              "label": "assumed"
+            },
+            "mount": "over-bumper",
+            "headingTolerance": {
+              "value": 8,
+              "unit": "deg",
+              "basis": "Estimated from planned mechanism envelope.",
+              "label": "assumed"
+            },
+            "acquireHeight": {
+              "min": 0,
+              "max": 120,
+              "unit": "mm",
+              "label": "assumed",
+              "basis": "Proposed operating band."
+            },
+            "secondsPerPiece": {
+              "value": 2,
+              "unit": "s",
+              "basis": "Proposed motion time budget.",
+              "label": "assumed"
+            },
+            "requiresStop": true
+          },
+          {
+            "face": "back",
+            "pieces": [
+              "key"
+            ],
+            "id": "key-in",
+            "width": {
+              "value": 100,
+              "unit": "mm",
+              "basis": "Estimated from planned mechanism envelope.",
+              "label": "assumed"
+            },
+            "extension": {
+              "value": 350,
+              "unit": "mm",
+              "basis": "Estimated from planned mechanism envelope.",
+              "label": "assumed"
+            },
+            "mount": "over-bumper",
+            "headingTolerance": {
+              "value": 3,
+              "unit": "deg",
+              "basis": "Estimated from planned mechanism envelope.",
+              "label": "assumed"
+            },
+            "acquireHeight": {
+              "min": 740,
+              "max": 860,
+              "unit": "mm",
+              "label": "assumed",
+              "basis": "Proposed operating band."
+            },
+            "secondsPerPiece": {
+              "value": 4,
+              "unit": "s",
+              "basis": "Proposed motion time budget.",
+              "label": "assumed"
+            },
+            "requiresStop": true
+          }
+        ],
+        "storage": {
+          "capacity": {
+            "pouch": {
+              "value": 1,
+              "unit": "pieces",
+              "basis": "Single tray.",
+              "label": "assumed"
+            },
+            "key": {
+              "value": 1,
+              "unit": "pieces",
+              "basis": "Exclusive with tray.",
+              "label": "assumed"
+            }
+          },
+          "transferTime": {
+            "value": 0.3,
+            "unit": "s",
+            "basis": "Proposed motion time budget.",
+            "label": "assumed"
+          }
+        },
+        "outputs": [
+          {
+            "face": "front",
+            "pieces": [
+              "pouch"
+            ],
+            "id": "pouch-out",
+            "kind": "place",
+            "secondsPerPiece": {
+              "value": 4,
+              "unit": "s",
+              "basis": "Proposed motion time budget.",
+              "label": "assumed"
+            },
+            "requiresStop": true,
+            "successFraction": {
+              "value": 0.9,
+              "unit": "1",
+              "basis": "Unmeasured target per placement.",
+              "label": "assumed"
+            },
+            "place": {
+              "standOff": {
+                "min": 150,
+                "max": 370,
+                "unit": "mm",
+                "label": "assumed",
+                "basis": "Proposed operating band."
+              },
+              "headingTolerance": {
+                "value": 5,
+                "unit": "deg",
+                "basis": "Estimated from planned mechanism envelope.",
+                "label": "assumed"
+              },
+              "releaseHeight": {
+                "min": 570,
+                "max": 600,
+                "unit": "mm",
+                "label": "assumed",
+                "basis": "Proposed operating band."
+              }
+            }
+          },
+          {
+            "face": "back",
+            "pieces": [
+              "key"
+            ],
+            "id": "key-out",
+            "kind": "place",
+            "secondsPerPiece": {
+              "value": 6,
+              "unit": "s",
+              "basis": "Proposed motion time budget.",
+              "label": "assumed"
+            },
+            "requiresStop": true,
+            "successFraction": {
+              "value": 0.9,
+              "unit": "1",
+              "basis": "Unmeasured target per placement.",
+              "label": "assumed"
+            },
+            "place": {
+              "standOff": {
+                "min": 150,
+                "max": 370,
+                "unit": "mm",
+                "label": "assumed",
+                "basis": "Proposed operating band."
+              },
+              "headingTolerance": {
+                "value": 2,
+                "unit": "deg",
+                "basis": "Estimated from planned mechanism envelope.",
+                "label": "assumed"
+              },
+              "releaseHeight": {
+                "min": 1170,
+                "max": 1200,
+                "unit": "mm",
+                "label": "assumed",
+                "basis": "Proposed operating band."
+              }
+            }
+          }
+        ],
+        "concurrency": {
+          "intakeWhileScoring": false
+        }
+      }
+    }
+  ]
+}

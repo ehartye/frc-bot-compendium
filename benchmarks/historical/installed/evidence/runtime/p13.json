@@ -1,0 +1,1126 @@
+{
+  "arm": "D",
+  "installation": {
+    "version": "0.233.1",
+    "node": "v24.19.0",
+    "python": "3.14.10",
+    "hashes": {
+      "plugin.json": "763019d5c8f2fd19fb1752e1e1fb3aaa6cbf0340d7e1f1198300c24f359c7cd2",
+      "skills/frc-project-setup/SKILL.md": "796a44bfd39ba3ba5d2e8de99032af6440c7a59017eb7589eaecc6c9bb1b859e",
+      "skills/frc-conceptual-design/SKILL.md": "42e66072d8512252b9637c17f24f2f718251660bd6efa7d4a63b8371947e3ac5",
+      "skills/frc-compendium/SKILL.md": "2094c1a4478ef340258949c796ccff8af49fcdbba52ab54a356d6b196740e52f",
+      "scripts/project-layout.mjs": "f24fd7af54abcf5698dabde1bbdfa7c0a5c1ed02af73f4ccd33a2a353eb0ba8b",
+      "scripts/kickoff-checkpoints.mjs": "55197dcaaafa4c70b9a6b26eb403bacb30e8e23d0f35fe16726f485a1034fb82",
+      "scripts/concept-bot.mjs": "03038aae0745081eabab8ba1a1f9c8f740ec7674fab0f82f864cc96b5367ee70",
+      "scripts/concept-examples.mjs": "958c5d531d0be3f9ad709673776f732552d45235af1a2db65620e7956446b829",
+      "scripts/design-fit.mjs": "e30d4bd739cfc3d7c9273ca001edeffd8f77c6f1b65f0071902d3fa91b8d0238"
+    }
+  },
+  "runs": [
+    {
+      "id": "01-init",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/project-layout.mjs",
+          "init",
+          "$PROJECT\\robot"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "b969ad0419b1e8271c54802a2f4663c20e2d219d00c70099a60174dc14fcbcb4",
+        "provider": "private host policy"
+      },
+      "result": {
+        "stdout": "Design checks block in AGENTS.md: written.\nProject layout passed.\nNext: commit the initialized scaffold (git add -A && git commit) before running project-layout.mjs check.\nOptional CI: copy templates/project-ci/ci.yml (see the frc-project-ci skill) when the repository uses GitHub Actions.\n"
+      }
+    },
+    {
+      "id": "02-gate",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/kickoff-checkpoints.mjs",
+          "status",
+          "--dir",
+          "$PROJECT\\robot\\kickoff",
+          "--diff"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "f440e7ca2b716e82c962e6c9632667cecce5f6a0b41efa2334a0d4739274212d",
+        "provider": "private host policy"
+      },
+      "result": {
+        "status": "incomplete",
+        "changedCheckpoints": [],
+        "staleCheckpoints": [],
+        "deltaActions": [],
+        "diffNarrative": "No CP1 motion-scope.json recorded yet."
+      }
+    },
+    {
+      "id": "03-capabilities",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/design-fit.mjs",
+          "capabilities"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "98341fbeefcc0767e5bf882a6a42896e0ec0b8848e74dc2b3b0b40f5936aa930",
+        "provider": "private host policy"
+      },
+      "result": {
+        "version": "0.233.1",
+        "supports": [
+          "guided-project/v1",
+          "concept-revision",
+          "shortlist",
+          "template",
+          "recover",
+          "value-evidence",
+          "compatibility"
+        ]
+      }
+    },
+    {
+      "id": "04-lookup",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/concept-examples.mjs",
+          "--before",
+          "2027",
+          "--job",
+          "acquire",
+          "--task",
+          "collect multiple balls from carpet without jamming",
+          "--piece",
+          "soft ball",
+          "--constraint",
+          "high throughput"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "702ac745a680ac6010970042379e6c9e7ba1828792b74cafb340ba43f16ee9d6",
+        "provider": "private host policy"
+      },
+      "result": {
+        "query": {
+          "before": 2027,
+          "job": "acquire",
+          "task": "collect multiple balls from carpet without jamming",
+          "piece": "soft ball",
+          "constraint": "high throughput"
+        },
+        "status": "review",
+        "hits": [
+          {
+            "season": 2014,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2014,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2014,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2014,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2014,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "05-lookup",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/concept-examples.mjs",
+          "--before",
+          "2027",
+          "--job",
+          "acquire",
+          "--task",
+          "collect multiple balls from carpet without jamming",
+          "--piece",
+          "soft ball",
+          "--constraint",
+          "high throughput"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "11ebe2ac7313510a71d1333b8698ac9f6a7925a42dd54786ec665e4be286a634",
+        "provider": "private host policy"
+      },
+      "result": {
+        "query": {
+          "before": 2027,
+          "job": "acquire",
+          "task": "collect multiple balls from carpet without jamming",
+          "piece": "soft ball",
+          "constraint": "high throughput"
+        },
+        "status": "review",
+        "hits": [
+          {
+            "season": 2022,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2014,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2026,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2014,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2014,
+            "retrieval": "hybrid"
+          }
+        ]
+      }
+    },
+    {
+      "id": "06-lookup",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/concept-examples.mjs",
+          "--before",
+          "2027",
+          "--job",
+          "acquire",
+          "--task",
+          "roller ramp stall and compression",
+          "--piece",
+          "foam fuel balls",
+          "--constraint",
+          "several pieces at once"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "14221916c121d626f85a5934bedbcceed21ca4013d4b2004e526f74788d56c84",
+        "provider": "private host policy"
+      },
+      "result": {
+        "query": {
+          "before": 2027,
+          "job": "acquire",
+          "task": "roller ramp stall and compression",
+          "piece": "foam fuel balls",
+          "constraint": "several pieces at once"
+        },
+        "status": "review",
+        "hits": [
+          {
+            "season": 2026,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2026,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2026,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2024,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2026,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "07-lookup",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/concept-examples.mjs",
+          "--before",
+          "2027",
+          "--job",
+          "acquire",
+          "--task",
+          "roller ramp stall and compression",
+          "--piece",
+          "foam fuel balls",
+          "--constraint",
+          "several pieces at once"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "19388e371858a010a87b3479ca2e26cd65d6f1c3ba8237b6acffc66e83970b2d",
+        "provider": "private host policy"
+      },
+      "result": {
+        "query": {
+          "before": 2027,
+          "job": "acquire",
+          "task": "roller ramp stall and compression",
+          "piece": "foam fuel balls",
+          "constraint": "several pieces at once"
+        },
+        "status": "review",
+        "hits": [
+          {
+            "season": 2026,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2026,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2026,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2026,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2026,
+            "retrieval": "hybrid"
+          }
+        ]
+      }
+    },
+    {
+      "id": "08-fit",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/design-fit.mjs",
+          "conceptual",
+          "$PROJECT\\plan.json"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "cde0a12325e59e32c70262c83a70da443858e5cec7c60e4807b3299c49c6ec91",
+        "provider": "private host policy",
+        "input": "fa6757336affa25ccddd03f9aeff3da6a00fb27c67e7762dde5803ec1d4795b5"
+      },
+      "result": {
+        "status": "review",
+        "candidate": "fixed-batch",
+        "coverage": [
+          {
+            "compared": 3,
+            "requested": 4,
+            "evidence": "lead"
+          },
+          {
+            "compared": 2,
+            "requested": 4,
+            "evidence": "lead"
+          },
+          {
+            "compared": 3,
+            "requested": 4,
+            "evidence": "lead"
+          }
+        ]
+      },
+      "input": {
+        "candidate": "fixed-batch",
+        "request": {
+          "schema": "design-fit/v1",
+          "mechanism": "intake",
+          "before": 2027,
+          "task": {
+            "shape": "sphere",
+            "diameter_mm": 150,
+            "mass_kg": 0.14,
+            "approach_m_s": 1.5
+          },
+          "tolerances": {
+            "diameter_mm": 5,
+            "mass_kg": 0.01,
+            "approach_m_s": 0.15
+          }
+        }
+      }
+    },
+    {
+      "id": "09-suggest",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/design-fit.mjs",
+          "suggest",
+          "$PROJECT\\plan.json"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "c47c0a4d29ee4bdc6c349176d07e47d1c7eed710da610a535268f17d3a5c7af2",
+        "provider": "private host policy",
+        "input": "fa6757336affa25ccddd03f9aeff3da6a00fb27c67e7762dde5803ec1d4795b5"
+      },
+      "result": {
+        "candidate": "fixed-batch",
+        "request": {
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ],
+          "limit": 3,
+          "schema": "design-fit/v1",
+          "mechanism": "intake",
+          "before": 2027,
+          "task": {
+            "shape": "sphere",
+            "diameter_mm": 150,
+            "mass_kg": 0.14,
+            "approach_m_s": 1.5
+          },
+          "tolerances": {
+            "diameter_mm": 5,
+            "mass_kg": 0.01,
+            "approach_m_s": 0.15
+          }
+        },
+        "project": {
+          "schema": "guided-project/v1",
+          "maxMotors": 2,
+          "limit": 1.5,
+          "weight": 60,
+          "profiles": [
+            [
+              6000,
+              3
+            ],
+            [
+              5000,
+              4
+            ]
+          ],
+          "axes": {
+            "reduction": [
+              2,
+              5,
+              10
+            ],
+            "efficiency": [
+              0.8
+            ],
+            "radius_m": [
+              0.03,
+              0.05
+            ],
+            "gap_mm": [
+              127.5,
+              142.5,
+              157.5
+            ],
+            "load_nm": [
+              1
+            ]
+          },
+          "robustness": {
+            "schema": "robustness/v1",
+            "voltage": 15,
+            "efficiency": 5,
+            "load": 5,
+            "tolerance": 2,
+            "wear": 5,
+            "control": 3
+          }
+        }
+      },
+      "input": {
+        "candidate": "fixed-batch",
+        "request": {
+          "schema": "design-fit/v1",
+          "mechanism": "intake",
+          "before": 2027,
+          "task": {
+            "shape": "sphere",
+            "diameter_mm": 150,
+            "mass_kg": 0.14,
+            "approach_m_s": 1.5
+          },
+          "tolerances": {
+            "diameter_mm": 5,
+            "mass_kg": 0.01,
+            "approach_m_s": 0.15
+          }
+        }
+      }
+    },
+    {
+      "id": "10-sweep",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/design-fit.mjs",
+          "conceptual",
+          "$PROJECT\\sweep.json"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "9146c527f42e4c168aeeb3e4e60efdba266f09c34fb0ac37e8125aac100f4953",
+        "provider": "private host policy",
+        "input": "6d0310791feb8a0f8bee40918bd11046d1ddebdade2ea70a0b9877c7ddc63be9"
+      },
+      "result": {
+        "status": "review",
+        "candidate": "fixed-batch",
+        "coverage": [
+          {
+            "compared": 3,
+            "requested": 4,
+            "evidence": "lead"
+          },
+          {
+            "compared": 2,
+            "requested": 4,
+            "evidence": "lead"
+          },
+          {
+            "compared": 3,
+            "requested": 4,
+            "evidence": "lead"
+          }
+        ],
+        "search": {
+          "metric": "approach_ratio",
+          "direction": 1,
+          "eligible": 24,
+          "rows": [
+            {
+              "index": 0,
+              "status": "screened",
+              "value": 3.564834997198418,
+              "margin": 1.564834997198418,
+              "failed": [],
+              "frontier": true,
+              "stress": "screened"
+            },
+            {
+              "index": 1,
+              "status": "screened",
+              "value": 3.564834997198418,
+              "margin": 1.564834997198418,
+              "failed": [],
+              "frontier": true,
+              "stress": "fragile"
+            },
+            {
+              "index": 12,
+              "status": "screened",
+              "value": 3.0570532679463174,
+              "margin": 1.0570532679463174,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 13,
+              "status": "screened",
+              "value": 3.0570532679463174,
+              "margin": 1.0570532679463174,
+              "failed": [],
+              "frontier": false,
+              "stress": "fragile"
+            },
+            {
+              "index": 2,
+              "status": "screened",
+              "value": 2.9181905093345186,
+              "margin": 0.9181905093345186,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 3,
+              "status": "screened",
+              "value": 2.9181905093345186,
+              "margin": 0.9181905093345186,
+              "failed": [],
+              "frontier": false,
+              "stress": "fragile"
+            },
+            {
+              "index": 6,
+              "status": "screened",
+              "value": 3.7720928458727445,
+              "margin": 1.7720928458727445,
+              "failed": [],
+              "frontier": true,
+              "stress": "screened"
+            },
+            {
+              "index": 7,
+              "status": "screened",
+              "value": 3.7720928458727445,
+              "margin": 1.7720928458727445,
+              "failed": [],
+              "frontier": true,
+              "stress": "fragile"
+            },
+            {
+              "index": 14,
+              "status": "screened",
+              "value": 2.4870941840919194,
+              "margin": 0.4870941840919194,
+              "failed": [],
+              "frontier": false,
+              "stress": "fragile"
+            },
+            {
+              "index": 15,
+              "status": "screened",
+              "value": 2.4870941840919194,
+              "margin": 0.4870941840919194,
+              "failed": [],
+              "frontier": false,
+              "stress": "fragile"
+            },
+            {
+              "index": 4,
+              "status": "screened",
+              "value": 2.4686712642097572,
+              "margin": 0.46867126420975724,
+              "failed": [],
+              "frontier": false,
+              "stress": "fragile"
+            },
+            {
+              "index": 5,
+              "status": "screened",
+              "value": 2.4686712642097572,
+              "margin": 0.46867126420975724,
+              "failed": [],
+              "frontier": false,
+              "stress": "fragile"
+            },
+            {
+              "index": 16,
+              "status": "screened",
+              "value": 2.095607136595969,
+              "margin": 0.09560713659596898,
+              "failed": [],
+              "frontier": false,
+              "stress": "fragile"
+            },
+            {
+              "index": 17,
+              "status": "screened",
+              "value": 2.095607136595969,
+              "margin": 0.09560713659596898,
+              "failed": [],
+              "frontier": false,
+              "stress": "fragile"
+            },
+            {
+              "index": 18,
+              "status": "screened",
+              "value": 3.186589423367772,
+              "margin": 1.186589423367772,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 19,
+              "status": "screened",
+              "value": 3.186589423367772,
+              "margin": 1.186589423367772,
+              "failed": [],
+              "frontier": false,
+              "stress": "fragile"
+            },
+            {
+              "index": 8,
+              "status": "screened",
+              "value": 3.050835532486088,
+              "margin": 1.0508355324860879,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 9,
+              "status": "screened",
+              "value": 3.050835532486088,
+              "margin": 1.0508355324860879,
+              "failed": [],
+              "frontier": false,
+              "stress": "fragile"
+            },
+            {
+              "index": 20,
+              "status": "screened",
+              "value": 2.5699973235616502,
+              "margin": 0.5699973235616502,
+              "failed": [],
+              "frontier": false,
+              "stress": "fragile"
+            },
+            {
+              "index": 21,
+              "status": "screened",
+              "value": 2.5699973235616502,
+              "margin": 0.5699973235616502,
+              "failed": [],
+              "frontier": false,
+              "stress": "fragile"
+            },
+            {
+              "index": 10,
+              "status": "screened",
+              "value": 2.5607858636205694,
+              "margin": 0.5607858636205694,
+              "failed": [],
+              "frontier": false,
+              "stress": "fragile"
+            },
+            {
+              "index": 11,
+              "status": "screened",
+              "value": 2.5607858636205694,
+              "margin": 0.5607858636205694,
+              "failed": [],
+              "frontier": false,
+              "stress": "fragile"
+            },
+            {
+              "index": 22,
+              "status": "screened",
+              "value": 2.1531787612277267,
+              "margin": 0.15317876122772667,
+              "failed": [],
+              "frontier": false,
+              "stress": "fragile"
+            },
+            {
+              "index": 23,
+              "status": "screened",
+              "value": 2.1531787612277267,
+              "margin": 0.15317876122772667,
+              "failed": [],
+              "frontier": false,
+              "stress": "fragile"
+            }
+          ],
+          "robustness": {
+            "samplesPerCase": 144,
+            "screened": 6,
+            "nominalLeader": 0,
+            "largestReserve": 6
+          }
+        }
+      },
+      "input": {
+        "candidate": "fixed-batch",
+        "request": {
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ],
+          "limit": 3,
+          "schema": "design-fit/v1",
+          "mechanism": "intake",
+          "before": 2027,
+          "task": {
+            "shape": "sphere",
+            "diameter_mm": 150,
+            "mass_kg": 0.14,
+            "approach_m_s": 1.5
+          },
+          "tolerances": {
+            "diameter_mm": 5,
+            "mass_kg": 0.01,
+            "approach_m_s": 0.15
+          }
+        },
+        "project": {
+          "schema": "guided-project/v1",
+          "maxMotors": 2,
+          "limit": 2,
+          "weight": 60,
+          "profiles": [
+            [
+              6000,
+              3
+            ],
+            [
+              5000,
+              4
+            ]
+          ],
+          "axes": {
+            "reduction": [
+              4,
+              5,
+              6
+            ],
+            "efficiency": [
+              0.8
+            ],
+            "radius_m": [
+              0.038
+            ],
+            "gap_mm": [
+              135,
+              142.5
+            ],
+            "load_nm": [
+              1
+            ]
+          },
+          "robustness": {
+            "schema": "robustness/v1",
+            "voltage": 25,
+            "efficiency": 5,
+            "load": 5,
+            "tolerance": 2,
+            "wear": 5,
+            "control": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "11-compile",
+      "receipt": {
+        "command": [
+          "node",
+          "--input-type=module",
+          "-e",
+          "import {readFileSync} from 'node:fs';\nimport {compileConceptBot} from './scripts/concept-bot.mjs';\nconsole.log(JSON.stringify(compileConceptBot(JSON.parse(readFileSync(process.argv[1],'utf8')))))",
+          "$PROJECT\\scratch.json"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "207ea7fb058c357bedb979fe7185a7829f939193a7a9ae82bd6d7a02e892de7f",
+        "provider": "private host policy",
+        "input": "c39478d28fb8a477a0c66a88bf2c17aafae4685edd6f6c059c13f626b044412d"
+      },
+      "result": {
+        "length": 0.762,
+        "width": 0.7366,
+        "height": 1.0414,
+        "bumper": 0.0762,
+        "speed": 3.5,
+        "concept": {
+          "id": "fixed-batch",
+          "digest": "2a5e0d79ce53aa1b581f4d048138e042379c2e274aa52433124a7e6a6fac5430",
+          "drive": {
+            "type": "differential",
+            "topSpeed": 3.5,
+            "strafeSpeed": 0,
+            "accel": 2.5,
+            "rotation": 180
+          },
+          "body": {
+            "frameLength": 0.762,
+            "frameWidth": 0.7366,
+            "bumper": 0.0762,
+            "stowedHeight": 1.0414,
+            "maxHeight": 1.0414,
+            "maxReach": 0.3302,
+            "bellyPackaging": "standard"
+          },
+          "mass": {
+            "min": 47.17360648,
+            "max": 47.17360648,
+            "value": 47.17360648,
+            "label": "assumed",
+            "basis": "Dry budget",
+            "authoredUnit": "lb",
+            "authoredMin": 104,
+            "authoredMax": 104
+          },
+          "inputs": [
+            {
+              "id": "drum",
+              "face": "front",
+              "mount": "over-bumper",
+              "width": 0.56,
+              "extension": 0.254,
+              "pieces": [
+                "ball"
+              ],
+              "headingTolerance": 15,
+              "acquireHeight": {
+                "min": 0,
+                "max": 0.1
+              },
+              "secondsPerPiece": 0.8,
+              "requiresStop": false
+            }
+          ],
+          "storage": {
+            "capacity": {
+              "ball": 6
+            },
+            "transferTime": 0.4,
+            "bumperContainment": false
+          },
+          "outputs": [
+            {
+              "id": "hood",
+              "face": "back",
+              "faces": [
+                "back"
+              ],
+              "kind": "ranged",
+              "pieces": [
+                "ball"
+              ],
+              "secondsPerPiece": 0.4,
+              "requiresStop": true,
+              "successFraction": 0.85,
+              "ranged": {
+                "releaseHeight": 0.88,
+                "launchSpeed": {
+                  "min": 5.1067499743,
+                  "max": 5.5067499743
+                },
+                "elevation": {
+                  "min": 68,
+                  "max": 68,
+                  "slewDegS": null
+                },
+                "turret": null,
+                "aimTolerance": 3,
+                "firesWhileMoving": false
+              }
+            }
+          ],
+          "concurrency": {
+            "intakeWhileScoring": false
+          }
+        }
+      },
+      "input": {
+        "schema": "frc-design-kernel/concept@1",
+        "id": "fixed-batch",
+        "name": "Fixed batch",
+        "basis": "Stationary return shot with opposite pickup.",
+        "body": {
+          "frameLength": {
+            "value": 30,
+            "unit": "in",
+            "label": "assumed",
+            "basis": "Straight drive rails"
+          },
+          "frameWidth": {
+            "value": 29,
+            "unit": "in",
+            "label": "assumed",
+            "basis": "Bay and side drives"
+          },
+          "bumper": {
+            "value": 3,
+            "unit": "in",
+            "label": "assumed",
+            "basis": "Padding allowance"
+          },
+          "stowedHeight": {
+            "value": 41,
+            "unit": "in",
+            "label": "assumed",
+            "basis": "Hood guard"
+          },
+          "maxHeight": {
+            "value": 41,
+            "unit": "in",
+            "label": "assumed",
+            "basis": "No lift"
+          },
+          "maxReach": {
+            "value": 13,
+            "unit": "in",
+            "label": "assumed",
+            "basis": "Pickup sweep"
+          }
+        },
+        "mass": {
+          "value": 104,
+          "unit": "lb",
+          "label": "assumed",
+          "basis": "Dry budget"
+        },
+        "drive": {
+          "type": "differential",
+          "topSpeed": {
+            "value": 3.5,
+            "unit": "m/s",
+            "label": "assumed",
+            "basis": "Loaded travel cap"
+          },
+          "accel": {
+            "value": 2.5,
+            "unit": "m/s2",
+            "label": "assumed",
+            "basis": "Power limit"
+          },
+          "rotation": {
+            "value": 180,
+            "unit": "deg/s",
+            "label": "assumed",
+            "basis": "Driver cap"
+          }
+        },
+        "inputs": [
+          {
+            "id": "drum",
+            "face": "front",
+            "mount": "over-bumper",
+            "width": {
+              "value": 560,
+              "unit": "mm",
+              "label": "assumed",
+              "basis": "Collection span"
+            },
+            "extension": {
+              "value": 10,
+              "unit": "in",
+              "label": "assumed",
+              "basis": "Ramp reach beyond padding"
+            },
+            "pieces": [
+              "ball"
+            ],
+            "headingTolerance": {
+              "value": 15,
+              "unit": "deg",
+              "label": "assumed",
+              "basis": "Side guide limit"
+            },
+            "acquireHeight": {
+              "min": 0,
+              "max": 100,
+              "unit": "mm",
+              "label": "assumed",
+              "basis": "Carpet pickup"
+            },
+            "secondsPerPiece": {
+              "value": 0.8,
+              "unit": "s",
+              "label": "assumed",
+              "basis": "Average in cluster"
+            },
+            "requiresStop": false
+          }
+        ],
+        "storage": {
+          "capacity": {
+            "ball": {
+              "value": 6,
+              "unit": "pieces",
+              "label": "assumed",
+              "basis": "Two rows of three"
+            }
+          },
+          "transferTime": {
+            "value": 0.4,
+            "unit": "s",
+            "label": "assumed",
+            "basis": "Meter pitch"
+          }
+        },
+        "outputs": [
+          {
+            "id": "hood",
+            "kind": "ranged",
+            "face": "back",
+            "pieces": [
+              "ball"
+            ],
+            "secondsPerPiece": {
+              "value": 0.4,
+              "unit": "s",
+              "label": "assumed",
+              "basis": "Recovery target"
+            },
+            "requiresStop": true,
+            "successFraction": {
+              "value": 0.85,
+              "unit": "1",
+              "label": "assumed",
+              "basis": "Stationary target"
+            },
+            "ranged": {
+              "releaseHeight": {
+                "value": 0.88,
+                "unit": "m",
+                "label": "assumed",
+                "basis": "Fixed exit"
+              },
+              "launchSpeed": {
+                "min": 5.106749974302055,
+                "max": 5.506749974302055,
+                "unit": "m/s",
+                "label": "assumed",
+                "basis": "Allow tuning near ideal"
+              },
+              "elevation": {
+                "min": 68,
+                "max": 68,
+                "unit": "deg",
+                "label": "assumed",
+                "basis": "Descending arc"
+              },
+              "aimTolerance": {
+                "value": 3,
+                "unit": "deg",
+                "label": "assumed",
+                "basis": "Yaw allowance"
+              }
+            }
+          }
+        ],
+        "concurrency": {
+          "intakeWhileScoring": false
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,517 @@
+{
+  "arm": "B",
+  "installation": {
+    "version": "0.233.1",
+    "node": "v24.19.0",
+    "python": "3.14.10",
+    "hashes": {
+      "plugin.json": "763019d5c8f2fd19fb1752e1e1fb3aaa6cbf0340d7e1f1198300c24f359c7cd2",
+      "skills/frc-project-setup/SKILL.md": "796a44bfd39ba3ba5d2e8de99032af6440c7a59017eb7589eaecc6c9bb1b859e",
+      "skills/frc-conceptual-design/SKILL.md": "42e66072d8512252b9637c17f24f2f718251660bd6efa7d4a63b8371947e3ac5",
+      "scripts/project-layout.mjs": "f24fd7af54abcf5698dabde1bbdfa7c0a5c1ed02af73f4ccd33a2a353eb0ba8b",
+      "scripts/kickoff-checkpoints.mjs": "55197dcaaafa4c70b9a6b26eb403bacb30e8e23d0f35fe16726f485a1034fb82",
+      "scripts/concept-bot.mjs": "03038aae0745081eabab8ba1a1f9c8f740ec7674fab0f82f864cc96b5367ee70",
+      "scripts/concept-examples.mjs": "958c5d531d0be3f9ad709673776f732552d45235af1a2db65620e7956446b829"
+    }
+  },
+  "runs": [
+    {
+      "id": "01-init",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/project-layout.mjs",
+          "init",
+          "$PROJECT\\robot"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "b969ad0419b1e8271c54802a2f4663c20e2d219d00c70099a60174dc14fcbcb4",
+        "provider": "unset"
+      },
+      "result": {
+        "stdout": "Design checks block in AGENTS.md: written.\nProject layout passed.\nNext: commit the initialized scaffold (git add -A && git commit) before running project-layout.mjs check.\nOptional CI: copy templates/project-ci/ci.yml (see the frc-project-ci skill) when the repository uses GitHub Actions.\n"
+      }
+    },
+    {
+      "id": "02-gate",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/kickoff-checkpoints.mjs",
+          "status",
+          "--dir",
+          "$PROJECT\\robot\\kickoff",
+          "--diff"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "f440e7ca2b716e82c962e6c9632667cecce5f6a0b41efa2334a0d4739274212d",
+        "provider": "unset"
+      },
+      "result": {
+        "status": "incomplete",
+        "changedCheckpoints": [],
+        "staleCheckpoints": [],
+        "deltaActions": [],
+        "diffNarrative": "No CP1 motion-scope.json recorded yet."
+      }
+    },
+    {
+      "id": "03-control",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/concept-examples.mjs",
+          "--before",
+          "2027",
+          "--job",
+          "acquire",
+          "--task",
+          "intake loose pieces",
+          "--piece",
+          "foam ball",
+          "--constraint",
+          "floor pickup"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "6ea080ca25163e5c597ffaceb669204c078acbbf69899a4aea0eea3fd173ce40",
+        "provider": "unset"
+      },
+      "result": {
+        "query": {
+          "before": 2027,
+          "job": "acquire",
+          "task": "intake loose pieces",
+          "piece": "foam ball",
+          "constraint": "floor pickup"
+        },
+        "status": "gap",
+        "reason": "No FRC_EXAMPLE_PROVIDER configured",
+        "examples": []
+      }
+    },
+    {
+      "id": "04-compile",
+      "receipt": {
+        "command": [
+          "node",
+          "--input-type=module",
+          "-e",
+          "import {readFileSync} from 'node:fs';\nimport {compileConceptBot} from './scripts/concept-bot.mjs';\nconsole.log(JSON.stringify(compileConceptBot(JSON.parse(readFileSync(process.argv[1],'utf8')))))",
+          "$PROJECT\\scratch.json"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "836ad08fd1c6a7621214d6e95c927dd53df69bed98a92656f2565d781933f9c3",
+        "provider": "unset",
+        "input": "6456f60419c497dfa4a07830c28577ca0d931acb32640285cf0b4b2d9e57f2c4"
+      },
+      "result": {
+        "length": 0.76,
+        "width": 0.74,
+        "height": 1.02,
+        "bumper": 0.075,
+        "speed": 3.6,
+        "concept": {
+          "id": "dual-face",
+          "digest": "4418fafc35ac14fba2f5c0e358cc397cfef11e6276dafb1ef7c7771d8e276d69",
+          "drive": {
+            "type": "swerve",
+            "topSpeed": 3.6,
+            "strafeSpeed": 3.6,
+            "accel": 2.5,
+            "rotation": 180
+          },
+          "body": {
+            "frameLength": 0.76,
+            "frameWidth": 0.74,
+            "bumper": 0.075,
+            "stowedHeight": 1.02,
+            "maxHeight": 1.55,
+            "maxReach": 0.47,
+            "bellyPackaging": "standard"
+          },
+          "mass": {
+            "min": 48.98797596,
+            "max": 48.98797596,
+            "value": 48.98797596,
+            "label": "assumed",
+            "basis": "Inspection budget",
+            "authoredUnit": "lb",
+            "authoredMin": 108,
+            "authoredMax": 108
+          },
+          "inputs": [
+            {
+              "id": "pouch-capture",
+              "face": "front",
+              "mount": "over-bumper",
+              "width": 0.5,
+              "extension": 0.395,
+              "pieces": [
+                "pouch"
+              ],
+              "headingTolerance": 10,
+              "acquireHeight": {
+                "min": 0,
+                "max": 0.11
+              },
+              "secondsPerPiece": 4,
+              "requiresStop": true
+            },
+            {
+              "id": "key-capture",
+              "face": "back",
+              "mount": "over-bumper",
+              "width": 0.11,
+              "extension": 0.365,
+              "pieces": [
+                "key"
+              ],
+              "headingTolerance": 4,
+              "acquireHeight": {
+                "min": 0.74,
+                "max": 0.85
+              },
+              "secondsPerPiece": 5,
+              "requiresStop": true
+            }
+          ],
+          "storage": {
+            "capacity": {
+              "pouch": 1,
+              "key": 1
+            },
+            "transferTime": 0,
+            "bumperContainment": false
+          },
+          "outputs": [
+            {
+              "id": "pouch-place",
+              "face": "front",
+              "faces": [
+                "front"
+              ],
+              "kind": "place",
+              "pieces": [
+                "pouch"
+              ],
+              "secondsPerPiece": 4,
+              "requiresStop": true,
+              "successFraction": 0.94,
+              "place": {
+                "standOff": {
+                  "min": 0.15,
+                  "max": 0.17
+                },
+                "headingTolerance": 5,
+                "releaseHeight": {
+                  "min": 0.58,
+                  "max": 0.58
+                }
+              }
+            },
+            {
+              "id": "key-place",
+              "face": "back",
+              "faces": [
+                "back"
+              ],
+              "kind": "place",
+              "pieces": [
+                "key"
+              ],
+              "secondsPerPiece": 6,
+              "requiresStop": true,
+              "successFraction": 0.9,
+              "place": {
+                "standOff": {
+                  "min": 0.18,
+                  "max": 0.3
+                },
+                "headingTolerance": 1,
+                "releaseHeight": {
+                  "min": 0.93,
+                  "max": 0.93
+                }
+              }
+            }
+          ],
+          "concurrency": {
+            "intakeWhileScoring": false
+          }
+        }
+      },
+      "input": {
+        "schema": "frc-design-kernel/concept@1",
+        "id": "dual-face",
+        "name": "Dual face",
+        "basis": "Low bin and key service. Global one item interlock across per-type slots.",
+        "body": {
+          "frameLength": {
+            "value": 760,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "Two opposed mechanisms"
+          },
+          "frameWidth": {
+            "value": 740,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "Side rails"
+          },
+          "bumper": {
+            "value": 75,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "Padding and backer"
+          },
+          "stowedHeight": {
+            "value": 1020,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "Collapsed key mast"
+          },
+          "maxHeight": {
+            "value": 1550,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "Extended key mast"
+          },
+          "maxReach": {
+            "value": 470,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "Scoop stop"
+          }
+        },
+        "mass": {
+          "value": 108,
+          "unit": "lb",
+          "label": "assumed",
+          "basis": "Inspection budget"
+        },
+        "drive": {
+          "type": "swerve",
+          "topSpeed": {
+            "value": 3.6,
+            "unit": "m/s",
+            "label": "assumed",
+            "basis": "100 mm wheel at 690 rpm"
+          },
+          "accel": {
+            "value": 2.5,
+            "unit": "m/s2",
+            "label": "assumed",
+            "basis": "Current limited"
+          },
+          "rotation": {
+            "value": 180,
+            "unit": "deg/s",
+            "label": "assumed",
+            "basis": "Half turn per second"
+          }
+        },
+        "inputs": [
+          {
+            "face": "front",
+            "pieces": [
+              "pouch"
+            ],
+            "requiresStop": true,
+            "id": "pouch-capture",
+            "mount": "over-bumper",
+            "width": {
+              "value": 500,
+              "unit": "mm",
+              "label": "assumed",
+              "basis": "Clear mouth"
+            },
+            "extension": {
+              "value": 395,
+              "unit": "mm",
+              "label": "assumed",
+              "basis": "Beyond padding"
+            },
+            "headingTolerance": {
+              "value": 10,
+              "unit": "deg",
+              "label": "assumed",
+              "basis": "Intake approach"
+            },
+            "acquireHeight": {
+              "min": 0,
+              "max": 110,
+              "unit": "mm",
+              "label": "assumed",
+              "basis": "Vertical contact window"
+            },
+            "secondsPerPiece": {
+              "value": 4,
+              "unit": "s",
+              "label": "assumed",
+              "basis": "Align, capture and retract"
+            }
+          },
+          {
+            "face": "back",
+            "pieces": [
+              "key"
+            ],
+            "requiresStop": true,
+            "id": "key-capture",
+            "mount": "over-bumper",
+            "width": {
+              "value": 110,
+              "unit": "mm",
+              "label": "assumed",
+              "basis": "Clear mouth"
+            },
+            "extension": {
+              "value": 365,
+              "unit": "mm",
+              "label": "assumed",
+              "basis": "Beyond padding"
+            },
+            "headingTolerance": {
+              "value": 4,
+              "unit": "deg",
+              "label": "assumed",
+              "basis": "Intake approach"
+            },
+            "acquireHeight": {
+              "min": 740,
+              "max": 850,
+              "unit": "mm",
+              "label": "assumed",
+              "basis": "Vertical contact window"
+            },
+            "secondsPerPiece": {
+              "value": 5,
+              "unit": "s",
+              "label": "assumed",
+              "basis": "Align, capture and retract"
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "face": "front",
+            "pieces": [
+              "pouch"
+            ],
+            "requiresStop": true,
+            "id": "pouch-place",
+            "kind": "place",
+            "secondsPerPiece": {
+              "value": 4,
+              "unit": "s",
+              "label": "assumed",
+              "basis": "Dock, place and reset"
+            },
+            "successFraction": {
+              "value": 0.94,
+              "unit": "1",
+              "label": "assumed",
+              "basis": "Conditional on capture"
+            },
+            "place": {
+              "standOff": {
+                "min": 150,
+                "max": 170,
+                "unit": "mm",
+                "label": "assumed",
+                "basis": "Padding to near rim or socket center"
+              },
+              "headingTolerance": {
+                "value": 5,
+                "unit": "deg",
+                "label": "assumed",
+                "basis": "Dock target"
+              },
+              "releaseHeight": {
+                "value": 580,
+                "unit": "mm",
+                "label": "assumed",
+                "basis": "Bottom at release"
+              }
+            }
+          },
+          {
+            "face": "back",
+            "pieces": [
+              "key"
+            ],
+            "requiresStop": true,
+            "id": "key-place",
+            "kind": "place",
+            "secondsPerPiece": {
+              "value": 6,
+              "unit": "s",
+              "label": "assumed",
+              "basis": "Dock, place and reset"
+            },
+            "successFraction": {
+              "value": 0.9,
+              "unit": "1",
+              "label": "assumed",
+              "basis": "Conditional on capture"
+            },
+            "place": {
+              "standOff": {
+                "min": 180,
+                "max": 300,
+                "unit": "mm",
+                "label": "assumed",
+                "basis": "Padding to near rim or socket center"
+              },
+              "headingTolerance": {
+                "value": 1,
+                "unit": "deg",
+                "label": "assumed",
+                "basis": "Dock target"
+              },
+              "releaseHeight": {
+                "value": 930,
+                "unit": "mm",
+                "label": "assumed",
+                "basis": "Bottom at release"
+              }
+            }
+          }
+        ],
+        "storage": {
+          "capacity": {
+            "pouch": {
+              "value": 1,
+              "unit": "pieces",
+              "label": "assumed",
+              "basis": "Mutually exclusive"
+            },
+            "key": {
+              "value": 1,
+              "unit": "pieces",
+              "label": "assumed",
+              "basis": "Mutually exclusive"
+            }
+          },
+          "transferTime": {
+            "value": 0,
+            "unit": "s",
+            "label": "assumed",
+            "basis": "Hold in place"
+          }
+        },
+        "concurrency": {
+          "intakeWhileScoring": false
+        }
+      }
+    }
+  ]
+}

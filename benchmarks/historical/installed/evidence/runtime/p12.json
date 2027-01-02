@@ -1,0 +1,388 @@
+{
+  "arm": "B",
+  "installation": {
+    "version": "0.233.1",
+    "node": "v24.19.0",
+    "python": "3.14.10",
+    "hashes": {
+      "plugin.json": "763019d5c8f2fd19fb1752e1e1fb3aaa6cbf0340d7e1f1198300c24f359c7cd2",
+      "skills/frc-project-setup/SKILL.md": "796a44bfd39ba3ba5d2e8de99032af6440c7a59017eb7589eaecc6c9bb1b859e",
+      "skills/frc-conceptual-design/SKILL.md": "42e66072d8512252b9637c17f24f2f718251660bd6efa7d4a63b8371947e3ac5",
+      "scripts/project-layout.mjs": "f24fd7af54abcf5698dabde1bbdfa7c0a5c1ed02af73f4ccd33a2a353eb0ba8b",
+      "scripts/kickoff-checkpoints.mjs": "55197dcaaafa4c70b9a6b26eb403bacb30e8e23d0f35fe16726f485a1034fb82",
+      "scripts/concept-bot.mjs": "03038aae0745081eabab8ba1a1f9c8f740ec7674fab0f82f864cc96b5367ee70",
+      "scripts/concept-examples.mjs": "958c5d531d0be3f9ad709673776f732552d45235af1a2db65620e7956446b829"
+    }
+  },
+  "runs": [
+    {
+      "id": "01-init",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/project-layout.mjs",
+          "init",
+          "$PROJECT\\robot"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "b969ad0419b1e8271c54802a2f4663c20e2d219d00c70099a60174dc14fcbcb4",
+        "provider": "unset"
+      },
+      "result": {
+        "stdout": "Design checks block in AGENTS.md: written.\nProject layout passed.\nNext: commit the initialized scaffold (git add -A && git commit) before running project-layout.mjs check.\nOptional CI: copy templates/project-ci/ci.yml (see the frc-project-ci skill) when the repository uses GitHub Actions.\n"
+      }
+    },
+    {
+      "id": "02-gate",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/kickoff-checkpoints.mjs",
+          "status",
+          "--dir",
+          "$PROJECT\\robot\\kickoff",
+          "--diff"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "f440e7ca2b716e82c962e6c9632667cecce5f6a0b41efa2334a0d4739274212d",
+        "provider": "unset"
+      },
+      "result": {
+        "status": "incomplete",
+        "changedCheckpoints": [],
+        "staleCheckpoints": [],
+        "deltaActions": [],
+        "diffNarrative": "No CP1 motion-scope.json recorded yet."
+      }
+    },
+    {
+      "id": "03-control",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/concept-examples.mjs",
+          "--before",
+          "2027",
+          "--job",
+          "acquire",
+          "--task",
+          "intake loose pieces",
+          "--piece",
+          "foam ball",
+          "--constraint",
+          "floor pickup"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "6ea080ca25163e5c597ffaceb669204c078acbbf69899a4aea0eea3fd173ce40",
+        "provider": "unset"
+      },
+      "result": {
+        "query": {
+          "before": 2027,
+          "job": "acquire",
+          "task": "intake loose pieces",
+          "piece": "foam ball",
+          "constraint": "floor pickup"
+        },
+        "status": "gap",
+        "reason": "No FRC_EXAMPLE_PROVIDER configured",
+        "examples": []
+      }
+    },
+    {
+      "id": "04-compile",
+      "receipt": {
+        "command": [
+          "node",
+          "--input-type=module",
+          "-e",
+          "import {readFileSync} from 'node:fs';\nimport {compileConceptBot} from './scripts/concept-bot.mjs';\nconsole.log(JSON.stringify(compileConceptBot(JSON.parse(readFileSync(process.argv[1],'utf8')))))",
+          "$PROJECT\\scratch.json"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "dbe76a107ab84fb6ab015ffe82b95e65298b8a73b15e684872548d2fa8940c11",
+        "provider": "unset",
+        "input": "8ee666698705ee64ef7218879bc31deb208d54b9cd3f340a2b693af09124df32"
+      },
+      "result": {
+        "length": 0.76,
+        "width": 0.72,
+        "height": 1.11,
+        "bumper": 0.08,
+        "speed": 3.6,
+        "concept": {
+          "id": "shelf-lift",
+          "digest": "6b182c087c7fc230073944de83921f43306b05235a915bf7548b195a4601c18c",
+          "drive": {
+            "type": "swerve",
+            "topSpeed": 3.6,
+            "strafeSpeed": 3.6,
+            "accel": 3,
+            "rotation": 180
+          },
+          "body": {
+            "frameLength": 0.76,
+            "frameWidth": 0.72,
+            "bumper": 0.08,
+            "stowedHeight": 1.11,
+            "maxHeight": 1.81,
+            "maxReach": 0.22,
+            "bellyPackaging": "standard"
+          },
+          "mass": {
+            "min": 46,
+            "max": 52,
+            "value": 49,
+            "label": "assumed",
+            "basis": "Subtotal and growth including wiring",
+            "authoredUnit": "kg",
+            "authoredMin": 46,
+            "authoredMax": 52
+          },
+          "inputs": [
+            {
+              "id": "loader",
+              "face": "front",
+              "mount": "over-bumper",
+              "width": 0.37,
+              "extension": 0.14,
+              "pieces": [
+                "tile"
+              ],
+              "headingTolerance": 3,
+              "acquireHeight": {
+                "min": 0.78,
+                "max": 0.815
+              },
+              "secondsPerPiece": 3,
+              "requiresStop": true
+            }
+          ],
+          "storage": {
+            "capacity": {
+              "tile": 1
+            },
+            "transferTime": 0,
+            "bumperContainment": false
+          },
+          "outputs": [
+            {
+              "id": "seat",
+              "face": "front",
+              "faces": [
+                "front"
+              ],
+              "kind": "place",
+              "pieces": [
+                "tile"
+              ],
+              "secondsPerPiece": 5,
+              "requiresStop": true,
+              "successFraction": 0.85,
+              "place": {
+                "standOff": {
+                  "min": 0,
+                  "max": 0
+                },
+                "headingTolerance": 1,
+                "releaseHeight": {
+                  "min": 0.45,
+                  "max": 1.52
+                }
+              }
+            }
+          ],
+          "concurrency": {
+            "intakeWhileScoring": false
+          }
+        }
+      },
+      "input": {
+        "schema": "frc-design-kernel/concept@1",
+        "id": "shelf-lift",
+        "name": "Shelf lift",
+        "basis": "Provisional front shelf to slot serial shuttle using outside route",
+        "body": {
+          "frameLength": {
+            "value": 760,
+            "unit": "mm",
+            "basis": "Tray plus drive clearance",
+            "label": "assumed"
+          },
+          "frameWidth": {
+            "value": 720,
+            "unit": "mm",
+            "basis": "Twin rail spacing and four modules",
+            "label": "assumed"
+          },
+          "bumper": {
+            "value": 80,
+            "unit": "mm",
+            "basis": "Padding and backing",
+            "label": "assumed"
+          },
+          "stowedHeight": {
+            "value": 1110,
+            "unit": "mm",
+            "basis": "Mast for outer route",
+            "label": "assumed"
+          },
+          "maxHeight": {
+            "value": 1810,
+            "unit": "mm",
+            "basis": "Extended mast cap",
+            "label": "assumed"
+          },
+          "maxReach": {
+            "value": 220,
+            "unit": "mm",
+            "basis": "Shelf traction head travel",
+            "label": "assumed"
+          }
+        },
+        "mass": {
+          "min": 46,
+          "max": 52,
+          "unit": "kg",
+          "basis": "Subtotal and growth including wiring",
+          "label": "assumed"
+        },
+        "drive": {
+          "type": "swerve",
+          "topSpeed": {
+            "value": 3.6,
+            "unit": "m/s",
+            "basis": "100 mm wheels 6.5 reduction under load",
+            "label": "assumed"
+          },
+          "accel": {
+            "value": 3,
+            "unit": "m/s2",
+            "basis": "Current limited",
+            "label": "assumed"
+          },
+          "rotation": {
+            "value": 180,
+            "unit": "deg/s",
+            "basis": "Restrict yaw during braking",
+            "label": "assumed"
+          }
+        },
+        "inputs": [
+          {
+            "id": "loader",
+            "face": "front",
+            "mount": "over-bumper",
+            "pieces": [
+              "tile"
+            ],
+            "width": {
+              "value": 370,
+              "unit": "mm",
+              "basis": "Funnel",
+              "label": "assumed"
+            },
+            "extension": {
+              "value": 140,
+              "unit": "mm",
+              "basis": "Over shelf",
+              "label": "assumed"
+            },
+            "headingTolerance": {
+              "value": 3,
+              "unit": "deg",
+              "basis": "Shelf alignment",
+              "label": "assumed"
+            },
+            "acquireHeight": {
+              "min": 780,
+              "max": 815,
+              "unit": "mm",
+              "basis": "Shelf through tile top",
+              "label": "assumed"
+            },
+            "secondsPerPiece": {
+              "value": 3,
+              "unit": "s",
+              "basis": "Align pull and lock",
+              "label": "assumed"
+            },
+            "requiresStop": true
+          }
+        ],
+        "storage": {
+          "capacity": {
+            "tile": {
+              "value": 1,
+              "unit": "pieces",
+              "basis": "Single possession",
+              "label": "required"
+            }
+          },
+          "transferTime": {
+            "value": 0,
+            "unit": "s",
+            "basis": "Shared carriage",
+            "label": "assumed"
+          }
+        },
+        "outputs": [
+          {
+            "id": "seat",
+            "face": "front",
+            "kind": "place",
+            "pieces": [
+              "tile"
+            ],
+            "secondsPerPiece": {
+              "value": 5,
+              "unit": "s",
+              "basis": "Dock lift seat reset",
+              "label": "assumed"
+            },
+            "requiresStop": true,
+            "successFraction": {
+              "value": 0.85,
+              "unit": "1",
+              "basis": "Conditional loaded placement estimate",
+              "label": "assumed"
+            },
+            "place": {
+              "standOff": {
+                "min": 0,
+                "max": 0,
+                "unit": "mm",
+                "basis": "Contact only",
+                "label": "assumed"
+              },
+              "headingTolerance": {
+                "value": 1,
+                "unit": "deg",
+                "basis": "Yaw residual",
+                "label": "assumed"
+              },
+              "releaseHeight": {
+                "min": 450,
+                "max": 1520,
+                "unit": "mm",
+                "basis": "Slot centers",
+                "label": "assumed"
+              }
+            }
+          }
+        ],
+        "concurrency": {
+          "intakeWhileScoring": false
+        }
+      }
+    }
+  ]
+}
