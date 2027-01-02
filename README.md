@@ -63,14 +63,14 @@ The [Phase 42 installed plugin benchmark](benchmarks/historical/installed/) comp
 
 The [metered Phase 42 repeat](benchmarks/historical/metered/) used 16 fresh designers and three new blind judges in isolated projects. Adding research to the installed plugin raised the mean score by 0.42 points and added 106 seconds per design. The full workflow scored 5.83 points above unaided design this time. Its average advantage changed sign between runs, and each run had just one designer per game and condition.
 
-The [Phase 43 student kickoff benchmark](benchmarks/historical/journeys/) let 16 AI designers choose how to answer a student's question in disposable projects. Of those with access, **11 of 12 opened guidance, 4 of 8 searched examples, 0 of 8 used the workbench and 4 of 4 searched the restricted wiki**. Full access averaged 85.42 versus 81.56 points for general AI, with two wins and two losses. It added 18.55 seconds and about 79,470 tokens per design including cached input. Actual student behavior remains untested.
-
 | Condition | Blind score / 100 | Mean tokens including cached input | Mean elapsed seconds |
 |---|---:|---:|---:|
 | Unaided | 81.56 | 222,574 | 111.43 |
 | Installed agent-frc | 89.06 | 422,256 | 130.40 |
 | With compendium research | 89.48 | 1,287,325 | 236.80 |
 | With research and workbench | 87.40 | 1,372,818 | 246.51 |
+
+The [Phase 43 student kickoff benchmark](benchmarks/historical/journeys/) let 16 AI designers choose how to answer a student's question in disposable projects. Of those with access, **11 of 12 opened guidance, 4 of 8 searched examples, 0 of 8 used the workbench and 4 of 4 searched the restricted wiki**. Full access averaged 85.42 versus 81.56 points for general AI, with two wins and two losses. It added 18.55 seconds and about 79,470 tokens per design including cached input. Actual student behavior remains untested.
 
 **What did the robot actually do?** In **Research → Compare by**, choose a metric. Set **Value evidence** to **Observed** for a timed video interval or a reading from a robot log. Check what starts and ends the interval. **Reported result** shows outcomes described by a team. Keep **Command or setting**, **Estimate** and **Unverified** separate when deciding what to test. [Read the five labels](docs/workbench.md#read-the-evidence-for-a-number).
 
