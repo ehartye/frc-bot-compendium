@@ -1,0 +1,1243 @@
+{
+  "arm": "D",
+  "installation": {
+    "version": "0.233.1",
+    "node": "v24.19.0",
+    "python": "3.14.10",
+    "hashes": {
+      "plugin.json": "763019d5c8f2fd19fb1752e1e1fb3aaa6cbf0340d7e1f1198300c24f359c7cd2",
+      "skills/frc-project-setup/SKILL.md": "796a44bfd39ba3ba5d2e8de99032af6440c7a59017eb7589eaecc6c9bb1b859e",
+      "skills/frc-conceptual-design/SKILL.md": "42e66072d8512252b9637c17f24f2f718251660bd6efa7d4a63b8371947e3ac5",
+      "skills/frc-compendium/SKILL.md": "2094c1a4478ef340258949c796ccff8af49fcdbba52ab54a356d6b196740e52f",
+      "scripts/project-layout.mjs": "f24fd7af54abcf5698dabde1bbdfa7c0a5c1ed02af73f4ccd33a2a353eb0ba8b",
+      "scripts/kickoff-checkpoints.mjs": "55197dcaaafa4c70b9a6b26eb403bacb30e8e23d0f35fe16726f485a1034fb82",
+      "scripts/concept-bot.mjs": "03038aae0745081eabab8ba1a1f9c8f740ec7674fab0f82f864cc96b5367ee70",
+      "scripts/concept-examples.mjs": "958c5d531d0be3f9ad709673776f732552d45235af1a2db65620e7956446b829",
+      "scripts/design-fit.mjs": "e30d4bd739cfc3d7c9273ca001edeffd8f77c6f1b65f0071902d3fa91b8d0238"
+    }
+  },
+  "runs": [
+    {
+      "id": "01-init",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/project-layout.mjs",
+          "init",
+          "$PROJECT\\robot"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "b969ad0419b1e8271c54802a2f4663c20e2d219d00c70099a60174dc14fcbcb4",
+        "provider": "private host policy"
+      },
+      "result": {
+        "stdout": "Design checks block in AGENTS.md: written.\nProject layout passed.\nNext: commit the initialized scaffold (git add -A && git commit) before running project-layout.mjs check.\nOptional CI: copy templates/project-ci/ci.yml (see the frc-project-ci skill) when the repository uses GitHub Actions.\n"
+      }
+    },
+    {
+      "id": "02-gate",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/kickoff-checkpoints.mjs",
+          "status",
+          "--dir",
+          "$PROJECT\\robot\\kickoff",
+          "--diff"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "f440e7ca2b716e82c962e6c9632667cecce5f6a0b41efa2334a0d4739274212d",
+        "provider": "private host policy"
+      },
+      "result": {
+        "status": "incomplete",
+        "changedCheckpoints": [],
+        "staleCheckpoints": [],
+        "deltaActions": [],
+        "diffNarrative": "No CP1 motion-scope.json recorded yet."
+      }
+    },
+    {
+      "id": "03-capabilities",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/design-fit.mjs",
+          "capabilities"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "98341fbeefcc0767e5bf882a6a42896e0ec0b8848e74dc2b3b0b40f5936aa930",
+        "provider": "private host policy"
+      },
+      "result": {
+        "version": "0.233.1",
+        "supports": [
+          "guided-project/v1",
+          "concept-revision",
+          "shortlist",
+          "template",
+          "recover",
+          "value-evidence",
+          "compatibility"
+        ]
+      }
+    },
+    {
+      "id": "04-lookup",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/concept-examples.mjs",
+          "--before",
+          "2027",
+          "--job",
+          "deliver",
+          "--task",
+          "repeatable flywheel shot",
+          "--piece",
+          "compressible cylinder",
+          "--constraint",
+          "short range"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "59f05887d76c87fc4f76aca5c4362babde31390bf6f939f7ffaa6162cb30fdd0",
+        "provider": "private host policy"
+      },
+      "result": {
+        "query": {
+          "before": 2027,
+          "job": "deliver",
+          "task": "repeatable flywheel shot",
+          "piece": "compressible cylinder",
+          "constraint": "short range"
+        },
+        "status": "review",
+        "hits": [
+          {
+            "season": 2024,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2021,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2022,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2022,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2017,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "05-lookup",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/concept-examples.mjs",
+          "--before",
+          "2027",
+          "--job",
+          "deliver",
+          "--task",
+          "repeatable flywheel shot",
+          "--piece",
+          "compressible cylinder",
+          "--constraint",
+          "short range"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "d317b448416107a629db6d2dddd84570cd8204c0872a7f9fb568ef744ce01945",
+        "provider": "private host policy"
+      },
+      "result": {
+        "query": {
+          "before": 2027,
+          "job": "deliver",
+          "task": "repeatable flywheel shot",
+          "piece": "compressible cylinder",
+          "constraint": "short range"
+        },
+        "status": "review",
+        "hits": [
+          {
+            "season": 2024,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2022,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2021,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2016,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2026,
+            "retrieval": "hybrid"
+          }
+        ]
+      }
+    },
+    {
+      "id": "06-lookup",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/concept-examples.mjs",
+          "--before",
+          "2027",
+          "--job",
+          "transfer",
+          "--task",
+          "index two pieces into flywheel",
+          "--piece",
+          "cylinder",
+          "--constraint",
+          "prevent double feed"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "e246bd3f6f7ec7c53bd6fca127842e379e6c426bc03045899ec4cfbdda884ec9",
+        "provider": "private host policy"
+      },
+      "result": {
+        "query": {
+          "before": 2027,
+          "job": "transfer",
+          "task": "index two pieces into flywheel",
+          "piece": "cylinder",
+          "constraint": "prevent double feed"
+        },
+        "status": "review",
+        "hits": [
+          {
+            "season": 2017,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2026,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2026,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2024,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2021,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "07-lookup",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/concept-examples.mjs",
+          "--before",
+          "2027",
+          "--job",
+          "transfer",
+          "--task",
+          "index two pieces into flywheel",
+          "--piece",
+          "cylinder",
+          "--constraint",
+          "prevent double feed"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "79b8961168705efa8aad285d8188e850a1a03458392b0d08032b311c2157d766",
+        "provider": "private host policy"
+      },
+      "result": {
+        "query": {
+          "before": 2027,
+          "job": "transfer",
+          "task": "index two pieces into flywheel",
+          "piece": "cylinder",
+          "constraint": "prevent double feed"
+        },
+        "status": "review",
+        "hits": [
+          {
+            "season": 2017,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2021,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2026,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2022,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2026,
+            "retrieval": "hybrid"
+          }
+        ]
+      }
+    },
+    {
+      "id": "08-fit",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/design-fit.mjs",
+          "conceptual",
+          "$PROJECT\\plan.json"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "4a096f4c6111931e66d8bce407e4085ea7e1f7d0b67ca608909ff08e91b85334",
+        "provider": "private host policy",
+        "input": "0266788e230975510a8a4a23e3d44efa92a1670711447bde750744cc00fe4825"
+      },
+      "result": {
+        "status": "review",
+        "candidate": "paired",
+        "coverage": [
+          {
+            "compared": 4,
+            "requested": 7,
+            "evidence": "lead"
+          },
+          {
+            "compared": 3,
+            "requested": 7,
+            "evidence": "lead"
+          },
+          {
+            "compared": 3,
+            "requested": 7,
+            "evidence": "lead"
+          }
+        ]
+      },
+      "input": {
+        "candidate": "paired",
+        "request": {
+          "schema": "design-fit/v1",
+          "mechanism": "shooter",
+          "before": 2027,
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ],
+          "limit": 3,
+          "task": {
+            "shape": "cylinder",
+            "mass_kg": 0.45,
+            "diameter_mm": 240,
+            "length_mm": 300,
+            "distance_m": 2.5,
+            "rise_m": 0.675,
+            "throughput_per_s": 1
+          },
+          "tolerances": {
+            "mass_kg": 0.025,
+            "diameter_mm": 10,
+            "length_mm": 10,
+            "distance_m": 0.05,
+            "rise_m": 0.05,
+            "throughput_per_s": 0.1
+          }
+        }
+      }
+    },
+    {
+      "id": "09-suggest",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/design-fit.mjs",
+          "suggest",
+          "$PROJECT\\plan.json"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "4eed77c405a05d9e421eb6727ed4ad687f18990fc7888559416bff139ae6f351",
+        "provider": "private host policy",
+        "input": "0266788e230975510a8a4a23e3d44efa92a1670711447bde750744cc00fe4825"
+      },
+      "result": {
+        "candidate": "paired",
+        "request": {
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ],
+          "limit": 3,
+          "schema": "design-fit/v1",
+          "mechanism": "shooter",
+          "before": 2027,
+          "task": {
+            "shape": "cylinder",
+            "mass_kg": 0.45,
+            "diameter_mm": 240,
+            "length_mm": 300,
+            "distance_m": 2.5,
+            "rise_m": 0.675,
+            "throughput_per_s": 1
+          },
+          "tolerances": {
+            "mass_kg": 0.025,
+            "diameter_mm": 10,
+            "length_mm": 10,
+            "distance_m": 0.05,
+            "rise_m": 0.05,
+            "throughput_per_s": 0.1
+          }
+        },
+        "project": {
+          "schema": "guided-project/v1",
+          "maxMotors": 2,
+          "limit": 0.33,
+          "weight": 60,
+          "profiles": [
+            [
+              6000,
+              3
+            ],
+            [
+              5000,
+              4
+            ]
+          ],
+          "axes": {
+            "reduction": [
+              1,
+              3
+            ],
+            "efficiency": [
+              0.8
+            ],
+            "radius_m": [
+              0.04,
+              0.06
+            ],
+            "angle_deg": [
+              40,
+              55,
+              65
+            ],
+            "inertia_kg_m2": [
+              0.0003,
+              0.002
+            ],
+            "transfer": [
+              0.7,
+              0.85
+            ]
+          },
+          "robustness": {
+            "schema": "robustness/v1",
+            "voltage": 15,
+            "efficiency": 5,
+            "load": 5,
+            "tolerance": 2,
+            "wear": 5,
+            "control": 3
+          }
+        }
+      },
+      "input": {
+        "candidate": "paired",
+        "request": {
+          "schema": "design-fit/v1",
+          "mechanism": "shooter",
+          "before": 2027,
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ],
+          "limit": 3,
+          "task": {
+            "shape": "cylinder",
+            "mass_kg": 0.45,
+            "diameter_mm": 240,
+            "length_mm": 300,
+            "distance_m": 2.5,
+            "rise_m": 0.675,
+            "throughput_per_s": 1
+          },
+          "tolerances": {
+            "mass_kg": 0.025,
+            "diameter_mm": 10,
+            "length_mm": 10,
+            "distance_m": 0.05,
+            "rise_m": 0.05,
+            "throughput_per_s": 0.1
+          }
+        }
+      }
+    },
+    {
+      "id": "10-sweep",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/design-fit.mjs",
+          "conceptual",
+          "$PROJECT\\grid.json"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "09d73f813f10522f4569f541bacc4d4ed53cc52b4b54b35d38a7f6d6944b8963",
+        "provider": "private host policy",
+        "input": "742206cc5568c148d402d5300220f24f35895264abff8b0bd6c07ce33e17bb85"
+      },
+      "result": {
+        "status": "review",
+        "candidate": "paired",
+        "coverage": [
+          {
+            "compared": 4,
+            "requested": 7,
+            "evidence": "lead"
+          },
+          {
+            "compared": 3,
+            "requested": 7,
+            "evidence": "lead"
+          },
+          {
+            "compared": 3,
+            "requested": 7,
+            "evidence": "lead"
+          }
+        ],
+        "search": {
+          "metric": "recovery_s",
+          "direction": -1,
+          "eligible": 16,
+          "rows": [
+            {
+              "index": 12,
+              "status": "screened",
+              "value": 0.027753615607636912,
+              "margin": 0.6222463843923631,
+              "failed": [],
+              "frontier": true,
+              "stress": "screened"
+            },
+            {
+              "index": 13,
+              "status": "screened",
+              "value": 0.02824252682348259,
+              "margin": 0.6217574731765174,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 0,
+              "status": "screened",
+              "value": 0.028769795394945875,
+              "margin": 0.6212302046050542,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 1,
+              "status": "screened",
+              "value": 0.02884737464074377,
+              "margin": 0.6211526253592563,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 2,
+              "status": "screened",
+              "value": 0.04342424228760732,
+              "margin": 0.6065757577123927,
+              "failed": [],
+              "frontier": false,
+              "stress": "fragile"
+            },
+            {
+              "index": 3,
+              "status": "screened",
+              "value": 0.046386691853697114,
+              "margin": 0.6036133081463029,
+              "failed": [],
+              "frontier": false,
+              "stress": "fragile"
+            },
+            {
+              "index": 14,
+              "status": "screened",
+              "value": 0.19122196664729182,
+              "margin": 0.45877803335270817,
+              "failed": [],
+              "frontier": false,
+              "stress": "fragile"
+            },
+            {
+              "index": 18,
+              "status": "screened",
+              "value": 0.013876807803818456,
+              "margin": 0.6361231921961815,
+              "failed": [],
+              "frontier": true,
+              "stress": "screened"
+            },
+            {
+              "index": 19,
+              "status": "screened",
+              "value": 0.014121263411741296,
+              "margin": 0.6358787365882588,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 6,
+              "status": "screened",
+              "value": 0.014384897697472938,
+              "margin": 0.635615102302527,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 7,
+              "status": "screened",
+              "value": 0.014423687320371885,
+              "margin": 0.6355763126796281,
+              "failed": [],
+              "frontier": false,
+              "stress": "screened"
+            },
+            {
+              "index": 8,
+              "status": "screened",
+              "value": 0.02171212114380366,
+              "margin": 0.6282878788561964,
+              "failed": [],
+              "frontier": false,
+              "stress": "fragile"
+            },
+            {
+              "index": 9,
+              "status": "screened",
+              "value": 0.023193345926848557,
+              "margin": 0.6268066540731515,
+              "failed": [],
+              "frontier": false,
+              "stress": "fragile"
+            },
+            {
+              "index": 20,
+              "status": "screened",
+              "value": 0.09561098332364591,
+              "margin": 0.5543890166763541,
+              "failed": [],
+              "frontier": false,
+              "stress": "fragile"
+            },
+            {
+              "index": 15,
+              "status": "screened",
+              "value": 0.28860554057790017,
+              "margin": 0.36139445942209986,
+              "failed": [],
+              "frontier": false,
+              "stress": "fragile"
+            },
+            {
+              "index": 21,
+              "status": "screened",
+              "value": 0.14430277028895008,
+              "margin": 0.5056972297110499,
+              "failed": [],
+              "frontier": false,
+              "stress": "fragile"
+            },
+            {
+              "index": 4,
+              "status": "rejected",
+              "value": null,
+              "margin": null,
+              "failed": [
+                "Required speed meets or exceeds free speed."
+              ],
+              "stress": "rejected"
+            },
+            {
+              "index": 5,
+              "status": "rejected",
+              "value": null,
+              "margin": null,
+              "failed": [
+                "Required speed meets or exceeds free speed."
+              ],
+              "stress": "rejected"
+            },
+            {
+              "index": 10,
+              "status": "rejected",
+              "value": null,
+              "margin": null,
+              "failed": [
+                "Required speed meets or exceeds free speed."
+              ],
+              "stress": "rejected"
+            },
+            {
+              "index": 11,
+              "status": "rejected",
+              "value": null,
+              "margin": null,
+              "failed": [
+                "Required speed meets or exceeds free speed."
+              ],
+              "stress": "rejected"
+            },
+            {
+              "index": 16,
+              "status": "rejected",
+              "value": null,
+              "margin": null,
+              "failed": [
+                "Required speed meets or exceeds free speed."
+              ],
+              "stress": "rejected"
+            },
+            {
+              "index": 17,
+              "status": "rejected",
+              "value": null,
+              "margin": null,
+              "failed": [
+                "Required speed meets or exceeds free speed."
+              ],
+              "stress": "rejected"
+            },
+            {
+              "index": 22,
+              "status": "rejected",
+              "value": null,
+              "margin": null,
+              "failed": [
+                "Required speed meets or exceeds free speed."
+              ],
+              "stress": "rejected"
+            },
+            {
+              "index": 23,
+              "status": "rejected",
+              "value": null,
+              "margin": null,
+              "failed": [
+                "Required speed meets or exceeds free speed."
+              ],
+              "stress": "rejected"
+            }
+          ],
+          "robustness": {
+            "samplesPerCase": 144,
+            "screened": 8,
+            "nominalLeader": 12,
+            "largestReserve": 6
+          }
+        }
+      },
+      "input": {
+        "candidate": "paired",
+        "request": {
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ],
+          "limit": 3,
+          "schema": "design-fit/v1",
+          "mechanism": "shooter",
+          "before": 2027,
+          "task": {
+            "shape": "cylinder",
+            "mass_kg": 0.45,
+            "diameter_mm": 240,
+            "length_mm": 300,
+            "distance_m": 2.5,
+            "rise_m": 0.675,
+            "throughput_per_s": 1
+          },
+          "tolerances": {
+            "mass_kg": 0.025,
+            "diameter_mm": 10,
+            "length_mm": 10,
+            "distance_m": 0.05,
+            "rise_m": 0.05,
+            "throughput_per_s": 0.1
+          }
+        },
+        "project": {
+          "schema": "guided-project/v1",
+          "maxMotors": 2,
+          "limit": 0.65,
+          "weight": 60,
+          "profiles": [
+            [
+              6000,
+              3
+            ],
+            [
+              5000,
+              4
+            ]
+          ],
+          "axes": {
+            "reduction": [
+              2,
+              3,
+              4
+            ],
+            "efficiency": [
+              0.8
+            ],
+            "radius_m": [
+              0.05
+            ],
+            "angle_deg": [
+              32
+            ],
+            "inertia_kg_m2": [
+              0.004,
+              0.008
+            ],
+            "transfer": [
+              0.8
+            ]
+          },
+          "robustness": {
+            "schema": "robustness/v1",
+            "voltage": 20,
+            "efficiency": 5,
+            "load": 5,
+            "tolerance": 2,
+            "wear": 5,
+            "control": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "11-compile",
+      "receipt": {
+        "command": [
+          "node",
+          "--input-type=module",
+          "-e",
+          "import {readFileSync} from 'node:fs';\nimport {compileConceptBot} from './scripts/concept-bot.mjs';\nconsole.log(JSON.stringify(compileConceptBot(JSON.parse(readFileSync(process.argv[1],'utf8')))))",
+          "$PROJECT\\scratch.json"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "9e5be31632f427b4532c2c0fa30a9bc2bd523cfe5b94c80389f0a50c38f228aa",
+        "provider": "private host policy",
+        "input": "aa66e6ad42c684a2e4e3bb2c98766f59d4907fc117838d343d3222aac38fd650"
+      },
+      "result": {
+        "length": 0.8,
+        "width": 0.7,
+        "height": 1.2,
+        "bumper": 0.08,
+        "speed": 3.5,
+        "concept": {
+          "id": "paired",
+          "digest": "1ba78c9bfc5ece1cd97a4b2fb92ac992bc171da11354aaa910cff94def6c9711",
+          "drive": {
+            "type": "differential",
+            "topSpeed": 3.5,
+            "strafeSpeed": 0,
+            "accel": 3,
+            "rotation": 220
+          },
+          "body": {
+            "frameLength": 0.8,
+            "frameWidth": 0.7,
+            "bumper": 0.08,
+            "stowedHeight": 1.2,
+            "maxHeight": 1.2,
+            "maxReach": 0.36,
+            "bellyPackaging": "standard"
+          },
+          "mass": {
+            "min": 47,
+            "max": 47,
+            "value": 47,
+            "label": "assumed",
+            "basis": "Budget without bumpers or battery",
+            "authoredUnit": "kg",
+            "authoredMin": 47,
+            "authoredMax": 47
+          },
+          "inputs": [
+            {
+              "id": "roller",
+              "face": "front",
+              "mount": "over-bumper",
+              "width": 0.55,
+              "extension": 0.28,
+              "pieces": [
+                "cylinder"
+              ],
+              "headingTolerance": 8,
+              "acquireHeight": {
+                "min": 0,
+                "max": 0.13
+              },
+              "secondsPerPiece": 1,
+              "requiresStop": false
+            }
+          ],
+          "storage": {
+            "capacity": {
+              "cylinder": 2
+            },
+            "transferTime": 0.6,
+            "bumperContainment": false
+          },
+          "outputs": [
+            {
+              "id": "high",
+              "face": "back",
+              "faces": [
+                "back"
+              ],
+              "kind": "ranged",
+              "pieces": [
+                "cylinder"
+              ],
+              "secondsPerPiece": 1,
+              "requiresStop": true,
+              "successFraction": 0.75,
+              "ranged": {
+                "releaseHeight": 1,
+                "launchSpeed": {
+                  "min": 6.7,
+                  "max": 7.2
+                },
+                "elevation": {
+                  "min": 32,
+                  "max": 32,
+                  "slewDegS": null
+                },
+                "turret": null,
+                "aimTolerance": 1.5,
+                "firesWhileMoving": false
+              }
+            },
+            {
+              "id": "low",
+              "face": "front",
+              "faces": [
+                "front"
+              ],
+              "kind": "place",
+              "pieces": [
+                "cylinder"
+              ],
+              "secondsPerPiece": 1,
+              "requiresStop": true,
+              "successFraction": 0.9,
+              "place": {
+                "standOff": {
+                  "min": 0.36,
+                  "max": 0.36
+                },
+                "headingTolerance": 8,
+                "releaseHeight": {
+                  "min": 0.12,
+                  "max": 0.12
+                }
+              }
+            }
+          ],
+          "concurrency": {
+            "intakeWhileScoring": false
+          }
+        }
+      },
+      "input": {
+        "schema": "frc-design-kernel/concept@1",
+        "id": "paired",
+        "name": "Paired rollers",
+        "basis": "Provisional two-piece stationary paired delivery subject to timing.",
+        "body": {
+          "frameLength": {
+            "value": 800,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "Long incline"
+          },
+          "frameWidth": {
+            "value": 700,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "Side rails"
+          },
+          "bumper": {
+            "value": 80,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "Padding allowance"
+          },
+          "stowedHeight": {
+            "value": 1200,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "Fixed exit plus cover"
+          },
+          "maxHeight": {
+            "value": 1200,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "Fixed launcher"
+          },
+          "maxReach": {
+            "value": 360,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "Intake stop"
+          }
+        },
+        "mass": {
+          "value": 47,
+          "unit": "kg",
+          "label": "assumed",
+          "basis": "Budget without bumpers or battery"
+        },
+        "drive": {
+          "type": "differential",
+          "topSpeed": {
+            "value": 3.5,
+            "unit": "m/s",
+            "label": "assumed",
+            "basis": "7:1 reduction loaded"
+          },
+          "accel": {
+            "value": 3,
+            "unit": "m/s2",
+            "label": "assumed",
+            "basis": "Limited drive current"
+          },
+          "rotation": {
+            "value": 220,
+            "unit": "deg/s",
+            "label": "assumed",
+            "basis": "Gyro slew cap"
+          }
+        },
+        "inputs": [
+          {
+            "id": "roller",
+            "face": "front",
+            "mount": "over-bumper",
+            "width": {
+              "value": 550,
+              "unit": "mm",
+              "label": "assumed",
+              "basis": "Taper entry"
+            },
+            "extension": {
+              "value": 280,
+              "unit": "mm",
+              "label": "assumed",
+              "basis": "Reach less bumper"
+            },
+            "pieces": [
+              "cylinder"
+            ],
+            "headingTolerance": {
+              "value": 8,
+              "unit": "deg",
+              "label": "assumed",
+              "basis": "Broadside only"
+            },
+            "acquireHeight": {
+              "min": 0,
+              "max": 130,
+              "unit": "mm",
+              "label": "assumed",
+              "basis": "Carpet centerline"
+            },
+            "secondsPerPiece": {
+              "value": 1,
+              "unit": "s",
+              "label": "assumed",
+              "basis": "Floor pickup"
+            },
+            "requiresStop": false
+          }
+        ],
+        "storage": {
+          "capacity": {
+            "cylinder": {
+              "value": 2,
+              "unit": "pieces",
+              "label": "assumed",
+              "basis": "Independent belt zones"
+            }
+          },
+          "transferTime": {
+            "value": 0.6,
+            "unit": "s",
+            "label": "assumed",
+            "basis": "Separate feed"
+          }
+        },
+        "outputs": [
+          {
+            "id": "high",
+            "face": "back",
+            "kind": "ranged",
+            "pieces": [
+              "cylinder"
+            ],
+            "secondsPerPiece": {
+              "value": 1,
+              "unit": "s",
+              "label": "assumed",
+              "basis": "Feed spacing"
+            },
+            "requiresStop": true,
+            "successFraction": {
+              "value": 0.75,
+              "unit": "1",
+              "label": "assumed",
+              "basis": "Timing and aim target"
+            },
+            "ranged": {
+              "releaseHeight": {
+                "value": 1000,
+                "unit": "mm",
+                "label": "assumed",
+                "basis": "Centerline"
+              },
+              "launchSpeed": {
+                "min": 6.7,
+                "max": 7.2,
+                "unit": "m/s",
+                "label": "assumed",
+                "basis": "Airless fit plus tuning"
+              },
+              "elevation": {
+                "min": 32,
+                "max": 32,
+                "unit": "deg",
+                "label": "assumed",
+                "basis": "Fixed exit"
+              },
+              "aimTolerance": {
+                "value": 1.5,
+                "unit": "deg",
+                "label": "assumed",
+                "basis": "Lateral clearance"
+              }
+            }
+          },
+          {
+            "id": "low",
+            "face": "front",
+            "kind": "place",
+            "pieces": [
+              "cylinder"
+            ],
+            "secondsPerPiece": {
+              "value": 1,
+              "unit": "s",
+              "label": "assumed",
+              "basis": "Reverse feed"
+            },
+            "requiresStop": true,
+            "successFraction": {
+              "value": 0.9,
+              "unit": "1",
+              "label": "assumed",
+              "basis": "Docked target"
+            },
+            "place": {
+              "standOff": {
+                "value": 360,
+                "unit": "mm",
+                "label": "assumed",
+                "basis": "Roller reach"
+              },
+              "headingTolerance": {
+                "value": 8,
+                "unit": "deg",
+                "label": "assumed",
+                "basis": "Mouth clearance"
+              },
+              "releaseHeight": {
+                "value": 120,
+                "unit": "mm",
+                "label": "assumed",
+                "basis": "Floor roll"
+              }
+            }
+          }
+        ],
+        "concurrency": {
+          "intakeWhileScoring": false
+        }
+      }
+    }
+  ]
+}

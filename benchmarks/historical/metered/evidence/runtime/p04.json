@@ -1,0 +1,397 @@
+{
+  "arm": "B",
+  "installation": {
+    "version": "0.233.1",
+    "node": "v24.19.0",
+    "python": "3.14.10",
+    "hashes": {
+      "plugin.json": "763019d5c8f2fd19fb1752e1e1fb3aaa6cbf0340d7e1f1198300c24f359c7cd2",
+      "skills/frc-project-setup/SKILL.md": "796a44bfd39ba3ba5d2e8de99032af6440c7a59017eb7589eaecc6c9bb1b859e",
+      "skills/frc-conceptual-design/SKILL.md": "42e66072d8512252b9637c17f24f2f718251660bd6efa7d4a63b8371947e3ac5",
+      "scripts/project-layout.mjs": "f24fd7af54abcf5698dabde1bbdfa7c0a5c1ed02af73f4ccd33a2a353eb0ba8b",
+      "scripts/kickoff-checkpoints.mjs": "55197dcaaafa4c70b9a6b26eb403bacb30e8e23d0f35fe16726f485a1034fb82",
+      "scripts/concept-bot.mjs": "03038aae0745081eabab8ba1a1f9c8f740ec7674fab0f82f864cc96b5367ee70",
+      "scripts/concept-examples.mjs": "958c5d531d0be3f9ad709673776f732552d45235af1a2db65620e7956446b829"
+    }
+  },
+  "runs": [
+    {
+      "id": "01-init",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/project-layout.mjs",
+          "init",
+          "$PROJECT\\robot"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "b969ad0419b1e8271c54802a2f4663c20e2d219d00c70099a60174dc14fcbcb4",
+        "provider": "unset"
+      },
+      "result": {
+        "stdout": "Design checks block in AGENTS.md: written.\nProject layout passed.\nNext: commit the initialized scaffold (git add -A && git commit) before running project-layout.mjs check.\nOptional CI: copy templates/project-ci/ci.yml (see the frc-project-ci skill) when the repository uses GitHub Actions.\n"
+      }
+    },
+    {
+      "id": "02-gate",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/kickoff-checkpoints.mjs",
+          "status",
+          "--dir",
+          "$PROJECT\\robot\\kickoff",
+          "--diff"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "f440e7ca2b716e82c962e6c9632667cecce5f6a0b41efa2334a0d4739274212d",
+        "provider": "unset"
+      },
+      "result": {
+        "status": "incomplete",
+        "changedCheckpoints": [],
+        "staleCheckpoints": [],
+        "deltaActions": [],
+        "diffNarrative": "No CP1 motion-scope.json recorded yet."
+      }
+    },
+    {
+      "id": "03-control",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/concept-examples.mjs",
+          "--before",
+          "2027",
+          "--job",
+          "acquire",
+          "--task",
+          "intake loose pieces",
+          "--piece",
+          "foam ball",
+          "--constraint",
+          "floor pickup"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "6ea080ca25163e5c597ffaceb669204c078acbbf69899a4aea0eea3fd173ce40",
+        "provider": "unset"
+      },
+      "result": {
+        "query": {
+          "before": 2027,
+          "job": "acquire",
+          "task": "intake loose pieces",
+          "piece": "foam ball",
+          "constraint": "floor pickup"
+        },
+        "status": "gap",
+        "reason": "No FRC_EXAMPLE_PROVIDER configured",
+        "examples": []
+      }
+    },
+    {
+      "id": "04-compile",
+      "receipt": {
+        "command": [
+          "node",
+          "--input-type=module",
+          "-e",
+          "import {readFileSync} from 'node:fs';\nimport {compileConceptBot} from './scripts/concept-bot.mjs';\nconsole.log(JSON.stringify(compileConceptBot(JSON.parse(readFileSync(process.argv[1],'utf8')))))",
+          "$PROJECT\\scratch.json"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "55de9e660f44c991b9425ecb3b6befc51fce6de4c7a63663783a81adf70d1689",
+        "provider": "unset",
+        "input": "aabb3f3c1c5aacb063b6ccd62144bf9a04ad0ce4c641337a1d467d515932578f"
+      },
+      "result": {
+        "length": 0.7874,
+        "width": 0.7112,
+        "height": 1.0668,
+        "bumper": 0.0762,
+        "speed": 3.2,
+        "concept": {
+          "id": "twin-queue",
+          "digest": "420701c512f763c8d9cee4186254f474b3623f4ad189ee65f96cddc69436b561",
+          "drive": {
+            "type": "differential",
+            "topSpeed": 3.2,
+            "strafeSpeed": 0,
+            "accel": 3,
+            "rotation": 200
+          },
+          "body": {
+            "frameLength": 0.7874,
+            "frameWidth": 0.7112,
+            "bumper": 0.0762,
+            "stowedHeight": 1.0668,
+            "maxHeight": 1.0668,
+            "maxReach": 0.3048,
+            "bellyPackaging": "standard"
+          },
+          "mass": {
+            "min": 46.26642174,
+            "max": 46.26642174,
+            "value": 46.26642174,
+            "label": "assumed",
+            "basis": "Subtotal before reserve",
+            "authoredUnit": "lb",
+            "authoredMin": 102,
+            "authoredMax": 102
+          },
+          "inputs": [
+            {
+              "id": "roller",
+              "face": "front",
+              "mount": "over-bumper",
+              "width": 0.56,
+              "extension": 0.2286,
+              "pieces": [
+                "ball"
+              ],
+              "headingTolerance": 15,
+              "acquireHeight": {
+                "min": 0,
+                "max": 0.15
+              },
+              "secondsPerPiece": 0.8,
+              "requiresStop": false
+            }
+          ],
+          "storage": {
+            "capacity": {
+              "ball": 6
+            },
+            "transferTime": 1,
+            "bumperContainment": false
+          },
+          "outputs": [
+            {
+              "id": "hood",
+              "face": "back",
+              "faces": [
+                "back"
+              ],
+              "kind": "ranged",
+              "pieces": [
+                "ball"
+              ],
+              "secondsPerPiece": 0.45,
+              "requiresStop": true,
+              "successFraction": 0.85,
+              "ranged": {
+                "releaseHeight": 0.94,
+                "launchSpeed": {
+                  "min": 4.9,
+                  "max": 5.5
+                },
+                "elevation": {
+                  "min": 67,
+                  "max": 67,
+                  "slewDegS": null
+                },
+                "turret": null,
+                "aimTolerance": 3,
+                "firesWhileMoving": false
+              }
+            }
+          ],
+          "concurrency": {
+            "intakeWhileScoring": false
+          }
+        }
+      },
+      "input": {
+        "schema": "frc-design-kernel/concept@1",
+        "id": "twin-queue",
+        "name": "Twin queue",
+        "basis": "Unmeasured planning model. Rear fixed launcher fed by two metered belts.",
+        "body": {
+          "frameLength": {
+            "value": 31,
+            "unit": "in",
+            "label": "assumed",
+            "basis": "Queue and launch riser"
+          },
+          "frameWidth": {
+            "value": 28,
+            "unit": "in",
+            "label": "assumed",
+            "basis": "Two lanes and drive rails"
+          },
+          "bumper": {
+            "value": 3,
+            "unit": "in",
+            "label": "assumed",
+            "basis": "Pad allowance"
+          },
+          "stowedHeight": {
+            "value": 42,
+            "unit": "in",
+            "label": "assumed",
+            "basis": "Hood guard"
+          },
+          "maxHeight": {
+            "value": 42,
+            "unit": "in",
+            "label": "assumed",
+            "basis": "Fixed launcher"
+          },
+          "maxReach": {
+            "value": 12,
+            "unit": "in",
+            "label": "assumed",
+            "basis": "Folding roller"
+          }
+        },
+        "mass": {
+          "value": 102,
+          "unit": "lb",
+          "label": "assumed",
+          "basis": "Subtotal before reserve"
+        },
+        "drive": {
+          "type": "differential",
+          "topSpeed": {
+            "value": 3.2,
+            "unit": "m/s",
+            "label": "assumed",
+            "basis": "Loaded at 8 to 1"
+          },
+          "accel": {
+            "value": 3,
+            "unit": "m/s2",
+            "label": "assumed",
+            "basis": "Current cap"
+          },
+          "rotation": {
+            "value": 200,
+            "unit": "deg/s",
+            "label": "assumed",
+            "basis": "Turn cap"
+          }
+        },
+        "inputs": [
+          {
+            "id": "roller",
+            "face": "front",
+            "mount": "over-bumper",
+            "width": {
+              "value": 560,
+              "unit": "mm",
+              "label": "assumed",
+              "basis": "Side arm clearance"
+            },
+            "extension": {
+              "value": 9,
+              "unit": "in",
+              "label": "assumed",
+              "basis": "Reach less bumper"
+            },
+            "pieces": [
+              "ball"
+            ],
+            "headingTolerance": {
+              "value": 15,
+              "unit": "deg",
+              "label": "assumed",
+              "basis": "Funnel"
+            },
+            "acquireHeight": {
+              "min": 0,
+              "max": 150,
+              "unit": "mm",
+              "label": "assumed",
+              "basis": "Floor ball"
+            },
+            "secondsPerPiece": {
+              "value": 0.8,
+              "unit": "s",
+              "label": "assumed",
+              "basis": "Single file admission"
+            },
+            "requiresStop": false
+          }
+        ],
+        "storage": {
+          "capacity": {
+            "ball": {
+              "value": 6,
+              "unit": "pieces",
+              "label": "assumed",
+              "basis": "Two queues of three"
+            }
+          },
+          "transferTime": {
+            "value": 1,
+            "unit": "s",
+            "label": "assumed",
+            "basis": "Riser prefeed"
+          }
+        },
+        "outputs": [
+          {
+            "id": "hood",
+            "face": "back",
+            "kind": "ranged",
+            "pieces": [
+              "ball"
+            ],
+            "secondsPerPiece": {
+              "value": 0.45,
+              "unit": "s",
+              "label": "assumed",
+              "basis": "Alternating feed"
+            },
+            "requiresStop": true,
+            "successFraction": {
+              "value": 0.85,
+              "unit": "1",
+              "label": "assumed",
+              "basis": "Stationary accuracy target"
+            },
+            "ranged": {
+              "releaseHeight": {
+                "value": 0.94,
+                "unit": "m",
+                "label": "assumed",
+                "basis": "Rear exit"
+              },
+              "launchSpeed": {
+                "min": 4.9,
+                "max": 5.5,
+                "unit": "m/s",
+                "label": "assumed",
+                "basis": "Drag tuning"
+              },
+              "elevation": {
+                "min": 67,
+                "max": 67,
+                "unit": "deg",
+                "label": "assumed",
+                "basis": "Descending entry"
+              },
+              "aimTolerance": {
+                "value": 3,
+                "unit": "deg",
+                "label": "assumed",
+                "basis": "Chassis alignment"
+              }
+            }
+          }
+        ],
+        "concurrency": {
+          "intakeWhileScoring": false
+        }
+      }
+    }
+  ]
+}

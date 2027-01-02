@@ -61,6 +61,15 @@ The [staged follow-up](benchmarks/historical/staged/) locked 96 proposals from 1
 
 The [Phase 42 installed plugin benchmark](benchmarks/historical/installed/) compared 16 proposals on four synthetic games in disposable projects isolated from our POCs. Blind AI scores out of 100 averaged **80.83 unaided, 81.98 with installed agent-frc 0.233.1, 82.19 with research added and 78.75 with the workbench added**. The full workflow gained on two games and lost on two. All 12 plugin proposals compiled as scratch concepts while approval remained pending. [See why sizing a lift left a packaging risk unresolved](benchmarks/historical/installed/#what-the-judges-saw).
 
+The [metered Phase 42 repeat](benchmarks/historical/metered/) used 16 fresh designers and three new blind judges in isolated projects. Adding research to the installed plugin raised the mean score by 0.42 points and added 106 seconds per design. The full workflow scored 5.83 points above unaided design this time. Its average advantage changed sign between runs, and each run had just one designer per game and condition.
+
+| Condition | Blind score / 100 | Mean tokens including cached input | Mean elapsed seconds |
+|---|---:|---:|---:|
+| Unaided | 81.56 | 222,574 | 111.43 |
+| Installed agent-frc | 89.06 | 422,256 | 130.40 |
+| With compendium research | 89.48 | 1,287,325 | 236.80 |
+| With research and workbench | 87.40 | 1,372,818 | 246.51 |
+
 **What did the robot actually do?** In **Research → Compare by**, choose a metric. Set **Value evidence** to **Observed** for a timed video interval or a reading from a robot log. Check what starts and ends the interval. **Reported result** shows outcomes described by a team. Keep **Command or setting**, **Estimate** and **Unverified** separate when deciding what to test. [Read the five labels](docs/workbench.md#read-the-evidence-for-a-number).
 
 The 334 robot seasons above count coverage of the performance search at grades A–C. A robot can qualify with a setting alone. The workbench labels individual values across all grades, including launch and lift metrics. A single mechanism can have several kinds of evidence.

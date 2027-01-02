@@ -1,0 +1,734 @@
+{
+  "arm": "C",
+  "installation": {
+    "version": "0.233.1",
+    "node": "v24.19.0",
+    "python": "3.14.10",
+    "hashes": {
+      "plugin.json": "763019d5c8f2fd19fb1752e1e1fb3aaa6cbf0340d7e1f1198300c24f359c7cd2",
+      "skills/frc-project-setup/SKILL.md": "796a44bfd39ba3ba5d2e8de99032af6440c7a59017eb7589eaecc6c9bb1b859e",
+      "skills/frc-conceptual-design/SKILL.md": "42e66072d8512252b9637c17f24f2f718251660bd6efa7d4a63b8371947e3ac5",
+      "skills/frc-compendium/SKILL.md": "2094c1a4478ef340258949c796ccff8af49fcdbba52ab54a356d6b196740e52f",
+      "scripts/project-layout.mjs": "f24fd7af54abcf5698dabde1bbdfa7c0a5c1ed02af73f4ccd33a2a353eb0ba8b",
+      "scripts/kickoff-checkpoints.mjs": "55197dcaaafa4c70b9a6b26eb403bacb30e8e23d0f35fe16726f485a1034fb82",
+      "scripts/concept-bot.mjs": "03038aae0745081eabab8ba1a1f9c8f740ec7674fab0f82f864cc96b5367ee70",
+      "scripts/concept-examples.mjs": "958c5d531d0be3f9ad709673776f732552d45235af1a2db65620e7956446b829",
+      "scripts/design-fit.mjs": "e30d4bd739cfc3d7c9273ca001edeffd8f77c6f1b65f0071902d3fa91b8d0238"
+    }
+  },
+  "runs": [
+    {
+      "id": "01-init",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/project-layout.mjs",
+          "init",
+          "$PROJECT\\robot"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "b969ad0419b1e8271c54802a2f4663c20e2d219d00c70099a60174dc14fcbcb4",
+        "provider": "private host policy"
+      },
+      "result": {
+        "stdout": "Design checks block in AGENTS.md: written.\nProject layout passed.\nNext: commit the initialized scaffold (git add -A && git commit) before running project-layout.mjs check.\nOptional CI: copy templates/project-ci/ci.yml (see the frc-project-ci skill) when the repository uses GitHub Actions.\n"
+      }
+    },
+    {
+      "id": "02-gate",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/kickoff-checkpoints.mjs",
+          "status",
+          "--dir",
+          "$PROJECT\\robot\\kickoff",
+          "--diff"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "f440e7ca2b716e82c962e6c9632667cecce5f6a0b41efa2334a0d4739274212d",
+        "provider": "private host policy"
+      },
+      "result": {
+        "status": "incomplete",
+        "changedCheckpoints": [],
+        "staleCheckpoints": [],
+        "deltaActions": [],
+        "diffNarrative": "No CP1 motion-scope.json recorded yet."
+      }
+    },
+    {
+      "id": "03-lookup",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/concept-examples.mjs",
+          "--before",
+          "2027",
+          "--job",
+          "deliver",
+          "--task",
+          "launch through elevated opening",
+          "--piece",
+          "compressible cylinder",
+          "--constraint",
+          "rapid consecutive shots"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "ead4d2ef287db5d9f48e03f1abe2cf94ca3cf54da2c8c77c0ba7077546fdef8a",
+        "provider": "private host policy"
+      },
+      "result": {
+        "query": {
+          "before": 2027,
+          "job": "deliver",
+          "task": "launch through elevated opening",
+          "piece": "compressible cylinder",
+          "constraint": "rapid consecutive shots"
+        },
+        "status": "review",
+        "hits": [
+          {
+            "season": 2017,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2020,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2017,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2020,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2020,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "04-lookup",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/concept-examples.mjs",
+          "--before",
+          "2027",
+          "--job",
+          "deliver",
+          "--task",
+          "launch through elevated opening",
+          "--piece",
+          "compressible cylinder",
+          "--constraint",
+          "rapid consecutive shots"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "96a4c46ee5f5a80b08211988a34614d9fb69ed682e1017442c3e8c6d87a6e562",
+        "provider": "private host policy"
+      },
+      "result": {
+        "query": {
+          "before": 2027,
+          "job": "deliver",
+          "task": "launch through elevated opening",
+          "piece": "compressible cylinder",
+          "constraint": "rapid consecutive shots"
+        },
+        "status": "review",
+        "hits": [
+          {
+            "season": 2017,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2022,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2020,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2014,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2017,
+            "retrieval": "hybrid"
+          }
+        ]
+      }
+    },
+    {
+      "id": "05-lookup",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/concept-examples.mjs",
+          "--before",
+          "2027",
+          "--job",
+          "deliver",
+          "--task",
+          "control backspin with opposed rollers",
+          "--piece",
+          "soft large game piece",
+          "--constraint",
+          "consistent exit speed"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "ec85adfecfa70b0dba60950558f6b9ba4ac435d0f3b95210b9cb0c7b9f06a268",
+        "provider": "private host policy"
+      },
+      "result": {
+        "query": {
+          "before": 2027,
+          "job": "deliver",
+          "task": "control backspin with opposed rollers",
+          "piece": "soft large game piece",
+          "constraint": "consistent exit speed"
+        },
+        "status": "review",
+        "hits": [
+          {
+            "season": 2017,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2022,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2026,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2023,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2022,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "06-lookup",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/concept-examples.mjs",
+          "--before",
+          "2027",
+          "--job",
+          "deliver",
+          "--task",
+          "control backspin with opposed rollers",
+          "--piece",
+          "soft large game piece",
+          "--constraint",
+          "consistent exit speed"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "80ff3e1d3716c01441e93d706710293bedf2180c7789552167d9c568901450ff",
+        "provider": "private host policy"
+      },
+      "result": {
+        "query": {
+          "before": 2027,
+          "job": "deliver",
+          "task": "control backspin with opposed rollers",
+          "piece": "soft large game piece",
+          "constraint": "consistent exit speed"
+        },
+        "status": "review",
+        "hits": [
+          {
+            "season": 2026,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2022,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2022,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2017,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2022,
+            "retrieval": "hybrid"
+          }
+        ]
+      }
+    },
+    {
+      "id": "07-fit",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/design-fit.mjs",
+          "conceptual",
+          "$PROJECT\\plan.json"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "b12706c0cefcf46a4aea9eaafc02dca2f88ac7bc65dee0d363901a56dbd8a5e2",
+        "provider": "private host policy",
+        "input": "1300674690a26fe733660d21e796e693d0c58bcf00aecffda52f565074b2f0d0"
+      },
+      "result": {
+        "status": "review",
+        "candidate": "paired-belts",
+        "coverage": [
+          {
+            "compared": 3,
+            "requested": 8,
+            "evidence": "lead"
+          },
+          {
+            "compared": 3,
+            "requested": 8,
+            "evidence": "lead"
+          },
+          {
+            "compared": 3,
+            "requested": 8,
+            "evidence": "lead"
+          }
+        ]
+      },
+      "input": {
+        "candidate": "paired-belts",
+        "request": {
+          "schema": "design-fit/v1",
+          "mechanism": "shooter",
+          "before": 2027,
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ],
+          "limit": 3,
+          "task": {
+            "shape": "cylinder",
+            "diameter_mm": 240,
+            "length_mm": 300,
+            "mass_kg": 0.45,
+            "distance_m": 2.5,
+            "rise_m": 0.775,
+            "opening_mm": 650,
+            "cycle_s": 1
+          },
+          "tolerances": {
+            "diameter_mm": 5,
+            "length_mm": 5,
+            "mass_kg": 0.025,
+            "distance_m": 0.08,
+            "rise_m": 0.04,
+            "opening_mm": 20,
+            "cycle_s": 0.15
+          }
+        }
+      }
+    },
+    {
+      "id": "08-compile",
+      "receipt": {
+        "command": [
+          "node",
+          "--input-type=module",
+          "-e",
+          "import {readFileSync} from 'node:fs';\nimport {compileConceptBot} from './scripts/concept-bot.mjs';\nconsole.log(JSON.stringify(compileConceptBot(JSON.parse(readFileSync(process.argv[1],'utf8')))))",
+          "$PROJECT\\scratch.json"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "f803eb36cc1c56c7b35d4c9f050cbffd666d1e82c8de68c909d75855d920b7b0",
+        "provider": "private host policy",
+        "input": "db6f0eaee2455897885252d0099b5abe45125ce0d8394ed02927901027982e8b"
+      },
+      "result": {
+        "length": 0.762,
+        "width": 0.7366,
+        "height": 1.14,
+        "bumper": 0.0762,
+        "speed": 3,
+        "concept": {
+          "id": "paired-belts",
+          "digest": "a177a5d274ae4ca27222b49447b3e4e3bef7ff081a482b0f2520bd1ce86f5819",
+          "drive": {
+            "type": "differential",
+            "topSpeed": 3,
+            "strafeSpeed": 0,
+            "accel": 2.5,
+            "rotation": 180
+          },
+          "body": {
+            "frameLength": 0.762,
+            "frameWidth": 0.7366,
+            "bumper": 0.0762,
+            "stowedHeight": 1.14,
+            "maxHeight": 1.14,
+            "maxReach": 0.2,
+            "bellyPackaging": "standard"
+          },
+          "mass": {
+            "min": 47.17360648,
+            "max": 47.17360648,
+            "value": 47.17360648,
+            "label": "assumed",
+            "basis": "Inspection allocation",
+            "authoredUnit": "lb",
+            "authoredMin": 104,
+            "authoredMax": 104
+          },
+          "inputs": [
+            {
+              "id": "roller",
+              "face": "front",
+              "mount": "under-bumper",
+              "width": 0.44,
+              "extension": 0,
+              "pieces": [
+                "cylinder"
+              ],
+              "headingTolerance": 10,
+              "acquireHeight": {
+                "min": 0,
+                "max": 0.24
+              },
+              "secondsPerPiece": 1.2,
+              "requiresStop": false
+            }
+          ],
+          "storage": {
+            "capacity": {
+              "cylinder": 2
+            },
+            "transferTime": 0.7,
+            "bumperContainment": false
+          },
+          "outputs": [
+            {
+              "id": "belts",
+              "face": "back",
+              "faces": [
+                "back"
+              ],
+              "kind": "ranged",
+              "pieces": [
+                "cylinder"
+              ],
+              "secondsPerPiece": 1,
+              "requiresStop": true,
+              "successFraction": 0.75,
+              "ranged": {
+                "releaseHeight": 0.9,
+                "launchSpeed": {
+                  "min": 6.8,
+                  "max": 7.2
+                },
+                "elevation": {
+                  "min": 34,
+                  "max": 34,
+                  "slewDegS": null
+                },
+                "turret": null,
+                "aimTolerance": 2,
+                "firesWhileMoving": false
+              }
+            },
+            {
+              "id": "reverse",
+              "face": "front",
+              "faces": [
+                "front"
+              ],
+              "kind": "place",
+              "pieces": [
+                "cylinder"
+              ],
+              "secondsPerPiece": 1,
+              "requiresStop": true,
+              "successFraction": 0.9,
+              "place": {
+                "standOff": {
+                  "min": 0.1,
+                  "max": 0.1
+                },
+                "headingTolerance": 8,
+                "releaseHeight": {
+                  "min": 0.14,
+                  "max": 0.14
+                }
+              }
+            }
+          ],
+          "concurrency": {
+            "intakeWhileScoring": false
+          }
+        }
+      },
+      "input": {
+        "schema": "frc-design-kernel/concept@1",
+        "id": "paired-belts",
+        "name": "Paired belts",
+        "basis": "Provisional stationary two-piece launcher and reversible floor conveyor.",
+        "body": {
+          "frameLength": {
+            "value": 30,
+            "unit": "in",
+            "basis": "Incline run",
+            "label": "assumed"
+          },
+          "frameWidth": {
+            "value": 29,
+            "unit": "in",
+            "basis": "Space between wheels",
+            "label": "assumed"
+          },
+          "bumper": {
+            "value": 3,
+            "unit": "in",
+            "basis": "Split front",
+            "label": "assumed"
+          },
+          "stowedHeight": {
+            "value": 1.14,
+            "unit": "m",
+            "basis": "Upper drive guard",
+            "label": "assumed"
+          },
+          "maxHeight": {
+            "value": 1.14,
+            "unit": "m",
+            "basis": "Fixed top",
+            "label": "assumed"
+          },
+          "maxReach": {
+            "value": 0.2,
+            "unit": "m",
+            "basis": "Side pad extension",
+            "label": "assumed"
+          }
+        },
+        "mass": {
+          "value": 104,
+          "unit": "lb",
+          "basis": "Inspection allocation",
+          "label": "assumed"
+        },
+        "drive": {
+          "type": "differential",
+          "topSpeed": {
+            "value": 3,
+            "unit": "m/s",
+            "basis": "Power limited",
+            "label": "assumed"
+          },
+          "accel": {
+            "value": 2.5,
+            "unit": "m/s2",
+            "basis": "Drive budget",
+            "label": "assumed"
+          },
+          "rotation": {
+            "value": 180,
+            "unit": "deg/s",
+            "basis": "Controlled pivot",
+            "label": "assumed"
+          }
+        },
+        "inputs": [
+          {
+            "id": "roller",
+            "face": "front",
+            "width": {
+              "value": 0.44,
+              "unit": "m",
+              "basis": "Open front",
+              "label": "assumed"
+            },
+            "mount": "under-bumper",
+            "extension": {
+              "value": 0,
+              "unit": "m",
+              "basis": "Inside frame",
+              "label": "assumed"
+            },
+            "pieces": [
+              "cylinder"
+            ],
+            "headingTolerance": {
+              "value": 10,
+              "unit": "deg",
+              "basis": "Broadside target",
+              "label": "assumed"
+            },
+            "acquireHeight": {
+              "min": 0,
+              "max": 0.24,
+              "unit": "m",
+              "basis": "Floor",
+              "label": "assumed"
+            },
+            "secondsPerPiece": {
+              "value": 1.2,
+              "unit": "s",
+              "basis": "Capture including indexing",
+              "label": "assumed"
+            },
+            "requiresStop": false
+          }
+        ],
+        "storage": {
+          "capacity": {
+            "cylinder": {
+              "value": 2,
+              "unit": "pieces",
+              "basis": "Possession cap",
+              "label": "assumed"
+            }
+          },
+          "transferTime": {
+            "value": 0.7,
+            "unit": "s",
+            "basis": "Advance second piece",
+            "label": "assumed"
+          }
+        },
+        "outputs": [
+          {
+            "id": "belts",
+            "face": "back",
+            "kind": "ranged",
+            "pieces": [
+              "cylinder"
+            ],
+            "secondsPerPiece": {
+              "value": 1,
+              "unit": "s",
+              "basis": "Speed recovery",
+              "label": "assumed"
+            },
+            "requiresStop": true,
+            "successFraction": {
+              "value": 0.75,
+              "unit": "1",
+              "basis": "Timed entry goal",
+              "label": "assumed"
+            },
+            "ranged": {
+              "releaseHeight": {
+                "value": 0.9,
+                "unit": "m",
+                "basis": "Center at exit",
+                "label": "assumed"
+              },
+              "launchSpeed": {
+                "min": 6.8,
+                "max": 7.2,
+                "unit": "m/s",
+                "basis": "Vacuum arc plus trim",
+                "label": "assumed"
+              },
+              "elevation": {
+                "min": 34,
+                "max": 34,
+                "unit": "deg",
+                "basis": "Fixed incline",
+                "label": "assumed"
+              },
+              "aimTolerance": {
+                "value": 2,
+                "unit": "deg",
+                "basis": "Lateral budget",
+                "label": "assumed"
+              }
+            }
+          },
+          {
+            "id": "reverse",
+            "face": "front",
+            "kind": "place",
+            "pieces": [
+              "cylinder"
+            ],
+            "secondsPerPiece": {
+              "value": 1,
+              "unit": "s",
+              "basis": "Reverse both zones",
+              "label": "assumed"
+            },
+            "requiresStop": true,
+            "successFraction": {
+              "value": 0.9,
+              "unit": "1",
+              "basis": "Floor accuracy goal",
+              "label": "assumed"
+            },
+            "place": {
+              "standOff": {
+                "value": 0.1,
+                "unit": "m",
+                "basis": "Short roll",
+                "label": "assumed"
+              },
+              "headingTolerance": {
+                "value": 8,
+                "unit": "deg",
+                "basis": "Wide opening",
+                "label": "assumed"
+              },
+              "releaseHeight": {
+                "value": 0.14,
+                "unit": "m",
+                "basis": "Low ramp",
+                "label": "assumed"
+              }
+            }
+          }
+        ],
+        "concurrency": {
+          "intakeWhileScoring": false
+        }
+      }
+    }
+  ]
+}
