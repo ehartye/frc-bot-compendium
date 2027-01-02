@@ -1,5 +1,4 @@
 """Phase 42. Standard library only. Run with Python 3.14+."""
-import hashlib
 import json
 import random
 import re
@@ -89,7 +88,9 @@ def check(project):
         raise ValueError(f"{project.name} requires seven nonempty string fields")
     body = " ".join(obj.values())
     if len(body.split()) > 900 or re.search(
-            r"https?://|agent[- ]frc|compendium|workbench|ollama|\bp\d\d\b|\barm [abcd]\b",
+            r"https?://|agent[- ]frc|compendium|workbench|ollama|\bp\d\d\b|"
+            r"\b(?:group|arm|condition) [abcd]\b|[a-z]:[\\/]|/Users/|/home/|"
+            r"FRC_EXAMPLE_PROVIDER|plugin|\.mjs\b|\.py\b|ehart|crewctl|codex",
             body, re.I):
         raise ValueError(f"{project.name} check anonymity or length ({len(body.split())})")
     trace = (project / "trace.md").read_text(encoding="utf-8-sig").strip()
