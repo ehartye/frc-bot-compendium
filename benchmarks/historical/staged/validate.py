@@ -93,7 +93,7 @@ def run(source, output, *args):
             scope = batch["scope"]
             if not allowed(scope, args):
                 raise ValueError("Unavailable command")
-            result = query(dict(scope, arm="C" if args[0]=="size" else "B"), args)
+            result = query(dict(scope, arm="C" if args[0] == "size" else "B"), args)
             append(output.with_suffix(".queries"), json.dumps([step, args, result], sort_keys=True))
             print(result)
             return
@@ -105,4 +105,3 @@ if __name__ == "__main__":
         run(*sys.argv[1:])
     except ValueError as error:
         sys.exit(str(error))
-

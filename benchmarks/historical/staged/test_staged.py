@@ -57,3 +57,12 @@ class Study(unittest.TestCase):
             with self.assertRaises(ValueError):
                 progress([batch], path)
 
+    def test_inference(self):
+        from score import contrasts, permutation, points
+        self.assertEqual(points("4444"), 100)
+        self.assertEqual(points("123"), 50)
+        self.assertEqual(contrasts(dict(A=0, B=1, C=3, D=4))["history"], 1)
+        self.assertEqual(contrasts(dict(A=0, B=1, C=3, D=4))["sizing"], 3)
+        values = {d: int(a in "CD") for d, a in ARMS.items()}
+        self.assertEqual(permutation(values, ["CA", "DB"]), 2/400)
+        self.assertEqual(permutation(values, ["BA", "DC"]), 1)

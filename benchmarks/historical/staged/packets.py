@@ -140,7 +140,7 @@ def collect(batch, raw):
                 step, args, result = json.loads(line)
                 if not 0 <= step < n or not allowed(packet[step]["scope"], args):
                     raise ValueError(f"Unauthorized query {who}")
-                if query(dict(packet[step]["scope"], arm="C" if args[0]=="size" else "B"), args) != result:
+                if query(dict(packet[step]["scope"], arm="C" if args[0] == "size" else "B"), args) != result:
                     raise ValueError(f"Query drift {who}")
                 if successful(args, result):
                     sized.add(step)
