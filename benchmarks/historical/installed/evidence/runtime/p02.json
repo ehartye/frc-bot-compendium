@@ -1,0 +1,669 @@
+{
+  "arm": "C",
+  "installation": {
+    "version": "0.233.1",
+    "node": "v24.19.0",
+    "python": "3.14.10",
+    "hashes": {
+      "plugin.json": "763019d5c8f2fd19fb1752e1e1fb3aaa6cbf0340d7e1f1198300c24f359c7cd2",
+      "skills/frc-project-setup/SKILL.md": "796a44bfd39ba3ba5d2e8de99032af6440c7a59017eb7589eaecc6c9bb1b859e",
+      "skills/frc-conceptual-design/SKILL.md": "42e66072d8512252b9637c17f24f2f718251660bd6efa7d4a63b8371947e3ac5",
+      "skills/frc-compendium/SKILL.md": "2094c1a4478ef340258949c796ccff8af49fcdbba52ab54a356d6b196740e52f",
+      "scripts/project-layout.mjs": "f24fd7af54abcf5698dabde1bbdfa7c0a5c1ed02af73f4ccd33a2a353eb0ba8b",
+      "scripts/kickoff-checkpoints.mjs": "55197dcaaafa4c70b9a6b26eb403bacb30e8e23d0f35fe16726f485a1034fb82",
+      "scripts/concept-bot.mjs": "03038aae0745081eabab8ba1a1f9c8f740ec7674fab0f82f864cc96b5367ee70",
+      "scripts/concept-examples.mjs": "958c5d531d0be3f9ad709673776f732552d45235af1a2db65620e7956446b829",
+      "scripts/design-fit.mjs": "e30d4bd739cfc3d7c9273ca001edeffd8f77c6f1b65f0071902d3fa91b8d0238"
+    }
+  },
+  "runs": [
+    {
+      "id": "01-init",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/project-layout.mjs",
+          "init",
+          "$PROJECT\\robot"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "b969ad0419b1e8271c54802a2f4663c20e2d219d00c70099a60174dc14fcbcb4",
+        "provider": "private host policy"
+      },
+      "result": {
+        "stdout": "Design checks block in AGENTS.md: written.\nProject layout passed.\nNext: commit the initialized scaffold (git add -A && git commit) before running project-layout.mjs check.\nOptional CI: copy templates/project-ci/ci.yml (see the frc-project-ci skill) when the repository uses GitHub Actions.\n"
+      }
+    },
+    {
+      "id": "02-gate",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/kickoff-checkpoints.mjs",
+          "status",
+          "--dir",
+          "$PROJECT\\robot\\kickoff",
+          "--diff"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "f440e7ca2b716e82c962e6c9632667cecce5f6a0b41efa2334a0d4739274212d",
+        "provider": "private host policy"
+      },
+      "result": {
+        "status": "incomplete",
+        "changedCheckpoints": [],
+        "staleCheckpoints": [],
+        "deltaActions": [],
+        "diffNarrative": "No CP1 motion-scope.json recorded yet."
+      }
+    },
+    {
+      "id": "03-lookup",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/concept-examples.mjs",
+          "--before",
+          "2027",
+          "--job",
+          "deliver",
+          "--task",
+          "shoot into elevated goal",
+          "--piece",
+          "compressible cylinder",
+          "--constraint",
+          "maintain orientation at release"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "15194cc151abe5c2754ccc92a7105e77d615674d9109236d5394d16e286c92a8",
+        "provider": "private host policy"
+      },
+      "result": {
+        "query": {
+          "before": 2027,
+          "job": "deliver",
+          "task": "shoot into elevated goal",
+          "piece": "compressible cylinder",
+          "constraint": "maintain orientation at release"
+        },
+        "status": "review",
+        "hits": [
+          {
+            "season": 2016,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2014,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2023,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2014,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2018,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "04-lookup",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/concept-examples.mjs",
+          "--before",
+          "2027",
+          "--job",
+          "deliver",
+          "--task",
+          "shoot into elevated goal",
+          "--piece",
+          "compressible cylinder",
+          "--constraint",
+          "maintain orientation at release"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "f7e11617501cbb5892c911aaa24418c18f25366b8dffebd73a7f0c6567f47bed",
+        "provider": "private host policy"
+      },
+      "result": {
+        "query": {
+          "before": 2027,
+          "job": "deliver",
+          "task": "shoot into elevated goal",
+          "piece": "compressible cylinder",
+          "constraint": "maintain orientation at release"
+        },
+        "status": "review",
+        "hits": [
+          {
+            "season": 2014,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2016,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2021,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2023,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2018,
+            "retrieval": "hybrid"
+          }
+        ]
+      }
+    },
+    {
+      "id": "05-lookup",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/concept-examples.mjs",
+          "--before",
+          "2027",
+          "--job",
+          "deliver",
+          "--task",
+          "opposed flywheel shooter",
+          "--piece",
+          "soft foam",
+          "--constraint",
+          "repeatable exit speed recovery between shots"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "9aec9fa3b565964d6f48404425db292861469cc8145452edb79c863a09f56ea8",
+        "provider": "private host policy"
+      },
+      "result": {
+        "query": {
+          "before": 2027,
+          "job": "deliver",
+          "task": "opposed flywheel shooter",
+          "piece": "soft foam",
+          "constraint": "repeatable exit speed recovery between shots"
+        },
+        "status": "review",
+        "hits": [
+          {
+            "season": 2022,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2017,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2026,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2020,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          },
+          {
+            "season": 2026,
+            "retrieval": "bm25",
+            "fallback": "local Ollama unavailable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "06-lookup",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/concept-examples.mjs",
+          "--before",
+          "2027",
+          "--job",
+          "deliver",
+          "--task",
+          "opposed flywheel shooter",
+          "--piece",
+          "soft foam",
+          "--constraint",
+          "repeatable exit speed recovery between shots"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "246aa92dfa83d7d11d8810eba4cd0405643b89d4abfb1f920dbe281471d11990",
+        "provider": "private host policy"
+      },
+      "result": {
+        "query": {
+          "before": 2027,
+          "job": "deliver",
+          "task": "opposed flywheel shooter",
+          "piece": "soft foam",
+          "constraint": "repeatable exit speed recovery between shots"
+        },
+        "status": "review",
+        "hits": [
+          {
+            "season": 2022,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2016,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2017,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2026,
+            "retrieval": "hybrid"
+          },
+          {
+            "season": 2021,
+            "retrieval": "hybrid"
+          }
+        ]
+      }
+    },
+    {
+      "id": "07-fit",
+      "receipt": {
+        "command": [
+          "node",
+          "scripts/design-fit.mjs",
+          "conceptual",
+          "$PROJECT\\plan.json"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "b8ae80926392fc8901c05aff37a602dc033696e61580a96e7e7f3ee3d0ebe268",
+        "provider": "private host policy",
+        "input": "e29e214ee69e5f5627560bb09b018d301e83097ebf4366184e561093e79b8816"
+      },
+      "result": {
+        "status": "review",
+        "candidate": "paired",
+        "coverage": [
+          {
+            "compared": 4,
+            "requested": 9,
+            "evidence": "lead"
+          },
+          {
+            "compared": 4,
+            "requested": 9,
+            "evidence": "lead"
+          },
+          {
+            "compared": 4,
+            "requested": 9,
+            "evidence": "lead"
+          }
+        ]
+      },
+      "input": {
+        "candidate": "paired",
+        "request": {
+          "schema": "design-fit/v1",
+          "mechanism": "shooter",
+          "before": 2027,
+          "grades": [
+            "A",
+            "B",
+            "C"
+          ],
+          "limit": 3,
+          "task": {
+            "shape": "cylinder",
+            "compliance": "compressible",
+            "diameter_mm": 240,
+            "length_mm": 300,
+            "mass_kg": 0.45,
+            "distance_m": 2.4,
+            "rise_m": 0.675,
+            "opening_mm": 650,
+            "throughput_per_s": 1
+          },
+          "tolerances": {
+            "diameter_mm": 10,
+            "length_mm": 10,
+            "mass_kg": 0.05,
+            "distance_m": 0.1,
+            "rise_m": 0.1,
+            "opening_mm": 50,
+            "throughput_per_s": 0.1
+          }
+        }
+      }
+    },
+    {
+      "id": "08-compile",
+      "receipt": {
+        "command": [
+          "node",
+          "--input-type=module",
+          "-e",
+          "import {readFileSync} from 'node:fs';\nimport {compileConceptBot} from './scripts/concept-bot.mjs';\nconsole.log(JSON.stringify(compileConceptBot(JSON.parse(readFileSync(process.argv[1],'utf8')))))",
+          "$PROJECT\\scratch.json"
+        ],
+        "cwd": "$PLUGIN",
+        "exit": 0,
+        "error": "",
+        "output": "9dccbff76cf2dd68179e35715ea303e09c3996c8c58cde3b93bc5a90812180bf",
+        "provider": "private host policy",
+        "input": "8877210732fd057d51bab04e9c9824f14f16871a333c5ed393e64d61fefa361b"
+      },
+      "result": {
+        "length": 0.75,
+        "width": 0.74,
+        "height": 1.2,
+        "bumper": 0.08,
+        "speed": 3,
+        "concept": {
+          "id": "paired",
+          "digest": "fdb566dcd30595206a0f0a04197097f0a91431b49c00247b1aa8295b16d856dc",
+          "drive": {
+            "type": "swerve",
+            "topSpeed": 3,
+            "strafeSpeed": 3,
+            "accel": 2.5,
+            "rotation": 180
+          },
+          "body": {
+            "frameLength": 0.75,
+            "frameWidth": 0.74,
+            "bumper": 0.08,
+            "stowedHeight": 1.2,
+            "maxHeight": 1.2,
+            "maxReach": 0.36,
+            "bellyPackaging": "standard"
+          },
+          "mass": {
+            "min": 46,
+            "max": 46,
+            "value": 46,
+            "label": "assumed",
+            "basis": "Subsystem sum",
+            "authoredUnit": "kg",
+            "authoredMin": 46,
+            "authoredMax": 46
+          },
+          "inputs": [
+            {
+              "id": "pickup",
+              "face": "front",
+              "mount": "over-bumper",
+              "width": 0.54,
+              "extension": 0.28,
+              "pieces": [
+                "cylinder"
+              ],
+              "headingTolerance": 10,
+              "acquireHeight": {
+                "min": 0,
+                "max": 0.24
+              },
+              "secondsPerPiece": 1.5,
+              "requiresStop": false
+            }
+          ],
+          "storage": {
+            "capacity": {
+              "cylinder": 2
+            },
+            "transferTime": 0.8,
+            "bumperContainment": false
+          },
+          "outputs": [
+            {
+              "id": "launch",
+              "face": "back",
+              "faces": [
+                "back"
+              ],
+              "kind": "ranged",
+              "pieces": [
+                "cylinder"
+              ],
+              "secondsPerPiece": 1,
+              "requiresStop": true,
+              "successFraction": 0.75,
+              "ranged": {
+                "releaseHeight": 1,
+                "launchSpeed": {
+                  "min": 6,
+                  "max": 6
+                },
+                "elevation": {
+                  "min": 40,
+                  "max": 40,
+                  "slewDegS": null
+                },
+                "turret": null,
+                "aimTolerance": 2,
+                "firesWhileMoving": false
+              }
+            }
+          ],
+          "concurrency": {
+            "intakeWhileScoring": false
+          }
+        }
+      },
+      "input": {
+        "schema": "frc-design-kernel/concept@1",
+        "id": "paired",
+        "name": "Paired rollers",
+        "basis": "Provisional stationary two shot estimate only",
+        "body": {
+          "frameLength": {
+            "value": 750,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "Inclined queue"
+          },
+          "frameWidth": {
+            "value": 740,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "Drive and channel"
+          },
+          "bumper": {
+            "value": 80,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "Padding"
+          },
+          "stowedHeight": {
+            "value": 1200,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "Wheel guard"
+          },
+          "maxHeight": {
+            "value": 1200,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "Fixed exit"
+          },
+          "maxReach": {
+            "value": 360,
+            "unit": "mm",
+            "label": "assumed",
+            "basis": "Intake hard stop"
+          }
+        },
+        "mass": {
+          "value": 46,
+          "unit": "kg",
+          "label": "assumed",
+          "basis": "Subsystem sum"
+        },
+        "drive": {
+          "type": "swerve",
+          "topSpeed": {
+            "value": 3,
+            "unit": "m/s",
+            "label": "assumed",
+            "basis": "Loaded planning cap"
+          },
+          "accel": {
+            "value": 2.5,
+            "unit": "m/s2",
+            "label": "assumed",
+            "basis": "Power budget"
+          },
+          "rotation": {
+            "value": 180,
+            "unit": "deg/s",
+            "label": "assumed",
+            "basis": "Limited turns"
+          }
+        },
+        "inputs": [
+          {
+            "id": "pickup",
+            "face": "front",
+            "mount": "over-bumper",
+            "width": {
+              "value": 540,
+              "unit": "mm",
+              "label": "assumed",
+              "basis": "Funnel"
+            },
+            "extension": {
+              "value": 280,
+              "unit": "mm",
+              "label": "assumed",
+              "basis": "Reach after bumper"
+            },
+            "pieces": [
+              "cylinder"
+            ],
+            "headingTolerance": {
+              "value": 10,
+              "unit": "deg",
+              "label": "assumed",
+              "basis": "Sideways staging"
+            },
+            "acquireHeight": {
+              "min": 0,
+              "max": 240,
+              "unit": "mm",
+              "basis": "Floor",
+              "label": "assumed"
+            },
+            "secondsPerPiece": {
+              "value": 1.5,
+              "unit": "s",
+              "label": "assumed",
+              "basis": "Center and ingest"
+            },
+            "requiresStop": false
+          }
+        ],
+        "storage": {
+          "capacity": {
+            "cylinder": {
+              "value": 2,
+              "unit": "pieces",
+              "label": "assumed",
+              "basis": "Serial pockets"
+            }
+          },
+          "transferTime": {
+            "value": 0.8,
+            "unit": "s",
+            "label": "assumed",
+            "basis": "Index while returning"
+          }
+        },
+        "outputs": [
+          {
+            "id": "launch",
+            "face": "back",
+            "kind": "ranged",
+            "pieces": [
+              "cylinder"
+            ],
+            "secondsPerPiece": {
+              "value": 1,
+              "unit": "s",
+              "label": "assumed",
+              "basis": "Speed recovery"
+            },
+            "requiresStop": true,
+            "successFraction": {
+              "value": 0.75,
+              "unit": "1",
+              "label": "assumed",
+              "basis": "Stationary target"
+            },
+            "ranged": {
+              "releaseHeight": {
+                "value": 1000,
+                "unit": "mm",
+                "label": "assumed",
+                "basis": "Incline exit"
+              },
+              "launchSpeed": {
+                "min": 6,
+                "max": 6,
+                "unit": "m/s",
+                "basis": "Vacuum nominal",
+                "label": "assumed"
+              },
+              "elevation": {
+                "min": 40,
+                "max": 40,
+                "unit": "deg",
+                "basis": "Locked plates",
+                "label": "assumed"
+              },
+              "aimTolerance": {
+                "value": 2,
+                "unit": "deg",
+                "label": "assumed",
+                "basis": "Aperture budget"
+              }
+            }
+          }
+        ],
+        "concurrency": {
+          "intakeWhileScoring": false
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "model": "nomic-embed-text:latest",
+  "digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+  "embeddings": 2569,
+  "index": "f1d8d8574195d6ad90384c46c7460820692242c0c4206a1f1e6948b1a4baed5e",
+  "provider": "1aaf36c29c9840993f2c0bec067dd9e4f0afb62675c104033f4378794ce67b69",
+  "build": "python -B tools/discovery.py build --semantic",
+  "preflight": {
+    "query": {
+      "job": "acquire",
+      "task": "intake loose pieces",
+      "piece": "foam ball",
+      "shape": "sphere",
+      "constraint": "floor pickup",
+      "before": 2027
+    },
+    "status": "review",
+    "hits": [
+      {
+        "season": 2022,
+        "retrieval": "hybrid"
+      },
+      {
+        "season": 2017,
+        "retrieval": "hybrid"
+      },
+      {
+        "season": 2021,
+        "retrieval": "hybrid"
+      },
+      {
+        "season": 2020,
+        "retrieval": "hybrid"
+      },
+      {
+        "season": 2019,
+        "retrieval": "hybrid"
+      }
+    ]
+  }
+}
